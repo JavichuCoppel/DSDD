@@ -1,7 +1,9 @@
 name: Storybook
 on:
+  # Por la rama, no por la tag: el entorno github-pages solo deja desplegar desde main (09/12/2026, la ejecución de
+  # la tag v9.3.1 no podía desplegar). El script sube main y la tag juntos en cada versión.
   push:
-    tags: ['v*']
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read

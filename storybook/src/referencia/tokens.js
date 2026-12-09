@@ -18,5 +18,7 @@ const COLOR = /^(#[0-9a-fA-F]{6}|transparent|rgba\(\d{1,3}, \d{1,3}, \d{1,3}, (0
 export const color = (v) => (typeof v === 'string' && COLOR.test(v) ? v : null)
 export const num = (v) => (typeof v === 'number' && isFinite(v) ? v : null)
 
-// El fondo de la página en cada tema, para que el componente se vea sobre lo que tendría en producto.
-export const fondo = (tema) => color(token('surface.background.default', tema)) || (tema === TEMA_CLARO ? '#FFFFFF' : '#121212')
+// El fondo sobre el que se enseña un componente: blanco en Coppel Light, como el máster en Figma y el fondo de la web y
+// de la app (responsable del DSDD, 09/12/2026). Es surface.raised, no surface.background.default: ese es gris (#E3E3E3) y lo usan
+// 12 tokens de componente como relleno sutil (campos de solo lectura, filas alternas), así que no se toca aquí.
+export const fondo = (tema) => color(token('surface.raised', tema)) || (tema === TEMA_CLARO ? '#FFFFFF' : '#2E2E2E')

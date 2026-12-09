@@ -56,7 +56,7 @@ export function clavesDe(b, tokens = modelo.tokens) {
 function Valor({ t }) {
   if (t.error) return <span className="dsdd-malo">{t.error === 'rota' ? 'referencia rota' : 'sin resolver'}</span>
   const v = t.final
-  if (t.tipo === 'color') return <><span className="dsdd-pm dsdd-pm-chica" style={{ background: rgbaDe(v) }} aria-hidden="true" /><code>{(v.hex || '') + alfa(v)}</code></>
+  if (t.tipo === 'color') return <span className="dsdd-valor-color"><span className="dsdd-pm dsdd-pm-chica" style={{ background: rgbaDe(v) }} aria-hidden="true" /><code>{(v.hex || '') + alfa(v)}</code></span>
   if (t.tipo === 'dimension') return <code>{v.value + ' ' + v.unit}</code>
   if (t.tipo === 'fontFamily') return <code>{Array.isArray(v) ? v.join(', ') : v}</code>
   if (t.tipo === 'duration' || t.tipo === 'cubicBezier') return <code>{valorCss(t)}</code>

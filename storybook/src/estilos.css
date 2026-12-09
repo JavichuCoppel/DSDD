@@ -88,3 +88,7 @@
 .sbdocs-content .dsdd-fundamento p.dsdd-intro { font-size: 16px; color: #3B4053; }
 .sbdocs-content .dsdd-tarjeta span { font-size: 13px; line-height: 1.5; color: #3B4053; }
 .sbdocs-content .dsdd-tarjeta span.dsdd-tarjeta-titulo { font-size: 20px; font-weight: 700; color: #0B1751; line-height: 1.25; }
+
+/* Muestra y hex en una línea y separados: el margen de .dsdd-pm-chica lo anulaba el reinicio de span de los docs. */
+.dsdd-valor-color.dsdd-valor-color { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.dsdd-valor-color.dsdd-valor-color .dsdd-pm-chica { margin: 0; }

@@ -1,3 +1,13 @@
 <!-- Fuera de los buscadores hasta que el responsable del DSDD decida lo contrario (plan, F0.2). -->
 <meta name="robots" content="noindex, nofollow" />
 <script>document.documentElement.lang = 'es'</script>
+<!-- Barra superior sobre el azul tinta (#0B1751): iconos y textos en blanco, el activo y el hover en el amarillo de resalte.
+     Storybook 11 los pinta con colores del tema pensados para fondo claro; se fuerza aquí sobre [role="toolbar"]. -->
+<style>
+  [role="toolbar"] button, [role="toolbar"] a { color: #FFFFFF !important; background: transparent !important; }
+  [role="toolbar"] button svg, [role="toolbar"] a svg { color: currentColor !important; }
+  [role="toolbar"] button:hover, [role="toolbar"] button:focus-visible,
+  [role="toolbar"] a:hover, [role="toolbar"] a:focus-visible { color: #F9DB4A !important; background: rgba(255,255,255,.12) !important; }
+  [role="toolbar"] button[aria-checked="true"], [role="toolbar"] button[aria-expanded="true"] { color: #F9DB4A !important; background: rgba(255,255,255,.12) !important; }
+  [role="toolbar"] button:focus-visible { outline: 2px solid #F9DB4A !important; outline-offset: 1px; }
+</style>
