@@ -1,6 +1,7 @@
 // Sonda del Storybook (CDS-T115): abre cada historia y cada página de docs y comprueba que carga sin errores, que los
 // componentes se pintan con el CSS del site, que cambian con el tema oscuro, que los enlaces internos llevan a una página
-// que existe y, con axe, la accesibilidad de las páginas de docs de componentes y patterns.
+// que existe, que cada página traída del site tiene contenido y ningún enlace del site sin traducir y, con axe, la accesibilidad de
+// todas las páginas de docs.
 // Uso: node scripts/sonda.mjs [<carpeta del build> | <URL publicada>] [filtro de id]
 //   sin argumentos, storybook-static/; con una URL (https://…/DSDD/), el Storybook en línea (regla 34 de /dsdd, paso 5).
 //   SIN_AXE=1 la salta; DETALLE=1 lista cada página con avisos. Sale con 1 si algo falla.
@@ -52,11 +53,12 @@ async function trabajador(cola) {
         var vacios = [].slice.call(raiz.querySelectorAll('.vp-fijo, .vp-lienzo')).filter(function(x){ return !x.children.length; }).length;
         var caja = raiz.querySelector('.vp, .vp-fijo'), cs = caja && getComputedStyle(caja), pieza = raiz.querySelector('.vp-lienzo > *, .vp-fijo > *');
         var colores = pieza ? [pieza].concat([].slice.call(pieza.querySelectorAll('*'))).slice(0, 40).map(function(x){ var s = getComputedStyle(x); return s.backgroundColor + '/' + s.color + '/' + s.borderTopColor; }).join(',') : '';
+        var sitio = document.querySelector('#storybook-docs .dsdd-sitio'); var sit = sitio ? { hijos: sitio.children.length, sinTraducir: sitio.querySelectorAll('a[href^="#/"]').length } : null;
         var enl = [].map.call(document.querySelectorAll('#storybook-docs a[href*="path=/"]'), function(x){ return decodeURIComponent(x.getAttribute('href')); });
-        return { enl: enl, css: cs ? cs.borderRadius === '14px' : null, fondo: cs ? cs.backgroundColor : null, colores: colores, pint: pint, vacios: vacios, listados: raiz.querySelectorAll('.dsdd-ejemplo').length, err: !!document.querySelector('.sb-errordisplay:not([hidden]), #error-message:not(:empty)') && document.body.classList.contains('sb-show-errordisplay') }; })()`).catch(() => null)
+        return { sit: sit, enl: enl, css: cs ? cs.borderRadius === '14px' : null, fondo: cs ? cs.backgroundColor : null, colores: colores, pint: pint, vacios: vacios, listados: raiz.querySelectorAll('.dsdd-ejemplo').length, err: !!document.querySelector('.sb-errordisplay:not([hidden]), #error-message:not(:empty)') && document.body.classList.contains('sb-show-errordisplay') }; })()`).catch(() => null)
       if (r && (r.pint > 0 || i > 20)) break
     }
-    if (AXE && c.e.type === 'docs' && /^(componentes|patterns)-/.test(c.e.id) && !c.tema) {
+    if (AXE && c.e.type === 'docs' && !c.tema) {
       await pg.ev(fs.readFileSync(AXE, 'utf8') + '; true')
       r.axe = await pg.ev(`axe.run(document.querySelector('#storybook-docs'), { resultTypes: ['violations'], rules: { 'landmark-unique': { enabled: false }, 'landmark-no-duplicate-banner': { enabled: false } } }).then(function(x){ return x.violations.map(function(v){ return v.impact + ' ' + v.id + ' ×' + v.nodes.length; }); })`).catch((er) => ['axe falló: ' + er.message])
     }
@@ -73,6 +75,7 @@ const sinErr = (x) => x.r && !x.r.err && !x.avisos.some((a) => /EXCEPCIÓN|Error
 const fallos = [
   ...informe('sin errores (todas)', res, sinErr),
   ...informe('historias de componente que pintan algo', grupo((x) => /^componentes-/.test(x.e.id) && x.e.type === 'story'), (x) => x.r && x.r.pint > 0 && x.r.vacios === 0),
+  ...informe('páginas del site con contenido y sin enlaces del site sin traducir', grupo((x) => /\/generado\/sitio\//.test(x.e.importPath || '')), (x) => x.r && x.r.sit && x.r.sit.hijos > 0 && x.r.sit.sinTraducir === 0),
   ...informe('Documentación de componente que pinta algo', grupo((x) => /^componentes-.*-documentaci[oó]n--docs$/.test(x.e.id)), (x) => x.r && x.r.pint > 0 && x.r.vacios === 0),
 ]
 const cssMal = informe('lienzos con el CSS del site (borde 14px)', grupo((x) => /^componentes-/.test(x.e.id) && x.e.type === 'story'), (x) => x.r && x.r.css === true)

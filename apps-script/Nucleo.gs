@@ -161,7 +161,7 @@ var Nucleo = (function () {
       if (/^```/.test(l)) {
         var codigo = []; i++;
         while (i < lineas.length && !/^```/.test(lineas[i])) codigo.push(lineas[i++]);
-        i++; html.push('<pre><code>' + esc(codigo.join('\n')) + '</code></pre>'); continue;
+        i++; html.push('<pre tabindex="0"><code>' + esc(codigo.join('\n')) + '</code></pre>'); continue;
       }
       var h = l.match(/^(#{1,4})\s+(.*)$/);
       if (h) { var n = Math.min(h[1].length + 1, 5); html.push('<h' + n + '>' + inline(h[2]) + '</h' + n + '>'); i++; continue; }
@@ -169,7 +169,7 @@ var Nucleo = (function () {
         var cab = celdas(lineas[i]); i += 2;
         var filas = [];
         while (i < lineas.length && /^\s*\|/.test(lineas[i])) filas.push(celdas(lineas[i++]));
-        html.push('<div class="tabla"><table><thead><tr>' + cab.map(function (c) { return '<th>' + inline(c) + '</th>'; }).join('') +
+        html.push('<div class="tabla"><table><thead><tr>' + cab.map(function (c) { return String(c).trim() ? '<th>' + inline(c) + '</th>' : '<td></td>'; }).join('') +
           '</tr></thead><tbody>' + filas.map(function (f) { return '<tr>' + f.map(function (c) { return '<td>' + inline(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>');
         continue;
       }
@@ -1544,7 +1544,7 @@ var Nucleo = (function () {
       var t = modelo.tokens[k], v = t.error ? null : valorCss(t);
       return v === null ? null : '  --' + k.replace(/\./g, '-') + ': ' + v + ';' + (t.cadena && t.cadena.length ? ' /* ' + t.cadena.join(' → ') + ' */' : '');
     }).filter(function (x) { return x !== null; }).join('\n') + '\n}';
-    return h + '<div class="exportar"><div class="exp-cab"><h3>Exportar como CSS</h3><button type="button" class="copiar" data-copiar>Copiar</button></div><pre><code>' + esc(css) + '</code></pre></div>';
+    return h + '<div class="exportar"><div class="exp-cab"><h3>Exportar como CSS</h3><button type="button" class="copiar" data-copiar>Copiar</button></div><pre tabindex="0"><code>' + esc(css) + '</code></pre></div>';
   }
   // Código de una plataforma con varias tecnologías: «### <Tecnología> · <tema>» se queda solo en la ficha de esa tecnología
   function codigoDeTec(md, tec, x) {
@@ -1977,11 +1977,11 @@ var Nucleo = (function () {
     })), platsCon));
     api = api.concat(juntar('plat', platsCon.map(function (p) { var t = tablaMedidas(modelo, id, p); return t ? { clave: p, titulo: 'Medidas (' + UNIDAD_PLATAFORMA[p] + ')', html: t } : null; }), platsCon));
     api.push({ titulo: 'Contrato completo · JSON', html: '<div class="exportar" data-contrato-json><div class="exp-cab"><h3>' + esc(c.contrato.archivo || id + '.contrato.json') + (m.version ? ' · v' + esc(m.version) : '') +
-      '</h3><button type="button" class="copiar" data-copiar>Copiar</button></div><pre><code>' + esc(crudo) + '</code></pre></div>' });
+      '</h3><button type="button" class="copiar" data-copiar>Copiar</button></div><pre tabindex="0"><code>' + esc(crudo) + '</code></pre></div>' });
     hijos.forEach(function (hh) {
       var hc = modelo.componentes[hh], hm = hc.contrato.meta;
       api.push({ titulo: 'Contrato de ' + hm.name + ' · JSON', html: '<p class="nota">' + esc(hm.name) + ' es parte de este componente: su contrato es la API de cada una de sus piezas.</p><div class="exportar"><div class="exp-cab"><h3>' + esc(hc.contrato.archivo || hh + '.contrato.json') + (hm.version ? ' · v' + esc(hm.version) : '') +
-        '</h3><button type="button" class="copiar" data-copiar>Copiar</button></div><pre><code>' + esc(hc.contrato.texto || JSON.stringify(hm, null, 2)) + '</code></pre></div>' });
+        '</h3><button type="button" class="copiar" data-copiar>Copiar</button></div><pre tabindex="0"><code>' + esc(hc.contrato.texto || JSON.stringify(hm, null, 2)) + '</code></pre></div>' });
     });
 
     // ---- Accesibilidad: la del contrato, y la de cada plataforma en su bloque
@@ -2117,7 +2117,7 @@ var Nucleo = (function () {
     }
     if (b.vista === 'exportar') {
       var css = ':root {\n' + claves.map(function (k) { var t = T(k), v = valorCss(t); return v === null ? null : '  --' + k.replace(/\./g, '-') + ': ' + v + ';' + (t.cadena && t.cadena.length ? ' /* ' + t.cadena.join(' → ') + ' */' : ''); }).filter(Boolean).join('\n') + '\n}';
-      return '<div class="exportar"><div class="exp-cab"><h3>' + esc(b.titulo || 'Exportar como CSS') + '</h3><button type="button" class="copiar" data-copiar>Copiar</button></div><pre><code>' + esc(css) + '</code></pre></div>';
+      return '<div class="exportar"><div class="exp-cab"><h3>' + esc(b.titulo || 'Exportar como CSS') + '</h3><button type="button" class="copiar" data-copiar>Copiar</button></div><pre tabindex="0"><code>' + esc(css) + '</code></pre></div>';
     }
     // tabla (y cualquier vista desconocida, que la validación ya acusa)
     var temasB = temasDe(modelo, claves);

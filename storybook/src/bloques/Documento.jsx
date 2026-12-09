@@ -49,8 +49,15 @@ function Enlace({ href, children, ...resto }) {
   return <a href={destino} target="_top" {...resto}>{children}</a>
 }
 
+// Una cabecera de tabla vacía (la esquina de una tabla con títulos de fila) no es una cabecera: como el núcleo del site, celda normal
+// (axe empty-table-header, 09/12/2026).
+function Cabecera({ children, ...p }) {
+  const vacia = React.Children.toArray(children).every((c) => typeof c === 'string' && !c.trim())
+  return vacia ? <td {...p} /> : <th {...p}>{children}</th>
+}
+
 export function Documento({ texto, bloques = {}, pintarEjemplo, pintarBloque, sinTitulo = false }) {
   let { cuerpo } = separarFrontmatter(texto || '')
   if (sinTitulo) cuerpo = cuerpo.replace(/^\s*# [^\n]*\n/, '')
-  return <Markdown options={{ overrides: { pre: { component: hacerBloque(bloques, pintarEjemplo, pintarBloque) }, a: { component: Enlace } } }}>{cuerpo}</Markdown>
+  return <Markdown options={{ overrides: { pre: { component: hacerBloque(bloques, pintarEjemplo, pintarBloque) }, a: { component: Enlace }, th: { component: Cabecera } } }}>{cuerpo}</Markdown>
 }

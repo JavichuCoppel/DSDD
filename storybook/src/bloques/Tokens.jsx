@@ -71,7 +71,7 @@ const temasDe = (claves) => (claves.some((k) => modelo.tokens[k] && modelo.token
 export function TablaTokens({ claves, titulo }) {
   const temas = temasDe(claves)
   return (
-    <div className="dsdd-tabla-scroll">
+    <div className="dsdd-tabla-scroll" tabIndex={0} role="region" aria-label="Tabla de tokens (se desplaza en horizontal)">
       <table className="dsdd-tabla">
         {titulo ? <caption>{titulo}</caption> : null}
         <thead><tr><th scope="col">Token</th><th scope="col">Valor</th>{temas.map((t) => <th scope="col" key={t.nombre}>{t.nombre}</th>)}<th scope="col">Referencia</th><th scope="col">Descripción</th></tr></thead>
@@ -91,7 +91,7 @@ function Exportar({ claves, titulo }) {
       <div className="dsdd-exp-cab"><h3>{titulo || 'Exportar como CSS'}</h3>
         <button type="button" onClick={() => navigator.clipboard.writeText(css).then(() => { setCopiado(true); setTimeout(() => setCopiado(false), 2000) })}>{copiado ? 'Copiado' : 'Copiar'}</button>
         <span role="status" className="dsdd-oculto">{copiado ? 'CSS copiado al portapapeles' : ''}</span></div>
-      <pre><code>{css}</code></pre>
+      <pre tabIndex={0}><code>{css}</code></pre>
     </div>
   )
 }
@@ -138,7 +138,7 @@ export function BloqueTokens({ texto }) {
     const rango = (bp) => { const i = orden.map((x) => x[0]).indexOf(bp); if (i < 0) return orden.length ? '0 – ' + (orden[0][1] - 1) + ' px' : '—'; return i === orden.length - 1 ? orden[i][1] + ' px o más' : orden[i][1] + ' – ' + (orden[i + 1][1] - 1) + ' px' }
     const dd = (x, n) => (x[n] ? (x[n].tipo === 'dimension' ? pxDe(x[n].final) + ' px' : num(x[n].final)) : '—')
     cuerpo = (
-      <div className="dsdd-tabla-scroll"><table className="dsdd-tabla">
+      <div className="dsdd-tabla-scroll" tabIndex={0} role="region" aria-label="Tabla de tokens (se desplaza en horizontal)"><table className="dsdd-tabla">
         <thead><tr>{['Breakpoint', 'Rango de pantalla', 'Contenedor', 'Columnas', 'Margen', 'Separación'].map((c) => <th scope="col" key={c}>{c}</th>)}</tr></thead>
         <tbody>{[...bps].map(([bp, x]) => <tr key={bp}><th scope="row"><code>{bp}</code></th><td>{rango(bp)}</td><td>{dd(x, 'container')}</td><td>{dd(x, 'columns')}</td><td>{dd(x, 'margin')}</td><td>{dd(x, 'gutter')}</td></tr>)}</tbody>
       </table></div>)

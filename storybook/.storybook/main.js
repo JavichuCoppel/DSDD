@@ -12,6 +12,7 @@ const leerModelo = () => {
   const f = path.resolve(aqui, '../generado/modelo.json')
   return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : { paginas: [], ordenComponentes: [], ordenPatterns: [] }
 }
+const s = (sec) => (leerModelo().ordenSitio || {})[sec] || []
 function ordenFundamentos() {
   const paginas = leerModelo().paginas
   const orden = []
@@ -32,7 +33,11 @@ export default {
   core: { disableTelemetry: true },
   // En Storybook 11 el orden de la barra lateral vive aquí: `parameters.options.storySort` de preview.js ya no manda.
   // Componentes y patterns: el orden lo escribe el generador (el del menú del site: componentes por categoría y patterns por tipo; dentro, Documentación, Contrato y una carpeta por tecnología).
-  storySorts: [{ order: ['Bienvenida', 'Fundamentos', ordenFundamentos(), 'Componentes', leerModelo().ordenComponentes, 'Patterns', leerModelo().ordenPatterns], includeNames: true }],
+  // El resto, en el orden del menú del site (Inicio y sus secciones). «Acerca de este Storybook», debajo de Inicio: Storybook pone
+  // las páginas sueltas por encima de los grupos, así que al final del orden no se quedaría al final de la barra.
+  storySorts: [{ order: ['Inicio', 'Acerca de este Storybook', 'Empezar', s('Empezar'), 'Fundamentos', ordenFundamentos(), 'Componentes', leerModelo().ordenComponentes,
+    'Patterns', leerModelo().ordenPatterns, 'Contenido', s('Contenido'), 'Accesibilidad', s('Accesibilidad'), 'Fuente de verdad', s('Fuente de verdad'),
+  ], includeNames: true }],
   // Sin componentes propios todavía no hay props que documentar; se activa con la librería (plan, F5).
   typescript: { reactDocgen: false },
   async viteFinal(config) {

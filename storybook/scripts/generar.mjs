@@ -3,12 +3,14 @@
 //   generado/tokens.json       tokens resueltos (valor plano) y temas: los usa el Button de referencia
 //   generado/modelo.json       tokens con tipo, nivel, cadena y descripción, temas, páginas de Fundamentos y nomenclatura
 //   src/generado/fundamentos/  una página MDX por cada página de Fundamentos del site
+//   src/generado/sitio/        el resto de páginas del site (Inicio, Empezar, Contenido…), con su HTML (generar-sitio.mjs)
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { crearEntorno, carpetaDesdeDisco, FUENTE } from '../../herramientas/entorno.mjs'
 import { tituloStorybook } from '../src/bloques/rutas.js'
 import { generarComponentes } from './generar-componentes.mjs'
+import { generarSitio } from './generar-sitio.mjs'
 
 const aqui = path.dirname(fileURLToPath(import.meta.url))
 const GENERADO = path.resolve(aqui, '../generado')
@@ -162,15 +164,21 @@ for (const t of Object.values(patterns).sort((a, b) => a.nombre.localeCompare(b.
 }
 const ordenP = gruposP.flatMap((g) => [g.nombre, porTipo[g.nombre]])
 const modeloF = JSON.parse(fs.readFileSync(path.join(GENERADO, 'modelo.json'), 'utf8'))
-modeloF.ordenComponentes = orden
-modeloF.ordenPatterns = ordenP
+// 5. El resto de páginas del site, con el HTML de su núcleo
+const PROPIAS = JSON.parse(e.ejecutar('JSON.stringify(Nucleo.PROPIAS)'))
+const { secciones, ordenSitio } = generarSitio(html, { paginas: modelo.paginas, PROPIAS }, fallar, { GENERADO, SRC })
+modeloF.ordenComponentes = ['Todos los componentes', ...orden]
+modeloF.ordenPatterns = ['Todos los patterns', ...ordenP]
+modeloF.ordenSitio = ordenSitio
 // Rutas del site con página aquí: la ficha de cada componente (un hijo con partOf, la de su padre) y cada pattern
 modeloF.otras = Object.assign({},
   ...Object.values(componentes).map((c) => ({ ['/componentes/' + c.id]: rutaC(c) + '/Documentación' })),
   ...Object.entries(padreDe).map(([h, p]) => ({ ['/componentes/' + h]: rutaC(componentes[p]) + '/Documentación' })),
-  ...Object.values(patterns).map((t) => ({ ['/patterns/' + t.id]: rutaP(t) })))
+  ...Object.values(patterns).map((t) => ({ ['/patterns/' + t.id]: rutaP(t) })),
+  ...Object.entries(secciones).map(([r, s]) => ({ [r]: s.titulo_sb })),
+  { '/404': secciones['/'].titulo_sb })
 fs.writeFileSync(path.join(GENERADO, 'modelo.json'), JSON.stringify(modeloF) + '\n')
 
 const errores = Object.values(tokens).filter((t) => t.error).length
 console.log(`generar: ${Object.keys(planos).length} tokens planos, ${Object.keys(tokens).length} en el modelo (${errores} con error), ` +
-  `${Object.keys(temas).length} tema(s), ${paginas.length} páginas de Fundamentos, ${Object.keys(componentes).length} componentes, ${Object.keys(patterns).length} patterns`)
+  `${Object.keys(temas).length} tema(s), ${paginas.length} páginas de Fundamentos, ${Object.keys(componentes).length} componentes, ${Object.keys(patterns).length} patterns, ${Object.keys(secciones).length} páginas más del site`)

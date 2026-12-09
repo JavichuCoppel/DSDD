@@ -116,3 +116,7 @@
 /* El interruptor de los controles (False/True) pinta la opción no elegida con la tinta a media opacidad: 3,23:1 sobre su fondo
    (axe, 09/12/2026). Con la tinta suave, entera, pasa de 4,5:1; la elegida se sigue distinguiendo por su caja blanca. */
 .docblock-argstable label[aria-label] > span[aria-hidden='true'] { color: #3B4053; opacity: 1; }
+
+/* Páginas del site (Sitio.jsx): las docs de Storybook ponen el código en una sola línea; el site lo deja partir, y en las cajas
+   estrechas (el esquema de «Specs y contratos») se salía de su caja. */
+.dsdd-sitio :not(pre) > code { white-space: normal; overflow-wrap: anywhere; }
