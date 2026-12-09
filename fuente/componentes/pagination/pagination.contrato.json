@@ -1,0 +1,193 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.3.0",
+  "id": "pagination",
+  "name": "Pagination",
+  "version": "0.1.0",
+  "category": "navigation",
+  "description": "Lleva de una página de resultados a otra cuando una lista larga se reparte en páginas: dice en cuál se está y deja ir a la anterior, a la siguiente o a una concreta.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "not-applicable",
+    "ios": "not-applicable"
+  },
+  "notApplicable": {
+    "android": "No existe en las apps: en las apps una lista larga se desplaza y carga más al llegar al final, sin paginar (decisión del responsable del DSDD, 15/11/2026).",
+    "ios": "No existe en las apps: en las apps una lista larga se desplaza y carga más al llegar al final, sin paginar (decisión del responsable del DSDD, 15/11/2026)."
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "La región de navegación, con su nombre accesible (accessibility.label). Lleva en una fila la flecha anterior, las páginas y la flecha siguiente; con config.fullWidth, la anterior al inicio, la siguiente al final y las páginas centradas."
+    },
+    {
+      "name": "previous",
+      "kind": "control",
+      "required": true,
+      "interactive": true,
+      "description": "Es un IconButton tertiary-neutral con chevron-left, del config.size del Pagination. Lleva a la página anterior. En la primera página va deshabilitado y en su sitio, para que nada se mueva."
+    },
+    {
+      "name": "items",
+      "kind": "slot",
+      "interactive": true,
+      "description": "Solo en numbered: los números de página, cada uno un PaginationItem del mismo config.size. La primera y la última página se ven siempre, y alrededor de la actual, config.siblingCount páginas a cada lado: como mucho siete posiciones con el valor por defecto."
+    },
+    {
+      "name": "ellipsis",
+      "kind": "text",
+      "description": "Solo en numbered: «…» en lugar de las páginas que se saltan, del ancho de un número. No se pulsa, no recibe el foco y no se anuncia."
+    },
+    {
+      "name": "current-page",
+      "kind": "text",
+      "description": "Solo en compact: «Página 3 de 10», entre las dos flechas. Es texto, no se pulsa, y se anuncia: dice dónde se está."
+    },
+    {
+      "name": "next",
+      "kind": "control",
+      "required": true,
+      "interactive": true,
+      "description": "Es un IconButton tertiary-neutral con chevron-right, del config.size del Pagination. Lleva a la página siguiente. En la última página va deshabilitado y en su sitio."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, search-results-pagination)."
+  },
+  "data": [
+    {
+      "name": "totalPages",
+      "type": "number",
+      "required": true,
+      "part": "items",
+      "description": "Cuántas páginas hay, un entero de 1 en adelante: es el número de la última página y el «de 10» de compact. Con 1 no hay nada que paginar y el Pagination no se pinta."
+    }
+  ],
+  "bindings": [
+    {
+      "name": "page",
+      "type": "number",
+      "default": 1,
+      "changeEvent": "onPageChange",
+      "part": "items",
+      "description": "La página que se ve, un entero entre 1 y data.totalPages. La persona la cambia al pulsar un número o una flecha: se emite onPageChange con la página nueva, y quien usa el componente carga esa página y la guarda."
+    }
+  ],
+  "config": [
+    {
+      "name": "variant",
+      "type": "enum",
+      "values": [
+        "numbered",
+        "compact"
+      ],
+      "default": "numbered",
+      "part": "container",
+      "description": "numbered, por defecto: las flechas con los números de página en medio. compact: las flechas con «Página 3 de 10» en medio, sin números; es la de los anchos estrechos, por debajo del punto de corte sm."
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md"
+      ],
+      "default": "md",
+      "part": "container",
+      "tokens": [
+        "pagination-item.size.*",
+        "pagination.size.*",
+        "icon-button.size.*"
+      ],
+      "description": "Alto de los números y de las flechas: md por defecto; sm en una tabla o un panel densos. Las flechas son IconButton del mismo tamaño, con sus tokens icon-button.size.*."
+    },
+    {
+      "name": "siblingCount",
+      "type": "number",
+      "default": 1,
+      "part": "items",
+      "description": "Cuántas páginas se ven a cada lado de la actual en numbered, un entero de 0 en adelante. La primera y la última se ven siempre. Con 1, como mucho siete posiciones de número contando las dos elipsis."
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": false,
+      "part": "container",
+      "description": "Ocupa el ancho de su contenedor: la flecha anterior al inicio, la siguiente al final y las páginas centradas entre las dos. Sin él, la fila mide lo que su contenido."
+    }
+  ],
+  "state": [],
+  "interactions": {
+    "previous": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ],
+    "next": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "navigation",
+    "keyboard": [
+      "activate"
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "Paginación",
+        "part": "container",
+        "description": "Nombre accesible de la región de navegación. Si hay más de una paginación en la página, cada una con el suyo («Paginación de los resultados»)."
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onPageChange",
+      "type": "event",
+      "payload": "number",
+      "description": "Se emite al pulsar un número que no es la página actual o una flecha habilitada, con la página nueva. Es el aviso de cambio de bindings.page. No se emite al pulsar la página actual ni una flecha deshabilitada."
+    }
+  ],
+  "constraints": [
+    {
+      "when": {
+        "config.variant": "compact"
+      },
+      "require": {
+        "absent": "config.siblingCount"
+      },
+      "severity": "warning",
+      "message": "compact no enseña números: config.siblingCount no hace nada en ella."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Debajo de la lista o de la tabla que reparte, y con las mismas páginas que ella.",
+      "La primera y la última página siempre a la vista, y la actual marcada con aria-current.",
+      "Las dos flechas siempre: en la primera y en la última página, deshabilitadas y en su sitio.",
+      "Por debajo del punto de corte sm, compact.",
+      "Si cada página tiene su dirección, cada número es un enlace."
+    ],
+    "never": [
+      "Con una sola página: no se pinta.",
+      "En un formulario o un proceso por pasos: eso es un Stepper con los botones de continuar y volver.",
+      "En una lista que la persona recorre de seguido, como un catálogo en el teléfono: ahí va un botón que carga el siguiente bloque.",
+      "Para elegir cuántas filas se ven o para decir «1–20 de 240»: eso es de la Table o del pattern de datos.",
+      "Toda la paginación deshabilitada mientras carga: se deshabilita solo lo que no se puede pulsar."
+    ]
+  },
+  "openQuestions": [
+    "¿Dónde se usa paginar en lugar de cargar más en los listados de Coppel (catálogo, búsqueda, pedidos, movimientos del crédito)?"
+  ]
+}

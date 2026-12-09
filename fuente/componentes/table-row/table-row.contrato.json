@@ -1,0 +1,206 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.3.0",
+  "id": "table-row",
+  "name": "TableRow",
+  "version": "0.1.0",
+  "category": "containers",
+  "description": "Muestra un registro de la Table en una fila, con un dato por columna. Nunca se usa suelta: vive en el cuerpo de la Table.",
+  "partOf": "table",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "not-applicable",
+    "ios": "not-applicable"
+  },
+  "notApplicable": {
+    "android": "Es parte de la Table, que no existe en las apps: en un teléfono no caben las columnas.",
+    "ios": "Es parte de la Table, que no existe en las apps: en un teléfono no caben las columnas."
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "interactive": true,
+      "description": "La fila, con su línea debajo. No se pulsa: el cursor solo la resalta, en una tabla sin bandas y si no está seleccionada."
+    },
+    {
+      "name": "indicator",
+      "kind": "indicator",
+      "presentWhen": "state.selected",
+      "description": "Solo en la fila seleccionada: una franja de table-row.indicator-width en su borde de inicio, en table-row.indicator."
+    },
+    {
+      "name": "select-row",
+      "kind": "control",
+      "interactive": true,
+      "presentWhen": "config.selectable",
+      "description": "Solo si la Table tiene config.selectionMode multiple: es un Checkbox con la etiqueta oculta, del config.size de la Table."
+    },
+    {
+      "name": "row-header",
+      "kind": "text",
+      "presentWhen": "config.rowHeader",
+      "description": "Con config.rowHeader, la primera celda nombra la fila (th scope=\"row\"), en table-row.emphasis-font-weight: el beneficio, el tipo de garantía o el rango de compra."
+    },
+    {
+      "name": "cell",
+      "kind": "text",
+      "required": true,
+      "description": "Cada celda de datos: el dato de su columna, alineado como ella (config.align de su TableHeaderCell), en table-row.<situación>.text."
+    },
+    {
+      "name": "description",
+      "kind": "text",
+      "description": "En una celda combinada, el dato secundario debajo del principal, que va en table-row.emphasis-font-weight: un importe y su variación, un nombre y su correo."
+    },
+    {
+      "name": "icon",
+      "kind": "icon",
+      "description": "En una celda de sí o no, un ✓ (check, en table-row.included.icon) o un ✗ (close, en table-row.excluded.icon), siempre con su texto oculto a la vista («Incluido», «No incluido»): el icono solo no se anuncia ni se entiende sin color."
+    },
+    {
+      "name": "link",
+      "kind": "control",
+      "interactive": true,
+      "description": "Si el registro tiene página propia, su dato principal es un Link md. Es lo único que lleva a otra página."
+    },
+    {
+      "name": "actions",
+      "kind": "slot",
+      "interactive": true,
+      "description": "En la última columna, hasta tres acciones del registro, cada una un IconButton tertiary-neutral del config.size de la Table con su nombre accesible."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la fila para los tests (por ejemplo, orders-table-row-1042)."
+  },
+  "data": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "El identificador del registro (el folio del pedido): no se pinta y es lo que guarda bindings.selectedRows de la Table al seleccionarla."
+    }
+  ],
+  "bindings": [],
+  "config": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md"
+      ],
+      "default": "md",
+      "part": "container",
+      "tokens": [
+        "table-row.size.*"
+      ],
+      "description": "El config.size de la Table: lo pone ella, igual en todas sus filas."
+    },
+    {
+      "name": "striped",
+      "type": "boolean",
+      "default": false,
+      "part": "container",
+      "tokens": [
+        "table-row.striped.*"
+      ],
+      "description": "Es una fila de banda: la Table lo pone en una de cada dos filas con su config.striped."
+    },
+    {
+      "name": "selectable",
+      "type": "boolean",
+      "default": false,
+      "part": "select-row",
+      "description": "Lleva su casilla: la Table lo pone en todas las filas con config.selectionMode multiple."
+    },
+    {
+      "name": "rowHeader",
+      "type": "boolean",
+      "default": false,
+      "part": "row-header",
+      "description": "La primera celda es cabecera de fila: la Table lo pone en todas sus filas con su config.rowHeader."
+    }
+  ],
+  "state": [
+    {
+      "name": "selected",
+      "type": "boolean",
+      "default": false,
+      "part": "container",
+      "tokens": [
+        "table-row.selected.*",
+        "table-row.indicator.*"
+      ],
+      "description": "La fila está seleccionada; lo pone la Table desde bindings.selectedRows. Se ve con el fondo tenue, la franja y la casilla marcada, que es la que no depende del color."
+    }
+  ],
+  "interactions": {
+    "container": [
+      "hover"
+    ],
+    "select-row": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ],
+    "link": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ],
+    "actions": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "row",
+    "keyboard": [
+      "toggle",
+      "activate"
+    ],
+    "properties": [
+      {
+        "name": "selectionLabel",
+        "type": "string",
+        "part": "select-row",
+        "description": "Nombre accesible de la casilla: «Seleccionar» y el dato principal del registro («Seleccionar pedido 1042»)."
+      }
+    ]
+  },
+  "events": [],
+  "constraints": [
+    {
+      "when": {
+        "config.selectable": false
+      },
+      "require": {
+        "absent": "state.selected"
+      },
+      "severity": "warning",
+      "message": "Una fila sin casilla no se selecciona: state.selected no hace nada."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Dentro del cuerpo de una Table, siempre.",
+      "Un dato por columna, alineado como su cabecera.",
+      "La fila seleccionada, con la casilla marcada además del fondo y la franja.",
+      "Un ✓ o un ✗, con su texto para el lector de pantalla."
+    ],
+    "never": [
+      "Una fila suelta, fuera de una Table.",
+      "La fila entera pulsable si lleva casilla, enlace o acciones.",
+      "Más de tres acciones visibles."
+    ]
+  }
+}

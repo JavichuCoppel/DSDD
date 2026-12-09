@@ -1,0 +1,252 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "checkbox-group",
+  "name": "CheckboxGroup",
+  "version": "0.2.1",
+  "category": "inputs",
+  "description": "Permite marcar varias opciones de una lista, con su leyenda, su texto de ayuda y su error, y si hace falta una casilla madre que las marca todas. Cada opción es un Checkbox.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "El grupo entero: leyenda, casilla madre, opciones y textos. Se anuncia como un solo grupo."
+    },
+    {
+      "name": "legend",
+      "kind": "text",
+      "required": true,
+      "description": "La pregunta o el nombre del grupo, encima de las opciones. Con config.labelHidden no se ve, pero sigue siendo el nombre accesible del grupo."
+    },
+    {
+      "name": "parent-checkbox",
+      "kind": "slot",
+      "presentWhen": "config.selectAll",
+      "description": "Un Checkbox encima de las opciones que las marca o desmarca todas. Su estado se calcula: marcada si lo están todas, a medias si solo algunas y sin marcar si ninguna."
+    },
+    {
+      "name": "options",
+      "kind": "slot",
+      "required": true,
+      "description": "Los Checkbox del grupo, en columna o en fila según config.orientation. Con casilla madre, en columna y sangrados bajo su etiqueta."
+    },
+    {
+      "name": "helper-text",
+      "kind": "text",
+      "presentWhen": "data.helperText",
+      "description": "Texto de apoyo de todo el grupo, debajo de las opciones."
+    },
+    {
+      "name": "error-text",
+      "kind": "text",
+      "presentWhen": "state.invalid",
+      "description": "Qué falta o qué está mal, en el lugar del texto de ayuda. Es del grupo, no de cada casilla."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador del grupo para los tests (por ejemplo, filters-weekdays)."
+  },
+  "data": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "part": "legend",
+      "description": "La pregunta o el nombre del grupo («Días de entrega»), sin punto final."
+    },
+    {
+      "name": "selectAllLabel",
+      "type": "string",
+      "part": "parent-checkbox",
+      "description": "La etiqueta de la casilla madre («Todos los días»). Obligatoria con config.selectAll."
+    },
+    {
+      "name": "helperText",
+      "type": "string",
+      "part": "helper-text",
+      "description": "Texto de ayuda del grupo: amplía la leyenda cuando hace falta."
+    },
+    {
+      "name": "errorText",
+      "type": "string",
+      "part": "error-text",
+      "description": "Qué tiene que hacer la persona para corregir el error. Sustituye a helperText mientras state.invalid es true."
+    }
+  ],
+  "bindings": [
+    {
+      "name": "value",
+      "type": "list",
+      "items": "string",
+      "default": [],
+      "changeEvent": "onValueChange",
+      "part": "options",
+      "description": "Los data.value de las casillas marcadas. La persona los cambia al pulsar una casilla o la casilla madre: se emite onValueChange con la lista nueva, y quien usa el componente la guarda. Vacía, el grupo empieza sin ninguna marcada."
+    }
+  ],
+  "config": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "part": "options",
+      "tokens": [
+        "checkbox.size.*"
+      ],
+      "description": "Tamaño de todas las casillas del grupo, la madre incluida, y de sus etiquetas. Las medidas salen de los tokens checkbox.size.*."
+    },
+    {
+      "name": "orientation",
+      "type": "enum",
+      "values": [
+        "vertical",
+        "horizontal"
+      ],
+      "default": "vertical",
+      "part": "options",
+      "tokens": [
+        "checkbox-group.gap.*"
+      ],
+      "description": "Opciones en columna o en fila. En fila solo caben pocas opciones de etiqueta corta, y no lleva casilla madre."
+    },
+    {
+      "name": "labelHidden",
+      "type": "boolean",
+      "default": false,
+      "part": "legend",
+      "description": "Oculta la leyenda. data.label sigue siendo obligatoria y pasa a ser solo el nombre accesible del grupo."
+    },
+    {
+      "name": "selectAll",
+      "type": "boolean",
+      "default": false,
+      "part": "parent-checkbox",
+      "description": "Añade la casilla madre, que marca o desmarca todas las opciones. Solo en columna: las opciones se sangran bajo su etiqueta."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": false,
+      "description": "Hay que marcar al menos una opción para continuar. La comprobación la describe validation."
+    }
+  ],
+  "state": [
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "part": "options",
+      "description": "Hay un error: todas las casillas pasan a los tokens de error y data.errorText sustituye al texto de ayuda."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "No se puede cambiar ninguna opción. Debe explicarse por qué en la pantalla. Para deshabilitar una sola opción, state.disabled del Checkbox.",
+      "overrides": [
+        "interactions",
+        "events.onValueChange",
+        "state.invalid"
+      ]
+    }
+  ],
+  "interactions": {},
+  "accessibility": {
+    "role": "group",
+    "keyboard": [
+      "toggle"
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Nombre accesible del grupo cuando tiene que ser distinto de data.label."
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "description": "Pista adicional que no está en la pantalla. Si hay helperText o errorText, ya se anuncian."
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onValueChange",
+      "type": "event",
+      "payload": "list",
+      "description": "Se emite al marcar o desmarcar una casilla, o todas con la casilla madre, con la lista nueva de data.value. Es el aviso de cambio de bindings.value. No se emite con disabled."
+    }
+  ],
+  "validation": {
+    "checks": [
+      "required"
+    ],
+    "showOn": "submit",
+    "sets": "state.invalid",
+    "message": "data.errorText"
+  },
+  "constraints": [
+    {
+      "when": {
+        "state.invalid": true
+      },
+      "require": {
+        "present": "data.errorText"
+      },
+      "severity": "error",
+      "message": "Un error necesita su texto: data.errorText dice qué hacer."
+    },
+    {
+      "when": {
+        "config.required": true
+      },
+      "require": {
+        "present": "data.errorText"
+      },
+      "severity": "warning",
+      "message": "Un grupo obligatorio necesita el texto que se enseña si no se marca ninguna opción."
+    },
+    {
+      "when": {
+        "config.selectAll": true
+      },
+      "require": {
+        "present": "data.selectAllLabel"
+      },
+      "severity": "error",
+      "message": "La casilla madre necesita su etiqueta: data.selectAllLabel."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/mensajes-de-error"
+  },
+  "rules": {
+    "always": [
+      "Para marcar varias opciones de una lista, dos como mínimo.",
+      "Cada opción es un Checkbox con su data.value.",
+      "La leyenda dice qué se elige, y cada etiqueta dice una opción, sin punto final.",
+      "La casilla madre, solo en columna y con las opciones sangradas bajo su etiqueta.",
+      "config.required con su data.errorText cuando hay que marcar al menos una para continuar."
+    ],
+    "never": [
+      "Para elegir una sola opción: eso es un RadioGroup.",
+      "Un grupo con una sola opción: para eso, un Checkbox suelto.",
+      "La casilla madre en fila, o una madre dentro de otra: un solo nivel.",
+      "El error en cada casilla: es del grupo, con data.errorText.",
+      "disabled sin explicar en la pantalla por qué."
+    ]
+  }
+}

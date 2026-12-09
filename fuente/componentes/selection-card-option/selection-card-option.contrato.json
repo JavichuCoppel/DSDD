@@ -1,0 +1,182 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "selection-card-option",
+  "name": "SelectionCardOption",
+  "version": "0.2.1",
+  "category": "inputs",
+  "description": "Una tarjeta de una SelectionCard, con su icono, su título, su descripción y el indicador de elegida. Nunca se usa suelta: vive dentro de una SelectionCard, que es quien guarda la tarjeta elegida.",
+  "partOf": "selection-card",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "interactive": true,
+      "description": "La tarjeta entera, con su fondo, su borde y el radio selection-card-option.radius. Se pulsa en cualquier punto: toda ella es el área de la opción."
+    },
+    {
+      "name": "icon",
+      "kind": "icon",
+      "presentWhen": "data.icon",
+      "description": "Un icono de la librería del DSDD que ilustra la opción: a la izquierda de los textos con config.layout inline y encima con stacked. Es decorativo: la opción la dice el título."
+    },
+    {
+      "name": "title",
+      "kind": "text",
+      "required": true,
+      "description": "El nombre de la opción, en seminegrita. Es el nombre accesible de la tarjeta."
+    },
+    {
+      "name": "description",
+      "kind": "text",
+      "presentWhen": "data.description",
+      "description": "Lo que distingue esta opción de las demás, debajo del título."
+    },
+    {
+      "name": "indicator",
+      "kind": "indicator",
+      "required": true,
+      "description": "Un círculo con contorno arriba a la derecha, con un punto dentro cuando la tarjeta es la elegida. Está en todas las tarjetas, elegidas o no: dice sin color que se elige una y cuál. Lo dibuja el componente: no es un icono de la librería."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la tarjeta para los tests (por ejemplo, credit-monthly-income-under-10k)."
+  },
+  "data": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "El valor que identifica la tarjeta dentro de su grupo («under-10k»). No se pinta: es lo que recibe onValueChange de la SelectionCard y lo que guarda su bindings.value."
+    },
+    {
+      "name": "icon",
+      "type": "icon",
+      "part": "icon",
+      "description": "Icono de la librería del DSDD que ilustra la opción. Si una tarjeta del grupo lo lleva, lo llevan todas."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "part": "title",
+      "description": "El nombre de la opción, sin punto final («Menos de $10,000»)."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "part": "description",
+      "description": "Lo que distingue esta opción de las demás («Línea de crédito personal sin destino específico»). Si una tarjeta del grupo la lleva, la llevan todas."
+    }
+  ],
+  "bindings": [],
+  "config": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md"
+      ],
+      "default": "md",
+      "part": "container",
+      "tokens": [
+        "selection-card-option.size.*"
+      ],
+      "description": "Relleno, icono, indicador y textos de la tarjeta. Lo fija la SelectionCard con su config.size: todas las tarjetas de un grupo miden lo mismo."
+    },
+    {
+      "name": "layout",
+      "type": "enum",
+      "values": [
+        "inline",
+        "stacked"
+      ],
+      "default": "inline",
+      "part": "container",
+      "description": "Icono a la izquierda de los textos (inline) o encima, con todo centrado (stacked). Lo fija la SelectionCard con su config.layout."
+    }
+  ],
+  "state": [
+    {
+      "name": "selected",
+      "type": "boolean",
+      "default": false,
+      "part": "container",
+      "tokens": [
+        "selection-card-option.selected.*"
+      ],
+      "description": "Si es la tarjeta elegida: su data.value es el bindings.value de la SelectionCard. Lo pone el grupo: no se cambia tarjeta por tarjeta. Se ve en tres señales a la vez: el punto del indicador, el borde más grueso en border.selected y el fondo surface.selected."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "part": "container",
+      "description": "El borde y el indicador pasan a los tokens de error. Lo pone la SelectionCard con su state.invalid: el texto de error es del grupo."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Esta tarjeta no se puede elegir y el foco la salta. Debe explicarse por qué en la pantalla.",
+      "overrides": [
+        "interactions",
+        "state.invalid"
+      ]
+    }
+  ],
+  "interactions": {
+    "container": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "radio",
+    "keyboard": [
+      "select"
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Nombre accesible cuando tiene que ser distinto de data.label."
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "description": "Pista adicional que no está en la pantalla. Si hay description, ya se anuncia."
+      }
+    ]
+  },
+  "events": [],
+  "constraints": [],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Dentro de una SelectionCard, siempre: el grupo guarda la tarjeta elegida y avisa del cambio.",
+      "El título dice la opción, sin punto final, y la descripción, lo que la distingue de las demás.",
+      "Toda la tarjeta se pulsa, no solo el indicador.",
+      "El indicador en todas las tarjetas, elegidas o no."
+    ],
+    "never": [
+      "Una tarjeta suelta, fuera de una SelectionCard.",
+      "Botones, enlaces o controles dentro de la tarjeta.",
+      "Su propio texto de error: el error es del grupo.",
+      "El título en otro peso al elegirla: la elegida se distingue por el indicador, el borde y el fondo, y el texto no se mueve.",
+      "disabled sin explicar en la pantalla por qué."
+    ]
+  }
+}

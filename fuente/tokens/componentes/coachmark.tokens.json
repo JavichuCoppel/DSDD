@@ -1,0 +1,132 @@
+{
+  "$description": "Tokens del componente Coachmark (propuesta de /dsdd, 15/11/2026). Regla: componente → semántico → primitivo. El fondo y el borde salen de surface.raised y field.border.strong; los botones de navegar reflejan action.primary y action.neutral; el cerrar refleja icon-button tertiary-neutral. Se propone size.coachmark.max-width a 320 px (requiere space.320); mientras tanto se usa size.message.min-width (288 px).",
+  "coachmark": {
+    "bg": {
+      "default": {
+        "$type": "color",
+        "$value": "{surface.raised}",
+        "$description": "Fondo de la tarjeta. Da 1,28:1 contra surface.background.default en Coppel Light y en Coppel Dark: la separa de la página el borde coachmark.border.default."
+      }
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": "{field.border.strong}",
+        "$description": "Borde de la tarjeta: sin velo, es lo único que la separa de la página. Contra surface.background.default da 4,15:1 en Coppel Light y 5,18:1 en Coppel Dark, por encima del 3:1 de WCAG 2.2 para componentes (border.default daba 2,62:1 en Light). El mismo criterio que la Card outline."
+      }
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.1}",
+      "$description": "Grosor del borde de la tarjeta."
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{elevation.mid}",
+      "$description": "Sombra de la tarjeta. Popover-level: más visible que un dropdown, menos que un modal."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.lg}",
+      "$description": "Radio de la tarjeta."
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{spacing.16}",
+      "$description": "Relleno interior de la tarjeta."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{spacing.12}",
+      "$description": "Espacio entre la cabecera, la descripción y las acciones."
+    },
+    "header-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.8}",
+      "$description": "Espacio entre el contador, el título y el cerrar dentro de la cabecera."
+    },
+    "actions-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.12}",
+      "$description": "Espacio entre anterior y siguiente."
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": "{size.message.min-width}",
+      "$description": "Ancho máximo de la tarjeta. Reutiliza size.message.min-width (288 px) a la espera de que se apruebe size.coachmark.max-width a 320 px."
+    },
+    "layer": {
+      "$type": "number",
+      "$value": "{layer.popover}",
+      "$description": "Capa del coachmark. Por encima de los dropdowns, por debajo de los modales."
+    },
+    "arrow-size": {
+      "$type": "dimension",
+      "$value": "{spacing.8}",
+      "$description": "Alto de la flecha; su base mide el doble. El mismo que tooltip.arrow-size."
+    },
+    "arrow": {
+      "fill": {
+        "$type": "color",
+        "$value": "{surface.raised}",
+        "$description": "Relleno del triángulo de la flecha. Debe coincidir con coachmark.bg.default."
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{field.border.strong}",
+        "$description": "Color del borde visible de la flecha (los dos lados que salen de la tarjeta). Debe coincidir con coachmark.border.default."
+      }
+    },
+    "counter": {
+      "text": {
+        "$type": "color",
+        "$value": "{text.body.secondary}",
+        "$description": "Color del contador de pasos «2 de 5». Secundario para no competir con el título."
+      },
+      "typography": {
+        "$type": "typography",
+        "$value": "{typography.body.sm}",
+        "$description": "Tipografía del contador."
+      }
+    },
+    "title": {
+      "text": {
+        "$type": "color",
+        "$value": "{text.heading.default}",
+        "$description": "Color del título del paso."
+      },
+      "typography": {
+        "$type": "typography",
+        "$value": "{typography.subheader.2}",
+        "$description": "Tipografía del título. subheader.2 (semibold, 18 px en escritorio y 16 en móvil) equilibra jerarquía y compacidad en una tarjeta de 288 px."
+      }
+    },
+    "description": {
+      "text": {
+        "$type": "color",
+        "$value": "{text.body.default}",
+        "$description": "Color del texto de apoyo."
+      },
+      "typography": {
+        "$type": "typography",
+        "$value": "{typography.body.md}",
+        "$description": "Tipografía del texto de apoyo."
+      }
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.base}",
+      "$description": "Duración de la animación de entrada y salida."
+    },
+    "transition-easing-enter": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.enter}",
+      "$description": "Curva de aceleración al entrar."
+    },
+    "transition-easing-exit": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.exit}",
+      "$description": "Curva de aceleración al salir."
+    }
+  }
+}

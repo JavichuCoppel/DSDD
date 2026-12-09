@@ -1,0 +1,230 @@
+{
+  "pagination-item": {
+    "$description": "Tokens del PaginationItem: cada número del Pagination, la página actual (selected) o las demás (unselected), y su tamaño. Las flechas son IconButton tertiary-neutral y llevan los suyos (icon-button.*). Regla: componente → semántico → primitivo. Propuesta de /dsdd (18/11/2026).",
+    "unselected": {
+      "$description": "Un número que no es la página que se ve: sin fondo, con el sombreado de acción de apoyo al pasar o pulsar, como un IconButton tertiary-neutral, y el número en el texto de cuerpo.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.tertiary.bg.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{surface.states.hover-subtle}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{surface.states.active-subtle}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.tertiary.bg.disabled}"
+        },
+        "$description": "Fondo de la píldora: transparente en reposo y deshabilitado; el sombreado de cursor y de pulsado."
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{text.body.default}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{text.body.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.neutral.text.disabled}"
+        },
+        "$description": "Color del número."
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.hover}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.active}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.disabled}"
+        },
+        "$description": "Borde de la píldora: transparente en los cuatro estados, para que todos midan lo mismo."
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Anillo de foco de teclado, alrededor de la píldora."
+      }
+    },
+    "selected": {
+      "$description": "La página que se ve: la píldora rellena del azul de acción, que da 3:1 o más contra las tres superficies en Coppel Light y en Coppel Dark en sus tres estados (WCAG 1.4.11), y el número en el texto inverso encima. Los mismos roles que el destino elegido del BottomNavItem.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.secondary.border.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.secondary.border.hover}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.secondary.border.active}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.bg.disabled}"
+        },
+        "$description": "Fondo de la píldora. En Coppel Light oscurece con el cursor y al pulsar; en Coppel Dark, aclara. Deshabilitada, el gris de un relleno deshabilitado."
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.inverse}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{text.body.inverse}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{text.body.inverse}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.text.disabled}"
+        },
+        "$description": "Color del número sobre el relleno: 4,5:1 o más en los tres estados y en los dos temas."
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.secondary.border.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.secondary.border.hover}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.secondary.border.active}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.border.disabled}"
+        },
+        "$description": "Borde de la píldora, del color de su relleno."
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Anillo de foco de teclado, alrededor de la píldora."
+      }
+    },
+    "size": {
+      "$description": "Medidas por tamaño (el config.size del Pagination). El área que se pulsa la escribe el documento de web.",
+      "sm": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.sm}",
+          "$description": "Alto de la píldora: el mismo que el IconButton sm de las flechas."
+        },
+        "min-width": {
+          "$type": "dimension",
+          "$value": "{size.control.sm}",
+          "$description": "Ancho mínimo: igual al alto, para que un número de una o dos cifras sea un círculo."
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.8}",
+          "$description": "Relleno a cada lado: la píldora crece con un número de tres o cuatro cifras."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.label.sm}",
+          "$description": "Tamaño del número."
+        }
+      },
+      "md": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.md}",
+          "$description": "Alto de la píldora: el mismo que el IconButton md de las flechas."
+        },
+        "min-width": {
+          "$type": "dimension",
+          "$value": "{size.control.md}",
+          "$description": "Ancho mínimo: igual al alto."
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.8}",
+          "$description": "Relleno a cada lado."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.label.md}",
+          "$description": "Tamaño del número."
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.full}",
+      "$description": "Radio: un círculo, o una píldora con un número largo."
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.1}",
+      "$description": "Grosor del borde."
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.label}"
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.body}",
+      "$description": "Peso del número de una página que no es la actual."
+    },
+    "selected-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}",
+      "$description": "Peso del número de la página actual: la señal que no depende del color, junto con el relleno."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.label}"
+    },
+    "focus-ring": {
+      "$description": "Anillo de foco de teclado.",
+      "width": {
+        "$type": "dimension",
+        "$value": "{focus.width}"
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{focus.offset}"
+      }
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.fast}",
+      "$description": "Lo que tarda el cambio de color entre estados."
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.default}"
+    }
+  }
+}

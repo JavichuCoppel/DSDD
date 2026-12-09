@@ -1,0 +1,189 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "stepper-step",
+  "name": "StepperStep",
+  "version": "0.3.1",
+  "category": "status",
+  "description": "Un paso de un Stepper: su indicador, su etiqueta y el conector hasta el siguiente. Nunca se usa suelto: vive dentro de un Stepper, que le dice si está completado, es el actual o está pendiente.",
+  "partOf": "stepper",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "El paso entero, un elemento de la lista del Stepper: indicador y conector en una línea, y la etiqueta debajo (en fila) o a la derecha (en columna)."
+    },
+    {
+      "name": "indicator",
+      "kind": "indicator",
+      "required": true,
+      "description": "El círculo del paso. Relleno si el paso está completado o es el actual; con contorno si está pendiente. Lleva dentro el número, el icono o la marca."
+    },
+    {
+      "name": "number",
+      "kind": "text",
+      "description": "La posición del paso, desde 1, dentro del indicador del paso actual y de los pendientes. Sin data.icon."
+    },
+    {
+      "name": "icon",
+      "kind": "icon",
+      "presentWhen": "data.icon",
+      "description": "Un icono de la librería en lugar del número, en el paso actual y en los pendientes. Si un paso lo lleva, lo llevan todos."
+    },
+    {
+      "name": "checkmark",
+      "kind": "icon",
+      "presentWhen": "state.status",
+      "description": "El icono check de la librería, dentro del indicador de un paso completado, en lugar del número o del icono. Con él, completado no depende del color."
+    },
+    {
+      "name": "label",
+      "kind": "text",
+      "required": true,
+      "description": "El nombre del paso, de una a tres palabras. En el paso actual, en seminegrita."
+    },
+    {
+      "name": "description",
+      "kind": "text",
+      "presentWhen": "data.description",
+      "description": "Una línea de apoyo debajo de la etiqueta: qué se hace en el paso, si es opcional o cuándo se completó."
+    },
+    {
+      "name": "connector",
+      "kind": "indicator",
+      "description": "La línea que une el indicador con el del paso siguiente. Rellena si este paso está completado; en el actual con avance, rellena hasta su punto y el resto, por recorrer. El último paso no la lleva."
+    },
+    {
+      "name": "progress",
+      "kind": "indicator",
+      "presentWhen": "state.progress",
+      "description": "El tramo recorrido del conector del paso actual, desde su indicador hasta el porcentaje de state.progress, con un punto al final que marca dónde va la tarea del paso."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador del paso para los tests (por ejemplo, checkout-steps-payment)."
+  },
+  "data": [
+    {
+      "name": "icon",
+      "type": "icon",
+      "part": "icon",
+      "description": "Icono de la librería del DSDD que sustituye al número en el paso actual y en los pendientes («truck» para la entrega). Decorativo: el nombre del paso lo dice la etiqueta."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "part": "label",
+      "maxWords": 3,
+      "description": "El nombre del paso, de una a tres palabras, con mayúscula inicial y sin punto final («Datos de entrega»)."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "part": "description",
+      "description": "Texto de apoyo del paso, en una línea y sin punto final («Opcional», «Llega el jueves»)."
+    }
+  ],
+  "bindings": [],
+  "config": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md"
+      ],
+      "default": "md",
+      "part": "indicator",
+      "tokens": [
+        "stepper-step.size.*"
+      ],
+      "description": "Tamaño del indicador y del texto. Lo fija el Stepper con su config.size: todos los pasos miden lo mismo."
+    }
+  ],
+  "state": [
+    {
+      "name": "status",
+      "type": "enum",
+      "values": [
+        "complete",
+        "current",
+        "pending"
+      ],
+      "default": "pending",
+      "part": "indicator",
+      "tokenGroups": {
+        "complete": "stepper-step.complete",
+        "current": "stepper-step.current",
+        "pending": "stepper-step.pending"
+      },
+      "description": "Si el paso está completado, es el actual o está pendiente. Lo pone el Stepper a partir de su state.currentStep: no se cambia paso por paso."
+    },
+    {
+      "name": "progress",
+      "type": "number",
+      "part": "progress",
+      "tokens": [
+        "stepper-step.current.progress",
+        "stepper-step.current.progress-dot",
+        "stepper-step.size.sm.progress-dot",
+        "stepper-step.size.md.progress-dot"
+      ],
+      "description": "Avance dentro del paso, en porcentaje de 1 a 99: rellena esa parte del conector y la termina en un punto. Solo en el paso actual que no es el último. Lo pone el Stepper desde su state.stepProgress."
+    }
+  ],
+  "interactions": {},
+  "accessibility": {
+    "role": "listitem",
+    "keyboard": [],
+    "properties": []
+  },
+  "events": [],
+  "constraints": [
+    {
+      "when": {
+        "state.status": "complete"
+      },
+      "require": {
+        "absent": "state.progress"
+      },
+      "severity": "error",
+      "message": "Un paso completado no lleva avance: su conector va entero relleno."
+    },
+    {
+      "when": {
+        "state.status": "pending"
+      },
+      "require": {
+        "absent": "state.progress"
+      },
+      "severity": "error",
+      "message": "Un paso pendiente no lleva avance: su tarea aún no ha empezado."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Dentro de un Stepper, siempre: el Stepper sabe cuál es el paso actual.",
+      "La etiqueta nombra el paso en una a tres palabras, sin punto final.",
+      "El estado se dice con palabras para el lector de pantalla: «completado», «paso actual» o «pendiente», y el avance con su porcentaje («en curso, 50%»)."
+    ],
+    "never": [
+      "Un paso suelto, fuera de un Stepper.",
+      "Un estado de error o de éxito en el paso: el error va en la página y el éxito es «completado».",
+      "Iconos en unos pasos y números en otros.",
+      "Avance en un paso completado, en uno pendiente o en el último."
+    ]
+  }
+}

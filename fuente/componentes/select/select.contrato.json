@@ -1,0 +1,264 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "select",
+  "name": "Select",
+  "version": "0.3.0",
+  "category": "inputs",
+  "description": "Campo para elegir una opción de una lista cerrada, con su etiqueta encima, la opción elegida en la caja, su texto de ayuda y su error. La lista se abre debajo de la caja.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "label",
+      "kind": "text",
+      "required": true,
+      "description": "El nombre del dato, encima de la caja y siempre visible. Es el nombre accesible del campo."
+    },
+    {
+      "name": "required-indicator",
+      "kind": "indicator",
+      "presentWhen": "config.required",
+      "description": "El asterisco detrás de la etiqueta. No es la única señal: el campo se anuncia como obligatorio."
+    },
+    {
+      "name": "box",
+      "kind": "control",
+      "required": true,
+      "interactive": true,
+      "description": "El rectángulo con borde que enseña la opción elegida. Se pulsa en cualquier punto y abre o cierra la lista."
+    },
+    {
+      "name": "value",
+      "kind": "text",
+      "required": true,
+      "description": "La etiqueta de la opción elegida (bindings.value), o el placeholder si no hay ninguna."
+    },
+    {
+      "name": "expand-icon",
+      "kind": "icon",
+      "required": true,
+      "description": "El icono chevron-down de la librería, al final de la caja. Gira 180° mientras la lista está abierta. Es decorativo: el estado abierto se anuncia."
+    },
+    {
+      "name": "helper-text",
+      "kind": "text",
+      "presentWhen": "data.helperText",
+      "description": "Texto de apoyo debajo de la caja: para qué se pide el dato o qué pasa al elegir."
+    },
+    {
+      "name": "error-text",
+      "kind": "text",
+      "presentWhen": "state.invalid",
+      "description": "Qué falta, con el icono de error delante, en el lugar del texto de ayuda."
+    },
+    {
+      "name": "list",
+      "kind": "container",
+      "presentWhen": "bindings.open",
+      "description": "Las opciones (SelectOption) en una capa debajo de la caja, con su sombra y su borde. Enseña hasta seis y desplaza el resto."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, checkout-delivery-state)."
+  },
+  "data": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "part": "label",
+      "maxWords": 3,
+      "description": "El nombre del dato, corto (hasta tres palabras), con mayúscula inicial y tildes, sin punto final, signos de exclamación o interrogación ni emojis («Estado de entrega»)."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "part": "value",
+      "description": "Lo que se ve sin opción elegida («Elige un estado»). Nunca sustituye a la etiqueta ni a la ayuda, y no es una opción de la lista."
+    },
+    {
+      "name": "helperText",
+      "type": "string",
+      "part": "helper-text",
+      "description": "Texto de ayuda: para qué se pide el dato o qué pasa al elegir."
+    },
+    {
+      "name": "errorText",
+      "type": "string",
+      "part": "error-text",
+      "description": "Qué tiene que hacer la persona para corregir el error («Elige un estado»). Sustituye a helperText mientras state.invalid es true."
+    }
+  ],
+  "bindings": [
+    {
+      "name": "value",
+      "type": "string",
+      "default": "",
+      "changeEvent": "onValueChange",
+      "part": "value",
+      "description": "El data.value de la opción elegida, o «» sin ninguna. La persona lo cambia al elegir una opción: se emite onValueChange con el valor nuevo, y quien usa el componente lo guarda."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": false,
+      "changeEvent": "onOpenChange",
+      "part": "list",
+      "description": "Si la lista está abierta. La persona la abre al pulsar la caja o con el teclado, y la cierra al elegir, al pulsar fuera o con Escape: se emite onOpenChange."
+    }
+  ],
+  "config": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "part": "box",
+      "tokens": [
+        "select.size.*"
+      ],
+      "description": "Alto de la caja y tamaño del texto, de los tokens select.size.*: sm para tablas y filtros densos en web, md por defecto en web y lg en las apps. Las opciones de la lista toman el mismo."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": false,
+      "part": "required-indicator",
+      "description": "Hay que elegir una opción para continuar. Pinta el asterisco y anuncia el campo como obligatorio; la comprobación la describe validation."
+    }
+  ],
+  "state": [
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "part": "box",
+      "description": "Hay un error: la caja pasa al borde de error y data.errorText sustituye al texto de ayuda."
+    },
+    {
+      "name": "readOnly",
+      "type": "boolean",
+      "default": false,
+      "part": "box",
+      "description": "Se ve la opción elegida y recibe el foco, pero la lista no se abre.",
+      "overrides": [
+        "events.onValueChange",
+        "events.onOpenChange",
+        "state.invalid"
+      ]
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "No se puede usar ni enfocar. Debe explicarse por qué en la pantalla.",
+      "overrides": [
+        "interactions",
+        "events.onValueChange",
+        "events.onOpenChange",
+        "state.invalid",
+        "state.readOnly"
+      ]
+    }
+  ],
+  "interactions": {
+    "box": [
+      "hover",
+      "press",
+      "focus"
+    ]
+  },
+  "accessibility": {
+    "role": "combobox",
+    "keyboard": [
+      "activate",
+      "navigate",
+      "select",
+      "dismiss"
+    ],
+    "properties": [
+      {
+        "name": "hint",
+        "type": "string",
+        "description": "Pista adicional que no está en la pantalla. Si hay helperText o errorText, ya se anuncian."
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onValueChange",
+      "type": "event",
+      "payload": "string",
+      "description": "Se emite al elegir una opción distinta de la elegida, con su data.value. Es el aviso de cambio de bindings.value. No se emite con disabled ni con readOnly."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "event",
+      "payload": "boolean",
+      "description": "Se emite al abrir o cerrar la lista, con true o false. Es el aviso de cambio de bindings.open."
+    }
+  ],
+  "validation": {
+    "checks": [
+      "required"
+    ],
+    "showOn": "blur",
+    "sets": "state.invalid",
+    "message": "data.errorText"
+  },
+  "constraints": [
+    {
+      "when": {
+        "state.invalid": true
+      },
+      "require": {
+        "present": "data.errorText"
+      },
+      "severity": "error",
+      "message": "Un error necesita su texto: data.errorText dice qué hacer."
+    },
+    {
+      "when": {
+        "config.required": true
+      },
+      "require": {
+        "present": "data.errorText"
+      },
+      "severity": "warning",
+      "message": "Un campo obligatorio necesita el texto que se enseña si se deja sin elegir."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/mensajes-de-error"
+  },
+  "rules": {
+    "always": [
+      "La etiqueta encima de la caja, siempre visible: corta, con mayúscula inicial y sin punto final.",
+      "Opciones cortas, que se distinguen por su primera palabra, en un orden que se entienda: alfabético, por frecuencia o el natural del dato.",
+      "Entre 5 y 15 opciones. Con menos, se ven todas en un RadioGroup; con muchas más, la persona busca: eso es un SearchField.",
+      "El error se enseña al salir del campo y dice cómo corregirlo, en data.errorText.",
+      "El mismo config.size que el resto de campos del formulario; en las apps, lg."
+    ],
+    "never": [
+      "Elegir varias opciones: eso es un CheckboxGroup.",
+      "Escribir un valor que no está en la lista: eso es un TextField.",
+      "Una fecha, ni con tres Select para el día, el mes y el año: eso es un DatePicker, o un TextField si es lejana, como la de nacimiento.",
+      "Una cantidad, como las piezas de un producto: eso es un NumberField.",
+      "Las opciones de un filtro de resultados, si son pocas y cortas, como los colores: son Tags que se marcan a la vista.",
+      "Una acción en la lista, como «Eliminar» o «Compartir»: el Select elige un dato, no ejecuta nada.",
+      "El placeholder como opción ni como etiqueta.",
+      "El color como única señal del error: data.errorText lo dice con palabras y lleva su icono.",
+      "disabled para enseñar un dato que no se puede cambiar: eso es readOnly."
+    ]
+  }
+}

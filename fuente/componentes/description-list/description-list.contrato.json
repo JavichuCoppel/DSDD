@@ -1,0 +1,139 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.3.0",
+  "id": "description-list",
+  "name": "DescriptionList",
+  "version": "0.1.0",
+  "category": "containers",
+  "description": "Presenta los datos de una sola cosa en pares de término y valor, uno por fila: las especificaciones de un producto, el detalle de un pedido, los datos de Mi cuenta o el resumen de una compra.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "La lista, sin fondo ni borde propios: ocupa el ancho de su contenedor y toma la superficie que tenga debajo."
+    },
+    {
+      "name": "title",
+      "kind": "text",
+      "presentWhen": "data.title",
+      "description": "El título visible de la lista, encima de las filas, en description-list.title.*. Le da nombre a la lista para las tecnologías de apoyo."
+    },
+    {
+      "name": "items",
+      "kind": "slot",
+      "required": true,
+      "description": "Las filas: cada una es un DescriptionListItem, con su término, su valor y, si hace falta, una acción."
+    },
+    {
+      "name": "separator",
+      "kind": "indicator",
+      "presentWhen": "config.divider",
+      "description": "Es un Divider del DSDD subtle, horizontal y sin sangría (config.inset none), entre dos filas: debajo de cada una salvo la última."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests."
+  },
+  "data": [
+    {
+      "name": "title",
+      "type": "string",
+      "part": "title",
+      "maxWords": 5,
+      "description": "Título de la lista («Especificaciones», «Datos de entrega»). Sin él, la lista no lleva título y la nombra el encabezado de la sección en que va."
+    }
+  ],
+  "bindings": [],
+  "config": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md"
+      ],
+      "default": "md",
+      "part": "items",
+      "tokens": [
+        "description-list-item.size.*"
+      ],
+      "description": "Relleno de las filas: sm, compacta, para un resumen de compra o de crédito; md, para especificaciones, pedidos y Mi cuenta. El texto no cambia. Lo reciben todas sus filas."
+    },
+    {
+      "name": "orientation",
+      "type": "enum",
+      "values": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal",
+      "part": "items",
+      "description": "horizontal: el término y el valor en dos columnas iguales, uno al lado del otro. vertical: el término encima del valor, para valores largos como una dirección de entrega. Lo reciben todas sus filas."
+    },
+    {
+      "name": "valueAlign",
+      "type": "enum",
+      "values": [
+        "start",
+        "end"
+      ],
+      "default": "start",
+      "part": "items",
+      "description": "Solo en horizontal: start, el valor al principio de su columna; end, al final, para las cifras de un resumen (subtotal, envío, total), que así se comparan en vertical."
+    },
+    {
+      "name": "divider",
+      "type": "boolean",
+      "default": true,
+      "part": "separator",
+      "description": "Pone un Divider subtle entre dos filas. Sin él, las filas solo se separan por su relleno, como en un resumen corto."
+    }
+  ],
+  "state": [],
+  "interactions": {},
+  "accessibility": {
+    "role": "list",
+    "keyboard": [],
+    "properties": []
+  },
+  "events": [],
+  "constraints": [
+    {
+      "when": {
+        "config.orientation": "vertical"
+      },
+      "require": {
+        "absent": "config.valueAlign"
+      },
+      "severity": "warning",
+      "message": "En vertical el valor va debajo del término, alineado al principio: config.valueAlign no hace nada."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Usarla para los datos de una sola cosa (un producto, un pedido, una cuenta, una compra), un par de término y valor por fila.",
+      "Escribir el término en pocas palabras, con mayúscula solo en la inicial y sin dos puntos detrás: el diseño ya separa el término del valor.",
+      "Escribir el importe con un Price y la fecha con el formato de la tabla de formatos de Escritura, igual que en el resto del DSDD.",
+      "Agrupar una lista larga en varias DescriptionList, cada una con su título («Dimensiones», «Garantía»), en lugar de paginarla.",
+      "Usar config.orientation vertical cuando el valor pasa de una línea, como una dirección, y config.valueAlign end para las cifras de un resumen."
+    ],
+    "never": [
+      "No usarla para comparar varios registros o planes entre sí: eso es una Table.",
+      "No usarla para un menú o una lista que se recorre y se pulsa fila a fila: eso es una lista de ListItem.",
+      "No usarla para un resumen de métricas o una visión general: eso son Card.",
+      "No cortar un valor con puntos suspensivos ni esconderlo tras «Ver más»: el valor crece hacia abajo, o la lista pasa a vertical.",
+      "No resaltar una fila solo con el color: la fila destacada va en negrita (config.emphasized de su fila)."
+    ]
+  }
+}

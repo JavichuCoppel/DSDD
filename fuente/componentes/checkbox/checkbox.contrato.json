@@ -1,0 +1,239 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "checkbox",
+  "name": "Checkbox",
+  "version": "0.3.2",
+  "category": "inputs",
+  "description": "Permite marcar o desmarcar una opción independiente de las demás, con su etiqueta, su texto de ayuda y su error.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "interactive": true,
+      "description": "La fila entera: casilla y etiqueta. Se pulsa en cualquier punto, no solo en la casilla."
+    },
+    {
+      "name": "box",
+      "kind": "control",
+      "required": true,
+      "description": "La caja con contorno, relleno y radio por token. Cambia con bindings.checked, state.invalid y state.disabled."
+    },
+    {
+      "name": "checkmark",
+      "kind": "indicator",
+      "presentWhen": "bindings.checked",
+      "description": "El ✓ dentro de la casilla. La dibuja el componente con trazo: no es un icono de la librería."
+    },
+    {
+      "name": "indeterminate-mark",
+      "kind": "indicator",
+      "presentWhen": "state.indeterminate",
+      "description": "El – que sustituye al ✓ cuando la casilla está a medias. También la dibuja el componente."
+    },
+    {
+      "name": "label",
+      "kind": "text",
+      "required": true,
+      "description": "El texto de la opción, a la derecha de la casilla. Con config.labelHidden no se ve, pero sigue siendo el nombre accesible."
+    },
+    {
+      "name": "helper-text",
+      "kind": "text",
+      "presentWhen": "data.helperText",
+      "description": "Texto de apoyo debajo de la etiqueta, alineado con ella."
+    },
+    {
+      "name": "error-text",
+      "kind": "text",
+      "presentWhen": "state.invalid",
+      "description": "Qué falta o qué está mal, en el lugar del texto de ayuda."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, checkout-terms)."
+  },
+  "data": [
+    {
+      "name": "value",
+      "type": "string",
+      "description": "El valor que identifica la casilla dentro de un CheckboxGroup («mon»). No se pinta: es lo que el grupo guarda en su bindings.value cuando la casilla está marcada. Suelta, no hace falta."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "part": "label",
+      "description": "Texto de la opción, en positivo y sin punto final («Acepto los términos y condiciones»)."
+    },
+    {
+      "name": "helperText",
+      "type": "string",
+      "part": "helper-text",
+      "description": "Texto de ayuda: amplía la etiqueta cuando hace falta."
+    },
+    {
+      "name": "errorText",
+      "type": "string",
+      "part": "error-text",
+      "description": "Qué tiene que hacer la persona para corregir el error. Sustituye a helperText mientras state.invalid es true."
+    }
+  ],
+  "bindings": [
+    {
+      "name": "checked",
+      "type": "boolean",
+      "default": false,
+      "changeEvent": "onCheckedChange",
+      "part": "box",
+      "description": "Si la opción está marcada. La persona la cambia al pulsar la fila: se emite onCheckedChange con el valor nuevo, y quien usa el componente lo guarda."
+    }
+  ],
+  "config": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "part": "box",
+      "tokens": [
+        "checkbox.size.*"
+      ],
+      "description": "Tamaño de la casilla y de la etiqueta. Las medidas salen de los tokens checkbox.size.*."
+    },
+    {
+      "name": "labelHidden",
+      "type": "boolean",
+      "default": false,
+      "part": "label",
+      "description": "Oculta la etiqueta. data.label sigue siendo obligatoria y pasa a ser solo el nombre accesible."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": false,
+      "description": "Hay que marcarla para continuar, como aceptar unos términos. La comprobación la describe validation."
+    }
+  ],
+  "state": [
+    {
+      "name": "indeterminate",
+      "type": "boolean",
+      "default": false,
+      "part": "box",
+      "description": "A medias: pinta marca-parcial en vez de marca. Lo declara quien usa el componente, normalmente una casilla que agrupa otras cuando solo parte de ellas están marcadas."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "part": "box",
+      "description": "Hay un error: la casilla pasa a los tokens de error y data.errorText sustituye al texto de ayuda."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "No se puede cambiar. Debe explicarse por qué en la pantalla.",
+      "overrides": [
+        "interactions",
+        "events.onCheckedChange",
+        "state.invalid"
+      ]
+    }
+  ],
+  "interactions": {
+    "container": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "checkbox",
+    "keyboard": [
+      "toggle"
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Nombre accesible cuando tiene que ser distinto de data.label."
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "description": "Pista adicional que no está en la pantalla. Si hay helperText o errorText, ya se anuncian."
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onCheckedChange",
+      "type": "event",
+      "payload": "boolean",
+      "description": "Se emite al pulsar la fila, con el valor nuevo de checked. Es el aviso de cambio de bindings.checked. No se emite con disabled."
+    }
+  ],
+  "validation": {
+    "checks": [
+      "required"
+    ],
+    "showOn": "submit",
+    "sets": "state.invalid",
+    "message": "data.errorText"
+  },
+  "constraints": [
+    {
+      "when": {
+        "state.invalid": true
+      },
+      "require": {
+        "present": "data.errorText"
+      },
+      "severity": "error",
+      "message": "Un error necesita su texto: data.errorText dice qué hacer."
+    },
+    {
+      "when": {
+        "config.required": true
+      },
+      "require": {
+        "present": "data.errorText"
+      },
+      "severity": "warning",
+      "message": "Una casilla obligatoria necesita el texto que se enseña si no se marca."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/mensajes-de-error"
+  },
+  "rules": {
+    "always": [
+      "Una casilla por opción independiente: marcar una no cambia las demás.",
+      "La etiqueta dice la opción en positivo y sin punto final.",
+      "Toda la fila se pulsa, no solo la casilla.",
+      "state.indeterminate solo en la casilla que agrupa otras, cuando solo parte de ellas están marcadas.",
+      "config.required con su data.errorText cuando hay que marcarla para continuar."
+    ],
+    "never": [
+      "Para elegir una sola opción entre varias: eso es un radio.",
+      "Para activar algo que surte efecto al momento: eso es un interruptor.",
+      "Una etiqueta en negativo («No quiero recibir correos»).",
+      "El color como única señal del error: data.errorText lo dice con palabras.",
+      "disabled sin explicar en la pantalla por qué."
+    ]
+  }
+}

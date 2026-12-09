@@ -1,0 +1,124 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.3.0",
+  "id": "pagination-item",
+  "name": "PaginationItem",
+  "version": "0.1.0",
+  "category": "navigation",
+  "description": "Lleva a una página concreta desde el Pagination, con su número. Nunca se usa suelto: vive dentro del Pagination, que es quien guarda la página que se ve.",
+  "partOf": "pagination",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "not-applicable",
+    "ios": "not-applicable"
+  },
+  "notApplicable": {
+    "android": "Es parte del Pagination, que no existe en las apps: allí una lista larga se desplaza sin paginar.",
+    "ios": "Es parte del Pagination, que no existe en las apps: allí una lista larga se desplaza sin paginar."
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "interactive": true,
+      "description": "La píldora del número: tan alta como el config.size, con un ancho mínimo igual a su alto, que crece con un número de tres o cuatro cifras. Rellena del color de acción en la página actual; en las demás, transparente salvo con el cursor encima o al pulsar."
+    },
+    {
+      "name": "number",
+      "kind": "text",
+      "required": true,
+      "description": "El número de la página, centrado. En la página actual, en seminegrita y en el color inverso sobre el relleno."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador del número para los tests (por ejemplo, search-results-page-3)."
+  },
+  "data": [
+    {
+      "name": "page",
+      "type": "number",
+      "required": true,
+      "part": "number",
+      "description": "El número de la página a la que lleva, un entero de 1 en adelante. Se pinta tal cual, sin separador de miles, y es lo que recibe onPageChange del Pagination al pulsarlo."
+    }
+  ],
+  "bindings": [],
+  "config": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md"
+      ],
+      "default": "md",
+      "part": "container",
+      "tokens": [
+        "pagination-item.size.*"
+      ],
+      "description": "El config.size del Pagination: lo pone él, igual en todos sus números."
+    }
+  ],
+  "state": [
+    {
+      "name": "selected",
+      "type": "boolean",
+      "default": false,
+      "part": "container",
+      "tokens": [
+        "pagination-item.selected.*"
+      ],
+      "description": "Si es la página que se ve: su data.page es el bindings.page del Pagination. Lo pone el Pagination, no se cambia número por número. Se ve en dos señales a la vez: la píldora rellena y el número en seminegrita, y se anuncia con aria-current."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "part": "container",
+      "overrides": [
+        "interactions"
+      ],
+      "description": "No se puede pulsar, por ejemplo mientras carga la página pedida. Lo decide quien usa el Pagination; no responde al cursor ni avisa."
+    }
+  ],
+  "interactions": {
+    "container": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "link",
+    "keyboard": [
+      "activate"
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Nombre accesible del número. Por defecto «Página» y el número («Página 3»), para que no se lea una cifra suelta."
+      }
+    ]
+  },
+  "events": [],
+  "constraints": [],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Dentro de un Pagination, siempre: él guarda la página que se ve y avisa del cambio.",
+      "Un número por página, sin texto delante ni detrás.",
+      "La página actual, rellena y con aria-current; las demás, sin fondo."
+    ],
+    "never": [
+      "Un número suelto, fuera de un Pagination.",
+      "Un icono o una palabra en lugar del número.",
+      "La página actual marcada solo con el color del número."
+    ]
+  }
+}

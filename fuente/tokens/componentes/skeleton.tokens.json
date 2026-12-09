@@ -1,0 +1,75 @@
+{
+  "$description": "Tokens del Skeleton. Todos apuntan a semánticos.",
+  "skeleton": {
+    "text": {
+      "$description": "Texto: líneas del alto de un texto de cuerpo.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.disabled}",
+          "$description": "Color de cada línea."
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{rounded.xs}",
+        "$description": "Esquinas de cada línea."
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "{font-size.body.md}",
+        "$description": "Alto de cada línea: el de un texto de cuerpo md."
+      },
+      "line-gap": {
+        "$type": "dimension",
+        "$value": "{spacing.8}",
+        "$description": "Separación entre líneas: con el alto, una línea de texto de cuerpo."
+      }
+    },
+    "circle": {
+      "$description": "Círculo: un avatar o un icono redondo.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.disabled}",
+          "$description": "Color del círculo."
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{rounded.full}",
+        "$description": "Esquinas: redondo del todo."
+      }
+    },
+    "rectangle": {
+      "$description": "Rectángulo: una imagen, un botón, una etiqueta o un bloque.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.disabled}",
+          "$description": "Color del rectángulo."
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{rounded.sm}",
+        "$description": "Esquinas del rectángulo."
+      }
+    },
+    "pulse-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.loop}",
+      "$description": "Cada ida o vuelta del pulso: de opacidad completa a pulse-opacity, o de vuelta. El ciclo entero dura el doble."
+    },
+    "pulse-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.default}",
+      "$description": "Curva del pulso: arranca y frena en cada ida o vuelta. La lineal, motion.easing.loop, es la de un giro continuo."
+    },
+    "pulse-opacity": {
+      "$type": "number",
+      "$value": "{opacity.loading}",
+      "$description": "El punto más tenue del pulso. Con «reducir movimiento» no hay pulso: la forma se queda con opacidad completa."
+    }
+  }
+}

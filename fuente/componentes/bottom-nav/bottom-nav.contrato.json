@@ -1,0 +1,104 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.3.0",
+  "id": "bottom-nav",
+  "name": "BottomNav",
+  "version": "0.3.0",
+  "category": "navigation",
+  "description": "Lleva de una sección principal de la app a otra con un toque, desde una barra fija abajo de la pantalla que dice en qué sección se está.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "not-applicable",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "notApplicable": {
+    "web": "En web la navegación principal va en la cabecera: la web móvil de Coppel no usa barra inferior."
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "La barra, fija abajo de la pantalla y de todo su ancho, con el fondo de superficie y una línea divisoria arriba. Se alarga por debajo hasta el borde de la pantalla, detrás de la barra o del indicador de inicio del sistema."
+    },
+    {
+      "name": "destinations",
+      "kind": "slot",
+      "required": true,
+      "interactive": true,
+      "description": "De tres a cinco destinos, cada uno un BottomNavItem, en una fila y del mismo ancho. Solo uno es el elegido: el de la sección en la que se está."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la barra para los tests (por ejemplo, app-bottom-nav)."
+  },
+  "data": [],
+  "bindings": [
+    {
+      "name": "value",
+      "type": "string",
+      "changeEvent": "onValueChange",
+      "part": "destinations",
+      "description": "El data.value del destino elegido, el de la sección que se ve. La persona lo cambia al pulsar otro destino: se emite onValueChange con el valor nuevo, quien usa el componente enseña esa sección y lo guarda."
+    }
+  ],
+  "config": [],
+  "state": [],
+  "interactions": {},
+  "accessibility": {
+    "role": "tablist",
+    "keyboard": [
+      "navigate"
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "Navegación principal",
+        "part": "container",
+        "description": "Nombre accesible de la barra: la distingue de otras navegaciones de la pantalla."
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onValueChange",
+      "type": "event",
+      "payload": "string",
+      "description": "Se emite al pulsar un destino que no es el elegido, con su data.value. Es el aviso de cambio de bindings.value."
+    },
+    {
+      "name": "onReselect",
+      "type": "event",
+      "payload": "string",
+      "description": "Se emite al pulsar el destino que ya está elegido, con su data.value: quien usa el componente vuelve al principio de esa sección, arriba del todo o a su primera pantalla, como hacen Android e iOS."
+    }
+  ],
+  "constraints": [],
+  "rules": {
+    "always": [
+      "Para las secciones principales de la app, de tres a cinco, que la persona usa a menudo y en cualquier orden.",
+      "En todas las pantallas de primer nivel de esas secciones, siempre en el mismo sitio y con los mismos destinos en el mismo orden.",
+      "Un solo destino elegido, el de la sección que se ve; al pulsarlo otra vez, vuelve al principio de esa sección.",
+      "Cada destino con su icono y su etiqueta, de una o dos palabras, sin punto final y que quepa en una línea.",
+      "Si un destino tiene novedades, su CounterBadge en el icono: el punto si la cifra no ayuda a decidir."
+    ],
+    "never": [
+      "Con menos de tres destinos o más de cinco: con dos van mejor unas pestañas, y con más hace falta un menú.",
+      "Para acciones como buscar, compartir o añadir al carrito: un destino lleva a una sección, no hace algo.",
+      "Para pasos de un proceso o para filtrar contenido: eso son un Stepper o unas pestañas dentro de la pantalla.",
+      "Con destinos que aparecen, desaparecen o cambian de orden según la pantalla o la sesión.",
+      "Iconos sin etiqueta, ni etiquetas recortadas con puntos suspensivos.",
+      "En flujos que necesitan la pantalla entera, como el pago, un formulario largo o una hoja abierta: ahí se oculta.",
+      "En web: allí la navegación principal va en la cabecera."
+    ]
+  },
+  "openQuestions": [
+    "¿Cuáles son los destinos y sus nombres definitivos? Producción mezcla «Mi cuenta» con «Mi perfil» y «Crédito Coppel» con «Mi crédito».",
+    "¿Qué etiqueta corta sustituye a «Departamentos» con cinco destinos? En un teléfono de 360 dp cada destino deja 64 dp para el texto, y «Departamentos» mide 95 a 12 px en Poppins (sin medir en la familia de marca).",
+    "¿Cuándo hay cuatro destinos y cuándo cinco? Producción añade «Mi crédito» sin decir a quién.",
+    "¿Qué destinos llevan CounterBadge, y con número o con punto?"
+  ]
+}

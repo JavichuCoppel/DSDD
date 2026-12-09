@@ -1,0 +1,68 @@
+{
+  "$schema": "../../schemas/pattern.schema.json",
+  "schemaVersion": "1.2.0",
+  "kind": "template",
+  "id": "empty-page",
+  "name": "EmptyPage",
+  "version": "0.2.1",
+  "status": "beta",
+  "description": "La pantalla entera sin contenido: un carrito o unos favoritos vacíos, una búsqueda sin resultados, la primera vez sin pedidos o lo que no se pudo cargar. El EmptyState con el título de la pantalla, un aviso opcional encima y productos recomendados debajo (un ProductCarousel).",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "parts": [
+    {
+      "name": "title",
+      "component": "heading",
+      "config": {
+        "level": "header-1"
+      },
+      "required": false,
+      "order": 1,
+      "description": "En web, el título de la página: «Mi carrito», «Mis pedidos». En las apps no va: el título de la pantalla está en su TopBar."
+    },
+    {
+      "name": "notice",
+      "component": "alert",
+      "config": {
+        "variant": "info",
+        "dismissible": false
+      },
+      "required": false,
+      "order": 2,
+      "description": "Lo que cambió y explica el vacío, encima del mensaje y fuera de él: «Quitamos de tu carrito un producto que se agotó»."
+    },
+    {
+      "name": "message",
+      "component": "empty-state",
+      "config": {
+        "size": "lg"
+      },
+      "required": true,
+      "order": 3,
+      "description": "El EmptyState de pantalla entera, con su spot, lo que está vacío y qué hacer. Su título es de nivel 2, bajo el de la página."
+    },
+    {
+      "name": "recommendations",
+      "pattern": "product-carousel",
+      "required": false,
+      "order": 4,
+      "description": "Productos para seguir comprando: un ProductCarousel con el título de la selección, «Te puede interesar». Solo en un vacío o en una búsqueda sin resultados."
+    }
+  ],
+  "rules": {
+    "always": [
+      "El EmptyState en lg y una sola vez en la pantalla.",
+      "El aviso encima del mensaje, fuera de él, y solo cuando dice algo que el mensaje no dice.",
+      "Los recomendados debajo del mensaje y después de su acción principal, que sigue siendo lo primero que se hace."
+    ],
+    "never": [
+      "Recomendados en un error de carga o sin conexión: si no cargó el contenido, tampoco cargan los productos.",
+      "Una EmptyPage mientras se carga: eso es un Skeleton.",
+      "Una EmptyPage para el vacío de una sección o de una tarjeta: ahí va el EmptyState sm, sin el resto de la pantalla."
+    ]
+  }
+}

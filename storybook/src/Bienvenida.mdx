@@ -1,0 +1,26 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Bienvenida" />
+
+# Design System Dirección Digital
+
+Este Storybook enseña el DSDD tal como está en su fuente de verdad: tokens, contratos y guías. No es una copia: cada página lee
+los ficheros de la fuente, así que lo que cambia en ella cambia aquí.
+
+## Qué hay por ahora
+
+- **Fundamentos**: las mismas páginas que el site (color, tipografía, espaciado, layout, elevación, bordes, iconografía, spots,
+  movimiento, temas y tokens), con sus tokens pintados desde la fuente.
+- **Componentes**, por ahora solo el **Button**:
+  - **Documentación** y **Contrato**, comunes a las tres tecnologías.
+  - **Web**: su guía y las historias, con el componente para jugar con sus propiedades.
+  - **Android** e **iOS**: su guía y una vista de referencia. Storybook no ejecuta Compose ni SwiftUI: es el dibujo con los
+    tokens, como en el site.
+  - Una tecnología solo aparece si el componente existe en ella.
+
+El tema (claro u oscuro) se cambia en la barra de arriba.
+
+## Lo que falta
+
+- El resto de componentes y los patterns, generados desde la fuente.
+- La pestaña **Uso**: dónde y cuántas veces se usa cada componente en los productos.

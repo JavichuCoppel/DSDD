@@ -1,0 +1,193 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "alert",
+  "name": "Alert",
+  "version": "0.7.1",
+  "category": "feedback",
+  "description": "Mensaje dentro de la pantalla que informa de algo con un tipo reconocible: información, éxito, error o advertencia.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "La superficie, con el fondo y el borde del tipo."
+    },
+    {
+      "name": "status-icon",
+      "kind": "icon",
+      "presentWhen": "config.showIcon",
+      "description": "El icono del tipo de mensaje. Sale de la variante, no se elige."
+    },
+    {
+      "name": "title",
+      "kind": "text",
+      "presentWhen": "data.title",
+      "description": "El título, encima del mensaje. Resume el aviso en pocas palabras; es texto, no un encabezado de la página."
+    },
+    {
+      "name": "message",
+      "kind": "text",
+      "required": true,
+      "description": "El texto del mensaje. Crece hacia abajo."
+    },
+    {
+      "name": "link",
+      "kind": "text",
+      "interactive": true,
+      "presentWhen": "data.linkLabel",
+      "description": "Es un Link md, el tamaño de letra del mensaje, debajo del mensaje y subrayado."
+    },
+    {
+      "name": "close",
+      "kind": "control",
+      "interactive": true,
+      "presentWhen": "config.dismissible",
+      "description": "Es un IconButton tertiary-neutral sm con el icono close, arriba a la derecha: cierra la alerta."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, cart-delivery-notice)."
+  },
+  "data": [
+    {
+      "name": "title",
+      "type": "string",
+      "description": "Título del aviso, encima del mensaje. Sin él, el título no se pinta y la alerta empieza por el mensaje.",
+      "part": "title",
+      "maxWords": 6
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "required": true,
+      "description": "Texto del mensaje.",
+      "part": "message"
+    },
+    {
+      "name": "linkLabel",
+      "type": "string",
+      "description": "Texto del enlace que sigue al mensaje. Sin él, el enlace no se pinta.",
+      "part": "link"
+    }
+  ],
+  "bindings": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": true,
+      "changeEvent": "onClose",
+      "part": "close",
+      "description": "Si la alerta está en pantalla. La persona la cierra con el botón de cerrar: pasa a false y se emite onClose. Su valor lo guarda quien usa el componente."
+    }
+  ],
+  "config": [
+    {
+      "name": "variant",
+      "type": "enum",
+      "values": [
+        "info",
+        "success",
+        "error",
+        "warning"
+      ],
+      "default": "info",
+      "description": "Tipo de mensaje. Fija el icono y el color del borde.",
+      "tokens": [
+        "alert.info.*",
+        "alert.success.*",
+        "alert.error.*",
+        "alert.warning.*"
+      ],
+      "tokenGroups": {
+        "info": "alert.info",
+        "success": "alert.success",
+        "error": "alert.error",
+        "warning": "alert.warning"
+      },
+      "part": "container"
+    },
+    {
+      "name": "showIcon",
+      "type": "boolean",
+      "default": true,
+      "description": "Pinta el icono del tipo de mensaje.",
+      "part": "status-icon"
+    },
+    {
+      "name": "dismissible",
+      "type": "boolean",
+      "default": true,
+      "description": "Pinta el botón de cerrar.",
+      "part": "close"
+    }
+  ],
+  "state": [],
+  "interactions": {
+    "close": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ],
+    "link": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "status",
+    "keyboard": [
+      "activate",
+      "dismiss"
+    ],
+    "properties": [
+      {
+        "name": "closeLabel",
+        "type": "string",
+        "default": "Cerrar",
+        "description": "Nombre accesible del botón de cerrar, que solo lleva icono.",
+        "part": "close"
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onClose",
+      "type": "event",
+      "description": "Se emite cuando la persona pulsa cerrar. Es el aviso de cambio de bindings.open.",
+      "payload": "none"
+    },
+    {
+      "name": "onLinkPress",
+      "type": "event",
+      "description": "Se emite al pulsar el enlace.",
+      "payload": "none"
+    }
+  ],
+  "constraints": [],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Para avisar de algo que afecta a lo que se está viendo.",
+      "success y error para el resultado de una acción, junto a donde ocurrió.",
+      "linkLabel cuando hay un paso siguiente claro.",
+      "dismissible solo si el mensaje se puede ignorar sin consecuencias."
+    ],
+    "never": [
+      "Para un mensaje que tiene que detener a quien lo lee: eso es un modal.",
+      "Con un mensaje sin información útil, como «Error» a secas.",
+      "El color como única señal: el icono y el texto dicen lo mismo.",
+      "Para una tarea que hay que resolver, como aprobar, pagar o confirmar: va en el contenido, en una Card con sus acciones, donde se resuelve. El Alert, como mucho, avisa de ella y enlaza (data.linkLabel)."
+    ]
+  }
+}

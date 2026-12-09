@@ -1,0 +1,117 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "spinner",
+  "name": "Spinner",
+  "version": "0.4.0",
+  "category": "status",
+  "description": "Indica que algo se está cargando y no se sabe cuánto va a tardar, con un icono que gira y una etiqueta que dice qué se carga.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "El indicador con su etiqueta debajo, centrados. Se coloca donde va a aparecer lo que se carga."
+    },
+    {
+      "name": "loading-indicator",
+      "kind": "icon",
+      "required": true,
+      "description": "El indicador de la espera. Con appearance default, el icono loader de la librería, que gira sin parar; con brand, cuatro puntos que avanzan en ola. Con «reducir movimiento», los dos se quedan quietos."
+    },
+    {
+      "name": "label",
+      "kind": "text",
+      "required": true,
+      "description": "Qué se está cargando, debajo del indicador. Con config.labelHidden no se ve, pero se sigue anunciando; con «reducir movimiento», se ve siempre."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, search-results-loading)."
+  },
+  "data": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "part": "label",
+      "description": "Qué se está cargando, en gerundio y sin punto final («Buscando resultados», «Cargando tus pedidos»). Es lo que se anuncia al aparecer, aunque no se vea."
+    }
+  ],
+  "bindings": [],
+  "config": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "part": "loading-indicator",
+      "tokens": [
+        "spinner.size.*"
+      ],
+      "description": "Tamaño del indicador y de la etiqueta, de los tokens spinner.size.*: sm junto a un texto o dentro de una fila, md para un bloque de la pantalla y lg para una sección o una pantalla entera. No depende de la plataforma."
+    },
+    {
+      "name": "appearance",
+      "type": "enum",
+      "values": [
+        "default",
+        "brand",
+        "brand-navy"
+      ],
+      "default": "default",
+      "part": "loading-indicator",
+      "tokens": [
+        "spinner.brand.*",
+        "spinner.brand-navy.*"
+      ],
+      "description": "Cómo es el indicador. default, el icono loader que gira: para cualquier espera. brand, los cuatro puntos de Coppel en ola, en el amarillo del símbolo, siempre con la etiqueta a la vista; brand-navy, los mismos puntos en azul marino. Los dos de marca, solo para la espera de una pantalla o una sección entera, en md o lg. Todos dicen lo mismo y se anuncian igual."
+    },
+    {
+      "name": "labelHidden",
+      "type": "boolean",
+      "default": false,
+      "part": "label",
+      "description": "Oculta la etiqueta cuando lo que la rodea ya dice qué se carga. data.label sigue siendo obligatoria y se sigue anunciando. Con «reducir movimiento» no se aplica: la etiqueta se ve."
+    }
+  ],
+  "state": [],
+  "interactions": {},
+  "accessibility": {
+    "role": "status",
+    "keyboard": [],
+    "properties": []
+  },
+  "events": [],
+  "constraints": [],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Para una espera de duración desconocida que pasa de un segundo, en el sitio donde va a aparecer lo que se carga.",
+      "Una etiqueta que dice qué se carga («Buscando resultados»), aunque se oculte con labelHidden.",
+      "lg para una sección o una pantalla entera; md para un bloque; sm junto a un texto o dentro de una fila.",
+      "Al terminar, el Spinner desaparece y la pantalla dice el resultado («12 resultados») o mueve el foco a lo cargado."
+    ],
+    "never": [
+      "Para una espera que se puede medir: eso es una barra de progreso.",
+      "Dentro de un botón: el Button tiene su propio estado de carga.",
+      "Más de uno a la vez en la misma zona: una espera, un indicador.",
+      "Como adorno o como logotipo: si no se carga nada, no se enseña.",
+      "brand en sm, junto a un texto o dentro de una fila: los puntos no se distinguen; ahí va default.",
+      "brand con labelHidden: el amarillo da 1,51:1 sobre una superficie clara, y lo que dice que algo se carga tiene que ser la etiqueta."
+    ]
+  }
+}

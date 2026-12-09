@@ -1,0 +1,127 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "accordion-item",
+  "name": "AccordionItem",
+  "version": "0.2.1",
+  "category": "containers",
+  "description": "Muestra una sección de un Accordion: una cabecera que se pulsa para abrirla o cerrarla y el panel con su contenido.",
+  "partOf": "accordion",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "header",
+      "kind": "control",
+      "required": true,
+      "interactive": true,
+      "description": "La fila que se pulsa para abrir o cerrar la sección: responde en todo su ancho. Lleva el título y el icono de desplegar, y su alto mínimo es accordion-item.size.<tamaño>.min-height."
+    },
+    {
+      "name": "title",
+      "kind": "text",
+      "required": true,
+      "description": "El nombre de la sección, a la izquierda de la cabecera. Es el nombre accesible del botón y va dentro de un encabezado. Crece hacia abajo si no cabe en una línea."
+    },
+    {
+      "name": "expand-icon",
+      "kind": "icon",
+      "required": true,
+      "description": "El chevron-down de la librería, al final de la cabecera. Gira media vuelta con la sección abierta. Lo pone el componente: no se elige."
+    },
+    {
+      "name": "panel",
+      "kind": "slot",
+      "presentWhen": "state.open",
+      "description": "El contenido de la sección, debajo de la cabecera: un texto, una tabla, una lista de casillas o de chips. Lo pone quien usa el componente."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, faq-what-is-coppel-pay)."
+  },
+  "data": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "El valor que identifica la sección dentro de su Accordion («what-is»). No se pinta: es lo que recibe onValueChange del Accordion y lo que guarda su bindings.value."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "part": "title",
+      "description": "El título de la sección: una oración completa que se entiende sin abrirla, con mayúscula inicial y sin punto final («¿Qué es Coppel Pay?»). Sin enlaces."
+    }
+  ],
+  "bindings": [],
+  "config": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "part": "header",
+      "tokens": [
+        "accordion-item.size.*"
+      ],
+      "description": "Alto mínimo de la cabecera, tamaño del título y del icono, y rellenos. Lo fija el Accordion con su config.size: todas las secciones miden lo mismo."
+    }
+  ],
+  "state": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": false,
+      "part": "panel",
+      "description": "Si la sección está abierta: su data.value está en el bindings.value del Accordion. Lo pone el Accordion; no se cambia sección por sección."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Esta sección no se puede abrir ni cerrar, y el foco la salta. Si estaba abierta, sigue abierta. Debe explicarse por qué en la pantalla.",
+      "overrides": [
+        "interactions"
+      ]
+    }
+  ],
+  "interactions": {
+    "header": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "button",
+    "keyboard": [
+      "toggle"
+    ],
+    "properties": []
+  },
+  "events": [],
+  "constraints": [],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Siempre dentro de un Accordion, aunque tenga una sola sección.",
+      "Un data.value único dentro de su Accordion."
+    ],
+    "never": [
+      "Suelto, fuera de un Accordion.",
+      "Una cabecera sin título: el título es su nombre accesible."
+    ]
+  }
+}

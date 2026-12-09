@@ -1,0 +1,284 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.3.0",
+  "id": "description-list-item",
+  "name": "DescriptionListItem",
+  "version": "0.1.0",
+  "category": "containers",
+  "description": "Muestra un dato de la DescriptionList en una fila: su término, su valor en texto o con un Price y, si hace falta, un Link o un IconButton al final.",
+  "partOf": "description-list",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "La fila, sin fondo propio, con el relleno de arriba y abajo de description-list-item.size.<tamaño>.padding-vertical. No se pulsa: lo que se pulsa es su Link o su IconButton."
+    },
+    {
+      "name": "term",
+      "kind": "text",
+      "required": true,
+      "description": "El término, que nombra el dato, en description-list-item.term.text. En horizontal ocupa la primera columna; en vertical, va encima del valor."
+    },
+    {
+      "name": "value",
+      "kind": "text",
+      "presentWhen": "data.value",
+      "description": "El valor en texto, en description-list-item.value.text. Crece hacia abajo: no se corta. Con config.valueType price, el texto que sigue al Price, como el periodo de un abono («semanales»)."
+    },
+    {
+      "name": "price",
+      "kind": "text",
+      "presentWhen": "data.amount",
+      "description": "Con config.valueType price, el valor es un Price del DSDD regular, de tamaño sm (md en la fila destacada), en lugar del texto; con config.negative, el Price resta («-$500», su config.negative)."
+    },
+    {
+      "name": "link",
+      "kind": "control",
+      "interactive": true,
+      "presentWhen": "data.linkLabel",
+      "description": "Con config.action link, es un Link del DSDD al final de la fila: md en web y lg en las apps, el único tamaño que tienen. Su nombre accesible añade el término («Cambiar dirección de entrega»)."
+    },
+    {
+      "name": "action",
+      "kind": "control",
+      "interactive": true,
+      "presentWhen": "data.actionIcon",
+      "description": "Con config.action icon-button, es un IconButton del DSDD tertiary-neutral sm al final de la fila, con su nombre accesible (accessibility.actionLabel)."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests."
+  },
+  "data": [
+    {
+      "name": "term",
+      "type": "string",
+      "required": true,
+      "part": "term",
+      "maxWords": 6,
+      "description": "El término: «Marca», «Fecha de entrega», «Forma de pago». Sin dos puntos detrás."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "part": "value",
+      "description": "El valor en texto, ya escrito con el formato de la tabla de formatos de Escritura: una fecha, «17 de agosto de 2026». Con config.valueType price, opcional: el texto que sigue al importe, como el periodo de un abono («semanales»)."
+    },
+    {
+      "name": "amount",
+      "type": "number",
+      "part": "price",
+      "description": "Con config.valueType price, el importe en pesos enteros y sin formato: lo escribe el Price («$1,299»)."
+    },
+    {
+      "name": "linkLabel",
+      "type": "string",
+      "part": "link",
+      "maxWords": 2,
+      "description": "Texto visible del Link, con config.action link: «Cambiar», «Ver factura»."
+    },
+    {
+      "name": "actionIcon",
+      "type": "icon",
+      "part": "action",
+      "description": "Icono del IconButton, con config.action icon-button: copy para copiar un número de pedido, info para explicar un cargo."
+    }
+  ],
+  "bindings": [],
+  "config": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md"
+      ],
+      "default": "md",
+      "part": "container",
+      "tokens": [
+        "description-list-item.size.*"
+      ],
+      "description": "El config.size de la DescriptionList: lo pone ella, igual en todas sus filas."
+    },
+    {
+      "name": "orientation",
+      "type": "enum",
+      "values": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal",
+      "part": "container",
+      "description": "El config.orientation de la DescriptionList: lo pone ella, igual en todas sus filas."
+    },
+    {
+      "name": "valueAlign",
+      "type": "enum",
+      "values": [
+        "start",
+        "end"
+      ],
+      "default": "start",
+      "part": "value",
+      "description": "El config.valueAlign de la DescriptionList: lo pone ella, igual en todas sus filas."
+    },
+    {
+      "name": "valueType",
+      "type": "enum",
+      "values": [
+        "text",
+        "price"
+      ],
+      "default": "text",
+      "part": "container",
+      "description": "Qué es el valor. text: un texto (data.value). price: un importe (data.amount), que pinta un Price."
+    },
+    {
+      "name": "action",
+      "type": "enum",
+      "values": [
+        "none",
+        "link",
+        "icon-button"
+      ],
+      "default": "none",
+      "part": "container",
+      "description": "Qué va al final de la fila. none: nada, por defecto. link: un Link que lleva a cambiar o ver el dato. icon-button: un IconButton con una acción sobre el dato, como copiarlo."
+    },
+    {
+      "name": "emphasized",
+      "type": "boolean",
+      "default": false,
+      "part": "container",
+      "tokens": [
+        "description-list-item.emphasized.*"
+      ],
+      "description": "Fila destacada: el término y el valor en negrita y en el color del texto, y el Price en md. Para el total de un resumen; una por lista como mucho."
+    },
+    {
+      "name": "negative",
+      "type": "boolean",
+      "default": false,
+      "part": "price",
+      "description": "Con config.valueType price, el importe resta (un descuento, un abono aplicado): el Price lo escribe con su config.negative, «-$500», en el mismo color."
+    }
+  ],
+  "state": [],
+  "interactions": {
+    "link": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ],
+    "action": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "text",
+    "keyboard": [
+      "activate"
+    ],
+    "properties": [
+      {
+        "name": "actionLabel",
+        "type": "string",
+        "part": "action",
+        "description": "Nombre accesible del IconButton, que solo lleva icono: dice qué hace y sobre qué dato («Copiar número de pedido»)."
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onActionPress",
+      "type": "event",
+      "payload": "none",
+      "description": "Se emite al pulsar el Link o el IconButton de la fila."
+    }
+  ],
+  "constraints": [
+    {
+      "when": {
+        "config.valueType": "text"
+      },
+      "require": {
+        "present": "data.value"
+      },
+      "severity": "error",
+      "message": "Una fila de texto necesita su valor, data.value."
+    },
+    {
+      "when": {
+        "config.valueType": "price"
+      },
+      "require": {
+        "present": "data.amount"
+      },
+      "severity": "error",
+      "message": "Una fila de importe necesita su cifra, data.amount: la escribe el Price."
+    },
+    {
+      "when": {
+        "config.action": "link"
+      },
+      "require": {
+        "present": "data.linkLabel"
+      },
+      "severity": "error",
+      "message": "Un Link necesita su texto, data.linkLabel."
+    },
+    {
+      "when": {
+        "config.action": "icon-button"
+      },
+      "require": {
+        "present": "data.actionIcon"
+      },
+      "severity": "error",
+      "message": "Un IconButton necesita su icono, data.actionIcon."
+    },
+    {
+      "when": {
+        "config.action": "icon-button"
+      },
+      "require": {
+        "present": "accessibility.actionLabel"
+      },
+      "severity": "error",
+      "message": "Un IconButton solo lleva icono: necesita su nombre accesible, accessibility.actionLabel."
+    },
+    {
+      "when": {
+        "config.valueType": "text"
+      },
+      "require": {
+        "absent": "config.negative"
+      },
+      "severity": "warning",
+      "message": "config.negative solo vale con config.valueType price: es el signo del Price."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Darle un término corto y un valor ya escrito con el formato de la tabla de formatos, o un importe con config.valueType price.",
+      "Poner como mucho una acción al final, un Link o un IconButton, sobre ese mismo dato."
+    ],
+    "never": [
+      "No hacer pulsable la fila entera: lo que se pulsa es su Link o su IconButton.",
+      "No usarla suelta, fuera de una DescriptionList."
+    ]
+  }
+}

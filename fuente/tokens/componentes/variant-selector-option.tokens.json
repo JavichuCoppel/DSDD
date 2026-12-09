@@ -1,0 +1,463 @@
+{
+  "variant-selector-option": {
+    "$description": "Tokens de la VariantSelectorOption, la opción de un VariantSelector. Regla: componente → semántico → primitivo. Propuesta de /dsdd (23/11/2026), desde el SizeChip y el ColorSelector de producción. Las opciones de texto llevan fondo, borde y texto en los cuatro estados; las muestras de color, su anillo. El cursor y el pulsado cambian el borde o el anillo, no el fondo, porque surface.selected tiene el mismo valor que surface.states.hover-subtle en Coppel Light. Una opción agotada se pinta con los valores disabled de su grupo y el tachado (sold-out.*).",
+    "unselected": {
+      "$description": "Opción de texto sin elegir: fondo de tarjeta y contorno de 3:1, como la SelectionCardOption.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.raised}",
+          "$description": "Fondo, en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{surface.raised}",
+          "$description": "Fondo, con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{surface.raised}",
+          "$description": "Fondo, al pulsar."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.bg.disabled}",
+          "$description": "Fondo, deshabilitada o agotada."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.border.strong}",
+          "$description": "Borde, en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{border.states.hover}",
+          "$description": "Borde, con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{border.states.active}",
+          "$description": "Borde, al pulsar."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.border.disabled}",
+          "$description": "Borde, deshabilitada o agotada."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Texto de la opción, en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Texto de la opción, con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Texto de la opción, al pulsar."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}",
+          "$description": "Texto de la opción, deshabilitada o agotada."
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Anillo de foco del teclado, por fuera del borde."
+      }
+    },
+    "selected": {
+      "$description": "Opción de texto elegida: borde más grueso en border.selected y fondo surface.selected.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.selected}",
+          "$description": "Fondo, en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{surface.selected}",
+          "$description": "Fondo, con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{surface.selected}",
+          "$description": "Fondo, al pulsar."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.bg.disabled}",
+          "$description": "Fondo, deshabilitada o agotada."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.selected}",
+          "$description": "Borde, en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{border.states.hover}",
+          "$description": "Borde, con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{border.states.active}",
+          "$description": "Borde, al pulsar."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.bg.disabled}",
+          "$description": "Borde, deshabilitada o agotada."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Texto de la opción, en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Texto de la opción, con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Texto de la opción, al pulsar."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}",
+          "$description": "Texto de la opción, deshabilitada o agotada."
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Anillo de foco del teclado, por fuera del borde."
+      }
+    },
+    "unselected-invalid": {
+      "$description": "Opción de texto sin elegir en un grupo con error (falta elegir).",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.raised}",
+          "$description": "Fondo, en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{surface.raised}",
+          "$description": "Fondo, con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{surface.raised}",
+          "$description": "Fondo, al pulsar."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.bg.disabled}",
+          "$description": "Fondo, deshabilitada o agotada."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.states.error.deep}",
+          "$description": "Borde, en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{border.states.error.deep}",
+          "$description": "Borde, con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{border.states.error.deep}",
+          "$description": "Borde, al pulsar."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.border.disabled}",
+          "$description": "Borde, deshabilitada o agotada."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Texto de la opción, en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Texto de la opción, con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Texto de la opción, al pulsar."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}",
+          "$description": "Texto de la opción, deshabilitada o agotada."
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Anillo de foco del teclado, por fuera del borde."
+      }
+    },
+    "swatch-unselected": {
+      "$description": "Muestra de color sin elegir: sin anillo en reposo; con el cursor y al pulsar, el anillo de estado.",
+      "ring": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.default}",
+          "$description": "Anillo exterior de la muestra, separado de ella por swatch-ring-offset, en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{border.states.hover}",
+          "$description": "Anillo exterior de la muestra, separado de ella por swatch-ring-offset, con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{border.states.active}",
+          "$description": "Anillo exterior de la muestra, separado de ella por swatch-ring-offset, al pulsar."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.default}",
+          "$description": "Anillo exterior de la muestra, separado de ella por swatch-ring-offset, deshabilitada o agotada."
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Anillo de foco del teclado, por fuera del anillo de la muestra."
+      }
+    },
+    "swatch-selected": {
+      "$description": "Muestra de color elegida: el anillo en border.selected, separado de la muestra, para que dé 3:1 contra la superficie sea cual sea el color.",
+      "ring": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.selected}",
+          "$description": "Anillo exterior de la muestra, separado de ella por swatch-ring-offset, en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{border.states.hover}",
+          "$description": "Anillo exterior de la muestra, separado de ella por swatch-ring-offset, con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{border.states.active}",
+          "$description": "Anillo exterior de la muestra, separado de ella por swatch-ring-offset, al pulsar."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.bg.disabled}",
+          "$description": "Anillo exterior de la muestra, separado de ella por swatch-ring-offset, deshabilitada o agotada."
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Anillo de foco del teclado, por fuera del anillo de la muestra."
+      }
+    },
+    "swatch-unselected-invalid": {
+      "$description": "Muestra de color sin elegir en un grupo con error: el anillo de error.",
+      "ring": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.states.error.deep}",
+          "$description": "Anillo exterior de la muestra, separado de ella por swatch-ring-offset, en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{border.states.error.deep}",
+          "$description": "Anillo exterior de la muestra, separado de ella por swatch-ring-offset, con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{border.states.error.deep}",
+          "$description": "Anillo exterior de la muestra, separado de ella por swatch-ring-offset, al pulsar."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.default}",
+          "$description": "Anillo exterior de la muestra, separado de ella por swatch-ring-offset, deshabilitada o agotada."
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Anillo de foco del teclado, por fuera del anillo de la muestra."
+      }
+    },
+    "swatch": {
+      "$description": "La muestra: un dato del catálogo (data.swatch o data.swatchImage), con un contorno para que el blanco se vea sobre el blanco.",
+      "border": {
+        "$type": "color",
+        "$value": "{field.border.strong}",
+        "$description": "Contorno de la muestra, encima del color: 3,22:1 o más sobre las tres superficies en Coppel Light y 4,04:1 en Coppel Dark."
+      },
+      "placeholder": {
+        "$type": "color",
+        "$value": "{surface.disabled}",
+        "$description": "Relleno de la muestra con imagen mientras carga, o si no llega: la opción no cambia de tamaño y sigue funcionando, porque la nombra data.label. El mismo gris que tag.swatch.placeholder."
+      }
+    },
+    "sold-out": {
+      "$description": "Lo que marca una opción agotada, además de los valores disabled de su grupo.",
+      "line": {
+        "$type": "color",
+        "$value": "{text.body.default}",
+        "$description": "El tachado: una línea de esquina a esquina sobre toda la opción. Con su borde, da 4,22:1 o más en Coppel Light y 3,69:1 o más en Coppel Dark sobre cualquier muestra atenuada."
+      },
+      "halo": {
+        "$type": "color",
+        "$value": "{surface.background.default}",
+        "$description": "El borde de la línea del tachado, que la separa de una muestra o una imagen del mismo tono que la línea."
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{text.body.secondary}",
+        "$description": "«Agotada», en el lugar del precio."
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.sm}",
+      "$description": "Radio de la opción de texto."
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.1}",
+      "$description": "Borde de la opción de texto sin elegir."
+    },
+    "border-width-selected": {
+      "$type": "dimension",
+      "$value": "{border-width.2}",
+      "$description": "Borde de la opción de texto elegida o con error: más grueso hacia dentro, sin mover el contenido."
+    },
+    "swatch-border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.1}",
+      "$description": "Contorno de la muestra."
+    },
+    "swatch-ring-width": {
+      "$type": "dimension",
+      "$value": "{border-width.2}",
+      "$description": "Anillo de la muestra elegida, de cursor, de pulsado o de error."
+    },
+    "swatch-ring-offset": {
+      "$type": "dimension",
+      "$value": "{spacing.2}",
+      "$description": "Separación entre la muestra y su anillo, con el color de la superficie."
+    },
+    "sold-out-line-width": {
+      "$type": "dimension",
+      "$value": "{border-width.2}",
+      "$description": "Grosor del tachado."
+    },
+    "sold-out-halo-width": {
+      "$type": "dimension",
+      "$value": "{border-width.1}",
+      "$description": "Grosor del borde del tachado, a cada lado."
+    },
+    "focus-ring-width": {
+      "$type": "dimension",
+      "$value": "{focus.width}",
+      "$description": "Grosor del anillo de foco."
+    },
+    "focus-ring-offset": {
+      "$type": "dimension",
+      "$value": "{focus.offset}",
+      "$description": "Separación del anillo de foco."
+    },
+    "disabled-opacity": {
+      "$type": "number",
+      "$value": "{opacity.disabled}",
+      "$description": "Opacidad de la muestra (de color o de imagen) y del Price de una opción deshabilitada o agotada: son datos sin color de deshabilitado."
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.label}",
+      "$description": "Familia del nombre de la opción."
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}",
+      "$description": "Peso del nombre de la opción, igual elegida o no."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.label}",
+      "$description": "Interlineado del nombre de la opción."
+    },
+    "font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.label.md}",
+      "$description": "Tamaño del nombre de la opción."
+    },
+    "sold-out-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.label.sm}",
+      "$description": "Tamaño de «Agotada»."
+    },
+    "min-width": {
+      "$type": "dimension",
+      "$value": "{size.control.lg}",
+      "$description": "Ancho mínimo de la opción de texto: una talla de dos cifras queda cuadrada y es su área táctil."
+    },
+    "min-height": {
+      "$type": "dimension",
+      "$value": "{size.control.lg}",
+      "$description": "Alto mínimo de la opción de texto: con precio crece con su contenido."
+    },
+    "padding-horizontal": {
+      "$type": "dimension",
+      "$value": "{spacing.12}",
+      "$description": "Relleno a los lados del nombre."
+    },
+    "padding-vertical": {
+      "$type": "dimension",
+      "$value": "{spacing.4}",
+      "$description": "Relleno arriba y abajo cuando la opción lleva precio."
+    },
+    "text-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.2}",
+      "$description": "Separación entre el nombre y el precio, o «Agotada»."
+    },
+    "swatch-size": {
+      "$type": "dimension",
+      "$value": "{size.icon.xl}",
+      "$description": "Diámetro de la muestra de color."
+    },
+    "swatch-target": {
+      "$type": "dimension",
+      "$value": "{size.control.lg}",
+      "$description": "Lado del área de la muestra: la muestra, su anillo y el anillo de foco caben dentro."
+    }
+  }
+}

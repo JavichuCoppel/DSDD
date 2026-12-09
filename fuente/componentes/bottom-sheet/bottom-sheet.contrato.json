@@ -1,0 +1,169 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.1.0",
+  "id": "bottom-sheet",
+  "name": "BottomSheet",
+  "version": "0.3.1",
+  "category": "containers",
+  "description": "Muestra opciones, un formulario corto o el detalle de algo sin salir de la pantalla, en una hoja que sube desde el borde inferior y bloquea lo de detrás hasta que se cierra.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "not-applicable",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "notApplicable": {
+    "web": "En web, esta superficie es el Drawer."
+  },
+  "anatomy": [
+    {
+      "name": "scrim",
+      "kind": "container",
+      "required": true,
+      "interactive": true,
+      "description": "La capa que cubre la pantalla por encima de la hoja, oscurece lo de detrás y lo bloquea. Con config.dismissible, pulsarla cierra la hoja."
+    },
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "La hoja, pegada al borde inferior y a todo el ancho de la pantalla, con su fondo, su borde, el radio en las dos esquinas de arriba y su sombra. Su alto se ajusta al contenido hasta dejar libre la parte de arriba de la pantalla; a partir de ahí solo se desplaza el contenido."
+    },
+    {
+      "name": "handle",
+      "kind": "indicator",
+      "presentWhen": "config.dismissible",
+      "description": "La barra corta centrada arriba de la hoja: dice que la hoja se arrastra hacia abajo para cerrarla. No se pulsa: cerrar hace lo mismo con un solo toque."
+    },
+    {
+      "name": "title",
+      "kind": "text",
+      "presentWhen": "data.title",
+      "description": "El título: dice de qué trata la hoja y es su nombre accesible."
+    },
+    {
+      "name": "close",
+      "kind": "control",
+      "interactive": true,
+      "presentWhen": "config.dismissible",
+      "description": "Es un IconButton tertiary-neutral md con el icono close, a la derecha del título: cierra la hoja."
+    },
+    {
+      "name": "content",
+      "kind": "slot",
+      "description": "Lo que pone quien usa el componente debajo de la cabecera: una lista de opciones, un filtro, un formulario corto, el resumen de un producto. Es lo único que se desplaza si no cabe."
+    },
+    {
+      "name": "actions",
+      "kind": "slot",
+      "description": "Los Button de la decisión, al pie y siempre a la vista aunque el contenido se desplace: uno o dos, como mucho tres, con un solo primary. Apilados, a todo el ancho y con el primary arriba."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, plp-filters-sheet)."
+  },
+  "data": [
+    {
+      "name": "title",
+      "type": "string",
+      "description": "Título de la hoja: de qué trata o qué se elige («Filtrar», «Elige tu talla»). Es su nombre accesible.",
+      "part": "title",
+      "maxWords": 6
+    }
+  ],
+  "bindings": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": false,
+      "changeEvent": "onClose",
+      "part": "close",
+      "description": "Si la hoja está en pantalla. La abre quien usa el componente; la persona la cierra con cerrar, arrastrándola hacia abajo, con el gesto o el botón de volver, o pulsando el velo: pasa a false y se emite onClose. Su valor lo guarda quien usa el componente."
+    }
+  ],
+  "config": [
+    {
+      "name": "dismissible",
+      "type": "boolean",
+      "default": true,
+      "description": "Se puede cerrar sin usar una acción: pinta el asa y cerrar, y arrastrar hacia abajo, volver y pulsar el velo la cierran. Sin él, solo se sale con una de las acciones.",
+      "part": "close"
+    }
+  ],
+  "state": [],
+  "interactions": {
+    "close": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "dialog",
+    "keyboard": [
+      "dismiss",
+      "navigate"
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Nombre accesible cuando la hoja no tiene data.title. Con título, el nombre es el título."
+      },
+      {
+        "name": "closeLabel",
+        "type": "string",
+        "default": "Cerrar",
+        "description": "Nombre accesible del botón de cerrar, que solo lleva icono.",
+        "part": "close"
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onClose",
+      "type": "event",
+      "payload": "none",
+      "description": "Se emite cuando la persona cierra la hoja sin usar una acción: cerrar, arrastrarla hacia abajo, volver o el velo. Es el aviso de cambio de bindings.open. Las acciones avisan con su propio onPress."
+    }
+  ],
+  "constraints": [
+    {
+      "when": {
+        "bindings.open": true
+      },
+      "require": {
+        "anyOf": [
+          "data.title",
+          "accessibility.label"
+        ]
+      },
+      "severity": "error",
+      "message": "Una hoja abierta necesita nombre accesible: data.title o, si no tiene título, accessibility.label."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Para elegir entre opciones, filtrar, llenar un formulario corto o ver el detalle de algo sin salir de la pantalla.",
+      "data.title con lo que se hace en la hoja, en palabras de quien la lee.",
+      "Si la abre un botón para hacer una tarea, data.title la nombra con el verbo y el objeto de ese botón: «Elegir talla» abre «Elige tu talla».",
+      "Un solo Button primary en las acciones, con el verbo de lo que pasa («Ver resultados»).",
+      "dismissible salvo que haya que elegir una de las acciones para seguir.",
+      "Devolver el foco al elemento que la abrió al cerrarse."
+    ],
+    "never": [
+      "Para confirmar algo que no se puede deshacer, como eliminar un domicilio: eso es un Modal con accessibility.urgent.",
+      "Para un aviso que no detiene a quien lo lee: eso es un Alert, o un Toast si se va solo.",
+      "Una hoja encima de otra hoja, o encima de un Modal.",
+      "Un proceso de varios pasos o con navegación propia: eso es una página.",
+      "Para leer un texto largo: eso es una página.",
+      "Acciones que no dicen qué hacen, como «Aceptar» a secas.",
+      "Cerrarla sola, sin que la persona lo pida.",
+      "Sin dismissible y sin acciones: no habría forma de salir."
+    ]
+  }
+}

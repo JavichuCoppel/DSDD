@@ -1,0 +1,102 @@
+{
+  "$schema": "../../schemas/pattern.schema.json",
+  "schemaVersion": "1.2.0",
+  "kind": "composition",
+  "id": "product-card",
+  "name": "ProductCard",
+  "version": "1.0.1",
+  "status": "beta",
+  "description": "La tarjeta de un producto en una lista o un carrusel: imagen, nombre, precio y, si hace falta, una etiqueta y el botón de agregar al carrito.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "parts": [
+    {
+      "name": "container",
+      "component": "card",
+      "config": {
+        "variant": "outline",
+        "padding": "md",
+        "pressable": false
+      },
+      "required": true,
+      "order": 1,
+      "description": "La Card que lo contiene todo. No se pulsa entera: lleva un enlace y un botón, y una Card que se pulsa no admite acciones."
+    },
+    {
+      "name": "image",
+      "component": "image",
+      "in": "container.body",
+      "config": {
+        "aspectRatio": "1-1",
+        "fit": "contain",
+        "decorative": true
+      },
+      "required": true,
+      "order": 2,
+      "description": "La foto del producto, cuadrada y entera. Decorativa: el nombre, justo debajo, ya dice qué es."
+    },
+    {
+      "name": "badge",
+      "component": "badge",
+      "in": "container.body",
+      "config": {
+        "variant": "promotion",
+        "appearance": "subtle"
+      },
+      "required": false,
+      "order": 3,
+      "description": "Una sola etiqueta: oferta, novedad, envío gratis. Es contenido del negocio."
+    },
+    {
+      "name": "name",
+      "component": "link",
+      "in": "container.body",
+      "config": {
+        "size": "md"
+      },
+      "required": true,
+      "order": 4,
+      "description": "El nombre del producto, como enlace a su detalle: es el único sitio que lleva a él."
+    },
+    {
+      "name": "price",
+      "component": "price",
+      "in": "container.body",
+      "config": {
+        "variant": "regular",
+        "size": "sm"
+      },
+      "required": true,
+      "order": 5,
+      "description": "El precio. En oferta, la variante sale; con varias opciones, range; sin precio, pending."
+    },
+    {
+      "name": "action",
+      "component": "button",
+      "in": "container.actions",
+      "config": {
+        "variant": "primary",
+        "size": "md"
+      },
+      "required": false,
+      "order": 6,
+      "description": "«Agregar al carrito». Como mucho uno: el principal de la tarjeta."
+    }
+  ],
+  "rules": {
+    "always": [
+      "El nombre del producto es el enlace a su detalle, y es el único.",
+      "El precio va siempre, aunque sea pending.",
+      "La imagen va antes que el nombre y mantiene la proporción 1:1 en toda la lista."
+    ],
+    "never": [
+      "Una ProductCard que se pulsa entera: lleva un enlace y un botón, y uno dentro de otro no se puede usar con teclado ni con lector de pantalla.",
+      "Más de una etiqueta o más de un botón.",
+      "Información de campañas o de entrega como piezas nuevas: es contenido del body."
+    ]
+  }
+}

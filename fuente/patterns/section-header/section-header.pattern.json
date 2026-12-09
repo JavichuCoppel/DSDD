@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schemas/pattern.schema.json",
+  "schemaVersion": "1.2.0",
+  "kind": "composition",
+  "id": "section-header",
+  "name": "SectionHeader",
+  "version": "0.1.1",
+  "status": "beta",
+  "description": "La cabecera de una página interior de Coppel.com, debajo del Header del sitio: dónde está la página (las migas de pan), cómo se llama (su título) y, si tiene varias vistas, las pestañas para cambiar entre ellas. «Inicio › Mi cuenta › Mis pedidos», el título «Mis pedidos» y «En curso · Entregados · Cancelados».",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "not-applicable",
+    "ios": "not-applicable"
+  },
+  "notApplicable": {
+    "android": "En las apps, el título de la pantalla va en su TopBar y la jerarquía se recorre con volver, en esa misma barra: el Breadcrumb no aplica en teléfono. Si la pantalla tiene varias vistas, el Tabs va solo, debajo del TopBar.",
+    "ios": "En las apps, el título de la pantalla va en su TopBar y la jerarquía se recorre con volver, en esa misma barra: el Breadcrumb no aplica en teléfono. Si la pantalla tiene varias vistas, el Tabs va solo, debajo del TopBar."
+  },
+  "parts": [
+    {
+      "name": "breadcrumb",
+      "component": "breadcrumb",
+      "config": {
+        "size": "md"
+      },
+      "required": false,
+      "order": 1,
+      "description": "Las migas de pan, encima del título y alineadas con él: los niveles superiores y la página actual, que se llama igual que el título. Solo en páginas a dos niveles o más de la portada; en pantallas estrechas, el Breadcrumb se reduce a un Link a la página madre."
+    },
+    {
+      "name": "title",
+      "component": "heading",
+      "config": {
+        "level": "header-1"
+      },
+      "required": true,
+      "order": 2,
+      "description": "El título de la página, uno por página y de nivel 1 en el documento: «Mis pedidos». Es el mismo texto que la página actual de las migas."
+    },
+    {
+      "name": "tabs",
+      "component": "tabs",
+      "required": false,
+      "order": 3,
+      "description": "Las pestañas, debajo del título y justo encima de la vista que cambian, de todo el ancho de la cabecera: de dos a cinco vistas del mismo contenido de la página. Su nombre accesible es el título."
+    }
+  ],
+  "rules": {
+    "always": [
+      "Como mucho una por página, debajo del Header del sitio y encima del contenido, alineada con él.",
+      "El título de la página, de nivel 1, y la página actual de las migas con el mismo texto.",
+      "Con las migas, con las pestañas o con las dos: sin ninguna, el título es un Heading suelto.",
+      "Las pestañas, la última pieza: justo encima de la vista que cambian y con el título como nombre accesible."
+    ],
+    "never": [
+      "En la portada: no tiene niveles encima ni vistas entre las que cambiar.",
+      "Migas en una página de primer nivel: el Breadcrumb no va donde no hay nada encima.",
+      "Pestañas que llevan a otras páginas, con su dirección y su carga completa: eso es navegación con enlaces, no un Tabs.",
+      "Botones de acción, filtros o una descripción dentro de la cabecera: van en la vista, donde está lo que cambian o explican.",
+      "Dentro de una tarjeta, un modal o un panel: es la cabecera de la página, no de un bloque."
+    ]
+  }
+}

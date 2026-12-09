@@ -1,0 +1,254 @@
+{
+  "$description": "Tokens del Toast. Todos apuntan a semánticos.",
+  "toast": {
+    "info": {
+      "$description": "Información: superficie elevada, borde e icono del color del estado.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.raised}",
+          "$description": "Fondo."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.states.information.default}",
+          "$description": "Borde."
+        }
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.states.information.strong}",
+          "$description": "Icono del estado."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Mensaje."
+        }
+      }
+    },
+    "success": {
+      "$description": "Éxito: superficie elevada, borde e icono del color del estado.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.raised}",
+          "$description": "Fondo."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.states.success.default}",
+          "$description": "Borde."
+        }
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.states.success.strong}",
+          "$description": "Icono del estado."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Mensaje."
+        }
+      }
+    },
+    "error": {
+      "$description": "Error: superficie elevada, borde e icono del color del estado.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.raised}",
+          "$description": "Fondo."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.states.error.default}",
+          "$description": "Borde."
+        }
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.states.error.strong}",
+          "$description": "Icono del estado."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Mensaje."
+        }
+      }
+    },
+    "warning": {
+      "$description": "Advertencia: superficie elevada, borde e icono del color del estado.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.raised}",
+          "$description": "Fondo."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.states.warning.default}",
+          "$description": "Borde."
+        }
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.states.warning.strong}",
+          "$description": "Icono del estado."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Mensaje."
+        }
+      }
+    },
+    "title": {
+      "$description": "Título del toast, encima del mensaje.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.heading.default}",
+          "$description": "Título."
+        }
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{font-size.body.lg}",
+        "$description": "Tamaño del título."
+      },
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": "{typeface.heading}",
+        "$description": "Familia del título."
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{font-weight.emphasis}",
+        "$description": "Peso del título, el mismo que el del título del Alert."
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": "{line-height.heading}",
+        "$description": "Interlineado del título."
+      }
+    },
+    "padding-vertical": {
+      "$type": "dimension",
+      "$value": "{spacing.12}",
+      "$description": "Relleno arriba y abajo."
+    },
+    "padding-horizontal": {
+      "$type": "dimension",
+      "$value": "{spacing.16}",
+      "$description": "Relleno a izquierda y derecha."
+    },
+    "min-width": {
+      "$type": "dimension",
+      "$value": "{size.message.min-width}",
+      "$description": "Ancho mínimo: por debajo, el texto se parte demasiado."
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": "{size.message.max-width}",
+      "$description": "Ancho máximo: por encima, las líneas son demasiado largas para leerse bien."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{spacing.8}",
+      "$description": "Separación entre icono, textos, acción y cerrar."
+    },
+    "content-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.4}",
+      "$description": "Separación entre título y mensaje."
+    },
+    "content-offset": {
+      "$type": "dimension",
+      "$value": "{spacing.2}",
+      "$description": "Lo que baja el bloque de textos para alinear su primera línea con el icono."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.sm}",
+      "$description": "Radio de las esquinas."
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.1}",
+      "$description": "Grosor del borde."
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "$value": "{size.icon.lg}",
+      "$description": "Tamaño del icono del estado."
+    },
+    "font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.body.md}",
+      "$description": "Tamaño del mensaje y de la acción."
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.body}",
+      "$description": "Familia del mensaje y de la acción."
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}",
+      "$description": "Peso del mensaje."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.body}",
+      "$description": "Interlineado del mensaje y de la acción."
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{elevation.high}",
+      "$description": "Sombra: el toast flota sobre el contenido."
+    },
+    "layer": {
+      "$type": "number",
+      "$value": "{layer.toast}",
+      "$description": "Queda por encima del contenido, de un modal y de su velo; solo el tooltip queda encima."
+    },
+    "edge-offset": {
+      "$type": "dimension",
+      "$value": "{spacing.16}",
+      "$description": "Separación entre el toast y el borde de la pantalla o de la barra que tenga al lado."
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.base}",
+      "$description": "Duración de la entrada y la salida."
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.enter}",
+      "$description": "Curva de la entrada y la salida."
+    }
+  }
+}

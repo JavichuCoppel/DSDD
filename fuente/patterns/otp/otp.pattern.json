@@ -1,0 +1,108 @@
+{
+  "$schema": "../../schemas/pattern.schema.json",
+  "schemaVersion": "1.2.0",
+  "kind": "composition",
+  "id": "otp",
+  "name": "OTP",
+  "version": "1.0.1",
+  "status": "beta",
+  "description": "El paso de verificar a la persona con un código de un solo uso: a dónde se envía, el campo del código, el botón de verificar y el reenvío.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "parts": [
+    {
+      "name": "title",
+      "component": "heading",
+      "config": {
+        "level": "header-2"
+      },
+      "required": true,
+      "order": 1,
+      "description": "«Verifica tu identidad»."
+    },
+    {
+      "name": "instructions",
+      "component": "text",
+      "config": {
+        "textStyle": "md",
+        "color": "default"
+      },
+      "required": true,
+      "order": 2,
+      "description": "A dónde se envió el código y cuántas cifras tiene: «Enviamos un código de 6 dígitos al 81 •••• 4321»."
+    },
+    {
+      "name": "channel",
+      "component": "radio-group",
+      "config": {
+        "size": "md",
+        "orientation": "vertical",
+        "required": true
+      },
+      "required": false,
+      "order": 3,
+      "description": "A dónde se envía el código (SMS o correo), cuando la persona tiene más de uno. Va en el paso elegir-contacto."
+    },
+    {
+      "name": "code",
+      "component": "pin-field",
+      "config": {
+        "type": "numeric",
+        "size": "lg",
+        "mask": false,
+        "autocomplete": "one-time-code"
+      },
+      "required": true,
+      "order": 4,
+      "description": "El código, una casilla por cifra. Con autocomplete one-time-code el sistema lo propone desde el SMS."
+    },
+    {
+      "name": "error",
+      "component": "alert",
+      "config": {
+        "variant": "error",
+        "showIcon": true,
+        "dismissible": false
+      },
+      "required": false,
+      "order": 5,
+      "description": "Lo que el campo no dice: los intentos que quedan o que el código caducó, y qué hacer («Te quedan 2 intentos. Después tendrás que pedir otro código»). Que el código no es correcto lo dice el error del PinField: no se repite aquí."
+    },
+    {
+      "name": "submit",
+      "component": "button",
+      "config": {
+        "variant": "primary",
+        "size": "lg"
+      },
+      "required": true,
+      "order": 6,
+      "description": "«Verificar»."
+    },
+    {
+      "name": "resend",
+      "component": "link",
+      "config": {
+        "size": "md"
+      },
+      "required": true,
+      "order": 7,
+      "description": "«Reenviar código», con la cuenta atrás mientras no se puede."
+    }
+  ],
+  "rules": {
+    "always": [
+      "Las instrucciones dicen a dónde se envió el código, enmascarado.",
+      "El reenvío dice cuánto falta para poder pedir otro.",
+      "El error se anuncia y dice qué hacer."
+    ],
+    "never": [
+      "Borrar el código escrito al fallar: la persona lo corrige.",
+      "Enviar solo al completar la última cifra sin un botón de verificar."
+    ]
+  }
+}

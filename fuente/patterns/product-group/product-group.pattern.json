@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schemas/pattern.schema.json",
+  "schemaVersion": "1.2.0",
+  "kind": "composition",
+  "id": "product-group",
+  "name": "ProductGroup",
+  "version": "0.1.0",
+  "status": "beta",
+  "description": "Una selección corta de productos que se ve entera, sin deslizar: «Productos recomendados». El título de la selección, una ProductCard por producto en una cuadrícula de filas completas y, si hay listado detrás, «Ver todo».",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "parts": [
+    {
+      "name": "title",
+      "component": "heading",
+      "config": {
+        "level": "subheader-1"
+      },
+      "required": true,
+      "order": 1,
+      "description": "El título de la selección, arriba a la izquierda: dice qué tienen en común los productos («Productos recomendados»). Es el nombre accesible del grupo. Mismo estilo que el título del ProductCarousel."
+    },
+    {
+      "name": "see-all",
+      "component": "link",
+      "config": {
+        "size": "md"
+      },
+      "required": false,
+      "order": 2,
+      "description": "«Ver todo», a la derecha del título, con chevron-right al final: lleva al listado completo de la selección. Solo si ese listado existe."
+    },
+    {
+      "name": "product",
+      "pattern": "product-card",
+      "required": true,
+      "order": 3,
+      "description": "Una ProductCard por producto, en una cuadrícula de filas completas: dos columnas en las apps. Todas del mismo alto."
+    }
+  ],
+  "rules": {
+    "always": [
+      "El título dice qué tienen en común los productos: «Productos recomendados», «Lo más vendido en pantallas».",
+      "Todos los productos a la vista, en filas completas y como mucho dos: ninguna fila a medias.",
+      "Solo ProductCard, todas del mismo alto y con el botón a la misma altura.",
+      "«Ver todo» a la derecha del título, y solo cuando hay un listado completo detrás."
+    ],
+    "never": [
+      "Un ProductGroup sin título.",
+      "Deslizar en horizontal: una selección que se desliza es el ProductCarousel.",
+      "Paginar, cargar más, ordenar o filtrar: eso es el listado de una búsqueda o una categoría.",
+      "Mezclar tarjetas de producto con banners u otro contenido.",
+      "Una tarjeta de producto hecha con Image, Link, Price y Button sueltos: cada producto es la ProductCard."
+    ]
+  }
+}

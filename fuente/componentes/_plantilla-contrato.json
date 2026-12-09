@@ -1,0 +1,46 @@
+{
+  "$schema": "../schemas/contrato.schema.json",
+  "schemaVersion": "1.3.0",
+  "id": "nombre-del-componente",
+  "name": "NombreDelComponente",
+  "version": "0.1.0",
+  "category": "actions",
+  "description": "Hace algo por quien lo usa: una frase que empieza por un verbo.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "planned",
+    "android": "planned",
+    "ios": "planned"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "La superficie del componente."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests."
+  },
+  "data": [],
+  "bindings": [],
+  "config": [],
+  "state": [],
+  "interactions": {},
+  "accessibility": {
+    "role": "button",
+    "keyboard": [],
+    "properties": []
+  },
+  "events": [],
+  "constraints": [],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [],
+    "never": []
+  }
+}

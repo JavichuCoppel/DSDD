@@ -1,0 +1,9 @@
+{
+  "stepper": {
+    "$description": "Tokens del Stepper: la separación entre sus pasos. El indicador, el texto y el conector de cada paso son de stepper-step.",
+    "gap": {
+      "horizontal": { "$type": "dimension", "$value": "{spacing.8}", "$description": "En fila: entre la etiqueta de un paso y la del siguiente." },
+      "vertical": { "$type": "dimension", "$value": "{spacing.24}", "$description": "En columna: entre el final de un paso (su etiqueta o su descripción) y el siguiente. El conector lo cruza." }
+    }
+  }
+}

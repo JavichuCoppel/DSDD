@@ -1,0 +1,206 @@
+{
+  "bottom-nav-item": {
+    "$description": "Tokens del componente BottomNavItem: cada destino del BottomNav, elegido (selected) o no (unselected). El contador es un CounterBadge y lleva los suyos (counter-badge.*). Regla: componente → semántico → primitivo. Propuesta de /dsdd (16/11/2026).",
+    "unselected": {
+      "$description": "Un destino que no es el de la sección que se ve.",
+      "indicator": {
+        "$description": "El indicador, la píldora detrás del icono, y el icono encima.",
+        "bg": {
+          "default": {
+            "$type": "color",
+            "$value": "{action.tertiary.bg.default}"
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{surface.states.hover-subtle}"
+          },
+          "active": {
+            "$type": "color",
+            "$value": "{surface.states.active-subtle}"
+          },
+          "$description": "Fondo de la píldora: transparente en reposo, y el sombreado de cursor y de pulsado."
+        },
+        "icon": {
+          "default": {
+            "$type": "color",
+            "$value": "{text.body.secondary}"
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{text.body.secondary}"
+          },
+          "active": {
+            "$type": "color",
+            "$value": "{text.body.secondary}"
+          },
+          "$description": "Color del icono."
+        }
+      },
+      "label": {
+        "$description": "La etiqueta, sobre la barra (bottom-nav.bg).",
+        "text": {
+          "default": {
+            "$type": "color",
+            "$value": "{text.body.secondary}"
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{text.body.secondary}"
+          },
+          "active": {
+            "$type": "color",
+            "$value": "{text.body.secondary}"
+          },
+          "$description": "Color de la etiqueta."
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Anillo de foco de teclado, alrededor del destino."
+      }
+    },
+    "selected": {
+      "$description": "El destino de la sección que se ve: la píldora rellena del color de acción, que da 3:1 o más contra la barra en Coppel Light y en Coppel Dark en sus tres estados, y el icono en icon.inverse encima.",
+      "indicator": {
+        "$description": "El indicador, la píldora detrás del icono, y el icono encima.",
+        "bg": {
+          "default": {
+            "$type": "color",
+            "$value": "{action.secondary.border.default}"
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{action.secondary.border.hover}"
+          },
+          "active": {
+            "$type": "color",
+            "$value": "{action.secondary.border.active}"
+          },
+          "$description": "Fondo de la píldora: el azul de acción que da 3:1 o más contra la barra en los dos temas y en los tres estados (WCAG 1.4.11). En Coppel Light oscurece con el cursor y al pulsar; en Coppel Dark, aclara."
+        },
+        "icon": {
+          "default": {
+            "$type": "color",
+            "$value": "{icon.inverse}"
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{icon.inverse}"
+          },
+          "active": {
+            "$type": "color",
+            "$value": "{icon.inverse}"
+          },
+          "$description": "Color del icono sobre la píldora: blanco en Coppel Light y azul marino en Coppel Dark, el mismo en los tres estados."
+        }
+      },
+      "label": {
+        "$description": "La etiqueta, sobre la barra (bottom-nav.bg).",
+        "text": {
+          "default": {
+            "$type": "color",
+            "$value": "{action.secondary.text.default}"
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{action.secondary.text.hover}"
+          },
+          "active": {
+            "$type": "color",
+            "$value": "{action.secondary.text.active}"
+          },
+          "$description": "Color de la etiqueta, sobre la barra."
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Anillo de foco de teclado, alrededor del destino."
+      }
+    },
+    "indicator-width": {
+      "$type": "dimension",
+      "$value": "{spacing.56}",
+      "$description": "Ancho del indicador."
+    },
+    "indicator-height": {
+      "$type": "dimension",
+      "$value": "{spacing.32}",
+      "$description": "Alto del indicador."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.full}",
+      "$description": "Radio del indicador: una píldora."
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "$value": "{size.icon.lg}",
+      "$description": "Tamaño del icono."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{spacing.4}",
+      "$description": "Del indicador a la etiqueta."
+    },
+    "padding-top": {
+      "$type": "dimension",
+      "$value": "{spacing.12}",
+      "$description": "Del borde de arriba de la barra al indicador."
+    },
+    "padding-bottom": {
+      "$type": "dimension",
+      "$value": "{spacing.16}",
+      "$description": "De la etiqueta al borde de abajo de la barra, antes de la zona segura del sistema."
+    },
+    "padding-horizontal": {
+      "$type": "dimension",
+      "$value": "{spacing.4}",
+      "$description": "Margen a cada lado de la etiqueta, dentro de su columna."
+    },
+    "font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.label.sm}",
+      "$description": "Tamaño de la etiqueta."
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.label}"
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.body}",
+      "$description": "Peso de la etiqueta de un destino sin elegir."
+    },
+    "selected-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}",
+      "$description": "Peso de la etiqueta del destino elegido: la señal que no depende del color."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.label}"
+    },
+    "focus-ring": {
+      "$description": "Anillo de foco de teclado.",
+      "width": {
+        "$type": "dimension",
+        "$value": "{focus.width}"
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{focus.offset}"
+      }
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.fast}",
+      "$description": "Lo que tarda el indicador en aparecer al elegir el destino."
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.default}"
+    }
+  }
+}

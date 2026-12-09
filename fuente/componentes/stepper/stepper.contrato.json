@@ -1,0 +1,116 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "stepper",
+  "name": "Stepper",
+  "version": "0.3.2",
+  "category": "status",
+  "description": "Indica en qué paso de un proceso de varios pasos está la persona, cuáles ha completado y cuáles le faltan. No se pulsa: informa.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "La lista ordenada de pasos, en fila o en columna según config.orientation. Se anuncia como una lista con su nombre (accessibility.label)."
+    },
+    {
+      "name": "steps",
+      "kind": "slot",
+      "required": true,
+      "description": "Los pasos (StepperStep), de dos a seis, en el orden del proceso. Cada uno pinta su indicador, su etiqueta y el conector hasta el siguiente."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, checkout-steps)."
+  },
+  "data": [],
+  "bindings": [],
+  "config": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md"
+      ],
+      "default": "md",
+      "part": "steps",
+      "tokens": [
+        "stepper-step.size.*"
+      ],
+      "description": "Tamaño del indicador y del texto de todos los pasos, de los tokens stepper-step.size.*: md por defecto, sm en columnas estrechas y en el seguimiento de un pedido dentro de una tarjeta."
+    },
+    {
+      "name": "orientation",
+      "type": "enum",
+      "values": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal",
+      "part": "container",
+      "description": "En fila, con la etiqueta debajo de cada indicador, para un proceso que la persona recorre (la compra); en columna, con la etiqueta a la derecha, para un proceso con descripciones o que la persona sigue (el estado de un pedido)."
+    }
+  ],
+  "state": [
+    {
+      "name": "currentStep",
+      "type": "number",
+      "default": 1,
+      "part": "steps",
+      "description": "La posición del paso actual, desde 1. Los pasos anteriores se pintan completados y los siguientes, pendientes: el Stepper se lo dice a cada paso con su state.status. Lo declara quien lleva el proceso, nunca la persona desde el indicador."
+    },
+    {
+      "name": "stepProgress",
+      "type": "number",
+      "part": "steps",
+      "description": "Avance dentro del paso actual, en porcentaje de 1 a 99: el conector que sale de él se rellena hasta ahí y termina en un punto, porque la tarea de ese paso está en curso. Sin él, el conector va entero por recorrer. No vale en el último paso, que no tiene conector. Lo declara quien lleva el proceso; el Stepper se lo pasa al paso actual con su state.progress."
+    }
+  ],
+  "interactions": {},
+  "accessibility": {
+    "role": "list",
+    "keyboard": [],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "description": "Nombre del proceso para el lector de pantalla («Pasos de la compra»). No se ve: el título de la página ya lo dice."
+      }
+    ]
+  },
+  "events": [],
+  "constraints": [],
+  "rules": {
+    "always": [
+      "Entre 2 y 6 pasos, con etiquetas cortas (de 1 a 3 palabras) y del mismo tipo: o todas con verbo en imperativo, o todas con nombre.",
+      "Con 5 o 6 pasos en un teléfono, en columna: en fila no caben a la vez el indicador, el conector y la palabra más larga de cada etiqueta.",
+      "El paso actual se marca con state.currentStep y se anuncia como el paso actual; los completados y los pendientes lo dicen con palabras, no solo con su color.",
+      "Si la tarea del paso actual va por partes, su avance en state.stepProgress, con el porcentaje dicho para el lector de pantalla («en curso, 50%»).",
+      "Encima del contenido del paso, al principio de la página, y el mismo en todas las páginas del proceso.",
+      "Volver a un paso anterior es un botón o un enlace de la página, como «Regresar» o «Cambiar dirección», no el indicador.",
+      "En fila para el proceso que la persona recorre; en columna si los pasos llevan descripción o si la persona sigue un estado, como el de un pedido."
+    ],
+    "never": [
+      "Un solo paso, ni más de seis: con uno no hay proceso, y con más se pierde quien lo recorre; se agrupan pasos.",
+      "El porcentaje de todo el proceso o una espera: eso es un ProgressBar o un Spinner; el Stepper solo da el avance dentro del paso actual.",
+      "Avance en el último paso: no tiene conector, y terminar el proceso es completar su último paso.",
+      "Secciones que se pueden ver en cualquier orden: eso son unas pestañas o un Accordion.",
+      "Pasos pulsables para saltar adelante o atrás: el indicador informa, no navega.",
+      "El error de un paso en el indicador: el error va junto al campo o en un Alert, en la página del paso.",
+      "Iconos en unos pasos y números en otros: o todos llevan icono o ninguno.",
+      "Para dividir en bloques un formulario largo de una sola página: eso son encabezados (Heading), numerados si ayuda."
+    ]
+  },
+  "openQuestions": [
+    "¿Los procesos de Coppel que hoy tienen más de seis pasos (si los hay) se pueden agrupar en seis, o hace falta otro patrón para ellos?"
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "select-option": {
+    "$description": "Tokens de una opción de la lista del Select.",
+    "bg": {
+      "default": {
+        "$type": "color",
+        "$value": "{surface.raised}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{surface.states.hover-subtle}",
+        "$description": "Con el cursor y la opción activa con el teclado."
+      },
+      "active": {
+        "$type": "color",
+        "$value": "{surface.states.active-subtle}"
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{surface.raised}"
+      }
+    },
+    "text": {
+      "default": {
+        "$type": "color",
+        "$value": "{text.body.default}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{text.body.default}"
+      },
+      "active": {
+        "$type": "color",
+        "$value": "{text.body.default}"
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{field.text.disabled}"
+      }
+    },
+    "check": {
+      "icon": {
+        "$type": "color",
+        "$value": "{icon.default}",
+        "$description": "El check de la elegida. Con la seminegrita, la marca sin depender del color."
+      }
+    },
+    "focus-ring": {
+      "color": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Anillo por dentro de la opción activa con el teclado, sobre el fondo de hover."
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{focus.width}"
+      }
+    },
+    "size": {
+      "sm": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.sm}",
+          "$description": "Alto de la fila."
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.8}"
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.8}",
+          "$description": "Entre la etiqueta y el check."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.md}"
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.icon.sm}"
+        }
+      },
+      "md": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.md}"
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.12}"
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.8}"
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.lg}"
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.icon.md}"
+        }
+      },
+      "lg": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.lg}",
+          "$description": "En las apps, el alto de la fila es su área táctil: 48 dp en Android y 48 pt en iOS."
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.16}"
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.8}"
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.lg}"
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.icon.md}"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.none}",
+      "$description": "Sin radio: la opción ocupa el ancho de la lista y el radio es el de la lista."
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.body}"
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.body}",
+      "$description": "Opción sin elegir."
+    },
+    "selected-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}",
+      "$description": "Opción elegida, en seminegrita."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.body}"
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.fast}"
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.default}"
+    }
+  }
+}

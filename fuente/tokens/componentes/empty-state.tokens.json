@@ -1,0 +1,147 @@
+{
+  "empty-state": {
+    "$description": "Tokens del EmptyState: el bloque que explica por qué no hay contenido y ofrece la salida. Regla: componente → semántico → primitivo. Propuesta de /dsdd (20/11/2026), desde el Empty State de Web de producción como inventario. No tiene superficie propia: se apoya en la de su contenedor. Las acciones son Button y se pintan con sus tokens (regla 31).",
+    "title": {
+      "$description": "El título.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.heading.default}",
+          "$description": "Color del título."
+        }
+      }
+    },
+    "description": {
+      "$description": "El texto bajo el título.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.secondary}",
+          "$description": "Color del texto: un paso por debajo del título, a 4,5:1 sobre las superficies de los dos temas."
+        }
+      }
+    },
+    "illustration": {
+      "$description": "El spot o el icono.",
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.default}",
+          "$description": "La línea del spot y el icono: la que fija Fundamentos › Spots."
+        }
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{spot.accent.coppel}",
+        "$description": "El círculo de color del spot, el de Coppel. Es ornamento: no lleva información."
+      }
+    },
+    "size": {
+      "$description": "Las dos tallas: lg ocupa una pantalla o una página; sm va dentro de una sección o una tarjeta.",
+      "lg": {
+        "padding-vertical": {
+          "$type": "dimension",
+          "$value": "{spacing.48}",
+          "$description": "Relleno de arriba y de abajo."
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.24}",
+          "$description": "Relleno de los lados."
+        },
+        "max-width": {
+          "$type": "dimension",
+          "$value": "{size.message.max-width}",
+          "$description": "Ancho máximo del bloque: el de un mensaje, para que las líneas del texto se lean bien."
+        },
+        "illustration-size": {
+          "$type": "dimension",
+          "$value": "{size.icon.2xl}",
+          "$description": "El spot, a su tamaño de construcción: 48 con línea de 2 (Fundamentos › Spots)."
+        },
+        "illustration-gap": {
+          "$type": "dimension",
+          "$value": "{spacing.16}",
+          "$description": "Del dibujo al título."
+        },
+        "title-typography": {
+          "$type": "typography",
+          "$value": "{typography.header.3}",
+          "$description": "El título."
+        },
+        "text-gap": {
+          "$type": "dimension",
+          "$value": "{spacing.8}",
+          "$description": "Del título al texto."
+        },
+        "description-typography": {
+          "$type": "typography",
+          "$value": "{typography.body.lg}",
+          "$description": "El texto."
+        },
+        "actions-gap": {
+          "$type": "dimension",
+          "$value": "{spacing.24}",
+          "$description": "De los textos a las acciones."
+        },
+        "action-gap": {
+          "$type": "dimension",
+          "$value": "{spacing.12}",
+          "$description": "Entre las dos acciones, en fila o apiladas."
+        }
+      },
+      "sm": {
+        "padding-vertical": {
+          "$type": "dimension",
+          "$value": "{spacing.24}",
+          "$description": "Relleno de arriba y de abajo."
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.16}",
+          "$description": "Relleno de los lados."
+        },
+        "max-width": {
+          "$type": "dimension",
+          "$value": "{size.message.max-width}",
+          "$description": "Ancho máximo del bloque."
+        },
+        "illustration-size": {
+          "$type": "dimension",
+          "$value": "{size.icon.xl}",
+          "$description": "El icono."
+        },
+        "illustration-gap": {
+          "$type": "dimension",
+          "$value": "{spacing.12}",
+          "$description": "Del dibujo al título."
+        },
+        "title-typography": {
+          "$type": "typography",
+          "$value": "{typography.subheader.2}",
+          "$description": "El título."
+        },
+        "text-gap": {
+          "$type": "dimension",
+          "$value": "{spacing.4}",
+          "$description": "Del título al texto."
+        },
+        "description-typography": {
+          "$type": "typography",
+          "$value": "{typography.body.md}",
+          "$description": "El texto."
+        },
+        "actions-gap": {
+          "$type": "dimension",
+          "$value": "{spacing.16}",
+          "$description": "De los textos a las acciones."
+        },
+        "action-gap": {
+          "$type": "dimension",
+          "$value": "{spacing.8}",
+          "$description": "Entre las dos acciones."
+        }
+      }
+    }
+  }
+}

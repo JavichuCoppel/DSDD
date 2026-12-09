@@ -1,0 +1,154 @@
+{
+  "$description": "Tokens de la ProgressBar. Todos apuntan a semánticos.",
+  "progress-bar": {
+    "label": {
+      "$description": "Etiqueta: qué se está completando.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Color de la etiqueta."
+        }
+      }
+    },
+    "value": {
+      "$description": "Valor: cuánto va, en porcentaje o en el texto de data.valueText.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.secondary}",
+          "$description": "Color del valor."
+        }
+      }
+    },
+    "track": {
+      "$description": "Pista: lo que queda por completar.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{indicator.track}",
+          "$description": "Color de la pista."
+        }
+      }
+    },
+    "fill": {
+      "$description": "Relleno: lo que ya se completó.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{indicator.fill}",
+          "$description": "Color del relleno, y del tramo que se mueve en la indeterminada."
+        }
+      }
+    },
+    "stop": {
+      "$description": "Marca de fin: el punto que señala el final de la pista.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{indicator.fill}",
+          "$description": "Color de la marca de fin: el del relleno, para que el final de la pista se vea con 3:1."
+        }
+      }
+    },
+    "size": {
+      "$description": "Tamaños: el grosor de la barra y el texto. Las apps usan lg.",
+      "sm": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{spacing.4}",
+          "$description": "Grosor de la pista, del relleno y del diámetro de la marca de fin."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.sm}",
+          "$description": "Tamaño de la etiqueta y del valor."
+        }
+      },
+      "md": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{spacing.6}",
+          "$description": "Grosor de la pista, del relleno y del diámetro de la marca de fin."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.md}",
+          "$description": "Tamaño de la etiqueta y del valor."
+        }
+      },
+      "lg": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{spacing.8}",
+          "$description": "Grosor de la pista, del relleno y del diámetro de la marca de fin."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.lg}",
+          "$description": "Tamaño de la etiqueta y del valor."
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.full}",
+      "$description": "Esquinas de la pista, del relleno y de la marca de fin: redondas."
+    },
+    "track-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.4}",
+      "$description": "Hueco entre el relleno y la pista, y entre el tramo de la indeterminada y la pista."
+    },
+    "label-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.8}",
+      "$description": "Separación entre la línea de la etiqueta y el valor, y la barra."
+    },
+    "value-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.8}",
+      "$description": "Separación entre la etiqueta y el valor, en la misma línea: la etiqueta ocupa lo que sobra y no llega a tocar el valor."
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.body}",
+      "$description": "Familia de la etiqueta y del valor."
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}",
+      "$description": "Peso de la etiqueta y del valor. En Sharp Sans, el 400 pinta muy poca tinta para un texto de 12 a 16 px."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.label}",
+      "$description": "Interlineado de la etiqueta y del valor."
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.base}",
+      "$description": "Lo que tarda el relleno en llegar a su valor nuevo."
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.default}",
+      "$description": "Curva con la que el relleno llega a su valor nuevo."
+    },
+    "loop-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.loop}",
+      "$description": "Lo que tarda el tramo de la indeterminada en recorrer la pista de un extremo al otro; con «reducir movimiento», cada ida o vuelta de su pulso."
+    },
+    "loop-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.default}",
+      "$description": "Curva del recorrido y del pulso de la indeterminada: arranca y frena, porque empieza y acaba. La lineal, motion.easing.loop, es la de un giro continuo."
+    },
+    "pulse-opacity": {
+      "$type": "number",
+      "$value": "{opacity.loading}",
+      "$description": "Con «reducir movimiento», la indeterminada no se desplaza: su tramo, quieto en el centro, va de opacidad completa a esta y vuelve."
+    }
+  }
+}

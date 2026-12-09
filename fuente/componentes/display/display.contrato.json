@@ -1,0 +1,95 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "display",
+  "name": "Display",
+  "version": "0.2.1",
+  "category": "typography",
+  "description": "Pone el titular de una portada o de una campaña con el estilo display, el único con la familia de titulares (Reckless).",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "planned",
+    "android": "planned",
+    "ios": "planned"
+  },
+  "anatomy": [
+    {
+      "name": "text",
+      "kind": "text",
+      "required": true,
+      "description": "El titular, con el estilo typography.display (48 px, 36 en móvil) y el color de config.color."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, campaign-hero-title)."
+  },
+  "data": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": true,
+      "description": "El texto del titular.",
+      "part": "text",
+      "tokens": [
+        "typography.display"
+      ]
+    }
+  ],
+  "bindings": [],
+  "config": [
+    {
+      "name": "color",
+      "type": "enum",
+      "values": [
+        "default",
+        "inverse"
+      ],
+      "default": "default",
+      "description": "Rol de color del titular: default sobre fondo claro, inverse sobre fondo oscuro o sobre una imagen. Solo roles text.*.",
+      "tokens": [
+        "text.heading.default",
+        "text.heading.inverse"
+      ],
+      "part": "text"
+    },
+    {
+      "name": "align",
+      "type": "enum",
+      "values": [
+        "start",
+        "center",
+        "end"
+      ],
+      "default": "start",
+      "description": "Alineación del texto dentro de su ancho. start y end siguen la dirección de lectura.",
+      "part": "text"
+    }
+  ],
+  "state": [],
+  "interactions": {},
+  "accessibility": {
+    "role": "heading",
+    "keyboard": [],
+    "properties": []
+  },
+  "events": [],
+  "constraints": [],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Solo en el titular de una portada o de una campaña.",
+      "Uno por pantalla."
+    ],
+    "never": [
+      "Dos en la misma pantalla.",
+      "En un formulario o en un flujo de compra.",
+      "Para el titular de una sección: eso es Heading."
+    ]
+  },
+  "openQuestions": [
+    "Ningún repositorio tiene hoy un Display: ¿quién lo construye en cada plataforma, y el lg del Text de Web es su antecedente?"
+  ]
+}

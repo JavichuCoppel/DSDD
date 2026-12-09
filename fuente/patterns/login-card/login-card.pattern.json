@@ -1,0 +1,102 @@
+{
+  "$schema": "../../schemas/pattern.schema.json",
+  "schemaVersion": "1.2.0",
+  "kind": "composition",
+  "id": "login-card",
+  "name": "LoginCard",
+  "version": "1.0.1",
+  "status": "beta",
+  "description": "La invitación a iniciar sesión dentro de una pantalla de la app: un título, una frase y los botones de iniciar sesión y crear cuenta.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "not-applicable",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "notApplicable": {
+    "web": "En web, iniciar sesión es una página propia y el acceso está en el Header: la invitación en tarjeta es de las apps."
+  },
+  "parts": [
+    {
+      "name": "container",
+      "component": "card",
+      "config": {
+        "variant": "elevated",
+        "padding": "lg",
+        "pressable": false
+      },
+      "required": true,
+      "order": 1,
+      "description": "La Card elevada, para que se separe del contenido de la pantalla."
+    },
+    {
+      "name": "title",
+      "component": "heading",
+      "in": "container.header",
+      "config": {
+        "level": "subheader-1"
+      },
+      "required": true,
+      "order": 2,
+      "description": "Lo que gana la persona al entrar: «Inicia sesión para ver tus pedidos»."
+    },
+    {
+      "name": "close",
+      "component": "icon-button",
+      "in": "container.header",
+      "config": {
+        "variant": "tertiary-neutral",
+        "size": "sm"
+      },
+      "required": false,
+      "order": 3,
+      "description": "Cerrar, si la invitación se puede descartar. Su nombre accesible es «Cerrar»."
+    },
+    {
+      "name": "message",
+      "component": "text",
+      "in": "container.body",
+      "config": {
+        "textStyle": "md",
+        "color": "secondary"
+      },
+      "required": true,
+      "order": 4,
+      "description": "Una frase que explica para qué sirve la cuenta."
+    },
+    {
+      "name": "login",
+      "component": "button",
+      "in": "container.actions",
+      "config": {
+        "variant": "primary",
+        "size": "md"
+      },
+      "required": true,
+      "order": 5,
+      "description": "«Iniciar sesión»."
+    },
+    {
+      "name": "signup",
+      "component": "button",
+      "in": "container.actions",
+      "config": {
+        "variant": "secondary",
+        "size": "md"
+      },
+      "required": true,
+      "order": 6,
+      "description": "«Crear cuenta»."
+    }
+  ],
+  "rules": {
+    "always": [
+      "Iniciar sesión es el botón principal y crear cuenta, el secundario.",
+      "El título dice qué se gana, no «Inicia sesión» a secas."
+    ],
+    "never": [
+      "Más de una LoginCard en la misma pantalla.",
+      "Sin cerrar en una pantalla que se puede usar sin cuenta."
+    ]
+  }
+}

@@ -1,0 +1,384 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.2.0",
+  "id": "date-picker",
+  "name": "DatePicker",
+  "version": "0.2.3",
+  "category": "inputs",
+  "description": "Campo para elegir un día, normalmente futuro (una entrega, una cita, un pago): se escribe en DD/MM/AAAA o se elige en un calendario que abre su botón, con la etiqueta encima, su texto de ayuda y su error.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "label",
+      "kind": "text",
+      "required": true,
+      "description": "El nombre del dato, encima de la caja y siempre visible. Es el nombre accesible del campo."
+    },
+    {
+      "name": "required-indicator",
+      "kind": "indicator",
+      "presentWhen": "config.required",
+      "description": "El asterisco detrás de la etiqueta. No es la única señal: el campo se anuncia como obligatorio."
+    },
+    {
+      "name": "box",
+      "kind": "control",
+      "required": true,
+      "interactive": true,
+      "description": "El rectángulo con borde donde se escribe la fecha. Se pulsa en cualquier punto y pone el foco en el texto, con el teclado numérico; no abre el calendario."
+    },
+    {
+      "name": "value",
+      "kind": "text",
+      "required": true,
+      "description": "La fecha. Mientras se escribe, en DD/MM/AAAA, que es también el placeholder con la caja vacía. Sin foco y con una fecha válida, en texto, con el formato de config.displayFormat («17 de agosto de 2026» o «lun, 17 de ago»)."
+    },
+    {
+      "name": "calendar-button",
+      "kind": "control",
+      "interactive": true,
+      "description": "Botón con el icono calendar al final de la caja. Abre y cierra el calendario. Con disabled se ve apagado, y con readOnly no aparece."
+    },
+    {
+      "name": "helper-text",
+      "kind": "text",
+      "presentWhen": "data.helperText",
+      "description": "Texto de apoyo debajo de la caja: el formato DD/MM/AAAA, que sigue a la vista mientras se escribe, y para qué es la fecha o entre qué días se puede elegir."
+    },
+    {
+      "name": "error-text",
+      "kind": "text",
+      "presentWhen": "state.invalid",
+      "description": "Qué falta o qué está mal, con el icono de error delante, en el lugar del texto de ayuda."
+    },
+    {
+      "name": "calendar",
+      "kind": "container",
+      "presentWhen": "bindings.open",
+      "description": "El calendario de un mes, con su cabecera, los días de la semana y los días. En web, en una capa debajo de la caja; en las apps, en un diálogo."
+    },
+    {
+      "name": "month",
+      "kind": "text",
+      "presentWhen": "bindings.open",
+      "description": "El mes y el año que enseña el calendario, en texto («agosto de 2026»). Se anuncia cuando cambia."
+    },
+    {
+      "name": "previous",
+      "kind": "control",
+      "interactive": true,
+      "presentWhen": "bindings.open",
+      "description": "Botón con el icono chevron-left que pasa al mes anterior. Se deshabilita en el mes de config.min."
+    },
+    {
+      "name": "next",
+      "kind": "control",
+      "interactive": true,
+      "presentWhen": "bindings.open",
+      "description": "Botón con el icono chevron-right que pasa al mes siguiente. Se deshabilita en el mes de config.max."
+    },
+    {
+      "name": "weekdays",
+      "kind": "text",
+      "presentWhen": "bindings.open",
+      "description": "Las abreviaturas de los días, de lunes a domingo: lun, mar, mié, jue, vie, sáb, dom. Cada una se anuncia con el nombre entero."
+    },
+    {
+      "name": "day",
+      "kind": "control",
+      "interactive": true,
+      "presentWhen": "bindings.open",
+      "description": "Un día del mes, en su celda. Se pulsa para elegirlo. Fuera de config.min y config.max se ve apagado, y si está en config.unavailableDates, apagado y tachado: ninguno de los dos se elige. Los huecos de otros meses quedan vacíos."
+    },
+    {
+      "name": "today",
+      "kind": "control",
+      "interactive": true,
+      "presentWhen": "bindings.open",
+      "description": "El día de hoy, con un anillo alrededor del número. Se elige como cualquier otro día, si está en el rango."
+    },
+    {
+      "name": "selected-day",
+      "kind": "control",
+      "interactive": true,
+      "presentWhen": "bindings.value",
+      "description": "El día de bindings.value, en un círculo relleno y con el número en seminegrita. Si es hoy, el relleno gana al anillo. Lleva los colores del Button primary sin ser un Button: es una celda de la cuadrícula del calendario, con `aria-selected`."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, checkout-delivery-date)."
+  },
+  "data": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "part": "label",
+      "maxWords": 3,
+      "description": "El nombre del dato, corto (hasta tres palabras), con mayúscula inicial y tildes, sin punto final, signos de exclamación o interrogación ni emojis («Fecha de entrega»)."
+    },
+    {
+      "name": "helperText",
+      "type": "string",
+      "part": "helper-text",
+      "description": "Texto de ayuda: para qué es la fecha o entre qué días se puede elegir («Entre el 17 y el 30 de agosto»)."
+    },
+    {
+      "name": "errorText",
+      "type": "string",
+      "part": "error-text",
+      "description": "Qué tiene que hacer la persona para corregir el error («Elige un día entre el 17 y el 30 de agosto»). Sustituye a helperText mientras state.invalid es true."
+    }
+  ],
+  "bindings": [
+    {
+      "name": "value",
+      "type": "string",
+      "default": "",
+      "changeEvent": "onValueChange",
+      "part": "value",
+      "description": "El día elegido, en ISO 8601 (AAAA-MM-DD, «2026-08-17»), o «» sin ninguno. La persona lo cambia al pulsar un día del calendario o al terminar de escribir una fecha válida: se emite onValueChange con el valor nuevo, y quien usa el componente lo guarda."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": false,
+      "changeEvent": "onOpenChange",
+      "part": "calendar",
+      "description": "Si el calendario está abierto. La persona lo abre con boton-calendario y lo cierra al elegir un día, al pulsar fuera, con Escape o con el mismo botón: se emite onOpenChange."
+    }
+  ],
+  "config": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "part": "box",
+      "tokens": [
+        "date-picker.size.*"
+      ],
+      "description": "Alto de la caja, tamaño del texto y lado de cada día del calendario, de los tokens date-picker.size.*: sm para filtros densos en web, md por defecto en web y lg en las apps."
+    },
+    {
+      "name": "displayFormat",
+      "type": "enum",
+      "values": [
+        "long",
+        "short"
+      ],
+      "default": "long",
+      "part": "value",
+      "description": "Cómo se enseña la fecha elegida sin foco: long, «17 de agosto de 2026»; short, «lun, 17 de ago», sin año, solo cuando la fecha cae en los próximos meses del mismo año. Se escribe siempre en DD/MM/AAAA."
+    },
+    {
+      "name": "unavailableDates",
+      "type": "list",
+      "items": "string",
+      "default": [],
+      "part": "day",
+      "description": "Los días que no se pueden elegir aunque estén entre config.min y config.max, en ISO 8601 (AAAA-MM-DD): festivos, días sin reparto. Los pone cada producto, que no los cambia la persona: no hay ninguno común en Coppel. Se ven apagados y tachados, se anuncian «no disponible», y una fecha escrita que esté en la lista da error al salir del campo."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": false,
+      "part": "required-indicator",
+      "description": "Hay que elegir un día para continuar. Pinta el asterisco y anuncia el campo como obligatorio; la comprobación la describe validation."
+    },
+    {
+      "name": "min",
+      "type": "string",
+      "description": "El primer día que se puede elegir, en ISO 8601 (AAAA-MM-DD). Lo fija cada producto: no hay uno común en Coppel. Los días anteriores se ven apagados, y una fecha escrita anterior da error al salir del campo."
+    },
+    {
+      "name": "max",
+      "type": "string",
+      "description": "El último día que se puede elegir, en ISO 8601 (AAAA-MM-DD). Lo fija cada producto. Los días posteriores se ven apagados, y una fecha escrita posterior da error al salir del campo."
+    }
+  ],
+  "state": [
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "part": "box",
+      "description": "Hay un error: la caja pasa al borde de error y data.errorText sustituye al texto de ayuda."
+    },
+    {
+      "name": "readOnly",
+      "type": "boolean",
+      "default": false,
+      "part": "box",
+      "description": "Se ve la fecha y recibe el foco, pero no se escribe y boton-calendario no aparece.",
+      "overrides": [
+        "events.onValueChange",
+        "events.onOpenChange",
+        "state.invalid"
+      ]
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "No se puede usar ni enfocar. Debe explicarse por qué en la pantalla.",
+      "overrides": [
+        "interactions",
+        "events.onValueChange",
+        "events.onOpenChange",
+        "state.invalid",
+        "state.readOnly"
+      ]
+    }
+  ],
+  "interactions": {
+    "box": [
+      "hover",
+      "focus"
+    ],
+    "calendar-button": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ],
+    "previous": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ],
+    "next": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ],
+    "day": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ],
+    "today": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ],
+    "selected-day": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "textbox",
+    "keyboard": [
+      "activate",
+      "navigate",
+      "select",
+      "dismiss"
+    ],
+    "properties": [
+      {
+        "name": "hint",
+        "type": "string",
+        "description": "Pista adicional que no está en la pantalla. El formato ya no va aquí: lo dice helperText, que se anuncia con la caja, y así no se repite."
+      },
+      {
+        "name": "calendarButtonLabel",
+        "type": "string",
+        "default": "Elegir fecha",
+        "description": "Nombre accesible de boton-calendario, y del calendario que abre."
+      },
+      {
+        "name": "previousMonthLabel",
+        "type": "string",
+        "default": "Mes anterior",
+        "description": "Nombre accesible de anterior."
+      },
+      {
+        "name": "nextMonthLabel",
+        "type": "string",
+        "default": "Mes siguiente",
+        "description": "Nombre accesible de siguiente."
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onValueChange",
+      "type": "event",
+      "payload": "string",
+      "description": "Se emite al elegir un día distinto del elegido, o al terminar de escribir una fecha válida, con su AAAA-MM-DD; y con «» al vaciar la caja. Es el aviso de cambio de bindings.value. No se emite con disabled ni con readOnly, ni con una fecha a medio escribir."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "event",
+      "payload": "boolean",
+      "description": "Se emite al abrir o cerrar el calendario, con true o false. Es el aviso de cambio de bindings.open."
+    }
+  ],
+  "validation": {
+    "checks": [
+      "required",
+      "min",
+      "max"
+    ],
+    "showOn": "blur",
+    "sets": "state.invalid",
+    "message": "data.errorText"
+  },
+  "constraints": [
+    {
+      "when": {
+        "state.invalid": true
+      },
+      "require": {
+        "present": "data.errorText"
+      },
+      "severity": "error",
+      "message": "Un error necesita su texto: data.errorText dice qué hacer."
+    },
+    {
+      "when": {
+        "config.required": true
+      },
+      "require": {
+        "present": "data.errorText"
+      },
+      "severity": "warning",
+      "message": "Un campo obligatorio necesita el texto que se enseña si se deja sin fecha."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/mensajes-de-error"
+  },
+  "rules": {
+    "always": [
+      "La etiqueta encima de la caja, siempre visible: corta, con mayúscula inicial y sin punto final.",
+      "Un solo día, normalmente futuro: la entrega, la cita o el pago. config.min y config.max los pone cada producto.",
+      "data.helperText dice entre qué días se puede elegir cuando hay config.min o config.max.",
+      "data.helperText dice también el formato, DD/MM/AAAA, que así sigue a la vista mientras se escribe: el placeholder desaparece con el primer número («Ejemplo: 25/08/2026. Elige un día entre el 17 y el 30 de agosto»), con el ejemplo como en los mensajes de error.",
+      "El error se enseña al salir del campo y dice cómo corregirlo, en data.errorText.",
+      "El mismo config.size que el resto de campos del formulario; en las apps, lg."
+    ],
+    "never": [
+      "Un periodo con fecha de inicio y de fin: el DatePicker elige un día.",
+      "Una fecha lejana en el pasado, como la de nacimiento: eso se escribe en un TextField, sin calendario.",
+      "Una hora: el DatePicker no la lleva.",
+      "config.displayFormat short con una fecha que puede caer en otro año: sin año, sería ambigua.",
+      "El color como única señal de hoy, del día elegido, del que no está disponible o del error.",
+      "disabled para enseñar una fecha que no se puede cambiar: eso es readOnly."
+    ]
+  },
+  "openQuestions": [
+    "Si algún producto necesita un periodo (de un día a otro), ¿se amplía el DatePicker o es otro componente?"
+  ]
+}

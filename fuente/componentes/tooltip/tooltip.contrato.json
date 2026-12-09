@@ -1,0 +1,132 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.2.0",
+  "id": "tooltip",
+  "name": "Tooltip",
+  "version": "0.5.1",
+  "category": "feedback",
+  "description": "Nombra o explica en una frase corta el control sobre el que se pasa el cursor o que recibe el foco, sin sacar de la pantalla.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "not-applicable"
+  },
+  "notApplicable": {
+    "ios": "En iOS el tooltip solo existe con puntero (iPad y Mac), y las apps de Coppel solo se usan en teléfono."
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "La superficie invertida sobre la página, azul marino en Coppel Light, con el texto dentro. Flota por encima de todo y no se pulsa."
+    },
+    {
+      "name": "text",
+      "kind": "text",
+      "required": true,
+      "description": "La frase del tooltip, en una línea si cabe. Se parte en varias al llegar al ancho máximo."
+    },
+    {
+      "name": "arrow",
+      "kind": "indicator",
+      "required": false,
+      "description": "El pico que apunta al control que lo abre, del mismo color que el contenedor. Sale del lado que mira al control (config.placement) y se coloca al inicio, en el centro o al final de ese lado (config.align).",
+      "presentWhen": "config.showArrow"
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, header-voice-search-tooltip)."
+  },
+  "data": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": true,
+      "description": "Lo que dice el tooltip: el nombre del control o una pista breve. Es texto plano, sin enlaces ni formato.",
+      "part": "text",
+      "maxWords": 12
+    }
+  ],
+  "bindings": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": false,
+      "changeEvent": "onOpenChange",
+      "description": "Si el tooltip está a la vista. Se abre al pasar el cursor por el control o al darle el foco, y se cierra al salir de los dos o con Escape. Su valor lo guarda quien usa el componente."
+    }
+  ],
+  "config": [
+    {
+      "name": "placement",
+      "type": "enum",
+      "values": [
+        "top",
+        "bottom",
+        "start",
+        "end"
+      ],
+      "default": "top",
+      "description": "Lado del control en que prefiere salir. Si no cabe, la plataforma lo pasa al lado contrario. start y end siguen el sentido de lectura.",
+      "part": "arrow"
+    },
+    {
+      "name": "align",
+      "type": "enum",
+      "values": [
+        "start",
+        "center",
+        "end"
+      ],
+      "default": "center",
+      "description": "Dónde queda la flecha a lo largo del lado: al inicio, en el centro o al final, y con ella el tooltip, alineado con ese borde del control. start y end siguen el sentido de lectura en top y bottom, y van de arriba abajo en start y end.",
+      "part": "arrow"
+    },
+    {
+      "name": "showArrow",
+      "type": "boolean",
+      "default": true,
+      "description": "Si lleva flecha. Sin ella, el tooltip sale igual junto al control, sin señalarlo.",
+      "part": "arrow"
+    }
+  ],
+  "state": [],
+  "interactions": {},
+  "accessibility": {
+    "role": "tooltip",
+    "keyboard": [
+      "dismiss"
+    ],
+    "properties": []
+  },
+  "events": [
+    {
+      "name": "onOpenChange",
+      "type": "event",
+      "description": "Se emite al abrirse o cerrarse, con el valor nuevo. Es el aviso de cambio de bindings.open.",
+      "payload": "boolean"
+    }
+  ],
+  "constraints": [],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Para nombrar un botón de solo icono o dar una pista breve de un control que se puede enfocar.",
+      "Con una frase corta. Si nombra un botón de solo icono, dice lo mismo que su nombre accesible; si no, completa lo que el control ya dice.",
+      "Que se abra con el cursor y con el foco, que se pueda pasar el cursor por encima sin que se cierre y que se cierre con Escape."
+    ],
+    "never": [
+      "Con información imprescindible para seguir: si se pierde cuando no se abre, va en la pantalla.",
+      "Con enlaces, botones o cualquier otro control dentro: para guiar por una pantalla, paso a paso, está el Coachmark.",
+      "Sobre algo que no recibe el foco, como un texto suelto o un control deshabilitado.",
+      "Como única forma de explicar algo en las apps: en una pantalla táctil solo sale con una pulsación larga, que nadie descubre.",
+      "Para la ayuda de un campo de formulario: va en su texto de ayuda (data.helperText del campo), siempre visible.",
+      "Para la ayuda de un campo que pasa de dos líneas: se abre con un Button tertiary bajo el campo («Cómo encontrarlo») que abre un Modal en web o un BottomSheet en las apps."
+    ]
+  }
+}

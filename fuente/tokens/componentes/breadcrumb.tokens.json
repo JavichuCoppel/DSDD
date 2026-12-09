@@ -1,0 +1,87 @@
+{
+  "$description": "Tokens del Breadcrumb. Todos apuntan a semánticos.",
+  "breadcrumb": {
+    "$description": "Migas: los niveles superiores son Links del DSDD, con sus propios tokens; aquí van la página actual, los separadores y las medidas.",
+    "current": {
+      "$description": "La página actual: texto, no enlace.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Texto de la página actual."
+        }
+      }
+    },
+    "separator": {
+      "$description": "El chevron-right entre dos niveles. Decorativo.",
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.default}",
+          "$description": "Color del separador."
+        }
+      }
+    },
+    "size": {
+      "sm": {
+        "$description": "Pequeño: con Links sm.",
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.sm}",
+          "$description": "Tamaño del texto de la página actual."
+        },
+        "separator-size": {
+          "$type": "dimension",
+          "$value": "{size.icon.xs}",
+          "$description": "Tamaño del separador."
+        }
+      },
+      "md": {
+        "$description": "Mediano (por defecto): con Links md.",
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.md}",
+          "$description": "Tamaño del texto de la página actual."
+        },
+        "separator-size": {
+          "$type": "dimension",
+          "$value": "{size.icon.sm}",
+          "$description": "Tamaño del separador."
+        }
+      },
+      "lg": {
+        "$description": "Grande: con Links lg.",
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.lg}",
+          "$description": "Tamaño del texto de la página actual."
+        },
+        "separator-size": {
+          "$type": "dimension",
+          "$value": "{size.icon.md}",
+          "$description": "Tamaño del separador."
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{spacing.4}",
+      "$description": "Separación entre un nivel y su separador, y entre filas si los niveles pasan a otra línea."
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.body}",
+      "$description": "Familia del texto de la página actual."
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.body}",
+      "$description": "Peso de la página actual: 400, frente al 600 de los Links."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.body}",
+      "$description": "Interlineado de la página actual, igual que el de los Links."
+    }
+  }
+}

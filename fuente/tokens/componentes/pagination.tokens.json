@@ -1,0 +1,60 @@
+{
+  "pagination": {
+    "$description": "Tokens del Pagination: la separación entre sus piezas y el texto de la elipsis y de compact. Cada número lleva los suyos (pagination-item.*) y las flechas, los del IconButton tertiary-neutral (icon-button.*). Regla: componente → semántico → primitivo. Propuesta de /dsdd (18/11/2026).",
+    "gap": {
+      "$type": "dimension",
+      "$value": "{spacing.4}",
+      "$description": "Entre dos piezas de la fila: flechas, números y elipsis."
+    },
+    "ellipsis": {
+      "$description": "La elipsis «…» de las páginas que se saltan. No se pulsa.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.secondary}",
+          "$description": "Color de la elipsis."
+        }
+      }
+    },
+    "current-page": {
+      "$description": "El texto «Página 3 de 10» de compact. No se pulsa.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Color del texto."
+        }
+      }
+    },
+    "size": {
+      "$description": "Tamaño del texto de la elipsis y de compact, por tamaño.",
+      "sm": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.label.sm}",
+          "$description": "Tamaño del texto."
+        }
+      },
+      "md": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.label.md}",
+          "$description": "Tamaño del texto."
+        }
+      }
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.label}"
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.body}",
+      "$description": "Peso del texto de la elipsis y de compact."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.label}"
+    }
+  }
+}

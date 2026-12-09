@@ -1,0 +1,168 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "badge",
+  "name": "Badge",
+  "version": "0.4.1",
+  "category": "status",
+  "description": "Señala un estado o un atributo de lo que acompaña, como un producto nuevo, en oferta o sin existencias, con una etiqueta corta que no se pulsa.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "La superficie, que abraza su contenido y no se pulsa. Con config.appearance subtle, el fondo suave del tono y esquinas pequeñas; con plain, sin fondo y sin relleno a los lados, alineada con el texto de al lado."
+    },
+    {
+      "name": "leading-icon",
+      "kind": "icon",
+      "presentWhen": "data.icon",
+      "description": "Icono antes del texto, del color del tono. Acompaña a la etiqueta: nunca va solo. Con config.appearance plain es obligatorio, porque lleva el tono."
+    },
+    {
+      "name": "label",
+      "kind": "text",
+      "required": true,
+      "description": "El texto del Badge, en una línea. Con config.appearance plain va en el color del texto del cuerpo, y el tono lo lleva el icono."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, product-badge-new)."
+  },
+  "data": [
+    {
+      "name": "icon",
+      "type": "icon",
+      "part": "leading-icon",
+      "description": "Icono antes del texto: el nombre de un icono de la librería del DSDD."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "part": "label",
+      "description": "El estado o el atributo, con mayúscula inicial y sin punto final («Nuevo», «No disponible en línea»).",
+      "maxWords": 5
+    }
+  ],
+  "bindings": [],
+  "config": [
+    {
+      "name": "variant",
+      "type": "enum",
+      "values": [
+        "neutral",
+        "info",
+        "success",
+        "warning",
+        "error",
+        "promotion"
+      ],
+      "default": "neutral",
+      "part": "container",
+      "tokens": [
+        "badge.neutral.*",
+        "badge.info.*",
+        "badge.success.*",
+        "badge.warning.*",
+        "badge.error.*",
+        "badge.promotion.*"
+      ],
+      "tokenGroups": {
+        "neutral": "badge.neutral",
+        "info": "badge.info",
+        "success": "badge.success",
+        "warning": "badge.warning",
+        "error": "badge.error",
+        "promotion": "badge.promotion"
+      },
+      "description": "El tono: qué tipo de cosa dice. Fija el fondo, el texto y el icono."
+    },
+    {
+      "name": "appearance",
+      "type": "enum",
+      "values": [
+        "subtle",
+        "plain"
+      ],
+      "default": "subtle",
+      "part": "container",
+      "tokens": [
+        "badge.plain.*"
+      ],
+      "description": "Cómo se presenta. subtle, con el fondo suave del tono, para señalar lo que acompaña, como un producto. plain, sin caja: el icono del tono y el texto, para un atributo que va en una línea de datos, como «Vendido por Coppel» o la fecha de entrega. Con plain, el icono es obligatorio y promotion no se usa."
+    }
+  ],
+  "state": [],
+  "interactions": {},
+  "accessibility": {
+    "role": "text",
+    "keyboard": [],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Nombre accesible cuando la etiqueta sola no se entiende fuera de su sitio («Producto en oferta»)."
+      }
+    ]
+  },
+  "events": [],
+  "constraints": [
+    {
+      "when": {
+        "config.appearance": "plain"
+      },
+      "require": {
+        "present": "data.icon"
+      },
+      "severity": "error",
+      "message": "Sin caja, el icono lleva el tono: sin él, el Badge sería texto suelto, un Text."
+    },
+    {
+      "when": {
+        "config.variant": "promotion"
+      },
+      "require": {
+        "absent": "config.appearance"
+      },
+      "severity": "error",
+      "message": "La promoción va siempre con su relleno rojo: sin caja, su texto blanco no se lee y en rojo se confundiría con error."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Para señalar un estado o un atributo de lo que acompaña: un producto, un pedido, una dirección.",
+      "Junto a lo que describe, para que se lea con ello.",
+      "El tono por lo que dice: promotion para ofertas y rebajas, warning para lo que impide comprar en línea, neutral para un atributo.",
+      "Un texto que se entiende solo; el icono, si lo hay, lo acompaña.",
+      "config.appearance plain para un atributo que va en una línea de datos, junto a otro texto, como el vendedor o la fecha de entrega, siempre con su icono.",
+      "En un listado, el estado que pide una acción va con caja (config.appearance subtle) y los demás sin caja (plain), todos con su icono: así destaca solo lo que hay que atender."
+    ],
+    "never": [
+      "Para algo que se pulsa, se marca o se quita: eso es un Tag o un Button.",
+      "Para un aviso de la pantalla que pide atención o una acción: eso es un Alert. El estado de una fila que pide una acción es un Badge con caja.",
+      "Para contar avisos o elementos nuevos sobre un icono: eso es otro componente, el contador.",
+      "Solo con icono, sin texto.",
+      "config.appearance plain sin icono, o con promotion.",
+      "Con un contorno alrededor: parecería un Tag sin marcar, que se pulsa.",
+      "El color como única señal: el texto dice lo mismo que el tono.",
+      "Más de una línea de texto."
+    ]
+  },
+  "openQuestions": [
+    "¿Qué Badges de producto existen, con qué texto y con qué tono? La propuesta de la guía (Nuevo, Oferta, Descuento, Rebaja, No disponible en línea, Producto agotado, Disponible, Limitado, Exclusivo en línea, +tallas, Dinero electrónico, Mix & Match) sale de producción.",
+    "¿Siguen en vigor las reglas de la tarjeta de producto que documenta Android: máximo dos Badges en escritorio y uno en móvil, «No disponible en línea» siempre sola, uno por grupo y su orden de prioridad? Son de la ProductCard, no del Badge.",
+    "¿«Tipo de cobertura» necesita el amarillo de marca, o es un Badge neutral?",
+    "¿Qué atributos van sin caja (config.appearance plain) y con qué icono y tono? La propuesta sale del VendorTag de Web («Vendido por Coppel», «Compra en tienda», «Compra en línea», «Llega el [Fecha]») y de los Ribbons «borderless» de las apps."
+  ]
+}

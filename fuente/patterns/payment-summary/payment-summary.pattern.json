@@ -1,0 +1,278 @@
+{
+  "$schema": "../../schemas/pattern.schema.json",
+  "schemaVersion": "1.2.0",
+  "kind": "composition",
+  "id": "payment-summary",
+  "name": "PaymentSummary",
+  "version": "0.1.1",
+  "status": "beta",
+  "description": "El desglose de lo que se paga en el carrito, el checkout y el detalle de un pedido: formas de pago, resumen de compra con su total y, a crédito, el pago inicial, lo financiado y los abonos.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "parts": [
+    {
+      "name": "container",
+      "component": "card",
+      "config": {
+        "variant": "outline",
+        "padding": "md",
+        "pressable": false
+      },
+      "required": true,
+      "order": 1,
+      "description": "La Card que lo contiene todo. No se pulsa: es un resumen que se lee."
+    },
+    {
+      "name": "title",
+      "component": "heading",
+      "in": "container.header",
+      "config": {
+        "level": "subheader-1"
+      },
+      "required": false,
+      "order": 2,
+      "description": "El título del bloque, cuando la pantalla no lo lleva ya: «Detalles de tu pago»."
+    },
+    {
+      "name": "payment-method",
+      "component": "list-item",
+      "in": "container.body",
+      "config": {
+        "size": "md",
+        "leading": "icon",
+        "trailing": "none",
+        "divider": false
+      },
+      "required": false,
+      "order": 3,
+      "description": "Una fila por forma de pago: su icono, «Forma de pago» o «Pago inicial» encima, el nombre («Crédito Coppel», «Efectivo») y el importe al final. Solo enseña: no se pulsa."
+    },
+    {
+      "name": "summary",
+      "component": "description-list",
+      "in": "container.body",
+      "config": {
+        "size": "sm",
+        "orientation": "horizontal",
+        "valueAlign": "end",
+        "divider": false
+      },
+      "required": true,
+      "order": 4,
+      "description": "La lista del resumen de compra, con su título («Resumen de compra»). Las cifras, alineadas al final para compararlas en vertical."
+    },
+    {
+      "name": "summary-subtotal",
+      "component": "description-list-item",
+      "in": "summary.items",
+      "config": {
+        "size": "sm",
+        "orientation": "horizontal",
+        "valueAlign": "end",
+        "valueType": "price",
+        "action": "none",
+        "emphasized": false,
+        "negative": false
+      },
+      "required": true,
+      "order": 5,
+      "description": "«Subtotal»: la suma de los productos, con un Price."
+    },
+    {
+      "name": "summary-discount",
+      "component": "description-list-item",
+      "in": "summary.items",
+      "config": {
+        "size": "sm",
+        "orientation": "horizontal",
+        "valueAlign": "end",
+        "valueType": "price",
+        "action": "none",
+        "emphasized": false,
+        "negative": true
+      },
+      "required": false,
+      "order": 6,
+      "description": "«Descuento», como importe que resta: «-$9,220»."
+    },
+    {
+      "name": "summary-shipping",
+      "component": "description-list-item",
+      "in": "summary.items",
+      "config": {
+        "size": "sm",
+        "orientation": "horizontal",
+        "valueAlign": "end",
+        "valueType": "price",
+        "action": "none",
+        "emphasized": false,
+        "negative": false
+      },
+      "required": false,
+      "order": 7,
+      "description": "«Envío», con su Price. Si no cuesta, el valor es el texto «Gratis» (valueType text)."
+    },
+    {
+      "name": "summary-wallet",
+      "component": "description-list-item",
+      "in": "summary.items",
+      "config": {
+        "size": "sm",
+        "orientation": "horizontal",
+        "valueAlign": "end",
+        "valueType": "price",
+        "action": "none",
+        "emphasized": false,
+        "negative": true
+      },
+      "required": false,
+      "order": 8,
+      "description": "«Dinero electrónico» que se aplica, como importe que resta."
+    },
+    {
+      "name": "summary-total",
+      "component": "description-list-item",
+      "in": "summary.items",
+      "config": {
+        "size": "sm",
+        "orientation": "horizontal",
+        "valueAlign": "end",
+        "valueType": "price",
+        "action": "none",
+        "emphasized": true,
+        "negative": false
+      },
+      "required": true,
+      "order": 9,
+      "description": "El total de contado, «Total (IVA incluido)», destacado. Es la última fila de la lista."
+    },
+    {
+      "name": "credit",
+      "component": "description-list",
+      "in": "container.body",
+      "config": {
+        "size": "sm",
+        "orientation": "horizontal",
+        "valueAlign": "end",
+        "divider": false
+      },
+      "required": false,
+      "order": 10,
+      "description": "Si se paga a crédito, el detalle del pago inicial, en su lista con su título («Detalle del crédito»)."
+    },
+    {
+      "name": "credit-row",
+      "component": "description-list-item",
+      "in": "credit.items",
+      "config": {
+        "size": "sm",
+        "orientation": "horizontal",
+        "valueAlign": "end",
+        "valueType": "price",
+        "action": "none",
+        "emphasized": false,
+        "negative": false
+      },
+      "required": false,
+      "order": 11,
+      "description": "Una fila por concepto del pago inicial: «Pago inicial», «Pago vendedor externo»."
+    },
+    {
+      "name": "credit-total",
+      "component": "description-list-item",
+      "in": "credit.items",
+      "config": {
+        "size": "sm",
+        "orientation": "horizontal",
+        "valueAlign": "end",
+        "valueType": "price",
+        "action": "none",
+        "emphasized": true,
+        "negative": false
+      },
+      "required": false,
+      "order": 12,
+      "description": "«Total de pago inicial», lo que se paga hoy, destacado. Es la última fila de su lista."
+    },
+    {
+      "name": "financed",
+      "component": "description-list",
+      "in": "container.body",
+      "config": {
+        "size": "sm",
+        "orientation": "horizontal",
+        "valueAlign": "end",
+        "divider": false
+      },
+      "required": false,
+      "order": 13,
+      "description": "Si se paga a crédito, lo que se financia, en una lista de una sola fila y sin título."
+    },
+    {
+      "name": "financed-total",
+      "component": "description-list-item",
+      "in": "financed.items",
+      "config": {
+        "size": "sm",
+        "orientation": "horizontal",
+        "valueAlign": "end",
+        "valueType": "price",
+        "action": "none",
+        "emphasized": true,
+        "negative": false
+      },
+      "required": false,
+      "order": 14,
+      "description": "«Total a crédito», destacado."
+    },
+    {
+      "name": "installments",
+      "component": "description-list",
+      "in": "container.body",
+      "config": {
+        "size": "sm",
+        "orientation": "horizontal",
+        "valueAlign": "end",
+        "divider": false
+      },
+      "required": false,
+      "order": 15,
+      "description": "Si se paga a crédito, los abonos, en su lista con su título («Abonos»)."
+    },
+    {
+      "name": "installment-row",
+      "component": "description-list-item",
+      "in": "installments.items",
+      "config": {
+        "size": "sm",
+        "orientation": "horizontal",
+        "valueAlign": "end",
+        "valueType": "price",
+        "action": "none",
+        "emphasized": false,
+        "negative": false
+      },
+      "required": false,
+      "order": 16,
+      "description": "Una fila por grupo de productos con su abono: el grupo («Muebles») y el Price seguido del periodo («$215 x 12 quincenas»)."
+    }
+  ],
+  "rules": {
+    "always": [
+      "Los importes van con un Price y alineados al final (valueAlign end), para compararlos en vertical.",
+      "Lo que resta (un descuento, el dinero electrónico) va con un menos delante, «-$9,220», con config.negative de su fila y en el mismo color que los demás importes.",
+      "Cada lista lleva como mucho una fila destacada, su total, y va al final. Los abonos no se suman y van sin total.",
+      "A crédito, el pago inicial y lo financiado van en listas distintas: «Detalle del crédito» acaba en «Total de pago inicial», y «Total a crédito» va en su propia lista."
+    ],
+    "never": [
+      "Resaltar un concepto solo con el color, como «Gratis» en verde o el descuento en rojo: lo dicen el texto y el signo.",
+      "Una forma de pago dentro de una DescriptionList: lleva icono y dos líneas, y es un ListItem.",
+      "La barra fija «Total · Pagar» dentro del PaymentSummary: es otra pieza (CDS-T89).",
+      "Una ficha para pagar en banco o en tienda (código de barras, referencia) o una oferta de seguros: no son un resumen de lo que se paga."
+    ]
+  }
+}

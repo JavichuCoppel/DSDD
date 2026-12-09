@@ -1,0 +1,267 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "pin-field",
+  "name": "PinField",
+  "version": "0.2.1",
+  "category": "inputs",
+  "description": "Recoge un código corto de longitud fija, como un código de verificación de un solo uso o un NIP, repartido a la vista en una celda por carácter, con su etiqueta encima, su texto de ayuda y su error.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "label",
+      "kind": "text",
+      "required": true,
+      "description": "El nombre del código, encima de las celdas y siempre visible. Es el nombre accesible del campo."
+    },
+    {
+      "name": "cells",
+      "kind": "control",
+      "required": true,
+      "interactive": true,
+      "description": "La fila de celdas: un solo campo de texto que se pinta repartido en config.length celdas. Se pulsa en cualquier punto y pone el foco en la primera celda vacía."
+    },
+    {
+      "name": "cell",
+      "kind": "container",
+      "required": true,
+      "description": "Cada una de las cajas con borde de la fila, una por carácter. La que recibe el siguiente carácter lleva el borde de foco."
+    },
+    {
+      "name": "value",
+      "kind": "text",
+      "required": true,
+      "description": "El carácter escrito en cada celda, centrado. Con config.mask, un punto en su lugar."
+    },
+    {
+      "name": "helper-text",
+      "kind": "text",
+      "presentWhen": "data.helperText",
+      "description": "Texto de apoyo debajo de las celdas: adónde se ha enviado el código o de dónde sale."
+    },
+    {
+      "name": "error-text",
+      "kind": "text",
+      "presentWhen": "state.invalid",
+      "description": "Qué falta o qué está mal, con el icono de error delante, en el lugar del texto de ayuda."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, login-otp)."
+  },
+  "data": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "part": "label",
+      "maxWords": 3,
+      "description": "El nombre del código, corto (hasta tres palabras), con mayúscula inicial y tildes, sin punto final, signos de exclamación o interrogación ni emojis («Código de verificación»). La instrucción larga va en helperText."
+    },
+    {
+      "name": "helperText",
+      "type": "string",
+      "part": "helper-text",
+      "description": "Texto de ayuda: adónde se ha enviado el código («Lo enviamos por SMS al celular que termina en 34») o de dónde sale."
+    },
+    {
+      "name": "errorText",
+      "type": "string",
+      "part": "error-text",
+      "description": "Qué tiene que hacer la persona para corregir el error («Escribe los 6 dígitos» o «Revisa el código o pide uno nuevo»). Sustituye a helperText mientras state.invalid es true."
+    }
+  ],
+  "bindings": [
+    {
+      "name": "value",
+      "type": "string",
+      "default": "",
+      "changeEvent": "onValueChange",
+      "part": "cells",
+      "description": "El código escrito, sin espacios ni guiones y como mucho de config.length caracteres. La persona lo cambia al escribir, al borrar, al pegarlo entero o con el autocompletado del sistema: se emite onValueChange con el código nuevo, y quien usa el componente lo guarda."
+    }
+  ],
+  "config": [
+    {
+      "name": "type",
+      "type": "enum",
+      "values": [
+        "numeric",
+        "alphanumeric"
+      ],
+      "default": "numeric",
+      "part": "value",
+      "description": "Qué caracteres admite: numeric, solo dígitos y con el teclado numérico; alphanumeric, letras sin tilde y dígitos, con el teclado general y en mayúsculas. Lo que no admite no entra, tampoco al pegar."
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "part": "cell",
+      "tokens": [
+        "pin-field.size.*"
+      ],
+      "description": "Lado de cada celda y tamaño del carácter, de los tokens pin-field.size.*: sm para web densa, md por defecto en web y lg en las apps."
+    },
+    {
+      "name": "length",
+      "type": "number",
+      "default": 6,
+      "part": "cell",
+      "description": "Cuántos caracteres tiene el código y, por tanto, cuántas celdas se pintan: de 4 a 8. Al llegar a este número se emite onComplete."
+    },
+    {
+      "name": "mask",
+      "type": "boolean",
+      "default": false,
+      "part": "value",
+      "description": "Pinta un punto en lugar de cada carácter, para un secreto que la persona sabe de memoria, como un NIP. Un código de un solo uso no se oculta: se copia de otro sitio y hay que poder revisarlo."
+    },
+    {
+      "name": "autocomplete",
+      "type": "string",
+      "default": "one-time-code",
+      "description": "Qué dato es, para que el sistema lo rellene: «one-time-code» para un código recibido por SMS o correo, que es el valor por defecto; «off» para un NIP, que no se rellena solo. Cada plataforma lo traduce en su documento."
+    }
+  ],
+  "state": [
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "part": "cell",
+      "description": "Hay un error, del propio campo (código incompleto) o de quien lo comprueba (código incorrecto o caducado): todas las celdas pasan al borde de error y data.errorText sustituye al texto de ayuda."
+    },
+    {
+      "name": "readOnly",
+      "type": "boolean",
+      "default": false,
+      "part": "cell",
+      "description": "Se ve y se puede seleccionar, pero no cambiar, como mientras se comprueba un código ya completo. Recibe el foco, a diferencia de disabled.",
+      "overrides": [
+        "events.onValueChange",
+        "events.onComplete",
+        "state.invalid"
+      ]
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "No se puede usar ni enfocar. Debe explicarse por qué en la pantalla.",
+      "overrides": [
+        "interactions",
+        "events.onValueChange",
+        "events.onComplete",
+        "state.invalid",
+        "state.readOnly"
+      ]
+    }
+  ],
+  "interactions": {
+    "cells": [
+      "hover",
+      "focus"
+    ]
+  },
+  "accessibility": {
+    "role": "textbox",
+    "keyboard": [
+      "activate"
+    ],
+    "properties": [
+      {
+        "name": "hint",
+        "type": "string",
+        "description": "Pista adicional que no está en la pantalla. Si hay helperText o errorText, ya se anuncian."
+      },
+      {
+        "name": "positionLabel",
+        "type": "string",
+        "default": "Posición {posición} de {total}",
+        "description": "Lo que se anuncia de la celda donde va el siguiente carácter, con config.length como total («Posición 3 de 6»). Con el código completo se anuncia la última."
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onValueChange",
+      "type": "event",
+      "payload": "string",
+      "description": "Se emite con cada cambio del código, también al pegarlo o al autocompletarlo entero. Es el aviso de cambio de bindings.value. No se emite con disabled ni con readOnly."
+    },
+    {
+      "name": "onComplete",
+      "type": "event",
+      "payload": "string",
+      "description": "Se emite una vez cuando el código llega a config.length caracteres, con el código entero, se haya escrito, pegado o autocompletado. Sirve para comprobarlo o habilitar el envío, no para cambiar de pantalla sin avisar. No se emite con disabled ni con readOnly."
+    }
+  ],
+  "validation": {
+    "checks": [
+      "required"
+    ],
+    "showOn": "submit",
+    "sets": "state.invalid",
+    "message": "data.errorText"
+  },
+  "constraints": [
+    {
+      "when": {
+        "state.invalid": true
+      },
+      "require": {
+        "present": "data.errorText"
+      },
+      "severity": "error",
+      "message": "Un error necesita su texto: data.errorText dice qué hacer."
+    },
+    {
+      "when": {
+        "config.autocomplete": "one-time-code"
+      },
+      "require": {
+        "present": "data.helperText"
+      },
+      "severity": "warning",
+      "message": "Un código de un solo uso dice en data.helperText adónde se ha enviado."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/mensajes-de-error"
+  },
+  "rules": {
+    "always": [
+      "La etiqueta encima de las celdas, siempre visible y corta; la instrucción larga, en el texto de ayuda.",
+      "Un código de un solo uso dice en el texto de ayuda adónde se ha enviado.",
+      "Se puede pegar el código entero y el sistema puede rellenarlo: config.autocomplete one-time-code en todo código recibido por SMS o correo.",
+      "El error dice qué hacer: «Escribe los 6 dígitos» si falta alguno, «Revisa el código o pide uno nuevo» si no es correcto.",
+      "Reenviar el código es un botón aparte, debajo del campo.",
+      "En las apps, config.size lg."
+    ],
+    "never": [
+      "Cambiar de pantalla solo porque el código se ha completado, sin avisarlo antes (WCAG 3.2.2).",
+      "Impedir pegar el código o el autocompletado del sistema (WCAG 3.3.8).",
+      "Ocultar con config.mask un código de un solo uso: hay que poder revisarlo.",
+      "Una contraseña o un código de más de 8 caracteres: eso es un TextField.",
+      "Un dato que no tiene longitud fija, como un teléfono o un código postal: eso es un TextField.",
+      "El color como única señal del error: data.errorText lo dice con palabras y lleva su icono."
+    ]
+  },
+  "openQuestions": [
+    "Longitud de los códigos de Coppel: ¿el código de verificación tiene siempre 6 dígitos y el NIP 4, en todos los canales? ¿Hay algún código con letras?",
+    "Caducidad y reenvío: ¿cuánto dura un código, cuánto hay que esperar para pedir otro (producción enseña «Reenviar código en 1:00») y cuántos intentos fallidos se admiten antes de bloquear?",
+    "Canales: ¿por qué medios llega el código (SMS, correo, WhatsApp) y qué texto lleva el mensaje? El autocompletado del SMS en web y en Android pide que el mensaje acabe con el dominio de Coppel o con la huella de la app."
+  ]
+}

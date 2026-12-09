@@ -1,0 +1,508 @@
+{
+  "$description": "Tokens del componente Button: ajuste fino. Regla: componente → semántico → primitivo. Migrado de tokens-json/ del site v1.43.2 y de las medidas de lib/componentes/button.ts (03/11/2026).",
+  "button": {
+    "primary": {
+      "$description": "Acción principal de la pantalla: relleno de marca.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.primary.bg.default}",
+          "$description": "Fondo en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.primary.bg.hover}",
+          "$description": "Fondo con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.primary.bg.active}",
+          "$description": "Fondo pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.bg.disabled}",
+          "$description": "Fondo deshabilitado."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.primary.text.default}",
+          "$description": "Texto e icono en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.primary.text.hover}",
+          "$description": "Texto e icono con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.primary.text.active}",
+          "$description": "Texto e icono pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.text.disabled}",
+          "$description": "Texto e icono deshabilitado."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.primary.border.default}",
+          "$description": "Borde en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.primary.border.hover}",
+          "$description": "Borde con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.primary.border.active}",
+          "$description": "Borde pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.border.disabled}",
+          "$description": "Borde deshabilitado."
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Color del anillo de foco."
+      }
+    },
+    "secondary": {
+      "$description": "Acción secundaria: borde y texto de marca, sin relleno.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.secondary.bg.default}",
+          "$description": "Fondo en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.secondary.bg.hover}",
+          "$description": "Fondo con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.secondary.bg.active}",
+          "$description": "Fondo pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.secondary.bg.disabled}",
+          "$description": "Fondo deshabilitado."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.secondary.text.default}",
+          "$description": "Texto e icono en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.secondary.text.hover}",
+          "$description": "Texto e icono con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.secondary.text.active}",
+          "$description": "Texto e icono pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.secondary.text.disabled}",
+          "$description": "Texto e icono deshabilitado."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.secondary.border.default}",
+          "$description": "Borde en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.secondary.border.hover}",
+          "$description": "Borde con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.secondary.border.active}",
+          "$description": "Borde pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.secondary.border.disabled}",
+          "$description": "Borde deshabilitado."
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Color del anillo de foco."
+      }
+    },
+    "tertiary": {
+      "$description": "Acción de menor peso: solo texto.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.tertiary.bg.default}",
+          "$description": "Fondo en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.tertiary.bg.hover}",
+          "$description": "Fondo con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.tertiary.bg.active}",
+          "$description": "Fondo pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.tertiary.bg.disabled}",
+          "$description": "Fondo deshabilitado."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.tertiary.text.default}",
+          "$description": "Texto e icono en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.tertiary.text.hover}",
+          "$description": "Texto e icono con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.tertiary.text.active}",
+          "$description": "Texto e icono pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.tertiary.text.disabled}",
+          "$description": "Texto e icono deshabilitado."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.default}",
+          "$description": "Borde en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.hover}",
+          "$description": "Borde con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.active}",
+          "$description": "Borde pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.disabled}",
+          "$description": "Borde deshabilitado."
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Color del anillo de foco."
+      }
+    },
+    "danger": {
+      "$description": "Acción destructiva: relleno rojo.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.danger.bg.default}",
+          "$description": "Fondo en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.danger.bg.hover}",
+          "$description": "Fondo con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.danger.bg.active}",
+          "$description": "Fondo pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.danger.bg.disabled}",
+          "$description": "Fondo deshabilitado."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.danger.text.default}",
+          "$description": "Texto e icono en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.danger.text.hover}",
+          "$description": "Texto e icono con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.danger.text.active}",
+          "$description": "Texto e icono pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.danger.text.disabled}",
+          "$description": "Texto e icono deshabilitado."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.danger.border.default}",
+          "$description": "Borde en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.danger.border.hover}",
+          "$description": "Borde con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.danger.border.active}",
+          "$description": "Borde pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.danger.border.disabled}",
+          "$description": "Borde deshabilitado."
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.danger}",
+        "$description": "Color del anillo de foco."
+      }
+    },
+    "secondary-neutral": {
+      "$description": "Acción secundaria sin color de marca: borde y texto grises.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.neutral.bg.default}",
+          "$description": "Fondo en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.neutral.bg.hover}",
+          "$description": "Fondo con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.neutral.bg.active}",
+          "$description": "Fondo pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.neutral.bg.disabled}",
+          "$description": "Fondo deshabilitado."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.neutral.text.default}",
+          "$description": "Texto e icono en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.neutral.text.hover}",
+          "$description": "Texto e icono con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.neutral.text.active}",
+          "$description": "Texto e icono pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.neutral.text.disabled}",
+          "$description": "Texto e icono deshabilitado."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.neutral.border.default}",
+          "$description": "Borde en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.neutral.border.hover}",
+          "$description": "Borde con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.neutral.border.active}",
+          "$description": "Borde pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.neutral.border.disabled}",
+          "$description": "Borde deshabilitado."
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.neutral}",
+        "$description": "Color del anillo de foco."
+      }
+    },
+    "size": {
+      "sm": {
+        "$description": "Pequeño",
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.sm}",
+          "$description": "Alto del botón."
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.16}",
+          "$description": "Relleno a izquierda y derecha."
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.6}",
+          "$description": "Separación entre icono y texto."
+        },
+        "icon-size": {
+          "$type": "dimension",
+          "$value": "{size.icon.xs}",
+          "$description": "Tamaño del icono y del indicador de carga."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.label.sm}",
+          "$description": "Tamaño del texto."
+        }
+      },
+      "md": {
+        "$description": "Mediano (por defecto)",
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.md}",
+          "$description": "Alto del botón."
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.20}",
+          "$description": "Relleno a izquierda y derecha."
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.8}",
+          "$description": "Separación entre icono y texto."
+        },
+        "icon-size": {
+          "$type": "dimension",
+          "$value": "{size.icon.sm}",
+          "$description": "Tamaño del icono y del indicador de carga."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.label.md}",
+          "$description": "Tamaño del texto."
+        }
+      },
+      "lg": {
+        "$description": "Grande",
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.lg}",
+          "$description": "Alto del botón."
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.24}",
+          "$description": "Relleno a izquierda y derecha."
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.8}",
+          "$description": "Separación entre icono y texto."
+        },
+        "icon-size": {
+          "$type": "dimension",
+          "$value": "{size.icon.sm}",
+          "$description": "Tamaño del icono y del indicador de carga. Igual que el md: el icono no pasa del alto de línea de la etiqueta."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.label.lg}",
+          "$description": "Tamaño del texto."
+        }
+      }
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.label}",
+      "$description": "Familia del texto."
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}",
+      "$description": "Peso del texto."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.label}",
+      "$description": "Interlineado del texto."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.full}",
+      "$description": "Esquinas: forma de píldora en los tres tamaños."
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.1}",
+      "$description": "Grosor del borde. Las variantes sin borde lo pintan transparente: todas miden lo mismo."
+    },
+    "focus-ring": {
+      "width": {
+        "$type": "dimension",
+        "$value": "{focus.width}",
+        "$description": "Grosor del anillo de foco."
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{focus.offset}",
+        "$description": "Separación entre el botón y su anillo."
+      }
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.base}",
+      "$description": "Duración del cambio de fondo, texto y borde."
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.default}",
+      "$description": "Curva del cambio de fondo, texto y borde."
+    }
+  }
+}

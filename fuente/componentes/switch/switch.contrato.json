@@ -1,0 +1,168 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "switch",
+  "name": "Switch",
+  "version": "0.2.1",
+  "category": "inputs",
+  "description": "Activa o desactiva un ajuste que surte efecto al momento, con su etiqueta y su texto de ayuda.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "interactive": true,
+      "description": "La fila entera: etiqueta, texto de ayuda e interruptor. Se pulsa en cualquier punto, no solo en el carril."
+    },
+    {
+      "name": "label",
+      "kind": "text",
+      "required": true,
+      "description": "El nombre del ajuste, al principio de la fila. Con config.labelHidden no se ve, pero sigue siendo el nombre accesible."
+    },
+    {
+      "name": "track",
+      "kind": "control",
+      "required": true,
+      "description": "La píldora al final de la fila. Apagado, con contorno; encendido, rellena. Cambia con bindings.checked y state.disabled."
+    },
+    {
+      "name": "thumb",
+      "kind": "indicator",
+      "required": true,
+      "description": "El círculo dentro del carril: a la izquierda, apagado; a la derecha, encendido. Lo dibuja el componente: no es un icono de la librería."
+    },
+    {
+      "name": "helper-text",
+      "kind": "text",
+      "presentWhen": "data.helperText",
+      "description": "Texto de apoyo debajo de la etiqueta, alineado con ella: qué hace el ajuste."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, settings-notifications)."
+  },
+  "data": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "part": "label",
+      "description": "El nombre del ajuste, sin punto final y sin decir si está activado («Notificaciones»): el estado lo dice el interruptor."
+    },
+    {
+      "name": "helperText",
+      "type": "string",
+      "part": "helper-text",
+      "description": "Texto de ayuda: qué cambia al activar el ajuste."
+    }
+  ],
+  "bindings": [
+    {
+      "name": "checked",
+      "type": "boolean",
+      "default": false,
+      "changeEvent": "onCheckedChange",
+      "part": "track",
+      "description": "Si el ajuste está activado. La persona lo cambia al pulsar la fila: se emite onCheckedChange con el valor nuevo, quien usa el componente lo guarda y el ajuste surte efecto en ese momento."
+    }
+  ],
+  "config": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "part": "track",
+      "tokens": [
+        "switch.size.*"
+      ],
+      "description": "Tamaño del carril, del pulgar y de la etiqueta. Las apps usan lg. Las medidas salen de los tokens switch.size.*."
+    },
+    {
+      "name": "labelHidden",
+      "type": "boolean",
+      "default": false,
+      "part": "label",
+      "description": "Oculta la etiqueta cuando el contexto ya la dice, como una fila de una lista. data.label sigue siendo obligatoria y pasa a ser solo el nombre accesible."
+    }
+  ],
+  "state": [
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "No se puede cambiar. Debe explicarse por qué en la pantalla.",
+      "overrides": [
+        "interactions",
+        "events.onCheckedChange"
+      ]
+    }
+  ],
+  "interactions": {
+    "container": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "switch",
+    "keyboard": [
+      "toggle"
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Nombre accesible cuando tiene que ser distinto de data.label."
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "description": "Pista adicional que no está en la pantalla. Si hay helperText, ya se anuncia."
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onCheckedChange",
+      "type": "event",
+      "payload": "boolean",
+      "description": "Se emite al pulsar la fila, con el valor nuevo de checked. Es el aviso de cambio de bindings.checked. No se emite con disabled."
+    }
+  ],
+  "constraints": [],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Un interruptor por ajuste que surte efecto al momento, sin botón de guardar.",
+      "La etiqueta nombra el ajuste, sin punto final y sin decir si está activado.",
+      "Toda la fila se pulsa, no solo el carril.",
+      "Si el cambio falla, el interruptor vuelve a su posición y la pantalla dice por qué."
+    ],
+    "never": [
+      "Dentro de un formulario que se envía: eso es un checkbox.",
+      "Para aceptar unos términos o algo obligatorio: eso es un checkbox.",
+      "Para elegir una opción entre varias: eso es un radio.",
+      "Una etiqueta que cambia con el estado («Activado» o «Desactivado»).",
+      "disabled sin explicar en la pantalla por qué."
+    ]
+  },
+  "openQuestions": [
+    "¿Hay ajustes de Coppel que, por su efecto (un cargo, un consentimiento legal, dejar de recibir avisos de seguridad), deban pedir confirmación antes de cambiar, en lugar de surtir efecto al momento?"
+  ]
+}

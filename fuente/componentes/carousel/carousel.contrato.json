@@ -1,0 +1,284 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.3.0",
+  "id": "carousel",
+  "name": "Carousel",
+  "version": "0.2.0",
+  "category": "containers",
+  "description": "Enseña en el espacio de una sola pieza varias del mismo tipo (los banners de una campaña, las tarjetas de una selección de productos, las marcas de una categoría) y deja pasar de unas a otras con las flechas, con el gesto de deslizar o con el teclado.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "La región del carrusel, con su nombre accesible (data.title o accessibility.label). Lleva de arriba abajo la fila del título, las diapositivas con sus flechas encima y, en single, la fila del indicador. Ocupa el ancho de su contenedor y su alto es el de las diapositivas: se adapta en ancho, nunca se deforma en alto. No tiene fondo propio: toma el de la sección donde va."
+    },
+    {
+      "name": "title",
+      "kind": "text",
+      "presentWhen": "data.title",
+      "description": "El título de la selección («Te puede interesar»), arriba a la izquierda y fuera de las diapositivas. Es un encabezado y da nombre a la región."
+    },
+    {
+      "name": "see-all",
+      "kind": "control",
+      "interactive": true,
+      "presentWhen": "data.seeAllLabel",
+      "description": "Es un Link md con el texto de data.seeAllLabel y el icono chevron-right al final, a la derecha de la fila del título: lleva al listado completo de lo que el carrusel resume. Sale con o sin título."
+    },
+    {
+      "name": "slides",
+      "kind": "slot",
+      "required": true,
+      "description": "Las diapositivas, que pone quien usa el componente: un banner, una ProductCard, una marca. Todas del mismo tipo y del mismo alto. En single cada una ocupa el ancho del carrusel; en multiple cada una mide lo que su contenido y caben varias. Por debajo del punto de corte md asoma el principio de la siguiente, para que se vea que hay más."
+    },
+    {
+      "name": "previous",
+      "kind": "control",
+      "interactive": true,
+      "presentWhen": "config.showArrows",
+      "description": "Es un IconButton elevated md con chevron-left, encima del borde izquierdo de las diapositivas y centrado en alto. Lleva a la página anterior. En single, desde la primera va a la última; en multiple, en la primera página va deshabilitado y en su sitio."
+    },
+    {
+      "name": "next",
+      "kind": "control",
+      "interactive": true,
+      "presentWhen": "config.showArrows",
+      "description": "Es un IconButton elevated md con chevron-right, encima del borde derecho de las diapositivas y centrado en alto. Lleva a la página siguiente. En single, desde la última vuelve a la primera; en multiple, en la última página va deshabilitado y en su sitio."
+    },
+    {
+      "name": "pause",
+      "kind": "control",
+      "interactive": true,
+      "presentWhen": "config.autoplay",
+      "description": "Es un IconButton tertiary-neutral sm, sin config.toggleable, al principio de la fila del indicador: el control de rotación del patrón de carrusel del ARIA APG. Detiene y reanuda el avance automático (bindings.paused) y cambia de icono y de nombre con él: pause y accessibility.pauseLabel mientras avanza; play y accessibility.resumeLabel cuando está detenido. No es un botón de alternar: no tiene estado activado. Solo en single con config.autoplay."
+    },
+    {
+      "name": "page-indicator",
+      "kind": "indicator",
+      "description": "Solo en single: un punto por diapositiva, centrados debajo de ellas, nunca encima de la imagen. La diapositiva que se ve es una píldora más ancha y del color de acción; las demás, puntos grises que se ven sobre cualquier superficie. Dice cuántas hay y en cuál se está, y no se pulsa."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, home-hero-carousel)."
+  },
+  "data": [
+    {
+      "name": "title",
+      "type": "string",
+      "part": "title",
+      "maxWords": 6,
+      "description": "Título de la selección: de qué trata lo que se enseña («Te puede interesar», «Lo más vendido en celulares»). Es el nombre accesible del carrusel. Opcional: un carrusel de banners de la portada suele ir sin él."
+    },
+    {
+      "name": "seeAllLabel",
+      "type": "string",
+      "part": "see-all",
+      "maxWords": 3,
+      "description": "Texto del enlace al listado completo («Ver todo»). Si se da, se pinta see-all y su pulsación emite onSeeAll. Sin él, no hay enlace."
+    }
+  ],
+  "bindings": [
+    {
+      "name": "page",
+      "type": "number",
+      "default": 1,
+      "changeEvent": "onPageChange",
+      "part": "slides",
+      "description": "La página que se ve, un entero de 1 en adelante. En single, una página es una diapositiva; en multiple, el grupo de diapositivas que caben a la vez, y cuántas páginas hay depende del ancho. Cambia con las flechas, con el gesto o con el avance automático: se emite onPageChange con la página nueva."
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "default": false,
+      "changeEvent": "onPausedChange",
+      "part": "pause",
+      "description": "Si el avance automático está detenido por la persona. Solo cuenta con config.autoplay: lo cambia el botón de pausa y se emite onPausedChange. Detenerse mientras el cursor o el foco están dentro del carrusel no lo cambia: es una pausa de la plataforma."
+    }
+  ],
+  "config": [
+    {
+      "name": "variant",
+      "type": "enum",
+      "values": [
+        "single",
+        "multiple"
+      ],
+      "default": "single",
+      "part": "container",
+      "description": "single, por defecto: una diapositiva cada vez, a todo el ancho, con el indicador de página debajo; es el carrusel de banners. multiple: varias diapositivas a la vez, que se desplazan por páginas, sin indicador; es el de tarjetas de producto o de marcas."
+    },
+    {
+      "name": "autoplay",
+      "type": "boolean",
+      "default": false,
+      "description": "Solo en single: la página avanza sola cada config.interval milisegundos y pinta el botón de pausa. Se detiene mientras el cursor o el foco están dentro del carrusel y no arranca si la persona pidió reducir el movimiento. Apagado por defecto."
+    },
+    {
+      "name": "interval",
+      "type": "number",
+      "default": 6000,
+      "description": "Milisegundos que se ve cada diapositiva con config.autoplay, un entero de 5000 en adelante. Sin config.autoplay no hace nada."
+    },
+    {
+      "name": "showArrows",
+      "type": "boolean",
+      "default": true,
+      "part": "previous",
+      "description": "Pinta las flechas anterior y siguiente. En single van siempre: son la alternativa al gesto de deslizar (WCAG 2.5.7). Solo un carrusel multiple de las apps puede ir sin ellas, porque se desplaza como una lista."
+    }
+  ],
+  "state": [],
+  "interactions": {
+    "see-all": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ],
+    "previous": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ],
+    "next": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ],
+    "pause": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "region",
+    "keyboard": [
+      "activate"
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "part": "container",
+        "description": "Nombre accesible del carrusel cuando no tiene data.title («Promociones de la semana»). Con título, el nombre es el título."
+      },
+      {
+        "name": "previousLabel",
+        "type": "string",
+        "default": "Anterior",
+        "part": "previous",
+        "description": "Nombre accesible de la flecha anterior, que solo lleva icono."
+      },
+      {
+        "name": "nextLabel",
+        "type": "string",
+        "default": "Siguiente",
+        "part": "next",
+        "description": "Nombre accesible de la flecha siguiente, que solo lleva icono."
+      },
+      {
+        "name": "pauseLabel",
+        "type": "string",
+        "default": "Pausar",
+        "part": "pause",
+        "description": "Nombre accesible de la pausa mientras el carrusel avanza solo (bindings.paused en false), cuando lleva el icono pause."
+      },
+      {
+        "name": "resumeLabel",
+        "type": "string",
+        "default": "Reanudar",
+        "part": "pause",
+        "description": "Nombre accesible de la pausa cuando el avance está detenido (bindings.paused en true), cuando lleva el icono play. La pausa cambia de nombre y de icono, no de estado: no se anuncia como activada."
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onPageChange",
+      "type": "event",
+      "payload": "number",
+      "description": "Se emite cuando cambia la página que se ve, con la página nueva: por una flecha, por el gesto o por el avance automático. Es el aviso de cambio de bindings.page. No se emite al pulsar una flecha deshabilitada."
+    },
+    {
+      "name": "onPausedChange",
+      "type": "event",
+      "payload": "boolean",
+      "description": "Se emite al pulsar el botón de pausa, con true si el avance queda detenido y false si se reanuda. Es el aviso de cambio de bindings.paused."
+    },
+    {
+      "name": "onSeeAll",
+      "type": "event",
+      "payload": "none",
+      "description": "Se emite al pulsar el enlace see-all. Quien usa el componente lleva al listado completo."
+    }
+  ],
+  "constraints": [
+    {
+      "when": {
+        "config.variant": "single"
+      },
+      "require": {
+        "anyOf": [
+          "data.title",
+          "accessibility.label"
+        ]
+      },
+      "severity": "error",
+      "message": "Un carrusel necesita nombre accesible: data.title o, sin título, accessibility.label."
+    },
+    {
+      "when": {
+        "config.variant": "multiple"
+      },
+      "require": {
+        "anyOf": [
+          "data.title",
+          "accessibility.label"
+        ]
+      },
+      "severity": "error",
+      "message": "Un carrusel necesita nombre accesible: data.title o, sin título, accessibility.label."
+    },
+    {
+      "when": {
+        "config.variant": "multiple"
+      },
+      "require": {
+        "absent": "config.autoplay"
+      },
+      "severity": "warning",
+      "message": "multiple no avanza solo: config.autoplay solo funciona en single."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Diapositivas del mismo tipo y del mismo alto: todas banners, todas ProductCard o todas marcas.",
+      "single para banners de campaña, de 2 a 6 diapositivas, con flechas y el indicador de página debajo.",
+      "multiple para tarjetas que se comparan, hasta 12, con el título de la selección y, si existe, el enlace al listado completo.",
+      "Nombre accesible siempre: data.title o, sin título, accessibility.label.",
+      "Con avance automático, el botón de pausa a la vista, una pausa mientras el cursor o el foco están dentro y nada si se pidió reducir el movimiento.",
+      "Por debajo del punto de corte md, el principio de la siguiente diapositiva a la vista."
+    ],
+    "never": [
+      "Para contenido que hay que leer o comparar entero: lo que no está en la primera diapositiva casi no se ve. Eso es una lista o una cuadrícula.",
+      "Para elegir una opción o cambiar de vista: eso son las Tabs o un VariantSelector.",
+      "Diapositivas de tipos distintos en un mismo carrusel.",
+      "single sin flechas: el gesto de deslizar necesita una alternativa con un solo toque.",
+      "El indicador de página encima de la imagen de la diapositiva.",
+      "Avance automático en multiple, o sin botón de pausa.",
+      "Más de 6 diapositivas en single o más de 12 en multiple: las del final casi no se ven. Eso es un listado."
+    ]
+  },
+  "openQuestions": []
+}

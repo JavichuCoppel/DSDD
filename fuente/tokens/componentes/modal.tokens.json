@@ -1,0 +1,285 @@
+{
+  "$description": "Tokens del componente Modal (propuesta de /dsdd, 14/11/2026). Regla: componente → semántico → primitivo. El velo, la capa y la sombra salen de surface.overlay, layer.* y elevation.overlay; los anchos, del rol nuevo size.dialog.*.",
+  "modal": {
+    "default": {
+      "$description": "Sin tipo de mensaje: sin icono.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.raised}",
+          "$description": "Fondo de la caja."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.default}",
+          "$description": "Borde de la caja. En Coppel Dark es lo que la separa del velo: la caja da 1,43:1 contra el fondo velado y el borde, 5,78:1."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Texto de la descripción."
+        }
+      }
+    },
+    "info": {
+      "$description": "Información que conviene saber antes de seguir.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.raised}",
+          "$description": "Fondo de la caja."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.default}",
+          "$description": "Borde de la caja. En Coppel Dark es lo que la separa del velo: la caja da 1,43:1 contra el fondo velado y el borde, 5,78:1."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Texto de la descripción."
+        }
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.states.information.strong}",
+          "$description": "Icono del tipo, delante del título."
+        }
+      }
+    },
+    "success": {
+      "$description": "Algo salió bien, como agregar al carrito.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.raised}",
+          "$description": "Fondo de la caja."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.default}",
+          "$description": "Borde de la caja. En Coppel Dark es lo que la separa del velo: la caja da 1,43:1 contra el fondo velado y el borde, 5,78:1."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Texto de la descripción."
+        }
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.states.success.strong}",
+          "$description": "Icono del tipo, delante del título."
+        }
+      }
+    },
+    "warning": {
+      "$description": "Algo puede salir mal si se sigue.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.raised}",
+          "$description": "Fondo de la caja."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.default}",
+          "$description": "Borde de la caja. En Coppel Dark es lo que la separa del velo: la caja da 1,43:1 contra el fondo velado y el borde, 5,78:1."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Texto de la descripción."
+        }
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.states.warning.strong}",
+          "$description": "Icono del tipo, delante del título."
+        }
+      }
+    },
+    "error": {
+      "$description": "Algo falló y hay que decidir qué hacer.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.raised}",
+          "$description": "Fondo de la caja."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.default}",
+          "$description": "Borde de la caja. En Coppel Dark es lo que la separa del velo: la caja da 1,43:1 contra el fondo velado y el borde, 5,78:1."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Texto de la descripción."
+        }
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.states.error.strong}",
+          "$description": "Icono del tipo, delante del título."
+        }
+      }
+    },
+    "title": {
+      "$description": "El título.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.heading.default}",
+          "$description": "Color del título."
+        }
+      },
+      "typography": {
+        "$type": "typography",
+        "$value": "{typography.subheader.1}",
+        "$description": "Estilo del título: subheader 1, que en el móvil baja de tamaño."
+      }
+    },
+    "description": {
+      "$description": "La descripción.",
+      "typography": {
+        "$type": "typography",
+        "$value": "{typography.body.md}",
+        "$description": "Estilo de la descripción."
+      }
+    },
+    "scrim": {
+      "$description": "El velo detrás de la caja.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.overlay}",
+          "$description": "Color del velo."
+        }
+      },
+      "layer": {
+        "$type": "number",
+        "$value": "{layer.overlay}",
+        "$description": "Orden de apilado del velo."
+      }
+    },
+    "size": {
+      "$description": "Ancho máximo de la caja, por tamaño.",
+      "sm": {
+        "max-width": {
+          "$type": "dimension",
+          "$value": "{size.dialog.sm}",
+          "$description": "Ancho máximo."
+        }
+      },
+      "md": {
+        "max-width": {
+          "$type": "dimension",
+          "$value": "{size.dialog.md}",
+          "$description": "Ancho máximo."
+        }
+      },
+      "lg": {
+        "max-width": {
+          "$type": "dimension",
+          "$value": "{size.dialog.lg}",
+          "$description": "Ancho máximo."
+        }
+      }
+    },
+    "min-width": {
+      "$type": "dimension",
+      "$value": "{size.message.min-width}",
+      "$description": "Ancho mínimo: cabe en la pantalla más estrecha con su margen."
+    },
+    "margin": {
+      "$type": "dimension",
+      "$value": "{spacing.16}",
+      "$description": "Distancia mínima de la caja a los bordes de la pantalla."
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{spacing.24}",
+      "$description": "Relleno de la caja."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{spacing.16}",
+      "$description": "Separación entre la cabecera, la descripción, el contenido y las acciones."
+    },
+    "header-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.12}",
+      "$description": "Separación entre el icono, el título y cerrar."
+    },
+    "actions-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.12}",
+      "$description": "Separación entre los Button de las acciones."
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "$value": "{size.icon.xl}",
+      "$description": "Lado del icono del tipo."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.lg}",
+      "$description": "Radio de la caja."
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.1}",
+      "$description": "Grosor del borde de la caja."
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{elevation.overlay}",
+      "$description": "Sombra de la caja sobre el velo."
+    },
+    "layer": {
+      "$type": "number",
+      "$value": "{layer.modal}",
+      "$description": "Orden de apilado de la caja, encima del velo."
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.base}",
+      "$description": "Duración de la entrada y la salida."
+    },
+    "transition-easing-enter": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.enter}",
+      "$description": "Curva de entrada."
+    },
+    "transition-easing-exit": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.exit}",
+      "$description": "Curva de salida."
+    }
+  }
+}

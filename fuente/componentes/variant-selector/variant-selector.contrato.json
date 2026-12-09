@@ -1,0 +1,211 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.5.0",
+  "id": "variant-selector",
+  "name": "VariantSelector",
+  "version": "0.1.0",
+  "category": "inputs",
+  "description": "Permite elegir la variante de un producto antes de comprarlo (su talla, su color, su capacidad, su modelo o su material), una sola entre varias, con su leyenda, la elegida al lado y el error. Cada opción es una VariantSelectorOption.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "El grupo entero: leyenda, opciones y textos. Se anuncia como un solo grupo de radios."
+    },
+    {
+      "name": "legend",
+      "kind": "text",
+      "required": true,
+      "description": "Qué se elige («Talla», «Color»), encima de las opciones. Siempre visible: es el nombre accesible del grupo."
+    },
+    {
+      "name": "value",
+      "kind": "text",
+      "presentWhen": "bindings.value",
+      "description": "El nombre de la opción elegida, a la derecha de la leyenda y detrás de dos puntos («Color: Azul marino»). Lo escribe el componente con el data.label de la opción elegida: en las muestras de color es la única señal escrita del color que se ve."
+    },
+    {
+      "name": "options",
+      "kind": "slot",
+      "required": true,
+      "description": "Las opciones, dos como mínimo y doce como máximo, en fila: si no caben, pasan a la línea siguiente. Solo una puede estar elegida."
+    },
+    {
+      "name": "helper-text",
+      "kind": "text",
+      "presentWhen": "data.helperText",
+      "description": "Texto de apoyo de todo el grupo, debajo de las opciones («El precio cambia según la talla»)."
+    },
+    {
+      "name": "error-text",
+      "kind": "text",
+      "presentWhen": "state.invalid",
+      "description": "Qué falta, en el lugar del texto de ayuda. Es del grupo, no de cada opción."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador del grupo para los tests (por ejemplo, product-size)."
+  },
+  "data": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "part": "legend",
+      "description": "Qué se elige, en una o dos palabras y sin dos puntos ni punto final («Talla», «Color», «Capacidad»): los dos puntos los pone el componente cuando hay una elegida.",
+      "maxWords": 2
+    },
+    {
+      "name": "helperText",
+      "type": "string",
+      "part": "helper-text",
+      "description": "Texto de ayuda del grupo, cuando hace falta («El precio cambia según la talla»)."
+    },
+    {
+      "name": "errorText",
+      "type": "string",
+      "part": "error-text",
+      "description": "Qué tiene que hacer la persona para continuar («Elige una talla para agregar al carrito»). Sustituye a helperText mientras state.invalid es true."
+    }
+  ],
+  "bindings": [
+    {
+      "name": "value",
+      "type": "string",
+      "changeEvent": "onValueChange",
+      "part": "options",
+      "description": "El data.value de la opción elegida. La persona la cambia al pulsar una opción o al moverse con las flechas: se emite onValueChange con el valor nuevo, y quien usa el componente lo guarda. Sin valor, el grupo empieza sin ninguna elegida."
+    }
+  ],
+  "config": [
+    {
+      "name": "type",
+      "type": "enum",
+      "values": [
+        "text",
+        "swatch"
+      ],
+      "default": "text",
+      "part": "options",
+      "tokens": [
+        "variant-selector-option.unselected.*",
+        "variant-selector-option.swatch-unselected.*"
+      ],
+      "description": "La forma de todas las opciones del grupo: text, una caja con el nombre de la opción (talla, capacidad, modelo o versión, material o acabado), y swatch, un círculo con el color o con la imagen de un estampado o un acabado (color, madera, mármol). Lo que se elige lo dice data.label, no el tipo."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": false,
+      "description": "Hay que elegir una opción para continuar, como antes de agregar al carrito. La comprobación la describe validation."
+    }
+  ],
+  "state": [
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "part": "options",
+      "description": "Falta elegir: las opciones pasan a su borde de error y data.errorText sustituye al texto de ayuda."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "No se puede cambiar ninguna opción, por ejemplo mientras se carga otra combinación. Debe explicarse por qué en la pantalla. Una opción agotada no es esto: es state.soldOut de la VariantSelectorOption.",
+      "overrides": [
+        "interactions",
+        "events.onValueChange",
+        "state.invalid"
+      ]
+    }
+  ],
+  "interactions": {},
+  "accessibility": {
+    "role": "radiogroup",
+    "keyboard": [
+      "navigate",
+      "select"
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Nombre accesible del grupo cuando tiene que ser distinto de data.label. Nunca lleva la opción elegida: ya la anuncia su radio."
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "description": "Pista adicional que no está en la pantalla. Si hay helperText o errorText, ya se anuncian."
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onValueChange",
+      "type": "event",
+      "payload": "string",
+      "description": "Se emite al elegir otra opción, con su data.value. Es el aviso de cambio de bindings.value. No se emite con disabled, al pulsar la que ya estaba elegida ni al pulsar una agotada o que no existe en la combinación elegida."
+    }
+  ],
+  "validation": {
+    "checks": [
+      "required"
+    ],
+    "showOn": "submit",
+    "sets": "state.invalid",
+    "message": "data.errorText"
+  },
+  "constraints": [
+    {
+      "when": {
+        "state.invalid": true
+      },
+      "require": {
+        "present": "data.errorText"
+      },
+      "severity": "error",
+      "message": "Un error necesita su texto: data.errorText dice qué elegir."
+    },
+    {
+      "when": {
+        "config.required": true
+      },
+      "require": {
+        "present": "data.errorText"
+      },
+      "severity": "warning",
+      "message": "Un grupo obligatorio necesita el texto que se enseña si se intenta continuar sin elegir."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/mensajes-de-error"
+  },
+  "rules": {
+    "always": [
+      "Para elegir la variante de un producto antes de comprarlo: su talla, su color, su capacidad, su modelo o versión, o su material o acabado.",
+      "Cada opción es una VariantSelectorOption, y las opciones solo viven dentro de un grupo.",
+      "Un grupo por cada cosa que se elige, con su leyenda siempre visible: «Talla», «Color».",
+      "El color, un estampado o un acabado que se reconoce por cómo se ve, con config.type swatch; todo lo demás, con text.",
+      "Una variante agotada, o que no existe en la combinación elegida, se queda en su sitio, tachada, y no se elige: la lista no cambia al elegir en otro grupo.",
+      "config.required con su data.errorText cuando hay que elegir antes de agregar al carrito."
+    ],
+    "never": [
+      "Para filtrar una lista de productos: eso son Tags.",
+      "Para elegir algo que no es una variante del producto, como un plazo o un método de envío: eso es un RadioGroup o una SelectionCard.",
+      "Con más de doce opciones: eso es un Select.",
+      "Una variante agotada, o que no existe en la combinación elegida, escondida o movida al final: la persona tiene que ver que existe y que no hay.",
+      "El color como única señal de la opción elegida o de la agotada: el borde, el tachado y el nombre en la leyenda lo dicen sin color.",
+      "disabled para decir que una variante se agotó: eso es state.soldOut de la opción.",
+      "«Avísame cuando haya» ni otra acción dentro del grupo: si la ficha la necesita, va fuera del componente."
+    ]
+  }
+}

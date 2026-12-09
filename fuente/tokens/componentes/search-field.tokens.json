@@ -1,0 +1,293 @@
+{
+  "search-field": {
+    "$description": "Tokens del componente SearchField: ajuste fino. Regla: componente → semántico → primitivo. Propuesta de /dsdd (15/11/2026): la caja, el valor, la lupa y el botón de borrar repiten los semánticos field.* del TextField; el botón de buscar, los action.primary.* del Button primario. Sin semánticos nuevos.",
+    "box": {
+      "$description": "La caja (parte caja).",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "focus": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.bg.disabled}"
+        },
+        "$description": "Relleno de la caja."
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.border.strong}",
+          "$description": "3:1 sobre las tres superficies en los dos temas (WCAG 1.4.11), como el TextField: field.border.default no llega."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{field.border.hover}"
+        },
+        "focus": {
+          "$type": "color",
+          "$value": "{field.border.focus}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.border.disabled}"
+        },
+        "$description": "Borde de la caja."
+      },
+      "border-width": {
+        "default": {
+          "$type": "dimension",
+          "$value": "{border-width.1}"
+        },
+        "focus": {
+          "$type": "dimension",
+          "$value": "{border-width.2}",
+          "$description": "Con foco: el grosor y el color cambian a la vez, así que el foco no depende solo del color."
+        },
+        "$description": "Grosor del borde."
+      }
+    },
+    "value": {
+      "$description": "El texto escrito (parte valor).",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.text.default}"
+        },
+        "placeholder": {
+          "$type": "color",
+          "$value": "{field.text.placeholder}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.text.disabled}"
+        }
+      }
+    },
+    "icon": {
+      "$description": "La lupa (parte icono-inicio).",
+      "default": {
+        "$type": "color",
+        "$value": "{text.body.secondary}"
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{field.text.disabled}"
+      }
+    },
+    "label": {
+      "$description": "Etiqueta, cuando config.labelHidden es false.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}"
+        }
+      }
+    },
+    "action": {
+      "$description": "Botón de borrar: icono, sombreado redondo con el cursor encima y al pulsar, y anillo de foco de teclado. Los mismos que los del TextField.",
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{icon.states.hover}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{icon.default}",
+          "$description": "Icono del botón pulsado: icon.default, 7,85:1 sobre el sombreado pulsado en Light y 10,77:1 en Dark. icon.states.active daba 2,27:1 en Light. El pulsado se distingue del cursor por el icono y por el sombreado."
+        }
+      },
+      "halo": {
+        "hover": {
+          "$type": "color",
+          "$value": "{surface.states.hover-subtle}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{surface.states.active-subtle}"
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}"
+      }
+    },
+    "cancel": {
+      "$description": "Botón «Cancelar» de iOS (showsCancelButton, solo en esa plataforma): un botón de texto con los colores del enlace. El pulsado es el del Button tertiary, como el del Link, porque text.link.active no llega a 4,5:1 en Coppel Light.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.link.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{text.link.hover}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.tertiary.text.active}"
+        }
+      }
+    },
+    "size": {
+      "$description": "Medidas por config.size.",
+      "sm": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.sm}",
+          "$description": "Alto de la caja, el mismo que el del TextField."
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.8}"
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.6}",
+          "$description": "Entre la lupa, el valor y los botones."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.md}",
+          "$description": "Texto escrito y texto del botón de buscar."
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.icon.sm}",
+          "$description": "La lupa y el icono de borrar."
+        },
+        "action": {
+          "$type": "dimension",
+          "$value": "{spacing.24}",
+          "$description": "Sombreado del botón de borrar. El área que se pulsa la fija cada plataforma."
+        }
+      },
+      "md": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.md}",
+          "$description": "Alto de la caja, el mismo que el del TextField."
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.12}"
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.8}",
+          "$description": "Entre la lupa, el valor y los botones."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.lg}",
+          "$description": "Texto escrito y texto del botón de buscar."
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.icon.md}",
+          "$description": "La lupa y el icono de borrar."
+        },
+        "action": {
+          "$type": "dimension",
+          "$value": "{spacing.32}",
+          "$description": "Sombreado del botón de borrar. El área que se pulsa la fija cada plataforma."
+        }
+      },
+      "lg": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.lg}",
+          "$description": "Alto de la caja, el mismo que el del TextField."
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.16}"
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.8}",
+          "$description": "Entre la lupa, el valor y los botones."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.lg}",
+          "$description": "Texto escrito y texto del botón de buscar."
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.icon.md}",
+          "$description": "La lupa y el icono de borrar."
+        },
+        "action": {
+          "$type": "dimension",
+          "$value": "{spacing.32}",
+          "$description": "Sombreado del botón de borrar. El área que se pulsa la fija cada plataforma."
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.sm}",
+      "$description": "El mismo radio que los demás campos, en los tres tamaños. El botón de buscar lo toma en sus dos esquinas de fuera."
+    },
+    "label-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.6}"
+    },
+    "label-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.label.md}"
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.body}"
+    },
+    "label-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}"
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.body}"
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.body}"
+    },
+    "focus-ring": {
+      "$description": "Anillo de foco de teclado de los botones.",
+      "width": {
+        "$type": "dimension",
+        "$value": "{focus.width}"
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{focus.offset}"
+      }
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.fast}"
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.default}"
+    }
+  }
+}

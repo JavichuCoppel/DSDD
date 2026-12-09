@@ -1,0 +1,160 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.1.0",
+  "id": "bottom-nav-item",
+  "name": "BottomNavItem",
+  "version": "0.2.1",
+  "category": "navigation",
+  "description": "Lleva a una sección principal de la app desde el BottomNav, con su icono y su etiqueta. Nunca se usa suelto: vive dentro de la barra, que es quien guarda el destino elegido.",
+  "partOf": "bottom-nav",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "not-applicable",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "notApplicable": {
+    "web": "Es parte del BottomNav, que no existe en web: allí la navegación principal va en la cabecera."
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "interactive": true,
+      "description": "El destino entero: la columna con el indicador, el icono y la etiqueta. Se pulsa en cualquier punto, no solo en el icono."
+    },
+    {
+      "name": "indicator",
+      "kind": "indicator",
+      "required": true,
+      "description": "La píldora detrás del icono. Rellena del color de acción en el destino elegido; en los demás es transparente y solo se ve con el cursor encima o al pulsar."
+    },
+    {
+      "name": "icon",
+      "kind": "icon",
+      "required": true,
+      "description": "El icono de la sección, de la librería del DSDD, centrado en el indicador. Es decorativo: el destino se llama por su etiqueta."
+    },
+    {
+      "name": "counter",
+      "kind": "indicator",
+      "presentWhen": "data.count",
+      "description": "Es un CounterBadge, number o dot según config.counterVariant, anclado a la esquina superior final del icono. Solo aparece con data.count mayor que 0."
+    },
+    {
+      "name": "label",
+      "kind": "text",
+      "required": true,
+      "description": "El nombre de la sección, debajo del indicador, centrado y en una línea. En el destino elegido, en seminegrita."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador del destino para los tests (por ejemplo, app-bottom-nav-home)."
+  },
+  "data": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "El valor que identifica el destino dentro de la barra («home»). No se pinta: es lo que recibe onValueChange del BottomNav y lo que guarda su bindings.value."
+    },
+    {
+      "name": "icon",
+      "type": "icon",
+      "required": true,
+      "part": "icon",
+      "description": "El icono de la sección, de la librería del DSDD (home, mosaic-view, credit-coppel-logo, user-profile, hamburguer-menu). El mismo en reposo y elegido."
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "part": "counter",
+      "description": "Cuántas novedades hay en la sección, un entero: es el data.count de su CounterBadge. Con 0 o sin valor no se enseña nada."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "part": "label",
+      "maxWords": 2,
+      "description": "El nombre de la sección, sin punto final («Inicio», «Mi cuenta»). Tiene que caber en una línea: no se recorta."
+    }
+  ],
+  "bindings": [],
+  "config": [
+    {
+      "name": "counterVariant",
+      "type": "enum",
+      "values": [
+        "number",
+        "dot"
+      ],
+      "default": "dot",
+      "part": "counter",
+      "tokens": [
+        "counter-badge.number.*",
+        "counter-badge.dot.*"
+      ],
+      "description": "El config.variant del CounterBadge: dot, el punto, cuando basta con saber que hay novedades; number, la cifra, cuando ayuda a decidir si entrar."
+    }
+  ],
+  "state": [
+    {
+      "name": "selected",
+      "type": "boolean",
+      "default": false,
+      "part": "indicator",
+      "tokens": [
+        "bottom-nav-item.selected.*"
+      ],
+      "description": "Si es el destino de la sección que se ve: su data.value es el bindings.value del BottomNav. Lo pone la barra: no se cambia destino por destino. Se ve en tres señales a la vez: la píldora rellena, el icono y la etiqueta del color de acción y la etiqueta en seminegrita."
+    }
+  ],
+  "interactions": {
+    "container": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "tab",
+    "keyboard": [
+      "activate"
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Nombre accesible cuando tiene que ser distinto de data.label."
+      },
+      {
+        "name": "countLabel",
+        "type": "string",
+        "part": "counter",
+        "description": "Lo que cuenta el CounterBadge, con su plural («2 avisos nuevos», «Hay novedades»): es su accessibility.label, y se lee detrás de la etiqueta del destino («Mi cuenta, 2 avisos nuevos»)."
+      }
+    ]
+  },
+  "events": [],
+  "constraints": [],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Dentro de un BottomNav, siempre: la barra guarda el destino elegido y avisa del cambio.",
+      "Icono y etiqueta juntos, y la etiqueta dice la sección, sin punto final.",
+      "Todo el destino se pulsa, no solo el icono.",
+      "Con data.count, también accessibility.countLabel, que dice qué cuenta el CounterBadge."
+    ],
+    "never": [
+      "Un destino suelto, fuera de un BottomNav.",
+      "Un icono sin etiqueta, o una etiqueta recortada.",
+      "Un icono distinto en reposo y elegido: lo que cambia es el color, la píldora y el peso de la etiqueta.",
+      "Más de un CounterBadge en el mismo destino."
+    ]
+  }
+}

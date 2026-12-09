@@ -1,0 +1,124 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.2.0",
+  "id": "breadcrumb",
+  "name": "Breadcrumb",
+  "version": "0.4.0",
+  "category": "navigation",
+  "description": "Enseña dónde está la página dentro de la jerarquía del sitio y lleva a cualquiera de sus niveles superiores.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "not-applicable",
+    "ios": "not-applicable"
+  },
+  "notApplicable": {
+    "android": "En un teléfono la jerarquía se recorre con volver, en la barra superior, y las apps de Coppel solo se usan en teléfono.",
+    "ios": "En un teléfono la jerarquía se recorre con volver, en la barra superior, y las apps de Coppel solo se usan en teléfono."
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "La región de navegación, con su nombre accesible. Los niveles van en una fila, que pasa a la línea siguiente si no cabe."
+    },
+    {
+      "name": "links",
+      "kind": "slot",
+      "required": true,
+      "interactive": true,
+      "description": "Los niveles superiores, de la raíz a la página madre, en orden. Cada uno es un Link del DSDD, del mismo config.size."
+    },
+    {
+      "name": "separator",
+      "kind": "icon",
+      "required": true,
+      "description": "chevron-right entre dos niveles. Es decorativo: no se anuncia."
+    },
+    {
+      "name": "current-page",
+      "kind": "text",
+      "required": true,
+      "description": "El nombre de la página en la que se está, al final. Es texto, no un enlace, y se anuncia como la página actual."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, plp-breadcrumb)."
+  },
+  "data": [
+    {
+      "name": "currentLabel",
+      "type": "string",
+      "required": true,
+      "description": "Nombre de la página actual: el mismo que su título.",
+      "part": "current-page"
+    }
+  ],
+  "bindings": [],
+  "config": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "description": "Tamaño del texto y de los separadores. Cada Link de enlaces lleva el mismo config.size.",
+      "tokens": [
+        "breadcrumb.size.*",
+        "link.size.*"
+      ],
+      "part": "container"
+    }
+  ],
+  "state": [],
+  "interactions": {
+    "links": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "navigation",
+    "keyboard": [
+      "activate"
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "Ruta de navegación",
+        "description": "Nombre accesible de la región de navegación. La distingue de las demás regiones de navegación de la página.",
+        "part": "container"
+      }
+    ]
+  },
+  "events": [],
+  "constraints": [],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "En páginas que están a dos niveles o más de la portada, como una categoría o un producto, encima del título.",
+      "Los niveles superiores en orden, de la portada a la página madre, y la página actual al final, sin enlace.",
+      "Cada nivel con el mismo nombre que el título de la página a la que lleva.",
+      "En pantallas estrechas, solo el enlace a la página madre, con chevron-left."
+    ],
+    "never": [
+      "Como historial de lo que se ha visitado: enseña la jerarquía del sitio, no el camino recorrido.",
+      "En la portada o en una página de primer nivel: no hay nada encima.",
+      "En lugar de la navegación principal, de las pestañas o del botón de volver.",
+      "Con la página actual como enlace.",
+      "En las apps de teléfono: la jerarquía se recorre con volver, en la barra superior."
+    ]
+  },
+  "openQuestions": [
+    "¿Qué páginas de Coppel.com llevan migas: solo el catálogo (departamento, categoría, producto) o también Mi cuenta, el crédito y la ayuda?"
+  ]
+}

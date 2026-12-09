@@ -1,0 +1,342 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "number-field",
+  "name": "NumberField",
+  "version": "0.3.1",
+  "category": "inputs",
+  "description": "Campo para elegir una cantidad entera con los botones de menos y más (a los lados del valor o como dos flechas a la derecha), o escribiéndola, entre un mínimo y un máximo, con su etiqueta encima, su texto de ayuda, su aviso y su error.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "label",
+      "kind": "text",
+      "required": true,
+      "description": "El nombre de la cantidad, encima de la caja y siempre visible. Es el nombre accesible del campo."
+    },
+    {
+      "name": "box",
+      "kind": "control",
+      "required": true,
+      "interactive": true,
+      "description": "El rectángulo con borde que lleva los dos botones y el valor. Se pulsa en el valor y pone el foco en él."
+    },
+    {
+      "name": "decrement-button",
+      "kind": "control",
+      "required": true,
+      "interactive": true,
+      "description": "Botón que resta config.step: el icono de menos al principio de la caja, o la flecha hacia abajo al final con config.buttons end. En el mínimo se deshabilita, salvo con config.removable, que lo cambia por el de eliminar."
+    },
+    {
+      "name": "value",
+      "kind": "text",
+      "required": true,
+      "description": "La cantidad (bindings.value), centrada entre los dos botones, o a la izquierda con config.buttons end. Se puede escribir con el teclado numérico."
+    },
+    {
+      "name": "increment-button",
+      "kind": "control",
+      "required": true,
+      "interactive": true,
+      "description": "Botón que suma config.step: el icono de más al final de la caja, o la flecha hacia arriba al final con config.buttons end, encima de la de bajar. En el máximo se deshabilita."
+    },
+    {
+      "name": "helper-text",
+      "kind": "text",
+      "presentWhen": "data.helperText",
+      "description": "Texto de apoyo debajo de la caja: para qué es la cantidad o cuál es el máximo."
+    },
+    {
+      "name": "warning-text",
+      "kind": "text",
+      "presentWhen": "state.warning",
+      "description": "Aviso que no impide seguir, como que quedan pocas piezas, con el icono de aviso delante, en el lugar del texto de ayuda."
+    },
+    {
+      "name": "error-text",
+      "kind": "text",
+      "presentWhen": "state.invalid",
+      "description": "Qué está mal y cómo corregirlo, con el icono de error delante, en el lugar del texto de ayuda y del aviso."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, cart-quantity)."
+  },
+  "data": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "part": "label",
+      "maxWords": 3,
+      "description": "El nombre de la cantidad, corto (hasta tres palabras), con mayúscula inicial y tildes, sin punto final, dos puntos, signos de exclamación o interrogación ni emojis («Cantidad»)."
+    },
+    {
+      "name": "helperText",
+      "type": "string",
+      "part": "helper-text",
+      "description": "Texto de ayuda: el máximo que se puede pedir («Máximo 50 piezas») o para qué es la cantidad. Si config.max deshabilita el botón de más, este texto explica por qué."
+    },
+    {
+      "name": "warningText",
+      "type": "string",
+      "part": "warning-text",
+      "description": "El aviso que se enseña con state.warning («Quedan 3 piezas»). Dice qué pasa sin impedir seguir."
+    },
+    {
+      "name": "errorText",
+      "type": "string",
+      "part": "error-text",
+      "description": "El error que se enseña con state.invalid, y dice cómo corregirlo («Puedes agregar hasta 50 piezas»)."
+    }
+  ],
+  "bindings": [
+    {
+      "name": "value",
+      "type": "number",
+      "default": 1,
+      "changeEvent": "onValueChange",
+      "part": "value",
+      "description": "La cantidad, un número entero. La persona la cambia con los botones, con las flechas o escribiéndola: se emite onValueChange con el valor nuevo, y quien usa el componente lo guarda."
+    }
+  ],
+  "config": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "part": "box",
+      "tokens": [
+        "number-field.size.*"
+      ],
+      "description": "Alto de la caja, de los botones y del texto, de los tokens number-field.size.*: sm para tablas densas en web, md por defecto en web y lg en las apps."
+    },
+    {
+      "name": "buttons",
+      "type": "enum",
+      "values": [
+        "sides",
+        "end"
+      ],
+      "default": "sides",
+      "part": "box",
+      "description": "Dónde van los botones: sides, el de menos al principio y el de más al final, como un contador; end, las dos flechas apiladas al final de la caja, como en un formulario de escritorio. end es solo de Web: en las apps cada flecha mide la mitad del alto y no llega al área táctil."
+    },
+    {
+      "name": "removable",
+      "type": "boolean",
+      "default": false,
+      "part": "decrement-button",
+      "description": "Solo con config.buttons sides. En el mínimo, boton-decrementar pasa a ser el de eliminar (icono de papelera y nombre «Eliminar») y emite onRemove en vez de deshabilitarse. Para quitar un producto del carrito."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "default": 1,
+      "description": "El valor más bajo. En él, boton-decrementar se deshabilita (o pasa a eliminar con config.removable)."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": 50,
+      "description": "El valor más alto. Por defecto 50 piezas por producto, regla de negocio de Coppel. En él, boton-incrementar se deshabilita, y data.helperText tiene que decir cuál es."
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "default": 1,
+      "description": "Lo que suma o resta cada pulsación y cada flecha. Un entero."
+    }
+  ],
+  "state": [
+    {
+      "name": "warning",
+      "type": "boolean",
+      "default": false,
+      "part": "box",
+      "description": "Hay un aviso que no impide seguir: la caja pasa al borde de aviso y data.warningText sustituye al texto de ayuda. Lo declara quien usa el componente."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "part": "box",
+      "description": "Hay un error: la caja pasa al borde de error y data.errorText sustituye al texto de ayuda y al aviso. Lo activa validation al salir del campo con un valor fuera de config.min y config.max, o lo declara quien usa el componente.",
+      "overrides": [
+        "state.warning"
+      ]
+    },
+    {
+      "name": "readOnly",
+      "type": "boolean",
+      "default": false,
+      "part": "box",
+      "description": "Se ve la cantidad y se puede enfocar y copiar, pero no cambiar: los botones no aparecen.",
+      "overrides": [
+        "events.onValueChange",
+        "events.onRemove",
+        "state.warning",
+        "state.invalid"
+      ]
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "No se puede usar ni enfocar. Debe explicarse por qué en la pantalla.",
+      "overrides": [
+        "interactions",
+        "events.onValueChange",
+        "events.onRemove",
+        "state.warning",
+        "state.invalid",
+        "state.readOnly"
+      ]
+    }
+  ],
+  "interactions": {
+    "box": [
+      "hover",
+      "focus"
+    ],
+    "decrement-button": [
+      "hover",
+      "press"
+    ],
+    "increment-button": [
+      "hover",
+      "press"
+    ]
+  },
+  "accessibility": {
+    "role": "spinbutton",
+    "keyboard": [
+      "adjust"
+    ],
+    "properties": [
+      {
+        "name": "hint",
+        "type": "string",
+        "description": "Pista adicional que no está en la pantalla. Si hay helperText, warningText o errorText, ya se anuncian."
+      },
+      {
+        "name": "decrementLabel",
+        "type": "string",
+        "default": "Disminuir",
+        "description": "Nombre accesible de boton-decrementar. Con config.removable en el mínimo se anuncia removeLabel."
+      },
+      {
+        "name": "incrementLabel",
+        "type": "string",
+        "default": "Aumentar",
+        "description": "Nombre accesible de boton-incrementar."
+      },
+      {
+        "name": "removeLabel",
+        "type": "string",
+        "default": "Eliminar",
+        "description": "Nombre accesible de boton-decrementar cuando elimina, con config.removable en el mínimo."
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onValueChange",
+      "type": "event",
+      "payload": "number",
+      "description": "Se emite con cada cambio de la cantidad: al pulsar un botón, con las flechas o al salir del campo tras escribir. Es el aviso de cambio de bindings.value. No se emite con disabled ni con readOnly."
+    },
+    {
+      "name": "onRemove",
+      "type": "event",
+      "payload": "none",
+      "description": "Solo con config.removable: se emite al pulsar boton-decrementar en el mínimo. Quitar el producto, pedir confirmación si hace falta y mover el foco es trabajo de quien usa el componente."
+    }
+  ],
+  "validation": {
+    "checks": [
+      "min",
+      "max"
+    ],
+    "showOn": "blur",
+    "sets": "state.invalid",
+    "message": "data.errorText"
+  },
+  "constraints": [
+    {
+      "when": {
+        "state.invalid": true
+      },
+      "require": {
+        "present": "data.errorText"
+      },
+      "severity": "error",
+      "message": "Un error necesita su texto: data.errorText dice qué hacer."
+    },
+    {
+      "when": {
+        "state.warning": true
+      },
+      "require": {
+        "present": "data.warningText"
+      },
+      "severity": "error",
+      "message": "Un aviso necesita su texto: data.warningText dice qué pasa."
+    },
+    {
+      "when": {
+        "config.max": true
+      },
+      "require": {
+        "present": "data.helperText"
+      },
+      "severity": "warning",
+      "message": "Con un máximo (por defecto 50), el botón de más se deshabilita al llegar: data.helperText tiene que decir cuál es."
+    },
+    {
+      "when": {
+        "config.buttons": "end"
+      },
+      "require": {
+        "absent": "config.removable"
+      },
+      "severity": "error",
+      "message": "La papelera de config.removable solo existe con los botones a los lados (config.buttons sides)."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/mensajes-de-error"
+  },
+  "rules": {
+    "always": [
+      "Una cantidad entera que se ajusta de poco en poco, como las piezas de un producto: lo normal es tocar los botones un par de veces.",
+      "La etiqueta encima de la caja, siempre visible: corta, con mayúscula inicial y sin punto final ni dos puntos.",
+      "El máximo (config.max, 50 piezas por defecto) dicho en data.helperText, para que el botón de más deshabilitado tenga explicación.",
+      "config.removable solo donde quitar el producto es lo esperado, como el carrito.",
+      "En las apps, config.size lg.",
+      "Con el cursor y el teclado de escritorio, config.buttons end; en el móvil y en el carrito, sides."
+    ],
+    "never": [
+      "Números largos que no se cuentan, como un teléfono, un código postal o un importe: eso es un TextField.",
+      "Elegir entre pocas opciones con nombre: eso es un Select o un RadioGroup.",
+      "Decimales: el NumberField cuenta de uno en uno, y un importe es un TextField de tipo currency.",
+      "El color como única señal del aviso o del error: data.warningText y data.errorText lo dicen con palabras y llevan su icono.",
+      "Deshabilitar el botón de más sin decir por qué: el máximo va en data.helperText."
+    ]
+  },
+  "openQuestions": [
+    "¿Se usará el NumberField fuera del carrito (por ejemplo, número de personas o de meses)? Si no, config.removable podría ser su comportamiento por defecto."
+  ]
+}

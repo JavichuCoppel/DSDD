@@ -1,0 +1,260 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "icon-button",
+  "name": "IconButton",
+  "version": "0.7.0",
+  "category": "actions",
+  "description": "Ejecuta una acción con un solo icono, sin texto visible, cuando el icono basta para entenderla: cerrar, compartir, marcar como favorito o pasar de imagen.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "interactive": true,
+      "description": "El círculo que se pulsa, con el fondo, el borde y la sombra de la variante. Su lado es el del tamaño; el área que se pulsa puede ser mayor que el círculo."
+    },
+    {
+      "name": "icon",
+      "kind": "icon",
+      "required": true,
+      "description": "El icono de la acción, centrado. Con config.toggleable y bindings.selected en true, el icono de activado."
+    },
+    {
+      "name": "loading-indicator",
+      "kind": "indicator",
+      "presentWhen": "state.loading",
+      "description": "El indicador de carga, en el lugar del icono, mientras dura la operación."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, product-card-favorite)."
+  },
+  "data": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Lo que hace el botón, en palabras. No se pinta: es el nombre accesible y el texto de su tooltip («Cerrar», «Compartir», «Agregar a favoritos»).",
+      "maxWords": 4
+    },
+    {
+      "name": "icon",
+      "type": "icon",
+      "required": true,
+      "part": "icon",
+      "description": "Icono de la acción: el nombre de un icono de la librería del DSDD."
+    },
+    {
+      "name": "selectedIcon",
+      "type": "icon",
+      "part": "icon",
+      "description": "Icono que sustituye a data.icon mientras bindings.selected es true, como el corazón relleno frente al de contorno. Solo con config.toggleable."
+    }
+  ],
+  "bindings": [
+    {
+      "name": "selected",
+      "type": "boolean",
+      "default": false,
+      "changeEvent": "onSelectedChange",
+      "part": "container",
+      "description": "Si está activado, solo con config.toggleable: la persona lo cambia al pulsarlo, se emite onSelectedChange y su valor lo guarda quien usa el componente."
+    }
+  ],
+  "config": [
+    {
+      "name": "variant",
+      "type": "enum",
+      "values": [
+        "primary",
+        "secondary",
+        "secondary-neutral",
+        "tertiary-neutral",
+        "danger",
+        "elevated"
+      ],
+      "default": "tertiary-neutral",
+      "description": "Jerarquía visual. Las cuatro que comparte con el Button (primary, secondary, secondary-neutral y danger) pesan lo mismo que en él; tertiary-neutral es la acción de apoyo sin color de marca (cerrar, una barra de herramientas) y elevated, la que va sobre una imagen.",
+      "tokens": [
+        "icon-button.primary.*",
+        "icon-button.secondary.*",
+        "icon-button.secondary-neutral.*",
+        "icon-button.tertiary-neutral.*",
+        "icon-button.danger.*",
+        "icon-button.elevated.*"
+      ],
+      "tokenGroups": {
+        "primary": "icon-button.primary",
+        "secondary": "icon-button.secondary",
+        "secondary-neutral": "icon-button.secondary-neutral",
+        "tertiary-neutral": "icon-button.tertiary-neutral",
+        "danger": "icon-button.danger",
+        "elevated": "icon-button.elevated"
+      },
+      "part": "container"
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "description": "Lado del círculo y tamaño del icono. Las medidas salen de los tokens icon-button.size.*; el área que se pulsa la fija cada plataforma.",
+      "tokens": [
+        "icon-button.size.*"
+      ],
+      "part": "container"
+    },
+    {
+      "name": "toggleable",
+      "type": "boolean",
+      "default": false,
+      "description": "Se activa y se desactiva al pulsarlo, como marcar un favorito o mostrar una contraseña: guarda bindings.selected y se anuncia como botón de alternar. Solo en tertiary-neutral y elevated."
+    }
+  ],
+  "state": [
+    {
+      "name": "loading",
+      "type": "boolean",
+      "default": false,
+      "description": "Muestra el indicador de carga en el lugar del icono y bloquea el botón durante una operación asíncrona.",
+      "overrides": [
+        "events.onPress",
+        "events.onSelectedChange"
+      ]
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "No recibe pulsaciones. Debe explicarse a la persona por qué.",
+      "overrides": [
+        "interactions",
+        "events.onPress",
+        "events.onSelectedChange"
+      ]
+    }
+  ],
+  "interactions": {
+    "container": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "button",
+    "keyboard": [
+      "activate",
+      "toggle"
+    ],
+    "properties": [
+      {
+        "name": "hint",
+        "type": "string",
+        "description": "Pista adicional sobre lo que pasa al pulsarlo, si data.label no basta."
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onPress",
+      "type": "event",
+      "payload": "none",
+      "description": "Se emite al pulsar el botón. No se emite con disabled ni con loading: lo dicen sus overrides."
+    },
+    {
+      "name": "onSelectedChange",
+      "type": "event",
+      "payload": "boolean",
+      "description": "Solo con config.toggleable: se emite al pulsarlo, con el valor nuevo de bindings.selected. Es su evento de cambio."
+    }
+  ],
+  "constraints": [
+    {
+      "when": {
+        "config.toggleable": true
+      },
+      "require": {
+        "present": "data.selectedIcon"
+      },
+      "severity": "error",
+      "message": "Un IconButton que se activa y se desactiva necesita su icono de activado: el cambio no puede ser solo de color."
+    },
+    {
+      "when": {
+        "config.variant": "primary"
+      },
+      "require": {
+        "absent": "config.toggleable"
+      },
+      "severity": "error",
+      "message": "Activar y desactivar es una acción de apoyo: solo en tertiary-neutral y elevated, no en primary."
+    },
+    {
+      "when": {
+        "config.variant": "secondary"
+      },
+      "require": {
+        "absent": "config.toggleable"
+      },
+      "severity": "error",
+      "message": "Activar y desactivar es una acción de apoyo: solo en tertiary-neutral y elevated, no en secondary."
+    },
+    {
+      "when": {
+        "config.variant": "secondary-neutral"
+      },
+      "require": {
+        "absent": "config.toggleable"
+      },
+      "severity": "error",
+      "message": "Activar y desactivar es una acción de apoyo: solo en tertiary-neutral y elevated, no en secondary-neutral."
+    },
+    {
+      "when": {
+        "config.variant": "danger"
+      },
+      "require": {
+        "absent": "config.toggleable"
+      },
+      "severity": "error",
+      "message": "Activar y desactivar es una acción de apoyo: solo en tertiary-neutral y elevated, no en danger."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "data.label con lo que hace el botón, aunque no se vea: es su nombre accesible.",
+      "Un icono que se entienda sin texto: cerrar, compartir, favorito, anterior y siguiente.",
+      "tertiary-neutral para cerrar un Alert o un Modal y para las barras de herramientas.",
+      "elevated para un botón que va sobre una imagen o un carrusel.",
+      "config.toggleable con data.selectedIcon para lo que se activa y se desactiva, como un favorito o mostrar una contraseña, solo en tertiary-neutral y elevated.",
+      "state.loading mientras se guarda el cambio.",
+      "data.selectedIcon enseña el estado activado, nunca la acción siguiente, en todos los IconButton de una misma barra.",
+      "En las acciones que se repiten en cada fila, tertiary-neutral si el icono basta y un Button tertiary si necesita texto; nunca primary, y danger solo para borrar.",
+      "Para copiar un dato, quien lo usa cambia un momento data.icon por check-mark y data.label por «Copiado», y lo anuncia como mensaje de estado, sin Toast."
+    ],
+    "never": [
+      "Para una acción que necesita texto para entenderse: eso es un Button.",
+      "Para llevar a otra página desde el contenido: eso es un enlace. Las acciones de una barra que abren otra pantalla, como el carrito del TopBar o de la cabecera del sitio, sí son IconButton.",
+      "Más de un IconButton primary en la misma sección.",
+      "El color como única señal de que está activado: cambia también el icono.",
+      "disabled sin explicar a la persona por qué.",
+      "config.toggleable en primary, secondary, secondary-neutral o danger: activar y desactivar es una acción de apoyo, en tertiary-neutral o en elevated."
+    ]
+  }
+}

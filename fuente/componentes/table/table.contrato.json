@@ -1,0 +1,341 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.3.0",
+  "id": "table",
+  "name": "Table",
+  "version": "0.1.0",
+  "category": "containers",
+  "description": "Ordena registros en filas y columnas para que se puedan leer, comparar, ordenar y seleccionar: cada fila es un registro y cada columna, un dato de todos ellos.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "not-applicable",
+    "ios": "not-applicable"
+  },
+  "notApplicable": {
+    "android": "En un teléfono no caben las columnas: los pares de dato y valor de las apps son la DescriptionList (responsable del DSDD, 15/11/2026).",
+    "ios": "En un teléfono no caben las columnas: los pares de dato y valor de las apps son la DescriptionList (responsable del DSDD, 15/11/2026)."
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "La tabla entera, sobre table.bg. Cómo se ve en el teléfono lo dice config.mobileLayout."
+    },
+    {
+      "name": "caption",
+      "kind": "text",
+      "required": true,
+      "description": "El título visible (data.title), que es también el nombre accesible de la tabla."
+    },
+    {
+      "name": "description",
+      "kind": "text",
+      "presentWhen": "data.description",
+      "description": "Una frase bajo el título que dice qué recoge la tabla o de cuándo son los datos."
+    },
+    {
+      "name": "header",
+      "kind": "container",
+      "required": true,
+      "description": "La fila de cabecera: una TableHeaderCell por columna, con la línea table.header.border debajo. Con config.stickyHeader queda fija arriba al desplazarse."
+    },
+    {
+      "name": "select-all",
+      "kind": "control",
+      "interactive": true,
+      "presentWhen": "config.selectionMode",
+      "description": "Solo con config.selectionMode multiple: es un Checkbox con la etiqueta oculta, del config.size de la Table. Marca o desmarca las filas de la página; indeterminado si hay algunas."
+    },
+    {
+      "name": "body",
+      "kind": "slot",
+      "required": true,
+      "description": "Las filas de datos, cada una una TableRow del mismo config.size. Con config.striped, una de cada dos es banda."
+    },
+    {
+      "name": "loading-indicator",
+      "kind": "indicator",
+      "presentWhen": "state.loading",
+      "description": "Mientras carga: filas de Skeleton text en lugar de los datos, con la cabecera a la vista."
+    },
+    {
+      "name": "empty-message",
+      "kind": "text",
+      "description": "Sin filas y sin cargar: data.emptyMessage, centrado en el cuerpo, bajo la cabecera."
+    },
+    {
+      "name": "footer",
+      "kind": "container",
+      "presentWhen": "config.showPagination",
+      "description": "Solo con config.showPagination: el pie, con el rango al inicio y el Pagination al final."
+    },
+    {
+      "name": "range",
+      "kind": "text",
+      "presentWhen": "config.showPagination",
+      "description": "«1–20 de 240»: las filas que se ven y el total (data.totalRows). Se anuncia al cambiar de página."
+    },
+    {
+      "name": "pagination",
+      "kind": "control",
+      "interactive": true,
+      "presentWhen": "config.showPagination",
+      "description": "Es un Pagination numbered del config.size de la Table, con data.totalPages calculado de data.totalRows y config.pageSize."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, orders-table)."
+  },
+  "data": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "part": "caption",
+      "maxWords": 6,
+      "description": "El título de la tabla, en tipo de frase: dice qué registros lleva («Pedidos recientes»). Es su nombre accesible."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "part": "description",
+      "maxWords": 20,
+      "description": "Una frase opcional bajo el título: de qué periodo son los datos o qué se puede hacer con ellos."
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "default": "No hay resultados",
+      "part": "empty-message",
+      "maxWords": 12,
+      "description": "El mensaje de la tabla sin filas. Dice qué está vacío y, si se puede, por qué: «Aún no tienes pedidos»."
+    },
+    {
+      "name": "totalRows",
+      "type": "number",
+      "part": "range",
+      "description": "Cuántos registros hay en total, en todas las páginas: es el «de 240» del rango y, con config.pageSize, el total de páginas del Pagination."
+    }
+  ],
+  "bindings": [
+    {
+      "name": "sortColumn",
+      "type": "string",
+      "changeEvent": "onSortColumnChange",
+      "part": "header",
+      "description": "El identificador de la columna por la que se ordena; vacío, sin ordenar. La persona lo cambia al pulsar la cabecera de otra columna que se puede ordenar."
+    },
+    {
+      "name": "sortDirection",
+      "type": "enum",
+      "values": [
+        "ascending",
+        "descending"
+      ],
+      "default": "ascending",
+      "changeEvent": "onSortDirectionChange",
+      "part": "header",
+      "description": "El sentido del orden de bindings.sortColumn. Pulsar la columna ordenada lo invierte; pulsar otra la ordena en ascending."
+    },
+    {
+      "name": "selectedRows",
+      "type": "list",
+      "items": "string",
+      "default": [],
+      "changeEvent": "onSelectionChange",
+      "part": "body",
+      "description": "Los data.value de las filas marcadas, con config.selectionMode multiple. La persona los cambia con la casilla de cada fila o con la de seleccionar todo."
+    },
+    {
+      "name": "page",
+      "type": "number",
+      "default": 1,
+      "changeEvent": "onPageChange",
+      "part": "pagination",
+      "description": "La página que se ve, con config.showPagination: un entero entre 1 y el total de páginas. Es el bindings.page del Pagination del pie."
+    }
+  ],
+  "config": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md"
+      ],
+      "default": "md",
+      "part": "container",
+      "tokens": [
+        "table-row.size.*",
+        "table-header-cell.size.*",
+        "table.size.*"
+      ],
+      "description": "Densidad: alto de filas y cabecera y relleno de las celdas. md por defecto; sm para tablas largas. Las partes compuestas toman el mismo tamaño."
+    },
+    {
+      "name": "selectionMode",
+      "type": "enum",
+      "values": [
+        "none",
+        "multiple"
+      ],
+      "default": "none",
+      "part": "body",
+      "description": "none, por defecto: sin selección. multiple: una casilla por fila y la de seleccionar todo; lo seleccionado, en bindings.selectedRows."
+    },
+    {
+      "name": "mobileLayout",
+      "type": "enum",
+      "values": [
+        "stacked",
+        "scroll"
+      ],
+      "default": "stacked",
+      "part": "container",
+      "description": "Por debajo del punto de corte sm. stacked, por defecto: cada registro, un bloque de pares cabecera–valor. scroll: desplazamiento a lo ancho con la primera columna fija, para comparar."
+    },
+    {
+      "name": "pageSize",
+      "type": "number",
+      "default": 20,
+      "part": "range",
+      "description": "Cuántas filas lleva cada página, con config.showPagination: da el rango y, con data.totalRows, el total de páginas."
+    },
+    {
+      "name": "stickyHeader",
+      "type": "boolean",
+      "default": false,
+      "part": "header",
+      "description": "La cabecera se queda fija arriba al desplazar una tabla larga, para no perder qué es cada columna."
+    },
+    {
+      "name": "rowHeader",
+      "type": "boolean",
+      "default": false,
+      "part": "body",
+      "description": "La primera columna nombra cada fila (th scope=\"row\"): el beneficio en una comparación, el tipo de garantía o el rango de compra. Su dato va en seminegrita."
+    },
+    {
+      "name": "striped",
+      "type": "boolean",
+      "default": false,
+      "part": "body",
+      "description": "Bandas: una fila de cada dos con table-row.striped. Con bandas, las filas no cambian con el cursor."
+    },
+    {
+      "name": "showPagination",
+      "type": "boolean",
+      "default": false,
+      "part": "footer",
+      "description": "Enseña el pie con el rango y el Pagination. Sin él, la tabla lleva todas sus filas."
+    }
+  ],
+  "state": [
+    {
+      "name": "loading",
+      "type": "boolean",
+      "default": false,
+      "part": "loading-indicator",
+      "overrides": [
+        "interactions"
+      ],
+      "description": "Los datos están cargando: filas de Skeleton, la tabla ocupada y nada responde. Lo declara quien la usa."
+    }
+  ],
+  "interactions": {
+    "select-all": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ],
+    "pagination": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "table",
+    "keyboard": [
+      "activate",
+      "toggle"
+    ],
+    "properties": []
+  },
+  "events": [
+    {
+      "name": "onSortColumnChange",
+      "type": "event",
+      "payload": "string",
+      "description": "Se emite con el identificador de la columna al ordenar por otra. Aviso de cambio de bindings.sortColumn."
+    },
+    {
+      "name": "onSortDirectionChange",
+      "type": "event",
+      "payload": "string",
+      "description": "Se emite con el sentido nuevo (ascending o descending) cuando cambia. Aviso de cambio de bindings.sortDirection."
+    },
+    {
+      "name": "onSelectionChange",
+      "type": "event",
+      "payload": "list",
+      "description": "Se emite al marcar o desmarcar una casilla, con la lista nueva de data.value seleccionados. Es el aviso de cambio de bindings.selectedRows."
+    },
+    {
+      "name": "onPageChange",
+      "type": "event",
+      "payload": "number",
+      "description": "Se emite con la página nueva al cambiarla en el Pagination del pie. Es el aviso de cambio de bindings.page."
+    }
+  ],
+  "constraints": [
+    {
+      "when": {
+        "config.showPagination": true
+      },
+      "require": {
+        "present": "data.totalRows"
+      },
+      "severity": "error",
+      "message": "Con config.showPagination, la tabla necesita data.totalRows para el rango y el total de páginas."
+    },
+    {
+      "when": {
+        "config.selectionMode": "none"
+      },
+      "require": {
+        "absent": "bindings.selectedRows"
+      },
+      "severity": "warning",
+      "message": "Sin config.selectionMode multiple las filas no se seleccionan: bindings.selectedRows no hace nada."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Con un título visible que diga qué registros lleva: es el nombre de la tabla.",
+      "Las cabeceras en tipo de frase, cortas; si hay que abreviarlas, con el nombre completo para el lector de pantalla.",
+      "Los números y los importes alineados a la derecha, y su cabecera también.",
+      "Si se puede ordenar, empieza ordenada por la columna que más ayuda a decidir, para que la flecha diga que se puede.",
+      "Dos datos que se leen juntos, en una celda combinada: el principal arriba y el secundario debajo.",
+      "En una comparación, la primera columna es cabecera de fila.",
+      "Un ✓ o un ✗ siempre con su texto: «Incluido» o «No incluido».",
+      "Por debajo del punto de corte sm, cada registro apilado; scroll solo para comparar registros dato a dato."
+    ],
+    "never": [
+      "Para maquetar: si no hay registros con los mismos datos, no es una tabla.",
+      "En las apps: allí los pares de dato y valor son la DescriptionList.",
+      "Toda la fila pulsable si lleva casilla, enlace o acciones: nada interactivo dentro de algo que se pulsa.",
+      "Más de tres acciones visibles por fila.",
+      "Cabeceras en mayúsculas sostenidas.",
+      "Una tabla vacía sin mensaje, ni un Spinner en lugar de las filas mientras carga.",
+      "Texto centrado: cada columna se alinea al inicio o al final según su dato."
+    ]
+  },
+  "openQuestions": []
+}

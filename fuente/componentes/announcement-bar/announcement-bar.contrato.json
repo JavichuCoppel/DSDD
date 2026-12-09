@@ -1,0 +1,146 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.3.0",
+  "id": "announcement-bar",
+  "name": "AnnouncementBar",
+  "version": "0.1.0",
+  "category": "feedback",
+  "description": "Anuncia una promoción o una campaña de la tienda en una franja a todo el ancho, arriba de la pantalla, con un enlace opcional a lo que anuncia.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "interactive": true,
+      "description": "La franja: ocupa todo el ancho de la pantalla, sin radio ni borde, con el relleno del tono (config.variant) y el contenido centrado. Mide al menos announcement-bar.min-height y crece hacia abajo si el texto pasa a dos líneas. Con data.linkLabel, toda la franja es lo que se pulsa."
+    },
+    {
+      "name": "message",
+      "kind": "text",
+      "required": true,
+      "description": "El texto del anuncio, centrado. Puede terminar en un emoji, que no se lee al lector de pantalla."
+    },
+    {
+      "name": "link",
+      "kind": "text",
+      "presentWhen": "data.linkLabel",
+      "description": "La etiqueta de lo que pasa al pulsar, detrás del mensaje, en negrita y subrayada, del color del texto de la franja. No es un Link del DSDD: es la pista de que la franja entera se pulsa."
+    },
+    {
+      "name": "trailing-icon",
+      "kind": "icon",
+      "presentWhen": "data.linkLabel",
+      "description": "El icono chevron-right detrás de la etiqueta, del color del texto. No se elige: va siempre con la etiqueta."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests."
+  },
+  "data": [
+    {
+      "name": "href",
+      "type": "string",
+      "description": "Adónde lleva la franja al pulsarla en web. En las apps, la navegación la hace quien la usa con events.onPress."
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "required": true,
+      "part": "message",
+      "maxWords": 8,
+      "description": "El anuncio, en una frase corta. Puede terminar en un emoji, como mucho uno, que no sustituye a ninguna palabra."
+    },
+    {
+      "name": "linkLabel",
+      "type": "string",
+      "part": "link",
+      "maxWords": 3,
+      "description": "Lo que pasa al pulsar, con un verbo: «Ver artículos». Sin ella, la franja no se pulsa."
+    }
+  ],
+  "bindings": [],
+  "config": [
+    {
+      "name": "variant",
+      "type": "enum",
+      "values": [
+        "brand",
+        "promotion"
+      ],
+      "default": "brand",
+      "part": "container",
+      "tokens": [
+        "announcement-bar.brand.*",
+        "announcement-bar.promotion.*"
+      ],
+      "tokenGroups": {
+        "brand": "announcement-bar.brand",
+        "promotion": "announcement-bar.promotion"
+      },
+      "description": "El tono: brand, el azul de marca, para una campaña o una novedad de la tienda; promotion, el rojo de las ofertas (el mismo del Badge promotion), para descuentos, rebajas, Buen Fin o Hot Sale."
+    }
+  ],
+  "state": [],
+  "interactions": {
+    "container": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "region",
+    "keyboard": [
+      "activate"
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "Anuncio",
+        "part": "container",
+        "description": "Nombre de la región que ocupa la franja, para que el lector de pantalla la encuentre y la pueda saltar. El enlace, si lo hay, se nombra con el mensaje y la etiqueta, sin el emoji."
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onPress",
+      "type": "event",
+      "payload": "none",
+      "description": "Se emite al pulsar la franja cuando tiene data.linkLabel. Sin ella no se pulsa y no se emite."
+    }
+  ],
+  "constraints": [],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Para anunciar una promoción o una campaña de la tienda que vale en toda la pantalla: una oferta, un evento de temporada, una novedad.",
+      "Arriba de la pantalla, a todo el ancho, antes del contenido.",
+      "Un mensaje corto, con lo importante al principio, y como mucho un emoji al final.",
+      "data.linkLabel con un verbo que diga adónde lleva, cuando hay algo que ver o hacer.",
+      "promotion para ofertas y descuentos; brand para todo lo demás."
+    ],
+    "never": [
+      "Dos franjas en la misma pantalla, ni una que rote varios mensajes: se ve una y con un solo anuncio.",
+      "Para un aviso del sistema, un error o un cambio en las condiciones: eso es un Alert.",
+      "Para confirmar lo que acaba de hacer la persona: eso es un Toast.",
+      "Con un botón de cerrar: la franja no se cierra.",
+      "Con un emoji en lugar de una palabra, o con más de uno.",
+      "Con otros colores de fondo o de texto que los de sus tonos."
+    ]
+  },
+  "openQuestions": [
+    "¿La «Experiencia en tienda» de las apps de Retail, la franja que va encima de la barra superior (_por-plataforma.md, fila del TopBar), es este componente con otro tono o es otro componente?",
+    "¿El texto y el enlace de la franja los pone el gestor de contenidos (CMS)? Producción pedía elegir también el fondo y el color del texto desde el CMS; el DSDD solo deja elegir el tono (config.variant)."
+  ]
+}

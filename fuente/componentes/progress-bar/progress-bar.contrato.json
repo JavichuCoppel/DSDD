@@ -1,0 +1,192 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "progress-bar",
+  "name": "ProgressBar",
+  "version": "0.3.1",
+  "category": "status",
+  "description": "Enseña cuánto lleva completado un proceso, o que sigue en curso cuando no se sabe cuánto le falta.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "El bloque entero, a todo el ancho de su contenedor: arriba la línea de la etiqueta y el valor, y debajo la barra."
+    },
+    {
+      "name": "label",
+      "kind": "text",
+      "presentWhen": "data.label",
+      "description": "Qué se está completando, a la izquierda de la línea de arriba."
+    },
+    {
+      "name": "value",
+      "kind": "text",
+      "presentWhen": "config.showValue",
+      "description": "Cuánto va: el porcentaje, o data.valueText si se cuenta en pasos o en unidades. A la derecha de la línea de arriba. No sale en la indeterminada."
+    },
+    {
+      "name": "track",
+      "kind": "indicator",
+      "required": true,
+      "description": "Lo que queda por completar. Va separada del relleno por un hueco."
+    },
+    {
+      "name": "fill",
+      "kind": "indicator",
+      "required": true,
+      "description": "Lo que ya se completó, desde el inicio de la pista. En la indeterminada es un tramo que la recorre."
+    },
+    {
+      "name": "stop-indicator",
+      "kind": "indicator",
+      "description": "Un punto al final de la pista, con el color del relleno, que marca dónde está el 100 %. No sale en la indeterminada ni al completarse, porque el relleno ya llega al final."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, checkout-progress)."
+  },
+  "data": [
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Qué se está completando. Es también el nombre accesible de la barra. Sin él, la barra necesita accessibility.label.",
+      "part": "label",
+      "maxWords": 5
+    },
+    {
+      "name": "valueText",
+      "type": "string",
+      "description": "El valor en palabras, cuando el porcentaje no es lo que entiende quien lo lee: «Paso 2 de 4», «3 de 5 archivos». Se pinta en el valor y se anuncia en lugar del porcentaje.",
+      "part": "value"
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "default": 0,
+      "description": "Cuánto se ha completado, de 0 a config.max. Fija el largo del relleno. No cuenta en la indeterminada.",
+      "part": "fill"
+    }
+  ],
+  "bindings": [],
+  "config": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "description": "Tamaño: el grosor de la barra y el del texto. Las apps usan lg.",
+      "tokens": [
+        "progress-bar.size.*"
+      ]
+    },
+    {
+      "name": "showValue",
+      "type": "boolean",
+      "default": true,
+      "description": "Pinta el valor a la derecha de la etiqueta.",
+      "part": "value"
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": 100,
+      "description": "El valor que completa la barra. Con pasos o unidades, su número: 4 en una compra de cuatro pasos. El inicio es siempre 0."
+    }
+  ],
+  "state": [
+    {
+      "name": "indeterminate",
+      "type": "boolean",
+      "default": false,
+      "description": "El proceso sigue en curso pero no se sabe cuánto le falta. Un tramo del relleno recorre la pista, sin valor ni marca de fin. Con «reducir movimiento», el tramo no se desplaza: pulsa quieto en el centro.",
+      "tokens": [
+        "progress-bar.loop-duration",
+        "progress-bar.loop-easing",
+        "progress-bar.pulse-opacity"
+      ]
+    }
+  ],
+  "interactions": {},
+  "accessibility": {
+    "role": "progressbar",
+    "keyboard": [],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Nombre accesible de la barra cuando no lleva etiqueta visible, porque lo que se completa ya está escrito cerca, como el título de la pantalla."
+      }
+    ]
+  },
+  "events": [],
+  "constraints": [
+    {
+      "when": {
+        "state.indeterminate": false
+      },
+      "require": {
+        "anyOf": [
+          "data.label",
+          "accessibility.label"
+        ]
+      },
+      "severity": "error",
+      "message": "Una barra de progreso necesita un nombre: data.label, o accessibility.label si no lleva etiqueta visible."
+    },
+    {
+      "when": {
+        "state.indeterminate": true
+      },
+      "require": {
+        "anyOf": [
+          "data.label",
+          "accessibility.label"
+        ]
+      },
+      "severity": "error",
+      "message": "Una barra indeterminada no anuncia valor: su nombre, data.label o accessibility.label, es lo único que dice qué se está haciendo."
+    },
+    {
+      "when": {
+        "state.indeterminate": true
+      },
+      "require": {
+        "absent": "data.valueText"
+      },
+      "severity": "warning",
+      "message": "En la indeterminada no se sabe cuánto va: data.valueText no se pinta ni se anuncia."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Para un proceso que tarda más de unos segundos y cuyo avance se puede medir: subir un archivo, completar los pasos de una compra, descargar un documento.",
+      "indeterminate solo mientras no se sabe cuánto falta: en cuanto se sabe, la barra pasa a determinada.",
+      "Con un nombre que diga qué se completa: label, o accessibility.label si ese texto ya está escrito cerca.",
+      "valueText cuando el avance se cuenta en pasos o en unidades: «Paso 2 de 4», «3 de 5 archivos».",
+      "Al terminar, el resultado lo dice otro componente, como un Alert: la barra no avisa sola."
+    ],
+    "never": [
+      "Para una espera de menos de un segundo: no hace falta ningún indicador.",
+      "Para una espera corta cuyo avance no se puede medir: eso es un Spinner, o el loading del Button si ocurre dentro de un botón.",
+      "Para que la persona elija un valor arrastrando: eso es un Slider.",
+      "Para medir una cantidad que no avanza hacia un final, como el crédito disponible: eso es un medidor.",
+      "Para un proceso de varios pasos con su nombre, que enseña cuáles se han hecho y cuál es el actual, como el checkout: eso es un Stepper.",
+      "Sobre una superficie que no sea del sistema, como una foto: el relleno pierde su contraste."
+    ]
+  }
+}

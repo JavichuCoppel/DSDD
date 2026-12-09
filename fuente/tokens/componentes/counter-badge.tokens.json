@@ -1,0 +1,114 @@
+{
+  "counter-badge": {
+    "$description": "Tokens del CounterBadge. Regla: componente → semántico → primitivo. Propuesta de /dsdd (15/11/2026), desde los Badges de Android e iOS de producción: un número o un punto del color de aviso, anclado al icono. En línea (20/11/2026, CDS-T54), una píldora neutra detrás de la etiqueta.",
+    "number": {
+      "$description": "Número: la cifra en una píldora.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.notification.default}",
+          "$description": "Fondo de la píldora."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.notification.default}",
+          "$description": "La cifra: 4,5:1 sobre su fondo en los dos temas."
+        }
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "{spacing.16}",
+        "$description": "Alto de la píldora."
+      },
+      "min-width": {
+        "$type": "dimension",
+        "$value": "{spacing.16}",
+        "$description": "Ancho mínimo: con una cifra, un círculo."
+      },
+      "padding-horizontal": {
+        "$type": "dimension",
+        "$value": "{spacing.4}",
+        "$description": "Relleno a izquierda y derecha, con dos cifras o más."
+      },
+      "offset-x": {
+        "$type": "dimension",
+        "$value": "{spacing.12}",
+        "$description": "Cuánto entra el borde inicial de la píldora desde el borde final del icono del ancla."
+      },
+      "offset-y": {
+        "$type": "dimension",
+        "$value": "{spacing.4}",
+        "$description": "Cuánto sobresale la píldora por encima del icono del ancla."
+      }
+    },
+    "dot": {
+      "$description": "Punto: hay novedades, sin cifra.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.notification.default}",
+          "$description": "Relleno del punto: 3:1 sobre las tres superficies en los dos temas."
+        }
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": "{spacing.8}",
+        "$description": "Lado del punto."
+      },
+      "offset-x": {
+        "$type": "dimension",
+        "$value": "{spacing.8}",
+        "$description": "Cuánto entra el borde inicial del punto desde el borde final del icono del ancla: queda dentro de su esquina."
+      },
+      "offset-y": {
+        "$type": "dimension",
+        "$value": "{spacing.none}",
+        "$description": "Cuánto sobresale el punto por encima del icono del ancla: nada."
+      }
+    },
+    "inline": {
+      "$description": "En línea: la cifra en una píldora neutra detrás de la etiqueta que nombra lo que cuenta («Opiniones 128»). Cuenta lo que hay, no avisa: por eso no usa el color de aviso. Mide lo mismo que number.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.background.primary}",
+          "$description": "Fondo de la píldora en línea."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "La cifra en línea: 4,5:1 o más sobre su fondo en los dos temas."
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.full}",
+      "$description": "Radio completo: la píldora y el punto son redondos."
+    },
+    "font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.label.sm}",
+      "$description": "Tamaño de la cifra."
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.label}",
+      "$description": "Familia de la cifra."
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}",
+      "$description": "Peso de la cifra: 600, para que se lea pequeña y sobre rojo."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.label}",
+      "$description": "Interlineado de la cifra: una sola línea."
+    }
+  }
+}

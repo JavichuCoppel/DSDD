@@ -1,0 +1,136 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "image",
+  "name": "Image",
+  "version": "0.2.1",
+  "category": "containers",
+  "description": "Muestra una foto o una ilustración en un marco de proporción fija, con su texto alternativo, y guarda su sitio mientras carga o si no llega.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "El marco de la imagen: tiene la proporción de config.aspectRatio, ocupa el ancho de su sitio y redondea las esquinas con image.radius. Mientras la imagen no está, pinta image.placeholder.bg.default, así que el sitio queda reservado y la página no salta."
+    },
+    {
+      "name": "image",
+      "kind": "container",
+      "required": true,
+      "description": "La foto o la ilustración de data.src, recortada (cover) o entera (contain) según config.fit. Entra con un fundido de image.fade-duration, salvo con «reducir movimiento»."
+    },
+    {
+      "name": "placeholder-icon",
+      "kind": "icon",
+      "description": "El icono image de la librería, centrado en el marco, cuando la imagen no llega: data.src vacío o la carga falla. Lo pone el componente: no se elige. Mientras carga no se pinta."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, pdp-gallery-main-image)."
+  },
+  "data": [
+    {
+      "name": "src",
+      "type": "string",
+      "required": true,
+      "part": "image",
+      "description": "La dirección de la imagen: una URL en web o un recurso o una URL en las apps. Si está vacía o la carga falla, el marco enseña el icono de respaldo."
+    },
+    {
+      "name": "alt",
+      "type": "string",
+      "part": "image",
+      "description": "El texto alternativo: lo que la imagen aporta en su contexto, en una frase corta y sin «imagen de» delante («Sofá de tres plazas gris»). Obligatorio salvo con config.decorative. Se anuncia también cuando la imagen no llega."
+    }
+  ],
+  "bindings": [],
+  "config": [
+    {
+      "name": "aspectRatio",
+      "type": "enum",
+      "values": [
+        "1-1",
+        "3-2",
+        "2-1"
+      ],
+      "default": "1-1",
+      "part": "container",
+      "description": "La proporción del marco, ancho y alto: 1-1 cuadrada, para la foto de un producto; 3-2 apaisada, para una foto de ambiente o una tarjeta; 2-1 alargada, para un banner. El ancho es el de su sitio y el alto sale de la proporción."
+    },
+    {
+      "name": "fit",
+      "type": "enum",
+      "values": [
+        "cover",
+        "contain"
+      ],
+      "default": "cover",
+      "part": "image",
+      "description": "Cómo entra la imagen en el marco: cover la recorta para llenarlo; contain la enseña entera y deja ver el fondo del marco donde no llega, para lo que no se puede recortar, como un producto sobre fondo blanco."
+    },
+    {
+      "name": "decorative",
+      "type": "boolean",
+      "default": false,
+      "part": "image",
+      "description": "La imagen solo adorna o repite lo que ya dice el texto de al lado: no se anuncia y no lleva data.alt."
+    }
+  ],
+  "state": [],
+  "interactions": {},
+  "accessibility": {
+    "role": "img",
+    "keyboard": [],
+    "properties": []
+  },
+  "events": [],
+  "constraints": [
+    {
+      "when": {
+        "config.decorative": false
+      },
+      "require": {
+        "present": "data.alt"
+      },
+      "severity": "error",
+      "message": "Una imagen que no es decorativa lleva texto alternativo (WCAG 1.1.1)."
+    },
+    {
+      "when": {
+        "config.decorative": true
+      },
+      "require": {
+        "absent": "data.alt"
+      },
+      "severity": "warning",
+      "message": "Una imagen decorativa no lleva texto alternativo: se oculta al lector de pantalla."
+    }
+  ],
+  "rules": {
+    "always": [
+      "Con texto alternativo que diga lo que la imagen aporta en su contexto: «Sofá de tres plazas gris», no «imagen» ni el nombre del fichero.",
+      "Con config.decorative, y sin texto alternativo, cuando la imagen solo adorna o repite lo que ya dice el texto de al lado.",
+      "Con la proporción de su sitio, para que la página no salte cuando llega la imagen.",
+      "Con contain cuando no se puede recortar, como la foto de un producto sobre fondo blanco."
+    ],
+    "never": [
+      "Para un icono: los iconos vienen de la librería del DSDD.",
+      "Para un logotipo de Coppel o de otra marca: viene de la página Logos de la librería de recursos.",
+      "Con texto dentro que no esté también en la página: el texto de una imagen no se adapta al tamaño de letra ni se traduce.",
+      "Para la región que carga antes de saber qué llega: eso es un Skeleton.",
+      "Como botón o enlace por sí sola: si se pulsa, va dentro de un Link o de un Button, que le dan el nombre accesible."
+    ]
+  },
+  "openQuestions": [
+    "¿Qué proporciones usa Coppel en sus fotos de producto, de ambiente y en sus banners? La propuesta lleva las tres del Figma de producción (1:1, 3:2 y 2:1); ¿falta alguna, como 4:3 o 16:9?",
+    "¿Fija Coppel un largo máximo para el texto alternativo de las fotos de producto, o lo genera el catálogo a partir del nombre del producto?",
+    "¿Necesita Coppel saber qué imágenes no cargan, por ejemplo para avisar al equipo de catálogo? Si es así, hace falta un evento de fallo, y antes, que la norma admita eventos que no son de pulsar (informe)."
+  ]
+}

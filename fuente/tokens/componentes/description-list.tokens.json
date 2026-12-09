@@ -1,0 +1,41 @@
+{
+  "description-list": {
+    "$description": "Tokens de la DescriptionList: el título y su separación de las filas. Cada fila lleva los suyos (description-list-item.*), y el separador entre filas es un Divider subtle, con los del Divider. Propuesta de /dsdd (20/11/2026).",
+    "title": {
+      "$description": "El título visible de la lista («Especificaciones», «Detalle del pedido»), que la nombra para las tecnologías de apoyo.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.heading.default}"
+        }
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{font-size.body.lg}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{font-weight.heading}"
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{spacing.8}",
+      "$description": "Entre el título y la primera fila."
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.body}"
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.body}",
+      "$description": "Peso de la lista; el título lleva description-list.title.font-weight."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.heading}",
+      "$description": "Interlineado del título, que suele ir en una línea."
+    }
+  }
+}

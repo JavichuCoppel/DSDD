@@ -1,0 +1,177 @@
+{
+  "table": {
+    "$description": "Tokens de la Table: superficie, título, descripción, línea de la cabecera, relleno lateral de las celdas, pie, mensaje de vacía y vista apilada. Las filas y las cabeceras llevan los suyos (table-row.*, table-header-cell.*), y cada parte compuesta, los de su componente. Propuesta de /dsdd (19/11/2026).",
+    "bg": {
+      "default": {
+        "$type": "color",
+        "$value": "{surface.raised}",
+        "$description": "Fondo de la tabla, opaco para que la cabecera fija tape las filas al desplazarse."
+      }
+    },
+    "caption": {
+      "$description": "El título visible de la tabla (<caption>).",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.heading.default}"
+        }
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{font-size.body.lg}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{font-weight.heading}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{spacing.4}",
+        "$description": "Entre el título y la descripción."
+      }
+    },
+    "description": {
+      "$description": "La descripción, debajo del título.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.secondary}"
+        }
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{font-size.body.md}"
+      }
+    },
+    "header": {
+      "$description": "La fila de cabecera (<thead>).",
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.default}",
+          "$description": "Línea bajo la cabecera: separa los títulos de las columnas de los datos, más marcada que la de entre filas."
+        }
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{border-width.1}"
+      },
+      "layer": {
+        "$type": "number",
+        "$value": "{layer.sticky}",
+        "$description": "Orden de apilado de la cabecera con config.stickyHeader: queda encima de las filas al desplazarse."
+      }
+    },
+    "range": {
+      "$description": "El rango «1–20 de 240» del pie.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.secondary}"
+        }
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{font-size.body.md}"
+      }
+    },
+    "empty-message": {
+      "$description": "El mensaje de la tabla vacía.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.secondary}"
+        }
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{font-size.body.md}"
+      },
+      "padding-vertical": {
+        "$type": "dimension",
+        "$value": "{spacing.32}",
+        "$description": "Relleno arriba y abajo del mensaje, dentro del cuerpo."
+      }
+    },
+    "stacked": {
+      "$description": "La vista apilada del teléfono (config.mobileLayout stacked): cada registro, un bloque de pares cabecera–valor.",
+      "label": {
+        "text": {
+          "default": {
+            "$type": "color",
+            "$value": "{text.body.secondary}",
+            "$description": "Color de la cabecera de cada par."
+          }
+        }
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{spacing.12}",
+        "$description": "Entre dos registros."
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{spacing.16}",
+        "$description": "Relleno de cada registro."
+      },
+      "pair-gap": {
+        "$type": "dimension",
+        "$value": "{spacing.4}",
+        "$description": "Entre dos pares de un registro."
+      }
+    },
+    "size": {
+      "$description": "Relleno lateral de las celdas, igual en la cabecera y en las filas.",
+      "sm": {
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.12}",
+          "$description": "Relleno a cada lado de una celda."
+        },
+        "padding-horizontal-compact": {
+          "$type": "dimension",
+          "$value": "{spacing.8}",
+          "$description": "Relleno de una columna compacta (config.compact de su TableHeaderCell): datos de largo fijo, como fechas, importes o estados."
+        }
+      },
+      "md": {
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.16}",
+          "$description": "Relleno a cada lado de una celda."
+        },
+        "padding-horizontal-compact": {
+          "$type": "dimension",
+          "$value": "{spacing.8}",
+          "$description": "Relleno de una columna compacta (config.compact de su TableHeaderCell)."
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{spacing.16}",
+      "$description": "Entre el título y la tabla, y entre la tabla y el pie."
+    },
+    "footer": {
+      "$description": "El pie: el rango a un lado y el Pagination al otro.",
+      "gap": {
+        "$type": "dimension",
+        "$value": "{spacing.16}",
+        "$description": "Entre el rango y el Pagination."
+      }
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.body}"
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.body}",
+      "$description": "Peso del rango, del mensaje de vacía y de la descripción."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.body}"
+    }
+  }
+}

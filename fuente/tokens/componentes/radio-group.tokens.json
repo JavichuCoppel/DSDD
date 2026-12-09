@@ -1,0 +1,90 @@
+{
+  "radio-group": {
+    "$description": "Tokens del componente RadioGroup: la leyenda, los textos y las separaciones del grupo. Los radios llevan los suyos (radio.*). Regla: componente → semántico → primitivo. Propuesta de /dsdd (13/11/2026).",
+    "legend": {
+      "$description": "La leyenda del grupo.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}"
+        },
+        "$description": "Color de la leyenda."
+      }
+    },
+    "helper": {
+      "$description": "Texto de ayuda del grupo.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.secondary}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}"
+        },
+        "$description": "Color del texto de ayuda."
+      }
+    },
+    "error": {
+      "$description": "Texto de error del grupo.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.states.error.deep}",
+          "$description": "El tono deep, como el del Checkbox."
+        }
+      }
+    },
+    "gap": {
+      "$description": "Separación entre opciones por config.orientation. Deja sitio al halo, que sobresale del control.",
+      "vertical": {
+        "$type": "dimension",
+        "$value": "{spacing.8}",
+        "$description": "Entre opciones en columna."
+      },
+      "horizontal": {
+        "$type": "dimension",
+        "$value": "{spacing.24}",
+        "$description": "Entre opciones en fila."
+      }
+    },
+    "legend-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.8}",
+      "$description": "De la leyenda a la primera opción."
+    },
+    "text-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.4}",
+      "$description": "De la última opción al texto de ayuda o de error."
+    },
+    "legend-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.body.lg}"
+    },
+    "legend-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}"
+    },
+    "helper-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.body.sm}"
+    },
+    "helper-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.body}"
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.body}"
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.body}"
+    }
+  }
+}

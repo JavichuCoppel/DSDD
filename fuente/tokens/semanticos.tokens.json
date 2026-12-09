@@ -1,0 +1,1653 @@
+{
+  "$description": "Semánticos del DSDD: para qué se usa cada valor, con referencias a primitivos. Migrados el 03/11/2026 de tokens-json/ del site v1.43.2 (más los grosores de borde de lib/tokens.ts). Nombres según tokens/_nomenclatura.md (R1-R8, aplicadas el 03/11/2026).",
+  "surface": {
+    "$description": "Fondos y capas de la interfaz: el fondo de la página, las superficies elevadas, el velo de un modal, la selección, lo deshabilitado y los fondos de estado (error, éxito, aviso e información), en versión suave y fuerte.",
+    "background": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.grey.200}",
+        "$description": "Fondo primario elevado"
+      },
+      "default": {
+        "$type": "color",
+        "$value": "{color.grey.100}",
+        "$description": "Fondo general de la app"
+      }
+    },
+    "inverse": {
+      "$description": "Superficie invertida: oscura en Coppel Light y clara en Coppel Dark, para una pieza pequeña que flota sobre la página y tiene que separarse de cualquier tarjeta, como el tooltip. El texto encima, text.body.inverse.",
+      "default": {
+        "$type": "color",
+        "$value": "{color.navy.600}",
+        "$description": "Superficie invertida, azul marino de la marca."
+      }
+    },
+    "states": {
+      "hover-subtle": {
+        "$type": "color",
+        "$value": "{color.blue.100}",
+        "$description": "Fondo suave en hover (sobre transparente)"
+      },
+      "active-subtle": {
+        "$type": "color",
+        "$value": "{color.blue.200}",
+        "$description": "Fondo suave en active (sobre transparente)"
+      },
+      "error": {
+        "subtle": {
+          "$type": "color",
+          "$value": "{color.red.50}",
+          "$description": "Error: fondo suave de alertas, toasts y badges."
+        },
+        "strong": {
+          "$type": "color",
+          "$value": "{color.red.500}",
+          "$description": "Error: fondo intenso (badge o barra). Mismo valor que text.states.error.default."
+        }
+      },
+      "success": {
+        "subtle": {
+          "$type": "color",
+          "$value": "{color.green.50}",
+          "$description": "Éxito: fondo suave de alertas, toasts y badges."
+        },
+        "strong": {
+          "$type": "color",
+          "$value": "{color.green.500}",
+          "$description": "Éxito: fondo intenso (badge o barra). Mismo valor que text.states.success.default."
+        }
+      },
+      "warning": {
+        "subtle": {
+          "$type": "color",
+          "$value": "{color.orange.50}",
+          "$description": "Advertencia: fondo suave de alertas, toasts y badges."
+        },
+        "strong": {
+          "$type": "color",
+          "$value": "{color.orange.500}",
+          "$description": "Advertencia: fondo intenso (badge o barra). Mismo valor que text.states.warning.default."
+        }
+      },
+      "information": {
+        "subtle": {
+          "$type": "color",
+          "$value": "{color.sky.50}",
+          "$description": "Información: fondo suave de alertas, toasts y badges."
+        },
+        "strong": {
+          "$type": "color",
+          "$value": "{color.sky.500}",
+          "$description": "Información: fondo intenso (badge o barra). Mismo valor que text.states.information.default."
+        }
+      }
+    },
+    "promotion": {
+      "$description": "Promoción: ofertas, descuentos y rebajas. Relleno rojo con texto blanco, para que no se confunda con el aviso de error (fondo suave y texto rojo).",
+      "default": {
+        "$type": "color",
+        "$value": "{color.red.600}",
+        "$description": "Fondo de una promoción."
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{color.red.700}",
+        "$description": "Fondo de una promoción que se pulsa, con el cursor encima. Texto blanco: 7,61:1."
+      },
+      "active": {
+        "$type": "color",
+        "$value": "{color.red.800}",
+        "$description": "Fondo de una promoción que se pulsa, al pulsarla. Texto blanco: 11,65:1."
+      }
+    },
+    "notification": {
+      "$description": "Aviso de cantidad: el número o el punto de un CounterBadge sobre un icono. Rojo relleno con texto claro, que se ve sobre las tres superficies; en Coppel Dark, más claro y con texto oscuro.",
+      "default": {
+        "$type": "color",
+        "$value": "{color.red.700}",
+        "$description": "Fondo del aviso de cantidad: 3:1 sobre surface.raised, surface.background.default y surface.background.primary."
+      }
+    },
+    "raised": {
+      "$type": "color",
+      "$value": "{color.base.white}",
+      "$description": "Tarjetas, menús, popovers y modales sobre el fondo."
+    },
+    "overlay": {
+      "$type": "color",
+      "$value": "{color.alpha.black-50}",
+      "$description": "Velo detrás de un modal o un drawer."
+    },
+    "selected": {
+      "$type": "color",
+      "$value": "{color.blue.100}",
+      "$description": "Fila, opción o pestaña seleccionada. En Coppel Light vale lo mismo que surface.states.hover-subtle; en Coppel Dark es un azul más oscuro (blue.900), para que la fila seleccionada se separe de la banda y del cursor."
+    },
+    "disabled": {
+      "$type": "color",
+      "$value": "{color.grey.200}",
+      "$description": "Fondo de un campo o control deshabilitado."
+    }
+  },
+  "text": {
+    "$description": "Color del texto según su papel: titulares, cuerpo, enlaces, texto de ejemplo de un campo, deshabilitado y estados. Las variantes `inverse` son para texto sobre fondo oscuro.",
+    "disabled": {
+      "$type": "color",
+      "$value": "{color.grey.400}",
+      "$description": "Texto de un elemento deshabilitado. No tiene que cumplir contraste (WCAG 1.4.3 exime los componentes inactivos)."
+    },
+    "heading": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.navy.600}",
+        "$description": "Encabezado sobre las superficies del tema"
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{color.grey.100}",
+        "$description": "Encabezado sobre una superficie invertida"
+      }
+    },
+    "body": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.navy.600}",
+        "$description": "Texto de cuerpo sobre las superficies del tema"
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{color.grey.100}",
+        "$description": "Texto de cuerpo sobre una superficie invertida"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{color.grey.700}",
+        "$description": "Texto cuerpo secundario, menos contraste"
+      }
+    },
+    "link": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.blue.500}",
+        "$description": "Enlace por defecto"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{color.blue.600}",
+        "$description": "Enlace hover"
+      },
+      "active": {
+        "$type": "color",
+        "$value": "{color.blue.400}",
+        "$description": "Enlace activo"
+      }
+    },
+    "states": {
+      "hover": {
+        "$type": "color",
+        "$value": "{color.blue.600}",
+        "$description": "Texto en estado hover"
+      },
+      "active": {
+        "$type": "color",
+        "$value": "{color.blue.400}",
+        "$description": "Texto en estado active"
+      },
+      "success": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.green.500}",
+          "$description": "Texto de éxito"
+        },
+        "deep": {
+          "$type": "color",
+          "$value": "{color.green.700}",
+          "$description": "Texto de éxito profundo"
+        },
+        "soft": {
+          "$type": "color",
+          "$value": "{color.green.300}",
+          "$description": "Texto de éxito suave"
+        }
+      },
+      "error": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.red.500}",
+          "$description": "Texto de error"
+        },
+        "deep": {
+          "$type": "color",
+          "$value": "{color.red.700}",
+          "$description": "Texto de error profundo"
+        },
+        "soft": {
+          "$type": "color",
+          "$value": "{color.red.300}",
+          "$description": "Texto de error suave"
+        }
+      },
+      "warning": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.orange.500}",
+          "$description": "Texto de advertencia"
+        },
+        "deep": {
+          "$type": "color",
+          "$value": "{color.orange.700}",
+          "$description": "Texto de advertencia profundo"
+        },
+        "soft": {
+          "$type": "color",
+          "$value": "{color.orange.300}",
+          "$description": "Texto de advertencia suave"
+        }
+      },
+      "information": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.sky.500}",
+          "$description": "Texto informativo"
+        },
+        "deep": {
+          "$type": "color",
+          "$value": "{color.sky.700}",
+          "$description": "Texto informativo profundo"
+        },
+        "soft": {
+          "$type": "color",
+          "$value": "{color.sky.300}",
+          "$description": "Texto informativo suave"
+        }
+      }
+    },
+    "promotion": {
+      "$description": "Texto de promoción: default, sobre el fondo de promoción; deep, el precio de una oferta sobre una superficie.",
+      "default": {
+        "$type": "color",
+        "$value": "{color.base.white}",
+        "$description": "Texto sobre surface.promotion.default: 4,88:1."
+      },
+      "deep": {
+        "$type": "color",
+        "$value": "{color.red.700}",
+        "$description": "El precio de una oferta sobre una superficie: 4,5:1 sobre surface.raised, surface.background.default y surface.background.primary."
+      }
+    },
+    "notification": {
+      "$description": "Texto sobre el fondo de aviso de cantidad.",
+      "default": {
+        "$type": "color",
+        "$value": "{color.base.white}",
+        "$description": "Texto sobre surface.notification.default: 7,61:1."
+      }
+    },
+    "placeholder": {
+      "$type": "color",
+      "$value": "{color.grey.600}",
+      "$description": "Texto de ayuda dentro de un campo vacío."
+    }
+  },
+  "icon": {
+    "$description": "Color de los iconos según su papel y su estado. `inverse` y `contrast-inverse` son para iconos sobre fondo oscuro.",
+    "default": {
+      "$type": "color",
+      "$value": "{color.navy.600}",
+      "$description": "Color por defecto de los iconos de la biblioteca."
+    },
+    "inverse": {
+      "$type": "color",
+      "$value": "{color.base.white}",
+      "$description": "Icono o parte de un icono sobre una superficie invertida."
+    },
+    "contrast": {
+      "$type": "color",
+      "$value": "{color.grey.900}",
+      "$description": "Icono de máximo contraste con la superficie"
+    },
+    "contrast-inverse": {
+      "$type": "color",
+      "$value": "{color.grey.100}",
+      "$description": "Icono de máximo contraste sobre una superficie invertida"
+    },
+    "states": {
+      "hover": {
+        "$type": "color",
+        "$value": "{color.blue.600}",
+        "$description": "Icono en hover"
+      },
+      "active": {
+        "$type": "color",
+        "$value": "{color.blue.400}",
+        "$description": "Icono en active"
+      },
+      "success": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.green.500}",
+          "$description": "Icono de éxito"
+        },
+        "deep": {
+          "$type": "color",
+          "$value": "{color.green.700}",
+          "$description": "Icono de éxito profundo"
+        },
+        "strong": {
+          "$type": "color",
+          "$value": "{color.green.600}",
+          "$description": "Icono de éxito con contraste de 3:1 y cercano a su borde"
+        },
+        "soft": {
+          "$type": "color",
+          "$value": "{color.green.300}",
+          "$description": "Icono de éxito suave"
+        }
+      },
+      "error": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.red.500}",
+          "$description": "Icono de error"
+        },
+        "deep": {
+          "$type": "color",
+          "$value": "{color.red.700}",
+          "$description": "Icono de error profundo"
+        },
+        "strong": {
+          "$type": "color",
+          "$value": "{color.red.600}",
+          "$description": "Icono de error con contraste de 3:1 y cercano a su borde"
+        },
+        "soft": {
+          "$type": "color",
+          "$value": "{color.red.300}",
+          "$description": "Icono de error suave"
+        }
+      },
+      "warning": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.orange.500}",
+          "$description": "Icono de advertencia"
+        },
+        "deep": {
+          "$type": "color",
+          "$value": "{color.orange.700}",
+          "$description": "Icono de advertencia profundo"
+        },
+        "strong": {
+          "$type": "color",
+          "$value": "{color.orange.600}",
+          "$description": "Icono de advertencia con contraste de 3:1 y cercano a su borde"
+        },
+        "soft": {
+          "$type": "color",
+          "$value": "{color.orange.300}",
+          "$description": "Icono de advertencia suave"
+        }
+      },
+      "information": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.sky.500}",
+          "$description": "Icono informativo"
+        },
+        "deep": {
+          "$type": "color",
+          "$value": "{color.sky.700}",
+          "$description": "Icono informativo profundo"
+        },
+        "strong": {
+          "$type": "color",
+          "$value": "{color.sky.600}",
+          "$description": "Icono de información con contraste de 3:1 y cercano a su borde"
+        },
+        "soft": {
+          "$type": "color",
+          "$value": "{color.sky.300}",
+          "$description": "Icono informativo suave"
+        }
+      }
+    },
+    "promotion": {
+      "$description": "Icono sobre el fondo de promoción.",
+      "default": {
+        "$type": "color",
+        "$value": "{color.base.white}",
+        "$description": "Icono sobre surface.promotion.default."
+      }
+    }
+  },
+  "spot": {
+    "$description": "Color de acento de cada marca en las ilustraciones (spots). Solo lo usan los spots.",
+    "accent": {
+      "coppel": {
+        "$type": "color",
+        "$value": "{color.yellow.500}",
+        "$description": "Color principal de un spot de Coppel."
+      },
+      "bancoppel": {
+        "$type": "color",
+        "$value": "{color.sky.400}",
+        "$description": "Color principal de un spot de BanCoppel y Afore."
+      },
+      "max": {
+        "$type": "color",
+        "$value": "{color.purple.500}",
+        "$description": "Color principal de un spot de Coppel Max."
+      }
+    }
+  },
+  "border": {
+    "$description": "Color de bordes y contornos: por defecto, sutil, de contraste, seleccionado, deshabilitado y por estado.",
+    "contrast": {
+      "$type": "color",
+      "$value": "{color.grey.800}",
+      "$description": "Borde de máximo contraste con la superficie"
+    },
+    "contrast-inverse": {
+      "$type": "color",
+      "$value": "{color.grey.200}",
+      "$description": "Borde de máximo contraste sobre una superficie invertida"
+    },
+    "disabled": {
+      "$type": "color",
+      "$value": "{color.grey.300}",
+      "$description": "Borde deshabilitado"
+    },
+    "states": {
+      "hover": {
+        "$type": "color",
+        "$value": "{color.blue.600}",
+        "$description": "Borde en hover"
+      },
+      "active": {
+        "$type": "color",
+        "$value": "{color.blue.400}",
+        "$description": "Borde en active"
+      },
+      "success": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.green.500}",
+          "$description": "Borde de éxito"
+        },
+        "deep": {
+          "$type": "color",
+          "$value": "{color.green.700}",
+          "$description": "Borde de éxito profundo"
+        },
+        "soft": {
+          "$type": "color",
+          "$value": "{color.green.300}",
+          "$description": "Borde de éxito suave"
+        }
+      },
+      "error": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.red.500}",
+          "$description": "Borde de error"
+        },
+        "deep": {
+          "$type": "color",
+          "$value": "{color.red.700}",
+          "$description": "Borde de error profundo"
+        },
+        "soft": {
+          "$type": "color",
+          "$value": "{color.red.300}",
+          "$description": "Borde de error suave"
+        }
+      },
+      "warning": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.orange.500}",
+          "$description": "Borde de advertencia"
+        },
+        "deep": {
+          "$type": "color",
+          "$value": "{color.orange.700}",
+          "$description": "Borde de advertencia profundo"
+        },
+        "soft": {
+          "$type": "color",
+          "$value": "{color.orange.300}",
+          "$description": "Borde de advertencia suave"
+        }
+      },
+      "information": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.sky.500}",
+          "$description": "Borde informativo"
+        },
+        "deep": {
+          "$type": "color",
+          "$value": "{color.sky.700}",
+          "$description": "Borde informativo profundo"
+        },
+        "soft": {
+          "$type": "color",
+          "$value": "{color.sky.300}",
+          "$description": "Borde informativo suave"
+        }
+      }
+    },
+    "default": {
+      "$type": "color",
+      "$value": "{color.grey.500}",
+      "$description": "Borde de campos y controles: 3,36:1 sobre blanco, por encima del 3:1 de WCAG 1.4.11."
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{color.grey.200}",
+      "$description": "Divisores y bordes de tarjeta (decorativos)."
+    },
+    "selected": {
+      "$type": "color",
+      "$value": "{color.blue.500}",
+      "$description": "Borde de una opción seleccionada."
+    }
+  },
+  "typography": {
+    "$description": "Estilos de texto completos (familia, tamaño, peso, interlineado y espaciado entre letras) para titulares y texto corrido. Cada uno lleva además su tamaño para móvil, por debajo del punto de quiebre `md`.",
+    "display": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.display}",
+        "fontSize": "{font.size.48}",
+        "fontWeight": "{font.weight.medium}",
+        "letterSpacing": "{font.letter-spacing.0}",
+        "lineHeight": "{font.line-height.130}"
+      },
+      "$extensions": {
+        "mx.coppel.dsdd": {
+          "mobileFontSize": {
+            "value": 36,
+            "unit": "px"
+          },
+          "paragraphSpacing": "{font.paragraph-spacing.0}"
+        }
+      }
+    },
+    "header": {
+      "1": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.36}",
+          "fontWeight": "{font.weight.semibold}",
+          "letterSpacing": "{font.letter-spacing.0}",
+          "lineHeight": "{font.line-height.130}"
+        },
+        "$extensions": {
+          "mx.coppel.dsdd": {
+            "mobileFontSize": {
+              "value": 28,
+              "unit": "px"
+            },
+            "paragraphSpacing": "{font.paragraph-spacing.0}"
+          }
+        }
+      },
+      "2": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.28}",
+          "fontWeight": "{font.weight.semibold}",
+          "letterSpacing": "{font.letter-spacing.0}",
+          "lineHeight": "{font.line-height.130}"
+        },
+        "$extensions": {
+          "mx.coppel.dsdd": {
+            "mobileFontSize": {
+              "value": 24,
+              "unit": "px"
+            },
+            "paragraphSpacing": "{font.paragraph-spacing.0}"
+          }
+        }
+      },
+      "3": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.24}",
+          "fontWeight": "{font.weight.semibold}",
+          "letterSpacing": "{font.letter-spacing.0}",
+          "lineHeight": "{font.line-height.130}"
+        },
+        "$extensions": {
+          "mx.coppel.dsdd": {
+            "mobileFontSize": {
+              "value": 20,
+              "unit": "px"
+            },
+            "paragraphSpacing": "{font.paragraph-spacing.0}"
+          }
+        }
+      }
+    },
+    "subheader": {
+      "1": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.20}",
+          "fontWeight": "{font.weight.semibold}",
+          "letterSpacing": "{font.letter-spacing.0}",
+          "lineHeight": "{font.line-height.130}"
+        },
+        "$extensions": {
+          "mx.coppel.dsdd": {
+            "mobileFontSize": {
+              "value": 18,
+              "unit": "px"
+            },
+            "paragraphSpacing": "{font.paragraph-spacing.18}"
+          }
+        }
+      },
+      "2": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.18}",
+          "fontWeight": "{font.weight.semibold}",
+          "letterSpacing": "{font.letter-spacing.0}",
+          "lineHeight": "{font.line-height.130}"
+        },
+        "$extensions": {
+          "mx.coppel.dsdd": {
+            "mobileFontSize": {
+              "value": 16,
+              "unit": "px"
+            },
+            "paragraphSpacing": "{font.paragraph-spacing.18}"
+          }
+        }
+      }
+    },
+    "body": {
+      "lg": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.16}",
+          "fontWeight": "{font.weight.regular}",
+          "letterSpacing": "{font.letter-spacing.0}",
+          "lineHeight": "{font.line-height.150}"
+        },
+        "$extensions": {
+          "mx.coppel.dsdd": {
+            "mobileFontSize": {
+              "value": 16,
+              "unit": "px"
+            },
+            "paragraphSpacing": "{font.paragraph-spacing.16}"
+          }
+        }
+      },
+      "md": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.14}",
+          "fontWeight": "{font.weight.regular}",
+          "letterSpacing": "{font.letter-spacing.0}",
+          "lineHeight": "{font.line-height.150}"
+        },
+        "$extensions": {
+          "mx.coppel.dsdd": {
+            "mobileFontSize": {
+              "value": 14,
+              "unit": "px"
+            },
+            "paragraphSpacing": "{font.paragraph-spacing.14}"
+          }
+        }
+      },
+      "sm": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.12}",
+          "fontWeight": "{font.weight.regular}",
+          "letterSpacing": "{font.letter-spacing.0}",
+          "lineHeight": "{font.line-height.150}"
+        },
+        "$extensions": {
+          "mx.coppel.dsdd": {
+            "mobileFontSize": {
+              "value": 12,
+              "unit": "px"
+            },
+            "paragraphSpacing": "{font.paragraph-spacing.0}"
+          }
+        }
+      }
+    }
+  },
+  "spacing": {
+    "$description": "Espaciado para márgenes, rellenos y separaciones, sobre la escala primitiva. `spacing.16` es el relleno por defecto.",
+    "none": {
+      "$type": "dimension",
+      "$value": "{space.0}",
+      "$description": "Espaciado de 0 px"
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "{space.2}",
+      "$description": "Ajuste óptico de 2 px, para alinear texto con un icono."
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "{space.4}",
+      "$description": "Espaciado de 4 px"
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": "{space.6}",
+      "$description": "Separación entre icono y texto en un control pequeño."
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "{space.8}",
+      "$description": "Espaciado de 8 px"
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": "{space.10}",
+      "$description": "Espaciado de 10 px. Nace para el punto del Radio de tamaño lg, la mitad de su control."
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": "{space.12}",
+      "$description": "Espaciado de 12 px"
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": "{space.16}",
+      "$description": "Espaciado de 16 px"
+    },
+    "20": {
+      "$type": "dimension",
+      "$value": "{space.20}",
+      "$description": "Espaciado de 20 px"
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": "{space.24}",
+      "$description": "Espaciado de 24 px"
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": "{space.32}",
+      "$description": "Espaciado de 32 px"
+    },
+    "40": {
+      "$type": "dimension",
+      "$value": "{space.40}",
+      "$description": "Espaciado de 40 px"
+    },
+    "48": {
+      "$type": "dimension",
+      "$value": "{space.48}",
+      "$description": "Espaciado de 48 px"
+    },
+    "56": {
+      "$type": "dimension",
+      "$value": "{space.56}",
+      "$description": "Espaciado de 56 px"
+    }
+  },
+  "rounded": {
+    "$description": "Cuánto se redondean las esquinas, de `none` a `full`. Cada componente toma el que corresponde a su tipo de elemento.",
+    "none": {
+      "$type": "dimension",
+      "$value": "{radius.0}",
+      "$description": "Radio de 0 px"
+    },
+    "xs": {
+      "$type": "dimension",
+      "$value": "{radius.4}",
+      "$description": "Radio de 4 px"
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "{radius.8}",
+      "$description": "Radio de 8 px"
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "{radius.12}",
+      "$description": "Radio de 12 px"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "{radius.16}",
+      "$description": "Radio de 16 px"
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "{radius.24}",
+      "$description": "Radio de 24 px"
+    },
+    "2xl": {
+      "$type": "dimension",
+      "$value": "{radius.32}",
+      "$description": "Radio de 32 px"
+    },
+    "3xl": {
+      "$type": "dimension",
+      "$value": "{radius.40}",
+      "$description": "Radio de 40 px"
+    },
+    "full": {
+      "$type": "dimension",
+      "$value": "{radius.full}",
+      "$description": "Radio de 999 px"
+    }
+  },
+  "border-width": {
+    "$description": "Grosor de bordes y divisores. El anillo de foco usa el suyo, `focus.width`.",
+    "none": {
+      "$type": "dimension",
+      "$value": "{stroke.0}",
+      "$description": "Grosor de borde de 0 px"
+    },
+    "1": {
+      "$type": "dimension",
+      "$value": "{stroke.1}",
+      "$description": "Grosor de borde de 1 px"
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "{stroke.2}",
+      "$description": "Grosor de borde de 2 px"
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": "{stroke.3}",
+      "$description": "Grosor de borde de 3 px"
+    }
+  },
+  "elevation": {
+    "$description": "Nivel de profundidad de una superficie: `low` para elementos ligeramente elevados y `overlay` para modales; `mid` y `high`, entre los dos.",
+    "low": {
+      "$type": "shadow",
+      "$value": "{shadow.sm}"
+    },
+    "mid": {
+      "$type": "shadow",
+      "$value": "{shadow.md}"
+    },
+    "high": {
+      "$type": "shadow",
+      "$value": "{shadow.lg}"
+    },
+    "overlay": {
+      "$type": "shadow",
+      "$value": "{shadow.xl}"
+    }
+  },
+  "action": {
+    "$description": "Controles que ejecutan una acción: action.<variante>.<bg|text|border>.<estado>. Texto sobre su fondo ≥ 4,5:1 en reposo, hover y pulsado (WCAG 2.2 AA); el deshabilitado está exento.",
+    "primary": {
+      "$description": "Acción principal de la pantalla: relleno de marca.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.blue.500}",
+          "$description": "Fondo en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.blue.600}",
+          "$description": "Fondo con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{color.blue.700}",
+          "$description": "Fondo pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{color.grey.400}",
+          "$description": "Fondo deshabilitado."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.base.white}",
+          "$description": "Texto e icono en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.base.white}",
+          "$description": "Texto e icono con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{color.base.white}",
+          "$description": "Texto e icono pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{color.base.white}",
+          "$description": "Texto e icono deshabilitado."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.base.transparent}",
+          "$description": "Borde en reposo. Transparente: esta variante no lo pinta."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.base.transparent}",
+          "$description": "Borde con el cursor encima. Transparente: esta variante no lo pinta."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{color.base.transparent}",
+          "$description": "Borde pulsado. Transparente: esta variante no lo pinta."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{color.base.transparent}",
+          "$description": "Borde deshabilitado. Transparente: esta variante no lo pinta."
+        }
+      }
+    },
+    "secondary": {
+      "$description": "Acción secundaria: borde y texto de marca, sin relleno.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.base.transparent}",
+          "$description": "Fondo en reposo. Transparente: esta variante no lo pinta."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.blue.100}",
+          "$description": "Fondo con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{color.blue.200}",
+          "$description": "Fondo pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{color.base.transparent}",
+          "$description": "Fondo deshabilitado. Transparente: esta variante no lo pinta."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.blue.500}",
+          "$description": "Texto e icono en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.blue.600}",
+          "$description": "Texto e icono con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{color.blue.700}",
+          "$description": "Texto e icono pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{color.grey.400}",
+          "$description": "Texto e icono deshabilitado."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.blue.500}",
+          "$description": "Borde en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.blue.600}",
+          "$description": "Borde con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{color.blue.700}",
+          "$description": "Borde pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{color.grey.300}",
+          "$description": "Borde deshabilitado."
+        }
+      }
+    },
+    "tertiary": {
+      "$description": "Acción de menor peso: solo texto.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.base.transparent}",
+          "$description": "Fondo en reposo. Transparente: esta variante no lo pinta."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.base.transparent}",
+          "$description": "Fondo con el cursor encima. Transparente: esta variante no lo pinta."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{color.base.transparent}",
+          "$description": "Fondo pulsado. Transparente: esta variante no lo pinta."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{color.base.transparent}",
+          "$description": "Fondo deshabilitado. Transparente: esta variante no lo pinta."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.blue.500}",
+          "$description": "Texto e icono en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.blue.600}",
+          "$description": "Texto e icono con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{color.blue.700}",
+          "$description": "Texto e icono pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{color.grey.400}",
+          "$description": "Texto e icono deshabilitado."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.base.transparent}",
+          "$description": "Borde en reposo. Transparente: esta variante no lo pinta."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.base.transparent}",
+          "$description": "Borde con el cursor encima. Transparente: esta variante no lo pinta."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{color.base.transparent}",
+          "$description": "Borde pulsado. Transparente: esta variante no lo pinta."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{color.base.transparent}",
+          "$description": "Borde deshabilitado. Transparente: esta variante no lo pinta."
+        }
+      }
+    },
+    "danger": {
+      "$description": "Acción destructiva: relleno rojo.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.red.600}",
+          "$description": "Fondo en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.red.700}",
+          "$description": "Fondo con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{color.red.800}",
+          "$description": "Fondo pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{color.grey.400}",
+          "$description": "Fondo deshabilitado."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.base.white}",
+          "$description": "Texto e icono en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.base.white}",
+          "$description": "Texto e icono con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{color.base.white}",
+          "$description": "Texto e icono pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{color.base.white}",
+          "$description": "Texto e icono deshabilitado."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.base.transparent}",
+          "$description": "Borde en reposo. Transparente: esta variante no lo pinta."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.base.transparent}",
+          "$description": "Borde con el cursor encima. Transparente: esta variante no lo pinta."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{color.base.transparent}",
+          "$description": "Borde pulsado. Transparente: esta variante no lo pinta."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{color.base.transparent}",
+          "$description": "Borde deshabilitado. Transparente: esta variante no lo pinta."
+        }
+      }
+    },
+    "neutral": {
+      "$description": "Acción secundaria sin color de marca: borde y texto grises.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.base.transparent}",
+          "$description": "Fondo en reposo. Transparente: esta variante no lo pinta."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.grey.100}",
+          "$description": "Fondo con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{color.grey.200}",
+          "$description": "Fondo pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{color.base.transparent}",
+          "$description": "Fondo deshabilitado. Transparente: esta variante no lo pinta."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.grey.700}",
+          "$description": "Texto e icono en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.grey.700}",
+          "$description": "Texto e icono con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{color.grey.700}",
+          "$description": "Texto e icono pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{color.grey.400}",
+          "$description": "Texto e icono deshabilitado."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.grey.500}",
+          "$description": "Borde en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.grey.600}",
+          "$description": "Borde con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{color.grey.700}",
+          "$description": "Borde pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{color.grey.300}",
+          "$description": "Borde deshabilitado."
+        }
+      }
+    }
+  },
+  "focus": {
+    "$description": "Anillo de foco de cualquier elemento interactivo.",
+    "color": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.blue.500}",
+        "$description": "Anillo de foco de los controles de marca: 7,01:1 sobre blanco, 5,47:1 sobre el fondo de página y 4,24:1 sobre el fondo primario."
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{color.red.700}",
+        "$description": "Anillo de foco de las acciones destructivas: 7,61:1 sobre blanco, 5,93:1 sobre el fondo de página y 4,60:1 sobre el fondo primario."
+      },
+      "neutral": {
+        "$type": "color",
+        "$value": "{color.grey.600}",
+        "$description": "Anillo de foco de los controles neutros: 5,33:1 sobre blanco, 4,15:1 sobre el fondo de página y 3,22:1 sobre el fondo primario."
+      }
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": "{stroke.2}",
+      "$description": "Grosor del anillo de foco."
+    },
+    "offset": {
+      "$type": "dimension",
+      "$value": "{space.2}",
+      "$description": "Separación entre el control y su anillo de foco."
+    }
+  },
+  "field": {
+    "$description": "Campos donde se escribe o se elige un valor: field.<propiedad>.<estado>.",
+    "bg": {
+      "default": {
+        "$type": "color",
+        "$value": "{surface.raised}",
+        "$description": "Fondo del campo."
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{surface.disabled}",
+        "$description": "Fondo del campo deshabilitado."
+      }
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": "{border.default}",
+        "$description": "Borde en reposo."
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{color.grey.600}",
+        "$description": "Contorno de un control que solo se reconoce por su borde, como la casilla de un Checkbox sin marcar: 3:1 sobre las tres superficies (WCAG 1.4.11)."
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{color.grey.700}",
+        "$description": "Borde con el cursor encima."
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{color.blue.500}",
+        "$description": "Borde con el foco (además del anillo)."
+      },
+      "error": {
+        "$type": "color",
+        "$value": "{border.states.error.default}",
+        "$description": "Borde con un error de validación."
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{border.disabled}",
+        "$description": "Borde deshabilitado."
+      }
+    },
+    "text": {
+      "default": {
+        "$type": "color",
+        "$value": "{text.body.default}",
+        "$description": "Valor escrito."
+      },
+      "placeholder": {
+        "$type": "color",
+        "$value": "{text.placeholder}",
+        "$description": "Texto de ayuda."
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{color.grey.500}",
+        "$description": "Valor de un campo deshabilitado."
+      }
+    }
+  },
+  "indicator": {
+    "$description": "Indicadores de cantidad: la parte que ya se completó y la pista que queda por completar, en una barra de progreso o un medidor. indicator.<parte>.",
+    "fill": {
+      "$type": "color",
+      "$value": "{color.blue.500}",
+      "$description": "Lo que ya se completó. Llega a 3:1 sobre las tres superficies en los dos temas: es lo que hay que ver."
+    },
+    "track": {
+      "$type": "color",
+      "$value": "{color.grey.300}",
+      "$description": "La pista que queda por completar. Va separada del relleno por un hueco y su final lo marca un punto con indicator.fill, así que no carga con el 3:1."
+    }
+  },
+  "size": {
+    "$description": "Tamaños de los elementos de un componente.",
+    "control": {
+      "$description": "Alto de botones, campos y selects.",
+      "sm": {
+        "$type": "dimension",
+        "$value": "{space.32}",
+        "$description": "Control pequeño."
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{space.40}",
+        "$description": "Control por defecto."
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{space.48}",
+        "$description": "Control grande."
+      }
+    },
+    "icon": {
+      "$description": "Tamaño del icono: de 14 px (control pequeño) a 32 px (destacados).",
+      "xs": {
+        "$type": "dimension",
+        "$value": "{space.14}",
+        "$description": "Icono de un control pequeño."
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{space.16}",
+        "$description": "En línea con texto, badges, indicadores."
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{space.20}",
+        "$description": "Botones pequeños, campos de formulario."
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{space.24}",
+        "$description": "Por defecto: botones y navegación."
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "{space.32}",
+        "$description": "Cabeceras, estados vacíos, destacados."
+      },
+      "2xl": {
+        "$type": "dimension",
+        "$value": "{space.48}",
+        "$description": "Indicadores que ocupan una sección o una pantalla entera, como el Spinner grande."
+      }
+    },
+    "message": {
+      "$description": "Ancho de un mensaje que vive en la pantalla, como el Alert: el mínimo cabe en la pantalla más estrecha con los márgenes de la rejilla base, y el máximo mantiene las líneas de texto legibles.",
+      "min-width": {
+        "$type": "dimension",
+        "$value": "{space.288}",
+        "$description": "Ancho mínimo."
+      },
+      "max-width": {
+        "$type": "dimension",
+        "$value": "{grid.sm.container}",
+        "$description": "Ancho máximo: el del contenedor sm."
+      }
+    },
+    "dialog": {
+      "$description": "Ancho máximo de una caja que se abre encima de la pantalla, como el Modal: sm para una confirmación, md para un aviso o un formulario corto y lg, el contenedor sm de la rejilla, para un resumen con imagen.",
+      "sm": {
+        "$type": "dimension",
+        "$value": "{space.400}",
+        "$description": "Ancho máximo pequeño."
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{space.560}",
+        "$description": "Ancho máximo mediano."
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{grid.sm.container}",
+        "$description": "Ancho máximo grande: el del contenedor sm."
+      }
+    }
+  },
+  "typeface": {
+    "$description": "Familia tipográfica por rol.",
+    "display": {
+      "$type": "fontFamily",
+      "$value": "{font.family.display}",
+      "$description": "Titulares de campaña."
+    },
+    "heading": {
+      "$type": "fontFamily",
+      "$value": "{font.family.sans}",
+      "$description": "Títulos y subtítulos."
+    },
+    "body": {
+      "$type": "fontFamily",
+      "$value": "{font.family.sans}",
+      "$description": "Texto corrido y valores de campos."
+    },
+    "label": {
+      "$type": "fontFamily",
+      "$value": "{font.family.sans}",
+      "$description": "Texto de controles: botones, pestañas, chips."
+    },
+    "code": {
+      "$type": "fontFamily",
+      "$value": "{font.family.mono}",
+      "$description": "Código y valores técnicos."
+    }
+  },
+  "font-weight": {
+    "$description": "Peso tipográfico por rol.",
+    "display": {
+      "$type": "fontWeight",
+      "$value": "{font.weight.medium}",
+      "$description": "Titulares de campaña (Display)."
+    },
+    "heading": {
+      "$type": "fontWeight",
+      "$value": "{font.weight.semibold}",
+      "$description": "Títulos y subtítulos."
+    },
+    "body": {
+      "$type": "fontWeight",
+      "$value": "{font.weight.regular}",
+      "$description": "Texto corrido."
+    },
+    "label": {
+      "$type": "fontWeight",
+      "$value": "{font.weight.semibold}",
+      "$description": "Texto de controles."
+    },
+    "emphasis": {
+      "$type": "fontWeight",
+      "$value": "{font.weight.bold}",
+      "$description": "Énfasis dentro del texto."
+    }
+  },
+  "font-size": {
+    "$description": "Tamaño de letra por rol, para componentes. Los estilos completos están en typography.",
+    "label": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{font.size.12}",
+        "$description": "Control pequeño."
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{font.size.14}",
+        "$description": "Control por defecto."
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{font.size.14}",
+        "$description": "Control grande (mismo tamaño que md)."
+      }
+    },
+    "body": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{font.size.12}",
+        "$description": "Igual que typography.body.sm."
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{font.size.14}",
+        "$description": "Igual que typography.body.md."
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{font.size.16}",
+        "$description": "Igual que typography.body.lg."
+      }
+    }
+  },
+  "motion": {
+    "$description": "Duración y curva por intención: se eligen por lo que hace la animación, no por cuánto dura. Casi todas las transiciones duran entre 100 y 200 ms.",
+    "duration": {
+      "fast": {
+        "$type": "duration",
+        "$value": "{duration.100}",
+        "$description": "Microinteracciones: hover, foco, cambio de color."
+      },
+      "base": {
+        "$type": "duration",
+        "$value": "{duration.200}",
+        "$description": "Por defecto: cambios de color, fondo y borde."
+      },
+      "slow": {
+        "$type": "duration",
+        "$value": "{duration.300}",
+        "$description": "Elementos que entran o salen: menús, toasts."
+      },
+      "loop": {
+        "$type": "duration",
+        "$value": "{duration.1000}",
+        "$description": "Una vuelta de una animación que se repite mientras dura una espera, como el giro del Spinner."
+      }
+    },
+    "easing": {
+      "default": {
+        "$type": "cubicBezier",
+        "$value": "{easing.ease}",
+        "$description": "Cambios de estado."
+      },
+      "enter": {
+        "$type": "cubicBezier",
+        "$value": "{easing.ease-out}",
+        "$description": "Lo que aparece: arranca rápido y frena."
+      },
+      "exit": {
+        "$type": "cubicBezier",
+        "$value": "{easing.ease-in}",
+        "$description": "Lo que se va: arranca lento y acelera."
+      },
+      "loop": {
+        "$type": "cubicBezier",
+        "$value": "{easing.linear}",
+        "$description": "Animación que se repite sin parar: velocidad constante, sin acelerar ni frenar."
+      }
+    }
+  },
+  "layer": {
+    "$description": "Orden de apilado por rol: qué queda encima de qué.",
+    "base": {
+      "$type": "number",
+      "$value": "{z-index.0}",
+      "$description": "Contenido normal de la página."
+    },
+    "dropdown": {
+      "$type": "number",
+      "$value": "{z-index.1000}",
+      "$description": "Menú desplegable, select abierto, combobox."
+    },
+    "sticky": {
+      "$type": "number",
+      "$value": "{z-index.1100}",
+      "$description": "Cabecera o barra fija al hacer scroll."
+    },
+    "overlay": {
+      "$type": "number",
+      "$value": "{z-index.1300}",
+      "$description": "Velo detrás de un modal o un drawer."
+    },
+    "modal": {
+      "$type": "number",
+      "$value": "{z-index.1400}",
+      "$description": "Modal y drawer."
+    },
+    "popover": {
+      "$type": "number",
+      "$value": "{z-index.1500}",
+      "$description": "Popover sobre un modal."
+    },
+    "toast": {
+      "$type": "number",
+      "$value": "{z-index.1700}",
+      "$description": "Toast y notificación."
+    },
+    "tooltip": {
+      "$type": "number",
+      "$value": "{z-index.1800}",
+      "$description": "Tooltip: siempre encima de todo."
+    }
+  },
+  "opacity": {
+    "$description": "Opacidad por rol.",
+    "disabled": {
+      "$type": "number",
+      "$value": "{alpha.50}",
+      "$description": "Elemento deshabilitado que no tiene colores propios. El Button no la usa: ya tiene colores de deshabilitado y las dos cosas juntas lo atenuarían dos veces."
+    },
+    "loading": {
+      "$type": "number",
+      "$value": "{alpha.50}",
+      "$description": "El punto más tenue del pulso de una espera: la forma va de opacidad completa a esta y vuelve, y cada ida o vuelta dura motion.duration.loop."
+    }
+  },
+  "line-height": {
+    "$description": "Interlineado por rol, para componentes que piden una sola propiedad.",
+    "heading": {
+      "$type": "number",
+      "$value": "{font.line-height.130}",
+      "$description": "Títulos y subtítulos."
+    },
+    "body": {
+      "$type": "number",
+      "$value": "{font.line-height.150}",
+      "$description": "Texto corrido."
+    },
+    "label": {
+      "$type": "number",
+      "$value": "{font.line-height.130}",
+      "$description": "Texto de controles: botones, pestañas, chips."
+    }
+  }
+}

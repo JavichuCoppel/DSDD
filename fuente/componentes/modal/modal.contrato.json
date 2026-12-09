@@ -1,0 +1,233 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "modal",
+  "name": "Modal",
+  "version": "0.5.4",
+  "category": "containers",
+  "description": "Detiene lo que se está haciendo para pedir una decisión, enseñar algo que no puede esperar o dar una ayuda que la persona pide y no cabe en la pantalla, en una caja encima de la pantalla que bloquea lo de detrás hasta que se cierra.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "scrim",
+      "kind": "container",
+      "required": true,
+      "interactive": true,
+      "description": "La capa que cubre la pantalla detrás de la caja, oscurece lo de detrás y lo bloquea. Con config.dismissible, pulsarla cierra el modal."
+    },
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "La caja del modal, centrada sobre el velo, con su fondo, su borde, su radio y su sombra. Su ancho máximo sale de config.size; el alto crece con el contenido hasta el de la pantalla, y entonces solo se desplaza el contenido."
+    },
+    {
+      "name": "status-icon",
+      "kind": "icon",
+      "presentWhen": "config.variant",
+      "description": "El icono del tipo de mensaje, delante del título, en las variantes info, success, warning y error. Sale de la variante, no se elige."
+    },
+    {
+      "name": "title",
+      "kind": "text",
+      "presentWhen": "data.title",
+      "description": "El título: dice de qué trata el modal y es su nombre accesible."
+    },
+    {
+      "name": "close",
+      "kind": "control",
+      "interactive": true,
+      "presentWhen": "config.dismissible",
+      "description": "Botón de icono para cerrar, arriba a la derecha: un IconButton tertiary-neutral."
+    },
+    {
+      "name": "description",
+      "kind": "text",
+      "presentWhen": "data.description",
+      "description": "El texto que explica la decisión o el aviso, debajo del título."
+    },
+    {
+      "name": "content",
+      "kind": "slot",
+      "description": "Lo que pone quien usa el componente debajo de la descripción: un formulario corto, el resumen de un producto, una lista. Se desplaza si no cabe."
+    },
+    {
+      "name": "actions",
+      "kind": "slot",
+      "description": "Los Button de la decisión, al pie: uno o dos, como mucho tres, con un solo primary. En fila y alineados a la derecha si caben; si no, apilados y a todo el ancho, con el primary arriba."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, cart-remove-confirm)."
+  },
+  "data": [
+    {
+      "name": "title",
+      "type": "string",
+      "description": "Título del modal: de qué trata o qué se decide («¿Eliminar “Sala Oslo”?»; «¿Eliminar este producto?» solo si no hay un nombre corto que dar). Es su nombre accesible.",
+      "part": "title",
+      "maxWords": 6
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "description": "Texto que explica la decisión o el aviso, debajo del título. Sin él, no se pinta.",
+      "part": "description"
+    }
+  ],
+  "bindings": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": false,
+      "changeEvent": "onClose",
+      "part": "close",
+      "description": "Si el modal está en pantalla. Lo abre quien usa el componente; la persona lo cierra con cerrar, con Escape o el gesto de volver, o pulsando el velo: pasa a false y se emite onClose. Su valor lo guarda quien usa el componente."
+    }
+  ],
+  "config": [
+    {
+      "name": "variant",
+      "type": "enum",
+      "values": [
+        "default",
+        "info",
+        "success",
+        "warning",
+        "error"
+      ],
+      "default": "default",
+      "description": "Tipo de mensaje. default no lleva icono; las demás ponen delante del título el icono y el color de su tipo, como el Alert.",
+      "tokens": [
+        "modal.default.*",
+        "modal.info.*",
+        "modal.success.*",
+        "modal.warning.*",
+        "modal.error.*"
+      ],
+      "tokenGroups": {
+        "default": "modal.default",
+        "info": "modal.info",
+        "success": "modal.success",
+        "warning": "modal.warning",
+        "error": "modal.error"
+      },
+      "part": "container"
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "description": "Ancho máximo de la caja: sm para una confirmación, md para un aviso o un formulario corto, lg para un resumen con imagen. En una pantalla estrecha, la caja ocupa el ancho menos su margen.",
+      "tokens": [
+        "modal.size.*"
+      ],
+      "part": "container"
+    },
+    {
+      "name": "dismissible",
+      "type": "boolean",
+      "default": true,
+      "description": "Se puede cerrar sin decidir: pinta cerrar, y Escape, el gesto de volver y pulsar el velo lo cierran. Sin él, solo se sale con una de las acciones o, en un proceso que obliga a esperar, cuando termina.",
+      "part": "close"
+    }
+  ],
+  "state": [],
+  "interactions": {
+    "close": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "dialog",
+    "keyboard": [
+      "dismiss",
+      "navigate"
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Nombre accesible cuando el modal no tiene data.title. Con título, el nombre es el título."
+      },
+      {
+        "name": "urgent",
+        "type": "boolean",
+        "default": false,
+        "description": "Pide una respuesta antes de seguir, como confirmar un borrado: se anuncia como alertdialog en lugar de dialog."
+      },
+      {
+        "name": "closeLabel",
+        "type": "string",
+        "default": "Cerrar",
+        "description": "Nombre accesible del botón de cerrar, que solo lleva icono.",
+        "part": "close"
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onClose",
+      "type": "event",
+      "payload": "none",
+      "description": "Se emite cuando la persona cierra el modal sin usar una acción: cerrar, Escape, el gesto de volver o el velo. Es el aviso de cambio de bindings.open. Las acciones avisan con su propio onPress."
+    }
+  ],
+  "constraints": [
+    {
+      "when": {
+        "bindings.open": true
+      },
+      "require": {
+        "anyOf": [
+          "data.title",
+          "accessibility.label"
+        ]
+      },
+      "severity": "error",
+      "message": "Un modal abierto necesita nombre accesible: data.title o, si no tiene título, accessibility.label."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Para una decisión que hay que tomar antes de seguir, un aviso que no puede esperar o una ayuda que la persona pide y no cabe en la pantalla.",
+      "data.title con lo que se decide, en palabras de quien lo lee.",
+      "Si lo abre un botón, data.title repite su verbo y nombra lo que toca: «Eliminar» abre «¿Eliminar “Sala Oslo”?».",
+      "Un solo Button primary en las acciones, con el verbo de lo que pasa («Sí, eliminar»), y danger si borra algo.",
+      "accessibility.urgent para confirmar algo que no se puede deshacer.",
+      "dismissible salvo que la decisión sea obligatoria o haya un proceso que no se puede interrumpir.",
+      "Devolver el foco al elemento que lo abrió al cerrarse.",
+      "En una confirmación, el elemento por su nombre cuando se conoce («¿Eliminar “Sala Oslo”?»), en data.description si no cabe en las seis palabras del título.",
+      "data.description dice qué pasa al confirmar y si se puede deshacer («No podrás recuperarlo»).",
+      "En un borrado de varios elementos, cuántos, en cifras («¿Eliminar 12 productos?»)."
+    ],
+    "never": [
+      "Para un aviso que no detiene a quien lo lee: eso es un Alert, o un toast si se va solo.",
+      "Un modal encima de otro modal.",
+      "Un formulario largo o varios pasos: eso es una página.",
+      "En el móvil, para elegir entre opciones o filtrar: eso es un BottomSheet en las apps y un Drawer en la web.",
+      "Acciones que no dicen qué hacen, como «Aceptar» a secas.",
+      "Sin dismissible y sin acciones, salvo mientras dura un proceso que lo cierra al terminar: no habría forma de salir.",
+      "«Cancelar» como salida de un diálogo cuyo asunto es cancelar algo, como un pedido: los dos botones dirían lo mismo. La salida es «Conservar pedido» o «Regresar»."
+    ]
+  },
+  "openQuestions": [
+    "¿Se admite abrir un modal sin que la persona lo pida, como la ciudad de entrega al entrar en Coppel.com?"
+  ]
+}

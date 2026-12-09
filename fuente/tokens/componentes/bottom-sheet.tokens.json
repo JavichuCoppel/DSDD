@@ -1,0 +1,154 @@
+{
+  "$description": "Tokens del componente BottomSheet (propuesta de /dsdd, 16/11/2026). Regla: componente → semántico → primitivo. El velo, la capa y la sombra salen de surface.overlay, layer.* y elevation.overlay, como en el Modal. Cerrar es un IconButton tertiary-neutral md y las acciones son Button: sus colores son los de esos componentes y no se repiten aquí (regla 31).",
+  "bottom-sheet": {
+    "bg": {
+      "default": {
+        "$type": "color",
+        "$value": "{surface.raised}",
+        "$description": "Fondo de la hoja."
+      }
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": "{border.default}",
+        "$description": "Borde de la hoja. En Coppel Dark es lo que la separa del velo: la hoja da 1,43:1 contra el fondo velado y el borde, 5,78:1."
+      }
+    },
+    "title": {
+      "$description": "El título.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.heading.default}",
+          "$description": "Color del título."
+        }
+      },
+      "typography": {
+        "$type": "typography",
+        "$value": "{typography.subheader.1}",
+        "$description": "Estilo del título: subheader 1, el del título del Modal."
+      }
+    },
+    "handle": {
+      "$description": "El asa: la barra que dice que la hoja se arrastra.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.default}",
+          "$description": "Color del asa: 3,36:1 sobre la hoja en Coppel Light y 4,04:1 en Coppel Dark."
+        }
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{spacing.32}",
+        "$description": "Ancho del asa."
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "{spacing.4}",
+        "$description": "Alto del asa."
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{rounded.full}",
+        "$description": "Radio del asa: extremos redondos."
+      }
+    },
+    "scrim": {
+      "$description": "El velo por encima de la hoja.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.overlay}",
+          "$description": "Color del velo."
+        }
+      },
+      "layer": {
+        "$type": "number",
+        "$value": "{layer.overlay}",
+        "$description": "Orden de apilado del velo."
+      }
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": "{size.dialog.lg}",
+      "$description": "Ancho máximo de la hoja: con el teléfono en horizontal queda centrada."
+    },
+    "top-margin": {
+      "$type": "dimension",
+      "$value": "{spacing.56}",
+      "$description": "Distancia mínima de la hoja al borde de arriba de la pantalla cuando el contenido la llena: lo de detrás se sigue viendo."
+    },
+    "padding-top": {
+      "$type": "dimension",
+      "$value": "{spacing.8}",
+      "$description": "Relleno de arriba, encima del asa."
+    },
+    "padding-horizontal": {
+      "$type": "dimension",
+      "$value": "{spacing.16}",
+      "$description": "Relleno a izquierda y derecha."
+    },
+    "padding-bottom": {
+      "$type": "dimension",
+      "$value": "{spacing.24}",
+      "$description": "Relleno de abajo, que se suma a la zona segura del sistema."
+    },
+    "handle-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.8}",
+      "$description": "Separación entre el asa y la cabecera."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{spacing.16}",
+      "$description": "Separación entre la cabecera, el contenido y las acciones."
+    },
+    "header-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.12}",
+      "$description": "Separación entre el título y cerrar."
+    },
+    "actions-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.12}",
+      "$description": "Separación entre los Button de las acciones, como en el Modal."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.lg}",
+      "$description": "Radio de las dos esquinas de arriba de la hoja; las de abajo van a escuadra."
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.1}",
+      "$description": "Grosor del borde de la hoja."
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{elevation.overlay}",
+      "$description": "Sombra de la hoja sobre el velo."
+    },
+    "layer": {
+      "$type": "number",
+      "$value": "{layer.modal}",
+      "$description": "Orden de apilado de la hoja, encima del velo."
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.slow}",
+      "$description": "Duración de la entrada y la salida: la hoja recorre más pantalla que la caja del Modal."
+    },
+    "transition-easing-enter": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.enter}",
+      "$description": "Curva de entrada."
+    },
+    "transition-easing-exit": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.exit}",
+      "$description": "Curva de salida."
+    }
+  }
+}

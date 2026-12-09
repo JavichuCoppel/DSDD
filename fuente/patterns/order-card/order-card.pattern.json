@@ -1,0 +1,156 @@
+{
+  "$schema": "../../schemas/pattern.schema.json",
+  "schemaVersion": "1.2.0",
+  "kind": "composition",
+  "id": "order-card",
+  "name": "OrderCard",
+  "version": "0.1.0",
+  "status": "beta",
+  "description": "El resumen de un pedido o de una póliza en la lista de «Mis pedidos»: qué es, en qué estado está y cuándo llega o hasta cuándo vale, y lleva a su detalle.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "parts": [
+    {
+      "name": "container",
+      "component": "card",
+      "config": {
+        "variant": "outline",
+        "padding": "md",
+        "pressable": true
+      },
+      "required": true,
+      "order": 1,
+      "description": "La Card que lo contiene todo. Se pulsa entera y lleva al detalle del pedido o de la póliza: no lleva botones ni enlaces dentro."
+    },
+    {
+      "name": "title",
+      "component": "heading",
+      "in": "container.header",
+      "config": {
+        "level": "subheader-2"
+      },
+      "required": true,
+      "order": 2,
+      "description": "De qué trata la tarjeta, y su nombre accesible: «Pedido 4521» o el nombre del seguro, «Seguro de responsabilidad civil para moto»."
+    },
+    {
+      "name": "status",
+      "component": "badge",
+      "in": "container.header",
+      "config": {
+        "variant": "info",
+        "appearance": "plain"
+      },
+      "required": true,
+      "order": 3,
+      "description": "El estado, en una línea y con su icono: «En camino», «Listo para recoger», «Entregado», «En trámite». Con caja (appearance subtle) solo el que pide algo a la persona, «Listo para recoger» y «Pendiente»; el tono y el icono de cada estado, en la tabla de la guía."
+    },
+    {
+      "name": "status-detail",
+      "component": "text",
+      "in": "container.header",
+      "config": {
+        "textStyle": "sm",
+        "color": "default"
+      },
+      "required": false,
+      "order": 4,
+      "description": "Lo que el estado significa para la persona, con su fecha: «Llega a tu domicilio el 21 de julio», «Recógelo antes del 28 de julio», «Lo entregamos el 18 de julio». Una fecha fija, no una cuenta atrás."
+    },
+    {
+      "name": "summary",
+      "component": "list-item",
+      "in": "container.body",
+      "config": {
+        "size": "md",
+        "leading": "image",
+        "trailing": "none",
+        "divider": false
+      },
+      "required": true,
+      "order": 5,
+      "description": "Lo que se compró o lo que se asegura: la foto, el nombre del primer producto y, si hay más, «y 2 productos más» en la descripción. En la póliza, el producto asegurado."
+    },
+    {
+      "name": "notice",
+      "component": "alert",
+      "in": "container.body",
+      "config": {
+        "variant": "info",
+        "showIcon": true,
+        "dismissible": false
+      },
+      "required": false,
+      "order": 6,
+      "description": "Un aviso que cambia lo que la persona puede hacer con el pedido o la póliza: «La póliza digital estará disponible 48 horas después de la entrega». Uno como mucho."
+    },
+    {
+      "name": "details",
+      "component": "description-list",
+      "in": "container.body",
+      "config": {
+        "size": "sm",
+        "orientation": "horizontal",
+        "valueAlign": "end",
+        "divider": false
+      },
+      "required": true,
+      "order": 7,
+      "description": "Los datos que distinguen esta tarjeta de las demás de la lista. En un pedido, la fecha de compra y el total; en una póliza, la aseguradora, el inicio de la cobertura y la vigencia."
+    },
+    {
+      "name": "detail",
+      "component": "description-list-item",
+      "in": "details.items",
+      "config": {
+        "size": "sm",
+        "orientation": "horizontal",
+        "valueAlign": "end",
+        "valueType": "text",
+        "action": "none",
+        "emphasized": false,
+        "negative": false
+      },
+      "required": true,
+      "order": 8,
+      "description": "Cada dato, con su término y su valor: «Fecha de compra · 22 de septiembre de 2026», «Vigente hasta · 22 de marzo de 2027». Sin acción: la tarjeta entera lleva al detalle."
+    },
+    {
+      "name": "total",
+      "component": "description-list-item",
+      "in": "details.items",
+      "config": {
+        "size": "sm",
+        "orientation": "horizontal",
+        "valueAlign": "end",
+        "valueType": "price",
+        "action": "none",
+        "emphasized": true,
+        "negative": false
+      },
+      "required": false,
+      "order": 9,
+      "description": "En un pedido, lo que se pagó, la última fila y destacada: «Total · $850». La póliza no lo lleva."
+    }
+  ],
+  "rules": {
+    "always": [
+      "Se pulsa entera y lleva al detalle del pedido o de la póliza, que es donde están las acciones.",
+      "Un estado y su fecha: el Badge dice en qué está y la línea de debajo, qué significa para la persona y cuándo.",
+      "El estado con su icono y su texto, nunca solo con el color; con caja solo el que pide algo a la persona.",
+      "El plazo de recogida como una fecha fija («Recógelo antes del 28 de julio»); la cuenta atrás, en el detalle del pedido.",
+      "Todas las tarjetas de la lista con la misma estructura, también las de pólizas."
+    ],
+    "never": [
+      "Botones o enlaces dentro de la tarjeta, como «Ver detalle» o «Reportar siniestro»: serían dos cosas que se pulsan una dentro de otra.",
+      "Un Countdown en la tarjeta: se actualiza solo, pide su pausa y competiría con las demás tarjetas de la lista.",
+      "Más de un Badge de estado, ni un estado inventado por la pantalla: los estados son los de la tabla de la guía.",
+      "Los datos de la moto y el texto legal de la póliza: van en su detalle.",
+      "Datos reales de una persona en los ejemplos: número de pedido, de póliza o correo."
+    ]
+  }
+}

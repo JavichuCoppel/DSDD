@@ -1,0 +1,30 @@
+{
+  "tabs": {
+    "$description": "Tokens del Tabs. Regla: componente → semántico → primitivo. Propuesta de /dsdd (20/11/2026): la fila de pestañas sobre su línea divisoria; cada pestaña se pinta con los tokens tab.*. Son los mismos en Web, Android e iOS.",
+    "border": {
+      "$type": "color",
+      "$value": "{border.subtle}",
+      "$description": "Línea divisoria de todo el ancho, debajo de la fila: decorativa, separa las pestañas de su vista. El indicador de la elegida va encima."
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.1}",
+      "$description": "Grosor de la línea divisoria."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{spacing.none}",
+      "$description": "Separación entre dos pestañas: ninguna, para que sus áreas se toquen sin pisarse; el aire lo da tab.padding-horizontal."
+    },
+    "scroll-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.base}",
+      "$description": "Lo que tarda la fila en desplazarse hasta dejar a la vista la pestaña elegida, si no cabían todas. Sin movimiento si la persona lo pide al sistema."
+    },
+    "scroll-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.default}",
+      "$description": "Curva de ese desplazamiento."
+    }
+  }
+}

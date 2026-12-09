@@ -1,0 +1,149 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "text",
+  "name": "Text",
+  "version": "0.2.1",
+  "category": "typography",
+  "description": "Pone en pantalla texto corrido con uno de los tres estilos de cuerpo y un rol de color.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "text",
+      "kind": "text",
+      "required": true,
+      "description": "El texto, con el estilo de config.textStyle y el color de config.color. Crece hacia abajo."
+    },
+    {
+      "name": "link",
+      "kind": "text",
+      "interactive": true,
+      "description": "Un fragmento del texto que lleva a otro sitio, con el color text.link.* y subrayado. Solo existe si data.text lo marca."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, checkout-legal-note)."
+  },
+  "data": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": true,
+      "description": "El texto. Puede marcar fragmentos de enlace; cómo se marcan lo dice cada implementación de plataforma.",
+      "part": "text"
+    }
+  ],
+  "bindings": [],
+  "config": [
+    {
+      "name": "textStyle",
+      "type": "enum",
+      "values": [
+        "lg",
+        "md",
+        "sm"
+      ],
+      "default": "md",
+      "description": "Estilo de cuerpo: lg, md o sm. El tamaño no cambia en móvil.",
+      "tokens": [
+        "typography.body.lg",
+        "typography.body.md",
+        "typography.body.sm"
+      ],
+      "part": "text"
+    },
+    {
+      "name": "color",
+      "type": "enum",
+      "values": [
+        "default",
+        "secondary",
+        "inverse",
+        "disabled",
+        "success",
+        "error",
+        "warning",
+        "information"
+      ],
+      "default": "default",
+      "description": "Rol de color del texto. Solo roles text.*: ningún color suelto.",
+      "tokens": [
+        "text.body.default",
+        "text.body.secondary",
+        "text.body.inverse",
+        "text.disabled",
+        "text.states.success.default",
+        "text.states.error.default",
+        "text.states.warning.default",
+        "text.states.information.default"
+      ],
+      "part": "text"
+    },
+    {
+      "name": "align",
+      "type": "enum",
+      "values": [
+        "start",
+        "center",
+        "end"
+      ],
+      "default": "start",
+      "description": "Alineación del texto dentro de su ancho. start y end siguen la dirección de lectura.",
+      "part": "text"
+    },
+    {
+      "name": "maxLines",
+      "type": "number",
+      "description": "Número máximo de líneas. Lo que no cabe se corta con puntos suspensivos. Sin valor, el texto se ve entero.",
+      "part": "text"
+    }
+  ],
+  "state": [],
+  "interactions": {
+    "link": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "text",
+    "keyboard": [
+      "activate"
+    ],
+    "properties": []
+  },
+  "events": [
+    {
+      "name": "onLinkPress",
+      "type": "event",
+      "description": "Se emite al pulsar un enlace del texto, con su destino.",
+      "payload": "string"
+    }
+  ],
+  "constraints": [],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Para el texto corrido de una pantalla: párrafos, descripciones, notas y textos de ayuda.",
+      "El color por su rol: secondary para lo que acompaña, los estados para su mensaje."
+    ],
+    "never": [
+      "Para un titular: eso es Heading o Display.",
+      "Para la etiqueta de un control: la pone el componente con sus tokens.",
+      "Con un color suelto o un tamaño fuera de los tres estilos de cuerpo."
+    ]
+  },
+  "openQuestions": [
+    "¿Text admite un peso de énfasis (regular o semibold) para un fragmento, o el énfasis va siempre en un texto aparte?",
+    "¿Cómo se marcan los enlaces dentro de data.text, igual en las tres plataformas: Markdown, HTML o una lista de fragmentos?"
+  ]
+}

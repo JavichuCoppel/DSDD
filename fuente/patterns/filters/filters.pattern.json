@@ -1,0 +1,91 @@
+{
+  "$schema": "../../schemas/pattern.schema.json",
+  "schemaVersion": "1.2.0",
+  "kind": "guideline",
+  "id": "filters",
+  "name": "Filters",
+  "version": "0.1.0",
+  "status": "beta",
+  "description": "Cómo se acota un listado: dónde van los filtros según la plataforma y el ancho, cuándo se aplican, qué control lleva cada faceta, cómo se enseñan y se quitan los filtros aplicados, dónde va «Ordenar por» y qué pasa si no queda nada.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "uses": [
+    {
+      "component": "drawer",
+      "description": "Solo en web: el panel de filtros por debajo del punto de corte lg, que es lateral en una pantalla mediana y sube desde abajo en una estrecha, con «Ver N resultados» al pie."
+    },
+    {
+      "component": "bottom-sheet",
+      "description": "Solo en las apps: la hoja de filtros y orden, con «Ver N resultados» al pie."
+    },
+    {
+      "component": "accordion",
+      "description": "Las facetas del panel y de la columna, una sección por faceta, con varias abiertas a la vez."
+    },
+    {
+      "component": "checkbox-group",
+      "description": "Una faceta de varios valores con nombre, como «Marca»: se marcan los que se quieran."
+    },
+    {
+      "component": "checkbox",
+      "description": "Un filtro que se activa o no, como «Envío gratis» o «Recoger hoy en tienda»."
+    },
+    {
+      "component": "tag",
+      "description": "Los valores cortos de una faceta, como tallas o colores, y cada filtro aplicado, con su X, encima de los resultados."
+    },
+    {
+      "component": "slider",
+      "description": "El rango de precio, con dos pulgares y los límites de los resultados."
+    },
+    {
+      "component": "text-field",
+      "description": "El precio mínimo y el máximo escritos, junto al Slider, de tipo currency."
+    },
+    {
+      "component": "search-field",
+      "description": "La búsqueda dentro de una faceta muy larga, como las marcas de una categoría grande."
+    },
+    {
+      "component": "radio-group",
+      "description": "«Ordenar por» dentro del panel, en las apps y en la web estrecha."
+    },
+    {
+      "component": "select",
+      "description": "«Ordenar por» encima de los resultados, en la web ancha."
+    },
+    {
+      "component": "button",
+      "description": "«Filtrar y ordenar» con el número de filtros aplicados, «Ver N resultados», «Limpiar filtros» y «Ver las 24 marcas» de una faceta larga."
+    },
+    {
+      "component": "empty-state",
+      "description": "El listado que se queda sin resultados por los filtros, con «Limpiar filtros»."
+    }
+  ],
+  "rules": {
+    "always": [
+      "En la web ancha, los filtros van en una columna a la izquierda de los resultados y se aplican al momento; en la web estrecha y en las apps, en un panel que abre «Filtrar y ordenar».",
+      "En el panel, el botón principal dice cuántos resultados quedan («Ver 128 resultados») y se recalcula con cada cambio.",
+      "Cada filtro aplicado se ve encima de los resultados como un Tag que se quita, con «Limpiar filtros» al lado.",
+      "Cada valor de una faceta dice cuántos resultados da, entre paréntesis, contando con los demás filtros: «Samsung (35)».",
+      "Dentro de una faceta, los valores marcados suman; entre facetas, se combinan.",
+      "El precio, con un Slider de rango y los dos campos para escribirlo, con los límites que salen de los resultados.",
+      "El número de resultados se anuncia al cambiar, sin mover el foco.",
+      "Los filtros se conservan al entrar en un producto y volver, y se reinician con una búsqueda nueva."
+    ],
+    "never": [
+      "Un valor que deja la lista vacía: no se ofrece, salvo que ya esté marcado.",
+      "Cerrar el panel sin «Ver N resultados» y aplicar lo marcado: cerrar descarta los cambios.",
+      "«Cancelar» junto a «Ver N resultados»: cerrar, el velo y volver ya lo hacen.",
+      "Un Switch en el panel: lo marcado se aplica al pulsar, y eso es un Checkbox.",
+      "Un Select para los valores de una faceta: los pocos y cortos son Tags, y los que se eligen varios, un CheckboxGroup.",
+      "Un CounterBadge junto a una faceta: las selecciones van en el texto, entre paréntesis («Marca (2)»).",
+      "Recargar la lista con cada paso del Slider: se busca al soltarlo."
+    ]
+  }
+}

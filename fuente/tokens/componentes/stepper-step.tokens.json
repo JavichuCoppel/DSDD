@@ -1,0 +1,101 @@
+{
+  "stepper-step": {
+    "$description": "Tokens de un paso del Stepper: el indicador, su etiqueta y el conector, por estado (completado, actual y pendiente) y por tamaño.",
+    "complete": {
+      "$description": "Paso completado: indicador relleno con la marca check y conector relleno hasta el siguiente.",
+      "bg": {
+        "default": { "$type": "color", "$value": "{indicator.fill}", "$description": "Relleno del indicador: lo que ya se completó." }
+      },
+      "border": {
+        "default": { "$type": "color", "$value": "{indicator.fill}" }
+      },
+      "icon": {
+        "default": { "$type": "color", "$value": "{icon.inverse}", "$description": "La marca check sobre el relleno." }
+      },
+      "connector": { "$type": "color", "$value": "{indicator.fill}", "$description": "Del indicador al del paso siguiente: tramo ya recorrido." },
+      "label": {
+        "text": {
+          "default": { "$type": "color", "$value": "{text.body.default}" }
+        }
+      }
+    },
+    "current": {
+      "$description": "Paso actual: indicador relleno con su número y etiqueta en seminegrita; con avance, el conector se rellena hasta su punto.",
+      "bg": {
+        "default": { "$type": "color", "$value": "{indicator.fill}" }
+      },
+      "border": {
+        "default": { "$type": "color", "$value": "{indicator.fill}" }
+      },
+      "text": {
+        "default": { "$type": "color", "$value": "{text.body.inverse}", "$description": "El número sobre el relleno." }
+      },
+      "icon": {
+        "default": { "$type": "color", "$value": "{icon.inverse}", "$description": "El icono de data.icon sobre el relleno." }
+      },
+      "connector": { "$type": "color", "$value": "{indicator.track}", "$description": "Tramo que queda por recorrer." },
+      "progress": { "$type": "color", "$value": "{indicator.fill}", "$description": "Tramo del conector ya recorrido dentro del paso actual (state.progress): lo que ya se completó, como el relleno del ProgressBar." },
+      "progress-dot": { "$type": "color", "$value": "{indicator.fill}", "$description": "Punto al final del avance: dónde va la tarea del paso. Del color del relleno, que llega a 3:1 sobre las tres superficies." },
+      "label": {
+        "text": {
+          "default": { "$type": "color", "$value": "{text.body.default}" }
+        }
+      }
+    },
+    "pending": {
+      "$description": "Paso pendiente: indicador con contorno, número y etiqueta en el texto secundario.",
+      "bg": {
+        "default": { "$type": "color", "$value": "{surface.raised}" }
+      },
+      "border": {
+        "default": { "$type": "color", "$value": "{field.border.strong}", "$description": "El mismo contorno que el Radio sin marcar: llega a 3:1 sobre las tres superficies en los dos temas." }
+      },
+      "text": {
+        "default": { "$type": "color", "$value": "{text.body.secondary}", "$description": "El número." }
+      },
+      "icon": {
+        "default": { "$type": "color", "$value": "{text.body.secondary}", "$description": "El icono de data.icon, del color del número." }
+      },
+      "connector": { "$type": "color", "$value": "{indicator.track}" },
+      "label": {
+        "text": {
+          "default": { "$type": "color", "$value": "{text.body.secondary}" }
+        }
+      }
+    },
+    "description": {
+      "text": {
+        "default": { "$type": "color", "$value": "{text.body.secondary}", "$description": "La descripción del paso, en cualquier estado." }
+      }
+    },
+    "size": {
+      "sm": {
+        "box": { "$type": "dimension", "$value": "{size.icon.lg}", "$description": "Diámetro del indicador." },
+        "font-size": { "$type": "dimension", "$value": "{font-size.body.md}", "$description": "La etiqueta." },
+        "number-font-size": { "$type": "dimension", "$value": "{font-size.label.sm}", "$description": "El número dentro del indicador." },
+        "description-font-size": { "$type": "dimension", "$value": "{font-size.body.sm}" },
+        "icon": { "$type": "dimension", "$value": "{size.icon.sm}", "$description": "La marca y el icono dentro del indicador." },
+        "gap": { "$type": "dimension", "$value": "{spacing.8}", "$description": "Entre el indicador y la etiqueta." },
+        "progress-dot": { "$type": "dimension", "$value": "{spacing.6}", "$description": "Diámetro del punto del avance: mayor que el grosor del conector, para que se vea." }
+      },
+      "md": {
+        "box": { "$type": "dimension", "$value": "{size.icon.xl}" },
+        "font-size": { "$type": "dimension", "$value": "{font-size.body.lg}" },
+        "number-font-size": { "$type": "dimension", "$value": "{font-size.label.md}" },
+        "description-font-size": { "$type": "dimension", "$value": "{font-size.body.md}" },
+        "icon": { "$type": "dimension", "$value": "{size.icon.md}" },
+        "gap": { "$type": "dimension", "$value": "{spacing.8}" },
+        "progress-dot": { "$type": "dimension", "$value": "{spacing.8}" }
+      }
+    },
+    "radius": { "$type": "dimension", "$value": "{rounded.full}", "$description": "El indicador es un círculo." },
+    "border-width": { "$type": "dimension", "$value": "{border-width.2}", "$description": "Contorno del indicador." },
+    "connector-width": { "$type": "dimension", "$value": "{border-width.2}", "$description": "Grosor del conector." },
+    "connector-gap": { "$type": "dimension", "$value": "{spacing.4}", "$description": "Hueco entre el conector y cada indicador." },
+    "font-family": { "$type": "fontFamily", "$value": "{typeface.body}" },
+    "font-weight": { "$type": "fontWeight", "$value": "{font-weight.body}", "$description": "Etiqueta de los pasos completados y pendientes, y descripción." },
+    "current-font-weight": { "$type": "fontWeight", "$value": "{font-weight.label}", "$description": "Etiqueta del paso actual, en seminegrita: no depende del color." },
+    "number-font-weight": { "$type": "fontWeight", "$value": "{font-weight.label}", "$description": "El número dentro del indicador." },
+    "line-height": { "$type": "number", "$value": "{line-height.body}" }
+  }
+}

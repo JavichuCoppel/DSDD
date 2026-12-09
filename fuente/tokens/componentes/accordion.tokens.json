@@ -1,0 +1,18 @@
+{
+  "accordion": {
+    "$description": "Tokens del Accordion: la pila de secciones y la línea que las separa. Las secciones (cabecera y panel) son del AccordionItem, en accordion-item.*. Propuesta de /dsdd (14/11/2026).",
+    "border": {
+      "$description": "Línea entre secciones, y debajo de la última.",
+      "default": {
+        "$type": "color",
+        "$value": "{border.subtle}",
+        "$description": "Separador. Decorativo: la estructura la dicen las cabeceras, nunca solo la línea."
+      }
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.1}",
+      "$description": "Grosor del separador."
+    }
+  }
+}

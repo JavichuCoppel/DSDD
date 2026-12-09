@@ -1,0 +1,97 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.4.0",
+  "id": "tabs",
+  "name": "Tabs",
+  "version": "0.3.0",
+  "category": "navigation",
+  "description": "Cambia entre vistas del mismo contenido dentro de una pantalla, como la descripción, las especificaciones y las opiniones de un producto, sin salir de ella: enseña una sola vista a la vez y dice cuál es.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "La fila de pestañas, sobre una línea divisoria de todo su ancho. Sin config.fullWidth, cada pestaña mide lo que su texto; si no caben todas, la fila se desplaza en horizontal y el texto nunca se recorta. Con nombre accesible (accessibility.label)."
+    },
+    {
+      "name": "items",
+      "kind": "slot",
+      "required": true,
+      "interactive": true,
+      "description": "De dos a cinco pestañas, cada una un Tab, en el orden en que se leen las vistas. Solo una es la elegida: la de la vista que se ve debajo."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, product-detail-tabs)."
+  },
+  "data": [],
+  "bindings": [
+    {
+      "name": "value",
+      "type": "string",
+      "changeEvent": "onValueChange",
+      "part": "items",
+      "description": "El data.value de la pestaña elegida, la de la vista que se ve. La persona lo cambia al pulsar otra pestaña o al llegar a ella con las flechas del teclado: se emite onValueChange con el valor nuevo, y quien usa el componente enseña esa vista y lo guarda."
+    }
+  ],
+  "config": [
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": false,
+      "part": "container",
+      "description": "Las pestañas se reparten el ancho del contenedor a partes iguales, como las fijas de Material 3. Solo cuando caben todas sin recortar ninguna: si no caben, la fila se desplaza igual que sin él."
+    }
+  ],
+  "state": [],
+  "interactions": {},
+  "accessibility": {
+    "role": "tablist",
+    "keyboard": [
+      "navigate",
+      "activate"
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "part": "container",
+        "description": "Nombre accesible de la lista de pestañas, que dice de qué son las vistas («Información del producto», «Mis pedidos»). Si encima hay un título visible que lo dice, se toma de él."
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onValueChange",
+      "type": "event",
+      "payload": "string",
+      "description": "Se emite al elegir una pestaña que no es la elegida, con su data.value: al pulsarla o al llegar a ella con las flechas del teclado. Es el aviso de cambio de bindings.value. No se emite al pulsar la que ya está elegida."
+    }
+  ],
+  "constraints": [],
+  "rules": {
+    "always": [
+      "Para cambiar entre dos y cinco vistas del mismo contenido dentro de una pantalla: la ficha de producto, Mi cuenta, el Crédito Coppel, los pedidos por estado.",
+      "Justo encima de la vista que cambia, con una sola pestaña elegida y su vista debajo.",
+      "Cada pestaña con una etiqueta de una a tres palabras que nombra su vista, sin punto final y entera: si no caben, la fila se desplaza, nunca se recorta el texto.",
+      "Las pestañas en el mismo orden y con el mismo nombre cada vez que se entra en la pantalla.",
+      "Si una vista no tiene nada, la pestaña sigue ahí y su vista lo dice con un EmptyState."
+    ],
+    "never": [
+      "Para las secciones principales de la app: eso es el BottomNav.",
+      "Para los pasos de un proceso que se recorren en orden: eso es un Stepper.",
+      "Para elegir un valor que se guarda, como una talla o un plazo: eso es un RadioGroup o una SelectionCard.",
+      "Con una sola vista, o con más de cinco: con más hace falta otra forma de organizar el contenido.",
+      "Una pestaña deshabilitada, o que aparece y desaparece según lo que haya dentro.",
+      "Para filtrar una lista: los filtros cambian lo que se ve dentro de la misma vista y van en Tag."
+    ]
+  }
+}

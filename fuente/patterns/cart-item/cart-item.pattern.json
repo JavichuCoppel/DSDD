@@ -1,0 +1,218 @@
+{
+  "$schema": "../../schemas/pattern.schema.json",
+  "schemaVersion": "1.2.0",
+  "kind": "composition",
+  "id": "cart-item",
+  "name": "CartItem",
+  "version": "0.1.2",
+  "status": "beta",
+  "description": "La fila de un producto en el carrito o en un pedido: foto, nombre, precio y quién lo vende; en el carrito, además, la cantidad, guardar, eliminar y los servicios del producto.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "parts": [
+    {
+      "name": "image",
+      "component": "image",
+      "config": {
+        "aspectRatio": "1-1",
+        "fit": "contain",
+        "decorative": true
+      },
+      "required": true,
+      "order": 1,
+      "description": "La foto del producto, cuadrada y entera, al principio de la fila. Decorativa: el nombre, al lado, ya dice qué es."
+    },
+    {
+      "name": "badge",
+      "component": "badge",
+      "config": {
+        "variant": "neutral",
+        "appearance": "subtle"
+      },
+      "required": false,
+      "order": 2,
+      "description": "Una sola etiqueta que cambia cómo se compra: «Producto internacional» o «Combo»."
+    },
+    {
+      "name": "name",
+      "component": "link",
+      "config": {
+        "size": "md"
+      },
+      "required": true,
+      "order": 3,
+      "description": "El nombre del producto, como enlace a su detalle. Ocupa como mucho dos líneas; si no cabe, acaba en puntos suspensivos."
+    },
+    {
+      "name": "price",
+      "component": "price",
+      "config": {
+        "variant": "sale",
+        "size": "sm",
+        "negative": false
+      },
+      "required": true,
+      "order": 4,
+      "description": "El precio del producto. Rebajado, con el de antes tachado (variant sale); si no, regular."
+    },
+    {
+      "name": "seller",
+      "component": "text",
+      "config": {
+        "textStyle": "sm",
+        "color": "secondary"
+      },
+      "required": true,
+      "order": 5,
+      "description": "Quién lo vende: «Vendido por Coppel» o «Vendido por [Vendedor]». Lo dice el texto, sin icono propio."
+    },
+    {
+      "name": "attributes",
+      "component": "text",
+      "config": {
+        "textStyle": "sm",
+        "color": "secondary"
+      },
+      "required": false,
+      "order": 6,
+      "description": "Las características que se eligieron, en una línea: «Color: Negro · Talla: M». En un pedido, también la cantidad: «Cantidad: 1»."
+    },
+    {
+      "name": "delivery",
+      "component": "text",
+      "config": {
+        "textStyle": "sm",
+        "color": "default"
+      },
+      "required": false,
+      "order": 7,
+      "description": "Cuándo y dónde llega, en una línea: «Llega el 28 de mayo», «Entrega en tienda el 15 de marzo»."
+    },
+    {
+      "name": "unavailable",
+      "component": "alert",
+      "config": {
+        "variant": "warning",
+        "showIcon": true,
+        "dismissible": false
+      },
+      "required": false,
+      "order": 8,
+      "description": "Si ya no se puede comprar: «Agotado. Guárdalo para después o elimínalo.». Entonces la fila no lleva NumberField."
+    },
+    {
+      "name": "quantity",
+      "component": "number-field",
+      "config": {
+        "size": "sm",
+        "buttons": "sides",
+        "removable": false,
+        "min": 1,
+        "max": 20,
+        "step": 1
+      },
+      "required": false,
+      "order": 9,
+      "description": "La cantidad, con su etiqueta «Cantidad». El máximo es el de la compra (20 en productos de Coppel, 5 de externos) y va en el texto de ayuda; si quedan pocas piezas, lo dice el aviso del NumberField. No va en un pedido ni cuando solo cabe una pieza, como en las motos."
+    },
+    {
+      "name": "save",
+      "component": "button",
+      "config": {
+        "variant": "tertiary",
+        "size": "sm"
+      },
+      "required": false,
+      "order": 10,
+      "description": "«Guardar para después»: saca el producto del carrito sin perderlo."
+    },
+    {
+      "name": "remove",
+      "component": "button",
+      "config": {
+        "variant": "tertiary",
+        "size": "sm"
+      },
+      "required": false,
+      "order": 11,
+      "description": "«Eliminar»: quita el producto y sus servicios. Es la única forma de eliminar: el NumberField no pasa a papelera (config.removable false)."
+    },
+    {
+      "name": "service",
+      "component": "list-item",
+      "config": {
+        "size": "md",
+        "leading": "icon",
+        "trailing": "none",
+        "divider": false
+      },
+      "required": false,
+      "order": 12,
+      "description": "Un servicio añadido al producto (garantía extendida, armado, instalación, seguro): su icono, el nombre, quién lo da en la descripción («Aseguradora: HDI Seguros») y el precio al final. Uno por servicio."
+    },
+    {
+      "name": "service-change",
+      "component": "button",
+      "config": {
+        "variant": "tertiary",
+        "size": "sm"
+      },
+      "required": false,
+      "order": 13,
+      "description": "«Cambiar», bajo su servicio: abre un BottomSheet con las opciones de ese servicio."
+    },
+    {
+      "name": "service-remove",
+      "component": "button",
+      "config": {
+        "variant": "tertiary",
+        "size": "sm"
+      },
+      "required": false,
+      "order": 14,
+      "description": "«Quitar», bajo su servicio: quita el servicio y deja el producto."
+    },
+    {
+      "name": "add-service",
+      "component": "button",
+      "config": {
+        "variant": "tertiary",
+        "size": "sm"
+      },
+      "required": false,
+      "order": 15,
+      "description": "Un servicio que se puede añadir, con el icono de más: «Agregar instalación». Abre un BottomSheet con sus opciones y precios."
+    },
+    {
+      "name": "divider",
+      "component": "divider",
+      "config": {
+        "variant": "subtle",
+        "orientation": "horizontal",
+        "inset": "none"
+      },
+      "required": false,
+      "order": 16,
+      "description": "La raya que separa esta fila de la siguiente. No va en la última fila de la lista."
+    }
+  ],
+  "rules": {
+    "always": [
+      "La foto, el nombre, el precio y quién lo vende van siempre; el nombre es el enlace al detalle del producto.",
+      "En el carrito, la cantidad se cambia en la fila con el NumberField, entre 1 y el máximo de la compra (20 en productos de Coppel y 5 de externos), dicho en su texto de ayuda.",
+      "«Guardar para después» y «Eliminar» se ven en la fila, como botones terciarios, y lo hecho se confirma con un Toast con «Deshacer».",
+      "Un servicio añadido va debajo de su producto, con su precio, «Cambiar» y «Quitar». Eliminar el producto quita sus servicios; con una moto y su seguro, se avisa antes en un Modal.",
+      "En un pedido, la fila no lleva NumberField ni acciones: la cantidad va con las características («Cantidad: 1»)."
+    ],
+    "never": [
+      "Esconder las acciones en un menú «…» o dejarlas solo en un gesto de deslizar.",
+      "Decir la oferta o que quedan pocas piezas solo con el color: lo dicen el precio tachado y el aviso del NumberField.",
+      "La cabecera del grupo de entrega («Domicilio (3) · Cambiar envío») o el selector de domicilio o tienda dentro de la fila: son de la pantalla del carrito.",
+      "Los datos de la moto y de la póliza (uso, VIN, texto legal) ni la oferta de seguros: son composición de negocio de seguros."
+    ]
+  }
+}

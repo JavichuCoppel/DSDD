@@ -1,0 +1,233 @@
+{
+  "accordion-item": {
+    "$description": "Tokens del AccordionItem, la sección de un Accordion: cabecera que se pulsa y panel. Regla: componente → semántico → primitivo. Propuesta de /dsdd (14/11/2026), desde el Accordion de producción de Web, Android e iOS.",
+    "header": {
+      "$description": "Cabecera: el título y el icono no cambian de color con el cursor; la fila se sombrea.",
+      "bg": {
+        "$description": "Fondo de la cabecera: transparente en reposo y sombreado con el cursor y al pulsar, como el cerrar del Alert.",
+        "default": {
+          "$type": "color",
+          "$value": "{action.tertiary.bg.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{surface.states.hover-subtle}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{surface.states.active-subtle}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.tertiary.bg.disabled}"
+        }
+      },
+      "text": {
+        "$description": "Título: el color de los encabezados, no el de un enlace.",
+        "default": {
+          "$type": "color",
+          "$value": "{text.heading.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{text.heading.default}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{text.heading.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}"
+        }
+      },
+      "border": {
+        "$description": "Contorno de la cabecera: transparente en los cuatro estados. La separación la pone accordion.border.",
+        "default": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.hover}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.active}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.disabled}"
+        }
+      },
+      "icon": {
+        "$description": "Icono de desplegar: 3:1 sobre el fondo de la cabecera en cada estado.",
+        "default": {
+          "$type": "color",
+          "$value": "{icon.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{icon.default}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{icon.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}"
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Anillo de foco de teclado, por dentro de la cabecera."
+      }
+    },
+    "focus-ring-width": {
+      "$type": "dimension",
+      "$value": "{focus.width}",
+      "$description": "Grosor del anillo de foco."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.xs}",
+      "$description": "Radio de las esquinas del sombreado y del anillo de foco de la cabecera."
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.none}",
+      "$description": "La cabecera no lleva contorno."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{spacing.8}",
+      "$description": "Separación entre el título y el icono de desplegar."
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.heading}",
+      "$description": "Familia del título."
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.heading}",
+      "$description": "Peso del título: el de los encabezados, 600."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.heading}",
+      "$description": "Interlineado del título, que puede ocupar varias líneas."
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.base}",
+      "$description": "Lo que tarda en abrirse o cerrarse el panel y en girar el icono. Con «reducir movimiento», nada se anima."
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.default}",
+      "$description": "Curva de esa transición."
+    },
+    "size": {
+      "$description": "Medidas por tamaño (config.size del Accordion).",
+      "sm": {
+        "min-height": {
+          "$type": "dimension",
+          "$value": "{size.control.sm}",
+          "$description": "Alto mínimo de la cabecera."
+        },
+        "padding-vertical": {
+          "$type": "dimension",
+          "$value": "{spacing.6}",
+          "$description": "Relleno arriba y abajo de la cabecera."
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.8}",
+          "$description": "Relleno a los lados de la cabecera y del panel."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.md}",
+          "$description": "Tamaño del título."
+        },
+        "icon-size": {
+          "$type": "dimension",
+          "$value": "{size.icon.sm}",
+          "$description": "Tamaño del icono de desplegar."
+        },
+        "panel-padding-bottom": {
+          "$type": "dimension",
+          "$value": "{spacing.8}",
+          "$description": "Relleno debajo del contenido del panel."
+        }
+      },
+      "md": {
+        "min-height": {
+          "$type": "dimension",
+          "$value": "{size.control.md}",
+          "$description": "Alto mínimo de la cabecera."
+        },
+        "padding-vertical": {
+          "$type": "dimension",
+          "$value": "{spacing.8}",
+          "$description": "Relleno arriba y abajo de la cabecera."
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.12}",
+          "$description": "Relleno a los lados de la cabecera y del panel."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.lg}",
+          "$description": "Tamaño del título."
+        },
+        "icon-size": {
+          "$type": "dimension",
+          "$value": "{size.icon.md}",
+          "$description": "Tamaño del icono de desplegar."
+        },
+        "panel-padding-bottom": {
+          "$type": "dimension",
+          "$value": "{spacing.12}",
+          "$description": "Relleno debajo del contenido del panel."
+        }
+      },
+      "lg": {
+        "min-height": {
+          "$type": "dimension",
+          "$value": "{size.control.lg}",
+          "$description": "Alto mínimo de la cabecera: 48, el área táctil de Android."
+        },
+        "padding-vertical": {
+          "$type": "dimension",
+          "$value": "{spacing.12}",
+          "$description": "Relleno arriba y abajo de la cabecera."
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.16}",
+          "$description": "Relleno a los lados de la cabecera y del panel."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.lg}",
+          "$description": "Tamaño del título."
+        },
+        "icon-size": {
+          "$type": "dimension",
+          "$value": "{size.icon.lg}",
+          "$description": "Tamaño del icono de desplegar."
+        },
+        "panel-padding-bottom": {
+          "$type": "dimension",
+          "$value": "{spacing.16}",
+          "$description": "Relleno debajo del contenido del panel."
+        }
+      }
+    }
+  }
+}

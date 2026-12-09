@@ -1,0 +1,247 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "price",
+  "name": "Price",
+  "version": "0.3.0",
+  "category": "status",
+  "description": "Enseña lo que cuesta un producto, en pesos y sin centavos: el precio normal, la oferta con el precio de antes, un rango o un precio aún no disponible.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "La línea del precio: sus partes, una detrás de otra y alineadas por la base del texto. Si no caben, pasan a la línea siguiente sin partir una cifra. No se pulsa."
+    },
+    {
+      "name": "price",
+      "kind": "text",
+      "required": true,
+      "description": "El precio actual, destacado («$5,000»); en range, el más bajo, y en pending, el texto «Precio por confirmar»."
+    },
+    {
+      "name": "max-price",
+      "kind": "text",
+      "presentWhen": "data.maxValue",
+      "description": "En range, el precio más alto, detrás de un guion y con el mismo estilo que el precio: «– $2,499»."
+    },
+    {
+      "name": "previous-price",
+      "kind": "text",
+      "presentWhen": "data.previousValue",
+      "description": "En sale, el precio de antes, tachado, más pequeño y en el color secundario."
+    },
+    {
+      "name": "discount",
+      "kind": "text",
+      "presentWhen": "data.discountPercent",
+      "description": "En sale y si el producto lo trae, el descuento en porcentaje («-50%»), del color de la oferta."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, product-price)."
+  },
+  "data": [
+    {
+      "name": "value",
+      "type": "number",
+      "part": "price",
+      "description": "El precio actual, en pesos enteros; en range, el más bajo. El componente lo escribe con el formato de México («$10,000»): quien lo usa no le da formato."
+    },
+    {
+      "name": "maxValue",
+      "type": "number",
+      "part": "max-price",
+      "description": "Solo en range: el precio más alto, en pesos enteros. Mayor que data.value."
+    },
+    {
+      "name": "previousValue",
+      "type": "number",
+      "part": "previous-price",
+      "description": "Solo en sale: el precio de antes de la oferta, en pesos enteros. Mayor que data.value."
+    },
+    {
+      "name": "discountPercent",
+      "type": "number",
+      "part": "discount",
+      "description": "Solo en sale, y opcional: el descuento en porcentaje, un entero entre 1 y 99, si el producto lo trae. El componente no lo calcula."
+    }
+  ],
+  "bindings": [],
+  "config": [
+    {
+      "name": "variant",
+      "type": "enum",
+      "values": [
+        "regular",
+        "sale",
+        "range",
+        "pending"
+      ],
+      "default": "regular",
+      "part": "container",
+      "tokens": [
+        "price.regular.*",
+        "price.sale.*",
+        "price.range.*",
+        "price.pending.*",
+        "price.previous.*",
+        "price.discount.*"
+      ],
+      "description": "Qué precio es: regular, el normal; sale, la oferta con el precio de antes; range, desde un precio hasta otro, cuando varía con la talla o el modelo; pending, todavía sin precio."
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "part": "container",
+      "tokens": [
+        "price.size.*"
+      ],
+      "description": "El tamaño, de los tokens price.size.*: sm en una lista densa o el resumen del carrito, md en la tarjeta de producto y lg en la ficha de producto."
+    },
+    {
+      "name": "negative",
+      "type": "boolean",
+      "default": false,
+      "part": "price",
+      "description": "Solo en regular: el importe resta, como un descuento o un abono aplicado en un resumen. Escribe un signo menos pegado delante de la cifra («-$500»), en el mismo color, y el nombre accesible dice «menos 500 pesos»."
+    }
+  ],
+  "state": [],
+  "interactions": {},
+  "accessibility": {
+    "role": "text",
+    "keyboard": [],
+    "properties": []
+  },
+  "events": [],
+  "constraints": [
+    {
+      "when": {
+        "config.variant": "regular"
+      },
+      "require": {
+        "present": "data.value"
+      },
+      "severity": "error",
+      "message": "Un precio normal necesita data.value."
+    },
+    {
+      "when": {
+        "config.variant": "sale"
+      },
+      "require": {
+        "present": "data.value"
+      },
+      "severity": "error",
+      "message": "Una oferta necesita su precio actual, data.value."
+    },
+    {
+      "when": {
+        "config.variant": "sale"
+      },
+      "require": {
+        "present": "data.previousValue"
+      },
+      "severity": "error",
+      "message": "Una oferta necesita el precio de antes, data.previousValue: sin él no es una oferta."
+    },
+    {
+      "when": {
+        "config.variant": "range"
+      },
+      "require": {
+        "present": "data.value"
+      },
+      "severity": "error",
+      "message": "Un rango necesita su precio más bajo, data.value."
+    },
+    {
+      "when": {
+        "config.variant": "range"
+      },
+      "require": {
+        "present": "data.maxValue"
+      },
+      "severity": "error",
+      "message": "Un rango necesita su precio más alto, data.maxValue."
+    },
+    {
+      "when": {
+        "config.variant": "pending"
+      },
+      "require": {
+        "absent": "data.value"
+      },
+      "severity": "warning",
+      "message": "Un precio pendiente no enseña cifra: data.value se ignora."
+    },
+    {
+      "when": {
+        "config.variant": "sale"
+      },
+      "require": {
+        "absent": "config.negative"
+      },
+      "severity": "warning",
+      "message": "config.negative solo vale en regular: un importe que resta no es una oferta, un rango ni un precio pendiente."
+    },
+    {
+      "when": {
+        "config.variant": "range"
+      },
+      "require": {
+        "absent": "config.negative"
+      },
+      "severity": "warning",
+      "message": "config.negative solo vale en regular: un importe que resta no es una oferta, un rango ni un precio pendiente."
+    },
+    {
+      "when": {
+        "config.variant": "pending"
+      },
+      "require": {
+        "absent": "config.negative"
+      },
+      "severity": "warning",
+      "message": "config.negative solo vale en regular: un importe que resta no es una oferta, un rango ni un precio pendiente."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Para decir lo que cuesta un producto o un servicio, en pesos, junto a su nombre: en la tarjeta de producto, la ficha, el carrito o una talla.",
+      "Con la cifra en pesos enteros, como número y sin formato: el componente escribe el signo de pesos y la coma de miles.",
+      "sale solo con un precio de antes real y mayor que el actual; el porcentaje, solo si el producto lo trae.",
+      "range cuando el precio cambia con algo que se elige después, como la talla, el color o el modelo.",
+      "pending cuando el producto se enseña antes de tener precio."
+    ],
+    "never": [
+      "Con centavos: los precios de Coppel llegan en pesos enteros. Un decimal es un error de datos: el componente no lo redondea, enseña la parte entera y en desarrollo avisa del error.",
+      "Con otro formato de moneda o de miles que el de México.",
+      "Para los abonos («$199 semanales») ni el precio a crédito: los compone la tarjeta o la ficha de producto junto al Price.",
+      "Para un total, un saldo o un importe de un pago: el Price dice lo que cuesta un producto.",
+      "Con el color de la oferta para destacar un precio que no está rebajado.",
+      "Con un precio de 0: si aún no hay precio, pending."
+    ]
+  },
+  "openQuestions": [
+    "¿Qué precio puede enseñarse como precio de antes (el de lista, el último cobrado) y desde cuántos días? Es regla de negocio, y quizá legal.",
+    "¿Se enseña el porcentaje siempre que el producto lo trae, o hay un mínimo (por ejemplo, desde el 5 %)?"
+  ]
+}

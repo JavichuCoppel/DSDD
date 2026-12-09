@@ -1,0 +1,116 @@
+{
+  "spinner": {
+    "$description": "Tokens del Spinner: el icono loader que gira y su etiqueta. Regla: componente → semántico → primitivo. Propuesta de /dsdd (14/11/2026), desde el Spinner de Web y el Loader de Android e iOS de producción.",
+    "icon": {
+      "$description": "Indicador.",
+      "default": {
+        "$type": "color",
+        "$value": "{icon.default}",
+        "$description": "Color del icono loader: 3:1 sobre las tres superficies en los dos temas."
+      }
+    },
+    "text": {
+      "$description": "Etiqueta.",
+      "default": {
+        "$type": "color",
+        "$value": "{text.body.default}",
+        "$description": "Color de la etiqueta."
+      }
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.body}",
+      "$description": "Familia de la etiqueta."
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}",
+      "$description": "Peso de la etiqueta: 600, como el mensaje del Alert."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.body}",
+      "$description": "Interlineado de la etiqueta."
+    },
+    "rotation-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.loop}",
+      "$description": "Lo que tarda una vuelta del indicador. Con «reducir movimiento», no gira."
+    },
+    "rotation-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.loop}",
+      "$description": "Curva del giro: constante, para que no parezca que se atasca."
+    },
+    "size": {
+      "$description": "Medidas por tamaño (config.size).",
+      "sm": {
+        "box": {
+          "$type": "dimension",
+          "$value": "{size.icon.sm}",
+          "$description": "Lado del indicador, junto a un texto o dentro de una fila."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.sm}",
+          "$description": "Tamaño de la etiqueta."
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.4}",
+          "$description": "Separación entre el indicador y la etiqueta."
+        }
+      },
+      "md": {
+        "box": {
+          "$type": "dimension",
+          "$value": "{size.icon.xl}",
+          "$description": "Lado del indicador, para un bloque de la pantalla."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.md}",
+          "$description": "Tamaño de la etiqueta."
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.8}",
+          "$description": "Separación entre el indicador y la etiqueta."
+        }
+      },
+      "lg": {
+        "box": {
+          "$type": "dimension",
+          "$value": "{size.icon.2xl}",
+          "$description": "Lado del indicador, para una sección o una pantalla entera: el mayor de la escala de iconos."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.lg}",
+          "$description": "Tamaño de la etiqueta."
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.12}",
+          "$description": "Separación entre el indicador y la etiqueta."
+        }
+      }
+    },
+    "brand": {
+      "$description": "Los cuatro puntos de appearance brand, en el amarillo del símbolo de Coppel.",
+      "dot": {
+        "$type": "color",
+        "$value": "{spot.accent.coppel}",
+        "$description": "El amarillo del símbolo de Coppel, igual en los dos temas. Da 1,51:1 sobre una superficie clara: con brand, la etiqueta se ve siempre."
+      }
+    },
+    "brand-navy": {
+      "$description": "Los cuatro puntos de appearance brand-navy, en azul marino.",
+      "dot": {
+        "$type": "color",
+        "$value": "{icon.default}",
+        "$description": "El azul marino de Coppel (color.navy.600) en Coppel Light; en Coppel Dark, el claro de los iconos, para que se siga viendo."
+      }
+    }
+  }
+}

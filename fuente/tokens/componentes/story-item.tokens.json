@@ -1,0 +1,159 @@
+{
+  "story-item": {
+    "$description": "Tokens del StoryItem: el anillo, la imagen, la etiqueta y el foco de cada grupo de la bandeja. El Badge lleva los suyos (badge.promotion.*, regla 31): aquí no se repiten. Regla: componente → semántico → primitivo. Propuesta de /dsdd (08/12/2026, CDS-T61).",
+    "unviewed": {
+      "$description": "Grupo con historias por ver (state.viewed en false).",
+      "ring": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.secondary.border.default}",
+          "$description": "Anillo sin ver: el azul de acción que da 3:1 o más contra las tres superficies en los dos temas (WCAG 1.4.11). Sólido: un degradado cambia de contraste a lo largo del anillo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.secondary.border.hover}",
+          "$description": "Anillo sin ver con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.secondary.border.active}",
+          "$description": "Anillo sin ver al pulsar."
+        }
+      },
+      "label": {
+        "text": {
+          "default": {
+            "$type": "color",
+            "$value": "{text.body.default}",
+            "$description": "Etiqueta: 4,5:1 o más sobre las tres superficies en los dos temas."
+          }
+        }
+      },
+      "ring-width": {
+        "$type": "dimension",
+        "$value": "{border-width.3}",
+        "$description": "Grosor del anillo sin ver: el doble y más del visto, para que el estado no dependa solo del color (WCAG 1.4.1)."
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Anillo de foco de teclado alrededor del grupo."
+      }
+    },
+    "viewed": {
+      "$description": "Grupo con todas sus historias vistas (state.viewed en true).",
+      "ring": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.border.strong}",
+          "$description": "Anillo visto: el gris del contorno de lo que solo se reconoce por su forma, 3:1 o más contra las tres superficies en los dos temas."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{field.border.hover}",
+          "$description": "Anillo visto con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{field.border.hover}",
+          "$description": "Anillo visto al pulsar."
+        }
+      },
+      "label": {
+        "text": {
+          "default": {
+            "$type": "color",
+            "$value": "{text.body.default}",
+            "$description": "Etiqueta: la misma que sin ver; el estado lo dicen el anillo y el nombre accesible."
+          }
+        }
+      },
+      "ring-width": {
+        "$type": "dimension",
+        "$value": "{border-width.1}",
+        "$description": "Grosor del anillo visto: fino."
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Anillo de foco de teclado alrededor del grupo."
+      }
+    },
+    "image": {
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.background.primary}",
+          "$description": "Fondo del círculo mientras la imagen carga o si no llega: neutro, igual para todos los grupos."
+        }
+      }
+    },
+    "image-size": {
+      "$type": "dimension",
+      "$value": "{spacing.56}",
+      "$description": "Diámetro de la imagen. Con el hueco y el anillo, el círculo entero mide image-size + 2 × (ring-gap + el grosor del anillo sin ver), y es también el ancho de la etiqueta."
+    },
+    "ring-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.2}",
+      "$description": "Hueco entre la imagen y el anillo, del color de la pantalla: separa el anillo de cualquier imagen."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.full}",
+      "$description": "La imagen y el anillo son círculos."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{spacing.8}",
+      "$description": "Entre el anillo y la etiqueta."
+    },
+    "font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.label.sm}",
+      "$description": "Tamaño de la etiqueta: 12, como el estilo Small de producción."
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.label}",
+      "$description": "Familia de la etiqueta."
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.body}",
+      "$description": "Peso de la etiqueta: 400. El estado no cambia el peso."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.label}",
+      "$description": "Interlineado de la etiqueta, que puede ir en dos líneas."
+    },
+    "focus-ring": {
+      "width": {
+        "$type": "dimension",
+        "$value": "{focus.width}",
+        "$description": "Grosor del anillo de foco."
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{focus.offset}",
+        "$description": "Separación del anillo de foco al grupo."
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{rounded.sm}",
+        "$description": "Radio de las esquinas del anillo de foco, que rodea el anillo y la etiqueta."
+      }
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.fast}",
+      "$description": "Lo que tarda el anillo en cambiar de color con el cursor o al pulsar, y de grosor al quedar visto. Con movimiento reducido, nada."
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.default}",
+      "$description": "Curva de esos cambios."
+    }
+  }
+}

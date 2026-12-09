@@ -1,0 +1,260 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "tag",
+  "name": "Tag",
+  "version": "0.3.2",
+  "category": "inputs",
+  "description": "Marca o quita un valor de un conjunto, como un filtro de búsqueda, con una etiqueta corta en forma de píldora.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "interactive": true,
+      "description": "La píldora, que se pulsa entera: con contorno sin marcar y rellena al marcar. Cambia con bindings.selected y state.disabled."
+    },
+    {
+      "name": "checkmark",
+      "kind": "icon",
+      "presentWhen": "bindings.selected",
+      "description": "El icono check al principio, mientras el Tag está marcado. Ocupa el sitio del icono: el estado no depende solo del color."
+    },
+    {
+      "name": "leading-icon",
+      "kind": "icon",
+      "presentWhen": "data.icon",
+      "description": "Icono antes del texto. Al marcar, cede su sitio a la marca."
+    },
+    {
+      "name": "color-swatch",
+      "kind": "indicator",
+      "presentWhen": "data.swatch",
+      "description": "El círculo con el color de la opción, con un contorno para que el blanco y el transparente se vean. No es un icono de la librería. Ocupa el mismo sitio que la muestra con imagen: una opción lleva una de las dos."
+    },
+    {
+      "name": "image-swatch",
+      "kind": "indicator",
+      "presentWhen": "data.swatchImage",
+      "description": "El círculo con una imagen pequeña de la opción, como un estampado o la bandera de una campaña, recortada para llenarlo y con el contorno de la muestra de color. Es decorativa: la etiqueta ya nombra el valor. Mientras la imagen carga, o si no llega, el círculo se queda con su relleno de espera."
+    },
+    {
+      "name": "label",
+      "kind": "text",
+      "required": true,
+      "description": "El texto del Tag: el valor que se marca o se quita."
+    },
+    {
+      "name": "counter",
+      "kind": "text",
+      "presentWhen": "data.count",
+      "description": "El número de resultados entre paréntesis, detrás de la etiqueta."
+    },
+    {
+      "name": "remove-icon",
+      "kind": "icon",
+      "presentWhen": "config.removable",
+      "description": "La X al final, cuando el Tag se quita. Es una señal y no un botón aparte: se pulsa el Tag entero."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, filter-color-black)."
+  },
+  "data": [
+    {
+      "name": "icon",
+      "type": "icon",
+      "part": "leading-icon",
+      "description": "Icono antes del texto: el nombre de un icono de la librería del DSDD. No va con data.swatch ni con data.swatchImage."
+    },
+    {
+      "name": "swatch",
+      "type": "string",
+      "part": "color-swatch",
+      "description": "El color de la opción, como dato del catálogo (el color de un producto), no como token del sistema. No va con data.icon ni con data.swatchImage."
+    },
+    {
+      "name": "swatchImage",
+      "type": "string",
+      "part": "image-swatch",
+      "description": "La imagen de la opción, como dato del catálogo (un estampado, la bandera de una campaña): una URL en web, o un recurso o una URL en las apps, como data.src del Image. Se pinta recortada en el círculo de la muestra y no se anuncia. No va con data.icon ni con data.swatch."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "maxWords": 3,
+      "part": "label",
+      "description": "El valor, con mayúscula inicial y sin punto final («Negro», «Últimos 30 días»)."
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "part": "counter",
+      "description": "Cuántos resultados hay con ese valor. Se pinta entre paréntesis detrás de la etiqueta."
+    }
+  ],
+  "bindings": [
+    {
+      "name": "selected",
+      "type": "boolean",
+      "default": false,
+      "changeEvent": "onSelectedChange",
+      "part": "container",
+      "description": "Si el valor está marcado. La persona lo cambia al pulsar el Tag: se emite onSelectedChange con el valor nuevo y quien lo usa lo guarda. No existe en un Tag con config.removable."
+    }
+  ],
+  "config": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md"
+      ],
+      "default": "md",
+      "part": "container",
+      "tokens": [
+        "tag.size.*"
+      ],
+      "description": "Tamaño de la píldora, de la etiqueta y de los iconos. Las apps usan md. Las medidas salen de los tokens tag.size.*."
+    },
+    {
+      "name": "removable",
+      "type": "boolean",
+      "default": false,
+      "part": "remove-icon",
+      "description": "El Tag se quita en lugar de marcarse: pinta la X y, al pulsarlo, emite onRemove. Es la forma de un filtro ya aplicado."
+    }
+  ],
+  "state": [
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "No se puede marcar ni quitar. Debe explicarse por qué en la pantalla.",
+      "overrides": [
+        "interactions",
+        "events.onSelectedChange",
+        "events.onRemove"
+      ]
+    }
+  ],
+  "interactions": {
+    "container": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "button",
+    "keyboard": [
+      "toggle",
+      "dismiss"
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Nombre accesible cuando tiene que ser distinto de data.label y del contador («Color Café, 19 resultados»)."
+      },
+      {
+        "name": "removeLabel",
+        "type": "string",
+        "default": "Quitar",
+        "part": "remove-icon",
+        "description": "Lo que se antepone al nombre accesible de un Tag con config.removable: «Quitar Plateado»."
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onSelectedChange",
+      "type": "event",
+      "payload": "boolean",
+      "description": "Se emite al pulsar un Tag que se marca, con el valor nuevo de selected. Es el aviso de cambio de bindings.selected. No se emite con disabled."
+    },
+    {
+      "name": "onRemove",
+      "type": "event",
+      "payload": "none",
+      "description": "Se emite al pulsar un Tag con config.removable, o al borrarlo con el teclado. Quien lo usa lo quita de la lista. No se emite con disabled."
+    }
+  ],
+  "constraints": [
+    {
+      "when": {
+        "config.removable": true
+      },
+      "require": {
+        "absent": "bindings.selected"
+      },
+      "severity": "error",
+      "message": "Un Tag que se quita no se marca: al pulsarlo se quita."
+    },
+    {
+      "when": {
+        "data.swatchImage": true
+      },
+      "require": {
+        "absent": "data.swatch"
+      },
+      "severity": "error",
+      "message": "Una muestra es de color o de imagen, nunca las dos: el círculo es uno."
+    },
+    {
+      "when": {
+        "data.swatchImage": true
+      },
+      "require": {
+        "absent": "data.icon"
+      },
+      "severity": "error",
+      "message": "La muestra con imagen ocupa el sitio del icono: no van juntos."
+    },
+    {
+      "when": {
+        "data.swatch": true
+      },
+      "require": {
+        "absent": "data.icon"
+      },
+      "severity": "error",
+      "message": "La muestra de color ocupa el sitio del icono: no van juntos."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Para elegir uno o varios valores de un conjunto que filtra lo que se ve, como colores, marcas o fechas.",
+      "config.removable para enseñar los filtros ya aplicados, cada uno con su X, junto a una acción para quitarlos todos.",
+      "Varios Tags que se marcan, juntos, en una fila que se parte y separados tag.group-gap.",
+      "data.swatch para un valor que se reconoce por su color, y data.swatchImage para uno que se reconoce por su dibujo, como un estampado o la bandera de una campaña.",
+      "La etiqueta nombra el valor; data.count, si la pantalla sabe cuántos resultados hay con él."
+    ],
+    "never": [
+      "Para ejecutar una acción, como abrir un panel o lanzar una búsqueda: eso es un Button.",
+      "Para un estado o un aviso que no se pulsa: eso es un Badge.",
+      "Para elegir una sola opción entre varias: eso es un RadioGroup o un Select, y si es la talla, el color o el modelo del producto que se compra, un VariantSelector.",
+      "Con más de uno a la vez de data.icon, data.swatch y data.swatchImage.",
+      "data.swatchImage para decir algo que la etiqueta no dice: la imagen no se anuncia.",
+      "Un Tag que se quita y además se marca.",
+      "disabled sin explicar en la pantalla por qué."
+    ]
+  },
+  "openQuestions": [
+    "¿data.count dice cuántos productos hay con ese valor o cuántos quedarían al aplicarlo junto con los demás filtros?",
+    "¿De dónde salen los colores de data.swatch (Negro, Plateado, Café…) y quién los mantiene? ¿Cómo se pintan Multicolor y Transparente?",
+    "¿De dónde salen las imágenes de data.swatchImage (estampados, banderas de campaña), quién las mantiene y con qué tamaño se exportan? En el Tag se ven a tag.size.<tamaño>.icon-size."
+  ]
+}

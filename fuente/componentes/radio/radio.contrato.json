@@ -1,0 +1,162 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "radio",
+  "name": "Radio",
+  "version": "0.3.1",
+  "category": "inputs",
+  "description": "Una opción de un RadioGroup, con su etiqueta y su texto de ayuda. Nunca se usa suelto: vive dentro de un grupo, que es quien guarda la opción elegida.",
+  "partOf": "radio-group",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "interactive": true,
+      "description": "La fila entera: control y etiqueta. Se pulsa en cualquier punto, no solo en el control."
+    },
+    {
+      "name": "control",
+      "kind": "control",
+      "required": true,
+      "description": "El círculo con contorno. Cambia con state.checked, state.invalid y state.disabled."
+    },
+    {
+      "name": "dot",
+      "kind": "indicator",
+      "presentWhen": "state.checked",
+      "description": "El punto dentro del círculo cuando la opción es la elegida. Lo dibuja el componente: no es un icono de la librería."
+    },
+    {
+      "name": "label",
+      "kind": "text",
+      "required": true,
+      "description": "El texto de la opción, a la derecha del control."
+    },
+    {
+      "name": "helper-text",
+      "kind": "text",
+      "presentWhen": "data.helperText",
+      "description": "Texto de apoyo de esta opción, debajo de su etiqueta y alineado con ella."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la opción para los tests (por ejemplo, checkout-delivery-home)."
+  },
+  "data": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "El valor que identifica la opción dentro de su grupo («home»). No se pinta: es lo que recibe onValueChange del RadioGroup y lo que guarda su bindings.value."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "part": "label",
+      "description": "Texto de la opción, sin punto final («Envío a domicilio»)."
+    },
+    {
+      "name": "helperText",
+      "type": "string",
+      "part": "helper-text",
+      "description": "Texto de ayuda de esta opción: lo que la distingue de las demás («Llega en 3 a 5 días»)."
+    }
+  ],
+  "bindings": [],
+  "config": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "part": "control",
+      "tokens": [
+        "radio.size.*"
+      ],
+      "description": "Tamaño del control y de la etiqueta. Lo fija el RadioGroup con su config.size: todas las opciones de un grupo miden lo mismo."
+    }
+  ],
+  "state": [
+    {
+      "name": "checked",
+      "type": "boolean",
+      "default": false,
+      "part": "control",
+      "description": "Si es la opción elegida: su data.value es el bindings.value del RadioGroup. Lo pone el grupo: no se cambia opción por opción."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "part": "control",
+      "description": "El control pasa a los tokens de error. Lo pone el RadioGroup con su state.invalid: el texto de error es del grupo."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Esta opción no se puede elegir y el foco la salta. Debe explicarse por qué en la pantalla.",
+      "overrides": [
+        "interactions",
+        "state.invalid"
+      ]
+    }
+  ],
+  "interactions": {
+    "container": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "radio",
+    "keyboard": [
+      "select"
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Nombre accesible cuando tiene que ser distinto de data.label."
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "description": "Pista adicional que no está en la pantalla. Si hay helperText, ya se anuncia."
+      }
+    ]
+  },
+  "events": [],
+  "constraints": [],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Dentro de un RadioGroup, siempre: el grupo guarda la opción elegida y avisa del cambio.",
+      "La etiqueta dice la opción, sin punto final.",
+      "Toda la fila se pulsa, no solo el control.",
+      "El texto de ayuda de una opción dice lo que la distingue de las demás."
+    ],
+    "never": [
+      "Un radio suelto, fuera de un RadioGroup.",
+      "Su propio texto de error: el error es del grupo.",
+      "Una etiqueta en negativo.",
+      "disabled sin explicar en la pantalla por qué."
+    ]
+  }
+}

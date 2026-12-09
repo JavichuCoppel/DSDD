@@ -1,0 +1,83 @@
+{
+  "$schema": "../../schemas/pattern.schema.json",
+  "schemaVersion": "1.2.0",
+  "kind": "guideline",
+  "id": "form",
+  "name": "Form",
+  "version": "0.1.0",
+  "status": "beta",
+  "description": "Cómo se pide información a la persona: cómo se colocan los campos, qué se marca como obligatorio, cuándo se valida, cómo se dice lo que falla y cómo se reparte un proceso largo en pasos.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "uses": [
+    {
+      "component": "text-field",
+      "description": "Un dato de una línea: nombre, correo, celular, código postal, importe. Con su tipo y su autocompletado."
+    },
+    {
+      "component": "text-area",
+      "description": "Un texto de varias líneas, como un comentario o las indicaciones de entrega."
+    },
+    {
+      "component": "select",
+      "description": "Elegir una opción de una lista larga, como el estado."
+    },
+    {
+      "component": "radio-group",
+      "description": "Elegir una opción de pocas, todas a la vista."
+    },
+    {
+      "component": "checkbox",
+      "description": "Una casilla suelta: aceptar los términos, guardar la dirección."
+    },
+    {
+      "component": "checkbox-group",
+      "description": "Elegir varias opciones de una lista."
+    },
+    {
+      "component": "date-picker",
+      "description": "Una fecha, como la de nacimiento o la de entrega."
+    },
+    {
+      "component": "heading",
+      "description": "El título del formulario o del paso, y el de cada grupo de datos que van juntos."
+    },
+    {
+      "component": "text",
+      "description": "La línea que explica el asterisco de los obligatorios, y el texto que introduce un paso."
+    },
+    {
+      "component": "alert",
+      "description": "Al enviar con errores, el aviso de arriba que dice cuántos campos hay que revisar."
+    },
+    {
+      "component": "button",
+      "description": "La acción que envía o continúa, y la secundaria para volver o cancelar."
+    },
+    {
+      "component": "stepper",
+      "description": "En un proceso de varias páginas, en qué paso está la persona."
+    }
+  ],
+  "rules": {
+    "always": [
+      "Los campos van en una columna, en el orden en que la persona tiene los datos, y lo que va junto, bajo un título.",
+      "Cada campo tiene su etiqueta visible encima. Los obligatorios llevan el asterisco del campo, y una línea al principio dice qué significa.",
+      "Un campo se valida al salir de él, y el formulario entero al enviarlo.",
+      "Al enviar con errores, un Alert arriba dice cuántos campos hay que revisar, cada campo dice qué le falta y el foco va al primero.",
+      "Lo escrito se conserva: tras un error, al volver a un paso anterior y si el envío falla.",
+      "Mientras se envía, el botón está cargando y no se puede pulsar otra vez."
+    ],
+    "never": [
+      "Deshabilitar el botón de enviar porque falta un dato: la persona no sabría qué le falta.",
+      "Avisar de un error mientras la persona escribe.",
+      "Usar el texto de ejemplo dentro de la caja como etiqueta.",
+      "Pedir dos veces lo que ya se dio en el mismo proceso.",
+      "Colocar dos campos en la misma fila."
+    ]
+  }
+}

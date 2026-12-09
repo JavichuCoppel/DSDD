@@ -1,0 +1,97 @@
+{
+  "$schema": "../../schemas/pattern.schema.json",
+  "schemaVersion": "1.2.0",
+  "kind": "composition",
+  "id": "help-card",
+  "name": "HelpCard",
+  "version": "0.1.0",
+  "status": "beta",
+  "description": "Los caminos para pedir ayuda sobre un pedido, una compra en curso o una póliza: el centro de ayuda y los canales de atención, cada uno en una fila que se pulsa, con su número o su dirección a la vista.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "parts": [
+    {
+      "name": "container",
+      "component": "card",
+      "config": {
+        "variant": "outline",
+        "padding": "md",
+        "pressable": false
+      },
+      "required": true,
+      "order": 1,
+      "description": "La Card que lo agrupa, con borde y sin acciones. No se pulsa entera: lo que se pulsa son sus filas."
+    },
+    {
+      "name": "title",
+      "component": "heading",
+      "in": "container.header",
+      "config": {
+        "level": "subheader-2"
+      },
+      "required": true,
+      "order": 2,
+      "description": "De qué trata la ayuda, y el nombre accesible de la tarjeta: «Ayuda con tu pedido», «¿Necesitas ayuda?» o «Contacta a tu aseguradora»."
+    },
+    {
+      "name": "intro",
+      "component": "text",
+      "in": "container.body",
+      "config": {
+        "textStyle": "md",
+        "color": "default"
+      },
+      "required": true,
+      "order": 3,
+      "description": "Qué tener a la mano para que atiendan más rápido y, si la pantalla lo conoce, el dato: «Ten a la mano tu número de pedido, 4521, para que podamos atenderte». Con la aseguradora, además su nombre y para qué se llama."
+    },
+    {
+      "name": "help-center",
+      "component": "list-item",
+      "in": "container.body",
+      "config": {
+        "size": "md",
+        "leading": "icon",
+        "trailing": "chevron",
+        "divider": false
+      },
+      "required": false,
+      "order": 4,
+      "description": "La primera fila, si hay artículos que resuelven el caso: «Consultar el centro de ayuda», con el icono help y de qué trata en la descripción («Garantías, cambios y devoluciones»). Solo en la ayuda de Coppel."
+    },
+    {
+      "name": "channel",
+      "component": "list-item",
+      "in": "container.body",
+      "config": {
+        "size": "md",
+        "leading": "icon",
+        "trailing": "chevron",
+        "divider": false
+      },
+      "required": true,
+      "order": 5,
+      "description": "Una fila por canal, en este orden: «Escribir por WhatsApp» (icono whatsapp), «Enviar un correo» (mail) y «Llamar por teléfono» (call); con la aseguradora, «Llamar a la aseguradora» (call) y «Visitar su sitio web» (network). El título dice qué se hace y la descripción, el número o la dirección, que se ve sin pulsar."
+    }
+  ],
+  "rules": {
+    "always": [
+      "Cada camino es una fila que se pulsa entera, con el verbo de lo que pasa en el título y el número, el correo o la dirección en la descripción, a la vista.",
+      "Lo que se resuelve sin escribir ni llamar va primero: el centro de ayuda, y después los canales, siempre en el mismo orden.",
+      "El texto de entrada dice qué tener a la mano (el número de pedido o de póliza) y, si la pantalla lo conoce, lo escribe.",
+      "Va en la pantalla, al final del detalle del pedido o de la póliza, o al final de un paso de un proceso: se ve sin pedirla.",
+      "Con la aseguradora, su nombre en el texto de entrada y solo sus canales: es otra empresa, y la persona lo sabe antes de llamar."
+    ],
+    "never": [
+      "Botones redondos de icono con una palabra debajo («WhatsApp», «Correo», «Llamada»): no dicen qué pasa al pulsarlos ni enseñan el número.",
+      "Un canal como acción principal ni un Button dentro de la tarjeta: todos los caminos pesan lo mismo y se pulsan igual.",
+      "Dentro de un Modal o de una hoja que hay que abrir: la ayuda cabe en la pantalla y se ve sin pedirla.",
+      "El texto legal del seguro (razón social, restricciones y exclusiones): va en el detalle de la póliza.",
+      "Un canal que no atiende ese caso, ni datos reales de contacto en los ejemplos: los canales y sus datos los fija el negocio."
+    ]
+  }
+}

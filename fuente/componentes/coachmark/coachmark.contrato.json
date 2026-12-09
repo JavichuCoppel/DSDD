@@ -1,0 +1,240 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "coachmark",
+  "name": "Coachmark",
+  "version": "0.3.0",
+  "category": "containers",
+  "description": "Tarjeta flotante anclada a un elemento de la pantalla que guía a quien lo usa por una función nueva, paso a paso. No bloquea la pantalla ni requiere una decisión; se cierra cuando se completa el recorrido o se descarta.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "planned"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "La tarjeta del coachmark, posicionada sobre el elemento señalado. Lleva el fondo coachmark.bg.default, el borde coachmark.border.default de coachmark.border-width, el radio coachmark.radius, el relleno coachmark.padding y la sombra coachmark.shadow, en la capa coachmark.layer. Su ancho máximo es coachmark.max-width; el alto crece con el contenido."
+    },
+    {
+      "name": "arrow",
+      "kind": "indicator",
+      "required": true,
+      "description": "El triángulo que sale del contenedor y apunta al elemento señalado. Mide coachmark.arrow-size de alto y el doble de base. Su posición depende de config.placement y config.align. Se pinta con coachmark.arrow.fill y coachmark.arrow.border."
+    },
+    {
+      "name": "counter",
+      "kind": "text",
+      "required": true,
+      "description": "El indicador de paso, como «2 de 5». Lo compone el componente a partir de bindings.currentStep y data.totalSteps. Usa coachmark.counter.typography y coachmark.counter.text."
+    },
+    {
+      "name": "title",
+      "kind": "text",
+      "required": true,
+      "description": "El título del paso: data.title. Es el nombre accesible del coachmark. Usa coachmark.title.typography y coachmark.title.text."
+    },
+    {
+      "name": "close",
+      "kind": "control",
+      "interactive": true,
+      "required": true,
+      "description": "Botón de icono para descartar el recorrido completo, arriba a la derecha. Es un IconButton tertiary-neutral md, con sus tokens."
+    },
+    {
+      "name": "description",
+      "kind": "text",
+      "presentWhen": "data.description",
+      "description": "Texto de apoyo que explica qué hace la función señalada. Opcional. Usa coachmark.description.typography y coachmark.description.text."
+    },
+    {
+      "name": "previous",
+      "kind": "control",
+      "interactive": true,
+      "presentWhen": "bindings.currentStep",
+      "description": "Botón para retroceder al paso anterior. No aparece en el primer paso. Es un Button secondary-neutral, con sus tokens."
+    },
+    {
+      "name": "next",
+      "kind": "control",
+      "interactive": true,
+      "required": true,
+      "description": "Botón para avanzar al paso siguiente o cerrar el recorrido al llegar al último. En el último paso su etiqueta cambia a «Entendido». Es un Button primary, con sus tokens."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, cart-tour-step)."
+  },
+  "data": [
+    {
+      "name": "totalSteps",
+      "type": "number",
+      "description": "Número total de pasos del recorrido. Lo conoce quien monta el recorrido, no la persona."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "description": "Título del paso: nombre de la función que se enseña. Es el nombre accesible del coachmark.",
+      "part": "title"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "description": "Texto de apoyo que explica qué hace la función. Sin él, no se pinta la parte descripcion.",
+      "part": "description"
+    }
+  ],
+  "bindings": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": false,
+      "changeEvent": "onOpenChange",
+      "description": "Si el coachmark está visible. Lo abre quien gestiona el recorrido; la persona lo cierra con cerrar o con Escape. Su valor lo guarda quien usa el componente."
+    },
+    {
+      "name": "currentStep",
+      "type": "number",
+      "default": 1,
+      "changeEvent": "onStepChange",
+      "description": "Paso actual del recorrido (empieza en 1). La persona lo cambia pulsando anterior o siguiente; el componente lo comunica con onStepChange. Su valor lo guarda quien usa el componente."
+    }
+  ],
+  "config": [
+    {
+      "name": "placement",
+      "type": "enum",
+      "values": [
+        "top",
+        "bottom",
+        "start",
+        "end"
+      ],
+      "default": "top",
+      "description": "Lado del elemento señalado en el que aparece el coachmark y desde el que sale la flecha. top: el coachmark está encima; bottom: debajo; start: a la izquierda en LTR; end: a la derecha en LTR.",
+      "part": "arrow"
+    },
+    {
+      "name": "align",
+      "type": "enum",
+      "values": [
+        "start",
+        "center",
+        "end"
+      ],
+      "default": "start",
+      "description": "Alineación de la flecha respecto al lado del contenedor determinado por placement. start: cerca del inicio del lado; center: en el centro; end: cerca del final.",
+      "part": "arrow"
+    }
+  ],
+  "state": [],
+  "interactions": {
+    "close": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ],
+    "previous": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ],
+    "next": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "dialog",
+    "keyboard": [
+      "dismiss",
+      "navigate"
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Nombre accesible del coachmark cuando no hay data.title. Con título, el nombre es el título."
+      },
+      {
+        "name": "stepLabel",
+        "type": "string",
+        "description": "Texto que anuncia el lector de pantalla al pasar de paso, como «Paso 2 de 5». Si no se proporciona, el componente lo genera a partir de bindings.currentStep y data.totalSteps.",
+        "part": "counter"
+      },
+      {
+        "name": "closeLabel",
+        "type": "string",
+        "default": "Cerrar recorrido",
+        "description": "Nombre accesible del botón de cerrar, que solo lleva icono.",
+        "part": "close"
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onOpenChange",
+      "type": "event",
+      "payload": "boolean",
+      "description": "Se emite cuando la persona cierra el coachmark sin completar el recorrido (cerrar, Escape). Es el aviso de cambio de bindings.open. Cuando se completa el último paso, se emite también."
+    },
+    {
+      "name": "onStepChange",
+      "type": "event",
+      "payload": "number",
+      "description": "Se emite cuando la persona avanza (siguiente) o retrocede (anterior). El payload es el nuevo valor de bindings.currentStep."
+    }
+  ],
+  "constraints": [
+    {
+      "when": {
+        "bindings.open": true
+      },
+      "require": {
+        "anyOf": [
+          "data.title",
+          "accessibility.label"
+        ]
+      },
+      "severity": "error",
+      "message": "Un coachmark abierto necesita nombre accesible: data.title o, si no tiene título, accessibility.label."
+    },
+    {
+      "when": {
+        "bindings.open": true
+      },
+      "require": {
+        "present": "data.totalSteps"
+      },
+      "severity": "error",
+      "message": "Un coachmark abierto necesita data.totalSteps para componer el contador y saber en qué paso está."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Para enseñar una función nueva o compleja que no se descubre sola.",
+      "Cuando el elemento que se enseña está visible en la pantalla en ese momento.",
+      "En la primera visita o tras publicar una función que cambia el flujo habitual.",
+      "Recorridos cortos: entre 3 y 5 pasos. Más pasos, mejor dividirlos en dos recorridos."
+    ],
+    "never": [
+      "Para pedir una decisión o mostrar un aviso urgente: eso es un Modal.",
+      "Para información puntual sobre un elemento sin pasos ni navegación: eso es un Tooltip.",
+      "Sin anclar a un elemento de la pantalla: sin flecha no es un coachmark.",
+      "Para funciones que la persona ya conoce o que no necesitan explicación.",
+      "Con más de un coachmark visible a la vez.",
+      "Para contenido que cambia con frecuencia: el recorrido se muestra una vez."
+    ]
+  },
+  "openQuestions": [
+    "iOS: TipKit popoverTip (iOS 17+) cubre este patrón de forma nativa. ¿Es iOS 17 el mínimo de las apps? Si no, se necesita una implementación UIKit propia."
+  ]
+}

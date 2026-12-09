@@ -1,0 +1,334 @@
+{
+  "text-field": {
+    "$description": "Tokens del componente TextField: ajuste fino. Regla: componente → semántico → primitivo. Propuesta de /dsdd (13/11/2026): la mejor versión con los semánticos actuales, no la de producción.",
+    "box": {
+      "$description": "La caja (parte caja).",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "focus": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "read-only": {
+          "$type": "color",
+          "$value": "{surface.background.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.bg.disabled}"
+        },
+        "$description": "Relleno de la caja."
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.border.strong}",
+          "$description": "3:1 sobre las tres superficies en los dos temas (WCAG 1.4.11): field.border.default no llega."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{field.border.hover}"
+        },
+        "focus": {
+          "$type": "color",
+          "$value": "{field.border.focus}"
+        },
+        "invalid": {
+          "$type": "color",
+          "$value": "{border.states.error.deep}"
+        },
+        "read-only": {
+          "$type": "color",
+          "$value": "{field.border.strong}",
+          "$description": "El mismo que el reposo: 3:1 sobre las superficies (WCAG 1.4.11), porque el solo lectura recibe el foco. Se distingue por el fondo y porque no deja escribir."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.border.disabled}"
+        },
+        "$description": "Borde de la caja."
+      },
+      "border-width": {
+        "default": {
+          "$type": "dimension",
+          "$value": "{border-width.1}"
+        },
+        "focus": {
+          "$type": "dimension",
+          "$value": "{border-width.2}",
+          "$description": "Con foco y con error: el grosor y el color cambian a la vez, así que el foco no depende solo del color."
+        },
+        "$description": "Grosor del borde."
+      }
+    },
+    "value": {
+      "$description": "El texto escrito (parte valor).",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.text.default}"
+        },
+        "placeholder": {
+          "$type": "color",
+          "$value": "{field.text.placeholder}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.text.disabled}"
+        }
+      }
+    },
+    "affix": {
+      "$description": "Prefijo y sufijo.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.secondary}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.text.disabled}"
+        }
+      }
+    },
+    "icon": {
+      "$description": "Iconos decorativos de inicio y fin.",
+      "default": {
+        "$type": "color",
+        "$value": "{text.body.secondary}"
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{field.text.disabled}"
+      }
+    },
+    "label": {
+      "$description": "Etiqueta y marca de obligatorio.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}"
+        }
+      }
+    },
+    "helper": {
+      "$description": "Texto de ayuda y contador.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.secondary}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}"
+        }
+      }
+    },
+    "error": {
+      "$description": "Texto de error e icono, con state.invalid.",
+      "text": {
+        "$type": "color",
+        "$value": "{text.states.error.deep}"
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{icon.states.error.deep}"
+      }
+    },
+    "action": {
+      "$description": "Botones de borrar y de contraseña: icono, sombreado redondo con el cursor encima y al pulsar, y anillo de foco de teclado.",
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{icon.states.hover}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{icon.default}",
+          "$description": "Icono del botón pulsado: icon.default, 7,85:1 sobre el sombreado pulsado en Light y 10,77:1 en Dark. icon.states.active daba 2,27:1 en Light. El pulsado se distingue del cursor por el icono y por el sombreado."
+        }
+      },
+      "halo": {
+        "hover": {
+          "$type": "color",
+          "$value": "{surface.states.hover-subtle}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{surface.states.active-subtle}"
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}"
+      }
+    },
+    "size": {
+      "$description": "Medidas por config.size.",
+      "sm": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.sm}",
+          "$description": "Alto de la caja."
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.8}"
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.6}",
+          "$description": "Entre iconos, prefijo, valor, sufijo y botones."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.md}",
+          "$description": "Texto escrito, prefijo y sufijo."
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.icon.sm}"
+        },
+        "action": {
+          "$type": "dimension",
+          "$value": "{spacing.24}",
+          "$description": "Diámetro del sombreado de los botones."
+        }
+      },
+      "md": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.md}"
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.12}"
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.8}"
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.lg}"
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.icon.md}"
+        },
+        "action": {
+          "$type": "dimension",
+          "$value": "{spacing.32}"
+        }
+      },
+      "lg": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.lg}"
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.16}"
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.8}"
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.lg}"
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.icon.md}"
+        },
+        "action": {
+          "$type": "dimension",
+          "$value": "{spacing.32}"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.sm}",
+      "$description": "Radio de la caja, el mismo en los tres tamaños."
+    },
+    "label-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.6}",
+      "$description": "Entre la etiqueta y la caja."
+    },
+    "helper-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.4}",
+      "$description": "Entre la caja y el texto de ayuda, de error o el contador."
+    },
+    "label-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.label.md}",
+      "$description": "Etiqueta, en los tres tamaños."
+    },
+    "helper-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.body.sm}",
+      "$description": "Texto de ayuda, de error y contador."
+    },
+    "helper-icon": {
+      "$type": "dimension",
+      "$value": "{size.icon.sm}",
+      "$description": "Icono del texto de error."
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.body}"
+    },
+    "label-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}",
+      "$description": "Etiqueta en seminegrita: se distingue del valor sin depender del color."
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.body}",
+      "$description": "Valor, prefijo, sufijo, ayuda, error y contador."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.body}"
+    },
+    "focus-ring": {
+      "$description": "Anillo de foco de teclado de los botones.",
+      "width": {
+        "$type": "dimension",
+        "$value": "{focus.width}"
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{focus.offset}"
+      }
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.fast}"
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.default}"
+    }
+  }
+}

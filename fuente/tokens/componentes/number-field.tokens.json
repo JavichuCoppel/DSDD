@@ -1,0 +1,306 @@
+{
+  "number-field": {
+    "$description": "Tokens del componente NumberField: ajuste fino. Regla: componente → semántico → primitivo. Propuesta de /dsdd (14/11/2026): la mejor versión con los semánticos actuales, no la de producción. La caja y los textos son los de la familia de campos (field.*).",
+    "box": {
+      "$description": "La caja (parte caja), con los dos botones y el valor.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "focus": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "read-only": {
+          "$type": "color",
+          "$value": "{surface.background.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.bg.disabled}"
+        },
+        "$description": "Relleno de la caja."
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.border.strong}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{field.border.hover}"
+        },
+        "focus": {
+          "$type": "color",
+          "$value": "{field.border.focus}"
+        },
+        "warning": {
+          "$type": "color",
+          "$value": "{border.states.warning.deep}"
+        },
+        "invalid": {
+          "$type": "color",
+          "$value": "{border.states.error.deep}"
+        },
+        "read-only": {
+          "$type": "color",
+          "$value": "{field.border.strong}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.border.disabled}"
+        },
+        "$description": "Borde de la caja: 3:1 sobre la superficie en reposo, aviso, error y solo lectura."
+      },
+      "border-width": {
+        "default": {
+          "$type": "dimension",
+          "$value": "{border-width.1}"
+        },
+        "focus": {
+          "$type": "dimension",
+          "$value": "{border-width.2}"
+        },
+        "$description": "1 px en reposo; 2 px con foco, aviso y error."
+      }
+    },
+    "value": {
+      "$description": "La cantidad (parte valor).",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.text.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.text.disabled}"
+        }
+      }
+    },
+    "action": {
+      "$description": "Los botones de menos y más (boton-decrementar y boton-incrementar). El de eliminar usa los mismos.",
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{icon.states.hover}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{icon.default}",
+          "$description": "Icono del botón pulsado: icon.default, 7,85:1 sobre el sombreado pulsado en Light y 10,77:1 en Dark. icon.states.active daba 2,27:1 en Light. El pulsado se distingue del cursor por el icono y por el sombreado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.text.disabled}"
+        }
+      },
+      "halo": {
+        "hover": {
+          "$type": "color",
+          "$value": "{surface.states.hover-subtle}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{surface.states.active-subtle}"
+        }
+      }
+    },
+    "arrows": {
+      "$description": "Las dos flechas apiladas al final de la caja, con config.buttons end. Cada una mide la mitad del alto.",
+      "width": {
+        "$type": "dimension",
+        "$value": "{spacing.24}"
+      },
+      "icon": {
+        "$type": "dimension",
+        "$value": "{size.icon.sm}"
+      }
+    },
+    "label": {
+      "$description": "La etiqueta (parte etiqueta).",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}"
+        }
+      }
+    },
+    "helper": {
+      "$description": "El texto de ayuda (parte texto-ayuda).",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.secondary}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}"
+        }
+      }
+    },
+    "warning": {
+      "$description": "El aviso (parte texto-aviso): el tono deep, que da 4,5:1.",
+      "text": {
+        "$type": "color",
+        "$value": "{text.states.warning.deep}"
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{icon.states.warning.deep}"
+      }
+    },
+    "error": {
+      "$description": "El error (parte texto-error): el tono deep, que da 4,5:1.",
+      "text": {
+        "$type": "color",
+        "$value": "{text.states.error.deep}"
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{icon.states.error.deep}"
+      }
+    },
+    "size": {
+      "$description": "Medidas por config.size. Con sides, la caja son tres cuadrados del alto del control: menos, valor y más. Con end, el valor va a la izquierda, con padding-horizontal, y las flechas a la derecha.",
+      "sm": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.sm}"
+        },
+        "action": {
+          "$type": "dimension",
+          "$value": "{size.control.sm}"
+        },
+        "value-width": {
+          "$type": "dimension",
+          "$value": "{size.control.sm}"
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.8}"
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.md}"
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.icon.sm}"
+        }
+      },
+      "md": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.md}"
+        },
+        "action": {
+          "$type": "dimension",
+          "$value": "{size.control.md}"
+        },
+        "value-width": {
+          "$type": "dimension",
+          "$value": "{size.control.md}"
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.12}"
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.lg}"
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.icon.md}"
+        }
+      },
+      "lg": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.lg}"
+        },
+        "action": {
+          "$type": "dimension",
+          "$value": "{size.control.lg}"
+        },
+        "value-width": {
+          "$type": "dimension",
+          "$value": "{size.control.lg}"
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.16}"
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.lg}"
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.icon.md}"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.sm}"
+    },
+    "label-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.6}"
+    },
+    "helper-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.4}"
+    },
+    "label-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.label.md}"
+    },
+    "helper-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.body.sm}"
+    },
+    "helper-icon": {
+      "$type": "dimension",
+      "$value": "{size.icon.sm}"
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.body}"
+    },
+    "label-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}"
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.body}"
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.body}"
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.fast}"
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.default}"
+    }
+  }
+}

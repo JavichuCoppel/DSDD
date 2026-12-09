@@ -1,0 +1,241 @@
+{
+  "table-row": {
+    "$description": "Tokens de la TableRow: cada fila, en reposo, de banda o seleccionada, con sus celdas y su tamaño. Propuesta de /dsdd (19/11/2026).",
+    "default": {
+      "$description": "Fila sin seleccionar en una tabla sin bandas: con el cursor, el gris del fondo de página, que deja ver el sombreado azul de lo que lleva dentro.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.raised}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{surface.background.default}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{surface.background.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{surface.raised}"
+        },
+        "$description": "Fondo de la fila. La fila no se pulsa: el pulsado repite el cursor para que todas las variantes midan lo mismo."
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{text.body.default}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{text.body.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}"
+        },
+        "$description": "Color del dato de cada celda."
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.subtle}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{border.subtle}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{border.subtle}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{border.subtle}"
+        },
+        "$description": "Línea bajo la fila."
+      }
+    },
+    "striped": {
+      "$description": "Fila de banda (config.striped de la Table). Con bandas, ninguna fila cambia con el cursor.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.background.default}",
+          "$description": "Fondo de la banda: 1,28:1 contra el de las demás filas en los dos temas."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}"
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.subtle}"
+        }
+      }
+    },
+    "selected": {
+      "$description": "Fila seleccionada: fondo tenue, franja y casilla marcada. No cambia con el cursor.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.selected}",
+          "$description": "Fondo de la fila seleccionada."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}"
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.subtle}"
+        }
+      }
+    },
+    "indicator": {
+      "default": {
+        "$type": "color",
+        "$value": "{border.selected}",
+        "$description": "La franja de la fila seleccionada, en su borde de inicio: 4,68:1 (Coppel Light) y 5,55:1 (Coppel Dark) contra su fondo."
+      }
+    },
+    "indicator-width": {
+      "$type": "dimension",
+      "$value": "{border-width.3}"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.1}"
+    },
+    "description": {
+      "$description": "El dato secundario de una celda combinada, debajo del principal.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.secondary}"
+        }
+      }
+    },
+    "included": {
+      "$description": "El ✓ de una celda de sí o no: «Incluido». Lleva siempre su texto, oculto a la vista.",
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.states.success.deep}",
+          "$description": "Color del ✓: 3,43:1 o más sobre los fondos de la fila en Light y 9,94:1 en Dark."
+        }
+      }
+    },
+    "excluded": {
+      "$description": "El ✗ de una celda de sí o no: «No incluido». Neutro, no de error: no incluir algo no es un fallo.",
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.secondary}",
+          "$description": "Color del ✗."
+        }
+      }
+    },
+    "size": {
+      "$description": "Medidas por tamaño (el config.size de la Table). El relleno lateral es de la Table (table.size.*).",
+      "sm": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.md}",
+          "$description": "Alto mínimo de la fila: cabe un IconButton sm con aire arriba y abajo."
+        },
+        "padding-vertical": {
+          "$type": "dimension",
+          "$value": "{spacing.8}",
+          "$description": "Relleno arriba y abajo de cada celda."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.md}"
+        },
+        "secondary-font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.sm}"
+        },
+        "icon-size": {
+          "$type": "dimension",
+          "$value": "{size.icon.md}",
+          "$description": "Lado del ✓ o el ✗."
+        }
+      },
+      "md": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.lg}",
+          "$description": "Alto mínimo de la fila: cabe un IconButton md con aire arriba y abajo."
+        },
+        "padding-vertical": {
+          "$type": "dimension",
+          "$value": "{spacing.12}",
+          "$description": "Relleno arriba y abajo de cada celda."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.md}"
+        },
+        "secondary-font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.sm}"
+        },
+        "icon-size": {
+          "$type": "dimension",
+          "$value": "{size.icon.md}",
+          "$description": "Lado del ✓ o el ✗."
+        }
+      }
+    },
+    "description-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.2}",
+      "$description": "Entre el dato principal y el secundario de una celda combinada."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.none}",
+      "$description": "Sin redondeo: la fila ocupa el ancho de la tabla."
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.body}"
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.body}"
+    },
+    "emphasis-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}",
+      "$description": "Peso del dato principal de una celda combinada y del dato que más ayuda a decidir."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.body}"
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.fast}"
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.default}"
+    }
+  }
+}

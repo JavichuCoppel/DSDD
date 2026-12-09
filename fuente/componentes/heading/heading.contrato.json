@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "heading",
+  "name": "Heading",
+  "version": "0.2.1",
+  "category": "typography",
+  "description": "Pone el titular de una pantalla o de una sección con uno de los cinco estilos de titular.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "text",
+      "kind": "text",
+      "required": true,
+      "description": "El titular, con el estilo de config.level y el color de config.color. Si no cabe, pasa a la línea siguiente."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, cart-summary-title)."
+  },
+  "data": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": true,
+      "description": "El texto del titular.",
+      "part": "text"
+    }
+  ],
+  "bindings": [],
+  "config": [
+    {
+      "name": "level",
+      "type": "enum",
+      "values": [
+        "header-1",
+        "header-2",
+        "header-3",
+        "subheader-1",
+        "subheader-2"
+      ],
+      "default": "header-2",
+      "description": "Estilo del titular. En móvil, cada uno baja un paso (modo Móvil de la colección Tipografía).",
+      "tokens": [
+        "typography.header.1",
+        "typography.header.2",
+        "typography.header.3",
+        "typography.subheader.1",
+        "typography.subheader.2"
+      ],
+      "part": "text"
+    },
+    {
+      "name": "color",
+      "type": "enum",
+      "values": [
+        "default",
+        "inverse"
+      ],
+      "default": "default",
+      "description": "Rol de color del titular: default sobre fondo claro, inverse sobre fondo oscuro. Solo roles text.*.",
+      "tokens": [
+        "text.heading.default",
+        "text.heading.inverse"
+      ],
+      "part": "text"
+    },
+    {
+      "name": "align",
+      "type": "enum",
+      "values": [
+        "start",
+        "center",
+        "end"
+      ],
+      "default": "start",
+      "description": "Alineación del texto dentro de su ancho. start y end siguen la dirección de lectura.",
+      "part": "text"
+    }
+  ],
+  "state": [],
+  "interactions": {},
+  "accessibility": {
+    "role": "heading",
+    "keyboard": [],
+    "properties": []
+  },
+  "events": [],
+  "constraints": [],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Para el titular de una pantalla o de una sección.",
+      "inverse solo sobre un fondo oscuro."
+    ],
+    "never": [
+      "Para el titular de una portada o de una campaña: eso es Display.",
+      "Para texto corrido: eso es Text.",
+      "Con un enlace al lado dentro del mismo componente: el «Ver todo» de una selección va en la cabecera del Carousel o del ProductGroup."
+    ]
+  }
+}

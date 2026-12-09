@@ -1,0 +1,118 @@
+{
+  "variant-selector": {
+    "$description": "Tokens del VariantSelector, el grupo: leyenda, opción elegida, textos y separaciones. Las opciones se pintan con variant-selector-option.*. Propuesta de /dsdd (23/11/2026).",
+    "legend": {
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Leyenda."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}",
+          "$description": "Leyenda de un grupo deshabilitado."
+        }
+      }
+    },
+    "value": {
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Nombre de la opción elegida, junto a la leyenda."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}",
+          "$description": "Nombre de la elegida en un grupo deshabilitado."
+        }
+      }
+    },
+    "helper": {
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.secondary}",
+          "$description": "Texto de ayuda."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}",
+          "$description": "Texto de ayuda de un grupo deshabilitado."
+        }
+      }
+    },
+    "error": {
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.states.error.deep}",
+          "$description": "Texto de error."
+        }
+      }
+    },
+    "gap": {
+      "text": {
+        "$type": "dimension",
+        "$value": "{spacing.8}",
+        "$description": "Separación entre opciones de texto, en horizontal y en vertical: con el mínimo de 48 de cada opción, las áreas de dos vecinas no se pisan."
+      },
+      "swatch": {
+        "$type": "dimension",
+        "$value": "{spacing.4}",
+        "$description": "Separación entre las áreas de las muestras de color, en horizontal y en vertical."
+      }
+    },
+    "legend-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.8}",
+      "$description": "Separación entre la leyenda y las opciones."
+    },
+    "value-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.4}",
+      "$description": "Separación entre «Talla:» y el nombre de la elegida."
+    },
+    "text-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.4}",
+      "$description": "Separación entre las opciones y el texto de ayuda o de error."
+    },
+    "legend-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.body.md}",
+      "$description": "Tamaño de la leyenda y del nombre de la elegida."
+    },
+    "legend-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.body}",
+      "$description": "Peso de la leyenda."
+    },
+    "value-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}",
+      "$description": "Peso del nombre de la elegida: lo que cambia al elegir destaca sobre la pregunta."
+    },
+    "helper-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.body.sm}",
+      "$description": "Tamaño del texto de ayuda y del de error."
+    },
+    "helper-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.body}",
+      "$description": "Peso del texto de ayuda y del de error."
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.body}",
+      "$description": "Familia de la leyenda y de los textos."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.body}",
+      "$description": "Interlineado de la leyenda y de los textos."
+    }
+  }
+}

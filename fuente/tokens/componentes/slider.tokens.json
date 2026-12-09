@@ -1,0 +1,267 @@
+{
+  "$description": "Tokens del Slider. Todos apuntan a semánticos.",
+  "slider": {
+    "label": {
+      "$description": "Etiqueta: qué se elige.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Color de la etiqueta."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}",
+          "$description": "Color de la etiqueta con state.disabled."
+        }
+      }
+    },
+    "value": {
+      "$description": "Valor: lo elegido, escrito con config.format.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Color del valor."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}",
+          "$description": "Color del valor con state.disabled."
+        }
+      }
+    },
+    "limit": {
+      "$description": "Límites: config.min y config.max, debajo de los extremos de la pista.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.secondary}",
+          "$description": "Color de los límites."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}",
+          "$description": "Color de los límites con state.disabled."
+        }
+      }
+    },
+    "track": {
+      "$description": "Pista: la escala que queda fuera de lo elegido.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{indicator.track}",
+          "$description": "Color de la pista. Es decorativa: el final lo marcan los puntos de fin y el valor lo dice el texto."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{indicator.track}",
+          "$description": "Color de la pista con state.disabled: no cambia."
+        }
+      }
+    },
+    "fill": {
+      "$description": "Relleno: lo elegido.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{indicator.fill}",
+          "$description": "Color del relleno."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.bg.disabled}",
+          "$description": "Color del relleno con state.disabled."
+        }
+      }
+    },
+    "stop": {
+      "$description": "Puntos de fin: los extremos de la pista que no cubre el relleno.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{indicator.fill}",
+          "$description": "Color de los puntos de fin: el del relleno, para que el final de la escala se vea con 3:1."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.bg.disabled}",
+          "$description": "Color de los puntos de fin con state.disabled."
+        }
+      }
+    },
+    "mark": {
+      "$description": "Marcas de paso, con config.showMarks.",
+      "track": {
+        "default": {
+          "$type": "color",
+          "$value": "{indicator.fill}",
+          "$description": "Color de una marca sobre la pista."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.bg.disabled}",
+          "$description": "Color de una marca sobre la pista con state.disabled."
+        }
+      },
+      "fill": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.inverse}",
+          "$description": "Color de una marca sobre el relleno."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.body.inverse}",
+          "$description": "Color de una marca sobre el relleno con state.disabled."
+        }
+      }
+    },
+    "thumb": {
+      "$description": "Pulgar: el círculo que se arrastra, uno o dos.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.secondary.border.default}",
+          "$description": "Color del pulgar en reposo: el del relleno."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.secondary.border.hover}",
+          "$description": "Color del pulgar con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.secondary.border.active}",
+          "$description": "Color del pulgar mientras se pulsa o se arrastra."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.bg.disabled}",
+          "$description": "Color del pulgar con state.disabled."
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Anillo de foco de teclado alrededor del pulgar enfocado."
+      }
+    },
+    "focus-ring": {
+      "$description": "Anillo de foco de teclado del pulgar.",
+      "width": {
+        "$type": "dimension",
+        "$value": "{focus.width}",
+        "$description": "Grosor del anillo de foco."
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{focus.offset}",
+        "$description": "Separación entre el pulgar y su anillo de foco."
+      }
+    },
+    "size": {
+      "$description": "Tamaños: el grosor de la pista, el diámetro del pulgar y el texto. md en web; las apps usan lg.",
+      "md": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{spacing.4}",
+          "$description": "Grosor de la pista y del relleno, y diámetro de los puntos de fin."
+        },
+        "thumb": {
+          "$type": "dimension",
+          "$value": "{spacing.20}",
+          "$description": "Diámetro del pulgar."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.md}",
+          "$description": "Tamaño de la etiqueta y del valor."
+        }
+      },
+      "lg": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{spacing.6}",
+          "$description": "Grosor de la pista y del relleno, y diámetro de los puntos de fin."
+        },
+        "thumb": {
+          "$type": "dimension",
+          "$value": "{spacing.24}",
+          "$description": "Diámetro del pulgar."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.lg}",
+          "$description": "Tamaño de la etiqueta y del valor."
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.full}",
+      "$description": "Esquinas de la pista, del relleno, de las marcas, de los puntos de fin y del pulgar: redondas."
+    },
+    "track-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.4}",
+      "$description": "Hueco entre cada pulgar y la pista: el pulgar y el relleno solo tocan la superficie."
+    },
+    "mark-size": {
+      "$type": "dimension",
+      "$value": "{spacing.2}",
+      "$description": "Diámetro de una marca de paso."
+    },
+    "label-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.8}",
+      "$description": "Separación entre la línea de la etiqueta y el valor, y la pista."
+    },
+    "value-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.8}",
+      "$description": "Separación entre la etiqueta y el valor, en la misma línea."
+    },
+    "limit-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.4}",
+      "$description": "Separación entre la pista y los límites."
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.body}",
+      "$description": "Familia de la etiqueta, el valor y los límites."
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}",
+      "$description": "Peso de la etiqueta y del valor. En Sharp Sans, el 400 pinta muy poca tinta para un texto de 14 a 16 px."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.label}",
+      "$description": "Interlineado de la etiqueta, el valor y los límites."
+    },
+    "limit-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.body.sm}",
+      "$description": "Tamaño de los límites."
+    },
+    "limit-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.body}",
+      "$description": "Peso de los límites: secundarios a la etiqueta y al valor."
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.fast}",
+      "$description": "Lo que tarda el pulgar en cambiar de color, y en llegar a su sitio al tocar en la pista o con las teclas. Con «reducir movimiento», sin transición."
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.default}",
+      "$description": "Curva de esa transición."
+    }
+  }
+}

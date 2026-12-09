@@ -1,0 +1,133 @@
+{
+  "price": {
+    "$description": "Tokens del Price. Regla: componente → semántico → primitivo. Propuesta de /dsdd (15/11/2026), desde el Price de Web y el .Price de las tarjetas de Android e iOS de producción. Sin fondo ni borde: es una línea de texto.",
+    "regular": {
+      "$description": "Precio normal.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "El precio."
+        }
+      }
+    },
+    "sale": {
+      "$description": "Oferta: el precio rebajado.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.promotion.deep}",
+          "$description": "El precio de oferta, en el rojo de la promoción: 4,5:1 sobre las tres superficies en los dos temas."
+        }
+      }
+    },
+    "range": {
+      "$description": "Rango: desde un precio hasta otro.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Los dos precios y el guion."
+        }
+      }
+    },
+    "pending": {
+      "$description": "Pendiente: el producto aún no tiene precio.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.secondary}",
+          "$description": "«Precio por confirmar», en el color secundario, para que no parezca una cifra."
+        }
+      }
+    },
+    "previous": {
+      "$description": "El precio de antes, en una oferta.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.secondary}",
+          "$description": "El precio de antes, tachado."
+        }
+      }
+    },
+    "discount": {
+      "$description": "El porcentaje de descuento, en una oferta.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.promotion.deep}",
+          "$description": "El porcentaje, del color del precio de oferta."
+        }
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{font-weight.label}",
+        "$description": "Peso del porcentaje: 600, sobre el estilo del precio de antes."
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{spacing.8}",
+      "$description": "Separación entre el precio, el precio de antes y el porcentaje."
+    },
+    "range-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.4}",
+      "$description": "Separación a cada lado del guion del rango."
+    },
+    "size": {
+      "sm": {
+        "typography": {
+          "$type": "typography",
+          "$value": "{typography.subheader.2}",
+          "$description": "El precio en una lista densa o en el carrito."
+        },
+        "previous-typography": {
+          "$type": "typography",
+          "$value": "{typography.body.sm}",
+          "$description": "El precio de antes y el porcentaje."
+        },
+        "pending-typography": {
+          "$type": "typography",
+          "$value": "{typography.body.md}",
+          "$description": "«Precio por confirmar»."
+        }
+      },
+      "md": {
+        "typography": {
+          "$type": "typography",
+          "$value": "{typography.subheader.1}",
+          "$description": "El precio en la tarjeta de producto. Por defecto."
+        },
+        "previous-typography": {
+          "$type": "typography",
+          "$value": "{typography.body.md}",
+          "$description": "El precio de antes y el porcentaje."
+        },
+        "pending-typography": {
+          "$type": "typography",
+          "$value": "{typography.body.lg}",
+          "$description": "«Precio por confirmar»."
+        }
+      },
+      "lg": {
+        "typography": {
+          "$type": "typography",
+          "$value": "{typography.header.3}",
+          "$description": "El precio en la ficha de producto."
+        },
+        "previous-typography": {
+          "$type": "typography",
+          "$value": "{typography.body.lg}",
+          "$description": "El precio de antes y el porcentaje."
+        },
+        "pending-typography": {
+          "$type": "typography",
+          "$value": "{typography.body.lg}",
+          "$description": "«Precio por confirmar»."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "avatar": {
+    "$description": "Tokens del Avatar: el círculo con la foto, las iniciales o el icono, y el punto de disponibilidad. Regla: componente → semántico → primitivo. Propuesta de /dsdd (14/11/2026), desde el Avatar de Web, Android e iOS de producción.",
+    "bg": {
+      "$description": "Fondo del círculo, el que se ve sin foto o mientras carga.",
+      "default": {
+        "$type": "color",
+        "$value": "{surface.background.primary}",
+        "$description": "Fondo neutro: el mismo para todas las personas. Sin color por persona."
+      }
+    },
+    "text": {
+      "$description": "Iniciales.",
+      "default": {
+        "$type": "color",
+        "$value": "{text.body.default}",
+        "$description": "Color de las iniciales: 4,5:1 sobre avatar.bg.default en los dos temas."
+      }
+    },
+    "icon": {
+      "$description": "Icono user-profile, sin foto y sin nombre.",
+      "default": {
+        "$type": "color",
+        "$value": "{icon.default}",
+        "$description": "Color del icono: 3:1 sobre avatar.bg.default en los dos temas."
+      }
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.label}",
+      "$description": "Familia de las iniciales."
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}",
+      "$description": "Peso de las iniciales: 600, para que dos letras pequeñas se lean."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.label}",
+      "$description": "Interlineado de las iniciales: una sola línea."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.full}",
+      "$description": "El Avatar es un círculo."
+    },
+    "status": {
+      "$description": "El punto de disponibilidad (state.status).",
+      "available": {
+        "bg": {
+          "$type": "color",
+          "$value": "{icon.states.success.strong}",
+          "$description": "Disponible: 3:1 sobre el aro en los dos temas."
+        }
+      },
+      "unavailable": {
+        "bg": {
+          "$type": "color",
+          "$value": "{icon.states.error.strong}",
+          "$description": "No disponible: 3:1 sobre el aro en los dos temas."
+        }
+      },
+      "inactive": {
+        "bg": {
+          "$type": "color",
+          "$value": "{surface.raised}",
+          "$description": "Sin actividad: el punto va vacío, para que no dependa solo del color."
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{field.border.strong}",
+          "$description": "Contorno del punto vacío: 3:1 sobre su relleno y sobre el aro."
+        }
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "{surface.raised}",
+        "$description": "Aro que separa el punto del círculo y de la foto: el color de la superficie de una tarjeta o una lista."
+      },
+      "ring-width": {
+        "$type": "dimension",
+        "$value": "{border-width.2}",
+        "$description": "Grosor del aro."
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{border-width.2}",
+        "$description": "Grosor del contorno del punto vacío."
+      }
+    },
+    "size": {
+      "$description": "Medidas por tamaño (config.size).",
+      "sm": {
+        "box": {
+          "$type": "dimension",
+          "$value": "{size.control.sm}",
+          "$description": "Lado del círculo en una línea de texto o en un comentario."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.label.sm}",
+          "$description": "Tamaño de las iniciales."
+        },
+        "icon-size": {
+          "$type": "dimension",
+          "$value": "{size.icon.sm}",
+          "$description": "Lado del icono."
+        },
+        "status-size": {
+          "$type": "dimension",
+          "$value": "{spacing.8}",
+          "$description": "Lado del punto de disponibilidad, sin el aro."
+        }
+      },
+      "md": {
+        "box": {
+          "$type": "dimension",
+          "$value": "{size.control.md}",
+          "$description": "Lado del círculo en una fila de lista. Por defecto."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.label.md}",
+          "$description": "Tamaño de las iniciales."
+        },
+        "icon-size": {
+          "$type": "dimension",
+          "$value": "{size.icon.md}",
+          "$description": "Lado del icono."
+        },
+        "status-size": {
+          "$type": "dimension",
+          "$value": "{spacing.10}",
+          "$description": "Lado del punto de disponibilidad, sin el aro."
+        }
+      },
+      "lg": {
+        "box": {
+          "$type": "dimension",
+          "$value": "{size.control.lg}",
+          "$description": "Lado del círculo en la cabecera de una cuenta."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.lg}",
+          "$description": "Tamaño de las iniciales."
+        },
+        "icon-size": {
+          "$type": "dimension",
+          "$value": "{size.icon.lg}",
+          "$description": "Lado del icono."
+        },
+        "status-size": {
+          "$type": "dimension",
+          "$value": "{spacing.12}",
+          "$description": "Lado del punto de disponibilidad, sin el aro."
+        }
+      }
+    }
+  }
+}

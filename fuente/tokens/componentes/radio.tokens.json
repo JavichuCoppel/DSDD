@@ -1,0 +1,394 @@
+{
+  "radio": {
+    "$description": "Tokens del componente Radio, la opción de un RadioGroup: ajuste fino. Regla: componente → semántico → primitivo. Propuesta de /dsdd (13/11/2026), desde el RadioButton v2.0.0 de producción y con el criterio del Checkbox: el control y el punto son formas del componente, no iconos.",
+    "unchecked": {
+      "$description": "Opción sin elegir.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.bg.disabled}"
+        },
+        "$description": "Relleno del control."
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.border.strong}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{field.border.hover}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{border.contrast}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.border.disabled}"
+        },
+        "$description": "Contorno del control: el de la casilla del Checkbox, 3:1 sobre las tres superficies en los dos temas."
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Anillo de foco de teclado."
+      }
+    },
+    "checked": {
+      "$description": "La opción elegida: contorno y punto del mismo color, sobre el relleno de campo, como en producción.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.bg.disabled}"
+        },
+        "$description": "Relleno del control."
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.selected}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{border.states.hover}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{border.states.active}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.bg.disabled}"
+        },
+        "$description": "Contorno del control: el relleno de la casilla marcada del Checkbox."
+      },
+      "dot": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.selected}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{border.states.hover}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{border.states.active}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.bg.disabled}"
+        },
+        "$description": "El punto: del color del contorno."
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}"
+      }
+    },
+    "unchecked-invalid": {
+      "$description": "Opción sin elegir de un grupo con error.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.bg.disabled}"
+        },
+        "$description": "Relleno del control."
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.states.error.deep}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{border.states.error.deep}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{border.states.error.deep}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.border.disabled}"
+        },
+        "$description": "Contorno de error: el tono deep, como en el Checkbox."
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}"
+      }
+    },
+    "checked-invalid": {
+      "$description": "La opción elegida de un grupo con error.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.bg.disabled}"
+        },
+        "$description": "Relleno del control."
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.states.error.deep}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{border.states.error.deep}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{border.states.error.deep}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.bg.disabled}"
+        },
+        "$description": "Contorno de error."
+      },
+      "dot": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.states.error.deep}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{border.states.error.deep}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{border.states.error.deep}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.bg.disabled}"
+        },
+        "$description": "El punto de error."
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}"
+      }
+    },
+    "label": {
+      "$description": "Etiqueta (data.label).",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}"
+        }
+      }
+    },
+    "helper": {
+      "$description": "Texto de ayuda (data.helperText).",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.secondary}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}"
+        }
+      }
+    },
+    "halo": {
+      "$description": "Sombreado redondo detrás del control con el cursor encima y al pulsar, como en el Checkbox. Sustituye al fondo de fila de producción.",
+      "bg": {
+        "hover": {
+          "$type": "color",
+          "$value": "{surface.states.hover-subtle}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{surface.states.active-subtle}"
+        }
+      }
+    },
+    "size": {
+      "$description": "Medidas por config.size del RadioGroup: las del Checkbox. El punto mide la mitad del control.",
+      "sm": {
+        "box": {
+          "$type": "dimension",
+          "$value": "{spacing.12}",
+          "$description": "Diámetro del control."
+        },
+        "dot": {
+          "$type": "dimension",
+          "$value": "{spacing.6}",
+          "$description": "Diámetro del punto: la mitad del control."
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.6}",
+          "$description": "Separación entre el control y la etiqueta. El texto de ayuda se sangra box + gap."
+        },
+        "halo": {
+          "$type": "dimension",
+          "$value": "{spacing.20}",
+          "$description": "Diámetro del halo: sobresale del control menos que la separación hasta la etiqueta, para no pisarla (13/11/2026)."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.md}",
+          "$description": "Etiqueta."
+        }
+      },
+      "md": {
+        "box": {
+          "$type": "dimension",
+          "$value": "{spacing.16}"
+        },
+        "dot": {
+          "$type": "dimension",
+          "$value": "{spacing.8}"
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.8}"
+        },
+        "halo": {
+          "$type": "dimension",
+          "$value": "{spacing.24}"
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.lg}"
+        }
+      },
+      "lg": {
+        "box": {
+          "$type": "dimension",
+          "$value": "{spacing.20}"
+        },
+        "dot": {
+          "$type": "dimension",
+          "$value": "{spacing.10}"
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.8}"
+        },
+        "halo": {
+          "$type": "dimension",
+          "$value": "{spacing.32}"
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.lg}"
+        }
+      }
+    },
+    "helper-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.body.sm}",
+      "$description": "Texto de ayuda."
+    },
+    "text-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.2}",
+      "$description": "Separación entre la etiqueta y el texto de ayuda."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.full}",
+      "$description": "El control es un círculo."
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.2}",
+      "$description": "Grosor del contorno del control."
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.body}"
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}",
+      "$description": "Peso de la etiqueta. En Book (font-weight.body) pintaba el 65 % de la tinta del original de producción; en SmBd, el 116 % (13/11/2026)."
+    },
+    "helper-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.body}",
+      "$description": "Peso del texto de ayuda."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.body}"
+    },
+    "focus-ring": {
+      "$description": "Anillo de foco de teclado alrededor del control.",
+      "width": {
+        "$type": "dimension",
+        "$value": "{focus.width}"
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{focus.offset}"
+      }
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.fast}"
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.default}"
+    }
+  }
+}

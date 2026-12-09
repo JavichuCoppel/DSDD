@@ -1,0 +1,54 @@
+// Pinta un .md de la fuente (guía, documento de plataforma o página de Fundamentos) tal cual está en ../fuente, sin copiarlo.
+// - El frontmatter YAML se quita del cuerpo; `sinTitulo` quita el «# Título» del principio cuando la página ya lo pone.
+// - `bloques`: { lenguaje: (contenido) => nodo } pinta los bloques propios de la fuente (```tokens…). `pintarEjemplo(linea)`
+//   pinta cada línea de un ```ejemplo con el componente de referencia, como el site; sin él, el ejemplo se lista.
+// - Los enlaces a rutas del site (#/…) llevan a su página de Storybook; si aún no existe, quedan como texto (no un 404).
+import React from 'react'
+import { Markdown } from '@storybook/addon-docs/blocks'
+import { useTema, fondo } from '../referencia/tokens.js'
+import { enlaceStorybook } from './rutas.js'
+import modelo from '../../generado/modelo.json'
+
+export function separarFrontmatter(texto) {
+  const m = texto.match(/^---\n([\s\S]*?)\n---\n?/)
+  return m ? { frontmatter: m[1], cuerpo: texto.slice(m[0].length) } : { frontmatter: '', cuerpo: texto }
+}
+
+// sb-unstyled: sin él, los estilos de la página de docs pisan la letra y el tamaño del componente.
+export function Lienzo({ children }) {
+  const tema = useTema()
+  return (
+    <div className="dsdd-lienzo sb-unstyled" role="group" aria-label="Ejemplo" style={{ background: fondo(tema) }}>
+      {children}
+    </div>
+  )
+}
+
+function hacerBloque(bloques, pintarEjemplo) {
+  return function Bloque({ children, ...resto }) {
+    const hijo = React.Children.only(children)
+    const clase = (hijo && hijo.props && hijo.props.className) || ''
+    const lang = (/lang-([\w-]+)/.exec(clase) || [])[1]
+    const contenido = String((hijo && hijo.props && hijo.props.children) || '')
+    if (lang && bloques[lang]) return bloques[lang](contenido)
+    if (lang === 'ejemplo') {
+      const lineas = contenido.trim().split('\n').filter(Boolean)
+      if (pintarEjemplo) return <Lienzo>{lineas.map((l, i) => <React.Fragment key={i}>{pintarEjemplo(l)}</React.Fragment>)}</Lienzo>
+      return <div className="dsdd-ejemplo" role="group" aria-label="Ejemplo"><ul>{lineas.map((l, i) => <li key={i}><code>{l}</code></li>)}</ul></div>
+    }
+    return <pre {...resto}>{children}</pre>
+  }
+}
+
+function Enlace({ href, children, ...resto }) {
+  const destino = enlaceStorybook(href, modelo.paginas)
+  if (destino === undefined) return <a href={href} {...resto}>{children}</a>
+  if (destino === null) return <span className="dsdd-sin-enlace" title="Esta página aún no está en Storybook">{children}</span>
+  return <a href={destino} target="_top" {...resto}>{children}</a>
+}
+
+export function Documento({ texto, bloques = {}, pintarEjemplo, sinTitulo = false }) {
+  let { cuerpo } = separarFrontmatter(texto || '')
+  if (sinTitulo) cuerpo = cuerpo.replace(/^\s*# [^\n]*\n/, '')
+  return <Markdown options={{ overrides: { pre: { component: hacerBloque(bloques, pintarEjemplo) }, a: { component: Enlace } } }}>{cuerpo}</Markdown>
+}

@@ -1,0 +1,281 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.5.0",
+  "id": "variant-selector-option",
+  "name": "VariantSelectorOption",
+  "version": "0.1.0",
+  "category": "inputs",
+  "description": "Una opción de un VariantSelector: el nombre de una variante del producto en una caja, o su color en una muestra, con su precio si cambia con ella. Nunca se usa suelta: vive dentro de un VariantSelector, que es quien guarda la opción elegida.",
+  "partOf": "variant-selector",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "interactive": true,
+      "description": "La opción entera. Con config.type text, una caja con fondo, borde y el radio variant-selector-option.radius; con swatch, un área cuadrada con la muestra en el centro y, si está elegida, su anillo. Se pulsa en cualquier punto."
+    },
+    {
+      "name": "color-swatch",
+      "kind": "indicator",
+      "presentWhen": "data.swatch",
+      "description": "Solo con config.type swatch y data.swatch: el círculo con el color de la variante, que trae el catálogo, con un contorno para que el blanco se vea sobre el blanco. No se anuncia: el nombre lo dice data.label. Ocupa el mismo sitio que la muestra con imagen: una opción lleva una de las dos."
+    },
+    {
+      "name": "image-swatch",
+      "kind": "indicator",
+      "presentWhen": "data.swatchImage",
+      "description": "Solo con config.type swatch y data.swatchImage: el mismo círculo, con la imagen de un estampado o un acabado (madera, mármol) recortada para llenarlo y con el contorno de la muestra de color. Es una pieza de la opción, no un Image. No se anuncia: el nombre lo dice data.label. Mientras la imagen carga, o si no llega, el círculo se queda con su relleno de espera."
+    },
+    {
+      "name": "label",
+      "kind": "text",
+      "required": true,
+      "description": "El nombre de la variante («M», «128 GB», «Azul marino», «Nogal»). Con config.type text se ve dentro de la caja; con swatch no se ve y es el nombre accesible de la muestra y lo que escribe la leyenda del grupo al elegirla."
+    },
+    {
+      "name": "price",
+      "kind": "text",
+      "presentWhen": "data.price",
+      "description": "Solo con config.type text: es un Price sm debajo del nombre, regular, o sale con data.previousPrice. No lleva tokens propios. En una opción agotada no se enseña: en su lugar va sold-out-text."
+    },
+    {
+      "name": "sold-out-text",
+      "kind": "text",
+      "presentWhen": "state.soldOut",
+      "description": "«Agotada», debajo del nombre y en el lugar del precio, solo en una opción de texto que lleva precio. Así la opción agotada no cambia de alto."
+    },
+    {
+      "name": "sold-out-line",
+      "kind": "indicator",
+      "presentWhen": "state.soldOut",
+      "description": "El tachado de una opción agotada: una línea de esquina a esquina sobre toda la caja, o sobre la muestra de color o de imagen, con un borde del color de la superficie para que se vea también sobre un color o una imagen oscuros. No es el tachado del precio de antes del Price, que va en horizontal y solo sobre una cifra."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la opción para los tests (por ejemplo, product-size-m)."
+  },
+  "data": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "El valor que identifica la variante dentro de su grupo (el SKU o «m»). No se pinta: es lo que recibe onValueChange del VariantSelector y lo que guarda su bindings.value."
+    },
+    {
+      "name": "swatch",
+      "type": "string",
+      "part": "color-swatch",
+      "description": "Solo con config.type swatch: el color de la variante en hexadecimal («#1F2A44»), como data.swatch del Tag. Es un dato del catálogo, no un token."
+    },
+    {
+      "name": "swatchImage",
+      "type": "string",
+      "part": "image-swatch",
+      "description": "Solo con config.type swatch: la dirección de la imagen de un estampado o un acabado que no es un color liso («Nogal», «Mármol blanco»), como data.swatchImage del Tag y data.src del Image. Es un dato del catálogo. Va en lugar de data.swatch, no con él."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "part": "label",
+      "description": "El nombre de la variante, como lo dice el catálogo y sin punto final («M», «Extra grande», «128 GB», «Azul marino», «Nogal»).",
+      "maxWords": 3
+    },
+    {
+      "name": "price",
+      "type": "number",
+      "part": "price",
+      "description": "Solo con config.type text y si el precio cambia con la variante: el precio de esta variante, en pesos enteros. Es el data.value de su Price. Si una opción del grupo lo lleva, lo llevan todas."
+    },
+    {
+      "name": "previousPrice",
+      "type": "number",
+      "part": "price",
+      "description": "Solo si esta variante está en oferta: el precio de antes, en pesos enteros y mayor que data.price. Es el data.previousValue de su Price, que pasa a sale."
+    }
+  ],
+  "bindings": [],
+  "config": [
+    {
+      "name": "type",
+      "type": "enum",
+      "values": [
+        "text",
+        "swatch"
+      ],
+      "default": "text",
+      "part": "container",
+      "tokens": [
+        "variant-selector-option.unselected.*",
+        "variant-selector-option.swatch-unselected.*"
+      ],
+      "description": "Caja con el nombre (text) o muestra de color o de imagen (swatch). Lo fija el VariantSelector con su config.type: todas las opciones de un grupo tienen la misma forma."
+    }
+  ],
+  "state": [
+    {
+      "name": "selected",
+      "type": "boolean",
+      "default": false,
+      "part": "container",
+      "tokens": [
+        "variant-selector-option.selected.*",
+        "variant-selector-option.swatch-selected.*"
+      ],
+      "description": "Si es la opción elegida: su data.value es el bindings.value del VariantSelector. Lo pone el grupo. Se ve con el borde más grueso en border.selected y el fondo surface.selected en una caja, y con un anillo separado en una muestra; y su nombre sale junto a la leyenda."
+    },
+    {
+      "name": "soldOut",
+      "type": "boolean",
+      "default": false,
+      "part": "container",
+      "tokens": [
+        "variant-selector-option.sold-out.*"
+      ],
+      "description": "La variante está agotada o no existe en la combinación elegida en otro grupo (una talla que no se fabrica en ese color): se queda en su sitio, tachada y apagada, y no se elige ni recibe el foco del teclado. La lista no cambia al elegir en otro grupo: solo cambia qué opciones van tachadas. Con precio, «Agotada» ocupa su lugar. Se anuncia como «agotada».",
+      "overrides": [
+        "interactions",
+        "state.selected",
+        "state.invalid"
+      ]
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "part": "container",
+      "description": "El borde, o el anillo de la muestra, pasan a los tokens de error. Lo pone el VariantSelector con su state.invalid: el texto de error es del grupo."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "La opción no se puede elegir por un motivo que no es estar agotada, como cuando todo el grupo está deshabilitado. El foco la salta. Debe explicarse por qué en la pantalla.",
+      "overrides": [
+        "interactions",
+        "state.invalid"
+      ]
+    }
+  ],
+  "interactions": {
+    "container": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "radio",
+    "keyboard": [
+      "select"
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Nombre accesible cuando tiene que ser distinto de data.label. Nunca un código de color: el nombre del color."
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "description": "Pista adicional que no está en la pantalla. El precio y «agotada» ya se anuncian."
+      }
+    ]
+  },
+  "events": [],
+  "constraints": [
+    {
+      "when": {
+        "config.type": "swatch"
+      },
+      "require": {
+        "anyOf": [
+          "data.swatch",
+          "data.swatchImage"
+        ]
+      },
+      "severity": "error",
+      "message": "Una muestra necesita su color (data.swatch) o su imagen (data.swatchImage)."
+    },
+    {
+      "when": {
+        "data.swatch": true
+      },
+      "require": {
+        "absent": "data.swatchImage"
+      },
+      "severity": "warning",
+      "message": "Una muestra es de color o de imagen: con las dos, se pinta la de color y data.swatchImage se ignora."
+    },
+    {
+      "when": {
+        "config.type": "text"
+      },
+      "require": {
+        "absent": "data.swatch"
+      },
+      "severity": "warning",
+      "message": "Una opción de texto no pinta muestra: data.swatch se ignora. El color se elige con config.type swatch."
+    },
+    {
+      "when": {
+        "config.type": "text"
+      },
+      "require": {
+        "absent": "data.swatchImage"
+      },
+      "severity": "warning",
+      "message": "Una opción de texto no pinta muestra: data.swatchImage se ignora. Un estampado o un acabado que se reconoce por cómo se ve se elige con config.type swatch."
+    },
+    {
+      "when": {
+        "config.type": "swatch"
+      },
+      "require": {
+        "absent": "data.price"
+      },
+      "severity": "warning",
+      "message": "Una muestra no lleva precio: si el precio cambia con el color o el acabado, el Price de la ficha pasa a range hasta que se elige."
+    },
+    {
+      "when": {
+        "data.previousPrice": true
+      },
+      "require": {
+        "present": "data.price"
+      },
+      "severity": "error",
+      "message": "Una oferta necesita su precio actual: data.price."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Dentro de un VariantSelector, siempre: el grupo guarda la opción elegida y avisa del cambio.",
+      "El nombre de la variante como lo dice el catálogo, sin punto final.",
+      "Toda la opción se pulsa, no solo su texto o su muestra.",
+      "Con precio en una opción, con precio en todas las del grupo.",
+      "Una muestra, de color o de imagen, siempre con su nombre en data.label.",
+      "data.swatchImage para un estampado o un acabado que no es un color liso, como la madera o el mármol."
+    ],
+    "never": [
+      "Una opción suelta, fuera de un VariantSelector.",
+      "Botones, enlaces o controles dentro de la opción.",
+      "Su propio texto de error: el error es del grupo.",
+      "El nombre en otro peso al elegirla: la elegida se distingue por el borde, el fondo y la leyenda, y el texto no se mueve.",
+      "Una variante agotada que se elige, o escondida: va tachada y en su sitio.",
+      "Un código o un nombre de catálogo interno como nombre accesible de un color («Azul 0042»): el nombre que entiende la persona.",
+      "data.swatchImage para decir algo que el nombre no dice: la imagen no se anuncia."
+    ]
+  }
+}

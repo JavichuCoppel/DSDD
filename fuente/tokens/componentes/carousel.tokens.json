@@ -1,0 +1,108 @@
+{
+  "carousel": {
+    "$description": "Tokens del Carousel: el título, el indicador de página y la separación entre sus piezas. Las flechas llevan los del IconButton elevated, la pausa los del IconButton tertiary-neutral y «Ver todo» los del Link (regla 31): aquí no se repiten. Las diapositivas son contenido y llevan los suyos. Regla: componente → semántico → primitivo. Propuesta de /dsdd (28/11/2026, CDS-T60).",
+    "title": {
+      "$description": "El título de la selección, fuera de las diapositivas.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.heading.default}",
+          "$description": "Color del título."
+        }
+      },
+      "typography": {
+        "$type": "typography",
+        "$value": "{typography.subheader.1}",
+        "$description": "Estilo del título: subheader 1, el del Drawer, el Modal y el BottomSheet."
+      }
+    },
+    "page-indicator": {
+      "$description": "Los puntos de single, debajo de las diapositivas. No se pulsan: solo tienen su reposo.",
+      "selected": {
+        "$description": "El punto de la página que se ve: una píldora más ancha del color de acción.",
+        "bg": {
+          "default": {
+            "$type": "color",
+            "$value": "{action.secondary.border.default}",
+            "$description": "Relleno de la página actual: el azul de acción que da 3:1 o más contra las tres superficies en los dos temas (WCAG 1.4.11). action.primary.bg.default daría 2,82:1 en Coppel Dark."
+          }
+        }
+      },
+      "unselected": {
+        "$description": "Los puntos de las demás páginas.",
+        "bg": {
+          "default": {
+            "$type": "color",
+            "$value": "{field.border.strong}",
+            "$description": "Relleno de las demás páginas: el gris del contorno de lo que solo se reconoce por su forma, el de la casilla sin marcar del Checkbox, 3:1 o más contra las tres superficies en los dos temas. border.default da 2,03:1 en Coppel Light sobre surface.background.primary."
+          }
+        }
+      },
+      "dot-size": {
+        "$type": "dimension",
+        "$value": "{spacing.8}",
+        "$description": "Alto de todos los puntos y ancho de los que no son la página actual."
+      },
+      "selected-width": {
+        "$type": "dimension",
+        "$value": "{spacing.24}",
+        "$description": "Ancho de la píldora de la página actual: la distingue por la forma, no solo por el color (WCAG 1.4.1)."
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{spacing.8}",
+        "$description": "Entre dos puntos."
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{rounded.full}",
+        "$description": "Radio de los puntos y de la píldora."
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{spacing.16}",
+      "$description": "Entre dos diapositivas."
+    },
+    "header-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.16}",
+      "$description": "Entre la fila del título y las diapositivas."
+    },
+    "title-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.16}",
+      "$description": "Entre el título y «Ver todo», en la misma fila."
+    },
+    "indicator-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.12}",
+      "$description": "Entre las diapositivas y la fila del indicador."
+    },
+    "arrow-inset": {
+      "$type": "dimension",
+      "$value": "{spacing.8}",
+      "$description": "Del borde de las diapositivas a cada flecha, que va encima de ellas y centrada en alto."
+    },
+    "peek": {
+      "$type": "dimension",
+      "$value": "{spacing.32}",
+      "$description": "Lo que asoma la siguiente diapositiva por debajo del punto de corte md, para que se vea que hay más. La primera no se corta."
+    },
+    "screen-margin": {
+      "$type": "dimension",
+      "$value": "{spacing.12}",
+      "$description": "En las apps, el margen de la rejilla a cada lado: el título, «Ver todo», la primera diapositiva, la pausa y el final del desplazamiento quedan a esta distancia del borde de la pantalla, y las diapositivas lo atraviesan al desplazarse. En web el carrusel vive dentro del contenedor de la página y no lo usa. Vale lo que el margen de la rejilla en teléfono (grid.base.margin), por el semántico de espaciado, como el margen del Modal."
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.slow}",
+      "$description": "Lo que tardan las diapositivas en desplazarse de una página a otra, y la píldora del indicador en cambiar de sitio. Con movimiento reducido, nada."
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.default}",
+      "$description": "Curva del desplazamiento."
+    }
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "toast",
+  "name": "Toast",
+  "version": "0.5.1",
+  "category": "feedback",
+  "description": "Confirma el resultado de una acción con un mensaje breve que flota sobre la pantalla, sin interrumpir ni mover el foco.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "La superficie elevada, con sombra y el borde del tipo. Flota sobre el contenido, en la región de avisos de la pantalla."
+    },
+    {
+      "name": "status-icon",
+      "kind": "icon",
+      "presentWhen": "config.showIcon",
+      "description": "El icono del tipo de mensaje. Sale de la variante, no se elige."
+    },
+    {
+      "name": "title",
+      "kind": "text",
+      "presentWhen": "data.title",
+      "description": "El título, encima del mensaje. Es texto, no un encabezado de la página."
+    },
+    {
+      "name": "message",
+      "kind": "text",
+      "required": true,
+      "description": "El texto del mensaje, en una o dos líneas."
+    },
+    {
+      "name": "action",
+      "kind": "control",
+      "interactive": true,
+      "presentWhen": "data.actionLabel",
+      "description": "Es un Button secondary sm con una acción rápida, como «Deshacer» o «Ver carrito». Al pulsarlo, el toast se cierra."
+    },
+    {
+      "name": "close",
+      "kind": "control",
+      "interactive": true,
+      "presentWhen": "config.dismissible",
+      "description": "Es un IconButton tertiary-neutral sm con el icono close, a la derecha: cierra el toast."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, cart-item-removed-toast)."
+  },
+  "data": [
+    {
+      "name": "title",
+      "type": "string",
+      "description": "Título del toast, encima del mensaje. Sin él, el toast empieza por el mensaje.",
+      "part": "title",
+      "maxWords": 4
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "required": true,
+      "description": "Texto del mensaje: qué ha pasado.",
+      "part": "message",
+      "maxWords": 12
+    },
+    {
+      "name": "actionLabel",
+      "type": "string",
+      "description": "Texto de la acción. Sin él, la acción no se pinta.",
+      "part": "action"
+    }
+  ],
+  "bindings": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": true,
+      "changeEvent": "onClose",
+      "part": "close",
+      "description": "Si el toast está en pantalla. Pasa a false al pulsar cerrar, al pulsar la acción o, si no es persistente, al acabar su tiempo, y se emite onClose. Su valor lo guarda quien usa el componente."
+    }
+  ],
+  "config": [
+    {
+      "name": "variant",
+      "type": "enum",
+      "values": [
+        "info",
+        "success",
+        "error",
+        "warning"
+      ],
+      "default": "info",
+      "description": "Tipo de mensaje. Fija el icono y el color del borde.",
+      "tokens": [
+        "toast.info.*",
+        "toast.success.*",
+        "toast.error.*",
+        "toast.warning.*"
+      ],
+      "tokenGroups": {
+        "info": "toast.info",
+        "success": "toast.success",
+        "error": "toast.error",
+        "warning": "toast.warning"
+      },
+      "part": "container"
+    },
+    {
+      "name": "persistent",
+      "type": "boolean",
+      "default": false,
+      "description": "Si es true, no se cierra solo: se queda hasta que la persona lo cierra o pulsa la acción. Con false se cierra al acabar su tiempo, que se detiene con el cursor encima o con el foco dentro."
+    },
+    {
+      "name": "showIcon",
+      "type": "boolean",
+      "default": true,
+      "description": "Pinta el icono del tipo de mensaje.",
+      "part": "status-icon"
+    },
+    {
+      "name": "dismissible",
+      "type": "boolean",
+      "default": true,
+      "description": "Pinta el botón de cerrar.",
+      "part": "close"
+    }
+  ],
+  "state": [],
+  "interactions": {
+    "action": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ],
+    "close": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "status",
+    "keyboard": [
+      "activate",
+      "dismiss"
+    ],
+    "properties": [
+      {
+        "name": "closeLabel",
+        "type": "string",
+        "default": "Cerrar",
+        "description": "Nombre accesible del botón de cerrar, que solo lleva icono.",
+        "part": "close"
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onClose",
+      "type": "event",
+      "description": "Se emite al cerrarse el toast, sea con cerrar, con la acción o al acabar su tiempo. Es el aviso de cambio de bindings.open.",
+      "payload": "none"
+    },
+    {
+      "name": "onActionPress",
+      "type": "event",
+      "description": "Se emite al pulsar la acción, antes de cerrarse.",
+      "payload": "none"
+    }
+  ],
+  "constraints": [
+    {
+      "when": {
+        "config.persistent": false
+      },
+      "require": {
+        "absent": "data.actionLabel"
+      },
+      "severity": "error",
+      "message": "Un toast con acción no se cierra solo (WCAG 2.2.1): config.persistent en true."
+    },
+    {
+      "when": {
+        "config.persistent": true,
+        "config.dismissible": false
+      },
+      "require": {
+        "present": "data.actionLabel"
+      },
+      "severity": "error",
+      "message": "Un toast que no se cierra solo necesita una forma de cerrarlo: config.dismissible o una acción."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Para confirmar el resultado de una acción que la persona acaba de hacer, sin interrumpirla.",
+      "Con un mensaje que se entiende solo, en una o dos líneas.",
+      "actionLabel para una acción rápida y que se puede deshacer, como «Deshacer» o «Ver carrito»; entonces es persistent y no se cierra solo.",
+      "Uno a la vez: si llega otro, espera a que se cierre el anterior."
+    ],
+    "never": [
+      "Para un error que impide seguir o un mensaje que hay que leer antes de continuar: eso es un Alert en la pantalla o un modal.",
+      "Para información que acompaña al contenido y se queda en la pantalla: eso es un Alert.",
+      "Con más de una acción, o con una acción que no se puede hacer también desde otro sitio de la pantalla.",
+      "Llevando el foco hasta él al aparecer.",
+      "Para confirmar que se copió algo: «Copiado» sale en el propio botón de copiar, que sigue a la vista, y se anuncia como mensaje de estado."
+    ]
+  },
+  "openQuestions": [
+    "¿Hay mensajes de Coppel que por ley o por negocio no puedan ir en un toast porque desaparecen, como un cargo o una condición de crédito?"
+  ]
+}

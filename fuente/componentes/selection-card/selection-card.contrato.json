@@ -1,0 +1,242 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "selection-card",
+  "name": "SelectionCard",
+  "version": "0.2.3",
+  "category": "inputs",
+  "description": "Permite elegir una sola opción entre varias excluyentes presentadas como tarjetas, con su leyenda, su texto de ayuda y su error. Cada tarjeta es una SelectionCardOption.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "El grupo entero: leyenda, tarjetas y textos. Se anuncia como un solo grupo de radios."
+    },
+    {
+      "name": "legend",
+      "kind": "text",
+      "required": true,
+      "description": "La pregunta o el nombre del grupo, encima de las tarjetas. Con config.labelHidden no se ve, pero sigue siendo el nombre accesible del grupo."
+    },
+    {
+      "name": "options",
+      "kind": "slot",
+      "required": true,
+      "description": "Las tarjetas, dos como mínimo, en columna o en fila según config.orientation. En fila ocupan el mismo ancho y pasan a la línea siguiente si no caben. Solo una puede estar elegida."
+    },
+    {
+      "name": "helper-text",
+      "kind": "text",
+      "presentWhen": "data.helperText",
+      "description": "Texto de apoyo de todo el grupo, debajo de las tarjetas."
+    },
+    {
+      "name": "error-text",
+      "kind": "text",
+      "presentWhen": "state.invalid",
+      "description": "Qué falta o qué está mal, en el lugar del texto de ayuda. Es del grupo, no de cada tarjeta."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador del grupo para los tests (por ejemplo, credit-monthly-income)."
+  },
+  "data": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "part": "legend",
+      "description": "La pregunta o el nombre del grupo («Ingresos mensuales»), sin punto final."
+    },
+    {
+      "name": "helperText",
+      "type": "string",
+      "part": "helper-text",
+      "description": "Texto de ayuda del grupo: amplía la leyenda cuando hace falta («Se usa para calcular el mejor plazo posible»)."
+    },
+    {
+      "name": "errorText",
+      "type": "string",
+      "part": "error-text",
+      "description": "Qué tiene que hacer la persona para corregir el error. Sustituye a helperText mientras state.invalid es true."
+    }
+  ],
+  "bindings": [
+    {
+      "name": "value",
+      "type": "string",
+      "changeEvent": "onValueChange",
+      "part": "options",
+      "description": "El data.value de la tarjeta elegida. La persona la cambia al pulsar una tarjeta o al moverse con las flechas: se emite onValueChange con el valor nuevo, y quien usa el componente lo guarda. Sin valor, el grupo empieza sin ninguna elegida."
+    }
+  ],
+  "config": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md"
+      ],
+      "default": "md",
+      "part": "options",
+      "tokens": [
+        "selection-card-option.size.*"
+      ],
+      "description": "Tamaño de todas las tarjetas del grupo: relleno, icono, indicador y textos. sm para rejillas densas de etiquetas cortas y md por defecto. Las medidas salen de los tokens selection-card-option.size.*."
+    },
+    {
+      "name": "orientation",
+      "type": "enum",
+      "values": [
+        "vertical",
+        "horizontal"
+      ],
+      "default": "vertical",
+      "part": "options",
+      "tokens": [
+        "selection-card.gap.*"
+      ],
+      "description": "Tarjetas en columna, a todo el ancho, o en fila, con el mismo ancho y pasando a la línea siguiente si no caben."
+    },
+    {
+      "name": "layout",
+      "type": "enum",
+      "values": [
+        "inline",
+        "stacked"
+      ],
+      "default": "inline",
+      "part": "options",
+      "description": "Cómo se colocan el icono y los textos dentro de cada tarjeta: inline, con el icono a la izquierda de los textos, y stacked, con el icono encima y todo centrado. Lo comparten todas las tarjetas del grupo."
+    },
+    {
+      "name": "labelHidden",
+      "type": "boolean",
+      "default": false,
+      "part": "legend",
+      "description": "Oculta la leyenda. data.label sigue siendo obligatoria y pasa a ser solo el nombre accesible del grupo."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": false,
+      "description": "Hay que elegir una tarjeta para continuar. La comprobación la describe validation."
+    }
+  ],
+  "state": [
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "part": "options",
+      "description": "Hay un error: todas las tarjetas pasan a su borde de error y data.errorText sustituye al texto de ayuda."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "No se puede cambiar ninguna tarjeta. Debe explicarse por qué en la pantalla. Para deshabilitar una sola, state.disabled de la SelectionCardOption.",
+      "overrides": [
+        "interactions",
+        "events.onValueChange",
+        "state.invalid"
+      ]
+    }
+  ],
+  "interactions": {},
+  "accessibility": {
+    "role": "radiogroup",
+    "keyboard": [
+      "navigate",
+      "select"
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Nombre accesible del grupo cuando tiene que ser distinto de data.label."
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "description": "Pista adicional que no está en la pantalla. Si hay helperText o errorText, ya se anuncian."
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onValueChange",
+      "type": "event",
+      "payload": "string",
+      "description": "Se emite al elegir otra tarjeta, con su data.value. Es el aviso de cambio de bindings.value. No se emite con disabled ni al pulsar la tarjeta que ya estaba elegida."
+    }
+  ],
+  "validation": {
+    "checks": [
+      "required"
+    ],
+    "showOn": "submit",
+    "sets": "state.invalid",
+    "message": "data.errorText"
+  },
+  "constraints": [
+    {
+      "when": {
+        "state.invalid": true
+      },
+      "require": {
+        "present": "data.errorText"
+      },
+      "severity": "error",
+      "message": "Un error necesita su texto: data.errorText dice qué hacer."
+    },
+    {
+      "when": {
+        "config.required": true
+      },
+      "require": {
+        "present": "data.errorText"
+      },
+      "severity": "warning",
+      "message": "Un grupo obligatorio necesita el texto que se enseña si no se elige ninguna tarjeta."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/mensajes-de-error"
+  },
+  "rules": {
+    "always": [
+      "Para elegir una sola opción entre pocas excluyentes, dos como mínimo, cuando cada una necesita un icono o una descripción para entenderse.",
+      "Cada tarjeta es una SelectionCardOption, y las tarjetas solo viven dentro de un grupo.",
+      "La leyenda dice qué se elige, y el título de cada tarjeta dice una opción, sin punto final.",
+      "Las tarjetas de un grupo, con el mismo tamaño, la misma colocación y la misma estructura: todas con icono o ninguna, todas con descripción o ninguna.",
+      "El icono ilustra la opción con un objeto concreto, y se entiende sin el texto como el texto sin el icono; si una opción no tiene un objeto que la ilustre, ninguna tarjeta lleva icono.",
+      "config.required con su data.errorText cuando hay que elegir para continuar."
+    ],
+    "never": [
+      "Para elegir varias opciones: eso son casillas, un CheckboxGroup.",
+      "Para encender o apagar una función: eso es un Switch.",
+      "Para cambiar entre vistas de la misma pantalla: eso son pestañas.",
+      "Botones, enlaces o controles dentro de una tarjeta: dos cosas que se pulsan una dentro de otra.",
+      "Para muchas opciones o de una sola palabra sin descripción: eso es un RadioGroup o un desplegable.",
+      "El color como única señal de la tarjeta elegida o del error: el indicador y data.errorText lo dicen sin color.",
+      "Para elegir la talla, el color o el modelo de un producto antes de comprarlo: eso es un VariantSelector."
+    ]
+  },
+  "openQuestions": [
+    "¿Hay pantallas de Coppel que necesiten elegir varias opciones con tarjetas? En los archivos de producción todas eligen una; si las hay, serían un componente aparte, con rol de casillas.",
+    "¿Qué tarjetas de producción pasan a componer esta SelectionCard y cuáles siguen como componentes propios (las de cobertura de PISyS de Web, con lista de coberturas, precio y «Ver más detalles» dentro)?",
+    "¿Una opción con descuento, como una cobertura o un plan, tiene que enseñar dentro de su tarjeta el porcentaje de ahorro y el precio anterior tachado o lo ahorrado en pesos? Recomendación del cotejo: si hace falta, añadir a la SelectionCardOption una parte opcional para un Price (sale, con el precio de antes), y decidirlo junto con la pregunta de las tarjetas de cobertura de PISyS.",
+    "¿Una opción con coste tiene que enseñar su precio unitario y, debajo y más pequeño, el total para la cantidad o el periodo elegidos, recalculado al cambiar la selección? Recomendación del cotejo: la misma parte opcional para un Price de la pregunta anterior, con el total compuesto y recalculado por la pantalla, no por el componente.",
+    "¿Hay elecciones en Coppel en las que cada tarjeta necesite una miniatura de lo que se elige junto al título, en lugar de un icono? Recomendación del cotejo: si las hay, una Image 1-1 decorativa en el lugar del icono, decidida junto con la pregunta abierta del ListItem sobre elegir con Avatar o con imagen."
+  ]
+}

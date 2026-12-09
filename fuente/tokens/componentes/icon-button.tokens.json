@@ -1,0 +1,613 @@
+{
+  "$description": "Tokens del componente IconButton (propuesta de /dsdd, 14/11/2026). Regla: componente → semántico → primitivo. Las cinco variantes que comparte con el Button usan sus mismos roles action.*; tertiary-neutral y elevated, los de iconos y superficies.",
+  "icon-button": {
+    "primary": {
+      "$description": "Acción principal: relleno de marca. Mismos semánticos que el Button primary.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.primary.bg.default}",
+          "$description": "Fondo en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.primary.bg.hover}",
+          "$description": "Fondo con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.primary.bg.active}",
+          "$description": "Fondo pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.bg.disabled}",
+          "$description": "Fondo deshabilitado."
+        }
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.primary.text.default}",
+          "$description": "Icono en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.primary.text.hover}",
+          "$description": "Icono con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.primary.text.active}",
+          "$description": "Icono pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.text.disabled}",
+          "$description": "Icono deshabilitado."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.primary.border.default}",
+          "$description": "Borde en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.primary.border.hover}",
+          "$description": "Borde con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.primary.border.active}",
+          "$description": "Borde pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.border.disabled}",
+          "$description": "Borde deshabilitado."
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Anillo de foco con teclado."
+      }
+    },
+    "secondary": {
+      "$description": "Alternativa a la principal: contorno de marca. Mismos semánticos que el Button secondary.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.secondary.bg.default}",
+          "$description": "Fondo en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.secondary.bg.hover}",
+          "$description": "Fondo con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.secondary.bg.active}",
+          "$description": "Fondo pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.secondary.bg.disabled}",
+          "$description": "Fondo deshabilitado."
+        }
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.secondary.text.default}",
+          "$description": "Icono en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.secondary.text.hover}",
+          "$description": "Icono con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.secondary.text.active}",
+          "$description": "Icono pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.secondary.text.disabled}",
+          "$description": "Icono deshabilitado."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.secondary.border.default}",
+          "$description": "Borde en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.secondary.border.hover}",
+          "$description": "Borde con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.secondary.border.active}",
+          "$description": "Borde pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.secondary.border.disabled}",
+          "$description": "Borde deshabilitado."
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Anillo de foco con teclado."
+      }
+    },
+    "secondary-neutral": {
+      "$description": "Como secondary, sin color de marca. Mismos semánticos que el Button secondary-neutral.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.neutral.bg.default}",
+          "$description": "Fondo en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.neutral.bg.hover}",
+          "$description": "Fondo con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.neutral.bg.active}",
+          "$description": "Fondo pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.neutral.bg.disabled}",
+          "$description": "Fondo deshabilitado."
+        }
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.neutral.text.default}",
+          "$description": "Icono en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.neutral.text.hover}",
+          "$description": "Icono con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.neutral.text.active}",
+          "$description": "Icono pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.neutral.text.disabled}",
+          "$description": "Icono deshabilitado."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.neutral.border.default}",
+          "$description": "Borde en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.neutral.border.hover}",
+          "$description": "Borde con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.neutral.border.active}",
+          "$description": "Borde pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.neutral.border.disabled}",
+          "$description": "Borde deshabilitado."
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.neutral}",
+        "$description": "Anillo de foco con teclado."
+      }
+    },
+    "tertiary-neutral": {
+      "$description": "Acción de apoyo sin color de marca, como cerrar: icono del color de los iconos y sombreado al pasar o pulsar. Mismos semánticos que el cerrar del Alert.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.tertiary.bg.default}",
+          "$description": "Fondo en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{surface.states.hover-subtle}",
+          "$description": "Fondo con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{surface.states.active-subtle}",
+          "$description": "Fondo pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.tertiary.bg.disabled}",
+          "$description": "Fondo deshabilitado."
+        }
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.default}",
+          "$description": "Icono en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{icon.default}",
+          "$description": "Icono con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{icon.default}",
+          "$description": "Icono pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.neutral.text.disabled}",
+          "$description": "Icono deshabilitado."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.default}",
+          "$description": "Borde en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.hover}",
+          "$description": "Borde con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.active}",
+          "$description": "Borde pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.disabled}",
+          "$description": "Borde deshabilitado."
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Anillo de foco con teclado."
+      },
+      "selected": {
+        "$description": "Activado (bindings.selected en true, con config.toggleable): relleno, para que el estado se vea también en el fondo y no solo en el icono.",
+        "bg": {
+          "default": {
+            "$type": "color",
+            "$value": "{action.primary.bg.default}",
+            "$description": "Fondo activado."
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{action.primary.bg.hover}",
+            "$description": "Fondo activado con el cursor encima."
+          },
+          "active": {
+            "$type": "color",
+            "$value": "{action.primary.bg.active}",
+            "$description": "Fondo activado y pulsado."
+          }
+        },
+        "icon": {
+          "default": {
+            "$type": "color",
+            "$value": "{action.primary.text.default}",
+            "$description": "Icono activado."
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{action.primary.text.hover}",
+            "$description": "Icono activado con el cursor encima."
+          },
+          "active": {
+            "$type": "color",
+            "$value": "{action.primary.text.active}",
+            "$description": "Icono activado y pulsado."
+          }
+        },
+        "border": {
+          "default": {
+            "$type": "color",
+            "$value": "{action.primary.border.default}",
+            "$description": "Borde activado."
+          }
+        }
+      }
+    },
+    "danger": {
+      "$description": "Acción destructiva: relleno rojo. Mismos semánticos que el Button danger.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.danger.bg.default}",
+          "$description": "Fondo en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.danger.bg.hover}",
+          "$description": "Fondo con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.danger.bg.active}",
+          "$description": "Fondo pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.danger.bg.disabled}",
+          "$description": "Fondo deshabilitado."
+        }
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.danger.text.default}",
+          "$description": "Icono en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.danger.text.hover}",
+          "$description": "Icono con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.danger.text.active}",
+          "$description": "Icono pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.danger.text.disabled}",
+          "$description": "Icono deshabilitado."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.danger.border.default}",
+          "$description": "Borde en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.danger.border.hover}",
+          "$description": "Borde con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.danger.border.active}",
+          "$description": "Borde pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.danger.border.disabled}",
+          "$description": "Borde deshabilitado."
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.danger}",
+        "$description": "Anillo de foco con teclado."
+      }
+    },
+    "elevated": {
+      "$description": "Sobre una imagen o un carrusel: superficie elevada que flota con la sombra elevation.low, sin borde (responsable del DSDD, 02/12/2026), para que se vea sobre cualquier fondo.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.raised}",
+          "$description": "Fondo en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{surface.states.hover-subtle}",
+          "$description": "Fondo con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{surface.states.active-subtle}",
+          "$description": "Fondo pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{surface.raised}",
+          "$description": "Fondo deshabilitado."
+        }
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.default}",
+          "$description": "Icono en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{icon.default}",
+          "$description": "Icono con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{icon.default}",
+          "$description": "Icono pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.neutral.text.disabled}",
+          "$description": "Icono deshabilitado."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.default}",
+          "$description": "Borde en reposo. Transparente: el elevated lo separa la sombra, no un borde."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.hover}",
+          "$description": "Borde con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.active}",
+          "$description": "Borde pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.disabled}",
+          "$description": "Borde deshabilitado."
+        }
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{elevation.low}",
+        "$description": "Sombra que lo hace flotar sobre la imagen de debajo, la misma que la Card elevated."
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Anillo de foco con teclado."
+      },
+      "selected": {
+        "$description": "Activado (bindings.selected en true, con config.toggleable): relleno, para que el estado se vea también en el fondo y no solo en el icono.",
+        "bg": {
+          "default": {
+            "$type": "color",
+            "$value": "{action.primary.bg.default}",
+            "$description": "Fondo activado."
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{action.primary.bg.hover}",
+            "$description": "Fondo activado con el cursor encima."
+          },
+          "active": {
+            "$type": "color",
+            "$value": "{action.primary.bg.active}",
+            "$description": "Fondo activado y pulsado."
+          }
+        },
+        "icon": {
+          "default": {
+            "$type": "color",
+            "$value": "{action.primary.text.default}",
+            "$description": "Icono activado."
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{action.primary.text.hover}",
+            "$description": "Icono activado con el cursor encima."
+          },
+          "active": {
+            "$type": "color",
+            "$value": "{action.primary.text.active}",
+            "$description": "Icono activado y pulsado."
+          }
+        },
+        "border": {
+          "default": {
+            "$type": "color",
+            "$value": "{action.primary.border.default}",
+            "$description": "Borde activado."
+          }
+        }
+      }
+    },
+    "size": {
+      "$description": "Lado del círculo y tamaño del icono, por tamaño. El área que se pulsa la escribe cada implementación de plataforma.",
+      "sm": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.sm}",
+          "$description": "Lado del círculo: alto y ancho."
+        },
+        "icon-size": {
+          "$type": "dimension",
+          "$value": "{size.icon.sm}",
+          "$description": "Lado del icono."
+        }
+      },
+      "md": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.md}",
+          "$description": "Lado del círculo: alto y ancho."
+        },
+        "icon-size": {
+          "$type": "dimension",
+          "$value": "{size.icon.md}",
+          "$description": "Lado del icono."
+        }
+      },
+      "lg": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.lg}",
+          "$description": "Lado del círculo: alto y ancho."
+        },
+        "icon-size": {
+          "$type": "dimension",
+          "$value": "{size.icon.lg}",
+          "$description": "Lado del icono."
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.full}",
+      "$description": "Radio completo: un círculo."
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.1}",
+      "$description": "Grosor del borde, en las variantes que lo tienen."
+    },
+    "focus-ring": {
+      "width": {
+        "$type": "dimension",
+        "$value": "{focus.width}",
+        "$description": "Grosor del anillo de foco."
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{focus.offset}",
+        "$description": "Separación entre el círculo y el anillo de foco."
+      }
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.base}",
+      "$description": "Duración del cambio de color entre estados."
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.default}",
+      "$description": "Curva del cambio de color entre estados."
+    }
+  }
+}

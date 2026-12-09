@@ -1,0 +1,108 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "divider",
+  "name": "Divider",
+  "version": "0.2.2",
+  "category": "containers",
+  "description": "Separa con una línea dos bloques de contenido o dos grupos de una misma pantalla.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "El espacio que ocupa el divisor a lo largo de su contenedor. Con config.inset deja un margen al inicio o a los dos lados."
+    },
+    {
+      "name": "line",
+      "kind": "indicator",
+      "required": true,
+      "description": "El trazo, con el color de la variante y el grosor divider.border-width."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, buybox-credit-divider)."
+  },
+  "data": [],
+  "bindings": [],
+  "config": [
+    {
+      "name": "variant",
+      "type": "enum",
+      "values": [
+        "subtle",
+        "strong"
+      ],
+      "default": "subtle",
+      "description": "Énfasis de la línea: subtle separa elementos de un mismo grupo; strong, secciones distintas.",
+      "tokens": [
+        "divider.subtle.*",
+        "divider.strong.*"
+      ],
+      "tokenGroups": {
+        "subtle": "divider.subtle",
+        "strong": "divider.strong"
+      },
+      "part": "line"
+    },
+    {
+      "name": "orientation",
+      "type": "enum",
+      "values": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal",
+      "description": "Dirección de la línea: horizontal separa bloques apilados; vertical, elementos de una misma fila.",
+      "part": "container"
+    },
+    {
+      "name": "inset",
+      "type": "enum",
+      "values": [
+        "none",
+        "start",
+        "both"
+      ],
+      "default": "none",
+      "description": "Margen de la línea dentro de su contenedor: none va de borde a borde; start deja divider.inset al inicio; both, a los dos lados.",
+      "tokens": [
+        "divider.inset"
+      ],
+      "part": "container"
+    }
+  ],
+  "state": [],
+  "interactions": {},
+  "accessibility": {
+    "role": "separator",
+    "keyboard": [],
+    "properties": []
+  },
+  "events": [],
+  "constraints": [],
+  "rules": {
+    "always": [
+      "subtle para separar elementos de un mismo grupo, como las filas de una lista o los bloques de una tarjeta.",
+      "strong para separar secciones distintas, y siempre que el divisor vaya sobre el fondo de la página.",
+      "inset start cuando el contenido de las filas empieza con un margen, como un icono o un avatar: la línea se alinea con el texto.",
+      "Junto a otra señal de la separación: un título, un espacio o el cambio de contenido."
+    ],
+    "never": [
+      "Como única señal de que dos bloques son distintos: la línea apoya la estructura, no la crea.",
+      "Con un título o un texto dentro: el título de la sección es un Heading o un Text, debajo del divisor.",
+      "Para enmarcar un bloque por sus cuatro lados: eso es el borde de una tarjeta.",
+      "Entre dos bloques que ya separa un espacio amplio o un cambio de fondo: sobra.",
+      "subtle sobre surface.background.primary: la línea y el fondo son del mismo gris y no se ve.",
+      "Pegado a un elemento con borde propio (un campo, una tarjeta, un Tag): la línea se suma a su borde.",
+      "Entre un título y los controles que titula: son el mismo grupo y los separa el espacio."
+    ]
+  }
+}

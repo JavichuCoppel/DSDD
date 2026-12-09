@@ -1,0 +1,296 @@
+{
+  "select": {
+    "$description": "Tokens del Select: la caja, la etiqueta, la ayuda, el error y la lista que abre. La caja usa los mismos field.* que el TextField.",
+    "box": {
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "focus": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "read-only": {
+          "$type": "color",
+          "$value": "{surface.background.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.bg.disabled}"
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.border.strong}",
+          "$description": "3:1 sobre las tres superficies en los dos temas (WCAG 1.4.11): field.border.default no llega."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{field.border.hover}"
+        },
+        "focus": {
+          "$type": "color",
+          "$value": "{field.border.focus}",
+          "$description": "Con foco y con la lista abierta."
+        },
+        "invalid": {
+          "$type": "color",
+          "$value": "{border.states.error.deep}"
+        },
+        "read-only": {
+          "$type": "color",
+          "$value": "{field.border.strong}",
+          "$description": "El mismo que el reposo: 3:1 sobre las superficies (WCAG 1.4.11), porque el solo lectura recibe el foco. Se distingue por el fondo y porque no abre la lista."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.border.disabled}"
+        }
+      },
+      "border-width": {
+        "default": {
+          "$type": "dimension",
+          "$value": "{border-width.1}"
+        },
+        "focus": {
+          "$type": "dimension",
+          "$value": "{border-width.2}",
+          "$description": "Con foco, con la lista abierta y con error: el grosor y el color cambian a la vez, así que el foco no depende solo del color."
+        }
+      }
+    },
+    "value": {
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.text.default}"
+        },
+        "placeholder": {
+          "$type": "color",
+          "$value": "{field.text.placeholder}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.text.disabled}"
+        }
+      }
+    },
+    "icon": {
+      "default": {
+        "$type": "color",
+        "$value": "{icon.default}",
+        "$description": "El chevron, 3:1 sobre la caja."
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{field.text.disabled}"
+      }
+    },
+    "label": {
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}"
+        }
+      }
+    },
+    "helper": {
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.secondary}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}"
+        }
+      }
+    },
+    "error": {
+      "text": {
+        "$type": "color",
+        "$value": "{text.states.error.deep}"
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{icon.states.error.deep}"
+      }
+    },
+    "list": {
+      "bg": {
+        "$type": "color",
+        "$value": "{surface.raised}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{field.border.default}",
+        "$description": "Separa la lista de lo que tapa, también en Coppel Dark, donde la sombra apenas se ve."
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{border-width.1}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{rounded.sm}"
+      },
+      "padding-vertical": {
+        "$type": "dimension",
+        "$value": "{spacing.4}",
+        "$description": "Arriba y abajo de la primera y la última opción."
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{spacing.4}",
+        "$description": "Entre la caja y la lista."
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{elevation.mid}"
+      },
+      "layer": {
+        "$type": "number",
+        "$value": "{layer.dropdown}",
+        "$description": "La lista queda por encima del contenido de la página."
+      }
+    },
+    "size": {
+      "sm": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.sm}",
+          "$description": "Alto de la caja."
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.8}"
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.6}",
+          "$description": "Entre el valor y el chevron."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.md}",
+          "$description": "Texto de la opción elegida o del placeholder."
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.icon.sm}"
+        }
+      },
+      "md": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.md}"
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.12}"
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.8}"
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.lg}"
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.icon.md}"
+        }
+      },
+      "lg": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.lg}"
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.16}"
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.8}"
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.lg}"
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.icon.md}"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.sm}",
+      "$description": "Radio de la caja, el mismo en los tres tamaños."
+    },
+    "label-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.6}",
+      "$description": "Entre la etiqueta y la caja."
+    },
+    "helper-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.4}",
+      "$description": "Entre la caja y el texto de ayuda o de error."
+    },
+    "label-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.label.md}",
+      "$description": "Etiqueta, en los tres tamaños."
+    },
+    "helper-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.body.sm}",
+      "$description": "Texto de ayuda y de error."
+    },
+    "helper-icon": {
+      "$type": "dimension",
+      "$value": "{size.icon.sm}",
+      "$description": "Icono del texto de error."
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.body}"
+    },
+    "label-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}",
+      "$description": "Etiqueta en seminegrita: se distingue del valor sin depender del color."
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.body}",
+      "$description": "Valor, ayuda y error."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.body}"
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.fast}",
+      "$description": "Giro del chevron y aparición de la lista."
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.default}"
+    }
+  }
+}

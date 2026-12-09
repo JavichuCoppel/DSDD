@@ -1,0 +1,155 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "avatar",
+  "name": "Avatar",
+  "version": "0.2.1",
+  "category": "status",
+  "description": "Representa a una persona o a una cuenta con su foto, sus iniciales o un icono, y puede decir si está disponible.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "El círculo, del lado avatar.size.<tamaño>.box, con el fondo avatar.bg.default. Recorta la imagen y no se pulsa."
+    },
+    {
+      "name": "image",
+      "kind": "indicator",
+      "presentWhen": "data.src",
+      "description": "La foto de data.src, que llena el círculo. Si no carga, se pinta lo siguiente de la cadena: las iniciales o el icono."
+    },
+    {
+      "name": "initials",
+      "kind": "text",
+      "presentWhen": "data.name",
+      "description": "Hasta dos letras sacadas de data.name, en mayúsculas y centradas: sin imagen, o mientras no carga."
+    },
+    {
+      "name": "icon",
+      "kind": "icon",
+      "description": "El icono user-profile de la librería, centrado: sin imagen y sin nombre. Lo pone el componente: no se elige."
+    },
+    {
+      "name": "status-indicator",
+      "kind": "indicator",
+      "presentWhen": "state.status",
+      "description": "El punto de disponibilidad, abajo a la derecha y separado del círculo por un aro del color de la superficie. Solo si state.status no es none."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, account-avatar)."
+  },
+  "data": [
+    {
+      "name": "src",
+      "type": "string",
+      "part": "image",
+      "description": "La dirección de la foto. Si falta o no carga, el Avatar enseña las iniciales o, sin nombre, el icono."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "part": "initials",
+      "description": "El nombre de la persona o de la cuenta («Laura Pérez»). Da las iniciales y es el nombre accesible."
+    }
+  ],
+  "bindings": [],
+  "config": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "part": "container",
+      "tokens": [
+        "avatar.size.*"
+      ],
+      "description": "Lado del círculo y tamaño de las iniciales, del icono y del indicador, de los tokens avatar.size.*: sm en una línea de texto o un comentario, md en una fila de lista y lg en la cabecera de una cuenta."
+    }
+  ],
+  "state": [
+    {
+      "name": "status",
+      "type": "enum",
+      "values": [
+        "none",
+        "available",
+        "unavailable",
+        "inactive"
+      ],
+      "default": "none",
+      "part": "status-indicator",
+      "tokens": [
+        "avatar.status.*"
+      ],
+      "description": "La disponibilidad de la persona, si la pantalla la necesita: available, unavailable o inactive pintan el indicador; none lo quita. Se anuncia con el nombre («Laura Pérez, disponible»)."
+    }
+  ],
+  "interactions": {},
+  "accessibility": {
+    "role": "img",
+    "keyboard": [],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Nombre accesible cuando no hay data.name o tiene que ser otro («Mi cuenta»)."
+      },
+      {
+        "name": "decorative",
+        "type": "boolean",
+        "default": false,
+        "description": "No se anuncia, porque el nombre ya está escrito al lado, como en una fila de lista o en un comentario."
+      }
+    ]
+  },
+  "events": [],
+  "constraints": [
+    {
+      "when": {
+        "accessibility.decorative": false
+      },
+      "require": {
+        "anyOf": [
+          "data.name",
+          "accessibility.label"
+        ]
+      },
+      "severity": "error",
+      "message": "Un Avatar que se anuncia necesita un nombre: data.name o accessibility.label."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Para representar a una persona o a una cuenta junto a lo que es suyo: un comentario, un mensaje, una fila de una lista, la cabecera de su cuenta.",
+      "data.name siempre que se conozca: da las iniciales cuando la foto no carga y es lo que se anuncia.",
+      "accessibility.decorative cuando el nombre ya está escrito al lado, para que no se lea dos veces.",
+      "La disponibilidad también en texto, junto al Avatar o en su nombre accesible: el punto no puede ser la única señal."
+    ],
+    "never": [
+      "Como botón: si al pulsarlo pasa algo, va dentro de un Button o de la parte que se pulsa de otro componente, que lleva el nombre.",
+      "Para un logotipo, un producto o una imagen de contenido: eso es una imagen, no un Avatar.",
+      "Con un icono distinto de user-profile o con un color por persona: todos los Avatar sin foto son iguales.",
+      "state.status como adorno: si la pantalla no necesita saber si la persona está disponible, none."
+    ]
+  },
+  "openQuestions": [
+    "¿Dónde necesita Coppel la disponibilidad (state.status)? Producción la dibuja en las tres plataformas, pero ninguna pantalla documentada la usa. Si es la del chat con un asesor, ¿qué textos se anuncian: «Disponible», «No disponible» y «Sin actividad»?",
+    "¿Se necesita un Avatar más grande que lg para la cabecera de perfil (producción usa 80)? Haría falta un rol de tamaño nuevo: ver el informe."
+  ]
+}

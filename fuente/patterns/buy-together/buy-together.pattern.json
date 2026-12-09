@@ -1,0 +1,181 @@
+{
+  "$schema": "../../schemas/pattern.schema.json",
+  "schemaVersion": "1.2.0",
+  "kind": "composition",
+  "id": "buy-together",
+  "name": "BuyTogether",
+  "version": "0.1.0",
+  "status": "beta",
+  "description": "«Cómpralos juntos» en la ficha de un producto: el producto que se está viendo y los que lo complementan, cada uno con su foto, su nombre, su precio y una casilla, el total de lo marcado y un botón que los agrega al carrito de una vez.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "not-applicable",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "notApplicable": {
+    "web": "Producción web no tiene la pieza: no está en el archivo de Web ni la fuente la da por hecha en Coppel.com, y la página aprobada en Patterns es de Android e iOS. Si la ficha de producto de Coppel.com la necesita, es la misma composición."
+  },
+  "parts": [
+    {
+      "name": "container",
+      "component": "card",
+      "config": {
+        "variant": "outline",
+        "padding": "md",
+        "pressable": false
+      },
+      "required": true,
+      "order": 1,
+      "description": "La Card que lo agrupa, con borde. No se pulsa entera: dentro hay una casilla por producto y el botón en las acciones."
+    },
+    {
+      "name": "title",
+      "component": "heading",
+      "in": "container.header",
+      "config": {
+        "level": "subheader-2"
+      },
+      "required": true,
+      "order": 2,
+      "description": "«Cómpralos juntos», en la cabecera. Es el nombre accesible de la tarjeta y el del grupo de casillas."
+    },
+    {
+      "name": "image",
+      "component": "image",
+      "in": "container.body",
+      "config": {
+        "aspectRatio": "1-1",
+        "fit": "contain",
+        "decorative": true
+      },
+      "required": true,
+      "order": 3,
+      "description": "La foto de cada producto, cuadrada y entera, al principio de su fila. Decorativa: el nombre, al lado, ya dice qué es."
+    },
+    {
+      "name": "overline",
+      "component": "text",
+      "in": "container.body",
+      "config": {
+        "textStyle": "sm",
+        "color": "secondary"
+      },
+      "required": false,
+      "order": 4,
+      "description": "«Este producto», encima del nombre, solo en la primera fila: el que se está viendo en la ficha."
+    },
+    {
+      "name": "name",
+      "component": "text",
+      "in": "container.body",
+      "config": {
+        "textStyle": "md",
+        "color": "default",
+        "maxLines": 2
+      },
+      "required": true,
+      "order": 5,
+      "description": "El nombre del producto, en dos líneas como mucho. No es un enlace: la fila entera marca su casilla, y nada más se pulsa dentro de ella."
+    },
+    {
+      "name": "price",
+      "component": "price",
+      "in": "container.body",
+      "config": {
+        "variant": "sale",
+        "size": "sm",
+        "negative": false
+      },
+      "required": true,
+      "order": 6,
+      "description": "El precio de cada producto, debajo del nombre. Rebajado, con el de antes tachado (variant sale); si no, regular."
+    },
+    {
+      "name": "select",
+      "component": "checkbox",
+      "in": "container.body",
+      "config": {
+        "size": "lg",
+        "labelHidden": true
+      },
+      "required": true,
+      "order": 7,
+      "description": "La casilla de cada producto, al final de su fila. Al abrir la ficha, solo la de «Este producto» viene marcada. Su etiqueta, oculta, es el nombre del producto; la fila entera la marca y la desmarca."
+    },
+    {
+      "name": "error",
+      "component": "alert",
+      "in": "container.body",
+      "config": {
+        "variant": "error",
+        "showIcon": true,
+        "dismissible": false
+      },
+      "required": false,
+      "order": 8,
+      "description": "Solo si se pulsa el botón sin ningún producto marcado: «Marca al menos un producto para agregarlo al carrito». Va encima del total y se va en cuanto se marca uno."
+    },
+    {
+      "name": "total",
+      "component": "description-list",
+      "in": "container.body",
+      "config": {
+        "size": "sm",
+        "orientation": "horizontal",
+        "valueAlign": "end",
+        "divider": false
+      },
+      "required": true,
+      "order": 9,
+      "description": "La lista del total, sin título, debajo de los productos."
+    },
+    {
+      "name": "total-row",
+      "component": "description-list-item",
+      "in": "total.items",
+      "config": {
+        "size": "sm",
+        "orientation": "horizontal",
+        "valueAlign": "end",
+        "valueType": "price",
+        "action": "none",
+        "emphasized": true,
+        "negative": false
+      },
+      "required": true,
+      "order": 10,
+      "description": "«Total», destacado: la suma de los productos marcados, con un Price. Cambia al marcar o desmarcar."
+    },
+    {
+      "name": "action",
+      "component": "button",
+      "in": "container.actions",
+      "config": {
+        "variant": "secondary",
+        "size": "md"
+      },
+      "required": true,
+      "order": 11,
+      "description": "«Agregar 3 productos al carrito», con el número de productos marcados. Secundario: la acción principal de la ficha es agregar el producto que se está viendo."
+    }
+  ],
+  "rules": {
+    "always": [
+      "Primero el producto que se está viendo, con «Este producto» encima de su nombre, y después los que lo complementan.",
+      "Cada producto en una fila con su foto, su nombre, su precio y su casilla al final; la fila entera marca y desmarca la casilla.",
+      "Al abrir la ficha, solo «Este producto» viene marcado: los que lo complementan los marca la persona.",
+      "Nada entra al carrito hasta pulsar el botón, que dice cuántos productos agrega: «Agregar 3 productos al carrito».",
+      "El total suma los productos marcados y cambia en cuanto se marca o se desmarca uno; un lector de pantalla lo anuncia sin mover el foco.",
+      "Va en la ficha del producto, debajo de su información y de su botón «Agregar al carrito», que sigue siendo la acción principal."
+    ],
+    "never": [
+      "Agregar al carrito al marcar una casilla: marcar elige, y el botón agrega.",
+      "Traer marcados de entrada los productos que complementan: los elige la persona.",
+      "Un enlace o un botón dentro de una fila, además de su casilla: serían dos cosas que se pulsan una dentro de otra.",
+      "Deshabilitar el botón cuando no hay ningún producto marcado: se pulsa, y un Alert error encima del total dice que hay que marcar al menos uno.",
+      "Un total distinto de la suma de lo marcado sin decir por qué: si comprarlos juntos tiene descuento, lo fija el negocio y se dice.",
+      "Productos que no complementan al que se está viendo, ni una selección para recorrer: eso es un ProductCarousel."
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "../../schemas/pattern.schema.json",
+  "schemaVersion": "1.2.0",
+  "kind": "composition",
+  "id": "sticky-action-bar",
+  "name": "StickyActionBar",
+  "version": "0.1.0",
+  "status": "beta",
+  "description": "La acción principal de una pantalla larga de la app, fija abajo y a todo el ancho para que siga a mano mientras se lee: un botón y, si hace falta, la casilla con la que la persona confirma algo antes de pulsarlo.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "not-applicable",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "notApplicable": {
+    "web": "En web la acción principal va al final del formulario o de la columna de resumen, a su ancho en una pantalla ancha (pattern Form). Una barra fija en el navegador tapa lo que tiene el foco al recorrer la página con el teclado (WCAG 2.4.11) y, con el zoom al 400 %, ocupa casi toda la ventana."
+  },
+  "parts": [
+    {
+      "name": "divider",
+      "component": "divider",
+      "config": {
+        "variant": "subtle",
+        "orientation": "horizontal",
+        "inset": "none"
+      },
+      "required": true,
+      "order": 1,
+      "description": "La línea de arriba, de borde a borde: separa la barra del contenido que pasa por debajo, como en el BottomNav."
+    },
+    {
+      "name": "consent",
+      "component": "checkbox",
+      "config": {
+        "size": "lg",
+        "labelHidden": false,
+        "required": true
+      },
+      "required": false,
+      "order": 2,
+      "description": "La casilla con la que la persona confirma lo que acaba de revisar antes de la acción: «Revisé mis datos y acepto las condiciones del préstamo». Desmarcada al llegar, obligatoria y con su texto de error; solo cuando la acción la pide."
+    },
+    {
+      "name": "action",
+      "component": "button",
+      "config": {
+        "variant": "primary",
+        "size": "lg"
+      },
+      "required": true,
+      "order": 3,
+      "description": "La acción principal de la pantalla, a todo el ancho y en infinitivo con su objeto: «Solicitar préstamo», «Continuar al pago». Una sola. No se deshabilita: si falta la casilla, se pulsa y la casilla dice qué hacer."
+    }
+  ],
+  "rules": {
+    "always": [
+      "Una sola acción, la principal de la pantalla, en un Button primary a todo el ancho.",
+      "Fija abajo y de todo el ancho, con el fondo de superficie y la línea de arriba; el contenido de la pantalla termina encima de ella, nunca debajo.",
+      "La casilla, desmarcada al llegar y obligatoria: si se pulsa la acción sin marcarla, la casilla muestra su error y recibe el foco.",
+      "El fondo llega hasta el borde de abajo, detrás de la barra de navegación del sistema o del indicador de inicio, y la casilla y el botón quedan encima de la zona segura.",
+      "Deja de ser fija y va al final del contenido cuando con el texto grande o en horizontal pasaría de un tercio del alto de la pantalla."
+    ],
+    "never": [
+      "Dos acciones, ni una secundaria como «Cancelar»: volver es la flecha del TopBar.",
+      "Junto al BottomNav: en un flujo que pide la pantalla entera, el BottomNav se oculta.",
+      "El botón deshabilitado hasta que se marca la casilla: no dice qué falta.",
+      "La casilla marcada de antemano, ni el texto legal entero en su etiqueta: el texto completo va en la pantalla, encima de la barra.",
+      "Un panel que se pliega o se arrastra: la barra no tiene más estados que los de sus piezas."
+    ]
+  }
+}

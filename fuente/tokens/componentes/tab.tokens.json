@@ -1,0 +1,185 @@
+{
+  "tab": {
+    "$description": "Tokens del Tab, la pestaña del Tabs. Regla: componente → semántico → primitivo. Propuesta de /dsdd (20/11/2026). El contador es un CounterBadge en línea y se pinta con sus tokens counter-badge.inline.* (regla 31): aquí no se repiten.",
+    "unselected": {
+      "$description": "Pestaña sin elegir: la etiqueta en text.body.secondary y el indicador transparente.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.tertiary.bg.default}",
+          "$description": "Fondo de la pestaña: transparente en reposo y sombreado al interactuar. En reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{surface.states.hover-subtle}",
+          "$description": "Fondo de la pestaña: transparente en reposo y sombreado al interactuar. Con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{surface.states.active-subtle}",
+          "$description": "Fondo de la pestaña: transparente en reposo y sombreado al interactuar. Al pulsar."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.secondary}",
+          "$description": "Etiqueta. Se oscurece con el cursor y al pulsar. En reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Etiqueta. Se oscurece con el cursor y al pulsar. Con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Etiqueta. Se oscurece con el cursor y al pulsar. Al pulsar."
+        }
+      },
+      "indicator": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.default}",
+          "$description": "Línea del indicador. Transparente: solo la lleva la elegida. En reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.default}",
+          "$description": "Línea del indicador. Transparente: solo la lleva la elegida. Con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.default}",
+          "$description": "Línea del indicador. Transparente: solo la lleva la elegida. Al pulsar."
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Anillo de foco de teclado."
+      }
+    },
+    "selected": {
+      "$description": "Pestaña elegida: la etiqueta en text.body.default y la línea del indicador del color de acción, que da 3:1 o más contra las tres superficies en los dos temas.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.tertiary.bg.default}",
+          "$description": "Fondo de la pestaña: transparente en reposo y sombreado al interactuar. En reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{surface.states.hover-subtle}",
+          "$description": "Fondo de la pestaña: transparente en reposo y sombreado al interactuar. Con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{surface.states.active-subtle}",
+          "$description": "Fondo de la pestaña: transparente en reposo y sombreado al interactuar. Al pulsar."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Etiqueta. En reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Etiqueta. Con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Etiqueta. Al pulsar."
+        }
+      },
+      "indicator": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.secondary.border.default}",
+          "$description": "Línea del indicador. Del color de acción. En reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.secondary.border.hover}",
+          "$description": "Línea del indicador. Del color de acción. Con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.secondary.border.active}",
+          "$description": "Línea del indicador. Del color de acción. Al pulsar."
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Anillo de foco de teclado."
+      }
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "{spacing.48}",
+      "$description": "Alto de la pestaña, que es también su área táctil en las apps."
+    },
+    "padding-horizontal": {
+      "$type": "dimension",
+      "$value": "{spacing.16}",
+      "$description": "Relleno a izquierda y derecha de la etiqueta."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{spacing.8}",
+      "$description": "Separación entre la etiqueta y el contador."
+    },
+    "indicator-height": {
+      "$type": "dimension",
+      "$value": "{border-width.3}",
+      "$description": "Grosor de la línea del indicador de la pestaña elegida."
+    },
+    "font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.label.md}",
+      "$description": "Tamaño de la etiqueta."
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.label}",
+      "$description": "Familia de la etiqueta."
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}",
+      "$description": "Peso de la etiqueta, el mismo elegida o no: cambiar de peso al elegir movería las pestañas vecinas."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.label}",
+      "$description": "Interlineado de la etiqueta: una sola línea."
+    },
+    "focus-ring": {
+      "width": {
+        "$type": "dimension",
+        "$value": "{focus.width}",
+        "$description": "Grosor del anillo de foco."
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{focus.offset}",
+        "$description": "Separación del anillo de foco, por dentro de la pestaña para que no lo corte la fila al desplazarse."
+      }
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.fast}",
+      "$description": "Lo que tarda en cambiar el fondo, el color de la etiqueta y el indicador."
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.default}",
+      "$description": "Curva de esa transición."
+    }
+  }
+}

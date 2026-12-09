@@ -1,0 +1,274 @@
+{
+  "tag": {
+    "$description": "Tokens del Tag. Regla: componente → semántico → primitivo. Propuesta de /dsdd (14/11/2026), desde el Tag (Chips) de Web y el Chip de Android e iOS de producción: sin marcar lleva contorno, y marcado se rellena y enseña la marca.",
+    "unselected": {
+      "$description": "Sin marcar, y también el Tag que se quita: fondo de campo, contorno que llega a 3:1 sobre las tres superficies en los dos temas y texto de campo.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{surface.states.hover-subtle}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{surface.states.active-subtle}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.bg.disabled}"
+        },
+        "$description": "Relleno de la píldora."
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.text.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{field.text.default}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{field.text.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.text.disabled}"
+        },
+        "$description": "Etiqueta y contador."
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.border.strong}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{field.border.hover}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{border.contrast}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.border.disabled}"
+        },
+        "$description": "Contorno de la píldora."
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}"
+        },
+        "$description": "Icono de inicio y X de quitar."
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Anillo de foco de teclado alrededor de la píldora."
+      }
+    },
+    "selected": {
+      "$description": "Marcado: relleno de la acción principal, texto claro y la marca al principio. El contorno es del color del relleno, así que no cambia el tamaño.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.primary.bg.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.primary.bg.hover}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.primary.bg.active}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.bg.disabled}"
+        },
+        "$description": "Relleno de la píldora."
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.primary.text.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.primary.text.hover}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.primary.text.active}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.text.disabled}"
+        },
+        "$description": "Etiqueta y contador."
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.primary.bg.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.primary.bg.hover}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.primary.bg.active}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.bg.disabled}"
+        },
+        "$description": "Contorno, del color del relleno."
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.primary.text.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.text.disabled}"
+        },
+        "$description": "La marca."
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Anillo de foco de teclado alrededor de la píldora."
+      }
+    },
+    "swatch": {
+      "$description": "La muestra de la opción, de color o con imagen: su relleno o su imagen son el dato del catálogo, y su contorno, su relleno de espera y su atenuación, tokens.",
+      "border": {
+        "$type": "color",
+        "$value": "{border.default}",
+        "$description": "Contorno de las dos muestras: hace visibles el blanco, el transparente y el borde de una imagen clara."
+      },
+      "placeholder": {
+        "$type": "color",
+        "$value": "{surface.disabled}",
+        "$description": "Relleno de la muestra con imagen mientras carga o si no llega: el gris del Image y del Skeleton."
+      },
+      "disabled-opacity": {
+        "$type": "number",
+        "$value": "{opacity.disabled}",
+        "$description": "Opacidad de las dos muestras en un Tag deshabilitado: su color y su imagen son datos sin color de deshabilitado, como el contenido de una Card."
+      }
+    },
+    "size": {
+      "$description": "Medidas por tamaño. Las apps usan md.",
+      "sm": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.sm}",
+          "$description": "Alto de la píldora."
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.12}",
+          "$description": "Relleno a izquierda y derecha."
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.4}",
+          "$description": "Separación entre la marca o el icono, la etiqueta, el contador y la X."
+        },
+        "icon-size": {
+          "$type": "dimension",
+          "$value": "{size.icon.xs}",
+          "$description": "Tamaño de la marca, del icono, de las dos muestras y de la X."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.label.sm}",
+          "$description": "Tamaño de la etiqueta y del contador."
+        }
+      },
+      "md": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.md}",
+          "$description": "Alto de la píldora."
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.16}",
+          "$description": "Relleno a izquierda y derecha."
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.8}",
+          "$description": "Separación entre la marca o el icono, la etiqueta, el contador y la X."
+        },
+        "icon-size": {
+          "$type": "dimension",
+          "$value": "{size.icon.sm}",
+          "$description": "Tamaño de la marca, del icono, de las dos muestras y de la X."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.label.md}",
+          "$description": "Tamaño de la etiqueta y del contador."
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.full}",
+      "$description": "Esquinas: píldora."
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.1}",
+      "$description": "Grosor del contorno, el mismo marcado y sin marcar."
+    },
+    "group-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.8}",
+      "$description": "Separación entre Tags vecinos, en la fila y entre filas."
+    },
+    "focus-ring": {
+      "width": {
+        "$type": "dimension",
+        "$value": "{focus.width}",
+        "$description": "Grosor del anillo de foco."
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{focus.offset}",
+        "$description": "Separación entre la píldora y el anillo."
+      }
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.label}",
+      "$description": "Familia de la etiqueta y del contador."
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}",
+      "$description": "Peso de la etiqueta y del contador: 600, como las etiquetas del Button."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.label}",
+      "$description": "Interlineado de la etiqueta y del contador."
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schemas/pattern.schema.json",
+  "schemaVersion": "1.2.0",
+  "kind": "composition",
+  "id": "product-carousel",
+  "name": "ProductCarousel",
+  "version": "0.1.1",
+  "status": "beta",
+  "description": "Una selección de productos que se desliza: «Te puede interesar», «Lo más vendido en celulares». Un Carousel multiple con una ProductCard en cada diapositiva, con el título de la selección y el enlace al listado completo.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "parts": [
+    {
+      "name": "carousel",
+      "component": "carousel",
+      "config": {
+        "variant": "multiple",
+        "autoplay": false
+      },
+      "required": true,
+      "order": 1,
+      "description": "El Carousel multiple, con el título de la selección («Te puede interesar») y, si hay listado, «Ver todo»."
+    },
+    {
+      "name": "product",
+      "pattern": "product-card",
+      "in": "carousel.slides",
+      "required": true,
+      "order": 2,
+      "description": "Una ProductCard por producto, igual que en cualquier listado."
+    }
+  ],
+  "rules": {
+    "always": [
+      "El título dice qué tienen en común los productos: «Te puede interesar», «Lo más vendido en celulares».",
+      "Solo ProductCard, todas del mismo alto, y hasta 12.",
+      "«Ver todo» cuando hay un listado completo detrás.",
+      "En las apps, sin flechas: se desplaza como una lista."
+    ],
+    "never": [
+      "Avance automático: se comparan productos, no se anuncian.",
+      "Mezclar tarjetas de producto con banners u otro contenido.",
+      "Un ProductCarousel sin título."
+    ]
+  }
+}

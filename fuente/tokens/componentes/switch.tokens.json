@@ -1,0 +1,298 @@
+{
+  "switch": {
+    "$description": "Tokens del componente Switch: ajuste fino. Regla: componente → semántico → primitivo. Propuesta de /dsdd (14/11/2026), desde el Switch de producción de Web, Android e iOS: el carril apagado lleva contorno y el pulgar contrasta con el carril en los dos temas.",
+    "unchecked": {
+      "$description": "Interruptor apagado: carril con contorno y pulgar del mismo gris, a la izquierda.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.bg.disabled}"
+        },
+        "$description": "Relleno del carril."
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.border.strong}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{field.border.hover}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{border.contrast}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.border.disabled}"
+        },
+        "$description": "Contorno del carril: 3:1 sobre las tres superficies en los dos temas."
+      },
+      "thumb": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.border.strong}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{field.border.hover}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{border.contrast}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}"
+        },
+        "$description": "Pulgar: el mismo gris que el contorno, 3:1 sobre el relleno del carril en los dos temas."
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Anillo de foco de teclado alrededor del carril."
+      }
+    },
+    "checked": {
+      "$description": "Interruptor encendido: carril relleno y pulgar claro, a la derecha. Usa border.selected y no la rampa de action.primary.bg, que en Coppel Dark se queda por debajo de 3:1 sobre surface.raised.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.selected}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{border.states.hover}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{border.states.active}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.bg.disabled}"
+        },
+        "$description": "Relleno del carril."
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.selected}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{border.states.hover}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{border.states.active}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.bg.disabled}"
+        },
+        "$description": "Contorno: el mismo color que el relleno."
+      },
+      "thumb": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.inverse}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{icon.inverse}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{icon.inverse}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.text.disabled}"
+        },
+        "$description": "Pulgar: blanco en Coppel Light y azul marino en Coppel Dark, 3:1 sobre el carril en los dos."
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Anillo de foco de teclado alrededor del carril."
+      }
+    },
+    "label": {
+      "$description": "Etiqueta (data.label).",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}"
+        }
+      }
+    },
+    "helper": {
+      "$description": "Texto de ayuda (data.helperText).",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.secondary}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}"
+        }
+      }
+    },
+    "size": {
+      "$description": "Medidas por config.size. El pulgar mide el alto del carril menos dos veces switch.thumb-inset; lg es el de las apps.",
+      "sm": {
+        "width": {
+          "$type": "dimension",
+          "$value": "{spacing.32}",
+          "$description": "Ancho del carril."
+        },
+        "height": {
+          "$type": "dimension",
+          "$value": "{spacing.20}",
+          "$description": "Alto del carril."
+        },
+        "thumb": {
+          "$type": "dimension",
+          "$value": "{spacing.12}",
+          "$description": "Diámetro del pulgar."
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.8}",
+          "$description": "Separación entre la etiqueta y el carril."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.md}",
+          "$description": "Etiqueta."
+        }
+      },
+      "md": {
+        "width": {
+          "$type": "dimension",
+          "$value": "{spacing.40}"
+        },
+        "height": {
+          "$type": "dimension",
+          "$value": "{spacing.24}"
+        },
+        "thumb": {
+          "$type": "dimension",
+          "$value": "{spacing.16}"
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.12}"
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.lg}"
+        }
+      },
+      "lg": {
+        "width": {
+          "$type": "dimension",
+          "$value": "{spacing.56}"
+        },
+        "height": {
+          "$type": "dimension",
+          "$value": "{spacing.32}"
+        },
+        "thumb": {
+          "$type": "dimension",
+          "$value": "{spacing.24}"
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.16}"
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.lg}"
+        }
+      }
+    },
+    "thumb-inset": {
+      "$type": "dimension",
+      "$value": "{spacing.4}",
+      "$description": "Separación entre el pulgar y el borde exterior del carril, en los dos extremos."
+    },
+    "helper-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.body.sm}",
+      "$description": "Texto de ayuda."
+    },
+    "text-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.2}",
+      "$description": "Separación entre la etiqueta y el texto de ayuda."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.full}",
+      "$description": "Radio del carril y del pulgar: píldora y círculo."
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.2}",
+      "$description": "Grosor del contorno del carril."
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.body}"
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}",
+      "$description": "Peso de la etiqueta, el mismo que en el Checkbox: en Book (font-weight.body), la familia del DSDD pinta el 65 % de la tinta del Poppins Regular de producción."
+    },
+    "helper-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.body}",
+      "$description": "Peso del texto de ayuda."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.body}"
+    },
+    "focus-ring": {
+      "$description": "Anillo de foco de teclado alrededor del carril.",
+      "width": {
+        "$type": "dimension",
+        "$value": "{focus.width}"
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{focus.offset}"
+      }
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.fast}",
+      "$description": "El pulgar se desliza y el carril cambia de color. Con «reducir movimiento», cambia sin desplazamiento."
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.default}"
+    }
+  }
+}

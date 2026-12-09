@@ -1,0 +1,143 @@
+{
+  "card": {
+    "$description": "Tokens de la Card: la superficie que agrupa contenido, con borde o sombra. Regla: componente → semántico → primitivo. Propuesta de /dsdd (14/11/2026), desde la Card [Plantilla] de Web y la Card de Android e iOS de producción. El contenido de sus huecos lleva sus propios tokens.",
+    "outline": {
+      "$description": "Con borde: se separa de lo que la rodea por su contorno, a 3:1 sobre las tres superficies. La única que se pulsa.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.raised}",
+          "$description": "Fondo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{surface.raised}",
+          "$description": "Fondo con el cursor encima: no cambia, cambia el borde."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{surface.raised}",
+          "$description": "Fondo al pulsar: no cambia, cambia el borde."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{surface.raised}",
+          "$description": "Fondo de una tarjeta deshabilitada: la atenúa card.disabled-opacity."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.border.strong}",
+          "$description": "Borde: el contorno de algo que solo se reconoce por su borde, 3:1 sobre las tres superficies."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{border.states.hover}",
+          "$description": "Borde con el cursor encima, en una tarjeta que se pulsa."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{border.states.active}",
+          "$description": "Borde al pulsar."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{border.disabled}",
+          "$description": "Borde de una tarjeta deshabilitada."
+        }
+      }
+    },
+    "elevated": {
+      "$description": "Con sombra: para agrupar contenido que no se pulsa, sobre el fondo de la página.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.raised}",
+          "$description": "Fondo."
+        }
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{elevation.low}",
+        "$description": "Sombra que la separa del fondo. No llega a 3:1: por eso no se pulsa."
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.sm}",
+      "$description": "Radio de las esquinas."
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.1}",
+      "$description": "Grosor del borde de outline, igual en todos los estados: al pulsar cambia el color, no el grosor."
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{focus.color.default}",
+      "$description": "Anillo de foco de una tarjeta que se pulsa, por fuera."
+    },
+    "focus-ring-width": {
+      "$type": "dimension",
+      "$value": "{focus.width}",
+      "$description": "Grosor del anillo de foco."
+    },
+    "focus-ring-offset": {
+      "$type": "dimension",
+      "$value": "{focus.offset}",
+      "$description": "Separación entre el anillo y el borde."
+    },
+    "disabled-opacity": {
+      "$type": "number",
+      "$value": "{opacity.disabled}",
+      "$description": "Opacidad de una tarjeta deshabilitada: atenúa también su contenido, que no tiene colores propios de deshabilitado."
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.fast}",
+      "$description": "Lo que tarda el borde en cambiar con el cursor y al pulsar."
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.default}",
+      "$description": "Curva de ese cambio."
+    },
+    "padding": {
+      "$description": "Relleno por config.padding.",
+      "sm": {
+        "$type": "dimension",
+        "$value": "{spacing.12}",
+        "$description": "Relleno en listas densas."
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{spacing.16}",
+        "$description": "Relleno por defecto."
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{spacing.24}",
+        "$description": "Relleno de una tarjeta destacada."
+      }
+    },
+    "gap": {
+      "$description": "Separación entre cabecera, cuerpo y acciones, por config.padding.",
+      "sm": {
+        "$type": "dimension",
+        "$value": "{spacing.8}",
+        "$description": "Separación con relleno sm."
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{spacing.12}",
+        "$description": "Separación con relleno md."
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{spacing.16}",
+        "$description": "Separación con relleno lg."
+      }
+    }
+  }
+}

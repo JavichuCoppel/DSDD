@@ -1,0 +1,276 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "text-area",
+  "name": "TextArea",
+  "version": "0.2.2",
+  "category": "inputs",
+  "description": "Campo de varias líneas para escribir un texto libre, como un comentario o unas indicaciones de entrega, con su etiqueta encima, su texto de ayuda, su error y su contador.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "label",
+      "kind": "text",
+      "required": true,
+      "description": "El nombre del dato, encima de la caja y siempre visible. Es el nombre accesible del campo."
+    },
+    {
+      "name": "required-indicator",
+      "kind": "indicator",
+      "presentWhen": "config.required",
+      "description": "El asterisco detrás de la etiqueta. No es la única señal: el campo se anuncia como obligatorio."
+    },
+    {
+      "name": "box",
+      "kind": "control",
+      "required": true,
+      "interactive": true,
+      "description": "El rectángulo con borde donde se escribe. Mide config.rows filas, crece hasta config.maxRows y después se desplaza por dentro. Se pulsa en cualquier punto y pone el foco en el texto."
+    },
+    {
+      "name": "value",
+      "kind": "text",
+      "required": true,
+      "description": "Lo que escribe la persona (bindings.value), en varias líneas, o el placeholder si está vacío."
+    },
+    {
+      "name": "helper-text",
+      "kind": "text",
+      "presentWhen": "data.helperText",
+      "description": "Texto de apoyo debajo de la caja: qué escribir o para qué se pide."
+    },
+    {
+      "name": "error-text",
+      "kind": "text",
+      "presentWhen": "state.invalid",
+      "description": "Qué falta o qué está mal, con el icono de error delante, en el lugar del texto de ayuda."
+    },
+    {
+      "name": "counter",
+      "kind": "text",
+      "presentWhen": "config.showCounter",
+      "description": "Caracteres escritos y máximo («120/500»), debajo de la caja a la derecha. Necesita config.maxLength."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, checkout-delivery-notes)."
+  },
+  "data": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "part": "label",
+      "maxWords": 3,
+      "description": "El nombre del dato, corto (hasta tres palabras), con mayúscula inicial y tildes, sin punto final, signos de exclamación o interrogación ni emojis («Indicaciones de entrega»)."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "part": "value",
+      "description": "Un ejemplo de lo que se espera («Casa azul, junto a la farmacia»). Nunca sustituye a la etiqueta ni a la ayuda: desaparece al escribir."
+    },
+    {
+      "name": "helperText",
+      "type": "string",
+      "part": "helper-text",
+      "description": "Texto de ayuda: qué escribir o para qué se pide."
+    },
+    {
+      "name": "errorText",
+      "type": "string",
+      "part": "error-text",
+      "description": "Qué tiene que hacer la persona para corregir el error («Cuéntanos qué pasó, con al menos 10 caracteres»). Sustituye a helperText mientras state.invalid es true."
+    }
+  ],
+  "bindings": [
+    {
+      "name": "value",
+      "type": "string",
+      "default": "",
+      "changeEvent": "onValueChange",
+      "part": "value",
+      "description": "El texto del campo, con sus saltos de línea. La persona lo cambia al escribir o al pegar: se emite onValueChange con el texto nuevo, y quien usa el componente lo guarda."
+    }
+  ],
+  "config": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "part": "box",
+      "tokens": [
+        "text-area.size.*"
+      ],
+      "description": "Tamaño del texto y del relleno de la caja, de los tokens text-area.size.*: sm para tablas y paneles densos en web, md por defecto en web y lg en las apps. El mismo que el del TextField al que acompaña."
+    },
+    {
+      "name": "rows",
+      "type": "number",
+      "default": 3,
+      "part": "box",
+      "description": "Filas que se ven con el campo vacío. Es el alto mínimo de la caja."
+    },
+    {
+      "name": "maxRows",
+      "type": "number",
+      "default": 6,
+      "part": "box",
+      "description": "Filas hasta las que crece la caja al escribir. A partir de ahí no crece más y el texto se desplaza por dentro."
+    },
+    {
+      "name": "showCounter",
+      "type": "boolean",
+      "default": false,
+      "part": "counter",
+      "description": "Enseña el contador «escritos/máximo». Solo con config.maxLength."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": false,
+      "part": "required-indicator",
+      "description": "Hay que rellenarlo para continuar. Pinta el asterisco y anuncia el campo como obligatorio; la comprobación la describe validation."
+    },
+    {
+      "name": "minLength",
+      "type": "number",
+      "description": "Mínimo de caracteres. Lo comprueba validation al salir del campo."
+    },
+    {
+      "name": "maxLength",
+      "type": "number",
+      "description": "Máximo de caracteres. El campo no deja escribir más, así que no es una comprobación de validation: nunca se pasa."
+    }
+  ],
+  "state": [
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "part": "box",
+      "description": "Hay un error: la caja pasa al borde de error y data.errorText sustituye al texto de ayuda."
+    },
+    {
+      "name": "readOnly",
+      "type": "boolean",
+      "default": false,
+      "part": "box",
+      "description": "Se ve y se puede seleccionar y copiar, pero no cambiar. Recibe el foco, a diferencia de disabled.",
+      "overrides": [
+        "events.onValueChange",
+        "state.invalid"
+      ]
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "No se puede usar ni enfocar. Debe explicarse por qué en la pantalla.",
+      "overrides": [
+        "interactions",
+        "events.onValueChange",
+        "state.invalid",
+        "state.readOnly"
+      ]
+    }
+  ],
+  "interactions": {
+    "box": [
+      "hover",
+      "focus"
+    ]
+  },
+  "accessibility": {
+    "role": "textbox",
+    "keyboard": [
+      "activate"
+    ],
+    "properties": [
+      {
+        "name": "hint",
+        "type": "string",
+        "description": "Pista adicional que no está en la pantalla. Si hay helperText o errorText, ya se anuncian."
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onValueChange",
+      "type": "event",
+      "payload": "string",
+      "description": "Se emite con cada cambio del texto. Es el aviso de cambio de bindings.value. No se emite con disabled ni con readOnly."
+    }
+  ],
+  "validation": {
+    "checks": [
+      "required",
+      "minLength"
+    ],
+    "showOn": "blur",
+    "sets": "state.invalid",
+    "message": "data.errorText"
+  },
+  "constraints": [
+    {
+      "when": {
+        "state.invalid": true
+      },
+      "require": {
+        "present": "data.errorText"
+      },
+      "severity": "error",
+      "message": "Un error necesita su texto: data.errorText dice qué hacer."
+    },
+    {
+      "when": {
+        "config.showCounter": true
+      },
+      "require": {
+        "present": "config.maxLength"
+      },
+      "severity": "error",
+      "message": "El contador necesita un máximo: config.maxLength."
+    },
+    {
+      "when": {
+        "config.required": true
+      },
+      "require": {
+        "present": "data.errorText"
+      },
+      "severity": "warning",
+      "message": "Un campo obligatorio necesita el texto que se enseña si se deja vacío."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/mensajes-de-error"
+  },
+  "rules": {
+    "always": [
+      "La etiqueta encima de la caja, siempre visible: corta, con mayúscula inicial y sin punto final.",
+      "config.maxLength con config.showCounter cuando el texto tiene un límite, para que la persona vea cuánto le queda.",
+      "config.rows según lo que se espera escribir: 3 para unas indicaciones, más para un comentario.",
+      "El error se enseña al salir del campo y dice cómo corregirlo, en data.errorText.",
+      "El mismo config.size que el resto de campos del formulario."
+    ],
+    "never": [
+      "Un dato de una sola línea, como un nombre o un correo: eso es un TextField.",
+      "Una caja que la persona tiene que redimensionar a mano: crece sola hasta config.maxRows.",
+      "El placeholder como etiqueta o como única instrucción: desaparece al escribir.",
+      "El color como única señal del error: data.errorText lo dice con palabras y lleva su icono.",
+      "disabled para enseñar un texto que no se puede cambiar: eso es readOnly."
+    ]
+  }
+}

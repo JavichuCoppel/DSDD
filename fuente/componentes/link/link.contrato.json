@@ -1,0 +1,158 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "link",
+  "name": "Link",
+  "version": "0.2.1",
+  "category": "navigation",
+  "description": "Lleva a otra página, a otra pantalla de la app, a otra parte de la misma página o a un archivo, con un texto subrayado.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "interactive": true,
+      "description": "Lo que se pulsa: el texto y sus iconos. Su área accesible crece en cada plataforma sin que crezca el dibujo."
+    },
+    {
+      "name": "leading-icon",
+      "kind": "icon",
+      "presentWhen": "data.startIcon",
+      "description": "Icono antes del texto, en el color del texto. Para volver, chevron-left."
+    },
+    {
+      "name": "label",
+      "kind": "text",
+      "required": true,
+      "description": "El texto del enlace, siempre subrayado. Dice adónde lleva."
+    },
+    {
+      "name": "trailing-icon",
+      "kind": "icon",
+      "presentWhen": "data.endIcon",
+      "description": "Icono después del texto, en el color del texto. Para seguir, chevron-right; para descargar, download."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, home-brands-see-all)."
+  },
+  "data": [
+    {
+      "name": "href",
+      "type": "string",
+      "required": true,
+      "description": "Destino: una dirección web, una ruta de la app, un ancla de la misma página o un archivo. No se pinta."
+    },
+    {
+      "name": "startIcon",
+      "type": "icon",
+      "description": "Icono de la librería del DSDD antes del texto. Sin él, la parte no se pinta.",
+      "part": "leading-icon"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Texto del enlace. Dice adónde lleva, también leído fuera de su frase.",
+      "part": "label"
+    },
+    {
+      "name": "endIcon",
+      "type": "icon",
+      "description": "Icono de la librería del DSDD después del texto. Sin él, la parte no se pinta.",
+      "part": "trailing-icon"
+    }
+  ],
+  "bindings": [],
+  "config": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "description": "Tamaño del texto y de los iconos: el mismo que el del texto que lo rodea.",
+      "tokens": [
+        "link.size.*"
+      ],
+      "part": "container"
+    }
+  ],
+  "state": [
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "El destino no está disponible ahora. Se ve en gris, sigue subrayado y no responde.",
+      "overrides": [
+        "interactions",
+        "events.onPress"
+      ],
+      "tokens": [
+        "link.text.disabled"
+      ]
+    }
+  ],
+  "interactions": {
+    "container": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "link",
+    "keyboard": [
+      "activate"
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Nombre accesible cuando el texto visible no basta fuera de contexto, como «Ver más» en una lista de tarjetas. Empieza por el texto visible.",
+        "part": "container"
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onPress",
+      "type": "event",
+      "description": "Se emite al pulsar el enlace, con su destino (data.href), para que quien lo usa navegue. Es el mismo aviso que onLinkPress del Text.",
+      "payload": "string"
+    }
+  ],
+  "constraints": [],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Para llevar a otro sitio: otra página, otra pantalla de la app, otra parte de la misma página o un archivo que se descarga.",
+      "Con un texto que diga adónde lleva, también leído fuera de su frase.",
+      "Si abre fuera de donde se está (otra pestaña, el navegador o un archivo), el texto lo dice.",
+      "endIcon chevron-right para seguir hacia más contenido, y startIcon chevron-left para volver.",
+      "config.size igual al tamaño del texto que lo rodea."
+    ],
+    "never": [
+      "Para una acción que no lleva a otro sitio, como guardar, enviar o «Mostrar más»: eso es un Button, tertiary si tiene que verse discreto.",
+      "Dentro de una frase de un Text: el enlace en línea es el del propio Text, con los mismos colores.",
+      "Con un texto que no dice adónde lleva, como «Haz clic aquí» o «Más información» sueltos.",
+      "disabled sin explicar al lado por qué no se puede ir.",
+      "Sobre surface.background.primary en Coppel Light: el texto no llega a 4,5:1."
+    ]
+  },
+  "openQuestions": [
+    "¿Un enlace a un sitio que no es de Coppel lleva un aviso obligatorio por política de la empresa (un texto o un icono)?"
+  ]
+}

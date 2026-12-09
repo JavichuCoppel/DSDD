@@ -1,0 +1,165 @@
+{
+  "$description": "Tokens del componente Drawer (propuesta de /dsdd, 25/11/2026, CDS-T57). Regla: componente → semántico → primitivo. Un solo juego para sus dos formas: el panel lateral, desde el punto de corte md, y la hoja inferior, por debajo. El punto de corte es un primitivo (breakpoint.md) y no lleva token de componente: lo nombra drawer.web.md. El velo, la capa y la sombra salen de surface.overlay, layer.* y elevation.overlay, como en el Modal y el BottomSheet. Cerrar es un IconButton tertiary-neutral md y las acciones son Button: sus colores son los de esos componentes y no se repiten aquí (regla 31).",
+  "drawer": {
+    "bg": {
+      "default": {
+        "$type": "color",
+        "$value": "{surface.raised}",
+        "$description": "Fondo del panel."
+      }
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": "{border.default}",
+        "$description": "Borde del panel. En Coppel Dark es lo que lo separa del velo: el panel no llega a 3:1 contra el fondo velado y el borde sí."
+      }
+    },
+    "title": {
+      "$description": "El título.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.heading.default}",
+          "$description": "Color del título."
+        }
+      },
+      "typography": {
+        "$type": "typography",
+        "$value": "{typography.subheader.1}",
+        "$description": "Estilo del título: subheader 1, el del Modal y el BottomSheet."
+      }
+    },
+    "handle": {
+      "$description": "El asa de la hoja inferior: la barra que dice que se arrastra. En el panel lateral no se pinta.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.default}",
+          "$description": "Color del asa."
+        }
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{spacing.32}",
+        "$description": "Ancho del asa."
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "{spacing.4}",
+        "$description": "Alto del asa."
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{rounded.full}",
+        "$description": "Radio del asa: extremos redondos."
+      }
+    },
+    "scrim": {
+      "$description": "El velo detrás del panel.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.overlay}",
+          "$description": "Color del velo."
+        }
+      },
+      "layer": {
+        "$type": "number",
+        "$value": "{layer.overlay}",
+        "$description": "Orden de apilado del velo."
+      }
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": "{size.dialog.lg}",
+      "$description": "Ancho del panel lateral, y ancho máximo de la hoja inferior: con el teléfono en horizontal queda centrada."
+    },
+    "margin": {
+      "$type": "dimension",
+      "$value": "{spacing.56}",
+      "$description": "Lo que queda libre de pantalla al otro lado del panel: a la izquierda del lateral y encima de la hoja inferior cuando el contenido la llena. Lo de detrás se sigue viendo y el velo se puede pulsar."
+    },
+    "side": {
+      "$description": "Medidas que solo tiene el panel lateral.",
+      "padding": {
+        "$type": "dimension",
+        "$value": "{spacing.24}",
+        "$description": "Relleno del panel lateral, en los cuatro lados, como el del Modal."
+      }
+    },
+    "bottom": {
+      "$description": "Medidas que solo tiene la hoja inferior: las del BottomSheet.",
+      "padding-top": {
+        "$type": "dimension",
+        "$value": "{spacing.8}",
+        "$description": "Relleno de arriba, encima del asa."
+      },
+      "padding-horizontal": {
+        "$type": "dimension",
+        "$value": "{spacing.16}",
+        "$description": "Relleno a izquierda y derecha."
+      },
+      "padding-bottom": {
+        "$type": "dimension",
+        "$value": "{spacing.24}",
+        "$description": "Relleno de abajo."
+      }
+    },
+    "handle-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.8}",
+      "$description": "Separación entre el asa y la cabecera, en la hoja inferior."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{spacing.16}",
+      "$description": "Separación entre la cabecera, el contenido y las acciones."
+    },
+    "header-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.12}",
+      "$description": "Separación entre el título y cerrar."
+    },
+    "actions-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.12}",
+      "$description": "Separación entre los Button de las acciones, como en el Modal y el BottomSheet."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.lg}",
+      "$description": "Radio de las dos esquinas que no tocan el borde de la pantalla: las de la izquierda en el panel lateral y las de arriba en la hoja inferior. Las otras dos van a escuadra."
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.1}",
+      "$description": "Grosor del borde del panel."
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{elevation.overlay}",
+      "$description": "Sombra del panel sobre el velo."
+    },
+    "layer": {
+      "$type": "number",
+      "$value": "{layer.modal}",
+      "$description": "Orden de apilado del panel, encima del velo."
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.slow}",
+      "$description": "Duración de la entrada y la salida: el panel recorre más pantalla que la caja del Modal, como la hoja del BottomSheet."
+    },
+    "transition-easing-enter": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.enter}",
+      "$description": "Curva de entrada."
+    },
+    "transition-easing-exit": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.exit}",
+      "$description": "Curva de salida."
+    }
+  }
+}

@@ -1,0 +1,277 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.3.0",
+  "id": "top-bar",
+  "name": "TopBar",
+  "version": "0.1.3",
+  "category": "navigation",
+  "description": "Dice en qué pantalla de la app se está y da las salidas de esa pantalla: volver, buscar y el carrito, desde una barra fija arriba.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "not-applicable",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "notApplicable": {
+    "web": "En web, la cabecera del sitio es el pattern Header."
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "La barra, fija arriba de la pantalla y de todo su ancho, con el fondo de superficie y una línea divisoria abajo. Su fondo sube por detrás de la barra de estado, que pinta el sistema. Crece solo con su contenido: la fila de la barra, el título grande y la segunda fila, si los lleva."
+    },
+    {
+      "name": "back",
+      "kind": "control",
+      "interactive": true,
+      "presentWhen": "config.showBack",
+      "description": "Vuelve a la pantalla anterior, al principio de la fila de la barra. En Android es un IconButton tertiary-neutral lg con el icono arrow-left; en iOS, el botón de volver del sistema, con su chevrón y su texto."
+    },
+    {
+      "name": "title",
+      "kind": "text",
+      "presentWhen": "data.title",
+      "description": "El nombre de la pantalla, en una línea. En config.variant default, en la fila de la barra; en large, grande y debajo de ella. Es el encabezado de la pantalla para los lectores de pantalla."
+    },
+    {
+      "name": "logo",
+      "kind": "icon",
+      "presentWhen": "config.variant",
+      "description": "La marca de Coppel, solo en config.variant home y en lugar del título: una instancia del logo de [DSDD] Icons, Spots & Assets, nunca dibujada; en Coppel Dark, su versión blanca. Es el encabezado de la pantalla y se anuncia «Coppel»."
+    },
+    {
+      "name": "actions",
+      "kind": "slot",
+      "interactive": true,
+      "description": "De una a tres acciones al final de la fila de la barra, que pone quien usa el componente: cada una es un IconButton tertiary-neutral lg, y el carrito lleva además su CounterBadge sobre el icono. Sin menú de tres puntos."
+    },
+    {
+      "name": "search",
+      "kind": "slot",
+      "interactive": true,
+      "presentWhen": "config.showSearch",
+      "description": "Es un SearchField lg con la etiqueta oculta, que pone quien usa el componente: en una segunda fila, debajo de la barra, con config.showSearch; o en la propia fila de la barra, enfocado, en config.variant search."
+    },
+    {
+      "name": "location",
+      "kind": "control",
+      "interactive": true,
+      "presentWhen": "data.location",
+      "description": "La ciudad de entrega, en una fila debajo del buscador y a todo el ancho: el icono location, el texto fijo data.locationLabel, la ciudad y el estado (data.location) y la flecha chevron-down al final. Se pulsa entera y abre la elección de la ciudad (onLocationPress)."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la barra para los tests (por ejemplo, topbar-home). Las partes que son otro componente llevan el suyo: topbar-home-search en el SearchField, topbar-home-cart en el carrito."
+  },
+  "data": [
+    {
+      "name": "title",
+      "type": "string",
+      "part": "title",
+      "maxWords": 4,
+      "description": "El nombre de la pantalla, corto y sin punto final («Hogar y muebles», «Mis pedidos»). Obligatorio en config.variant default y large; en home lo sustituye el logo, y en search no hay título."
+    },
+    {
+      "name": "locationLabel",
+      "type": "string",
+      "default": "Entrega en:",
+      "part": "location",
+      "description": "El texto fijo que va delante de la ciudad."
+    },
+    {
+      "name": "location",
+      "type": "string",
+      "part": "location",
+      "description": "La ciudad y el estado de entrega que tiene elegidos la persona («Culiacán, Sinaloa»). Solo con el buscador en la segunda fila (config.showSearch)."
+    }
+  ],
+  "bindings": [],
+  "config": [
+    {
+      "name": "variant",
+      "type": "enum",
+      "values": [
+        "default",
+        "large",
+        "home",
+        "search"
+      ],
+      "default": "default",
+      "part": "container",
+      "tokens": [
+        "top-bar.*"
+      ],
+      "tokenGroups": {
+        "default": "top-bar",
+        "large": "top-bar",
+        "home": "top-bar",
+        "search": "top-bar"
+      },
+      "description": "Qué lleva la fila de la barra. default: volver, el título y las acciones, en las pantallas interiores. large: lo mismo con el título grande debajo de la barra, que se pliega a default al hacer scroll. home: el logo de Coppel en lugar del título y sin volver, en el inicio. search: el modo búsqueda, con volver, el SearchField enfocado en la barra y solo el carrito."
+    },
+    {
+      "name": "showBack",
+      "type": "boolean",
+      "default": true,
+      "part": "back",
+      "description": "Enseña volver. Quien usa el componente lo apaga en la primera pantalla de una sección, donde no hay a qué volver, y en home."
+    },
+    {
+      "name": "showSearch",
+      "type": "boolean",
+      "default": false,
+      "part": "search",
+      "description": "Pone el SearchField en una segunda fila, debajo de la barra: siempre en home y, si la pantalla lo pide, en las interiores en lugar de la acción Buscar. Con él puede ir la ciudad de entrega."
+    }
+  ],
+  "state": [],
+  "interactions": {
+    "back": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ],
+    "location": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "banner",
+    "keyboard": [
+      "activate"
+    ],
+    "properties": [
+      {
+        "name": "backLabel",
+        "type": "string",
+        "default": "Atrás",
+        "part": "back",
+        "description": "Nombre accesible de volver en Android. En iOS lo pone el sistema: el título de la pantalla anterior o «Atrás»."
+      },
+      {
+        "name": "locationHint",
+        "type": "string",
+        "default": "Cambia la ciudad de entrega",
+        "part": "location",
+        "description": "Qué hace pulsar la ciudad de entrega, detrás de su nombre, que es el texto que se ve («Entrega en: Culiacán, Sinaloa»)."
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onBack",
+      "type": "event",
+      "payload": "none",
+      "description": "Se emite al pulsar volver: quien usa el componente vuelve a la pantalla anterior. El volver del sistema (el gesto o el botón de Android, deslizar desde el borde en iOS) lo gestiona la navegación de la app."
+    },
+    {
+      "name": "onLocationPress",
+      "type": "event",
+      "payload": "none",
+      "description": "Se emite al pulsar la ciudad de entrega: quien usa el componente abre un BottomSheet con la lista de ciudades y, al elegir una, cambia data.location. También sin sesión iniciada: la ciudad elegida se guarda en el dispositivo."
+    }
+  ],
+  "constraints": [
+    {
+      "when": {
+        "config.variant": "default"
+      },
+      "require": {
+        "present": "data.title"
+      },
+      "severity": "error",
+      "message": "Una pantalla interior dice dónde se está: config.variant default necesita data.title."
+    },
+    {
+      "when": {
+        "config.variant": "large"
+      },
+      "require": {
+        "present": "data.title"
+      },
+      "severity": "error",
+      "message": "El título grande necesita data.title."
+    },
+    {
+      "when": {
+        "config.variant": "home"
+      },
+      "require": {
+        "absent": "data.title"
+      },
+      "severity": "warning",
+      "message": "En home, el logo de Coppel ocupa el sitio del título: data.title no se ve."
+    },
+    {
+      "when": {
+        "config.variant": "search"
+      },
+      "require": {
+        "absent": "data.title"
+      },
+      "severity": "warning",
+      "message": "En el modo búsqueda, el SearchField ocupa el sitio del título: data.title no se ve."
+    },
+    {
+      "when": {
+        "config.variant": "home"
+      },
+      "require": {
+        "present": "config.showSearch"
+      },
+      "severity": "error",
+      "message": "En el inicio, el buscador va en la segunda fila (config.showSearch), debajo del logo."
+    },
+    {
+      "when": {
+        "config.showSearch": false
+      },
+      "require": {
+        "absent": "data.location"
+      },
+      "severity": "error",
+      "message": "La ciudad de entrega solo va con el buscador en la segunda fila (config.showSearch)."
+    },
+    {
+      "when": {
+        "config.variant": "search"
+      },
+      "require": {
+        "absent": "data.location"
+      },
+      "severity": "error",
+      "message": "En el modo búsqueda no hay segunda fila: la ciudad de entrega no se enseña."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "En todas las pantallas de la app, arriba y siempre a la vista: dice dónde se está y cómo salir.",
+      "En el inicio, config.variant home: el logo de Coppel, el carrito y el buscador en la segunda fila.",
+      "En las pantallas interiores, config.variant default: volver, el título de la pantalla, y Buscar y el carrito como acciones; en las categorías y los listados, el buscador en la segunda fila en lugar de Buscar.",
+      "config.variant large en las categorías y los listados, donde el título necesita más peso; se pliega a default al hacer scroll.",
+      "config.variant search mientras la persona escribe una búsqueda: volver, el SearchField enfocado y el carrito.",
+      "De una a tres acciones, cada una un IconButton tertiary-neutral lg con su data.label; el carrito, con su CounterBadge y, vacío, con data.label «Carrito vacío». Hoy ninguna pantalla lleva una tercera acción: Buscar y el carrito.",
+      "La ciudad de entrega, en el inicio y en las interiores, siempre debajo del buscador de la segunda fila, también sin sesión iniciada; al pulsarla, un BottomSheet con la lista de ciudades.",
+      "Un título de una a cuatro palabras, sin punto final, que nombra la pantalla."
+    ],
+    "never": [
+      "Más de tres acciones, ni un menú de tres puntos o «…»: lo que no cabe va en la pantalla.",
+      "Buscar en las acciones y el buscador en la segunda fila a la vez: un buscador por pantalla.",
+      "El micrófono ni otros botones junto al buscador: lo que lleva el buscador lo decide el SearchField.",
+      "La ciudad de entrega sin el buscador en la segunda fila.",
+      "Estirar la barra en vertical dejando huecos entre sus filas: crece solo con su contenido.",
+      "Para cambiar entre las secciones principales de la app: eso es el BottomNav.",
+      "El cintillo «Coppel en Tienda» dentro de la barra: va encima de ella, aparte.",
+      "En web: allí la cabecera del sitio es el pattern Header."
+    ]
+  },
+  "openQuestions": []
+}

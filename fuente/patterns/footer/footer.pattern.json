@@ -1,0 +1,92 @@
+{
+  "$schema": "../../schemas/pattern.schema.json",
+  "schemaVersion": "1.2.0",
+  "kind": "composition",
+  "id": "footer",
+  "name": "Footer",
+  "version": "1.0.1",
+  "status": "beta",
+  "description": "El pie del sitio web: columnas de enlaces, descarga de la app, certificados y el texto legal. En móvil, las columnas se pliegan en un Accordion.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "not-applicable",
+    "ios": "not-applicable"
+  },
+  "notApplicable": {
+    "android": "Una app no tiene pie de página: lo legal y la ayuda viven en Mi cuenta.",
+    "ios": "Una app no tiene pie de página: lo legal y la ayuda viven en Mi cuenta."
+  },
+  "parts": [
+    {
+      "name": "column-title",
+      "component": "heading",
+      "config": {
+        "level": "subheader-2"
+      },
+      "required": true,
+      "order": 1,
+      "description": "El título de cada columna: «Ayuda», «Conócenos», «Servicios»."
+    },
+    {
+      "name": "links",
+      "component": "link",
+      "config": {
+        "size": "sm"
+      },
+      "required": true,
+      "order": 2,
+      "description": "Los enlaces de cada columna."
+    },
+    {
+      "name": "columns-mobile",
+      "component": "accordion",
+      "config": {
+        "size": "md",
+        "multiple": true
+      },
+      "required": true,
+      "order": 3,
+      "description": "En móvil, cada columna es una sección del Accordion, plegada."
+    },
+    {
+      "name": "apps",
+      "asset": "Logos · tiendas de apps",
+      "required": false,
+      "order": 4,
+      "description": "Los distintivos de App Store y Google Play, de la página Logos."
+    },
+    {
+      "name": "divider",
+      "component": "divider",
+      "config": {
+        "variant": "subtle",
+        "orientation": "horizontal",
+        "inset": "none"
+      },
+      "required": true,
+      "order": 5,
+      "description": "Separa las columnas del texto legal."
+    },
+    {
+      "name": "legal",
+      "component": "text",
+      "config": {
+        "textStyle": "sm",
+        "color": "secondary"
+      },
+      "required": true,
+      "order": 6,
+      "description": "El texto legal y el año."
+    }
+  ],
+  "rules": {
+    "always": [
+      "En móvil, las columnas se pliegan en el Accordion; en escritorio, se ven todas.",
+      "Los títulos de columna son títulos de verdad (heading), para navegar con lector de pantalla."
+    ],
+    "never": [
+      "Enlaces sin texto, solo con icono, salvo los de redes sociales con su nombre accesible."
+    ]
+  }
+}

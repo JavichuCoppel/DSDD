@@ -1,0 +1,90 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "skeleton",
+  "name": "Skeleton",
+  "version": "0.2.1",
+  "category": "status",
+  "description": "Ocupa el sitio del contenido mientras carga, con su forma, para que se vea que algo llega y la pantalla no salte cuando llega.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "shape",
+      "kind": "indicator",
+      "required": true,
+      "description": "La forma gris que ocupa el sitio de un texto, una imagen, un avatar o un botón mientras cargan. En text, una por línea. Pulsa despacio, salvo con «reducir movimiento»."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, plp-card-skeleton)."
+  },
+  "data": [],
+  "bindings": [],
+  "config": [
+    {
+      "name": "variant",
+      "type": "enum",
+      "values": [
+        "text",
+        "circle",
+        "rectangle"
+      ],
+      "default": "text",
+      "description": "La forma de lo que sustituye: text para líneas de texto, circle para un avatar o un icono redondo, rectangle para una imagen, un botón, una etiqueta o un bloque.",
+      "tokens": [
+        "skeleton.text.*",
+        "skeleton.circle.*",
+        "skeleton.rectangle.*"
+      ],
+      "tokenGroups": {
+        "text": "skeleton.text",
+        "circle": "skeleton.circle",
+        "rectangle": "skeleton.rectangle"
+      },
+      "part": "shape"
+    },
+    {
+      "name": "lines",
+      "type": "number",
+      "default": 3,
+      "description": "Solo en text: cuántas líneas. La última es más corta, como la última línea de un párrafo. En circle y rectangle no cuenta: el tamaño lo pone quien lo usa, el de lo que sustituye.",
+      "tokens": [
+        "skeleton.text.height",
+        "skeleton.text.line-gap"
+      ],
+      "part": "shape"
+    }
+  ],
+  "state": [],
+  "interactions": {},
+  "accessibility": {
+    "role": "presentation",
+    "keyboard": [],
+    "properties": []
+  },
+  "events": [],
+  "constraints": [],
+  "rules": {
+    "always": [
+      "Cuando la espera pasa de un segundo y se conoce la estructura de lo que llega: una lista de productos, una tarjeta, un perfil.",
+      "Con la forma y el tamaño de lo que sustituye: text para los textos, circle para un avatar, rectangle para imágenes, botones y bloques.",
+      "La región que carga se marca como ocupada mientras dura, y cada Skeleton queda oculto para el lector de pantalla: se anuncia la carga una vez, no pieza a pieza.",
+      "Se sustituye por el contenido en cuanto llega, en el mismo sitio y con el mismo tamaño."
+    ],
+    "never": [
+      "Para una espera de menos de un segundo: el destello molesta más que la espera.",
+      "Cuando falla la carga: entonces va un mensaje de error, como un Alert, con la forma de volver a intentarlo.",
+      "Para un proceso cuyo avance se puede medir, como una subida: eso es una ProgressBar.",
+      "Dentro de un control, como un botón que envía: eso es el loading del Button.",
+      "Cuando no se conoce la forma de lo que llega: eso es un Spinner.",
+      "Con texto dentro: el Skeleton no dice nada, solo ocupa el sitio.",
+      "Sobre surface.background.primary: la forma y el fondo son del mismo gris y no se ve."
+    ]
+  }
+}

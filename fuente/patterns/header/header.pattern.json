@@ -1,0 +1,117 @@
+{
+  "$schema": "../../schemas/pattern.schema.json",
+  "schemaVersion": "1.2.0",
+  "kind": "composition",
+  "id": "header",
+  "name": "Header",
+  "version": "1.0.1",
+  "status": "beta",
+  "description": "La cabecera del sitio web de Coppel: logotipo, búsqueda, cuenta, favoritos y carrito con su contador, y la navegación por categorías.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "not-applicable",
+    "ios": "not-applicable"
+  },
+  "notApplicable": {
+    "android": "En la app, la cabecera es el TopBar y la navegación principal, el BottomNav.",
+    "ios": "En la app, la cabecera es el TopBar y la navegación principal, el BottomNav."
+  },
+  "parts": [
+    {
+      "name": "logo",
+      "asset": "logo / coppel",
+      "required": true,
+      "order": 1,
+      "description": "El logotipo de Coppel, de la página Logos, como enlace a Inicio."
+    },
+    {
+      "name": "search",
+      "component": "search-field",
+      "config": {
+        "size": "md",
+        "labelHidden": true,
+        "showSubmitButton": true
+      },
+      "required": true,
+      "order": 2,
+      "description": "La búsqueda de productos, con la etiqueta oculta («Buscar en Coppel») y el botón de buscar."
+    },
+    {
+      "name": "account",
+      "component": "link",
+      "config": {
+        "size": "sm"
+      },
+      "required": true,
+      "order": 3,
+      "description": "«Mi cuenta» o «Iniciar sesión»."
+    },
+    {
+      "name": "favorites",
+      "component": "icon-button",
+      "config": {
+        "variant": "tertiary-neutral",
+        "size": "md"
+      },
+      "required": false,
+      "order": 4,
+      "description": "Favoritos."
+    },
+    {
+      "name": "cart",
+      "component": "icon-button",
+      "config": {
+        "variant": "tertiary-neutral",
+        "size": "md"
+      },
+      "required": true,
+      "order": 5,
+      "description": "El carrito. Su nombre accesible lleva el número: «Carrito, 3 productos»."
+    },
+    {
+      "name": "cart-count",
+      "component": "counter-badge",
+      "config": {
+        "variant": "number",
+        "max": 99
+      },
+      "required": false,
+      "order": 6,
+      "description": "Cuántos productos hay en el carrito, sobre su icono."
+    },
+    {
+      "name": "categories",
+      "component": "link",
+      "config": {
+        "size": "sm"
+      },
+      "required": true,
+      "order": 7,
+      "description": "Los enlaces a las categorías, en una fila bajo la búsqueda (en móvil, en el menú)."
+    },
+    {
+      "name": "divider",
+      "component": "divider",
+      "config": {
+        "variant": "subtle",
+        "orientation": "horizontal",
+        "inset": "none"
+      },
+      "required": false,
+      "order": 8,
+      "description": "La línea que separa la cabecera del contenido."
+    }
+  ],
+  "rules": {
+    "always": [
+      "El logotipo lleva a Inicio.",
+      "La búsqueda tiene etiqueta accesible aunque no se vea.",
+      "El contador del carrito también está en el nombre accesible del botón."
+    ],
+    "never": [
+      "Más de una búsqueda en la página.",
+      "Iconos sin nombre accesible."
+    ]
+  }
+}

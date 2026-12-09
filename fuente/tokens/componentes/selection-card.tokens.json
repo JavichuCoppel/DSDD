@@ -1,0 +1,84 @@
+{
+  "selection-card": {
+    "$description": "Tokens de la SelectionCard, el grupo de tarjetas de selección. Las tarjetas llevan los suyos, selection-card-option.*. Propuesta de /dsdd (15/11/2026).",
+    "legend": {
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}"
+        }
+      }
+    },
+    "helper": {
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.secondary}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}"
+        }
+      }
+    },
+    "error": {
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.states.error.deep}",
+          "$description": "El tono deep, como el del RadioGroup."
+        }
+      }
+    },
+    "gap": {
+      "vertical": {
+        "$type": "dimension",
+        "$value": "{spacing.12}",
+        "$description": "Entre tarjetas en columna."
+      },
+      "horizontal": {
+        "$type": "dimension",
+        "$value": "{spacing.12}",
+        "$description": "Entre tarjetas en fila, y entre filas cuando pasan a la siguiente."
+      }
+    },
+    "legend-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.8}",
+      "$description": "De la leyenda a las tarjetas."
+    },
+    "text-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.4}",
+      "$description": "De las tarjetas al texto de ayuda o de error."
+    },
+    "legend-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.body.lg}"
+    },
+    "legend-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}"
+    },
+    "helper-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.body.sm}"
+    },
+    "helper-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.body}"
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.body}"
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.body}"
+    }
+  }
+}

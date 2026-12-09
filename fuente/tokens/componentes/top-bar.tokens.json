@@ -1,0 +1,207 @@
+{
+  "top-bar": {
+    "$description": "Tokens del componente TopBar: la barra de arriba de las apps. Volver (Android) y las acciones llevan los del IconButton (icon-button.*), el carrito los del CounterBadge (counter-badge.*) y el buscador los del SearchField (search-field.*). Regla: componente → semántico → primitivo. Propuesta de /dsdd (25/11/2026).",
+    "bg": {
+      "default": {
+        "$type": "color",
+        "$value": "{surface.raised}",
+        "$description": "Fondo de la barra, el de una superficie elevada: en Coppel Dark se separa del fondo de la pantalla. Sube por detrás de la barra de estado."
+      }
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": "{border.subtle}",
+        "$description": "La línea divisoria de abajo, que separa la barra del contenido que pasa por debajo al hacer scroll. Decorativa."
+      }
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.1}",
+      "$description": "Grosor de la línea divisoria."
+    },
+    "padding-horizontal": {
+      "$type": "dimension",
+      "$value": "{spacing.4}",
+      "$description": "Relleno a los lados de la fila de la barra. Con el IconButton lg, su icono queda a 16 del borde."
+    },
+    "padding-vertical": {
+      "$type": "dimension",
+      "$value": "{spacing.8}",
+      "$description": "Relleno arriba y abajo de la fila de la barra. Con el IconButton lg (size.control.lg) dentro, la fila mide 64 en Android y en iOS."
+    },
+    "title": {
+      "$description": "El título en la fila de la barra (config.variant default).",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.heading.default}",
+          "$description": "Color del título, sobre top-bar.bg."
+        }
+      },
+      "typography": {
+        "$type": "typography",
+        "$value": "{typography.subheader.2}",
+        "$description": "Estilo del título en la barra."
+      },
+      "padding-horizontal": {
+        "$type": "dimension",
+        "$value": "{spacing.12}",
+        "$description": "Relleno a los lados del título, o del logo en home: lo separa de volver y de las acciones, y sin volver lo deja a 16 del borde. En search, en iOS, va delante del buscador y lo separa del texto de volver; en Android ese hueco ya lo deja el área del IconButton de volver."
+      }
+    },
+    "large-title": {
+      "$description": "El título grande, debajo de la fila de la barra (config.variant large).",
+      "typography": {
+        "$type": "typography",
+        "$value": "{typography.header.2}",
+        "$description": "Estilo del título grande. Su color es top-bar.title.text."
+      },
+      "padding-horizontal": {
+        "$type": "dimension",
+        "$value": "{spacing.16}",
+        "$description": "Relleno a los lados del título grande."
+      },
+      "padding-top": {
+        "$type": "dimension",
+        "$value": "{spacing.8}",
+        "$description": "De la fila de la barra al título grande."
+      },
+      "padding-bottom": {
+        "$type": "dimension",
+        "$value": "{spacing.16}",
+        "$description": "Del título grande al borde de abajo, o a la segunda fila."
+      }
+    },
+    "logo": {
+      "$description": "La marca de Coppel en home.",
+      "height": {
+        "$type": "dimension",
+        "$value": "{size.icon.lg}",
+        "$description": "Alto del logo: el ancho sale de sus proporciones."
+      }
+    },
+    "search": {
+      "$description": "La segunda fila, con el SearchField (config.showSearch).",
+      "padding-horizontal": {
+        "$type": "dimension",
+        "$value": "{spacing.16}",
+        "$description": "Relleno a los lados del buscador."
+      },
+      "padding-bottom": {
+        "$type": "dimension",
+        "$value": "{spacing.8}",
+        "$description": "Del buscador al borde de abajo, o a la fila de la ciudad de entrega."
+      }
+    },
+    "location": {
+      "$description": "La fila de la ciudad de entrega, debajo del buscador. Se pulsa entera.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.tertiary.bg.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{surface.states.hover-subtle}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{surface.states.active-subtle}"
+        },
+        "$description": "Fondo de la fila: transparente en reposo, y el sombreado de cursor y de pulsado."
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{icon.default}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{icon.default}"
+        },
+        "$description": "Color del icono location y de la flecha chevron-down."
+      },
+      "label": {
+        "$description": "El texto fijo, «Entrega en:».",
+        "text": {
+          "default": {
+            "$type": "color",
+            "$value": "{text.body.secondary}"
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{text.body.secondary}"
+          },
+          "active": {
+            "$type": "color",
+            "$value": "{text.body.default}"
+          },
+          "$description": "Color del texto fijo. Al pulsar pasa a text.body.default: text.body.secondary sobre el sombreado pulsado da 4,18:1 en Coppel Light."
+        }
+      },
+      "value": {
+        "$description": "La ciudad y el estado.",
+        "text": {
+          "default": {
+            "$type": "color",
+            "$value": "{action.tertiary.text.default}"
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{action.tertiary.text.hover}"
+          },
+          "active": {
+            "$type": "color",
+            "$value": "{action.tertiary.text.active}"
+          },
+          "$description": "Color de la ciudad: el azul de acción, que dice que la fila se pulsa."
+        },
+        "font-weight": {
+          "$type": "fontWeight",
+          "$value": "{font-weight.label}",
+          "$description": "La ciudad, en seminegrita."
+        }
+      },
+      "typography": {
+        "$type": "typography",
+        "$value": "{typography.body.md}",
+        "$description": "Estilo del texto de la fila."
+      },
+      "icon-size": {
+        "$type": "dimension",
+        "$value": "{size.icon.sm}",
+        "$description": "Tamaño del icono location y de la flecha."
+      },
+      "min-height": {
+        "$type": "dimension",
+        "$value": "{size.control.lg}",
+        "$description": "Alto mínimo de la fila: el de su área táctil, para que no pise la del buscador."
+      },
+      "padding-horizontal": {
+        "$type": "dimension",
+        "$value": "{spacing.16}",
+        "$description": "Relleno a los lados de la fila, alineado con el buscador."
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{spacing.4}",
+        "$description": "Entre el icono, los textos y la flecha."
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Anillo de foco de teclado, por dentro de la fila."
+      }
+    },
+    "layer": {
+      "$type": "number",
+      "$value": "{layer.sticky}",
+      "$description": "Capa de la barra: por encima del contenido que pasa por debajo al hacer scroll."
+    }
+  }
+}

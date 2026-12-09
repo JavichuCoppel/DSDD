@@ -1,0 +1,233 @@
+{
+  "pin-field": {
+    "$description": "Tokens del componente PinField: ajuste fino. Regla: componente → semántico → primitivo. Propuesta de /dsdd (14/11/2026): la mejor versión con los semánticos actuales, sobre los field.* de la familia de campos, no la de producción.",
+    "cell": {
+      "$description": "Cada celda (parte celda).",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "focus": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "read-only": {
+          "$type": "color",
+          "$value": "{surface.background.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.bg.disabled}"
+        },
+        "$description": "Relleno de la celda."
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.border.strong}",
+          "$description": "3:1 sobre las tres superficies en los dos temas (WCAG 1.4.11): el borde es lo único que dibuja una celda vacía."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{field.border.hover}"
+        },
+        "focus": {
+          "$type": "color",
+          "$value": "{field.border.focus}",
+          "$description": "Solo en la celda que recibe el siguiente carácter."
+        },
+        "invalid": {
+          "$type": "color",
+          "$value": "{border.states.error.deep}",
+          "$description": "En todas las celdas: el error es del código entero."
+        },
+        "read-only": {
+          "$type": "color",
+          "$value": "{field.border.strong}",
+          "$description": "El mismo que el reposo: el solo lectura recibe el foco, y WCAG 1.4.11 solo exime a lo inactivo."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.border.disabled}"
+        },
+        "$description": "Borde de la celda."
+      },
+      "border-width": {
+        "default": {
+          "$type": "dimension",
+          "$value": "{border-width.1}"
+        },
+        "focus": {
+          "$type": "dimension",
+          "$value": "{border-width.2}",
+          "$description": "En la celda con el foco y en todas con error: el grosor y el color cambian a la vez, así que no depende solo del color."
+        },
+        "$description": "Grosor del borde."
+      }
+    },
+    "value": {
+      "$description": "El carácter de cada celda (parte valor), o el punto con config.mask.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.text.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.text.disabled}"
+        }
+      }
+    },
+    "label": {
+      "$description": "Etiqueta.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}"
+        }
+      }
+    },
+    "helper": {
+      "$description": "Texto de ayuda.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.secondary}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}"
+        }
+      }
+    },
+    "error": {
+      "$description": "Texto de error e icono, con state.invalid.",
+      "text": {
+        "$type": "color",
+        "$value": "{text.states.error.deep}"
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{icon.states.error.deep}"
+      }
+    },
+    "size": {
+      "$description": "Medidas por config.size. La celda es cuadrada; en una pantalla estrecha se estrecha y conserva el alto.",
+      "sm": {
+        "box": {
+          "$type": "dimension",
+          "$value": "{size.control.sm}",
+          "$description": "Lado de la celda."
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.6}",
+          "$description": "Entre celdas."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.md}",
+          "$description": "Carácter de la celda."
+        }
+      },
+      "md": {
+        "box": {
+          "$type": "dimension",
+          "$value": "{size.control.md}"
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.8}"
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.lg}"
+        }
+      },
+      "lg": {
+        "box": {
+          "$type": "dimension",
+          "$value": "{size.control.lg}"
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.8}"
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.lg}"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.sm}",
+      "$description": "Radio de cada celda, el mismo en los tres tamaños y el mismo que el de los demás campos."
+    },
+    "label-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.6}",
+      "$description": "Entre la etiqueta y las celdas."
+    },
+    "helper-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.4}",
+      "$description": "Entre las celdas y el texto de ayuda o de error."
+    },
+    "label-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.label.md}",
+      "$description": "Etiqueta, en los tres tamaños."
+    },
+    "helper-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.body.sm}",
+      "$description": "Texto de ayuda y de error."
+    },
+    "helper-icon": {
+      "$type": "dimension",
+      "$value": "{size.icon.sm}",
+      "$description": "Icono del texto de error."
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.body}"
+    },
+    "label-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}",
+      "$description": "Etiqueta en seminegrita, como en los demás campos."
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}",
+      "$description": "Carácter de la celda, en seminegrita: es texto de un control y se lee suelto, sin palabra que lo apoye."
+    },
+    "helper-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.body}",
+      "$description": "Texto de ayuda y de error."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.body}"
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.fast}"
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.default}"
+    }
+  }
+}

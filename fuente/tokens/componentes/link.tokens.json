@@ -1,0 +1,132 @@
+{
+  "$description": "Tokens del Link. Todos apuntan a semánticos.",
+  "link": {
+    "$description": "Enlace suelto: texto subrayado que lleva a otro sitio. Sin fondo ni borde: el subrayado toma el color del texto.",
+    "text": {
+      "default": {
+        "$type": "color",
+        "$value": "{text.link.default}",
+        "$description": "Texto, subrayado e iconos en reposo."
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{text.link.hover}",
+        "$description": "Texto, subrayado e iconos con el cursor encima."
+      },
+      "active": {
+        "$type": "color",
+        "$value": "{action.tertiary.text.active}",
+        "$description": "Texto, subrayado e iconos pulsados: el pulsado del Button tertiary, que da 10,77:1 sobre el fondo de página en Coppel Light y 15,03:1 en Coppel Dark. text.link.active no llega a 4,5:1 en Light, y el de hover no se distinguiría del cursor (regla 27)."
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{text.disabled}",
+        "$description": "Texto, subrayado e iconos deshabilitados."
+      }
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{focus.color.default}",
+      "$description": "Color del anillo de foco."
+    },
+    "size": {
+      "sm": {
+        "$description": "Pequeño: junto a texto de 12.",
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.sm}",
+          "$description": "Tamaño del texto."
+        },
+        "icon-size": {
+          "$type": "dimension",
+          "$value": "{size.icon.xs}",
+          "$description": "Tamaño de los iconos."
+        }
+      },
+      "md": {
+        "$description": "Mediano (por defecto): junto al texto corrido.",
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.md}",
+          "$description": "Tamaño del texto."
+        },
+        "icon-size": {
+          "$type": "dimension",
+          "$value": "{size.icon.sm}",
+          "$description": "Tamaño de los iconos."
+        }
+      },
+      "lg": {
+        "$description": "Grande: junto a texto de 16.",
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.lg}",
+          "$description": "Tamaño del texto."
+        },
+        "icon-size": {
+          "$type": "dimension",
+          "$value": "{size.icon.md}",
+          "$description": "Tamaño de los iconos."
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{spacing.4}",
+      "$description": "Separación entre los iconos y el texto."
+    },
+    "underline": {
+      "$description": "El subrayado, que va siempre.",
+      "width": {
+        "$type": "dimension",
+        "$value": "{border-width.1}",
+        "$description": "Grosor del subrayado."
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{spacing.2}",
+        "$description": "Separación entre la línea base del texto y el subrayado."
+      }
+    },
+    "focus-ring-width": {
+      "$type": "dimension",
+      "$value": "{focus.width}",
+      "$description": "Grosor del anillo de foco."
+    },
+    "focus-ring-offset": {
+      "$type": "dimension",
+      "$value": "{focus.offset}",
+      "$description": "Separación entre el enlace y su anillo."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.xs}",
+      "$description": "Radio del anillo de foco."
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.body}",
+      "$description": "Familia del texto."
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}",
+      "$description": "Peso del texto: 600, como el enlace del Alert."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.body}",
+      "$description": "Interlineado: el del texto corrido, por si el enlace ocupa dos líneas."
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.fast}",
+      "$description": "Duración del cambio de color."
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.default}",
+      "$description": "Curva del cambio de color."
+    }
+  }
+}

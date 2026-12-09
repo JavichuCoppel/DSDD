@@ -1,0 +1,171 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "card",
+  "name": "Card",
+  "version": "0.3.0",
+  "category": "containers",
+  "description": "Agrupa en una superficie el contenido que trata de una sola cosa, con cabecera, cuerpo y acciones que pone quien la usa, y puede llevar a esa cosa si se pulsa entera.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "interactive": true,
+      "description": "La superficie, con el fondo, el borde o la sombra de la variante, el radio card.radius y el relleno card.padding.<relleno>. Ocupa el ancho que le da su contenedor y crece hacia abajo con su contenido. Solo se pulsa con config.pressable."
+    },
+    {
+      "name": "header",
+      "kind": "slot",
+      "description": "Lo que dice de qué trata la tarjeta, arriba: un título, y si hace falta una imagen pequeña, un Avatar, un subtítulo o un Badge. Lo pone quien la usa. Opcional."
+    },
+    {
+      "name": "body",
+      "kind": "slot",
+      "required": true,
+      "description": "El contenido de la tarjeta: texto, una imagen, un precio, una lista. Lo pone quien la usa. Una lista de filas ListItem va a sangre: se sale del relleno de la tarjeta por los dos lados, cada fila pone el suyo con el config.size igual a config.padding, y su contenido empieza donde el del resto de la tarjeta."
+    },
+    {
+      "name": "actions",
+      "kind": "slot",
+      "description": "Los botones o enlaces de la tarjeta, abajo: como mucho uno principal. Lo pone quien la usa. Opcional, y nunca en una tarjeta que se pulsa entera."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, order-summary-card)."
+  },
+  "data": [],
+  "bindings": [],
+  "config": [
+    {
+      "name": "variant",
+      "type": "enum",
+      "values": [
+        "outline",
+        "elevated"
+      ],
+      "default": "outline",
+      "part": "container",
+      "tokens": [
+        "card.outline.*",
+        "card.elevated.*"
+      ],
+      "tokenGroups": {
+        "outline": "card.outline",
+        "elevated": "card.elevated"
+      },
+      "description": "Cómo se separa la tarjeta de lo que la rodea: outline, con un borde de 3:1 sobre las tres superficies, y elevated, con una sombra. Solo outline se pulsa."
+    },
+    {
+      "name": "padding",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "part": "container",
+      "tokens": [
+        "card.padding.*",
+        "card.gap.*"
+      ],
+      "description": "Relleno de la tarjeta y separación entre sus partes, de los tokens card.padding.* y card.gap.*: sm para listas densas, md por defecto y lg para una tarjeta destacada."
+    },
+    {
+      "name": "pressable",
+      "type": "boolean",
+      "default": false,
+      "part": "container",
+      "description": "Toda la tarjeta se pulsa y lleva a lo que describe, con su foco y su área. Su nombre accesible empieza por el título de la cabecera. Sin acciones dentro."
+    }
+  ],
+  "state": [
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Una tarjeta que se pulsa deja de pulsarse y el foco la salta; se ve atenuada con card.disabled-opacity. Debe explicarse por qué en la pantalla.",
+      "overrides": [
+        "interactions",
+        "events.onPress"
+      ]
+    }
+  ],
+  "interactions": {
+    "container": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "group",
+    "keyboard": [
+      "activate"
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Nombre accesible de la tarjeta cuando no tiene un título en la cabecera o tiene que ser otro."
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onPress",
+      "type": "event",
+      "payload": "none",
+      "description": "Se emite al pulsar una tarjeta con config.pressable. No se emite con state.disabled ni al pulsar una tarjeta que no se pulsa."
+    }
+  ],
+  "constraints": [
+    {
+      "when": {
+        "config.variant": "elevated"
+      },
+      "require": {
+        "absent": "config.pressable"
+      },
+      "severity": "error",
+      "message": "Una tarjeta que se pulsa necesita un borde de 3:1 que la delimite: config.variant outline."
+    },
+    {
+      "when": {
+        "state.disabled": true
+      },
+      "require": {
+        "present": "config.pressable"
+      },
+      "severity": "error",
+      "message": "Solo se deshabilita una tarjeta que se pulsa."
+    }
+  ],
+  "rules": {
+    "always": [
+      "Para agrupar contenido que trata de una sola cosa y que se compara o se recorre con otras iguales: un pedido, un producto, una tarjeta de crédito, un domicilio.",
+      "Un título en la cabecera que diga de qué trata la tarjeta: es su nombre accesible.",
+      "config.pressable cuando toda la tarjeta lleva a un sitio; si hay más de una cosa que hacer, sin config.pressable y con sus botones en las acciones.",
+      "Las tarjetas de una misma lista, con la misma variante, el mismo relleno y la misma estructura.",
+      "Una lista de filas ListItem en el cuerpo, a sangre y con el tamaño de fila igual al relleno de la tarjeta: sm, md o lg."
+    ],
+    "never": [
+      "Botones, enlaces o controles dentro de una tarjeta que se pulsa entera: dos cosas que se pulsan una dentro de otra.",
+      "Una tarjeta dentro de otra.",
+      "elevated en una tarjeta que se pulsa: su sombra no llega a 3:1.",
+      "Para un solo texto o un aviso: un texto va suelto y un aviso es un Alert.",
+      "Más de una acción principal en las acciones."
+    ]
+  },
+  "openQuestions": [
+    "¿Qué tarjetas de producción pasan a componer esta Card y cuáles siguen como componentes propios (ProductCard, MenuCard, InsurancePolicyCard, Data Card, Deposit Card, CardElectronicMoney)? Producción las tiene como componentes aparte."
+  ]
+}

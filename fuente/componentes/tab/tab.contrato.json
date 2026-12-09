@@ -1,0 +1,127 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.3.0",
+  "id": "tab",
+  "name": "Tab",
+  "version": "0.2.0",
+  "category": "navigation",
+  "description": "Lleva a una de las vistas de un Tabs, con su nombre y, si hace falta, cuántos elementos tiene. Nunca se usa suelta: vive dentro del Tabs, que es quien guarda la vista que se ve.",
+  "partOf": "tabs",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "interactive": true,
+      "description": "La pestaña entera: la etiqueta y, si lo hay, el contador, centrados en una línea, con el indicador abajo. Tan alta como tab.height y tan ancha como su texto más tab.padding-horizontal a cada lado, salvo con config.fullWidth del Tabs. Se pulsa en cualquier punto."
+    },
+    {
+      "name": "label",
+      "kind": "text",
+      "required": true,
+      "description": "El nombre de la vista, en una línea y nunca recortado. Más oscuro en la pestaña elegida."
+    },
+    {
+      "name": "counter",
+      "kind": "indicator",
+      "presentWhen": "data.count",
+      "description": "Es un CounterBadge number en línea (config.placement inline), con config.max 999, detrás de la etiqueta y separado de ella por tab.gap. Solo aparece con data.count mayor que 0."
+    },
+    {
+      "name": "indicator",
+      "kind": "indicator",
+      "presentWhen": "state.selected",
+      "description": "La línea de abajo, de todo el ancho de la pestaña, del color de acción. Solo en la pestaña elegida: es la señal que no depende del color del texto."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la pestaña para los tests (por ejemplo, product-detail-tab-reviews)."
+  },
+  "data": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "El valor que identifica la vista dentro del Tabs («reviews»). No se pinta: es lo que recibe onValueChange del Tabs y lo que guarda su bindings.value."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "part": "label",
+      "maxWords": 3,
+      "description": "El nombre de la vista, sin punto final («Descripción», «Métodos de pago», «Estado de cuenta»). Se pinta entero: no se recorta."
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "part": "counter",
+      "description": "Cuántos elementos hay en la vista, un entero: es el data.count de su CounterBadge («Opiniones 128»). Con 0 o sin valor no se enseña nada."
+    }
+  ],
+  "bindings": [],
+  "config": [],
+  "state": [
+    {
+      "name": "selected",
+      "type": "boolean",
+      "default": false,
+      "part": "container",
+      "tokens": [
+        "tab.selected.*"
+      ],
+      "description": "Si es la pestaña de la vista que se ve: su data.value es el bindings.value del Tabs. Lo pone el Tabs, no se cambia pestaña por pestaña. Se ve en dos señales a la vez: la línea del indicador y la etiqueta más oscura."
+    }
+  ],
+  "interactions": {
+    "container": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "tab",
+    "keyboard": [
+      "activate"
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Nombre accesible cuando tiene que ser distinto de data.label."
+      },
+      {
+        "name": "countLabel",
+        "type": "string",
+        "part": "counter",
+        "description": "Lo que cuenta el CounterBadge, con su plural («128 opiniones»): es su accessibility.label, y se lee detrás del nombre de la pestaña («Opiniones, 128 opiniones»)."
+      }
+    ]
+  },
+  "events": [],
+  "constraints": [],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Dentro de un Tabs, siempre: él guarda la vista que se ve y avisa del cambio.",
+      "Con una etiqueta que nombra su vista, entera y en una línea.",
+      "Con accessibility.countLabel si lleva data.count: el lector de pantalla no sabe qué cuenta la cifra."
+    ],
+    "never": [
+      "Una pestaña suelta, fuera de un Tabs.",
+      "Con icono: la etiqueta ya nombra la vista.",
+      "La pestaña elegida marcada solo con el color del texto.",
+      "Deshabilitada: si su vista no tiene nada, lo dice la vista."
+    ]
+  }
+}

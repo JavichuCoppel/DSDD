@@ -1,0 +1,226 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "search-field",
+  "name": "SearchField",
+  "version": "0.4.1",
+  "category": "inputs",
+  "description": "Busca en un catálogo o en una lista: un campo de una línea con la lupa al principio, el botón de borrar al final y, si hace falta, el botón de buscar.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "label",
+      "kind": "text",
+      "required": true,
+      "description": "El nombre de la búsqueda («Buscar productos»), encima de la caja. Con config.labelHidden, el valor por defecto, no se ve, pero sigue siendo el nombre accesible."
+    },
+    {
+      "name": "box",
+      "kind": "control",
+      "required": true,
+      "interactive": true,
+      "description": "El rectángulo con borde donde se escribe, el mismo que el del TextField. Se pulsa en cualquier punto y pone el foco en el texto."
+    },
+    {
+      "name": "leading-icon",
+      "kind": "icon",
+      "required": true,
+      "description": "La lupa, al principio de la caja y siempre visible. Es decorativa: dice que el campo busca, y no se pulsa."
+    },
+    {
+      "name": "value",
+      "kind": "text",
+      "required": true,
+      "description": "Lo que escribe la persona (bindings.value), o el placeholder si está vacío."
+    },
+    {
+      "name": "clear-button",
+      "kind": "control",
+      "interactive": true,
+      "presentWhen": "bindings.value",
+      "description": "Botón con el icono de cerrar que vacía la búsqueda y deja el foco en el campo. Aparece en cuanto hay texto, y nunca con disabled."
+    },
+    {
+      "name": "submit-button",
+      "kind": "control",
+      "interactive": true,
+      "presentWhen": "config.showSubmitButton",
+      "description": "Es un Button primary de la talla de la caja, encajado al final: tapa el borde de la caja en su tramo. Hace lo mismo que la tecla Intro."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, header-search)."
+  },
+  "data": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "part": "label",
+      "maxWords": 3,
+      "description": "Qué se busca, corto y con verbo («Buscar productos», «Buscar sucursal»), sin punto final. Es el nombre accesible aunque no se vea."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "part": "value",
+      "description": "Qué se puede escribir, cuando el campo está vacío («Busca tus productos»). Desaparece al escribir, así que no sustituye a data.label."
+    },
+    {
+      "name": "submitText",
+      "type": "string",
+      "default": "Buscar",
+      "part": "submit-button",
+      "description": "El texto del botón de buscar: un verbo en infinitivo."
+    }
+  ],
+  "bindings": [
+    {
+      "name": "value",
+      "type": "string",
+      "default": "",
+      "changeEvent": "onValueChange",
+      "part": "value",
+      "description": "El texto de la búsqueda. La persona lo cambia al escribir, al pegar, con el botón de borrar o con Escape: se emite onValueChange con el texto nuevo, y quien usa el componente lo guarda."
+    }
+  ],
+  "config": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "part": "box",
+      "tokens": [
+        "search-field.size.*"
+      ],
+      "description": "Alto de la caja y tamaño del texto, de los tokens search-field.size.*, los mismos que los del TextField: sm para filtrar tablas en web, md por defecto en web y lg en las apps."
+    },
+    {
+      "name": "labelHidden",
+      "type": "boolean",
+      "default": true,
+      "part": "label",
+      "description": "Oculta la etiqueta, que es lo habitual en un buscador: la lupa y el placeholder dicen para qué es el campo. data.label sigue siendo obligatoria y es el nombre accesible."
+    },
+    {
+      "name": "showSubmitButton",
+      "type": "boolean",
+      "default": false,
+      "part": "submit-button",
+      "description": "Añade el botón de buscar al final de la caja. En las apps no hace falta: la tecla Buscar del teclado envía."
+    }
+  ],
+  "state": [
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "No se puede usar ni enfocar. Debe explicarse por qué en la pantalla.",
+      "overrides": [
+        "interactions",
+        "events.onValueChange",
+        "events.onSubmit"
+      ]
+    }
+  ],
+  "interactions": {
+    "box": [
+      "hover",
+      "focus"
+    ],
+    "clear-button": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ],
+    "submit-button": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "searchbox",
+    "keyboard": [
+      "activate",
+      "dismiss"
+    ],
+    "properties": [
+      {
+        "name": "hint",
+        "type": "string",
+        "description": "Qué se puede buscar, si no lo dice ya el placeholder («Busca por nombre, modelo o código»)."
+      },
+      {
+        "name": "clearLabel",
+        "type": "string",
+        "default": "Borrar búsqueda",
+        "description": "Nombre accesible del botón de borrar."
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onValueChange",
+      "type": "event",
+      "payload": "string",
+      "description": "Se emite con cada cambio del texto, también al borrar con boton-borrar o con Escape (con «»). Es el aviso de cambio de bindings.value. No se emite con disabled."
+    },
+    {
+      "name": "onSubmit",
+      "type": "event",
+      "payload": "string",
+      "description": "Se emite con el texto de la búsqueda al pulsar Intro (la tecla Buscar del teclado en las apps) o boton-buscar. No se emite si el texto está vacío o solo tiene espacios, ni con disabled."
+    }
+  ],
+  "constraints": [
+    {
+      "when": {
+        "config.labelHidden": true
+      },
+      "require": {
+        "present": "data.placeholder"
+      },
+      "severity": "warning",
+      "message": "Sin etiqueta visible, el placeholder es lo único que dice en pantalla qué se puede buscar."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "La lupa al principio de la caja, en todos los buscadores, para que se reconozcan.",
+      "data.label en todos, aunque no se vea: es el nombre que anuncia el lector de pantalla.",
+      "Un placeholder que diga qué se busca («Busca tus productos») cuando la etiqueta está oculta.",
+      "Intro busca; en las apps, la tecla Buscar del teclado. El botón de buscar, solo donde la búsqueda es la acción principal de la pantalla.",
+      "Las sugerencias y los resultados, en una lista aparte, debajo del campo.",
+      "En las apps, config.size lg."
+    ],
+    "never": [
+      "Un dato de un formulario, como un correo o un nombre: eso es un TextField.",
+      "Elegir entre opciones cerradas: eso es un Select.",
+      "Una segunda lupa en el botón de buscar: el botón lleva texto.",
+      "El placeholder como único nombre del campo: desaparece al escribir.",
+      "Buscar con el texto vacío: Intro no hace nada hasta que hay texto.",
+      "Un mensaje de error en el campo: si no hay resultados, lo dice la lista o la página de resultados."
+    ]
+  },
+  "openQuestions": [
+    "¿Se ofrece la búsqueda por voz? La tienen el buscador de Web y el de iOS, y una nota de producto de Android la aplaza. Si se quiere, se añade como un botón opcional que solo avisa con un evento, y la app reconoce la voz.",
+    "¿Fija el buscador de Coppel un máximo de caracteres para la búsqueda?",
+    "Lista de sugerencias, el componente aparte que todavía no existe: con el campo vacío y con foco, ¿enseña búsquedas recientes y populares antes de escribir? Es una decisión de negocio y de privacidad, porque las recientes guardan lo que buscó la persona; la recomendación es resolverlo en esa lista y no en el SearchField, como Spectrum y Material 3, con el patrón combobox de WAI-ARIA.",
+    "Lista de sugerencias: mientras se escribe, ¿admite filas de producto con datos como el precio o la valoración, además de las palabras sugeridas? La recomendación es que, si las admite, cada fila diga esos datos también en su nombre accesible, porque en el combobox de WAI-ARIA cada sugerencia es una opción y se anuncia por su nombre."
+  ]
+}

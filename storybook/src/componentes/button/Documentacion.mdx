@@ -1,0 +1,26 @@
+import { Meta, Canvas, Controls, Description } from '@storybook/addon-docs/blocks'
+import * as Historias from './Web.stories.jsx'
+import { Button } from '../../referencia/Button.jsx'
+import { Documento } from '../../bloques/Documento.jsx'
+import { propsDeEjemplo } from '../../referencia/contrato.js'
+import guia from '@fuente/componentes/button/button.guia.md?raw'
+import contrato from '@fuente/componentes/button/button.contrato.json'
+
+<Meta title="Componentes/Button/Documentación" />
+
+# Button
+
+<Description of={Historias} />
+
+<Canvas of={Historias.Principal} sourceState="shown" />
+
+Cambia sus propiedades aquí. Son las del contrato: configuración, datos y estado.
+
+<Controls of={Historias.Principal} />
+
+<div className="dsdd-nota">
+  Es el Button de <strong>referencia</strong> del DSDD: está dibujado con los tokens de la fuente, igual que en el site. No es el
+  componente de la librería de producción.
+</div>
+
+<Documento texto={guia} sinTitulo pintarEjemplo={(linea) => <Button {...propsDeEjemplo(linea, contrato)} />} />

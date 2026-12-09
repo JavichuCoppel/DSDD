@@ -1,0 +1,131 @@
+{
+  "$schema": "../../schemas/pattern.schema.json",
+  "schemaVersion": "1.2.0",
+  "kind": "composition",
+  "id": "added-to-cart",
+  "name": "AddedToCart",
+  "version": "0.1.0",
+  "status": "beta",
+  "description": "La confirmación de que un producto entró en el carrito: el producto con su precio, lo que se le puede sumar si tiene un seguro o una garantía, y las dos salidas, seguir comprando o ver el carrito.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "parts": [
+    {
+      "name": "container",
+      "component": "modal",
+      "config": {
+        "variant": "success",
+        "size": "lg",
+        "dismissible": true
+      },
+      "required": true,
+      "order": 1,
+      "description": "Un Modal success de tamaño lg, el de un resumen con imagen: su icono y su título dicen el resultado, «Agregado al carrito». No lleva descripción: el producto ya dice qué entró."
+    },
+    {
+      "name": "product",
+      "pattern": "cart-item",
+      "in": "container.content",
+      "required": true,
+      "order": 2,
+      "description": "El producto que entró, en el CartItem de pedido (context=order): la foto, el nombre, el precio, quién lo vende y «Cantidad: 1», sin controles."
+    },
+    {
+      "name": "offer",
+      "component": "card",
+      "in": "container.content",
+      "config": {
+        "variant": "outline",
+        "padding": "md",
+        "pressable": false
+      },
+      "required": false,
+      "order": 3,
+      "description": "Lo que se le puede sumar al producto, solo si tiene un seguro o una garantía (decisión del responsable del DSDD, 07/12/2026). Una Card con borde, para que se lea como algo aparte y opcional."
+    },
+    {
+      "name": "offer-item",
+      "component": "list-item",
+      "in": "offer.body",
+      "config": {
+        "size": "md",
+        "leading": "image",
+        "trailing": "none",
+        "divider": false
+      },
+      "required": false,
+      "order": 4,
+      "description": "La oferta: la imagen del seguro o la garantía, qué es («Agrega un seguro para tu moto») y en una frase qué cubre. Lo escribe el negocio que la ofrece."
+    },
+    {
+      "name": "offer-action",
+      "component": "button",
+      "in": "offer.actions",
+      "config": {
+        "variant": "secondary",
+        "size": "sm"
+      },
+      "required": false,
+      "order": 5,
+      "description": "La acción de la oferta, con el verbo de lo que pasa: «Agregar seguro», «Agregar garantía» o «Cotizar seguro» si antes hay que elegir un plan. Secundaria: no compite con «Ver carrito»."
+    },
+    {
+      "name": "applies-to",
+      "component": "list-item",
+      "in": "container.content",
+      "config": {
+        "size": "sm",
+        "leading": "image",
+        "trailing": "none",
+        "divider": false
+      },
+      "required": false,
+      "order": 6,
+      "description": "Cuando lo que entró es el seguro o la garantía: a qué producto se aplica, con su miniatura («Aplica para» y el nombre del producto). Sustituye a la oferta."
+    },
+    {
+      "name": "continue",
+      "component": "button",
+      "in": "container.actions",
+      "config": {
+        "variant": "secondary",
+        "size": "md"
+      },
+      "required": true,
+      "order": 7,
+      "description": "«Seguir comprando»: cierra el Modal y deja a la persona donde estaba, en la lista o en el detalle del producto."
+    },
+    {
+      "name": "view-cart",
+      "component": "button",
+      "in": "container.actions",
+      "config": {
+        "variant": "primary",
+        "size": "md"
+      },
+      "required": true,
+      "order": 8,
+      "description": "«Ver carrito»: la acción principal, la última. Lleva al carrito, donde se revisa y se paga."
+    }
+  ],
+  "rules": {
+    "always": [
+      "Se abre al terminar de añadir el producto, nunca antes, y dice el resultado en su título: «Agregado al carrito».",
+      "El producto que entró, con su foto, su nombre, su precio y la cantidad, para que la persona compruebe que es el que quería.",
+      "Dos salidas, siempre las mismas: «Seguir comprando» y «Ver carrito», que es la principal.",
+      "La oferta solo si el producto tiene un seguro o una garantía, en una Card aparte con su propia acción, secundaria.",
+      "Se cierra sin decidir (cerrar, Escape, el gesto de volver o el velo) y el foco vuelve a «Agregar al carrito»."
+    ],
+    "never": [
+      "Una salida que avergüence por no aceptar la oferta, como «Continuar la compra sin seguro»: no aceptarla es seguir comprando o ver el carrito.",
+      "La oferta como acción principal, ni preseleccionada: se suma solo si la persona la elige.",
+      "Más de una oferta a la vez, ni productos que no tienen que ver con el que entró.",
+      "Un Toast o un Alert además del Modal para decir lo mismo: el título ya lo dice.",
+      "Los datos de la póliza (cobertura, aseguradora, texto legal) dentro del Modal: van en la composición de negocio de seguros, en el detalle del producto o del pedido."
+    ]
+  }
+}

@@ -1,0 +1,398 @@
+{
+  "checkbox": {
+    "$description": "Tokens del componente Checkbox: ajuste fino. Regla: componente → semántico → primitivo. Propuesta de /dsdd (13/11/2026), desde el Checkbox v2.1.1 de producción: la casilla y la marca son formas del componente, no iconos.",
+    "unchecked": {
+      "$description": "Casilla sin marcar.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.bg.disabled}"
+        },
+        "$description": "Relleno de la casilla."
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.border.strong}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{field.border.hover}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{border.contrast}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.border.disabled}"
+        },
+        "$description": "Contorno de la casilla: 3:1 sobre las tres superficies en los dos temas."
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Anillo de foco de teclado."
+      }
+    },
+    "checked": {
+      "$description": "Casilla marcada o a medias (state.indeterminate): el mismo relleno, distinta marca.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.selected}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{border.states.hover}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{border.states.active}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.bg.disabled}"
+        },
+        "$description": "Relleno de la casilla marcada."
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.selected}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{border.states.hover}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{border.states.active}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.bg.disabled}"
+        },
+        "$description": "Contorno: el mismo color que el relleno."
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.inverse}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{icon.inverse}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{icon.inverse}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.text.disabled}"
+        },
+        "$description": "La marca (✓ o –), que el componente dibuja con trazo."
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Anillo de foco de teclado."
+      }
+    },
+    "unchecked-invalid": {
+      "$description": "Casilla sin marcar con state.invalid.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.bg.disabled}"
+        },
+        "$description": "Relleno de la casilla."
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.states.error.deep}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{border.states.error.deep}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{border.states.error.deep}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.border.disabled}"
+        },
+        "$description": "Contorno de error. El tono deep da 3:1 sobre las tres superficies; el default se queda en 1,87 en Light."
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Anillo de foco de teclado."
+      }
+    },
+    "checked-invalid": {
+      "$description": "Casilla marcada o a medias con state.invalid.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.states.error.deep}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{border.states.error.deep}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{border.states.error.deep}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.bg.disabled}"
+        },
+        "$description": "Relleno de error."
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.states.error.deep}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{border.states.error.deep}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{border.states.error.deep}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.bg.disabled}"
+        },
+        "$description": "Contorno: el mismo color que el relleno."
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.inverse}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{icon.inverse}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{icon.inverse}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.text.disabled}"
+        },
+        "$description": "La marca sobre el relleno de error."
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Anillo de foco de teclado."
+      }
+    },
+    "label": {
+      "$description": "Etiqueta (data.label).",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}"
+        }
+      }
+    },
+    "helper": {
+      "$description": "Texto de ayuda (data.helperText).",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.secondary}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}"
+        }
+      }
+    },
+    "error": {
+      "$description": "Texto de error (data.errorText), con state.invalid.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.states.error.deep}"
+        }
+      }
+    },
+    "halo": {
+      "$description": "Sombreado redondo detrás de la casilla con el cursor encima y al pulsar, como el cerrar del Alert. En Coppel Dark casi no se ve: el cambio visible lo da el contorno o el relleno.",
+      "bg": {
+        "hover": {
+          "$type": "color",
+          "$value": "{surface.states.hover-subtle}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{surface.states.active-subtle}"
+        }
+      }
+    },
+    "size": {
+      "$description": "Medidas por config.size. La casilla conserva las de producción (las de Chakra); la etiqueta de lg sube a la de md.",
+      "sm": {
+        "box": {
+          "$type": "dimension",
+          "$value": "{spacing.12}",
+          "$description": "Lado de la casilla."
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.6}",
+          "$description": "Separación entre la casilla y la etiqueta. El texto de ayuda y el de error se sangran box + gap."
+        },
+        "halo": {
+          "$type": "dimension",
+          "$value": "{spacing.20}",
+          "$description": "Diámetro del halo: sobresale de la casilla menos que la separación hasta la etiqueta, para no pisarla (13/11/2026)."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.md}",
+          "$description": "Etiqueta."
+        }
+      },
+      "md": {
+        "box": {
+          "$type": "dimension",
+          "$value": "{spacing.16}"
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.8}"
+        },
+        "halo": {
+          "$type": "dimension",
+          "$value": "{spacing.24}"
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.lg}"
+        }
+      },
+      "lg": {
+        "box": {
+          "$type": "dimension",
+          "$value": "{spacing.20}"
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.8}"
+        },
+        "halo": {
+          "$type": "dimension",
+          "$value": "{spacing.32}"
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.lg}"
+        }
+      }
+    },
+    "helper-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.body.sm}",
+      "$description": "Texto de ayuda y de error."
+    },
+    "text-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.2}",
+      "$description": "Separación entre la etiqueta y el texto de ayuda o de error."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.xs}",
+      "$description": "Radio de la casilla."
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.2}",
+      "$description": "Grosor del contorno de la casilla."
+    },
+    "mark-width": {
+      "$type": "dimension",
+      "$value": "{border-width.2}",
+      "$description": "Grosor del trazo de la marca."
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.body}"
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}",
+      "$description": "Peso de la etiqueta. En Book (font-weight.body) pintaba el 65 % de la tinta del original de producción; en SmBd, el 116 % (13/11/2026)."
+    },
+    "helper-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.body}",
+      "$description": "Peso del texto de ayuda y del de error."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.body}"
+    },
+    "focus-ring": {
+      "$description": "Anillo de foco de teclado alrededor de la casilla.",
+      "width": {
+        "$type": "dimension",
+        "$value": "{focus.width}"
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{focus.offset}"
+      }
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.fast}"
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.default}"
+    }
+  }
+}

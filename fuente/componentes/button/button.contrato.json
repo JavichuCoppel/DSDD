@@ -1,0 +1,203 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "button",
+  "name": "Button",
+  "version": "0.8.0",
+  "category": "actions",
+  "description": "Elemento interactivo que ejecuta una acción al pulsarlo. Soporta variantes, tamaños y estados.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "interactive": true,
+      "description": "La superficie que se pulsa, con el fondo, el borde y el radio de la variante."
+    },
+    {
+      "name": "leading-icon",
+      "kind": "icon",
+      "presentWhen": "data.startIcon",
+      "description": "Icono antes del texto."
+    },
+    {
+      "name": "label",
+      "kind": "text",
+      "required": true,
+      "description": "El texto del botón. Es también su nombre accesible."
+    },
+    {
+      "name": "trailing-icon",
+      "kind": "icon",
+      "presentWhen": "data.endIcon",
+      "description": "Icono después del texto."
+    },
+    {
+      "name": "loading-indicator",
+      "kind": "indicator",
+      "presentWhen": "state.loading",
+      "description": "El indicador de carga, mientras dura la operación."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, checkout-pay)."
+  },
+  "data": [
+    {
+      "name": "startIcon",
+      "type": "icon",
+      "part": "leading-icon",
+      "description": "Icono antes del texto: el nombre de un icono de la librería del DSDD."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Texto del botón. Verbo + sustantivo («Guardar dirección»), de 25 caracteres como mucho, con espacios.",
+      "part": "label",
+      "maxWords": 4
+    },
+    {
+      "name": "loadingText",
+      "type": "string",
+      "description": "Texto que sustituye a label mientras state.loading es true, de 25 caracteres como mucho, con espacios.",
+      "part": "label",
+      "maxWords": 4
+    },
+    {
+      "name": "endIcon",
+      "type": "icon",
+      "part": "trailing-icon",
+      "description": "Icono después del texto: el nombre de un icono de la librería del DSDD."
+    }
+  ],
+  "bindings": [],
+  "config": [
+    {
+      "name": "variant",
+      "type": "enum",
+      "values": [
+        "primary",
+        "secondary",
+        "secondary-neutral",
+        "tertiary",
+        "danger"
+      ],
+      "default": "primary",
+      "description": "Jerarquía visual del botón.",
+      "tokens": [
+        "button.primary.*",
+        "button.secondary.*",
+        "button.secondary-neutral.*",
+        "button.tertiary.*",
+        "button.danger.*"
+      ],
+      "tokenGroups": {
+        "primary": "button.primary",
+        "secondary": "button.secondary",
+        "secondary-neutral": "button.secondary-neutral",
+        "tertiary": "button.tertiary",
+        "danger": "button.danger"
+      },
+      "part": "container"
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "description": "Tamaño. Las medidas salen de los tokens button.size.* y el site las pinta en cada plataforma con su unidad.",
+      "tokens": [
+        "button.size.*"
+      ],
+      "part": "container"
+    }
+  ],
+  "state": [
+    {
+      "name": "loading",
+      "type": "boolean",
+      "default": false,
+      "description": "Muestra el indicador de carga y bloquea el botón durante una operación asíncrona.",
+      "overrides": [
+        "events.onPress"
+      ]
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "No recibe pulsaciones. Debe explicarse a la persona por qué.",
+      "overrides": [
+        "interactions",
+        "events.onPress"
+      ]
+    }
+  ],
+  "interactions": {
+    "container": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "button",
+    "keyboard": [
+      "activate"
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Nombre accesible cuando tiene que ser distinto de data.label."
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "description": "Pista adicional sobre lo que pasa al pulsarlo."
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onPress",
+      "type": "event",
+      "payload": "none",
+      "description": "Se emite al pulsar el botón. No se emite con disabled ni con loading: lo dicen sus overrides. Cada plataforma lo traduce en su documento."
+    }
+  ],
+  "constraints": [],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "La variante primary para la acción principal de la pantalla.",
+      "Un solo botón primary por sección.",
+      "Texto descriptivo de la acción: verbo + sustantivo.",
+      "Texto de 4 palabras y 25 caracteres como mucho, con espacios: así cabe en una línea en el botón más estrecho. Si con el texto ampliado no cabe, el botón crece en alto y el texto baja de línea.",
+      "state.loading durante operaciones asíncronas.",
+      "En una pantalla estrecha, el Button de envío de un formulario ocupa el ancho de su contenedor; en una ancha, el de su texto. Lo maqueta quien lo usa.",
+      "Para copiar un dato, como un número de pedido, quien lo usa cambia un momento data.label por «Copiado» y lo anuncia como mensaje de estado, sin Toast."
+    ],
+    "never": [
+      "Más de un botón primary en la misma sección.",
+      "danger para acciones que no son destructivas.",
+      "Un botón solo con icono: para eso está el IconButton, con su nombre accesible obligatorio.",
+      "disabled sin explicar a la persona por qué.",
+      "Cortar el texto con puntos suspensivos o encoger la letra para que quepa."
+    ]
+  }
+}

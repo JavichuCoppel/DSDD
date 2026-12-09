@@ -1,0 +1,280 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "list-item",
+  "name": "ListItem",
+  "version": "0.3.0",
+  "category": "containers",
+  "description": "Presenta una fila de una lista con su título y su texto de apoyo, y si hace falta un icono, un Avatar o una Image al inicio y una flecha, una casilla o un interruptor al final; si se pulsa, se pulsa entera.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "interactive": true,
+      "description": "La fila entera, a todo el ancho de su lista, con el fondo list-item.bg y el relleno list-item.size.<tamaño>. Mide al menos list-item.size.<tamaño>.height y crece hacia abajo con su contenido. Con config.trailing chevron, checkbox o switch se pulsa en cualquier punto, y es la única parte que se pulsa."
+    },
+    {
+      "name": "leading",
+      "kind": "slot",
+      "presentWhen": "config.leading",
+      "description": "Lo que identifica la fila, a la izquierda y centrado con el título. Según config.leading: un icono de la librería del DSDD (data.leadingIcon), un Avatar del DSDD del mismo config.size que la fila o una Image del DSDD con config.aspectRatio 1-1 y config.decorative, del lado list-item.size.<tamaño>.media. Uno solo. El Avatar y la Image los pone quien usa la fila, con su propia API."
+    },
+    {
+      "name": "overline",
+      "kind": "text",
+      "presentWhen": "data.overline",
+      "description": "Una línea corta encima del título que da el contexto de la fila: una categoría, un número de pedido o una fecha. Opcional."
+    },
+    {
+      "name": "title",
+      "kind": "text",
+      "required": true,
+      "description": "Lo que es la fila, en seminegrita. Es el nombre accesible de la fila y, con casilla o interruptor, también el de ese control."
+    },
+    {
+      "name": "description",
+      "kind": "text",
+      "presentWhen": "data.description",
+      "description": "El texto de apoyo, debajo del título y en el color secundario: el detalle que ayuda a elegir la fila. Hasta tres líneas; si no cabe, la fila crece."
+    },
+    {
+      "name": "trailing-text",
+      "kind": "text",
+      "presentWhen": "data.trailingText",
+      "description": "Un dato corto al final, alineado a la derecha y en el color secundario: un recuento o un estado («2 de 24», «Activa»). Va delante de la flecha. No lleva casilla ni interruptor al lado."
+    },
+    {
+      "name": "trailing-icon",
+      "kind": "icon",
+      "presentWhen": "config.trailing",
+      "description": "La flecha chevron-right de la librería del DSDD, al final, con config.trailing chevron: dice que la fila lleva a otra pantalla. Es un icono y no un IconButton: lo que se pulsa es la fila entera. Es decorativa: el rol de enlace o de botón ya lo dice."
+    },
+    {
+      "name": "trailing-control",
+      "kind": "control",
+      "presentWhen": "config.trailing",
+      "description": "Con config.trailing checkbox, es un Checkbox del DSDD con config.labelHidden y el mismo config.size que la fila; con switch, un Switch del DSDD con config.labelHidden, del mismo config.size en web y lg en Android e iOS, donde el Switch solo tiene esa talla. Su nombre accesible es el título de la fila, y no tiene área propia: pulsar la fila entera lo cambia."
+    },
+    {
+      "name": "separator",
+      "kind": "indicator",
+      "presentWhen": "config.divider",
+      "description": "Es un Divider del DSDD subtle, horizontal y sin sangría (config.inset none), pegado al borde inferior de la fila. Separa una fila de la siguiente; la última de la lista no lo lleva."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la fila para los tests (por ejemplo, account-menu-orders)."
+  },
+  "data": [
+    {
+      "name": "leadingIcon",
+      "type": "icon",
+      "part": "leading",
+      "description": "Icono de la librería del DSDD al inicio, con config.leading icon. Es decorativo: la fila la nombra el título."
+    },
+    {
+      "name": "overline",
+      "type": "string",
+      "part": "overline",
+      "maxWords": 4,
+      "description": "Línea de contexto encima del título («Pedido 4521»), sin punto final."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "part": "title",
+      "maxWords": 5,
+      "description": "El título de la fila, sin punto final y empezando por mayúscula («Mis pedidos»)."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "part": "description",
+      "description": "Texto de apoyo debajo del título («Revisa el estado de tus compras»). Sin punto final si es una sola frase."
+    },
+    {
+      "name": "trailingText",
+      "type": "string",
+      "part": "trailing-text",
+      "maxWords": 3,
+      "description": "Dato corto al final de la fila («2 de 24»). Solo con config.trailing none o chevron."
+    }
+  ],
+  "bindings": [
+    {
+      "name": "checked",
+      "type": "boolean",
+      "default": false,
+      "changeEvent": "onCheckedChange",
+      "part": "trailing-control",
+      "description": "Si la casilla está marcada o el interruptor encendido, con config.trailing checkbox o switch. La persona lo cambia al pulsar la fila entera: se emite onCheckedChange con el valor nuevo, y quien usa la fila lo guarda."
+    }
+  ],
+  "config": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "part": "container",
+      "tokens": [
+        "list-item.size.*"
+      ],
+      "description": "Alto mínimo, relleno, textos, icono e imagen de la fila, de los tokens list-item.size.*. El Avatar y el Checkbox que lleva toman el mismo tamaño, y el Switch también en web (en las apps, lg). sm para listas densas, md por defecto y lg para un menú con imagen. Dentro de una Card, el mismo tamaño que su config.padding. Todas las filas de una lista miden lo mismo."
+    },
+    {
+      "name": "leading",
+      "type": "enum",
+      "values": [
+        "none",
+        "icon",
+        "avatar",
+        "image"
+      ],
+      "default": "none",
+      "part": "leading",
+      "description": "Qué va al inicio: nada, un icono de la librería, un Avatar o una Image cuadrada. Si una fila de la lista lo lleva, lo llevan todas, para que los títulos queden alineados."
+    },
+    {
+      "name": "trailing",
+      "type": "enum",
+      "values": [
+        "none",
+        "chevron",
+        "checkbox",
+        "switch"
+      ],
+      "default": "none",
+      "part": "container",
+      "description": "Qué va al final y qué hace la fila. none: solo enseña, no se pulsa. chevron: lleva a otra pantalla y se emite onPress. checkbox o switch: la fila entera marca o enciende el control y cambia bindings.checked."
+    },
+    {
+      "name": "divider",
+      "type": "boolean",
+      "default": false,
+      "part": "separator",
+      "description": "Pone un Divider debajo de la fila. Se usa en todas las filas de una lista salvo en la última."
+    }
+  ],
+  "state": [
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "La fila no se puede pulsar ni cambiar, y el foco la salta. Los textos y el icono pasan a list-item.*.disabled, y la casilla o el interruptor, a su deshabilitado. Debe explicarse por qué en la pantalla.",
+      "overrides": [
+        "interactions",
+        "events.onPress",
+        "events.onCheckedChange"
+      ]
+    }
+  ],
+  "interactions": {
+    "container": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "listitem",
+    "keyboard": [
+      "activate",
+      "toggle"
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Nombre accesible de la fila cuando tiene que ser distinto de data.label (por ejemplo, para añadir el dato de data.trailingText: «Mis pedidos, 2 en camino»)."
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onPress",
+      "type": "event",
+      "payload": "none",
+      "description": "Se emite al pulsar una fila con config.trailing chevron. No se emite con state.disabled ni en una fila que no se pulsa."
+    },
+    {
+      "name": "onCheckedChange",
+      "type": "event",
+      "payload": "boolean",
+      "description": "Se emite al pulsar una fila con config.trailing checkbox o switch, con el valor nuevo. Es el aviso de cambio de bindings.checked. No se emite con state.disabled."
+    }
+  ],
+  "constraints": [
+    {
+      "when": {
+        "config.leading": "icon"
+      },
+      "require": {
+        "present": "data.leadingIcon"
+      },
+      "severity": "error",
+      "message": "Con config.leading icon, la fila necesita su icono: data.leadingIcon."
+    },
+    {
+      "when": {
+        "config.trailing": "checkbox"
+      },
+      "require": {
+        "absent": "data.trailingText"
+      },
+      "severity": "warning",
+      "message": "Un dato al final al lado de la casilla parece su etiqueta: va en data.description."
+    },
+    {
+      "when": {
+        "config.trailing": "switch"
+      },
+      "require": {
+        "absent": "data.trailingText"
+      },
+      "severity": "warning",
+      "message": "Un dato al final al lado del interruptor parece su estado: va en data.description."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Para una fila de una lista de cosas del mismo tipo: opciones de un menú, ajustes o elementos que se recorren uno a uno.",
+      "Una sola cosa que se pulsa por fila: la fila entera, que navega, marca la casilla o enciende el interruptor.",
+      "Con config.trailing chevron cuando la fila lleva a otra pantalla.",
+      "Con config.trailing switch para un ajuste que surte efecto al momento, y checkbox para marcar filas que se confirman después.",
+      "El mismo inicio, el mismo final y el mismo tamaño en todas las filas de una lista.",
+      "El título dice lo que es la fila, sin punto final; el detalle va en la descripción.",
+      "Dentro de una Card, la lista va a sangre y la fila toma el tamaño del relleno de la tarjeta: su contenido empieza donde el del resto de la tarjeta."
+    ],
+    "never": [
+      "Para elegir una sola opción entre varias con radios: eso es un RadioGroup, o una SelectionCard si cada opción lleva icono.",
+      "Para una pregunta de formulario con varias casillas, leyenda y error: eso es un CheckboxGroup.",
+      "Un botón, un enlace u otro control dentro de la fila, además de la fila: serían dos destinos uno dentro de otro.",
+      "Para una acción que no lleva a otra pantalla, como «Cerrar sesión»: eso es un Button, que en el menú de cuenta va al final, separado del resto por un Divider y sin la variante danger, porque no borra nada.",
+      "Como tarjeta suelta con borde o con fondo de color: el marco lo pone la lista o una Card.",
+      "Un campo de texto, un aviso o un precio dentro de la fila: son composiciones de otros componentes.",
+      "disabled sin explicar en la pantalla por qué."
+    ]
+  },
+  "openQuestions": [
+    "¿Hace falta elegir una sola opción en filas con Avatar o con imagen (una cuenta, una tarjeta guardada, una dirección con foto)? Hoy no cabe: el RadioGroup solo tiene texto y la SelectionCard solo un icono. Sería una decisión del equipo sobre el Radio o la SelectionCard, no una propiedad de esta fila.",
+    "¿Las filas que enseñan un importe («Pago mensual de ropa · $160») lo escriben con el Price? Hoy data.trailingText es un texto: si hace falta el formato de moneda, la fila necesitaría un hueco al final para un Price.",
+    "¿Coppel tendrá una lista de avisos o notificaciones en la que cada fila tenga que marcarse como no leída hasta que la persona la abra? Recomendación del cotejo: si la tiene, añadir state.unread al ListItem, con fondo y punto, y «no leída» también en el nombre accesible, porque el fondo y el punto solos no bastan (WCAG 1.4.1 y 1.3.1)."
+  ]
+}

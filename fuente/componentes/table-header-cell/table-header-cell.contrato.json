@@ -1,0 +1,173 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.3.0",
+  "id": "table-header-cell",
+  "name": "TableHeaderCell",
+  "version": "0.1.0",
+  "category": "containers",
+  "description": "Nombra una columna de la Table y, si se puede, la ordena al pulsarla. Nunca se usa suelta: vive en la cabecera de la Table.",
+  "partOf": "table",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "not-applicable",
+    "ios": "not-applicable"
+  },
+  "notApplicable": {
+    "android": "Es parte de la Table, que no existe en las apps: en un teléfono no caben las columnas.",
+    "ios": "Es parte de la Table, que no existe en las apps: en un teléfono no caben las columnas."
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "interactive": true,
+      "description": "La celda de cabecera, del alto de las filas. Con config.sortable, toda ella es un botón que ordena y responde al cursor y al pulsar; sin él, es texto."
+    },
+    {
+      "name": "label",
+      "kind": "text",
+      "required": true,
+      "description": "El título de la columna (data.label), en seminegrita y en tipo de frase."
+    },
+    {
+      "name": "sort-indicator",
+      "kind": "icon",
+      "presentWhen": "state.sort",
+      "description": "Solo en la columna ordenada: chevron-up en ascending y chevron-down en descending, detrás del título."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la celda para los tests (por ejemplo, orders-table-date)."
+  },
+  "data": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "part": "label",
+      "maxWords": 3,
+      "description": "El título de la columna: una palabra o dos, en tipo de frase («Fecha», «Importe»)."
+    }
+  ],
+  "bindings": [],
+  "config": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md"
+      ],
+      "default": "md",
+      "part": "container",
+      "tokens": [
+        "table-header-cell.size.*"
+      ],
+      "description": "El config.size de la Table: lo pone ella, igual en todas sus celdas."
+    },
+    {
+      "name": "align",
+      "type": "enum",
+      "values": [
+        "start",
+        "end"
+      ],
+      "default": "start",
+      "part": "container",
+      "description": "Alineación de la columna entera, cabecera y celdas: start para texto y fechas; end para números e importes, que así casan por las unidades."
+    },
+    {
+      "name": "sortable",
+      "type": "boolean",
+      "default": false,
+      "part": "container",
+      "description": "La columna se puede ordenar: la celda es un botón y la Table emite onSortColumnChange u onSortDirectionChange al pulsarla."
+    },
+    {
+      "name": "compact",
+      "type": "boolean",
+      "default": false,
+      "part": "container",
+      "description": "Columna de datos de largo fijo (fechas, importes, folios, estados): relleno lateral reducido, table.size.<tamaño>.padding-horizontal-compact."
+    }
+  ],
+  "state": [
+    {
+      "name": "sort",
+      "type": "enum",
+      "values": [
+        "none",
+        "ascending",
+        "descending"
+      ],
+      "default": "none",
+      "part": "sort-indicator",
+      "tokens": [
+        "table-header-cell.icon.*"
+      ],
+      "description": "Si la Table se ordena por esta columna y en qué sentido; lo pone la Table. none solo es el punto de partida: pulsar ordena en ascending y después alterna."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "part": "container",
+      "overrides": [
+        "interactions"
+      ],
+      "description": "No se puede ordenar, por ejemplo mientras la Table carga. No responde al cursor ni avisa."
+    }
+  ],
+  "interactions": {
+    "container": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "columnheader",
+    "keyboard": [
+      "activate"
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "part": "label",
+        "description": "El nombre completo de la columna cuando data.label va abreviado («Cantidad» para «Cant.»): es el que se anuncia."
+      }
+    ]
+  },
+  "events": [],
+  "constraints": [
+    {
+      "when": {
+        "config.sortable": false
+      },
+      "require": {
+        "absent": "state.sort"
+      },
+      "severity": "warning",
+      "message": "Una columna que no se puede ordenar no lleva state.sort."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Dentro de la cabecera de una Table, siempre: ella guarda el orden y avisa del cambio.",
+      "Un título corto en tipo de frase.",
+      "La columna ordenada, con su flecha y anunciada con aria-sort."
+    ],
+    "never": [
+      "Una celda de cabecera suelta, fuera de una Table.",
+      "Un icono en lugar del título.",
+      "Tres estados de orden al pulsar: después de ordenar no se vuelve a «sin ordenar»."
+    ]
+  }
+}

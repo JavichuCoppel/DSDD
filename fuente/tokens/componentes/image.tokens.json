@@ -1,0 +1,42 @@
+{
+  "$description": "Tokens del Image. Todos apuntan a semánticos.",
+  "image": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.sm}",
+      "$description": "Esquinas del marco y de la imagen, que se recorta con ellas."
+    },
+    "placeholder": {
+      "$description": "El marco sin imagen: mientras carga, y con el icono de respaldo si no llega.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.disabled}",
+          "$description": "Fondo del marco mientras no hay imagen, y el que se ve alrededor de una imagen en contain que no lo llena. El mismo gris que el Skeleton."
+        }
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.default}",
+          "$description": "Color del icono de respaldo cuando la imagen no llega."
+        }
+      },
+      "icon-size": {
+        "$type": "dimension",
+        "$value": "{size.icon.xl}",
+        "$description": "Tamaño del icono de respaldo: el de un estado vacío."
+      }
+    },
+    "fade-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.base}",
+      "$description": "Fundido de entrada de la imagen cuando llega. Con «reducir movimiento», aparece sin fundido."
+    },
+    "fade-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.enter}",
+      "$description": "Curva del fundido: la de lo que aparece."
+    }
+  }
+}

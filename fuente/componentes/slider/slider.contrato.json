@@ -1,0 +1,367 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.5.0",
+  "id": "slider",
+  "name": "Slider",
+  "version": "0.1.0",
+  "category": "inputs",
+  "description": "Elige un valor, o un rango con dos extremos, dentro de unos límites conocidos, arrastrando un pulgar sobre una pista o tocando en ella.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "El bloque entero, a todo el ancho de su contenedor: arriba la línea de la etiqueta y el valor, en medio la pista con sus pulgares y debajo los límites."
+    },
+    {
+      "name": "label",
+      "kind": "text",
+      "presentWhen": "data.label",
+      "description": "Qué se elige, a la izquierda de la línea de arriba. Es el nombre accesible del Slider."
+    },
+    {
+      "name": "value",
+      "kind": "text",
+      "presentWhen": "config.showValue",
+      "description": "El valor elegido, escrito con config.format, a la derecha de la línea de arriba. En el rango, los dos extremos unidos por un guion largo. Cambia mientras se arrastra."
+    },
+    {
+      "name": "track",
+      "kind": "control",
+      "required": true,
+      "interactive": true,
+      "description": "La escala, de config.min a config.max. Se corta con un hueco a cada lado de cada pulgar. Tocar en ella lleva hasta ahí el pulgar más cercano."
+    },
+    {
+      "name": "fill",
+      "kind": "indicator",
+      "required": true,
+      "description": "Lo elegido: desde el inicio de la pista hasta el pulgar, o entre los dos pulgares en el rango."
+    },
+    {
+      "name": "tick-marks",
+      "kind": "indicator",
+      "presentWhen": "config.showMarks",
+      "description": "Un punto por cada paso de config.step, o por cada valor de config.values, sobre la pista y sobre el relleno. Solo con pocos pasos."
+    },
+    {
+      "name": "stop-indicator",
+      "kind": "indicator",
+      "required": true,
+      "description": "Un punto en cada extremo de la pista que no cubre el relleno, con el color del relleno: marca dónde acaba la escala. En el valor único, solo al final."
+    },
+    {
+      "name": "thumb",
+      "kind": "control",
+      "required": true,
+      "interactive": true,
+      "description": "El círculo que se arrastra. En el valor único marca bindings.value; en el rango, el extremo inferior."
+    },
+    {
+      "name": "end-thumb",
+      "kind": "control",
+      "interactive": true,
+      "presentWhen": "config.variant",
+      "description": "Solo en el rango (config.variant range): el pulgar del extremo superior, bindings.endValue. Nunca cruza al otro, pero puede coincidir con él."
+    },
+    {
+      "name": "min-label",
+      "kind": "text",
+      "presentWhen": "config.showLimits",
+      "description": "config.min, escrito con config.format, debajo del inicio de la pista."
+    },
+    {
+      "name": "max-label",
+      "kind": "text",
+      "presentWhen": "config.showLimits",
+      "description": "config.max, escrito con config.format, debajo del final de la pista."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, filter-price)."
+  },
+  "data": [
+    {
+      "name": "unit",
+      "type": "string",
+      "description": "Con config.format number, la unidad que sigue a la cifra, en plural y en minúscula («meses», «quincenas»): el componente escribe «12 meses». Sin ella, solo la cifra."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "part": "label",
+      "maxWords": 4,
+      "description": "Qué se elige, corto, con mayúscula inicial y sin punto final ni dos puntos («Precio», «Plazo»). Es también el nombre accesible. Sin él, el Slider necesita accessibility.label."
+    }
+  ],
+  "bindings": [
+    {
+      "name": "value",
+      "type": "number",
+      "default": 0,
+      "changeEvent": "onValueChange",
+      "part": "thumb",
+      "description": "El valor elegido o, en el rango, el extremo inferior. Entre config.min y config.max, en un paso de config.step, o uno de config.values si la lista no está vacía. La persona lo cambia al arrastrar el pulgar, al tocar en la pista o con las teclas: se emite onValueChange con el valor nuevo, y quien usa el componente lo guarda."
+    },
+    {
+      "name": "endValue",
+      "type": "number",
+      "default": 100,
+      "changeEvent": "onEndValueChange",
+      "part": "end-thumb",
+      "description": "Solo en el rango: el extremo superior. Nunca por debajo de bindings.value, y puede ser igual: los dos extremos pueden coincidir. Lo cambia la persona igual que el inferior: se emite onEndValueChange."
+    }
+  ],
+  "config": [
+    {
+      "name": "variant",
+      "type": "enum",
+      "values": [
+        "single",
+        "range"
+      ],
+      "default": "single",
+      "description": "single, un valor con un pulgar; range, un intervalo con dos pulgares, como un filtro de precio. Las dos se pintan con los mismos tokens: su grupo es el del pulgar, slider.thumb, lo único que responde al cursor.",
+      "tokenGroups": {
+        "single": "slider.thumb",
+        "range": "slider.thumb"
+      }
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "part": "track",
+      "tokens": [
+        "slider.size.*"
+      ],
+      "description": "El grosor de la pista, el diámetro del pulgar y el tamaño del texto. md en web; las apps usan lg."
+    },
+    {
+      "name": "format",
+      "type": "enum",
+      "values": [
+        "number",
+        "currency",
+        "percent"
+      ],
+      "default": "number",
+      "description": "Cómo escribe el componente el valor y los límites, con el formato de México: number, la cifra con coma de miles («12», «1,500») y data.unit si la hay; currency, en pesos como el Price («$1,299»); percent, «20%»."
+    },
+    {
+      "name": "values",
+      "type": "list",
+      "items": "number",
+      "default": [],
+      "description": "Los únicos valores que se pueden elegir, de menor a mayor, cuando los pasos no son iguales, como los plazos 6, 12, 18, 24, 36 y 48. Con la lista, el pulgar solo se para en ellos, en posiciones a la misma distancia; el primero y el último son los extremos de la pista, config.step no se usa y las marcas de paso salen de la lista. Vacía, el Slider usa config.min, config.max y config.step."
+    },
+    {
+      "name": "showValue",
+      "type": "boolean",
+      "default": true,
+      "part": "value",
+      "description": "Pinta el valor elegido a la derecha de la etiqueta. Se apaga solo si la pantalla ya escribe el valor en grande, junto al Slider."
+    },
+    {
+      "name": "showMarks",
+      "type": "boolean",
+      "default": false,
+      "part": "tick-marks",
+      "description": "Pinta un punto por cada paso. Solo con diez pasos o menos: con más, los puntos se juntan y no ayudan."
+    },
+    {
+      "name": "showLimits",
+      "type": "boolean",
+      "default": true,
+      "part": "min-label",
+      "description": "Pinta config.min y config.max debajo de los extremos de la pista."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "default": 0,
+      "description": "El valor más bajo, el del inicio de la pista. Con config.values, es el primero de la lista. En un filtro, lo fija quien lo usa a partir de los resultados."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": 100,
+      "description": "El valor más alto, el del final de la pista. Con config.values, es el último de la lista. En un filtro, lo fija quien lo usa a partir de los resultados."
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "default": 1,
+      "description": "Lo que avanza cada paso: el arrastre se ajusta a él, y cada flecha suma o resta uno. Un paso fijo para montos de N en N (1,000 en un préstamo); el de la cifra más pequeña con sentido para un valor libre (1 peso en un filtro de precio). Con config.values no se usa."
+    }
+  ],
+  "state": [
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "No se puede cambiar ni enfocar. Debe explicarse por qué en la pantalla.",
+      "overrides": [
+        "interactions",
+        "events.onValueChange",
+        "events.onEndValueChange",
+        "events.onChangeEnd"
+      ]
+    }
+  ],
+  "interactions": {
+    "thumb": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ],
+    "end-thumb": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ],
+    "track": [
+      "press"
+    ]
+  },
+  "accessibility": {
+    "role": "slider",
+    "keyboard": [
+      "adjust"
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Nombre accesible cuando no hay etiqueta visible, porque lo que se elige ya está escrito cerca, como el título de un filtro."
+      },
+      {
+        "name": "startLabel",
+        "type": "string",
+        "default": "Mínimo",
+        "description": "Solo en el rango: el nombre del pulgar inferior, que se anuncia tras el del Slider («Precio, mínimo»)."
+      },
+      {
+        "name": "endLabel",
+        "type": "string",
+        "default": "Máximo",
+        "description": "Solo en el rango: el nombre del pulgar superior («Precio, máximo»)."
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onValueChange",
+      "type": "event",
+      "payload": "number",
+      "description": "Se emite con cada paso que cambia bindings.value: al arrastrar, al tocar en la pista o con las teclas. Es su aviso de cambio. No se emite con disabled."
+    },
+    {
+      "name": "onEndValueChange",
+      "type": "event",
+      "payload": "number",
+      "description": "Solo en el rango: se emite con cada paso que cambia bindings.endValue. Es su aviso de cambio. No se emite con disabled."
+    },
+    {
+      "name": "onChangeEnd",
+      "type": "event",
+      "payload": "none",
+      "description": "Se emite una vez al terminar un cambio: al soltar el pulgar, al tocar en la pista o tras cada tecla. Lo que cuesta, como volver a buscar con un filtro, se hace aquí y no con cada paso: los valores ya están en bindings."
+    }
+  ],
+  "constraints": [
+    {
+      "when": {
+        "config.variant": "single"
+      },
+      "require": {
+        "anyOf": [
+          "data.label",
+          "accessibility.label"
+        ]
+      },
+      "severity": "error",
+      "message": "Un Slider necesita un nombre: data.label, o accessibility.label si no lleva etiqueta visible."
+    },
+    {
+      "when": {
+        "config.variant": "range"
+      },
+      "require": {
+        "anyOf": [
+          "data.label",
+          "accessibility.label"
+        ]
+      },
+      "severity": "error",
+      "message": "Un rango necesita un nombre, data.label o accessibility.label: cada pulgar se anuncia con él delante («Precio, mínimo»)."
+    },
+    {
+      "when": {
+        "config.format": "currency"
+      },
+      "require": {
+        "absent": "data.unit"
+      },
+      "severity": "warning",
+      "message": "En pesos, el componente ya escribe el signo: data.unit sobra."
+    },
+    {
+      "when": {
+        "config.format": "percent"
+      },
+      "require": {
+        "absent": "data.unit"
+      },
+      "severity": "warning",
+      "message": "En porcentaje, el componente ya escribe el %: data.unit sobra."
+    },
+    {
+      "when": {
+        "config.values": true
+      },
+      "require": {
+        "absent": "config.step"
+      },
+      "severity": "error",
+      "message": "Con config.values, el pulgar solo se para en los valores de la lista: config.step no se usa. Se da uno de los dos."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Para elegir un valor o un rango dentro de unos límites conocidos, cuando importa más dónde cae dentro de ellos que la cifra exacta: un filtro de precio, el plazo o el enganche de un crédito, el monto de un préstamo.",
+      "config.variant range para un intervalo con dos extremos, como el filtro de precio.",
+      "config.step con el paso que fija cada caso: fijo para montos de N en N, o el de la cifra más pequeña con sentido para un valor libre; config.values si los pasos no son iguales, como los plazos de un crédito.",
+      "En un filtro, config.min y config.max a partir de los resultados: el precio más bajo y el más alto de lo que se ve.",
+      "config.format con el dato que se elige: currency para pesos, percent para un enganche, number con data.unit para un plazo.",
+      "Con un nombre que diga qué se elige: label, o accessibility.label si ese texto ya está escrito cerca.",
+      "Si la cifra exacta importa, como un monto, un TextField de tipo currency junto al Slider para escribirla: arrastrar no es preciso.",
+      "Lo que cuesta, como volver a buscar con un filtro, al terminar el cambio (onChangeEnd), no con cada paso."
+    ],
+    "never": [
+      "Para una cantidad que se ajusta de poco en poco, como las piezas de un producto: eso es un NumberField.",
+      "Para elegir entre pocas opciones con nombre: eso es un RadioGroup o un Select.",
+      "Para activar o desactivar algo: eso es un Switch.",
+      "Para enseñar cuánto lleva un proceso: eso es una ProgressBar.",
+      "Sin límites conocidos, o con un importe que se escribe cifra a cifra: eso es un TextField de tipo currency.",
+      "Con marcas de paso (showMarks) y más de diez pasos: los puntos se juntan y no ayudan."
+    ]
+  },
+  "openQuestions": [
+    "¿Qué unidades de plazo se usan (meses, quincenas, semanas) y puede el plazo valer 1? data.unit va en plural: con 1, el contrato necesitaría la forma en singular («1 mes»)."
+  ]
+}

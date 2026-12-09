@@ -1,0 +1,159 @@
+{
+  "table-header-cell": {
+    "$description": "Tokens de la TableHeaderCell: cada celda de cabecera, con su título, su indicador de orden y su tamaño. Propuesta de /dsdd (19/11/2026).",
+    "bg": {
+      "default": {
+        "$type": "color",
+        "$value": "{surface.raised}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{surface.states.hover-subtle}"
+      },
+      "active": {
+        "$type": "color",
+        "$value": "{surface.states.active-subtle}"
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{surface.raised}"
+      },
+      "$description": "Fondo: opaco en reposo; el sombreado de apoyo con el cursor y al pulsar, si ordena."
+    },
+    "text": {
+      "default": {
+        "$type": "color",
+        "$value": "{text.body.default}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{text.body.default}"
+      },
+      "active": {
+        "$type": "color",
+        "$value": "{text.body.default}"
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{text.disabled}"
+      },
+      "$description": "Color del título de la columna."
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": "{action.tertiary.border.default}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{action.tertiary.border.hover}"
+      },
+      "active": {
+        "$type": "color",
+        "$value": "{action.tertiary.border.active}"
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{action.tertiary.border.disabled}"
+      },
+      "$description": "Borde de la celda: transparente en los cuatro estados; la línea bajo la cabecera es de la Table (table.header.border)."
+    },
+    "icon": {
+      "default": {
+        "$type": "color",
+        "$value": "{icon.default}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{icon.default}"
+      },
+      "active": {
+        "$type": "color",
+        "$value": "{icon.default}"
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{text.disabled}"
+      },
+      "$description": "Color del indicador de orden, en la columna ordenada."
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{focus.color.default}",
+      "$description": "Anillo de foco de teclado, dentro de la celda que se puede ordenar."
+    },
+    "size": {
+      "$description": "Alto, letra e icono por tamaño (el config.size de la Table).",
+      "sm": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.md}",
+          "$description": "Alto mínimo de la celda: el de las filas sm."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.md}"
+        },
+        "icon-size": {
+          "$type": "dimension",
+          "$value": "{size.icon.sm}"
+        }
+      },
+      "md": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.lg}",
+          "$description": "Alto mínimo de la celda: el de las filas md."
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.md}"
+        },
+        "icon-size": {
+          "$type": "dimension",
+          "$value": "{size.icon.sm}"
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{spacing.4}",
+      "$description": "Entre el título y el indicador de orden."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.none}",
+      "$description": "Sin redondeo: la celda casa con sus vecinas."
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.label}"
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}",
+      "$description": "Seminegrita: el título de la columna se distingue de los datos sin mayúsculas sostenidas."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.label}"
+    },
+    "focus-ring-width": {
+      "$type": "dimension",
+      "$value": "{focus.width}"
+    },
+    "focus-ring-offset": {
+      "$type": "dimension",
+      "$value": "{spacing.none}",
+      "$description": "El anillo va dentro de la celda: fuera lo taparían sus vecinas."
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.fast}"
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.default}"
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "countdown": {
+    "$description": "Tokens del Countdown. Regla: componente → semántico → primitivo. Propuesta de /dsdd (28/11/2026, CDS-T58), desde el Timer de Web y de iOS y el BodyCountDown de iOS Retail de producción. La pausa es un IconButton tertiary-neutral sm y se pinta con los tokens del IconButton (regla 31): aquí no tiene tokens propios.",
+    "boxed": {
+      "$description": "boxed: cada unidad en su caja, con el fondo inverso. Sin hover: no se pulsa.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.inverse.default}",
+          "$description": "El fondo de cada caja: el inverso de la superficie, como el Tooltip, para que la cuenta destaque en Coppel Light y en Coppel Dark."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.inverse}",
+          "$description": "La cifra y el nombre de la unidad dentro de la caja."
+        }
+      }
+    },
+    "inline": {
+      "$description": "inline: la cuenta como una línea de texto, sin cajas.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "La cifra y el nombre de la unidad."
+        }
+      },
+      "value-font-weight": {
+        "$type": "fontWeight",
+        "$value": "{font-weight.label}",
+        "$description": "La cifra, en 600 sobre el estilo del texto, para que se distinga de la etiqueta."
+      }
+    },
+    "label": {
+      "$description": "La etiqueta: qué termina o qué empieza.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "La etiqueta, en las dos variantes."
+        }
+      }
+    },
+    "ended": {
+      "$description": "El texto que sustituye a la cuenta al llegar a cero.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "«La oferta terminó»: el color del texto, no el de un error. Que terminó lo dice el texto."
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.sm}",
+      "$description": "Radio de cada caja en boxed."
+    },
+    "label-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.8}",
+      "$description": "Separación entre la etiqueta y las unidades: debajo en boxed, al lado en inline."
+    },
+    "pause-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.8}",
+      "$description": "Separación entre la última unidad y la pausa."
+    },
+    "size": {
+      "md": {
+        "typography": {
+          "$type": "typography",
+          "$value": "{typography.subheader.2}",
+          "$description": "La cifra en boxed md: 18, en 600."
+        },
+        "unit-label-typography": {
+          "$type": "typography",
+          "$value": "{typography.body.sm}",
+          "$description": "El nombre de la unidad en boxed md: 12."
+        },
+        "label-typography": {
+          "$type": "typography",
+          "$value": "{typography.body.md}",
+          "$description": "La etiqueta, la línea de inline y el texto del final, en md: 14."
+        },
+        "min-width": {
+          "$type": "dimension",
+          "$value": "{size.control.lg}",
+          "$description": "Ancho mínimo de cada caja en boxed md. Todas las cajas de una cuenta miden lo que la más ancha."
+        },
+        "padding-vertical": {
+          "$type": "dimension",
+          "$value": "{spacing.4}",
+          "$description": "Relleno de arriba y de abajo de cada caja; su alto es el de la cifra y el nombre de la unidad."
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.8}",
+          "$description": "Relleno a cada lado de la caja."
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.4}",
+          "$description": "Separación entre dos cajas en boxed, y entre dos unidades en inline."
+        }
+      },
+      "lg": {
+        "typography": {
+          "$type": "typography",
+          "$value": "{typography.header.3}",
+          "$description": "La cifra en boxed lg: 24, en 600."
+        },
+        "unit-label-typography": {
+          "$type": "typography",
+          "$value": "{typography.body.md}",
+          "$description": "El nombre de la unidad en boxed lg: 14."
+        },
+        "label-typography": {
+          "$type": "typography",
+          "$value": "{typography.body.lg}",
+          "$description": "La etiqueta, la línea de inline y el texto del final, en lg: 16."
+        },
+        "min-width": {
+          "$type": "dimension",
+          "$value": "{size.control.lg}",
+          "$description": "Ancho mínimo de cada caja en boxed lg. Todas las cajas de una cuenta miden lo que la más ancha."
+        },
+        "padding-vertical": {
+          "$type": "dimension",
+          "$value": "{spacing.8}",
+          "$description": "Relleno de arriba y de abajo de cada caja."
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.12}",
+          "$description": "Relleno a cada lado de la caja."
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.8}",
+          "$description": "Separación entre dos cajas en boxed, y entre dos unidades en inline."
+        }
+      }
+    }
+  }
+}

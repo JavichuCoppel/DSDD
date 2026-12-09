@@ -1,0 +1,287 @@
+{
+  "badge": {
+    "$description": "Tokens del Badge. Regla: componente → semántico → primitivo. Propuesta de /dsdd (14/11/2026), desde el Badges (Ribbon) de Web y los Ribbons de Android e iOS de producción: con caja, fondo suave del tono y texto oscuro del mismo tono; sin caja (badge.plain, 15/11/2026), el icono del tono y el texto del cuerpo.",
+    "neutral": {
+      "$description": "Neutro: un atributo, como Exclusivo en línea o Limitado.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.background.default}",
+          "$description": "Fondo."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Etiqueta."
+        }
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.default}",
+          "$description": "Icono, del color de la etiqueta."
+        }
+      }
+    },
+    "info": {
+      "$description": "Información: una novedad, como Nuevo.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.states.information.subtle}",
+          "$description": "Fondo."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.states.information.deep}",
+          "$description": "Etiqueta."
+        }
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.states.information.deep}",
+          "$description": "Icono, del color de la etiqueta."
+        }
+      }
+    },
+    "success": {
+      "$description": "Éxito: algo a favor, como Disponible.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.states.success.subtle}",
+          "$description": "Fondo."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.states.success.deep}",
+          "$description": "Etiqueta."
+        }
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.states.success.deep}",
+          "$description": "Icono, del color de la etiqueta."
+        }
+      }
+    },
+    "warning": {
+      "$description": "Advertencia: algo que limita, como No disponible en línea o Producto agotado.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.states.warning.subtle}",
+          "$description": "Fondo."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.states.warning.deep}",
+          "$description": "Etiqueta."
+        }
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.states.warning.deep}",
+          "$description": "Icono, del color de la etiqueta."
+        }
+      }
+    },
+    "error": {
+      "$description": "Error: algo que no se permite o salió mal.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.states.error.subtle}",
+          "$description": "Fondo."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.states.error.deep}",
+          "$description": "Etiqueta."
+        }
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.states.error.deep}",
+          "$description": "Icono, del color de la etiqueta."
+        }
+      }
+    },
+    "promotion": {
+      "$description": "Promoción: Oferta, Descuento o Rebaja. Usa los semánticos de error porque no hay un rol de promoción: el informe lo propone.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.promotion.default}",
+          "$description": "Fondo."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.promotion.default}",
+          "$description": "Etiqueta."
+        }
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.promotion.default}",
+          "$description": "Icono, del color de la etiqueta."
+        }
+      }
+    },
+    "padding-horizontal": {
+      "$type": "dimension",
+      "$value": "{spacing.8}",
+      "$description": "Relleno a izquierda y derecha."
+    },
+    "padding-vertical": {
+      "$type": "dimension",
+      "$value": "{spacing.4}",
+      "$description": "Relleno arriba y abajo."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{spacing.4}",
+      "$description": "Separación entre el icono y la etiqueta."
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "$value": "{size.icon.xs}",
+      "$description": "Tamaño del icono."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.xs}",
+      "$description": "Esquinas pequeñas: lo que no se pulsa no lleva forma de píldora."
+    },
+    "font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.label.sm}",
+      "$description": "Tamaño de la etiqueta."
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.label}",
+      "$description": "Familia de la etiqueta."
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}",
+      "$description": "Peso de la etiqueta: 600, como las etiquetas del sistema."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.label}",
+      "$description": "Interlineado de la etiqueta."
+    },
+    "plain": {
+      "$description": "Sin caja (config.appearance plain): sin fondo y sin relleno a los lados. El texto va en el color del cuerpo, que llega a 4,5:1 sobre las dos superficies en los dos temas, y el tono lo lleva el icono, el mismo de la variante con caja. Sin promotion: su texto es blanco.",
+      "padding-horizontal": {
+        "$type": "dimension",
+        "$value": "{spacing.none}",
+        "$description": "Relleno a izquierda y derecha: ninguno, para que el icono se alinee con el texto de al lado. Arriba y abajo, badge.padding-vertical, como con caja: así miden lo mismo en una fila."
+      },
+      "neutral": {
+        "$description": "Sin caja, tono neutral.",
+        "text": {
+          "default": {
+            "$type": "color",
+            "$value": "{text.body.default}",
+            "$description": "Etiqueta: el texto del cuerpo, no el del tono."
+          }
+        },
+        "icon": {
+          "default": {
+            "$type": "color",
+            "$value": "{icon.default}",
+            "$description": "Icono: el del tono, el mismo que con caja."
+          }
+        }
+      },
+      "info": {
+        "$description": "Sin caja, tono info.",
+        "text": {
+          "default": {
+            "$type": "color",
+            "$value": "{text.body.default}",
+            "$description": "Etiqueta: el texto del cuerpo, no el del tono."
+          }
+        },
+        "icon": {
+          "default": {
+            "$type": "color",
+            "$value": "{icon.states.information.deep}",
+            "$description": "Icono: el del tono, el mismo que con caja."
+          }
+        }
+      },
+      "success": {
+        "$description": "Sin caja, tono success.",
+        "text": {
+          "default": {
+            "$type": "color",
+            "$value": "{text.body.default}",
+            "$description": "Etiqueta: el texto del cuerpo, no el del tono."
+          }
+        },
+        "icon": {
+          "default": {
+            "$type": "color",
+            "$value": "{icon.states.success.deep}",
+            "$description": "Icono: el del tono, el mismo que con caja."
+          }
+        }
+      },
+      "warning": {
+        "$description": "Sin caja, tono warning.",
+        "text": {
+          "default": {
+            "$type": "color",
+            "$value": "{text.body.default}",
+            "$description": "Etiqueta: el texto del cuerpo, no el del tono."
+          }
+        },
+        "icon": {
+          "default": {
+            "$type": "color",
+            "$value": "{icon.states.warning.deep}",
+            "$description": "Icono: el del tono, el mismo que con caja."
+          }
+        }
+      },
+      "error": {
+        "$description": "Sin caja, tono error.",
+        "text": {
+          "default": {
+            "$type": "color",
+            "$value": "{text.body.default}",
+            "$description": "Etiqueta: el texto del cuerpo, no el del tono."
+          }
+        },
+        "icon": {
+          "default": {
+            "$type": "color",
+            "$value": "{icon.states.error.deep}",
+            "$description": "Icono: el del tono, el mismo que con caja."
+          }
+        }
+      }
+    }
+  }
+}

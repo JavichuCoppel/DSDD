@@ -1,0 +1,231 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.3.0",
+  "id": "countdown",
+  "name": "Countdown",
+  "version": "0.1.0",
+  "category": "status",
+  "description": "Dice cuánto falta para que termine o empiece algo con fecha: una oferta, el apartado o la reserva, el reenvío de un código o un evento.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "La cuenta: la etiqueta y las unidades, y la pausa detrás. En boxed, la etiqueta va encima y las unidades en fila; en inline, todo en una línea de texto. No tiene fondo propio y no se pulsa."
+    },
+    {
+      "name": "label",
+      "kind": "text",
+      "required": true,
+      "description": "Qué termina o qué empieza («Termina en», «El Hot Sale empieza en»). Da contexto a las cifras y empieza el nombre accesible."
+    },
+    {
+      "name": "unit",
+      "kind": "container",
+      "required": true,
+      "description": "Cada unidad de tiempo que se ve: días, horas, minutos o segundos. En boxed es una caja con el fondo inverso; en inline, un tramo de texto. Cuáles se ven lo decide el tiempo que falta y config.seconds."
+    },
+    {
+      "name": "value",
+      "kind": "text",
+      "required": true,
+      "description": "La cifra de la unidad, con números de ancho fijo para que no baile al cambiar. En boxed, con dos dígitos como mínimo («08»)."
+    },
+    {
+      "name": "unit-label",
+      "kind": "text",
+      "required": true,
+      "description": "El nombre de la unidad, en minúscula y en singular con 1: «días», «horas», «min», «seg»."
+    },
+    {
+      "name": "pause",
+      "kind": "control",
+      "interactive": true,
+      "presentWhen": "config.pausable",
+      "description": "Es un IconButton tertiary-neutral sm, sin toggleable, detrás de las unidades: detiene y reanuda la actualización de las cifras (bindings.paused). Cambia de icono y de nombre con bindings.paused: pause y accessibility.pauseLabel mientras se actualiza, play y accessibility.resumeLabel cuando está detenida."
+    },
+    {
+      "name": "ended-text",
+      "kind": "text",
+      "presentWhen": "data.endedText",
+      "description": "Al llegar a cero, sustituye a la etiqueta, las unidades y la pausa: «La oferta terminó». Se anuncia una vez."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, hot-sale-countdown)."
+  },
+  "data": [
+    {
+      "name": "endsAt",
+      "type": "string",
+      "required": true,
+      "description": "El momento en que termina la cuenta, en ISO 8601 con zona horaria («2026-12-01T23:59:00-06:00»). El componente calcula lo que falta con el reloj del dispositivo: quien lo usa no le pasa los segundos que quedan."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "part": "label",
+      "maxWords": 6,
+      "description": "Qué termina o qué empieza, en una frase corta sin punto final («Termina en», «Puedes pedir otro código en»)."
+    },
+    {
+      "name": "endedText",
+      "type": "string",
+      "part": "ended-text",
+      "maxWords": 6,
+      "description": "Lo que se lee al llegar a cero, en lugar de la cuenta: «La oferta terminó», «Ya empezó». Sin él, la cuenta se queda en cero hasta que quien la usa la quita con onEnd."
+    }
+  ],
+  "bindings": [
+    {
+      "name": "paused",
+      "type": "boolean",
+      "default": false,
+      "changeEvent": "onPausedChange",
+      "part": "pause",
+      "description": "Si la persona detuvo la actualización de las cifras. Solo cuenta con config.pausable. Detiene lo que se ve, no el plazo: al reanudar, la cuenta salta al tiempo que falta de verdad."
+    }
+  ],
+  "config": [
+    {
+      "name": "variant",
+      "type": "enum",
+      "values": [
+        "boxed",
+        "inline"
+      ],
+      "default": "boxed",
+      "part": "container",
+      "tokens": [
+        "countdown.boxed.*",
+        "countdown.inline.*",
+        "countdown.label.*",
+        "countdown.ended.*"
+      ],
+      "description": "Cómo se ve: boxed, cada unidad en su caja, para una oferta o un evento que se destaca; inline, una línea de texto, para el reenvío de un código, el apartado o la reserva, junto a lo que explica."
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "part": "container",
+      "tokens": [
+        "countdown.size.*"
+      ],
+      "description": "El tamaño, de los tokens countdown.size.*: md en una tarjeta, una lista o un formulario; lg en un banner o la cabecera de una campaña."
+    },
+    {
+      "name": "seconds",
+      "type": "enum",
+      "values": [
+        "last-hour",
+        "always",
+        "never"
+      ],
+      "default": "last-hour",
+      "part": "unit",
+      "description": "Cuándo se ven los segundos: last-hour, solo cuando falta menos de una hora (una oferta); always, siempre (el reenvío de un código); never, nunca (una fecha lejana). Las demás unidades las decide el tiempo que falta."
+    },
+    {
+      "name": "pausable",
+      "type": "boolean",
+      "default": true,
+      "part": "pause",
+      "description": "Pinta la pausa, que detiene la actualización de las cifras (WCAG 2.2.2). Encendido por defecto; solo se apaga cuando la cuenta es la espera de la tarea que la persona está haciendo, como el reenvío de un código."
+    }
+  ],
+  "state": [],
+  "interactions": {
+    "pause": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "timer",
+    "keyboard": [
+      "activate"
+    ],
+    "properties": [
+      {
+        "name": "pauseLabel",
+        "type": "string",
+        "default": "Pausar la cuenta regresiva",
+        "part": "pause",
+        "description": "Nombre accesible de la pausa mientras la cuenta se actualiza, con el icono pause: dice lo que hará al pulsarla."
+      },
+      {
+        "name": "resumeLabel",
+        "type": "string",
+        "default": "Reanudar la cuenta regresiva",
+        "part": "pause",
+        "description": "Nombre accesible de la pausa mientras la cuenta está detenida (bindings.paused), con el icono play: dice lo que hará al pulsarla."
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onPausedChange",
+      "type": "event",
+      "payload": "boolean",
+      "description": "Se emite al pulsar la pausa, con true si la cuenta queda detenida y false si se reanuda. Es el aviso de cambio de bindings.paused."
+    },
+    {
+      "name": "onEnd",
+      "type": "event",
+      "payload": "none",
+      "description": "Se emite una vez, al llegar a cero, aunque la cuenta esté detenida: la pantalla quita la acción que ya no vale, habilita el reenvío o enseña lo que toque."
+    }
+  ],
+  "constraints": [
+    {
+      "when": {
+        "config.variant": "boxed"
+      },
+      "require": {
+        "present": "data.endedText"
+      },
+      "severity": "warning",
+      "message": "Una cuenta boxed (una oferta o un evento) dice qué pasó al llegar a cero: data.endedText."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Para decir cuánto falta para que termine o empiece algo con una fecha real: una oferta por tiempo, el apartado o la reserva, el reenvío de un código o un evento.",
+      "Con data.label, que dice qué termina o qué empieza: las cifras solas no se entienden.",
+      "boxed para una oferta o un evento que se destaca, junto a la acción que anticipa, e inline para una espera que se explica en una frase, como el reenvío de un código.",
+      "En una oferta, data.endedText dice que terminó al llegar a cero, y la pantalla quita la acción de comprar con onEnd.",
+      "Con la pausa a la vista (config.pausable), salvo cuando la cuenta es la espera de la tarea que se está haciendo."
+    ],
+    "never": [
+      "Con una fecha que no es la real, o una cuenta que vuelve a empezar al recargar la pantalla: es una urgencia falsa.",
+      "Para un plazo que corre contra la persona mientras rellena algo, como el cierre de la sesión: eso es un aviso con la opción de pedir más tiempo.",
+      "Dentro de un Badge o de un Tag: son etiquetas fijas de una línea; la cuenta va al lado.",
+      "Para decir que la oferta terminó con un Alert aparte: lo dice data.endedText en el mismo sitio.",
+      "Sobre el rojo de la promoción (surface.promotion.default): la etiqueta se queda por debajo de 4,5:1. La cuenta va sobre las superficies del tema.",
+      "Más de una cuenta en la misma vista: compiten y ninguna se lee.",
+      "Anunciar cada cambio de cifra al lector de pantalla."
+    ]
+  },
+  "openQuestions": [
+    "¿Qué unidades se enseñan en el apartado o la reserva y en la fecha de un evento? Hoy salen las de la oferta (días, horas y minutos, con segundos en la última hora); si el apartado se cuenta en días, sería config.seconds never.",
+    "¿Hay una regla legal o de Coppel sobre lo que se puede anunciar como plazo de una oferta (por ejemplo, que la fecha de fin sea la del sistema de precios y no una de la campaña)?",
+    "¿De dónde sale data.endsAt: del servidor, en la hora del centro de México, o de la campaña? Con el reloj del dispositivo mal puesto, la cuenta se adelanta o se atrasa: si el plazo es estricto, el servidor tiene que dar también su hora."
+  ]
+}

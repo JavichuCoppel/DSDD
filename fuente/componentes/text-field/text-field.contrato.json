@@ -1,0 +1,390 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "text-field",
+  "name": "TextField",
+  "version": "0.2.2",
+  "category": "inputs",
+  "description": "Campo de una línea para escribir un dato: texto, correo, teléfono, URL, contraseña o importe, con su etiqueta encima, su texto de ayuda y su error.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "label",
+      "kind": "text",
+      "required": true,
+      "description": "El nombre del dato, encima de la caja y siempre visible. Es el nombre accesible del campo."
+    },
+    {
+      "name": "required-indicator",
+      "kind": "indicator",
+      "presentWhen": "config.required",
+      "description": "El asterisco detrás de la etiqueta. No es la única señal: el campo se anuncia como obligatorio."
+    },
+    {
+      "name": "box",
+      "kind": "control",
+      "required": true,
+      "interactive": true,
+      "description": "El rectángulo con borde donde se escribe. Se pulsa en cualquier punto y pone el foco en el texto."
+    },
+    {
+      "name": "leading-icon",
+      "kind": "icon",
+      "presentWhen": "data.leadingIcon",
+      "description": "Icono decorativo al principio de la caja, de la librería del DSDD."
+    },
+    {
+      "name": "prefix",
+      "kind": "text",
+      "presentWhen": "data.prefix",
+      "description": "Texto fijo delante del valor, como «$». No forma parte del valor."
+    },
+    {
+      "name": "value",
+      "kind": "text",
+      "required": true,
+      "description": "Lo que escribe la persona (bindings.value), o el placeholder si está vacío."
+    },
+    {
+      "name": "suffix",
+      "kind": "text",
+      "presentWhen": "data.suffix",
+      "description": "Texto fijo detrás del valor, como «kg». No forma parte del valor."
+    },
+    {
+      "name": "clear-button",
+      "kind": "control",
+      "interactive": true,
+      "presentWhen": "config.clearable",
+      "description": "Botón con el icono de cerrar que vacía el campo. Solo aparece con valor, y nunca con disabled o readOnly."
+    },
+    {
+      "name": "password-toggle",
+      "kind": "control",
+      "interactive": true,
+      "description": "Botón con el icono de ojo que muestra u oculta la contraseña. Solo aparece con config.type password: la norma no puede expresar en presentWhen un valor concreto de un enum."
+    },
+    {
+      "name": "trailing-icon",
+      "kind": "icon",
+      "presentWhen": "data.trailingIcon",
+      "description": "Icono decorativo al final de la caja. Los botones de borrar y de contraseña van detrás de él."
+    },
+    {
+      "name": "helper-text",
+      "kind": "text",
+      "presentWhen": "data.helperText",
+      "description": "Texto de apoyo debajo de la caja: el formato o para qué se pide el dato."
+    },
+    {
+      "name": "error-text",
+      "kind": "text",
+      "presentWhen": "state.invalid",
+      "description": "Qué falta o qué está mal, con el icono de error delante, en el lugar del texto de ayuda."
+    },
+    {
+      "name": "counter",
+      "kind": "text",
+      "presentWhen": "config.showCounter",
+      "description": "Caracteres escritos y máximo («12/50»), debajo de la caja a la derecha. Necesita config.maxLength."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, checkout-email)."
+  },
+  "data": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "part": "label",
+      "maxWords": 3,
+      "description": "El nombre del dato, corto (hasta tres palabras), con mayúscula inicial y tildes, sin punto final, signos de exclamación o interrogación ni emojis («Correo electrónico»)."
+    },
+    {
+      "name": "leadingIcon",
+      "type": "icon",
+      "part": "leading-icon",
+      "description": "Icono decorativo al principio. No se anuncia: el nombre del campo es la etiqueta."
+    },
+    {
+      "name": "prefix",
+      "type": "string",
+      "part": "prefix",
+      "description": "Texto fijo delante del valor. Con config.type currency es «$» y no hace falta darlo."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "part": "value",
+      "description": "Ejemplo del formato esperado («nombre@correo.com»). Nunca sustituye a la etiqueta ni a la ayuda: desaparece al escribir."
+    },
+    {
+      "name": "suffix",
+      "type": "string",
+      "part": "suffix",
+      "description": "Texto fijo detrás del valor, como una unidad («kg», «%»)."
+    },
+    {
+      "name": "trailingIcon",
+      "type": "icon",
+      "part": "trailing-icon",
+      "description": "Icono decorativo al final. No se pulsa: una acción va en un botón aparte."
+    },
+    {
+      "name": "helperText",
+      "type": "string",
+      "part": "helper-text",
+      "description": "Texto de ayuda: el formato o para qué se pide el dato."
+    },
+    {
+      "name": "errorText",
+      "type": "string",
+      "part": "error-text",
+      "description": "Qué tiene que hacer la persona para corregir el error («Escribe un correo con @»). Sustituye a helperText mientras state.invalid es true."
+    }
+  ],
+  "bindings": [
+    {
+      "name": "value",
+      "type": "string",
+      "default": "",
+      "changeEvent": "onValueChange",
+      "part": "value",
+      "description": "El texto del campo. La persona lo cambia al escribir, al pegar o con el botón de borrar: se emite onValueChange con el texto nuevo, y quien usa el componente lo guarda. Con config.type currency es el importe sin formato («1234.5»); el componente lo pinta con formato («1,234.50»)."
+    }
+  ],
+  "config": [
+    {
+      "name": "type",
+      "type": "enum",
+      "values": [
+        "text",
+        "email",
+        "tel",
+        "url",
+        "password",
+        "currency"
+      ],
+      "default": "text",
+      "part": "value",
+      "description": "Qué dato se pide. Cambia el teclado, el autocompletado y el formato, no el aspecto: password oculta el texto y añade boton-contrasena; currency pone el prefijo «$» y el formato de pesos mexicanos."
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "part": "box",
+      "tokens": [
+        "text-field.size.*"
+      ],
+      "description": "Alto de la caja y tamaño del texto escrito, de los tokens text-field.size.*: sm para tablas y filtros densos en web, md por defecto en web y lg en las apps."
+    },
+    {
+      "name": "clearable",
+      "type": "boolean",
+      "default": false,
+      "part": "clear-button",
+      "description": "Añade el botón de borrar cuando el campo tiene valor."
+    },
+    {
+      "name": "showCounter",
+      "type": "boolean",
+      "default": false,
+      "part": "counter",
+      "description": "Enseña el contador «escritos/máximo». Solo con config.maxLength."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": false,
+      "part": "required-indicator",
+      "description": "Hay que rellenarlo para continuar. Pinta el asterisco y anuncia el campo como obligatorio; la comprobación la describe validation."
+    },
+    {
+      "name": "minLength",
+      "type": "number",
+      "description": "Mínimo de caracteres. Lo comprueba validation al salir del campo."
+    },
+    {
+      "name": "maxLength",
+      "type": "number",
+      "description": "Máximo de caracteres. El campo no deja escribir más, así que no es una comprobación de validation: nunca se pasa."
+    },
+    {
+      "name": "pattern",
+      "type": "string",
+      "description": "Expresión regular que el valor tiene que cumplir, para formatos que config.type no cubre (un RFC, un código postal de 5 dígitos). Lo comprueba validation al salir del campo."
+    },
+    {
+      "name": "autocomplete",
+      "type": "string",
+      "description": "Qué dato personal es, para que el sistema lo autocomplete: los nombres de HTML («email», «tel», «given-name», «postal-code», «one-time-code»). Cada plataforma lo traduce en su documento. Obligatorio cuando el dato es de la persona (WCAG 1.3.5)."
+    }
+  ],
+  "state": [
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "part": "box",
+      "description": "Hay un error: la caja pasa al borde de error y data.errorText sustituye al texto de ayuda."
+    },
+    {
+      "name": "readOnly",
+      "type": "boolean",
+      "default": false,
+      "part": "box",
+      "description": "Se ve y se puede seleccionar y copiar, pero no cambiar. Recibe el foco, a diferencia de disabled.",
+      "overrides": [
+        "events.onValueChange",
+        "state.invalid"
+      ]
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "No se puede usar ni enfocar. Debe explicarse por qué en la pantalla.",
+      "overrides": [
+        "interactions",
+        "events.onValueChange",
+        "state.invalid",
+        "state.readOnly"
+      ]
+    }
+  ],
+  "interactions": {
+    "box": [
+      "hover",
+      "focus"
+    ],
+    "clear-button": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ],
+    "password-toggle": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "textbox",
+    "keyboard": [
+      "activate"
+    ],
+    "properties": [
+      {
+        "name": "hint",
+        "type": "string",
+        "description": "Pista adicional que no está en la pantalla. Si hay helperText o errorText, ya se anuncian."
+      },
+      {
+        "name": "clearLabel",
+        "type": "string",
+        "default": "Borrar",
+        "description": "Nombre accesible del botón de borrar."
+      },
+      {
+        "name": "showPasswordLabel",
+        "type": "string",
+        "default": "Mostrar contraseña",
+        "description": "Nombre accesible de boton-contrasena con el texto oculto; con el texto visible se anuncia «Ocultar contraseña»."
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onValueChange",
+      "type": "event",
+      "payload": "string",
+      "description": "Se emite con cada cambio del texto, también al borrar con boton-borrar (con «»). Es el aviso de cambio de bindings.value. No se emite con disabled ni con readOnly."
+    }
+  ],
+  "validation": {
+    "checks": [
+      "required",
+      "minLength",
+      "pattern"
+    ],
+    "showOn": "blur",
+    "sets": "state.invalid",
+    "message": "data.errorText"
+  },
+  "constraints": [
+    {
+      "when": {
+        "state.invalid": true
+      },
+      "require": {
+        "present": "data.errorText"
+      },
+      "severity": "error",
+      "message": "Un error necesita su texto: data.errorText dice qué hacer."
+    },
+    {
+      "when": {
+        "config.showCounter": true
+      },
+      "require": {
+        "present": "config.maxLength"
+      },
+      "severity": "error",
+      "message": "El contador necesita un máximo: config.maxLength."
+    },
+    {
+      "when": {
+        "config.required": true
+      },
+      "require": {
+        "present": "data.errorText"
+      },
+      "severity": "warning",
+      "message": "Un campo obligatorio necesita el texto que se enseña si se deja vacío."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/mensajes-de-error"
+  },
+  "rules": {
+    "always": [
+      "La etiqueta encima de la caja, siempre visible: corta, con mayúscula inicial y sin punto final.",
+      "Un dato por campo, con el config.type que le corresponde, para que el teclado y el autocompletado sean los correctos.",
+      "Un dato con unidad la dice antes de escribir: en la etiqueta («Peso en kg») o en data.suffix.",
+      "config.autocomplete en todo dato de la persona: nombre, correo, teléfono, dirección, código de un solo uso.",
+      "En un registro, la etiqueta de la contraseña dice que se crea («Crea tu contraseña») y config.autocomplete es new-password; «Contraseña», con current-password, queda para iniciar sesión.",
+      "El error se enseña al salir del campo y dice cómo corregirlo, en data.errorText.",
+      "El ancho de la caja, proporcional al dato que se espera: un código postal no ocupa la pantalla entera.",
+      "En las apps, config.size lg."
+    ],
+    "never": [
+      "El placeholder como etiqueta o como única instrucción: desaparece al escribir.",
+      "Texto de varias líneas: eso es un TextArea.",
+      "Elegir entre opciones cerradas: eso es un Select.",
+      "Una cantidad con botones de más y menos: eso es un NumberField.",
+      "Un código de un solo uso en celdas: eso es un PinField.",
+      "El color como única señal del error: data.errorText lo dice con palabras y lleva su icono.",
+      "disabled para enseñar un dato que no se puede cambiar: eso es readOnly.",
+      "Un icono que se pulsa en data.trailingIcon: los iconos son decorativos.",
+      "Una ayuda que no cabe en dos líneas de data.helperText, en un Tooltip: va detrás de un Button tertiary debajo del campo que abre un Modal en web o un BottomSheet en las apps, como dice el Tooltip."
+    ]
+  },
+  "openQuestions": [
+    "Importes (config.type currency): ¿el máximo de 7 dígitos enteros que recomienda la documentación de las apps ($9,999,999) es una regla de negocio de Coppel, y se admiten centavos en todos los casos?",
+    "Contraseña nueva (config.type password): ¿se quiere una lista de requisitos que marque en directo, mientras se escribe, cuáles se cumplen? Sería una parte nueva del TextField y una excepción a enseñar el error al salir del campo; la recomendación es dejar los requisitos en data.helperText, a la vista antes de escribir, y, si se añade la lista, que trate cada requisito como cumplido o pendiente, no como un error, y que anuncie el cambio sin mover el foco (WCAG 4.1.3).",
+    "Registro: ¿se pide la contraseña nueva una sola vez, con el botón de ojo y sin un segundo campo para confirmarla? Es una decisión de seguridad de Coppel; la recomendación es pedirla una vez, porque el botón de ojo ya deja comprobar lo escrito, como en GOV.UK y Material 3."
+  ]
+}

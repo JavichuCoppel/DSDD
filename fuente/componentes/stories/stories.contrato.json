@@ -1,0 +1,106 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.3.0",
+  "id": "stories",
+  "name": "Stories",
+  "version": "0.1.0",
+  "category": "containers",
+  "description": "Enseña en una fila de círculos las historias de Coppel y de sus marcas (promociones, novedades de producto, servicios), dice cuáles quedan por ver y las abre a pantalla completa, una detrás de otra, en el visor.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "not-applicable",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "notApplicable": {
+    "web": "Las historias son un formato de las apps (responsable del DSDD, 15/11/2026): en la web de Coppel las promociones van en el Carousel."
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "La bandeja: una fila que ocupa el ancho de la pantalla y se desplaza en horizontal como una lista, sin flechas. El primer grupo y el final del desplazamiento quedan al margen de la rejilla (stories.screen-margin). No tiene fondo propio: toma el de la pantalla."
+    },
+    {
+      "name": "items",
+      "kind": "slot",
+      "required": true,
+      "description": "Los grupos de historias, cada uno un StoryItem: el círculo con su imagen, su anillo y su etiqueta. Los pone quien usa el componente, con los que aún no se han visto primero."
+    },
+    {
+      "name": "viewer",
+      "kind": "container",
+      "presentWhen": "bindings.value",
+      "description": "Es el StoryViewer: el visor a pantalla completa que se abre al pulsar un StoryItem, con las historias de ese grupo. Al acabar un grupo pasa al siguiente de la bandeja y, tras el último, se cierra."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, home-stories)."
+  },
+  "data": [],
+  "bindings": [
+    {
+      "name": "value",
+      "type": "string",
+      "default": "",
+      "changeEvent": "onValueChange",
+      "part": "viewer",
+      "description": "El data.value del StoryItem cuyo grupo se ve en el visor; vacío, el visor está cerrado. Cambia al pulsar un grupo, al pasar el visor al grupo siguiente o al anterior y al cerrarlo: se emite onValueChange con el valor nuevo."
+    }
+  ],
+  "config": [],
+  "state": [],
+  "interactions": {},
+  "accessibility": {
+    "role": "list",
+    "keyboard": [
+      "navigate",
+      "activate"
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "Historias",
+        "part": "container",
+        "description": "Nombre accesible de la bandeja, que no tiene título a la vista («Historias», «Promociones de la semana»)."
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onValueChange",
+      "type": "event",
+      "payload": "string",
+      "description": "Se emite cuando cambia el grupo abierto, con su data.value: al pulsar un StoryItem, cuando el visor pasa al grupo siguiente o al anterior, y con un texto vacío al cerrarse. Es el aviso de cambio de bindings.value."
+    }
+  ],
+  "constraints": [],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Para historias de Coppel y de sus marcas que caducan: promociones, novedades de producto, servicios Coppel y contenido de marcas.",
+      "Una bandeja por pantalla, arriba, debajo de la barra superior.",
+      "Los grupos sin ver, primero; los vistos, detrás.",
+      "Qué historias se han visto lo guarda quien usa el componente, entre sesiones, y lo declara en state.viewed de cada StoryItem.",
+      "Cada grupo abre el visor a pantalla completa, desde la primera historia que no se haya visto."
+    ],
+    "never": [
+      "En web: las historias son de las apps. En la web, las promociones van en un Carousel.",
+      "Para contenido que hay que leer o comparar entero: lo que pasa solo no se puede releer con calma. Eso es una lista, una Card o un Carousel.",
+      "Para un aviso que no puede perderse: eso es un Alert o un Toast.",
+      "Historias de otras personas: la bandeja solo enseña contenido de Coppel y de sus marcas.",
+      "Un grupo sin etiqueta o con una sola letra: la etiqueta dice qué hay dentro."
+    ]
+  },
+  "openQuestions": [
+    "¿Se abrirá el visor fuera de la bandeja, desde un banner, una notificación o un enlace? La propuesta lo hace parte de Stories (StoryViewer con partOf); si se abre suelto, pasa a ser un componente con su propia página.",
+    "¿Qué duración da el proveedor a cada historia, y puede bajar de 5 s? La propuesta deja 6000 ms por defecto (StoryViewer, config.duration) y no admite menos de 5000.",
+    "¿El proveedor entrega vídeo con sonido? Si sí, el visor necesita un control para silenciarlo (WCAG 1.4.2): la propuesta solo cubre imagen y vídeo sin sonido.",
+    "¿Durante cuánto tiempo se recuerda que un grupo está visto, y qué pasa cuando el proveedor le añade una historia? La propuesta lo deja en manos de quien usa el componente: un grupo con una historia nueva vuelve a estar sin ver."
+  ]
+}

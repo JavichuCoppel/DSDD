@@ -1,0 +1,124 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "accordion",
+  "name": "Accordion",
+  "version": "0.2.1",
+  "category": "containers",
+  "description": "Agrupa contenido largo en secciones apiladas que la persona abre y cierra desde su cabecera, para ver solo lo que le interesa.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "La pila de secciones. Ocupa el ancho de su contenedor y crece hacia abajo al abrir una sección."
+    },
+    {
+      "name": "items",
+      "kind": "slot",
+      "required": true,
+      "description": "Las secciones, una debajo de otra: cada una es un AccordionItem, con su cabecera y su panel."
+    },
+    {
+      "name": "separator",
+      "kind": "indicator",
+      "required": true,
+      "description": "La línea que separa una sección de la siguiente, con accordion.border.default y el grosor accordion.border-width."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, coppel-pay-faq)."
+  },
+  "data": [],
+  "bindings": [
+    {
+      "name": "value",
+      "type": "list",
+      "items": "string",
+      "default": [],
+      "changeEvent": "onValueChange",
+      "part": "items",
+      "description": "Los data.value de las secciones abiertas. La persona abre o cierra una sección al pulsar su cabecera: se emite onValueChange con la lista nueva, y quien usa el componente la guarda. Sin config.multiple, la lista tiene una sección como mucho."
+    }
+  ],
+  "config": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "part": "items",
+      "tokens": [
+        "accordion-item.size.*"
+      ],
+      "description": "Alto mínimo de las cabeceras, tamaño del título y del icono, y rellenos, de los tokens accordion-item.size.*: sm para listas densas en web, md por defecto en web y lg en las apps. Todas las secciones de un Accordion miden lo mismo."
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "default": false,
+      "description": "Deja abiertas varias secciones a la vez. Sin él, abrir una cierra la que estuviera abierta. Cualquier sección abierta se puede cerrar: el Accordion puede quedarse con todas cerradas."
+    }
+  ],
+  "state": [
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Ninguna sección se puede abrir ni cerrar, y el foco las salta. Las abiertas siguen abiertas. Debe explicarse por qué en la pantalla. Para deshabilitar una sola sección, state.disabled del AccordionItem.",
+      "overrides": [
+        "interactions",
+        "events.onValueChange"
+      ]
+    }
+  ],
+  "interactions": {},
+  "accessibility": {
+    "role": "presentation",
+    "keyboard": [
+      "navigate"
+    ],
+    "properties": [
+      {
+        "name": "headingLevel",
+        "type": "number",
+        "default": 3,
+        "description": "Nivel de encabezado de las cabeceras (de 2 a 6), el que les toca en la jerarquía de la página. Así las secciones se encuentran navegando por encabezados."
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onValueChange",
+      "type": "event",
+      "payload": "list",
+      "description": "Se emite al abrir o cerrar una sección, con los data.value de todas las abiertas. Es el aviso de cambio de bindings.value. No se emite con state.disabled ni al pulsar una sección deshabilitada."
+    }
+  ],
+  "constraints": [],
+  "rules": {
+    "always": [
+      "Para contenido largo que se puede leer por partes, como las preguntas frecuentes o las especificaciones de un producto.",
+      "Títulos que se entienden sin abrir la sección, en oraciones completas («Principales beneficios de Coppel Max»), con mayúscula inicial y sin punto final.",
+      "Una pregunta frecuente por sección: la pregunta en el título y la respuesta completa en el panel.",
+      "multiple cuando la persona necesita comparar o combinar secciones, como los filtros de una búsqueda."
+    ],
+    "never": [
+      "Para contenido que la persona necesita tener a la vista para terminar su tarea.",
+      "Con enlaces, botones o controles en la cabecera: van dentro del panel.",
+      "Con tantas secciones que haya que abrirlas todas: si todo es importante, va a la vista.",
+      "Para navegar entre pantallas: para eso están los enlaces."
+    ]
+  }
+}

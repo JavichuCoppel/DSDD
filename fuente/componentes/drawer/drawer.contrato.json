@@ -1,0 +1,170 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.1.0",
+  "id": "drawer",
+  "name": "Drawer",
+  "version": "0.1.1",
+  "category": "containers",
+  "description": "Muestra los filtros de un listado, lo que se acaba de agregar al carrito o un formulario corto sin salir de la página, en un panel que entra desde el borde derecho, o desde abajo en una pantalla estrecha, y bloquea lo de detrás hasta que se cierra.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "not-applicable",
+    "ios": "not-applicable"
+  },
+  "notApplicable": {
+    "android": "En las apps, esta superficie es el BottomSheet.",
+    "ios": "En las apps, esta superficie es el BottomSheet."
+  },
+  "anatomy": [
+    {
+      "name": "scrim",
+      "kind": "container",
+      "required": true,
+      "interactive": true,
+      "description": "La capa que cubre la página detrás del panel, oscurece lo de detrás y lo bloquea. Con config.dismissible, pulsarla cierra el panel."
+    },
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "El panel, con su fondo, su borde, su sombra y el radio en las dos esquinas que no tocan el borde de la pantalla. Cambia de forma solo, por el ancho de la pantalla: desde el punto de corte md es un panel lateral pegado al borde derecho y a todo el alto; por debajo, una hoja inferior a todo el ancho, con el alto de su contenido hasta dejar libre la parte de arriba. En las dos formas, cuando el contenido no cabe, solo se desplaza el contenido."
+    },
+    {
+      "name": "handle",
+      "kind": "indicator",
+      "presentWhen": "config.dismissible",
+      "description": "La barra corta centrada arriba de la hoja inferior: dice que se arrastra hacia abajo para cerrarla. No se pulsa, y en el panel lateral no se pinta."
+    },
+    {
+      "name": "title",
+      "kind": "text",
+      "presentWhen": "data.title",
+      "description": "El título: dice de qué trata el panel y es su nombre accesible."
+    },
+    {
+      "name": "close",
+      "kind": "control",
+      "interactive": true,
+      "presentWhen": "config.dismissible",
+      "description": "Es un IconButton tertiary-neutral md con el icono close, a la derecha del título: cierra el panel."
+    },
+    {
+      "name": "content",
+      "kind": "slot",
+      "description": "Lo que pone quien usa el componente debajo de la cabecera: los filtros de un listado, el resumen de un producto agregado, un formulario corto. Es lo único que se desplaza si no cabe."
+    },
+    {
+      "name": "actions",
+      "kind": "slot",
+      "description": "Los Button de la decisión, al pie y siempre a la vista aunque el contenido se desplace: uno o dos, como mucho tres, con un solo primary. Apilados, a todo el ancho y con el primary arriba, en las dos formas."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, plp-filters-drawer)."
+  },
+  "data": [
+    {
+      "name": "title",
+      "type": "string",
+      "description": "Título del panel: de qué trata o qué se hace en él («Filtrar», «Agregado al carrito»). Es su nombre accesible.",
+      "part": "title",
+      "maxWords": 6
+    }
+  ],
+  "bindings": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": false,
+      "changeEvent": "onClose",
+      "part": "close",
+      "description": "Si el panel está en pantalla. Lo abre quien usa el componente; la persona lo cierra con cerrar, con Escape, pulsando el velo o, en la hoja inferior, arrastrándola hacia abajo: pasa a false y se emite onClose. Su valor lo guarda quien usa el componente."
+    }
+  ],
+  "config": [
+    {
+      "name": "dismissible",
+      "type": "boolean",
+      "default": true,
+      "description": "Se puede cerrar sin usar una acción: pinta cerrar y, en la hoja inferior, el asa; Escape, pulsar el velo y arrastrar la hoja hacia abajo lo cierran. Sin él, solo se sale con una de las acciones.",
+      "part": "close"
+    }
+  ],
+  "state": [],
+  "interactions": {
+    "close": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "dialog",
+    "keyboard": [
+      "dismiss",
+      "navigate"
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Nombre accesible cuando el panel no tiene data.title. Con título, el nombre es el título."
+      },
+      {
+        "name": "closeLabel",
+        "type": "string",
+        "default": "Cerrar",
+        "description": "Nombre accesible del botón de cerrar, que solo lleva icono.",
+        "part": "close"
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onClose",
+      "type": "event",
+      "payload": "none",
+      "description": "Se emite cuando la persona cierra el panel sin usar una acción: cerrar, Escape, el velo o el arrastre de la hoja inferior. Es el aviso de cambio de bindings.open. Las acciones avisan con su propio onPress."
+    }
+  ],
+  "constraints": [
+    {
+      "when": {
+        "bindings.open": true
+      },
+      "require": {
+        "anyOf": [
+          "data.title",
+          "accessibility.label"
+        ]
+      },
+      "severity": "error",
+      "message": "Un panel abierto necesita nombre accesible: data.title o, si no tiene título, accessibility.label."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Para filtrar un listado, confirmar lo que se acaba de agregar al carrito o llenar un formulario corto sin salir de la página.",
+      "data.title con lo que se hace en el panel, en palabras de quien lo lee.",
+      "Si lo abre un botón para hacer una tarea, data.title la nombra con el verbo y el objeto de ese botón: «Agregar dirección» abre «Agregar dirección».",
+      "Un solo Button primary en las acciones, con el verbo de lo que pasa («Ver 24 resultados», «Ir al carrito»).",
+      "dismissible salvo que haya que elegir una de las acciones para seguir.",
+      "Devolver el foco al elemento que lo abrió al cerrarse."
+    ],
+    "never": [
+      "Para confirmar algo que no se puede deshacer, como vaciar el carrito: eso es un Modal con accessibility.urgent.",
+      "Para un aviso que no detiene a quien lo lee: eso es un Alert, o un Toast si se va solo.",
+      "Un panel encima de otro panel, o encima de un Modal.",
+      "Un proceso de varios pasos o con navegación propia: eso es una página.",
+      "Para leer un texto largo: eso es una página.",
+      "Acciones que no dicen qué hacen, como «Aceptar» a secas.",
+      "Cerrarlo solo, sin que la persona lo pida.",
+      "Sin dismissible y sin acciones: no habría forma de salir."
+    ]
+  }
+}

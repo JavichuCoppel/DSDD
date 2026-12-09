@@ -1,0 +1,129 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.2.0",
+  "id": "select-option",
+  "name": "SelectOption",
+  "version": "0.4.0",
+  "category": "inputs",
+  "description": "Una opción de la lista de un Select. Nunca se usa suelta: vive dentro de un Select, que es quien guarda la opción elegida.",
+  "partOf": "select",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "interactive": true,
+      "description": "La fila entera de la opción, del ancho de la lista. Se pulsa en cualquier punto."
+    },
+    {
+      "name": "label",
+      "kind": "text",
+      "required": true,
+      "description": "El texto de la opción. En la elegida va en seminegrita."
+    },
+    {
+      "name": "check-icon",
+      "kind": "icon",
+      "presentWhen": "state.selected",
+      "description": "El icono check de la librería, al final de la fila de la opción elegida. Con la seminegrita, marca la elegida sin depender del color."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la opción para los tests (por ejemplo, checkout-delivery-state-nl)."
+  },
+  "data": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "El valor que identifica la opción dentro de su Select («nl»). No se pinta: es lo que recibe onValueChange del Select y lo que guarda su bindings.value."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "part": "label",
+      "description": "Texto de la opción, con mayúscula inicial y sin punto final («Nuevo León»). Es también lo que enseña la caja del Select cuando está elegida."
+    }
+  ],
+  "bindings": [],
+  "config": [
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "part": "container",
+      "tokens": [
+        "select-option.size.*"
+      ],
+      "description": "Alto de la fila y tamaño del texto. Lo fija el Select con su config.size: todas las opciones de una lista miden lo mismo."
+    }
+  ],
+  "state": [
+    {
+      "name": "selected",
+      "type": "boolean",
+      "default": false,
+      "part": "check-icon",
+      "description": "Si es la opción elegida: su data.value es el bindings.value del Select. Lo pone el Select: no se cambia opción por opción."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Esta opción no se puede elegir y la navegación con el teclado la salta. Debe explicarse por qué en la pantalla.",
+      "overrides": [
+        "interactions"
+      ]
+    }
+  ],
+  "interactions": {
+    "container": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "option",
+    "keyboard": [
+      "select"
+    ],
+    "properties": [
+      {
+        "name": "hint",
+        "type": "string",
+        "description": "Pista adicional que no está en la pantalla."
+      }
+    ]
+  },
+  "events": [],
+  "constraints": [],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Dentro de un Select, siempre: el Select guarda la opción elegida y avisa del cambio.",
+      "La etiqueta dice la opción, corta y sin punto final.",
+      "Toda la fila se pulsa, no solo el texto."
+    ],
+    "never": [
+      "Una opción suelta, fuera de un Select.",
+      "Iconos decorativos o textos de ayuda en la opción: la lista es para elegir rápido.",
+      "disabled sin explicar en la pantalla por qué."
+    ]
+  }
+}

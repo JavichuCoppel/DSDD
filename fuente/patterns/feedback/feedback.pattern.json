@@ -1,0 +1,67 @@
+{
+  "$schema": "../../schemas/pattern.schema.json",
+  "schemaVersion": "1.2.0",
+  "kind": "guideline",
+  "id": "feedback",
+  "name": "Feedback",
+  "version": "0.1.0",
+  "status": "beta",
+  "description": "Cómo se le dice a la persona lo que pasa: qué aviso corresponde a cada mensaje (en la página, tras una acción o antes de seguir), qué indicador enseña una espera según lo que dure y qué se hace cuando la carga falla.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "uses": [
+    {
+      "component": "alert",
+      "description": "Un aviso que se queda en la pantalla, junto a lo que afecta: información, el resultado de un envío o una parte que no se pudo cargar."
+    },
+    {
+      "component": "toast",
+      "description": "La confirmación de lo que la persona acaba de hacer, sin interrumpirla, con «Deshacer» o «Ver carrito» si cabe."
+    },
+    {
+      "component": "modal",
+      "description": "Una decisión antes de seguir, un aviso que no puede esperar, el resultado con su resumen y lo que se puede hacer después, o la espera de un proceso que no se puede interrumpir, como un pago."
+    },
+    {
+      "component": "skeleton",
+      "description": "La espera de un contenido cuya forma se conoce: una lista, una tarjeta, un perfil."
+    },
+    {
+      "component": "spinner",
+      "description": "La espera de algo cuya forma no se conoce y que no se puede medir."
+    },
+    {
+      "component": "progress-bar",
+      "description": "Un proceso largo cuyo avance se puede contar de verdad, en pasos o en unidades."
+    },
+    {
+      "component": "empty-state",
+      "description": "Una pantalla o una sección que no se pudo cargar, con «Reintentar»."
+    },
+    {
+      "component": "button",
+      "description": "La espera dentro del botón que lanzó la acción, con su estado de carga."
+    }
+  ],
+  "rules": {
+    "always": [
+      "Cada mensaje va en un solo sitio: en la pantalla si afecta a lo que se ve, en un Toast si confirma en una línea lo que se acaba de hacer, y en un Modal solo si hay que detenerse a decidir, a leer algo que no puede esperar o a elegir qué hacer después.",
+      "Una espera de más de un segundo enseña un indicador en el sitio donde va a aparecer lo que se carga, y dice qué se carga.",
+      "Una barra de progreso cuenta lo que de verdad avanzó: pasos o unidades. Si no se sabe, la espera es indeterminada.",
+      "Si la espera pasa de unos diez segundos, se dice que está tardando y, si se puede, la persona sigue con otra cosa o la cancela.",
+      "Si la carga falla, se dice qué no se cargó y se ofrece «Reintentar».",
+      "El final de una espera lo dice la pantalla: el contenido llega en el mismo sitio, o un aviso dice el resultado."
+    ],
+    "never": [
+      "Un porcentaje o un avance que no sale del proceso real.",
+      "Un Modal para un aviso que no detiene a quien lo lee: va en un Alert o un Toast.",
+      "Dos avisos o dos indicadores para lo mismo, ni dos Toast a la vez.",
+      "Un Toast para un error que impide seguir o para algo que hay que leer antes de continuar.",
+      "Un indicador para una espera de menos de un segundo."
+    ]
+  }
+}

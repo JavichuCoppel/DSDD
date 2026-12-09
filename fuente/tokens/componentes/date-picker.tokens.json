@@ -1,0 +1,519 @@
+{
+  "date-picker": {
+    "$description": "Tokens del DatePicker: el campo, con la anatomía y los field.* del TextField, y el calendario que abre su botón.",
+    "box": {
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "focus": {
+          "$type": "color",
+          "$value": "{field.bg.default}"
+        },
+        "read-only": {
+          "$type": "color",
+          "$value": "{surface.background.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.bg.disabled}"
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.border.strong}",
+          "$description": "Borde de reposo: 3:1 sobre las tres superficies, como el TextField."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{field.border.hover}"
+        },
+        "focus": {
+          "$type": "color",
+          "$value": "{field.border.focus}"
+        },
+        "invalid": {
+          "$type": "color",
+          "$value": "{border.states.error.deep}"
+        },
+        "read-only": {
+          "$type": "color",
+          "$value": "{field.border.strong}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.border.disabled}"
+        }
+      },
+      "border-width": {
+        "default": {
+          "$type": "dimension",
+          "$value": "{border-width.1}"
+        },
+        "focus": {
+          "$type": "dimension",
+          "$value": "{border-width.2}",
+          "$description": "Con foco y con error."
+        }
+      }
+    },
+    "value": {
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{field.text.default}"
+        },
+        "placeholder": {
+          "$type": "color",
+          "$value": "{field.text.placeholder}",
+          "$description": "El formato DD/MM/AAAA con la caja vacía."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.text.disabled}"
+        }
+      }
+    },
+    "label": {
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}"
+        }
+      }
+    },
+    "helper": {
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.secondary}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}"
+        }
+      }
+    },
+    "error": {
+      "text": {
+        "$type": "color",
+        "$value": "{text.states.error.deep}"
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{icon.states.error.deep}"
+      }
+    },
+    "action": {
+      "$description": "El botón de calendario, al final de la caja.",
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{icon.states.hover}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{icon.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.text.disabled}"
+        }
+      },
+      "halo": {
+        "hover": {
+          "$type": "color",
+          "$value": "{surface.states.hover-subtle}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{surface.states.active-subtle}"
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}"
+      }
+    },
+    "calendar": {
+      "$description": "La capa del calendario: debajo de la caja en web y en un diálogo en las apps.",
+      "bg": {
+        "$type": "color",
+        "$value": "{surface.raised}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{field.border.default}"
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{border-width.1}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{rounded.md}"
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{spacing.12}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{spacing.4}",
+        "$description": "Separación entre la caja y el calendario, en web."
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{elevation.mid}"
+      },
+      "layer": {
+        "$type": "number",
+        "$value": "{layer.dropdown}"
+      }
+    },
+    "month": {
+      "text": {
+        "$type": "color",
+        "$value": "{text.body.default}",
+        "$description": "Mes y año de la cabecera: «agosto de 2026»."
+      }
+    },
+    "nav": {
+      "$description": "Los botones de mes anterior y mes siguiente.",
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{icon.states.hover}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{icon.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{field.text.disabled}",
+          "$description": "En el mes de config.min o de config.max."
+        }
+      },
+      "halo": {
+        "hover": {
+          "$type": "color",
+          "$value": "{surface.states.hover-subtle}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{surface.states.active-subtle}"
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}"
+      }
+    },
+    "weekday": {
+      "text": {
+        "$type": "color",
+        "$value": "{text.body.secondary}",
+        "$description": "Las abreviaturas de los días de la semana, de lunes a domingo."
+      }
+    },
+    "day": {
+      "$description": "Un día que se puede elegir, y también el de hoy. Fuera de config.min y config.max, o no disponible, pasa a disabled.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.raised}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{surface.states.hover-subtle}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{surface.states.active-subtle}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{surface.raised}"
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{text.body.default}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{text.body.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}",
+          "$description": "Fuera de rango o no disponible: exento de contraste (WCAG 1.4.3). El no disponible lleva además el texto tachado."
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}"
+      }
+    },
+    "today": {
+      "border": {
+        "$type": "color",
+        "$value": "{border.selected}",
+        "$description": "El anillo del día de hoy: lo marca sin depender del color, con el anillo y con «hoy» en su nombre accesible."
+      }
+    },
+    "selected": {
+      "$description": "El día elegido: círculo relleno con el número en seminegrita. Gana al anillo de hoy.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.primary.bg.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.primary.bg.hover}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.primary.bg.active}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.bg.disabled}"
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.primary.text.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.primary.text.hover}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.primary.text.active}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.primary.text.disabled}"
+        }
+      }
+    },
+    "size": {
+      "$description": "Por tamaño: la caja, como el TextField, y la celda de cada día. sm y md en web; lg en las apps.",
+      "sm": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.sm}"
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.8}"
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.6}"
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.md}"
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.icon.sm}"
+        },
+        "action": {
+          "$type": "dimension",
+          "$value": "{spacing.24}"
+        },
+        "day": {
+          "$type": "dimension",
+          "$value": "{size.control.sm}",
+          "$description": "Lado de la celda de cada día y de los botones de mes, que es también su área de pulsación."
+        },
+        "day-font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.sm}"
+        }
+      },
+      "md": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.md}"
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.12}"
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.8}"
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.lg}"
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.icon.md}"
+        },
+        "action": {
+          "$type": "dimension",
+          "$value": "{spacing.32}"
+        },
+        "day": {
+          "$type": "dimension",
+          "$value": "{size.control.md}",
+          "$description": "Lado de la celda de cada día y de los botones de mes, que es también su área de pulsación."
+        },
+        "day-font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.md}"
+        }
+      },
+      "lg": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{size.control.lg}"
+        },
+        "padding-horizontal": {
+          "$type": "dimension",
+          "$value": "{spacing.16}"
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.8}"
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.lg}"
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{size.icon.md}"
+        },
+        "action": {
+          "$type": "dimension",
+          "$value": "{spacing.32}"
+        },
+        "day": {
+          "$type": "dimension",
+          "$value": "{size.control.lg}",
+          "$description": "Lado de la celda de cada día y de los botones de mes, que es también su área de pulsación."
+        },
+        "day-font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.body.lg}"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.sm}"
+    },
+    "day-radius": {
+      "$type": "dimension",
+      "$value": "{rounded.full}"
+    },
+    "today-border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.1}"
+    },
+    "label-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.6}"
+    },
+    "helper-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.4}"
+    },
+    "label-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.label.md}"
+    },
+    "helper-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.body.sm}"
+    },
+    "helper-icon": {
+      "$type": "dimension",
+      "$value": "{size.icon.sm}"
+    },
+    "month-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.body.lg}"
+    },
+    "weekday-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.body.sm}"
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.body}"
+    },
+    "label-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}"
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.body}"
+    },
+    "month-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}"
+    },
+    "selected-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}"
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.body}"
+    },
+    "focus-ring": {
+      "width": {
+        "$type": "dimension",
+        "$value": "{focus.width}"
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{focus.offset}"
+      }
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.fast}"
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.default}"
+    }
+  }
+}

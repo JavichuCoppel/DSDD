@@ -1,0 +1,82 @@
+{
+  "description-list-item": {
+    "$description": "Tokens del DescriptionListItem: cada fila de la DescriptionList, con su término, su valor, la fila destacada y su tamaño. El Price, el Link, el IconButton y el Divider que lleva se pintan con los suyos (regla 31). Propuesta de /dsdd (20/11/2026).",
+    "term": {
+      "$description": "El término: el nombre del dato («Marca», «Fecha de entrega»).",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.secondary}",
+          "$description": "Más suave que el valor: se lee primero el dato, y el término lo nombra."
+        }
+      }
+    },
+    "value": {
+      "$description": "El valor: el dato en texto («Adidas», «17 de agosto de 2026»).",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}"
+        }
+      }
+    },
+    "emphasized": {
+      "$description": "La fila destacada (config.emphasized), como el total de un resumen de compra: el término y el valor en el color del texto y en negrita.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}"
+        }
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{font-weight.emphasis}"
+      }
+    },
+    "column-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.16}",
+      "$description": "En config.orientation horizontal, entre la columna del término y la del valor, y entre el valor y la acción."
+    },
+    "row-gap": {
+      "$type": "dimension",
+      "$value": "{spacing.4}",
+      "$description": "En config.orientation vertical, entre el término y el valor."
+    },
+    "size": {
+      "$description": "Relleno arriba y abajo de cada fila; el texto es el mismo en los dos tamaños.",
+      "sm": {
+        "padding-vertical": {
+          "$type": "dimension",
+          "$value": "{spacing.8}",
+          "$description": "Compacta: el resumen de compra o de crédito, con filas cortas."
+        }
+      },
+      "md": {
+        "padding-vertical": {
+          "$type": "dimension",
+          "$value": "{spacing.12}",
+          "$description": "Por defecto: especificaciones, detalle del pedido y Mi cuenta."
+        }
+      }
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.body}"
+    },
+    "font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.body.md}",
+      "$description": "Tamaño del término y del valor, igual en los dos tamaños y en las tres plataformas."
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.body}",
+      "$description": "Peso del término y del valor; la fila destacada lleva description-list-item.emphasized.font-weight."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.body}"
+    }
+  }
+}

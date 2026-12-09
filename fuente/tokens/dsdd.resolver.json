@@ -1,0 +1,93 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
+  "name": "Design System Dirección Digital",
+  "version": "2025.10",
+  "description": "Orden de lectura de los tokens y tema. Coppel Light es la base, porque vive en los semánticos; Coppel Dark sobrescribe sus colores y sus sombras.",
+  "sets": {
+    "tokens": {
+      "description": "Primitivos, semánticos y componentes, en este orden.",
+      "sources": [
+        { "$ref": "primitivos.tokens.json" },
+        { "$ref": "semanticos.tokens.json" },
+        { "$ref": "componentes/alert.tokens.json" },
+        { "$ref": "componentes/badge.tokens.json" },
+        { "$ref": "componentes/button.tokens.json" },
+        { "$ref": "componentes/checkbox.tokens.json" },
+        { "$ref": "componentes/checkbox-group.tokens.json" },
+        { "$ref": "componentes/pin-field.tokens.json" },
+        { "$ref": "componentes/progress-bar.tokens.json" },
+        { "$ref": "componentes/radio.tokens.json" },
+        { "$ref": "componentes/radio-group.tokens.json" },
+        { "$ref": "componentes/skeleton.tokens.json" },
+        { "$ref": "componentes/spinner.tokens.json" },
+        { "$ref": "componentes/switch.tokens.json" },
+        { "$ref": "componentes/tag.tokens.json" },
+        { "$ref": "componentes/text-area.tokens.json" },
+        { "$ref": "componentes/text-field.tokens.json" },
+        { "$ref": "componentes/number-field.tokens.json" },
+        { "$ref": "componentes/select.tokens.json" },
+        { "$ref": "componentes/select-option.tokens.json" },
+        { "$ref": "componentes/divider.tokens.json" },
+        { "$ref": "componentes/accordion.tokens.json" },
+        { "$ref": "componentes/accordion-item.tokens.json" },
+        { "$ref": "componentes/tooltip.tokens.json" },
+        { "$ref": "componentes/toast.tokens.json" },
+        { "$ref": "componentes/link.tokens.json" },
+        { "$ref": "componentes/breadcrumb.tokens.json" },
+        { "$ref": "componentes/icon-button.tokens.json" },
+        { "$ref": "componentes/modal.tokens.json" },
+        { "$ref": "componentes/stepper.tokens.json" },
+        { "$ref": "componentes/stepper-step.tokens.json" },
+        { "$ref": "componentes/image.tokens.json" },
+        { "$ref": "componentes/avatar.tokens.json" },
+        { "$ref": "componentes/card.tokens.json" },
+        { "$ref": "componentes/coachmark.tokens.json" },
+        { "$ref": "componentes/search-field.tokens.json" },
+        { "$ref": "componentes/selection-card.tokens.json" },
+        { "$ref": "componentes/selection-card-option.tokens.json" },
+        { "$ref": "componentes/date-picker.tokens.json" },
+        { "$ref": "componentes/counter-badge.tokens.json" },
+        { "$ref": "componentes/price.tokens.json" },
+        { "$ref": "componentes/list-item.tokens.json" },
+        { "$ref": "componentes/bottom-sheet.tokens.json" },
+        { "$ref": "componentes/bottom-nav.tokens.json" },
+        { "$ref": "componentes/bottom-nav-item.tokens.json" },
+        { "$ref": "componentes/pagination.tokens.json" },
+        { "$ref": "componentes/pagination-item.tokens.json" },
+        { "$ref": "componentes/table.tokens.json" },
+        { "$ref": "componentes/table-header-cell.tokens.json" },
+        { "$ref": "componentes/table-row.tokens.json" },
+        { "$ref": "componentes/description-list.tokens.json" },
+        { "$ref": "componentes/description-list-item.tokens.json" },
+        { "$ref": "componentes/empty-state.tokens.json" },
+        { "$ref": "componentes/tabs.tokens.json" },
+        { "$ref": "componentes/tab.tokens.json" },
+        { "$ref": "componentes/slider.tokens.json" },
+        { "$ref": "componentes/variant-selector.tokens.json" },
+        { "$ref": "componentes/variant-selector-option.tokens.json" },
+        { "$ref": "componentes/drawer.tokens.json" },
+        { "$ref": "componentes/top-bar.tokens.json" },
+        { "$ref": "componentes/carousel.tokens.json" },
+        { "$ref": "componentes/countdown.tokens.json" },
+        { "$ref": "componentes/announcement-bar.tokens.json" },
+        { "$ref": "componentes/stories.tokens.json" },
+        { "$ref": "componentes/story-item.tokens.json" },
+        { "$ref": "componentes/story-viewer.tokens.json" }
+      ]
+    }
+  },
+  "modifiers": {
+    "tema": {
+      "description": "Tema de color.",
+      "contexts": {
+        "coppel-light": [],
+        "coppel-dark": [{ "$ref": "temas/coppel-dark.tokens.json" }]
+      },
+      "default": "coppel-light"
+    }
+  },
+  "resolutionOrder": [
+    { "$ref": "#/sets/tokens" },
+    { "$ref": "#/modifiers/tema" }
+  ]
+}

@@ -1,0 +1,1709 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script>try { var t = localStorage.getItem('dsdd-tema'); if (t === 'claro' || t === 'oscuro') document.documentElement.setAttribute('data-tema', t); } catch (e) {}</script>
+<title>Design System Dirección Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Colores del CHASIS del site (cabecera, menú, tarjetas): son la identidad de la documentación, no tokens del DS.
+   Los colores y medidas del componente que se enseña salen SIEMPRE de los tokens del bloque #datos. */
+:root { --papel:#F3F4FB; --carril:#0B1751; --tinta:#0B1751; --tinta-suave:#3B4053; --tinta-tenue:#646980;
+  --linea:#DDDEE6; --acento:#2641DF; --acento-fondo:#E7EAFC; --resalte:#F9DB4A; --malo:#C0261C; --aviso:#8A5A00; --bueno:#0A7A3B;
+  --superficie:#fff; --superficie-2:#F9FAFD; --linea-suave:#EEEEEE; --sobre-acento:#fff; --codigo-fondo:#EEF0FA; --pre-fondo:#0B1751; color-scheme:light;
+  --aviso-fondo:#FFF4D6; --aviso-borde:#F2D58A; --aviso-texto:#5C3D00; --malo-fondo:#FDE3E1; --bueno-fondo:#DDF5E7;
+  --resalte-fondo:color-mix(in srgb, var(--resalte) 55%, var(--superficie)); --sobre-resalte:#0B1751; }
+/* Tema oscuro del CHASIS (F8 del rediseño, 15/11/2026): el del sistema o el que se elija en la cabecera (data-tema). Las vistas
+   previas no cambian: pintan el componente con su tema, que se elige en sus controles */
+:root[data-tema="oscuro"] { --papel:#0E1330; --superficie:#151B3D; --superficie-2:#1B2248; --carril:#060B2A; --tinta:#EEF0FB; --tinta-suave:#C9CDE3;
+  --tinta-tenue:#A6ABC8; --linea:#323A6B; --linea-suave:#262D59; --acento:#A9B5FF; --acento-fondo:#262F6C; --sobre-acento:#0B1751;
+  --resalte:#F9DB4A; --malo:#FF948B; --aviso:#F4C76A; --bueno:#5CD39A; --codigo-fondo:#242B57; --pre-fondo:#060B2A; color-scheme:dark;
+  --aviso-fondo:#3A2E0A; --aviso-borde:#6B5420; --aviso-texto:#F7DCA0; --malo-fondo:#44191A; --bueno-fondo:#12392A; --resalte-fondo:var(--resalte); }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) { --papel:#0E1330; --superficie:#151B3D; --superficie-2:#1B2248; --carril:#060B2A; --tinta:#EEF0FB; --tinta-suave:#C9CDE3;
+  --tinta-tenue:#A6ABC8; --linea:#323A6B; --linea-suave:#262D59; --acento:#A9B5FF; --acento-fondo:#262F6C; --sobre-acento:#0B1751;
+  --resalte:#F9DB4A; --malo:#FF948B; --aviso:#F4C76A; --bueno:#5CD39A; --codigo-fondo:#242B57; --pre-fondo:#060B2A; color-scheme:dark;
+  --aviso-fondo:#3A2E0A; --aviso-borde:#6B5420; --aviso-texto:#F7DCA0; --malo-fondo:#44191A; --bueno-fondo:#12392A; --resalte-fondo:var(--resalte); } }
+/* «Saltar al contenido» y el selector de tema (F8) */
+/* Foco visible en todo el chasis (F8): 2 px del acento, que contrasta en los dos temas; las reglas de cada control la afinan.
+   Las pestañas, los enlaces del menú y los resultados del buscador dependían del anillo del navegador */
+:focus-visible { outline:2px solid var(--acento); outline-offset:2px }
+.cab :focus-visible { outline-color:#fff }   /* la cabecera es oscura en los dos temas: el acento daba menos de 3:1 sobre ella */
+.vh { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap }
+.saltar { position:absolute; left:12px; top:-60px; z-index:20; background:var(--superficie); color:var(--acento); padding:8px 14px; border-radius:8px; font-weight:600 }
+.saltar:focus { top:12px }
+.tema-sel select { font:inherit; font-size:13px; background:transparent; color:#fff; border:1px solid rgba(255,255,255,.4); border-radius:8px; padding:6px 8px; min-height:32px }
+.tema-sel select option { color:#0B1751 }
+.tema-sel select:focus-visible { outline:2px solid #fff; outline-offset:2px }
+:target, [id] { scroll-margin-top:calc(var(--alto-cab, 70px) + 14px) }
+* { box-sizing:border-box }
+body { margin:0; background:var(--papel); color:var(--tinta-suave);
+  font-family:'Poppins','Century Gothic',system-ui,-apple-system,sans-serif; font-size:15px; line-height:1.55 }
+a { color:var(--acento) }
+code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.86em; background:var(--codigo-fondo); padding:1px 5px; border-radius:4px; color:var(--tinta) }
+pre { background:var(--pre-fondo); color:#E7EAFC; padding:14px 16px; border-radius:10px; overflow:auto; font-size:13px }
+pre code { background:none; color:inherit; padding:0 }
+/* Cabecera */
+.cab { background:var(--carril); color:#fff; display:flex; align-items:center; gap:18px; padding:14px 22px; position:sticky; top:0; z-index:6 }
+.cab img { height:28px; width:auto; display:block }
+/* El logo y el título llevan a Inicio (responsable del DSDD, 15/11/2026: «que al pulsar en el logo tmb te lleve al inicio») */
+.cab-inicio { display:flex; align-items:center; gap:18px; color:inherit; text-decoration:none; border-radius:8px }
+.cab-inicio:focus-visible { outline:2px solid #fff; outline-offset:4px }
+.cab .marca-titulo { display:flex; flex-direction:column; line-height:1.25 }
+.cab .titulo { font-weight:700; font-size:20px }
+.cab .sub { font-size:12.5px; color:#C9CEEA }
+.cab .menu { display:none; background:none; border:1px solid rgba(255,255,255,.4); color:#fff; border-radius:8px; padding:4px 10px; font:inherit; cursor:pointer }
+.busca { margin-left:auto; position:relative; width:min(360px, 40vw) }
+.busca input { width:100%; border:1px solid transparent; border-radius:10px; padding:9px 14px; font:inherit; font-size:14px; background:var(--superficie); color:var(--tinta) }
+.busca ul { position:absolute; right:0; left:0; top:44px; margin:0; padding:6px; list-style:none; background:var(--superficie); border:1px solid var(--linea); border-radius:12px; box-shadow:0 12px 30px rgba(11,23,81,.15); max-height:60vh; overflow:auto }
+.busca li a { display:block; padding:7px 10px; border-radius:8px; color:var(--tinta); text-decoration:none; font-size:13.5px }
+.busca li a small { color:var(--tinta-tenue); margin-left:6px }
+.busca li a:hover, .busca li.sel a { background:var(--acento-fondo) }
+.busca .atajo { position:absolute; right:10px; top:50%; transform:translateY(-50%); font:600 11px/1 'Poppins',system-ui,sans-serif; color:var(--tinta-tenue); border:1px solid var(--linea); border-radius:6px; padding:3px 6px; pointer-events:none; background:var(--superficie) }
+.busca input:focus + .atajo, .busca input:not(:placeholder-shown) + .atajo { display:none }
+/* Marco y menú lateral */
+.marco { display:flex; align-items:flex-start }
+.lat { width:272px; flex:none; background:var(--superficie); border-right:1px solid var(--linea); min-height:calc(100vh - 62px); padding:16px 12px; position:sticky; top:62px; max-height:calc(100vh - 62px); overflow:auto }
+.lat a { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 10px; border-radius:8px; color:var(--tinta-suave); text-decoration:none; font-size:14px }
+.lat a:hover { background:var(--codigo-fondo) }
+.lat a.activo { background:var(--acento-fondo); color:var(--acento); font-weight:600 }
+.lat .nav-inicio { font-weight:600; color:var(--tinta); margin-bottom:6px }
+.nav-grupo { margin:4px 0 }
+.nav-grupo summary { list-style:none; cursor:pointer; padding:8px 10px; font-weight:700; color:var(--tinta); border-radius:8px; display:flex; justify-content:space-between }
+.nav-grupo summary::-webkit-details-marker { display:none }
+.nav-grupo summary::after { content:'▸'; color:var(--tinta-tenue); transition:transform .15s }
+.nav-grupo[open] summary::after { transform:rotate(90deg) }
+.nav-cuerpo { margin-left:12px; padding-left:8px; border-left:1px solid var(--linea) }
+.nav-sub { margin:10px 10px 2px; font-size:11px; font-weight:700; letter-spacing:.08em; color:var(--tinta-tenue) }
+.nav-subgrupo { margin:2px 0 }
+.nav-subgrupo summary { list-style:none; cursor:pointer; padding:7px 10px; font-size:13px; font-weight:600; color:var(--tinta-suave); border-radius:8px; display:flex; justify-content:space-between }
+.nav-subgrupo summary::-webkit-details-marker { display:none }
+.nav-subgrupo summary::after { content:'▸'; color:var(--tinta-tenue); transition:transform .15s }
+.nav-subgrupo[open] summary::after { transform:rotate(90deg) }
+.nav-subgrupo summary:hover { background:var(--acento-fondo) }
+.nav-subgrupo summary:focus-visible, .nav-grupo summary:focus-visible { outline:2px solid var(--acento); outline-offset:1px }
+.nav-subcuerpo { margin-left:8px; padding-left:6px; border-left:1px solid var(--linea) }
+.cuenta { display:inline-block; min-width:22px; text-align:center; font-size:11px; border-radius:20px; background:var(--aviso-fondo); color:var(--aviso); padding:0 6px }
+.cuenta.c-error { background:var(--malo-fondo); color:var(--malo) }
+/* Contenido */
+main { flex:1; min-width:0; padding:26px 36px 64px; max-width:1320px }
+h1 { color:var(--tinta); font-size:28px; margin:4px 0 10px }
+h2 { color:var(--tinta); font-size:19px; margin:26px 0 10px }
+h3 { color:var(--tinta); font-size:15px; margin:20px 0 8px }
+h4, h5 { color:var(--tinta); margin:16px 0 6px }
+.migas { font-size:13px; color:var(--tinta-tenue); margin-bottom:14px }
+.migas a { color:var(--acento); text-decoration:none }
+.migas .sep { margin:0 6px; color:var(--tinta-tenue) }
+.intro { font-size:15.5px }
+.nota, .vacio { color:var(--tinta-tenue); font-size:13px }
+.tabla { overflow-x:auto; background:var(--superficie); border:1px solid var(--linea); border-radius:12px; margin:10px 0 18px }
+table { border-collapse:collapse; width:100%; font-size:13.5px }
+th { text-align:left; background:var(--superficie-2); color:var(--tinta); font-weight:600; padding:9px 12px; border-bottom:1px solid var(--linea); white-space:nowrap }
+td { padding:8px 12px; border-bottom:1px solid var(--linea-suave); vertical-align:top }
+tr:last-child td { border-bottom:none }
+tr.f-error td:first-child { color:var(--malo); font-weight:600 }
+tr.f-aviso td:first-child { color:var(--aviso); font-weight:600 }
+.muestra { display:inline-block; width:14px; height:14px; border-radius:4px; border:1px solid rgba(0,0,0,.15); vertical-align:middle; margin-right:6px }
+.marca { display:inline-block; font-family:ui-monospace,Menlo,monospace; font-size:11px; border-radius:6px; padding:1px 6px; margin:1px 0 }
+.m-error { background:var(--malo-fondo); color:var(--malo) }
+.m-aviso { background:var(--aviso-fondo); color:var(--aviso) }
+.malo { color:var(--malo) } .bueno { color:var(--bueno) }
+.estado { display:inline-block; font-size:11px; font-weight:600; border-radius:20px; padding:1px 8px; background:var(--codigo-fondo); color:var(--tinta) }
+/* No aplica (norma 1.1.0): sin relleno y con borde discontinuo, para que no se lea como un estado de avance */
+.e-not-applicable { background:transparent; border:1px dashed var(--tinta-tenue); color:var(--tinta-suave); padding:0 7px }
+.motivo-no-aplica { display:block; color:var(--tinta-suave); font-size:12.5px; margin-top:2px }
+.e-beta { background:var(--aviso-fondo); color:var(--aviso) } .e-stable { background:var(--bueno-fondo); color:var(--bueno) } .e-deprecated { background:var(--malo-fondo); color:var(--malo) }
+.chips { line-height:2.2 }
+.mini { font-size:12px; color:var(--tinta-tenue) }
+.alerta { background:var(--aviso-fondo); border:1px solid var(--aviso-borde); color:var(--aviso-texto); border-radius:10px; padding:10px 14px; font-size:14px }
+.tarjetas { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; margin:20px 0 }
+.tarjeta { background:var(--superficie); border:1px solid var(--linea); border-radius:14px; padding:16px; text-decoration:none; color:var(--tinta-suave); display:flex; flex-direction:column; gap:4px }
+.tarjeta:hover { border-color:var(--acento) }
+.tarjeta .cifra { font-size:32px; font-weight:700; color:var(--tinta) }
+.tarjeta .cifra-nombre { font-size:20px; font-weight:700; color:var(--tinta) }
+.tarjeta small { color:var(--tinta-tenue) }
+.md blockquote { border-left:4px solid var(--resalte); margin:12px 0; padding:2px 16px; background:var(--superficie); border-radius:0 10px 10px 0 }
+/* Páginas (paginas/*.md) y vistas de tokens: el tamaño, el color o la sombra de cada muestra llega en línea desde el
+   token; aquí solo el marco. */
+.ceja { font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--tinta-tenue); margin:0 }
+.md h3 { font-size:15px }
+.paleta { margin:14px 0 }
+.paleta h4 { text-transform:capitalize; margin:0 0 6px }
+.pasos { display:grid; grid-template-columns:repeat(auto-fill,minmax(88px,1fr)); gap:8px }
+.paso { background:var(--superficie); border:1px solid var(--linea); border-radius:10px; overflow:hidden; display:flex; flex-direction:column; font-size:12px }
+.paso .pm { height:44px; display:block }
+.paso code, .paso small { padding:2px 8px; background:none }
+.paso small { color:var(--tinta-tenue); padding-bottom:6px }
+.muestras { list-style:none; padding:0; margin:10px 0 18px; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr)); gap:8px }
+.muestras li { display:flex; gap:10px; align-items:flex-start; background:var(--superficie); border:1px solid var(--linea); border-radius:10px; padding:8px 10px; min-width:0 }
+.muestras .pm { width:34px; height:34px; border-radius:8px; border:1px solid rgba(0,0,0,.12); flex:none }
+.muestras li > span:last-child { display:flex; flex-direction:column; min-width:0; overflow-wrap:anywhere; font-size:12.5px }
+.muestras small { color:var(--tinta-tenue) } .muestras em { font-style:normal; color:var(--tinta-suave) }
+.escala { background:var(--superficie); border:1px solid var(--linea); border-radius:12px; padding:8px 12px; margin:10px 0 18px }
+.fila-escala { display:grid; grid-template-columns:minmax(0,150px) 64px minmax(0,1fr) minmax(0,160px); gap:10px; align-items:center; padding:5px 0; border-bottom:1px solid var(--linea-suave); font-size:13px }
+.fila-escala:last-child { border-bottom:none }
+.fila-escala code { justify-self:start; max-width:100%; overflow-wrap:anywhere }
+.barra-fondo { min-width:0; overflow:hidden } .barra { display:block; height:12px; max-width:100%; background:var(--acento); border-radius:3px }
+.fila-escala .cad, .ev { color:var(--tinta-tenue); font-size:12px; overflow-wrap:anywhere }
+.cajas { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; margin:10px 0 18px }
+.caja { background:var(--superficie); border:1px solid var(--linea); border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:6px; align-items:flex-start; font-size:12.5px; min-width:0; overflow-wrap:anywhere }
+.caja small { color:var(--tinta-tenue) }
+.caja-radio { width:72px; height:72px; background:var(--acento-fondo); border:2px solid var(--acento) }
+.caja-sombra { width:100%; height:64px; background:#fff; border-radius:10px; margin:6px 0 10px }
+.especimen { background:var(--superficie); border:1px solid var(--linea); border-radius:12px; padding:12px 16px; margin:8px 0; overflow:hidden }
+.esp-texto { margin:0; color:var(--tinta); overflow-wrap:anywhere }
+.esp-meta { margin:6px 0 0; font-size:12.5px; color:var(--tinta-tenue) }
+.fuente-pag { margin-top:28px }
+@media (max-width:720px) { .fila-escala { grid-template-columns:minmax(0,1fr) 56px; } .fila-escala .barra-fondo, .fila-escala .cad { grid-column:1 / -1 } }
+/* Ficha del componente */
+.ficha-cab { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+.ficha-cab h1 { margin:0 }
+.tag { font-size:11px; font-weight:700; letter-spacing:.06em; background:var(--acento-fondo); color:var(--acento); border-radius:20px; padding:2px 10px }
+.tec { color:var(--tinta-suave); font-size:15px }
+.meta-ficha { font-size:13px; color:var(--tinta-tenue); margin:-4px 0 16px }
+.meta-ficha span { margin-left:12px }
+.selector { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px }
+.sel-grupo { display:inline-flex; align-items:center; gap:4px; background:var(--superficie); border:1px solid var(--linea); border-radius:12px; padding:5px }
+.sel-plat { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--tinta-tenue); padding:0 8px }
+.sel-tec { padding:6px 12px; border-radius:8px; text-decoration:none; color:var(--tinta-suave); font-size:14px }
+.sel-tec.activa { background:var(--acento); color:var(--sobre-acento) }
+/* «hidden» manda sobre cualquier display del site (F4): las entradas del índice, del menú y las tarjetas que esconde la plataforma
+   elegida o el filtro llevan display propio, y sin esto se seguían viendo */
+[hidden] { display:none !important }
+/* Ficha única (F4): estado en cada plataforma, «Ver en» y el contrato descargable */
+.estados-plat { display:flex; flex-wrap:wrap; gap:8px 18px; margin:0 0 14px; font-size:13px }
+.ep-plat small { color:var(--tinta-tenue) }
+.ficha-banda .selector { align-items:center; gap:6px }
+.sel-rot { font-size:13px; font-weight:600; color:var(--tinta); margin-right:4px }
+button.sel-tec { font:inherit; font-size:14px; background:var(--superficie); border:1px solid var(--linea); cursor:pointer }
+button.sel-tec:hover { border-color:var(--acento); color:var(--acento) }
+button.sel-tec[aria-pressed="true"] { background:var(--acento); border-color:var(--acento); color:var(--sobre-acento) }
+button.sel-tec:focus-visible, .descargar:focus-visible { outline:2px solid var(--acento); outline-offset:2px }
+.descargar { font:inherit; font-size:13px; margin-left:12px; padding:4px 10px; border:1px solid var(--linea); border-radius:8px; background:var(--superficie); color:var(--acento); cursor:pointer }
+.descargar:hover { border-color:var(--acento) }
+/* Novedades en Inicio (F7): las tres últimas versiones */
+.novedades-inicio { list-style:none; padding:0; margin:0 0 8px; background:var(--superficie); border:1px solid var(--linea); border-radius:14px }
+.novedades-inicio li { padding:10px 16px; border-top:1px solid var(--linea) }
+.novedades-inicio li:first-child { border-top:none }
+.novedades-inicio strong { color:var(--acento); margin-right:8px }
+/* Todos los componentes (F4): filtro, grupos por función y matriz de estados */
+.filtro-comp { display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; margin:18px 0 6px }
+.filtro-comp label { font-weight:600; color:var(--tinta); font-size:14px }
+.filtro-comp select { font:inherit; font-weight:400; margin-left:6px; padding:6px 8px; border:1px solid var(--linea); border-radius:8px; background:var(--superficie); color:var(--tinta) }
+.filtro-comp .nota { margin:0 }
+/* Un recuento, no un aviso: sin el fondo de .cuenta (el de Validación) */
+h2.grupo-comp .cuenta, .nav-subgrupo summary .cuenta { background:none; min-width:0; padding:0; font-size:12px; font-weight:600; color:var(--tinta-tenue); margin-left:6px }
+.matriz td a { white-space:nowrap }
+.ficha-banda { background:var(--superficie); border:1px solid var(--linea); border-radius:16px; padding:20px 24px 0; margin-bottom:24px }
+.ficha-banda .selector { margin:0 0 14px }
+.ficha-banda .alerta { margin:0 0 14px }
+.ficha-banda .pestanas { border-bottom:none; margin:0 -12px }
+.panel-rejilla { display:grid; grid-template-columns:minmax(0, 1fr) 210px; gap:36px; align-items:start }
+.panel-cuerpo > h2 { font-size:21px; margin:34px 0 12px; scroll-margin-top:calc(var(--alto-cab, 70px) + 14px) }
+.panel-cuerpo > h2:first-child, .panel-cuerpo > .vp-fijo:first-child + h2 { margin-top:28px }
+.panel-cuerpo > h2:first-child { margin-top:4px }
+.panel-cuerpo h2:focus { outline:none }
+.en-pagina { position:sticky; top:86px; font-size:13.5px }
+.en-pagina p { font-weight:700; color:var(--tinta); margin:0 0 8px }
+/* F1 del rediseño (15/11/2026): el índice va en un <details>; en pantalla ancha, abierto y sin flecha */
+.en-pagina summary { list-style:none; font-weight:700; color:var(--tinta); margin:0 0 8px; pointer-events:none; min-height:24px; display:flex; align-items:center }   /* 24 px: SC 2.5.8 (F8) */
+.en-pagina summary::-webkit-details-marker { display:none }
+.pag-rejilla { display:grid; grid-template-columns:minmax(0, 1fr) 210px; gap:36px; align-items:start }
+.pag-cuerpo > h2, .pag-cuerpo h2, .pag-cuerpo h3 { scroll-margin-top:calc(var(--alto-cab, 70px) + 14px) }
+.pag-cuerpo h2:focus, .pag-cuerpo h3:focus { outline:none }
+/* Filtro de «Todos los tokens» (F3) */
+.filtro-tokens { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:12px 0 20px }
+.filtro-tokens label { font-weight:600; color:var(--tinta) }
+.filtro-tokens input { flex:1 1 260px; min-width:0; font:inherit; padding:9px 12px; border:1px solid var(--linea); border-radius:10px; background:var(--superficie); color:var(--tinta) }
+.filtro-tokens input:focus-visible { outline:2px solid var(--acento); outline-offset:1px }
+.filtro-tokens .nota { margin:0; flex-basis:100% }
+.pag-sig { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:36px 0 8px }
+.pag-sig a { display:block; padding:12px 16px; border:1px solid var(--linea); border-radius:12px; background:var(--superficie); color:var(--tinta); text-decoration:none; font-weight:600 }
+.pag-sig a:hover { border-color:var(--acento); color:var(--acento) }
+.pag-sig a:focus-visible { outline:2px solid var(--acento); outline-offset:2px }
+.pag-sig small { display:block; font-weight:400; color:var(--tinta-tenue); font-size:12.5px }
+.pag-sig .ps-sig { text-align:right }
+.velo { display:none }
+.cerrar-menu { display:none }
+/* F2 del rediseño (15/11/2026): banner de portada; los colores de la ilustración, de las variables del chasis */
+.banner { display:grid; grid-template-columns:minmax(0, 1fr) minmax(220px, 360px); align-items:center; gap:24px; background:var(--carril); color:#fff; border-radius:18px; padding:34px 40px; margin:4px 0 26px; overflow:hidden }
+.banner h1 { color:#fff; font-size:32px; line-height:1.15; margin:6px 0 10px }
+.banner-ceja { margin:0; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--resalte) }
+.banner-frase { margin:0; font-size:17px; line-height:1.5; color:#fff; opacity:.88; max-width:58ch }
+.banner-ilus { display:block; width:100%; height:auto }
+.bi-rej { fill:none; stroke:#fff; stroke-opacity:.08; stroke-width:1 }
+.bi-curva { fill:none; stroke:var(--resalte); stroke-width:3; stroke-linecap:round; opacity:.9 }
+.bi-tapa { fill:var(--acento) }
+.bi-izq { fill:color-mix(in srgb, var(--acento) 62%, #000) }
+.bi-der { fill:color-mix(in srgb, var(--acento) 48%, #000) }
+.bi-glifo { fill:#fff }
+.bi-glifo-acento { fill:var(--resalte) }
+h2.sec-tarjetas { font-size:19px; margin:8px 0 4px }
+.tarjetas-perfil .tarjeta, .tarjetas-sec .tarjeta, #inicio-secciones .tarjeta { min-height:96px }
+.tarjeta:focus-visible { outline:2px solid var(--acento); outline-offset:2px }
+.en-pagina button { display:block; width:100%; text-align:left; background:none; border:none; border-left:2px solid var(--linea); padding:5px 0 5px 12px; font:inherit; color:var(--tinta-suave); cursor:pointer }
+.en-pagina button:hover { color:var(--acento) }
+.en-pagina button.activa { border-left-color:var(--acento); color:var(--acento); font-weight:600 }
+.en-pagina button:focus-visible { outline:2px solid var(--acento); outline-offset:2px }
+.vp-fijo { background:#fff; border:1px solid var(--linea); border-radius:14px; padding:28px 20px; display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:center; min-height:120px }
+.vp-hero { min-height:210px }
+.vp-marco .vp-fijo { border:none; border-radius:0; min-height:260px; flex-direction:column }
+.vp-marco { background:#F9FAFD; border:1px solid var(--linea); border-radius:14px; padding:20px }
+.vp-anatomia { padding-top:58px; padding-left:64px }
+.vp-estados { gap:18px }
+.def-rejilla { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:24px; align-items:center }
+.def-rejilla.sola { grid-template-columns:minmax(0, 1fr) }
+.casos { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:18px }
+.caso .vp-caso { min-height:130px; border-radius:14px 14px 0 0 }
+.barra-caso { margin:0; padding:7px; text-align:center; font-weight:700; font-size:13px; color:#fff; border-radius:0 0 10px 10px }
+.caso > .barra-caso:first-child { border-radius:10px }
+.caso-si .barra-caso { background:var(--bueno) } .caso-no .barra-caso { background:var(--malo) }
+.tabla-anat td:first-child { font-weight:600; color:var(--tinta); white-space:nowrap }
+.vp-parte { display:inline-flex; align-items:center; position:relative }
+.vp-boton { position:relative }
+.vp-marca { position:absolute; top:-34px; left:50%; transform:translateX(-50%); width:22px; height:22px; border-radius:50%; background:var(--tinta); color:#fff; font:700 12px/22px 'Poppins',system-ui,sans-serif; text-align:center }
+.vp-marca-cont { top:50%; left:-40px; transform:translateY(-50%) }
+.vp { background:#fff; border:1px solid var(--linea); border-radius:14px; padding:20px }
+.vp-lienzo { min-height:150px; display:flex; align-items:center; justify-content:center }
+.vp-app { background:#F9FAFD }
+.movil { width:260px; margin:0 auto; background:#fff; border:8px solid #161616; border-radius:34px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.12) }
+.vp-ios .movil { border-radius:40px }
+.movil-barra { height:28px; display:flex; align-items:center; padding:0 18px; font-size:11px; font-weight:600; color:#161616 }
+.movil-titulo { padding:10px 16px; font-weight:600; color:#161616; border-bottom:1px solid #EEEEEE; font-size:14px }
+.movil .vp-lienzo { min-height:300px; padding:16px }
+.movil-nav { display:flex; justify-content:space-around; border-top:1px solid #EEEEEE; padding:10px 0 14px; font-size:11px; color:#646980 }
+.vp .nota { text-align:center; margin:12px 0 0 }
+.controles { background:var(--superficie); border:1px solid var(--linea); border-radius:14px; padding:16px 18px; margin-top:14px; display:flex; flex-wrap:wrap; gap:12px 22px; align-items:center }
+.controles label { display:flex; align-items:center; gap:8px; font-size:13.5px; color:var(--tinta-suave) }
+.controles select { font:inherit; font-size:14px; border:1px solid var(--linea); border-radius:8px; padding:6px 10px; background:var(--superficie); color:var(--tinta) }
+.interruptor input { position:absolute; opacity:0; width:1px; height:1px }
+.interruptor span { width:36px; height:20px; border-radius:20px; background:var(--linea); position:relative; transition:background .15s; display:inline-block }
+.interruptor span::after { content:''; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%; background:#fff; transition:transform .15s }
+.interruptor input:checked + span { background:var(--acento) }
+.interruptor input:checked + span::after { transform:translateX(16px) }
+.interruptor input:focus-visible + span { outline:2px solid var(--acento); outline-offset:2px }
+.estado-ficha { background:var(--superficie); border:1px solid var(--linea); border-radius:14px; padding:14px 18px; margin-top:14px; font-size:13px }
+.estado-ficha span { margin-right:8px }
+.estado-ficha p { margin:6px 0 0 }
+.pestanas { display:flex; gap:4px; border-bottom:2px solid var(--linea); overflow-x:auto; scrollbar-width:none }
+.pestanas::-webkit-scrollbar { display:none }
+.pestanas button { font:inherit; font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; background:none; border:none; border-bottom:2px solid transparent; margin-bottom:-2px; padding:10px 12px; color:var(--tinta-tenue); cursor:pointer; white-space:nowrap }
+.pestanas button[aria-selected="true"] { color:var(--tinta); border-bottom-color:var(--acento) }
+.panel { padding-top:6px }
+.dodont { display:grid; grid-template-columns:1fr 1fr; gap:14px }
+.dodont .do, .dodont .dont { background:var(--superficie); border:1px solid var(--linea); border-radius:12px; padding:4px 16px }
+.dodont .do { border-top:3px solid var(--bueno) } .dodont .dont { border-top:3px solid var(--malo) }
+.tokens-lista { list-style:none; margin:0; padding:0; font-size:13px }
+.tokens-lista li { display:flex; justify-content:space-between; gap:12px; padding:5px 0; border-bottom:1px solid var(--linea-suave); flex-wrap:wrap }
+.tokens-lista .tk { background:none; color:var(--acento); padding:0 }
+.tokens-lista .cad { color:var(--tinta-tenue); margin-left:8px; font-size:12px }
+.exportar .exp-cab { display:flex; align-items:center; justify-content:space-between }
+.copiar { font:inherit; font-size:12px; border:1px solid var(--linea); background:var(--superficie); border-radius:8px; padding:4px 10px; cursor:pointer; color:var(--tinta) }
+/* El botón de la vista previa: TODOS sus valores los pone el script con los tokens */
+.vp-boton { display:inline-flex; align-items:center; justify-content:center; border-style:solid; cursor:default; line-height:1; white-space:nowrap }
+.vp-boton svg { flex:none }
+/* La alerta de la vista previa: igual, sus valores los pone el script con los tokens */
+.vp-alerta { position:relative; display:flex; align-items:flex-start; box-sizing:border-box; width:100%; max-width:400px; border-style:solid; text-align:left }
+.vp-alerta svg { flex:none; display:block }
+.vp-alerta-texto { display:flex; flex-direction:column; flex:1; min-width:0 }
+.vp-alerta .vp-parte { flex:none }
+.vp-alerta-texto .vp-parte { display:block }
+.vp-casilla { display:inline-flex; flex-direction:column; align-items:flex-start; text-align:left }
+.vp-casilla-fila { display:flex; align-items:flex-start }
+.vp-casilla-caja { position:relative; flex:none; display:flex; align-items:center; justify-content:center }
+.vp-casilla-caja > [data-parte="state-layer"] { position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); border-radius:50% }
+.vp-casilla-caja > [data-parte="box"] { position:relative; box-sizing:border-box; border-style:solid; display:block }
+.vp-casilla-caja svg { position:absolute; inset:0; width:100%; height:100%; display:block }
+.vp-casilla .vp-parte { display:block }
+.vp-campo { display:inline-flex; flex-direction:column; align-items:stretch; text-align:left; width:280px; max-width:100% }
+.vp-campo-etiqueta { display:flex; gap:2px }
+.vp-campo-caja { display:flex; align-items:center; box-sizing:border-box; border-style:solid; transition:border-color .1s, background .1s }
+.vp-campo-caja > [data-parte="value"] { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; display:block }
+.vp-campo-boton { display:flex; align-items:center; justify-content:center; border-radius:50%; flex:none }
+.vp-busca-fila { display:flex; align-items:center; width:100% }
+.vp-solo-ios { display:none !important }
+section[data-plataforma^="ios/"] .vp-solo-ios { display:inline-flex !important; flex:none }
+.vp-campo-pie { display:flex; justify-content:space-between; gap:8px }
+.vp-campo-pie [data-parte="error-text"], .vp-campo-pie [data-parte="warning-text"] { display:flex; gap:4px; align-items:flex-start }
+.vp-anatomia .vp-campo-etiqueta { margin-bottom:44px !important }
+.vp-anatomia .vp-campo-pie { margin-top:44px !important }
+.vp-anatomia .vp-campo-caja > [data-parte="value"] { overflow:visible }
+.vp-campo-pie .vp-marca { top:auto; bottom:-34px }
+.vp-pin-celdas { display:flex; max-width:100% }
+.vp-pin-celda { display:flex; align-items:center; justify-content:center; box-sizing:border-box; border-style:solid; flex:0 1 auto; min-width:0; transition:border-color .1s, background .1s }
+.vp-pin-celdas > .vp-marca { top:50%; left:-40px; transform:translateY(-50%) }
+.vp-pin-celda [data-parte="value"] > .vp-marca { top:auto; bottom:-40px }
+.vp-campo-caja > .vp-marca { top:50%; left:-40px; transform:translateY(-50%) }
+.vp-parte[data-parte="list"] > .vp-marca { top:50%; left:-40px; transform:translateY(-50%) }
+.vp-casilla-caja > [data-parte="control"] { position:relative; box-sizing:border-box; border-style:solid; display:block }
+.vp-casilla-caja [data-parte="dot"] { position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); border-radius:50%; display:block }
+.vp-interruptor { position:relative; display:inline-flex; align-items:flex-start; text-align:left }
+.vp-interruptor-textos { display:flex; flex-direction:column; align-items:flex-start }
+.vp-interruptor .vp-parte { display:block }
+.vp-interruptor [data-parte="track"] { position:relative; flex:none; box-sizing:border-box; border-style:solid }
+.vp-interruptor [data-parte="thumb"] { position:absolute; border-radius:50%; transition:left .1s }
+@media (prefers-reduced-motion: reduce) { .vp-interruptor [data-parte="thumb"] { transition:none } }
+.vp-interruptor [data-parte="track"] > .vp-marca { top:50%; left:auto; right:-34px; transform:translateY(-50%) }
+.vp-interruptor [data-parte="helper-text"] > .vp-marca { top:auto; bottom:-34px }
+.vp-anatomia .vp-interruptor { margin-right:40px; margin-bottom:40px }
+.vp-grupo-radio { display:inline-flex; flex-direction:column; align-items:flex-start; text-align:left }
+.vp-grupo-radio [data-parte="options"] { display:flex; align-items:flex-start }
+.vp-grupo-radio > .vp-parte { display:block }
+.vp-grupo-casillas { display:inline-flex; flex-direction:column; align-items:flex-start; text-align:left }
+.vp-grupo-casillas [data-parte="options"] { display:flex; align-items:flex-start }
+.vp-grupo-casillas > .vp-parte { display:block }
+/* Image (14/11/2026): el marco guarda la proporción con aspect-ratio; la imagen entra con un fundido, y sin él con «reducir movimiento». */
+.vp-imagen { position:relative; display:block; width:240px; max-width:100%; text-align:left }
+.vp-imagen > [data-parte="image"] { position:absolute; inset:0; display:block }
+.vp-imagen > [data-parte="image"] > svg { display:block; width:100%; height:100%; animation:vp-imagen-entra var(--vp-dur) var(--vp-curva) both }
+.vp-imagen > [data-parte="placeholder-icon"] { position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); display:flex }
+.vp-imagen > [data-parte="image"] > .vp-marca { top:50%; left:auto; right:-34px; transform:translateY(-50%) }
+@keyframes vp-imagen-entra { from { opacity:0 } }
+@media (prefers-reduced-motion: reduce) { .vp-imagen > [data-parte="image"] > svg { animation:none } }
+/* Skeleton (14/11/2026): cada forma pulsa su opacidad hasta --vp-op, ida y vuelta; con «reducir movimiento», quieta. */
+.vp-esqueleto { display:flex; flex-direction:column; width:240px; max-width:100%; text-align:left }
+.vp-esqueleto-circle { width:auto; align-items:center }
+.vp-esqueleto > .vp-parte { display:block; position:relative; animation:vp-esqueleto-pulso var(--vp-dur) var(--vp-curva) infinite alternate }
+@keyframes vp-esqueleto-pulso { to { opacity:var(--vp-op) } }
+@media (prefers-reduced-motion: reduce) { .vp-esqueleto > .vp-parte { animation:none } }
+/* Slider (23/11/2026): la pista se pinta por tramos dentro de un riel que deja medio pulgar a cada lado, para que el pulgar no se
+   salga en los extremos. Los pulgares y los tramos van en posición absoluta; los textos, en dos líneas, arriba y abajo. */
+.vp-deslizador { position:relative; display:flex; flex-direction:column; width:280px; max-width:100%; text-align:left }
+.vp-deslizador-cab, .vp-deslizador-lim { display:flex; justify-content:space-between; align-items:baseline }
+.vp-deslizador-cab > [data-parte], .vp-deslizador-lim > [data-parte] { position:relative; white-space:nowrap }
+.vp-deslizador-zona { position:relative; width:100% }
+.vp-deslizador-riel { position:absolute; top:0; bottom:0 }
+.vp-deslizador-riel > .vp-parte { position:absolute; display:block; box-sizing:border-box }
+.vp-deslizador-marcas { top:0; bottom:0; left:0; right:0 }
+.vp-deslizador-marcas > i { position:absolute; display:block }
+.vp-desl-pulgar { cursor:pointer }
+.vp-anatomia .vp-deslizador { margin-bottom:40px }
+/* En Anatomía, los números de los pulgares van arriba y los de la pista, debajo: se separan las líneas de texto para que quepan */
+.vp-anatomia .vp-deslizador-cab { margin-bottom:40px !important }
+.vp-anatomia .vp-deslizador-lim { margin-top:40px !important }
+.vp-deslizador-riel > :not(.vp-desl-pulgar) > .vp-marca, .vp-deslizador-lim > [data-parte] > .vp-marca { top:auto; bottom:-34px }
+/* VariantSelector (23/11/2026): opciones en filas que se envuelven; el tachado de la agotada, encima y sin eventos */
+.vp-selvar { position:relative; display:flex; flex-direction:column; align-items:flex-start; max-width:400px; text-align:left }
+.vp-selvar-ley { display:flex; flex-wrap:wrap; align-items:baseline }
+.vp-selvar .vp-parte, .vp-variante .vp-parte { position:relative; display:block }
+.vp-selvar .vp-selvar-ops { display:flex; flex-wrap:wrap; align-items:stretch }
+.vp-selvar > [data-parte] > .vp-marca { top:50%; left:auto; right:-40px; transform:translateY(-50%) }
+.vp-variante { position:relative; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; box-sizing:border-box; cursor:pointer; white-space:nowrap }
+.vp-variante-anillo, .vp-variante-anillo > i { border-radius:50%; border-style:solid }
+.vp-variante-anillo > i { position:relative; display:block; box-sizing:border-box; overflow:hidden }
+.vp-variante-anillo b { position:absolute; inset:0 }
+.vp-variante .vp-variante-tachado { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+/* ProgressBar (14/11/2026): la barra se pinta por partes. La indeterminada mueve --vp-p, el inicio de su tramo; con «reducir movimiento»
+   el tramo se queda en el centro y solo pulsa su opacidad. Duración, curva y opacidad llegan como variables, desde los tokens. */
+.vp-progreso { position:relative; display:flex; flex-direction:column; width:280px; max-width:100%; text-align:left }
+.vp-progreso-cab { display:flex; justify-content:space-between; align-items:baseline; gap:12px }
+.vp-progreso-cab > [data-parte="value"] { white-space:nowrap; flex:none }
+.vp-anatomia .vp-progreso { margin-bottom:40px }
+.vp-progreso-barra > .vp-parte > .vp-marca { top:auto; bottom:-34px }
+.vp-progreso-barra { position:relative; width:100% }
+.vp-progreso-barra > .vp-parte { position:absolute; top:0; bottom:0; display:block; transition-property:left, width }
+@property --vp-p { syntax:'<percentage>'; inherits:true; initial-value:0% }
+.vp-progreso-indet { animation:vp-tramo var(--vp-dur) var(--vp-curva) infinite }
+@keyframes vp-tramo { from { --vp-p:-40% } to { --vp-p:100% } }
+.vp-progreso-indet > [data-parte="fill"] { left:max(0%, var(--vp-p)); width:calc(min(100%, var(--vp-p) + 40%) - max(0%, var(--vp-p))) }
+.vp-progreso-indet > .vp-pista-antes { left:0; width:max(0px, calc(var(--vp-p) - var(--vp-hueco))) }
+.vp-progreso-indet > .vp-pista-despues { left:calc(var(--vp-p) + 40% + var(--vp-hueco)); right:0 }
+@keyframes vp-pulso { to { opacity:var(--vp-op) } }
+@media (prefers-reduced-motion: reduce) {
+  .vp-progreso-indet { animation:none; --vp-p:30% }
+  .vp-progreso-indet > [data-parte="fill"] { animation:vp-pulso var(--vp-dur) var(--vp-curva) infinite alternate }
+  .vp-progreso-barra > .vp-parte { transition:none }
+}
+.vp-enlace { position:relative; display:inline-flex; align-items:center; box-sizing:border-box; cursor:default; text-align:left }
+.vp-enlace svg { flex:none; display:block }
+.vp-migas { position:relative; flex:0 0 100%; display:flex; justify-content:center; max-width:100%; text-align:left }
+.vp-anatomia .vp-migas { flex:0 0 auto; outline:1px dashed var(--tinta-tenue); outline-offset:8px }
+.vp-migas-lista { display:flex; flex-wrap:wrap; align-items:center; list-style:none; margin:0; padding:0 }
+.vp-migas-lista > li { display:inline-flex; align-items:center; position:relative }
+.vp-migas-lista svg { flex:none; display:block }
+.vp-divisor { position:relative; display:flex; box-sizing:border-box; width:240px; max-width:100% }
+.vp-anatomia .vp-divisor { outline:1px dashed var(--tinta-tenue); outline-offset:8px }
+.vp-divisor-v { flex-direction:column; width:auto; height:72px }
+.vp-pasos { position:relative; display:flex; list-style:none; margin:0; padding:0; width:360px; max-width:100%; text-align:left }
+.vp-anatomia .vp-pasos { outline:1px dashed var(--tinta-tenue); outline-offset:8px }
+.vp-pasos > li { display:flex; flex-direction:column; align-items:stretch; flex:1 1 0; min-width:0 }
+.vp-pasos-v { flex-direction:column; width:auto }
+.vp-pasos-v > li { flex-direction:row; flex:none }
+.vp-paso-cab { display:flex; align-items:center }
+.vp-pasos-v .vp-paso-cab { flex-direction:column; align-self:stretch }
+.vp-paso-ind { display:inline-flex; align-items:center; justify-content:center; flex:none; box-sizing:border-box; border-style:solid }
+.vp-paso-con { flex:1 1 auto; display:block; position:relative }
+.vp-paso-avance { position:absolute; left:0; top:0 }
+.vp-paso-punto { position:absolute; border-radius:50% }
+.vp-paso-txt { display:flex; flex-direction:column; min-width:0; overflow-wrap:break-word; hyphens:auto }
+.vp-paso-txt > .vp-parte { display:block }
+.vp-solo-lector { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap }
+.vp-divisor > .vp-parte { display:block; flex:1; min-width:0; min-height:0 }
+.vp-insignia { position:relative; display:inline-flex; align-items:center; box-sizing:border-box; white-space:nowrap }
+.vp-insignia svg { flex:none }
+.vp-dlista { position:relative; display:flex; flex-direction:column; box-sizing:border-box; width:360px; max-width:100%; text-align:left }
+.vp-dlista .vp-parte { display:block }
+.vp-dlista > dl { position:relative; margin:0; padding:0 }
+.vp-dlista .vp-dfila { position:relative; display:grid; align-items:start; box-sizing:border-box; margin:0 }
+.vp-dfila dt, .vp-dfila dd { position:relative; margin:0; min-width:0; overflow-wrap:break-word; hyphens:auto }
+.vp-dfila [data-parte] > .vp-marca { top:50%; left:auto; right:-30px; transform:translateY(-50%) }
+.vp-dfila-accion { display:flex; align-items:center }
+.vp-dlista > dl[data-parte="items"] > .vp-marca { top:50%; left:auto; right:-40px; transform:translateY(-50%) }
+.vp-dlista .vp-dfila[data-parte="separator"] > .vp-marca { top:auto; bottom:-11px; left:auto; right:-40px; transform:none }
+.vp-barra-nav { width:360px; max-width:100%; box-sizing:border-box; display:block; position:relative }
+.vp-barra-nav-destinos { display:flex; align-items:stretch; position:relative }
+.vp-barra-nav-destinos > .vp-destino { flex:1 1 0; min-width:0 }
+.vp-destino { position:relative; display:flex; flex-direction:column; align-items:center; box-sizing:border-box; text-align:center; cursor:pointer }
+.vp-destino-ind { position:relative; display:inline-flex; align-items:center; justify-content:center; flex:none; box-sizing:border-box }
+.vp-destino-icono { position:relative; display:inline-flex }
+.vp-destino-contador { position:absolute; display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; white-space:nowrap }
+.vp-pestanas { position:relative; display:flex; max-width:100%; overflow-x:auto; scrollbar-width:none; box-sizing:border-box }
+.vp-pestanas::-webkit-scrollbar { display:none }
+.vp-anatomia .vp-pestanas { overflow:visible }
+.vp-pestanas-items { display:flex; flex:1 0 auto }
+.vp-pestanas-ancha .vp-pestanas-items > .vp-pestana { flex:1 0 auto }
+.vp-pestana { position:relative; display:inline-flex; align-items:center; justify-content:center; flex:none; box-sizing:border-box; white-space:nowrap; cursor:pointer }
+.vp-pestana-ind { position:absolute; left:0; right:0; bottom:0 }
+.vp-cuenta-linea { display:inline-flex; align-items:center; justify-content:center; flex:none; box-sizing:border-box; white-space:nowrap }
+.vp-contador-linea { display:inline-flex; align-items:center; white-space:nowrap }
+.vp-destino-et { white-space:nowrap }
+.vp-vacio { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; box-sizing:border-box; width:100%; margin:0 auto }
+.vp-vacio > .vp-parte { display:flex; justify-content:center; max-width:100% }
+.vp-vacio-acciones { display:flex; flex-wrap:wrap; justify-content:center }
+/* En la anatomía, los números de los textos y del dibujo van a su izquierda y los de las acciones, debajo: las separaciones del bloque son más cortas que la marca */
+.vp-vacio > .vp-parte > .vp-marca { top:50%; left:-34px; transform:translateY(-50%) }
+.vp-vacio-acciones > [data-parte] > .vp-marca { top:auto; bottom:-34px }
+.vp-pag { position:relative; display:inline-flex; align-items:center; box-sizing:border-box; max-width:100% }
+.vp-pag-ancha { display:flex; width:100% }
+.vp-pag-ancha > .vp-pag-items, .vp-pag-ancha > .vp-pag-texto { flex:1 1 auto; justify-content:center; text-align:center }
+.vp-pag-items { display:inline-flex; align-items:center; flex-wrap:wrap }
+.vp-pag-item { display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; border-style:solid; white-space:nowrap; cursor:pointer }
+.vp-pag-item[aria-disabled="true"] { cursor:default }
+.vp-pag-elipsis { display:inline-flex; align-items:center; justify-content:center }
+.vp-pag-texto { white-space:nowrap }
+.vp-tabla { position:relative; display:flex; flex-direction:column; box-sizing:border-box; max-width:100%; text-align:left }
+.vp-tabla-marco { max-width:100%; overflow-x:auto }
+.vp-tabla table { border-collapse:collapse; width:100% }
+.vp-tabla caption { position:relative; caption-side:top; text-align:left }
+.vp-anatomia .vp-tabla-marco { overflow:visible }
+.vp-tabla [data-parte="description"] > .vp-marca { top:50%; left:auto; right:-34px; transform:translateY(-50%) }
+.vp-tabla caption > .vp-parte, .vp-tabla-titulo { display:block }
+.vp-tabla th, .vp-tabla td { box-sizing:border-box; vertical-align:top; position:relative; white-space:normal }
+.vp-tabla [data-compacta] { white-space:nowrap }
+.vp-tabla-sino { display:inline-flex; align-items:center }
+.vp-tabla thead, .vp-tabla tbody, .vp-tabla tr { position:relative }
+.vp-tabla-cab { display:inline-flex; align-items:center }
+.vp-tabla-doble { display:flex; flex-direction:column; align-items:flex-end }
+.vp-tabla-franja { position:absolute; left:0; top:0; bottom:0 }
+.vp-tabla-acciones { display:inline-flex; align-items:center; justify-content:flex-end }
+.vp-tabla-pie { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap }
+.vp-tabla-oculto { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap }
+.vp-tabla [data-parte="header"] > .vp-marca, .vp-tabla [data-parte="body"] > .vp-marca, .vp-tabla [data-parte="footer"] > .vp-marca, .vp-tabla [data-parte="loading-indicator"] > .vp-marca { top:50%; left:-40px; transform:translateY(-50%) }
+.vp-tabla-apilada thead { display:block }
+.vp-tabla-apilada thead tr { display:flex !important; flex-wrap:wrap; align-items:center; padding:0 var(--vp-reg-pad, 0) }
+.vp-tabla-apilada thead th:not([data-tabla-cab]):not([data-tabla-todo]) { position:absolute; width:1px !important; height:1px !important; overflow:hidden; clip:rect(0 0 0 0); padding:0 !important; border:0 !important }
+.vp-tabla-apilada, .vp-tabla-apilada tbody, .vp-tabla-apilada tbody tr, .vp-tabla-apilada td { display:block; width:auto }
+.vp-tabla-apilada td { white-space:normal; height:auto !important }
+.vp-tabla-apilada td[data-label]::before { content:attr(data-label); display:block; color:var(--vp-etq, inherit); font-size:0.857em }
+.vp-tabla-apilada tr { padding:var(--vp-reg-pad, 0); margin-bottom:var(--vp-reg-gap, 0) }
+.vp-tabla-apilada td { padding-top:var(--vp-par, 0) !important; padding-bottom:var(--vp-par, 0) !important; padding-left:0 !important; padding-right:0 !important; text-align:left !important; border-bottom:0 !important }
+.vp-tabla-apilada tr { border-bottom:var(--vp-reg-borde, none) }
+.vp-tabla-apilada caption { display:block }
+.vp-tabla-apilada tr { position:relative }
+.vp-tabla-apilada td { position:static }
+.vp-tabla-apilada .vp-tabla-doble { align-items:flex-start }
+.vp-tabla-apilada td:first-child:not([data-label]) { float:left; margin-right:var(--vp-reg-gap, 0) }
+.vp-tabla-apilada td[data-parte="actions"] { position:absolute; top:var(--vp-reg-pad, 0); right:var(--vp-reg-pad, 0) }
+/* En el marco del móvil (260 px, más estrecho que un teléfono de 360 dp) la barra va a escala, y sustituye a la barra de ejemplo del marco */
+.movil .vp-barra-nav { zoom:.58 }
+.movil:has(.vp-barra-nav) > .movil-nav { display:none }
+/* TopBar (25/11/2026): la fila de la barra, el título grande, el buscador y la ciudad, en una columna de 360 como el BottomNav */
+.vp-topbar { width:360px; max-width:100%; box-sizing:border-box; display:flex; flex-direction:column; text-align:left }
+.vp-topbar-fila { display:flex; align-items:center; box-sizing:border-box }
+.vp-topbar-titulo { display:block !important; flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+section[data-plataforma^="ios/"] .vp-topbar-titulo { text-align:center }
+.vp-topbar-logo { display:inline-flex !important; align-items:center; flex:1 1 auto; box-sizing:border-box }
+.vp-topbar-logo > span { border:1px dashed currentColor; border-radius:4px; padding:0 8px; font-size:11px; line-height:22px; opacity:.7; white-space:nowrap }
+.vp-topbar-acciones { display:flex !important; align-items:center; flex:none; margin-left:auto }
+.vp-topbar-ico { position:relative; display:inline-flex }
+.vp-topbar-contador { position:absolute; display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; white-space:nowrap }
+.vp-topbar-busca { width:100%; box-sizing:border-box }
+.vp-topbar-fila > .vp-topbar-busca { width:auto; flex:1 1 auto; min-width:0 }
+.vp-topbar-grande { display:block !important; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.vp-topbar-ciudad { display:flex !important; align-items:center; box-sizing:border-box; cursor:pointer }
+.vp-topbar-ciudad > [data-parte="leading-icon"], .vp-topbar-ciudad > [data-parte="expand-icon"] { display:inline-flex; flex:none }
+.vp-topbar-ciudad-valor { flex:1 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.movil .vp-topbar { zoom:.58 }
+.movil:has(.vp-topbar) > .movil-titulo { display:none }
+.vp-fila { position:relative; display:flex; flex-direction:column; box-sizing:border-box; width:360px; max-width:100%; text-align:left }
+.vp-fila-cuerpo { position:relative; display:flex; align-items:center; box-sizing:border-box }
+.vp-fila-textos { display:flex; flex-direction:column; align-items:flex-start; flex:1 1 auto; min-width:0 }
+.vp-fila-textos > [data-parte] > .vp-marca { top:50%; left:auto; right:-30px; transform:translateY(-50%) }
+.vp-fila .vp-parte { display:block; position:relative }
+.vp-fila-inicio, .vp-fila-fin { display:flex !important; flex:none; align-items:center }
+.vp-fila [data-parte="trailing-text"] { flex:none; white-space:nowrap }
+.vp-fila > [data-parte="separator"] > .vp-marca { top:50%; left:auto; right:-30px; transform:translateY(-50%) }
+.vp-fila .vp-divisor, .vp-anatomia .vp-fila .vp-divisor { width:100%; outline:none }
+.vp-precio { position:relative; display:inline-flex; flex-wrap:wrap; align-items:baseline; font-variant-numeric:tabular-nums; vertical-align:middle }
+.vp-precio > [data-parte] { position:relative; white-space:nowrap }
+.vp-precio [data-parte="previous-price"] { text-decoration:line-through }
+.vp-contador { position:relative; display:inline-flex; flex:none; align-items:center; justify-content:center; vertical-align:middle }
+.vp-contador [data-ancla-icono] { position:relative; display:inline-flex }
+.vp-contador [data-parte="indicator"] { position:absolute; display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; white-space:nowrap }
+.vp-contador > .vp-marca { top:50%; left:-34px; transform:translateY(-50%) }
+.vp-contador [data-parte="indicator"] > .vp-marca { top:50%; left:calc(100% + 12px); transform:translateY(-50%) }
+.vp-tarjeta { position:relative; display:flex; flex-direction:column; box-sizing:border-box; width:280px; max-width:100%; text-align:left }
+.vp-tarjeta > [data-parte] { position:relative; display:block }
+.vp-tarjeta > [data-parte] > .vp-marca { top:50%; left:auto; right:-48px; transform:translateY(-50%) }
+.vp-avatar { position:relative; display:inline-flex; flex:none; align-items:center; justify-content:center; box-sizing:border-box; vertical-align:middle }
+.vp-avatar [data-parte="image"] { display:block; width:100%; height:100%; overflow:hidden }
+.vp-avatar [data-parte="initials"], .vp-avatar [data-parte="icon"] { display:flex }
+.vp-avatar [data-parte="status-indicator"] { position:absolute; right:0; bottom:0; box-sizing:border-box }
+.vp-avatar [data-parte="status-indicator"] > .vp-marca { top:50%; left:auto; right:-34px; transform:translateY(-50%) }
+.vp-tag { position:relative; display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; border-style:solid; cursor:default; white-space:nowrap }
+.vp-tag svg { flex:none }
+.vp-tag-muestra { display:inline-block; flex:none; box-sizing:border-box; border-style:solid; border-radius:50% }
+.vp-spinner { position:relative; display:inline-flex; flex-direction:column; align-items:center; text-align:center }
+.vp-spinner > .vp-parte { display:flex }
+.vp-ola { position:relative; display:inline-block }
+.vp-ola > i { position:absolute; top:50%; left:var(--x1); width:var(--d1); height:var(--d1); border-radius:50%; transform:translateY(-50%); animation:vp-ola 1s ease infinite }
+@keyframes vp-ola { from { left:var(--x1); width:var(--d1); height:var(--d1) } to { left:var(--x2); width:var(--d2); height:var(--d2) } }
+@media (prefers-reduced-motion: reduce) { .vp-ola > i { animation:none } }
+.vp-spinner [data-parte="label"] { display:block }
+.vp-spinner .vp-oculta { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap }
+@media (prefers-reduced-motion: reduce) { .vp-spinner .vp-oculta { position:static; width:auto; height:auto; overflow:visible; clip:auto; white-space:normal } }
+.vp-spinner [data-parte="loading-indicator"] > .vp-marca { top:50%; left:auto; right:-34px; transform:translateY(-50%) }
+.vp-spinner [data-parte="label"] > .vp-marca { top:auto; bottom:-30px }
+.vp-acordeon { position:relative; display:flex; flex-direction:column; box-sizing:border-box; width:400px; max-width:100%; text-align:left }
+.vp-acordeon > .vp-parte, .vp-seccion > .vp-parte { display:block }
+.vp-seccion { position:relative; display:flex; flex-direction:column; border-bottom-style:solid; text-align:left; width:100% }
+.vp-seccion [data-parte="header"] { display:flex; align-items:flex-start; box-sizing:border-box; border-style:solid; cursor:default }
+.vp-seccion [data-parte="title"] { flex:1; min-width:0; display:block }
+.vp-seccion [data-parte="expand-icon"] { flex:none; display:flex }
+.vp-seccion [data-parte="expand-icon"] svg { display:block }
+.vp-anatomia .vp-acordeon { margin-left:8px }
+.vp-acordeon [data-parte="separator"] > .vp-marca { top:auto; bottom:-12px; left:auto; right:-34px; transform:none }
+.vp-acordeon > [data-parte="items"] > .vp-marca { top:8px; left:auto; right:-34px; transform:none }
+.vp-alerta [data-parte="action"] { flex:none; justify-content:center; white-space:nowrap; box-sizing:border-box }
+.vp-anatomia .vp-toast { margin-bottom:40px }
+.vp-toast [data-parte="message"] > .vp-marca { top:auto; bottom:-34px }
+/* En la pantalla estrecha de las apps, la acción baja a su propia línea, alineada al final (14/11/2026) */
+.movil .vp-toast { display:grid; grid-template-columns:auto minmax(0,1fr) auto }
+.movil .vp-toast [data-parte="status-icon"] { grid-column:1; grid-row:1 }
+.movil .vp-toast .vp-alerta-texto { grid-column:2; grid-row:1 }
+.movil .vp-toast [data-parte="close"] { grid-column:3; grid-row:1 }
+.movil .vp-toast [data-parte="action"] { grid-column:2 / 4; grid-row:2; justify-self:end }
+.vp-tooltip { position:relative; display:inline-block; box-sizing:border-box; text-align:left; margin:12px }
+.vp-tooltip > .vp-parte[data-parte="text"] { display:block }
+.vp-tooltip > .vp-parte[data-parte="arrow"] { position:absolute; width:0; height:0; border:0 solid transparent }
+.vp-anatomia .vp-tooltip { margin:0 48px 48px 0 }
+.vp-tooltip > .vp-parte[data-parte="arrow"] > .vp-marca { top:auto; bottom:-40px }
+.vp-modal-velo { position:relative; display:flex; align-items:center; justify-content:center; box-sizing:border-box; width:100%; max-width:100%; border-radius:8px }
+.vp-modal { position:relative; display:flex; flex-direction:column; box-sizing:border-box; width:100%; text-align:left }
+.vp-modal-cab { display:flex; align-items:flex-start }
+.vp-modal .vp-parte[data-parte="title"], .vp-modal .vp-parte[data-parte="description"] { display:block }
+.vp-modal-hueco { display:flex !important; align-items:center; justify-content:center; min-height:48px; border:1px dashed currentColor; border-radius:4px; font-size:12px }
+.vp-modal-hueco > span { opacity:.6 }
+.vp-modal-acciones { display:flex !important; flex-wrap:wrap; justify-content:flex-end }
+.vp-modal-velo > .vp-marca { top:-34px; left:0; transform:none }
+.vp-modal [data-parte="description"] > .vp-marca, .vp-modal [data-parte="content"] > .vp-marca, .vp-modal [data-parte="actions"] > .vp-marca { top:50%; left:auto; right:-40px; transform:translateY(-50%) }
+.vp-hoja-velo { position:relative; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; box-sizing:border-box; width:100%; max-width:100%; min-height:300px; border-radius:8px; overflow:visible }
+.vp-hoja { position:relative; display:flex; flex-direction:column; box-sizing:border-box; width:100%; text-align:left; border-bottom-width:0 !important; border-bottom-left-radius:0 !important; border-bottom-right-radius:0 !important }
+.vp-hoja > [data-parte="handle"] { display:block; align-self:center; flex:none }
+.vp-hoja-cab { display:flex; align-items:center }
+.vp-hoja .vp-parte[data-parte="title"] { display:block }
+.vp-hoja-hueco { display:flex !important; align-items:center; justify-content:center; min-height:64px; border:1px dashed currentColor; border-radius:4px; font-size:12px }
+.vp-hoja-hueco > span { opacity:.6 }
+.vp-hoja-acciones { display:flex !important; flex-direction:column }
+.vp-hoja-acciones > .vp-boton { width:100% }
+.vp-hoja-velo > .vp-marca { top:-34px; left:0; transform:none }
+.vp-hoja > [data-parte="handle"] > .vp-marca { top:50%; left:auto; right:-40px; transform:translateY(-50%) }
+.vp-hoja-cab > [data-parte="title"] > .vp-marca { top:50%; left:-28px; transform:translateY(-50%) }
+.vp-hoja [data-parte="content"] > .vp-marca, .vp-hoja [data-parte="actions"] > .vp-marca { top:50%; left:auto; right:-40px; transform:translateY(-50%) }
+/* Drawer (25/11/2026): el lateral a la derecha y a todo el alto; la hoja, abajo y centrada. Solo se desplaza el contenido */
+.vp-cajon-velo { position:relative; display:flex; justify-content:flex-end; align-items:stretch; box-sizing:border-box; width:100%; max-width:100%; min-height:420px; border-radius:8px; overflow:visible }
+.vp-cajon-velo-hoja { flex-direction:column; justify-content:flex-end; align-items:center; min-height:360px }
+.vp-cajon { position:relative; display:flex; flex-direction:column; box-sizing:border-box; text-align:left }
+.vp-cajon > [data-parte="handle"] { display:block; align-self:center; flex:none }
+.vp-cajon-cab { display:flex; align-items:center }
+.vp-cajon .vp-parte[data-parte="title"] { display:block }
+.vp-cajon-hueco { display:flex !important; flex:1; align-items:center; justify-content:center; min-height:64px; border:1px dashed currentColor; border-radius:4px; font-size:12px }
+.vp-cajon-hueco > span { opacity:.6 }
+.vp-cajon-acciones { display:flex !important; flex-direction:column }
+.vp-cajon-acciones > .vp-boton { width:100% }
+.vp-cajon-velo > .vp-marca { top:-34px; left:0; transform:none }
+.vp-cajon [data-parte="content"] > .vp-marca { top:50%; left:auto; right:8px; transform:translateY(-50%) }
+.vp-cajon [data-parte="actions"] > .vp-marca { top:50%; left:-40px; transform:translateY(-50%) }
+/* Carousel (28/11/2026): las diapositivas son huecos; las flechas, encima y centradas en alto; el indicador, debajo y centrado */
+.vp-carrusel { position:relative; display:flex; flex-direction:column; box-sizing:border-box; width:100%; max-width:640px; text-align:left }
+.vp-carrusel-cab { display:flex; align-items:center }
+.vp-carrusel .vp-parte[data-parte="title"] { display:block }
+.vp-carrusel-vista { position:relative }
+.vp-carrusel-diapos { display:block !important; width:100% }
+.vp-carrusel-pista { display:flex; overflow:hidden; width:100% }
+.vp-carrusel-hueco { flex:none; display:flex; align-items:center; justify-content:center; width:140px; height:180px; box-sizing:border-box; border:1px dashed currentColor; border-radius:8px; font-size:12px }
+.vp-carrusel-hueco-ancho { width:100%; height:180px }
+.vp-carrusel-hueco > span { opacity:.6 }
+.vp-carrusel-flecha { position:absolute; top:50%; transform:translateY(-50%) }
+.vp-carrusel-pie { position:relative; display:flex; align-items:center; justify-content:center; min-height:32px }
+.vp-carrusel-pie > [data-parte="pause"] { position:absolute; left:0; top:50% ; transform:translateY(-50%) }
+.vp-carrusel-puntos { display:inline-flex !important; align-items:center }
+.vp-carrusel-punto { display:block; flex:none }
+.vp-carrusel > .vp-marca { top:-34px; left:0; transform:none }
+.vp-carrusel [data-parte="slides"] > .vp-marca { top:12px; left:auto; right:64px; transform:none }
+.vp-carrusel-flecha > .vp-marca { top:-30px }
+.vp-carrusel-pie > [data-parte="pause"] > .vp-marca { top:50%; left:auto; right:-30px; transform:translateY(-50%) }
+.vp-carrusel [data-parte="page-indicator"] > .vp-marca { top:50%; left:auto; right:-34px; transform:translateY(-50%) }
+/* Countdown (28/11/2026): boxed, la etiqueta encima y las cajas en fila, todas del ancho de la más ancha; inline, una línea de texto */
+.vp-cuenta { position:relative; display:inline-flex; flex-direction:column; align-items:flex-start; text-align:left; max-width:100% }
+.vp-cuenta-inline { flex-direction:row; flex-wrap:wrap; align-items:center }
+.vp-cuenta .vp-parte[data-parte="label"], .vp-cuenta .vp-parte[data-parte="ended-text"] { display:block }
+.vp-cuenta-fila { display:inline-flex; align-items:center; flex-wrap:wrap }
+.vp-cuenta-boxed .vp-cuenta-cajas { display:grid; grid-auto-flow:column; grid-auto-columns:1fr }
+.vp-cuenta-inline .vp-cuenta-cajas { display:inline-flex; flex-wrap:wrap; align-items:baseline }
+.vp-cuenta-boxed .vp-cuenta-caja { display:flex !important; flex-direction:column; align-items:center; box-sizing:border-box }
+.vp-cuenta-inline .vp-cuenta-caja { display:inline-flex !important; align-items:baseline }
+.vp-cuenta-valor { font-variant-numeric:tabular-nums }
+.vp-cuenta > .vp-marca { top:-30px; left:auto; right:0; transform:none }
+.vp-cuenta > [data-parte="label"] > .vp-marca { top:50%; left:-30px; transform:translateY(-50%) }
+.vp-cuenta-caja > .vp-marca { top:auto; bottom:-30px; left:50%; transform:translateX(-50%) }
+.vp-cuenta-caja > [data-parte="value"] > .vp-marca, .vp-cuenta-caja > [data-parte="unit-label"] > .vp-marca { top:50%; left:-40px; transform:translateY(-50%) }
+.vp-cuenta-fila > [data-parte="pause"] > .vp-marca { top:50%; left:auto; right:-30px; transform:translateY(-50%) }
+/* Cintillo (07/12/2026, CDS-T103): franja a todo el ancho del lienzo, contenido centrado que pasa a dos líneas; con enlace, un <a> la cubre */
+.vp-cintillo { position:relative; display:flex; align-items:center; justify-content:center; text-align:center; width:100%; box-sizing:border-box; flex:none }
+.vp-cintillo, .vp-cintillo-cubre { flex-wrap:wrap }
+.vp-cintillo-cubre { display:flex; align-items:center; justify-content:center; color:inherit; text-decoration:none; outline:none }
+.vp-cintillo-cubre::before { content:''; position:absolute; inset:0 }
+.vp-cintillo-enlace { display:inline-flex !important; align-items:center; text-decoration:underline; white-space:nowrap }
+.vp-cintillo > .vp-marca { top:50%; left:-30px; transform:translateY(-50%) }
+.vp-cintillo [data-parte="message"] > .vp-marca, .vp-cintillo [data-parte="link"] > .vp-marca { top:-30px; left:50%; transform:translateX(-50%) }
+.vp-cintillo [data-parte="trailing-icon"] > .vp-marca { top:auto; bottom:-30px; left:50%; transform:translateX(-50%) }
+/* Stories (08/12/2026): la bandeja se desplaza en horizontal sin barra; el visor va debajo para verlos juntos (en la app cubre la pantalla) */
+.vp-historias { position:relative; display:flex; flex-direction:column; gap:16px; width:100%; max-width:390px; text-align:left }
+.vp-historias-fila { display:flex !important; align-items:flex-start; overflow-x:auto; scrollbar-width:none; margin:0 -16px }
+.vp-historias-elem { flex:none; display:block }
+.vp-historia { display:flex; flex-direction:column; align-items:center; padding:0; border:0; background:none; font:inherit; color:inherit; cursor:pointer; text-align:center }
+.vp-historia-anillo { position:relative; display:flex !important; align-items:center; justify-content:center }
+.vp-historia-img { display:flex !important; align-items:center; justify-content:center; border-radius:50%; overflow:hidden; font-size:9px; opacity:.85 }
+.vp-historia-insignia { position:absolute; left:50%; bottom:0; transform:translate(-50%, 50%); white-space:nowrap }
+.vp-historia-et { display:-webkit-box !important; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; width:100% }
+.vp-visor { display:flex; flex-direction:column; box-sizing:border-box; width:100%; min-height:420px; border-radius:12px }
+.vp-visor-avance { display:flex !important; width:100% }
+.vp-visor-tramo { flex:1; display:flex }
+.vp-visor-cab { display:flex; align-items:center; width:100% }
+.vp-visor-titulo { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.vp-visor-historia { position:relative; flex:1; display:flex !important; align-items:center; justify-content:center; min-height:240px }
+.vp-visor-hueco { font-size:12px; opacity:.6 }
+.vp-visor-zona { position:absolute; top:0; bottom:0; padding:0; border:0; background:transparent; cursor:pointer }
+.vp-visor-previous { left:0; width:33.333% }
+.vp-visor-next { right:0; width:66.667% }
+.vp-visor-accion { width:100% }
+.vp-historias > .vp-marca { top:-34px; left:0; transform:none }
+.vp-historias [data-parte="items"] > .vp-marca { top:50%; left:auto; right:16px; transform:translateY(-50%) }
+.vp-historias [data-parte="viewer"] > .vp-marca { top:-14px; left:auto; right:8px; transform:none }
+/* Coachmark (15/11/2026): la flecha es un punto sin tamaño (la parte) con un cuadrado girado dentro, para que el número no gire */
+.vp-coachmark { position:relative; display:flex; flex-direction:column; box-sizing:border-box; text-align:left; margin:12px }
+.vp-coachmark-cab { display:flex; align-items:center }
+.vp-coachmark .vp-parte[data-parte="title"], .vp-coachmark .vp-parte[data-parte="description"] { display:block }
+.vp-coachmark-acciones { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center }
+.vp-coachmark .vp-parte[data-parte="previous"], .vp-coachmark .vp-parte[data-parte="next"] { display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; white-space:nowrap }
+.vp-coachmark > .vp-parte[data-parte="arrow"] { position:absolute; width:0; height:0 }
+.vp-coachmark-pico { position:absolute; box-sizing:border-box; transform:translate(-50%, -50%) rotate(45deg) }
+.vp-anatomia .vp-coachmark { margin:0 48px 48px 48px }
+.vp-coachmark [data-parte="description"] > .vp-marca { top:50%; left:auto; right:-40px; transform:translateY(-50%) }
+.vp-coachmark > .vp-parte[data-parte="arrow"] > .vp-marca { top:auto; bottom:-40px }
+.vp-coachmark [data-parte="previous"] > .vp-marca, .vp-coachmark [data-parte="next"] > .vp-marca { top:auto; bottom:-34px }
+/* SelectionCard (15/11/2026): el grupo y sus tarjetas; el indicador va arriba a la derecha y no mueve el contenido */
+.vp-seleccion { position:relative; display:flex; flex-direction:column; align-items:stretch; width:100%; text-align:left; box-sizing:border-box }
+.vp-seleccion > .vp-parte { display:block }
+.vp-seleccion > .vp-seleccion-opciones { display:flex; flex-direction:column; align-items:stretch }
+.vp-seleccion > [data-parte] > .vp-marca { top:50%; left:auto; right:-40px; transform:translateY(-50%) }
+.vp-seleccion > .vp-seleccion-opciones.vp-seleccion-fila { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)) }
+.vp-tarjeta-sel { position:relative; display:flex; align-items:flex-start; box-sizing:border-box; text-align:left; min-width:0 }
+.vp-tarjeta-sel-apilada { flex-direction:column; align-items:center; text-align:center }
+.vp-tarjeta-sel-textos { display:flex; flex-direction:column; flex:1 1 auto; min-width:0 }
+.vp-tarjeta-sel-apilada .vp-tarjeta-sel-textos { align-items:center }
+.vp-tarjeta-sel .vp-parte { display:block }
+.vp-tarjeta-sel [data-parte="icon"] { flex:none; display:flex }
+.vp-tarjeta-sel [data-parte="indicator"] { flex:none; position:relative; box-sizing:border-box; border-style:solid; border-radius:50% }
+.vp-tarjeta-sel [data-parte="dot"] { position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); border-radius:50% }
+/* DatePicker (15/11/2026): el calendario debajo de la caja, de lunes a domingo; cada día es un círculo del lado de su celda, que encoge
+   si no cabe (390 px). En Anatomía, filas separadas para que los números de las partes no tapen los días */
+.vp-fecha-calendario { display:flex; flex-direction:column; align-items:stretch; box-sizing:border-box; width:100% }
+.vp-fecha-cabecera { display:flex; align-items:center }
+.vp-fecha-cabecera > [data-parte="month"] { flex:1 1 auto; display:block; min-width:0 }
+.vp-fecha-semana, .vp-fecha-dias { display:grid }
+.vp-fecha-semana > span { display:flex; align-items:center; justify-content:center }
+.vp-fecha-dia { display:flex; align-items:center; justify-content:center; box-sizing:border-box; justify-self:center; aspect-ratio:1 / 1; max-width:100% }
+.vp-anatomia .vp-fecha-calendario { margin-top:44px !important }
+.vp-anatomia .vp-fecha-semana { margin-top:40px }
+.vp-anatomia .vp-fecha-dias { margin-top:40px; row-gap:40px }
+.vp-giro { animation:giro .8s linear infinite }
+@keyframes giro { to { transform:rotate(360deg) } }
+@media (prefers-reduced-motion: reduce) { .vp-giro { animation:none } }
+@media (max-width: 1080px) {
+  .panel-rejilla, .pag-rejilla { grid-template-columns:minmax(0, 1fr); gap:0 }
+  /* el índice, desplegable encima del texto */
+  .en-pagina { position:static; order:-1; margin:0 0 18px; border:1px solid var(--linea); border-radius:12px; background:var(--superficie); padding:10px 14px }
+  .en-pagina summary { pointer-events:auto; cursor:pointer; margin:0; display:flex; justify-content:space-between }
+  .en-pagina summary::after { content:'▸'; color:var(--tinta-tenue) }
+  .en-pagina details[open] summary { margin-bottom:8px }
+  .en-pagina details[open] summary::after { transform:rotate(90deg) }
+  .en-pagina summary:focus-visible { outline:2px solid var(--acento); outline-offset:2px }
+}
+@media (max-width: 820px) {
+  .cab { flex-wrap:wrap; gap:10px }
+  .cab .menu { display:inline-block }
+  .cab-inicio { flex-wrap:wrap; gap:6px 10px; flex:1 1 200px; min-width:0 }
+  .busca { width:auto; flex:1 1 120px; margin-left:0; order:5 }
+  .tema-sel { order:6; flex:none }   /* en la fila del buscador (F8): en su propia fila, la cabecera fija crecía una fila más */
+  .tema-sel select { width:auto; max-width:8.5em }
+  .busca .atajo { display:none }   /* sin teclado no hay atajo, y tapaba el texto del buscador */
+  .lat { display:none; position:fixed; top:0; left:0; bottom:0; z-index:7; min-height:0; max-height:none; box-shadow:0 10px 30px rgba(0,0,0,.2) }
+  body.menu-abierto .lat { display:block; padding-top:52px }
+  /* F1 (15/11/2026): con fondo, botón de cerrar y cierre al pulsar fuera o con Escape */
+  body.menu-abierto .velo { display:block; position:fixed; inset:0; background:rgba(11,23,81,.45); z-index:6 }
+  body.menu-abierto .cerrar-menu { display:block; position:absolute; top:12px; right:12px; padding:6px 12px; border:1px solid var(--linea); border-radius:8px; background:var(--superficie); font:inherit; color:var(--tinta); cursor:pointer }
+  .cerrar-menu:focus-visible { outline:2px solid var(--acento); outline-offset:2px }
+  .pag-sig { grid-template-columns:1fr }
+  .banner { grid-template-columns:minmax(0, 1fr); padding:24px 20px; gap:8px }
+  .banner h1 { font-size:26px }
+  .banner-ilus { max-width:220px; justify-self:end; margin:-4px -6px -12px 0 }
+  main { padding:18px 16px 48px }
+  h1 { font-size:23px }
+  .dodont { grid-template-columns:minmax(0, 1fr) }
+  .def-rejilla, .casos { grid-template-columns:minmax(0, 1fr) }
+  .ficha-banda { padding:16px 16px 0 }
+  .tokens-lista .tv { min-width:0; overflow-wrap:anywhere }
+  .selector { flex-direction:column; align-items:flex-start }
+  .ficha-banda .selector { flex-direction:row; justify-content:flex-start }
+  .descargar { margin:6px 0 0 }
+}
+/* esquemas de la spec y del contrato (bloque «esquema» de las páginas, 15/11/2026): colores mezclados desde las variables del site, nunca un valor de token */
+/* El esquema sigue al tema (v2.20.2): sus fondos se mezclan con la superficie, no con blanco, o en oscuro quedaba texto claro sobre blanco */
+.esq { margin:18px 0 24px; padding:18px; border:1px solid var(--linea); border-radius:14px; background:var(--superficie); font-size:14px; }
+.esq code { font-size:12.5px; overflow-wrap:anywhere; }   /* un nombre largo no se sale de una caja estrecha */
+.esq-spec { display:grid; grid-template-columns:minmax(0,1.05fr) auto minmax(150px,.6fr) auto minmax(0,1.35fr); gap:12px; align-items:start; }
+.esq-cab { margin:0 0 10px; font-weight:700; color:var(--tinta); font-size:13px; letter-spacing:.02em; }
+.esq-col { display:flex; flex-direction:column; gap:10px; min-width:0; }
+.esq-fu { padding:10px 12px; border-radius:10px; border:1px solid var(--linea); }
+.esq-fu p { margin:0; color:var(--tinta-suave); font-size:13px; line-height:1.45; }
+.esq-fu p.esq-fu-a { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:4px; color:var(--tinta); }
+.esq-fu-c { background:color-mix(in srgb, var(--aviso) 12%, var(--superficie)); border-color:color-mix(in srgb, var(--aviso) 45%, var(--superficie)); }
+.esq-fu-g { background:color-mix(in srgb, var(--malo) 9%, var(--superficie)); border-color:color-mix(in srgb, var(--malo) 35%, var(--superficie)); }
+.esq-fu-p { background:color-mix(in srgb, var(--tinta-tenue) 10%, var(--superficie)); }
+.esq-fu-t { background:color-mix(in srgb, var(--resalte) 25%, var(--superficie)); border-color:color-mix(in srgb, var(--resalte) 70%, var(--superficie)); }
+.esq-l { display:inline-block; flex:none; width:auto; min-width:22px; padding:1px 6px; border-radius:99px; font-size:11px; font-weight:700; text-align:center; color:var(--tinta); border:1px solid var(--linea); background:var(--superficie); }
+.esq-l-c { background:color-mix(in srgb, var(--aviso) 22%, var(--superficie)); } .esq-l-g { background:color-mix(in srgb, var(--malo) 18%, var(--superficie)); }
+.esq-l-p { background:color-mix(in srgb, var(--tinta-tenue) 20%, var(--superficie)); } .esq-l-t { background:var(--resalte-fondo); color:var(--sobre-resalte); }   /* amarillo: texto oscuro en los dos temas */
+.esq-l-gen { background:color-mix(in srgb, var(--bueno) 20%, var(--superficie)); }
+.esq-flecha { align-self:center; color:var(--tinta-tenue); font-size:12px; white-space:nowrap; }
+.esq-gen { align-self:center; display:flex; flex-direction:column; gap:4px; padding:14px; border-radius:50px; text-align:center; background:color-mix(in srgb, var(--bueno) 14%, var(--superficie)); border:1px solid color-mix(in srgb, var(--bueno) 40%, var(--superficie)); }
+.esq-gen span { font-size:12.5px; color:var(--tinta-suave); }
+.esq-spec-doc { border:2px solid var(--acento); border-radius:10px; padding:10px 12px; }
+.esq-spec-doc small { display:block; color:var(--tinta-tenue); margin-bottom:6px; }
+.esq-spec-doc ol { margin:0; padding-left:26px; }
+.esq-spec-doc li { padding:3px 6px; border-radius:6px; }
+.esq-spec-doc li > span:first-child { margin-right:6px; }
+.esq-spec-doc li em { color:var(--tinta-tenue); font-size:12px; }
+.esq-ls { float:right; display:inline-flex; gap:3px; }
+.esq-dentro { background:color-mix(in srgb, var(--aviso) 14%, var(--superficie)); outline:2px solid color-mix(in srgb, var(--aviso) 55%, var(--superficie)); font-weight:600; }
+.esq-vive { display:grid; gap:6px; } .esq-vive p { margin:0; padding:8px 10px; border-radius:8px; background:var(--acento-fondo); font-size:13px; }
+.esq-nota { grid-column:1 / -1; padding:10px 14px; border-radius:10px; border:2px dashed color-mix(in srgb, var(--aviso) 55%, var(--superficie)); }
+.esq-nota p { margin:0; }
+.esq-ley { grid-column:1 / -1; margin:8px 0 0; font-size:12.5px; color:var(--tinta-tenue); }
+.esq-cab-c { display:flex; align-items:center; gap:8px; }
+.esq-tres { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,2.2fr) minmax(0,.9fr); gap:12px; }
+.esq-bloque { padding:12px; border-radius:10px; background:color-mix(in srgb, var(--aviso) 6%, var(--superficie)); border:1px solid color-mix(in srgb, var(--aviso) 30%, var(--superficie)); min-width:0; }
+.esq-bloque h4 { margin:0 0 2px; font-size:15px; } .esq-sub { margin:0 0 10px; font-size:12.5px; color:var(--tinta-tenue); }
+.esq-partes { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:8px; }
+.esq-parte, .esq-campo { background:var(--superficie); border:1px solid var(--linea); border-radius:8px; padding:8px 10px; margin-bottom:8px; }
+.esq-partes .esq-parte { margin:0; }
+.esq-parte p, .esq-campo p { margin:4px 0 0; font-size:12.5px; line-height:1.45; color:var(--tinta-suave); }
+.esq-pn { font-weight:700; font-size:13.5px; }
+.esq-ctl { display:inline-block; margin-left:6px; padding:1px 8px; border-radius:99px; font-size:11px; font-weight:600; color:var(--tinta); }
+.esq-ctl-dis { background:color-mix(in srgb, var(--malo) 16%, var(--superficie)); } .esq-ctl-uso { background:color-mix(in srgb, var(--aviso) 18%, var(--superficie)); }
+.esq-ctl-per { background:color-mix(in srgb, var(--acento) 18%, var(--superficie)); } .esq-ctl-pla { background:color-mix(in srgb, var(--tinta-tenue) 18%, var(--superficie)); }
+.esq-ctl-com { background:color-mix(in srgb, var(--bueno) 18%, var(--superficie)); } .esq-ctl-nor { background:color-mix(in srgb, var(--carril) 14%, var(--superficie)); }
+.esq-ej { font-size:12px !important; }
+@media (max-width:900px) {
+  .esq-spec, .esq-tres { grid-template-columns:1fr; }
+  .esq-flecha { justify-self:center; transform:rotate(90deg); }
+}
+/* Carcasa de carga (CDS-T51, 19/11/2026): mientras llegan los datos, el menú y el contenido en esqueleto con la forma y el ritmo del
+   Skeleton del DSDD (radios 4 y 8, líneas de 14 a 8 de distancia, pulso de 1 s al 50 %) y el color de línea del chasis (--linea), que
+   cambia con el tema: el site no copia valores de tokens en su código. Sin pulso si se pide menos movimiento. */
+.carga { padding:4px 0 40px }
+.carga-estado { color:var(--tinta-suave); font-size:15px; margin:0 0 20px }
+.carga-esq, .carga-nav { display:flex; flex-direction:column; gap:8px }
+.carga-nav { gap:14px; padding:8px 6px }
+.carga-hueso { display:block; background:var(--linea); border-radius:4px; height:14px; animation:carga-pulso 1000ms cubic-bezier(.25,.1,.25,1) infinite alternate }
+.carga-hueso-t { height:28px; border-radius:8px; margin-bottom:8px }
+.carga-hueso-tarjetas { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin:16px 0 }
+.carga-hueso-r { height:120px; border-radius:8px }
+@keyframes carga-pulso { from { opacity:1 } to { opacity:.5 } }
+@media (prefers-reduced-motion: reduce) { .carga-hueso { animation:none } }
+.carga-aviso { background:var(--superficie); border:1px solid var(--linea); border-radius:12px; padding:16px 20px; color:var(--tinta) }
+.carga-aviso h2 { font-size:17px; margin:0 0 4px }
+.carga-aviso p { margin:0; color:var(--tinta-suave) }
+/* La tarjeta de carga (CDS-T51, 19/11/2026, tras ver la del site de otro equipo): qué está pasando con palabras y los pasos que el site
+   sí conoce, con la barra indeterminada mientras se espera al servidor. Sin porcentaje: google.script.run no informa de progreso, y la
+   ProgressBar del DSDD solo es determinada con un valor real. */
+.carga-tarjeta { background:var(--superficie); border:1px solid var(--linea); border-radius:14px; padding:20px 24px; margin:0 0 24px }
+.carga-sobre { margin:0 0 4px; font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--acento) }
+.carga-tarjeta .carga-estado { margin:0 0 14px; font-size:18px; font-weight:600; color:var(--tinta) }
+.carga-barra { position:relative; height:6px; border-radius:3px; background:var(--linea); overflow:hidden }
+.carga-barra span { position:absolute; top:0; bottom:0; left:0; width:35%; border-radius:3px; background:var(--acento); animation:carga-barra 1400ms ease-in-out infinite }
+@keyframes carga-barra { from { left:-35% } to { left:100% } }
+.carga-pasos { display:flex; flex-wrap:wrap; gap:6px 22px; list-style:none; margin:14px 0 0; padding:0; font-size:13px; color:var(--tinta-tenue) }
+.carga-pasos li::before { content:'○'; margin-right:6px }
+.carga-pasos li.actual { color:var(--tinta); font-weight:600 }
+.carga-pasos li.actual::before { content:'●'; color:var(--acento) }
+.carga-pasos li.hecho { color:var(--bueno) }
+.carga-pasos li.hecho::before { content:'✓' }
+@media (prefers-reduced-motion: reduce) { .carga-barra span { animation:none; left:32% } }
+.btn-reintentar { margin-top:12px; font:inherit; font-weight:600; background:var(--acento); color:var(--sobre-acento); border:0; border-radius:9px; padding:10px 18px; cursor:pointer }
+/* Carga a demanda de «Todos los tokens» (CDS-T70, 20/11/2026) */
+.tok-dif-carga { padding:40px 0; color:var(--tinta-suave); font-size:15px }
+/* Carga a demanda de fichas de componente (CDS-T71, 22/11/2026) */
+.fic-cargando { padding:60px 0; color:var(--tinta-suave); font-size:15px }
+.fic-cargando p { margin:0 }
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido" data-saltar>Saltar al contenido</a>
+<header class="cab">
+  <button class="menu" type="button" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menu-lat">Menú</button>
+  <a class="cab-inicio" href="#/" aria-label="Inicio del Design System Dirección Digital"><img alt="" src="data:image/png;base64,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">
+  <div class="marca-titulo"><span class="titulo">Design System Dirección Digital</span><span class="sub">Gerencia de Diseño de Producto</span></div></a>
+  <div class="busca"><input type="search" placeholder="Buscar componentes, tokens, apartados…" aria-label="Buscar" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="busca-lista" aria-keyshortcuts="Meta+K Control+K"><kbd class="atajo" aria-hidden="true">Ctrl K</kbd><ul id="busca-lista" role="listbox" aria-label="Resultados" hidden></ul><p class="vh" aria-live="polite" id="busca-estado"></p></div>
+  <label class="tema-sel"><span class="vh">Tema del site</span><select data-tema-sel aria-label="Tema del site"><option value="">Tema del sistema</option><option value="claro">Claro</option><option value="oscuro">Oscuro</option></select></label>
+</header>
+<div class="marco">
+  <nav class="lat" id="menu-lat" aria-label="Navegación"><button class="cerrar-menu" type="button">Cerrar</button>@@NAV@@</nav><div class="velo"></div>
+  <main id="contenido" tabindex="-1">@@CONTENIDO@@</main>
+</div>
+<script type="application/json" id="datos">@@DATOS@@</script>
+<script>
+// El arranque de la página, con los datos ya en su sitio (CDS-T51, 19/11/2026: lo llama la carga de abajo).
+function iniciar() {
+  var D = {};
+  try { D = JSON.parse(document.getElementById('datos').textContent); } catch (e) { D = {}; }
+  var secciones = [].slice.call(document.querySelectorAll('section.ruta'));
+
+  // ---------------------------------------------------------- rutas (cada página tiene su dirección)
+  function ruta() { var h = location.hash.replace(/^#/, ''); return h || '/'; }
+  // Una dirección de antes: a dónde lleva y qué plataforma deja elegida. También con una pestaña detrás (/ruta/pestaña de la F1),
+  // cuyo nombre puede haber cambiado (Props y Contrato son API desde la F4; Ciclo de vida, Historial)
+  function resolver(r) {
+    var al = D.alias || {}, pd = D.plataformaDe || {};
+    if (al[r]) return { destino: al[r], plat: pd[r] || '' };
+    var corte = r.lastIndexOf('/'), base = r.slice(0, corte), clave = r.slice(corte + 1);
+    if (corte > 0 && al[base]) {
+      var nueva = (D.pestanaVieja || {})[clave] || clave;
+      return { destino: al[base] + (nueva === 'uso' ? '' : '/' + nueva), plat: pd[base] || '' };
+    }
+    return null;
+  }
+  window.__resolver = resolver;   // para probar-site
+  // CDS-T70 (20/11/2026): carga el cuerpo de «Todos los tokens» a demanda, con la misma
+  // estética de error que las fichas (.carga-aviso + .btn-reintentar, ya con CSS).
+  // Nunca usa innerHTML: todo texto de servidor va por textContent.
+  function cargarTokensDif(sec) {
+    sec.dataset.cargada = 'cargando';
+    google.script.run
+      .withSuccessHandler(function (json) {
+        var resp;
+        try { resp = JSON.parse(json); } catch (e) { resp = { error: 'JSON inválido' }; }
+        var div = sec.querySelector('.tok-dif-carga');
+        if (!div) return; // ya fue reemplazado (doble carga)
+        if (resp && resp.error) {
+          sec.dataset.cargada = 'error';
+          div.setAttribute('aria-busy', 'false');
+          div.setAttribute('role', 'alert');
+          div.textContent = '';
+          var caja = document.createElement('div'); caja.className = 'carga-aviso';
+          var t = document.createElement('h2'); t.textContent = 'No se pudieron cargar los tokens.';
+          var m = document.createElement('p'); m.textContent = resp.error === 'sin-carpeta' ? 'Falta la carpeta de Drive.' : (resp.error || 'Error desconocido.');
+          caja.appendChild(t); caja.appendChild(m); div.appendChild(caja);
+          var b = document.createElement('button'); b.type = 'button'; b.className = 'btn-reintentar'; b.textContent = 'Reintentar';
+          b.addEventListener('click', function () { delete sec.dataset.cargada; cargarTokensDif(sec); });
+          div.appendChild(b); b.focus();
+          return;
+        }
+        // Reemplazar el placeholder con el cuerpo real
+        div.outerHTML = resp.cuerpo;
+        // Re-inicializar filtroTok (ahora existe en el DOM)
+        filtroTok = sec.querySelector('#filtro-tokens') || document.getElementById('filtro-tokens');
+        if (filtroTok) {
+          filtroTok.addEventListener('input', filtrarTokens);
+          if (filtroPendiente) { filtroTok.value = filtroPendiente; filtroPendiente = null; filtrarTokens(); }
+        }
+        // Indexar los tokens recién cargados para la búsqueda y actualizar la nav en página
+        indexarTokensSec(sec);
+        if (innerWidth <= 1080) [].forEach.call(sec.querySelectorAll('.en-pagina details'), function (d) { d.open = false; });
+        espiarIndice();
+        sec.dataset.cargada = 'ok';
+      })
+      .withFailureHandler(function (err) {
+        sec.dataset.cargada = 'error';
+        var div = sec.querySelector('.tok-dif-carga');
+        if (!div) return;
+        div.setAttribute('aria-busy', 'false');
+        div.setAttribute('role', 'alert');
+        div.textContent = '';
+        var caja = document.createElement('div'); caja.className = 'carga-aviso';
+        var t = document.createElement('h2'); t.textContent = 'No se pudieron cargar los tokens.';
+        var m = document.createElement('p'); m.textContent = 'Error al contactar con el servidor: ' + ((err && err.message) || 'error desconocido.');
+        caja.appendChild(t); caja.appendChild(m); div.appendChild(caja);
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'btn-reintentar'; b.textContent = 'Reintentar';
+        b.addEventListener('click', function () { delete sec.dataset.cargada; cargarTokensDif(sec); });
+        div.appendChild(b); b.focus();
+      })
+      .datosTokens();
+  }
+
+  // CDS-T71 (22/11/2026): inicializa vistas previas, pestañas y filtros de una sección ya en el DOM.
+  // Extrae la parte reutilizable de mostrar() para poderla llamar también tras cargar una ficha a demanda.
+  function prepararVista(vista, pest) {
+    if (vista && vista.querySelector('[data-pestana]')) activarPestana(vista, pest || vista.querySelector('[data-pestana]').getAttribute('data-pestana'));
+    if (vista && vista.querySelector('[data-elegir]')) aplicarFicha(vista);
+    if (vista && vista.querySelector('[data-filtro-comp]')) iniciarFiltroComp(vista);
+    if (vista) [].forEach.call(vista.querySelectorAll('[data-vp]'), pintar);
+    if (vista) [].forEach.call(vista.querySelectorAll('[data-vp-fijo]'), pintarFijo);
+    if (vista && innerWidth <= 1080) [].forEach.call(vista.querySelectorAll('.en-pagina details'), function (d) { d.open = false; });
+  }
+  // CDS-T71 (22/11/2026): re-engancha los formularios data-controles de una ficha cargada a demanda.
+  // Al arrancar, el bloque [data-controles] los liga; tras la carga hay que repetirlo sobre la sección nueva.
+  function montarControlesFicha(sec) {
+    [].forEach.call(sec.querySelectorAll('[data-controles]'), function (form) {
+      var vp = form.parentNode.querySelector('[data-vp]');
+      form.addEventListener('change', function () { if (vp) pintar(vp); });
+      form.addEventListener('submit', function (e) { e.preventDefault(); });
+    });
+  }
+  // CDS-T71 (22/11/2026): añade al índice del buscador los apartados (h2) de una ficha recién cargada.
+  // La entrada básica (nombre y tecnologías) ya viene de D.indiceComponentes al arrancar; solo añadimos apartados.
+  function indexarFichaLoaded(sec) {
+    var r = sec.getAttribute('data-ruta'), t = sec.getAttribute('data-titulo');
+    var primera = sec.querySelector('[data-pestana]'), primeraClave = primera && primera.getAttribute('data-pestana');
+    [].forEach.call(sec.querySelectorAll('.panel-cuerpo h2[id]'), function (h) {
+      var panel = h.closest('[data-panel]'), clave = panel && panel.getAttribute('data-panel'), e = '';
+      var tec = h.closest('[data-solo-tec]'), pl = h.closest('[data-solo-plat]');
+      if (tec) e = tec.getAttribute('data-solo-tec').split(' ')[0];
+      else if (pl) { var b = sec.querySelector('[data-elegir^="' + pl.getAttribute('data-solo-plat').split(' ')[0] + '/"]'); e = b ? b.getAttribute('data-elegir') : ''; }
+      indice.push({ t: h.textContent, d: t, r: r + (clave && clave !== primeraClave ? '/' + clave : ''), h: h.id, e: e, apartado: true });
+    });
+  }
+  // CDS-T71 (22/11/2026): carga la ficha de componente a demanda y reemplaza el placeholder en su sección.
+  function cargarFichaDif(sec) {
+    sec.dataset.cargada = 'cargando';
+    var id = sec.getAttribute('data-ficha');
+    google.script.run
+      .withSuccessHandler(function (json) {
+        var resp;
+        try { resp = JSON.parse(json); } catch (e) { resp = { error: 'JSON inválido' }; }
+        var div = sec.querySelector('.fic-cargando');
+        if (resp && resp.error) {
+          sec.dataset.cargada = 'error';
+          if (div) { div.setAttribute('aria-busy', 'false'); div.setAttribute('role', 'alert'); div.textContent = ''; }
+          else { div = document.createElement('div'); sec.appendChild(div); }
+          var caja = document.createElement('div'); caja.className = 'carga-aviso';
+          var tit = document.createElement('h2'); tit.textContent = 'No se pudo cargar el componente.';
+          var msg = document.createElement('p'); msg.textContent = resp.error === 'sin-carpeta' ? 'Falta la carpeta de Drive.' : (resp.error || 'Error desconocido.');
+          caja.appendChild(tit); caja.appendChild(msg); div.appendChild(caja);
+          var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn-reintentar'; btn.textContent = 'Reintentar';
+          btn.addEventListener('click', function () { delete sec.dataset.cargada; cargarFichaDif(sec); });
+          div.appendChild(btn); btn.focus();
+          return;
+        }
+        // Sustituir los hijos del placeholder (sec) con el contenido de la ficha real,
+        // sin reemplazar el elemento section (que vive en el array secciones).
+        // resp.cuerpo es el <section class="ruta ruta-ficha"…>…</section> generado por fichaHtml.
+        var tmp = document.createElement('div');
+        tmp.innerHTML = resp.cuerpo;
+        var newSec = tmp.firstChild;
+        if (!newSec) { sec.dataset.cargada = 'error'; return; }
+        // Copiar clase (quita fic-dif-carga, pone las de la ficha real) y atributos de datos, sin tocar hidden
+        sec.className = newSec.className;
+        sec.removeAttribute('data-ficha'); sec.removeAttribute('data-pestanas');
+        // Mover atributos que fichaHtml puede añadir (data-plataforma, etc.)
+        [].slice.call(newSec.attributes).forEach(function (a) {
+          if (a.name !== 'hidden' && a.name !== 'class') sec.setAttribute(a.name, a.value);
+        });
+        // Reemplazar hijos
+        while (sec.firstChild) sec.removeChild(sec.firstChild);
+        while (newSec.firstChild) sec.appendChild(newSec.firstChild);
+        // Re-enganchar y preparar la sección si está visible en este momento
+        if (resp.pintor) { try { eval(resp.pintor); } catch (e) { if (window.console) console.error('CDS-T73 · el pintor de la ficha «' + id + '» falla: la vista previa sale como un botón', e); } }
+        montarControlesFicha(sec);
+        if (!sec.hidden) {
+          var curHash = ruta(), corte = curHash.lastIndexOf('/'), base71 = curHash.slice(0, corte), clave71 = curHash.slice(corte + 1);
+          var pest71 = (base71 === sec.getAttribute('data-ruta') && sec.querySelector('[data-pestana="' + clave71 + '"]')) ? clave71 : null;
+          prepararVista(sec, pest71);
+          espiarIndice();
+        }
+        indexarFichaLoaded(sec);
+        sec.dataset.cargada = 'ok';
+      })
+      .withFailureHandler(function (err) {
+        sec.dataset.cargada = 'error';
+        var div = sec.querySelector('.fic-cargando');
+        if (!div) { div = document.createElement('div'); sec.appendChild(div); }
+        div.setAttribute('aria-busy', 'false'); div.setAttribute('role', 'alert'); div.textContent = '';
+        var caja = document.createElement('div'); caja.className = 'carga-aviso';
+        var tit = document.createElement('h2'); tit.textContent = 'No se pudo cargar el componente.';
+        var msg = document.createElement('p'); msg.textContent = 'Error al contactar con el servidor: ' + ((err && err.message) || 'error desconocido.');
+        caja.appendChild(tit); caja.appendChild(msg); div.appendChild(caja);
+        var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn-reintentar'; btn.textContent = 'Reintentar';
+        btn.addEventListener('click', function () { delete sec.dataset.cargada; cargarFichaDif(sec); });
+        div.appendChild(btn); btn.focus();
+      })
+      .datosFicha(id, D._vf || '');   // CDS-T71v2: versión de caché desde D._vf (D.datos de partes())
+  }
+
+  function mostrar() {
+    var r = ruta(), res = resolver(r);
+    if (res) { if (res.plat) guardarEleccion(res.plat); location.replace('#' + res.destino); return; }
+    var vista = null, pest = null, antes = secciones.filter(function (s) { return !s.hidden; })[0];
+    secciones.forEach(function (s) { if (s.getAttribute('data-ruta') === r) vista = s; });
+    // «/ruta/pestaña» abre esa pestaña de la ficha (F1, 15/11/2026); la primera pestaña no lleva sufijo
+    if (!vista) {
+      var corte = r.lastIndexOf('/'), base = r.slice(0, corte), clave = r.slice(corte + 1);
+      secciones.forEach(function (s) {
+        if (s.getAttribute('data-ruta') === base) {
+          if (s.querySelector('[data-pestana="' + clave + '"]')) { vista = s; pest = clave; r = base; }
+          // CDS-T71: placeholder aún sin cargar — data-pestanas contiene las claves válidas
+          else if (!vista && s.getAttribute('data-pestanas') && (' ' + s.getAttribute('data-pestanas') + ' ').indexOf(' ' + clave + ' ') >= 0) { vista = s; pest = clave; r = base; }
+        }
+      });
+    }
+    // Misma ficha, otra pestaña: solo se cambia la pestaña (sin repintar las vistas previas ni recorrer el menú)
+    if (vista && vista === antes && vista.querySelector('[data-pestana]')) {
+      activarPestana(vista, pest || vista.querySelector('[data-pestana]').getAttribute('data-pestana')); espiarIndice(); return;
+    }
+    if (!vista) vista = secciones.filter(function (s) { return s.getAttribute('data-ruta') === '/404'; })[0] || secciones[0];
+    secciones.forEach(function (s) { s.hidden = s !== vista; });
+    [].forEach.call(document.querySelectorAll('.lat a'), function (a) {
+      var activo = a.getAttribute('href') === '#' + r;
+      a.classList.toggle('activo', activo);
+      if (activo) for (var g = a.closest('details'); g; g = g.parentElement && g.parentElement.closest('details')) g.open = true;   // el subgrupo y su grupo
+    });
+    // Los subgrupos del menú: al cambiar de página, solo queda abierto el que contiene la activa (15/11/2026)
+    [].forEach.call(document.querySelectorAll('.nav-subgrupo'), function (d) { d.open = !!d.querySelector('a.activo'); });
+    // Y los grupos: solo el de la página activa (F8; plan, sección 5). Antes se iban quedando abiertos, y Empezar lo estaba siempre
+    [].forEach.call(document.querySelectorAll('.nav-grupo'), function (d) { d.open = !!d.querySelector('a.activo'); });
+    document.title = (vista && vista.getAttribute('data-titulo') ? vista.getAttribute('data-titulo') + ' · ' : '') + 'DSDD';
+    cerrarMenu();
+    prepararVista(vista, pest);
+    if (vista !== antes) window.scrollTo(0, 0);   // cambiar de pestaña no sube la página
+    // CDS-T70 (20/11/2026): primera vez que se abre la sección, cargar a demanda
+    if (vista && vista.querySelector('.tok-dif-carga') && !vista.dataset.cargada) cargarTokensDif(vista);
+    // CDS-T71 (22/11/2026): primera vez que se abre una ficha placeholder, cargar a demanda
+    if (vista && vista.classList.contains('fic-dif-carga') && !vista.dataset.cargada) cargarFichaDif(vista);
+    espiarIndice();
+  }
+  // Pestañas de la ficha: la elegida, su panel y la dirección (/ruta/pestaña), con tabindex móvil para las flechas
+  function activarPestana(sec, clave) {
+    [].forEach.call(sec.querySelectorAll('[data-pestana]'), function (x) { var si = x.getAttribute('data-pestana') === clave; x.setAttribute('aria-selected', String(si)); x.tabIndex = si ? 0 : -1; });
+    [].forEach.call(sec.querySelectorAll('[data-panel]'), function (p) { p.hidden = p.getAttribute('data-panel') !== clave; });
+  }
+  function irAPestana(b, foco) {
+    var sec = b.closest('section'), clave = b.getAttribute('data-pestana'), primera = sec.querySelector('[data-pestana]').getAttribute('data-pestana');
+    activarPestana(sec, clave);
+    if (foco) b.focus();
+    var destino = '#' + sec.getAttribute('data-ruta') + (clave === primera ? '' : '/' + clave);
+    if (location.hash !== destino) location.replace(destino); else espiarIndice();
+  }
+  // «En esta página»: resalta la última sección cuyo título ya pasó bajo la cabecera (F1, 15/11/2026)
+  function espiarIndice() {
+    var vista = secciones.filter(function (s) { return !s.hidden; })[0];
+    if (!vista) return;
+    var cont = vista.querySelector('[data-panel]:not([hidden])') || vista, nav = cont.querySelector('.en-pagina');
+    if (!nav) return;
+    // Las entradas de una sección de otra plataforma están escondidas: no cuentan (su título mide 0 y se quedaría siempre «pasado»)
+    var bs = [].slice.call(nav.querySelectorAll('[data-ir]')).filter(function (b) { return !b.closest('[hidden]'); }), act = bs[0];
+    var alFinal = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    bs.forEach(function (b) { var h = document.getElementById(b.getAttribute('data-ir')); if (h && h.getBoundingClientRect().top <= 120) act = b; });
+    if (alFinal && bs.length) act = bs[bs.length - 1];
+    bs.forEach(function (b) { b.classList.toggle('activa', b === act); if (b === act) b.setAttribute('aria-current', 'location'); else b.removeAttribute('aria-current'); });
+  }
+  var espera = false;
+  window.addEventListener('scroll', function () { if (espera) return; espera = true; requestAnimationFrame(function () { espera = false; espiarIndice(); }); }, { passive: true });
+  function cerrarMenu() { document.body.classList.remove('menu-abierto'); var m = document.querySelector('.cab .menu'); if (m) m.setAttribute('aria-expanded', 'false'); }
+  // ---------------------------------------------------------- plataforma y tecnología elegidas (F4, 15/11/2026)
+  // Se recuerdan en el navegador de quien lee («android/jetpack-compose», o solo «android» desde Todos los componentes). Sin
+  // almacenamiento (ventana privada, permisos), en memoria mientras dure la página.
+  var eleccionMem = '';
+  function eleccion() { try { return localStorage.getItem('dsdd-plataforma') || eleccionMem; } catch (e) { return eleccionMem; } }
+  function guardarEleccion(v) { eleccionMem = v || ''; try { if (v) localStorage.setItem('dsdd-plataforma', v); else localStorage.removeItem('dsdd-plataforma'); } catch (e) {} }
+  // Lo que se enseña en una ficha: la elección si la tiene; si no, otra tecnología de esa plataforma; si no, la primera
+  function efectiva(sec) {
+    var opc = [].map.call(sec.querySelectorAll('[data-elegir]'), function (b) { return b.getAttribute('data-elegir'); }), e = eleccion();
+    if (opc.indexOf(e) >= 0) return e;
+    var misma = opc.filter(function (o) { return o.split('/')[0] === e.split('/')[0]; })[0];
+    return misma || opc[0] || 'web';
+  }
+  // Enseña los bloques de esa plataforma y tecnología, y esconde los demás
+  function aplicarSolo(raiz, plat, tec) {
+    [].forEach.call(raiz.querySelectorAll('[data-solo-plat]'), function (el) { el.hidden = el.getAttribute('data-solo-plat').split(' ').indexOf(plat) < 0; });
+    [].forEach.call(raiz.querySelectorAll('[data-solo-tec]'), function (el) { el.hidden = el.getAttribute('data-solo-tec').split(' ').indexOf(plat + '/' + tec) < 0; });
+  }
+  function aplicarFicha(sec) {
+    var e = efectiva(sec), plat = e.split('/')[0], tec = e.split('/')[1] || '';
+    aplicarSolo(sec, plat, tec);
+    [].forEach.call(sec.querySelectorAll('[data-elegir]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-elegir') === e)); });
+    enmarcar(sec, plat);
+    sec.setAttribute('data-plataforma', e);
+  }
+  // El menú: el estado de cada componente en la plataforma elegida, y fuera los que no la tienen
+  function aplicarMenu() {
+    var plat = eleccion().split('/')[0];
+    aplicarSolo(document.querySelector('.lat') || document, plat || 'web', '');
+    [].forEach.call(document.querySelectorAll('.lat a[data-plats]'), function (a) { a.hidden = !!plat && a.getAttribute('data-plats').split(' ').indexOf(plat) < 0; });
+  }
+  // Las vistas previas en una app van dentro del marco del móvil; en web, sueltas. Se mueven en el DOM (no con CSS): dentro de
+  // .movil cambian algunas maquetas (el Toast)
+  var NOTA_APP = { android: 'dp', ios: 'pt' };
+  function enmarcar(sec, plat) {
+    var app = !!NOTA_APP[plat];
+    [].forEach.call(sec.querySelectorAll('.vp-plat, .vp-juego'), function (w) {
+      var juego = w.classList.contains('vp-juego'), nucleo = juego ? w.querySelector('.vp-lienzo') : w.querySelector('.vp-fijo'), movil = w.querySelector('.movil');
+      if (!nucleo) return;
+      w.classList.toggle('vp-app', app); w.classList.remove('vp-android', 'vp-ios'); if (app) w.classList.add('vp-' + plat);
+      if (!juego) w.classList.toggle('vp-marco', app);
+      if (app && !movil) {
+        movil = document.createElement('div'); movil.className = 'movil';
+        var barra = document.createElement('div'); barra.className = 'movil-barra'; var hora = document.createElement('span'); hora.textContent = '9:41'; barra.appendChild(hora);
+        var tit = document.createElement('div'); tit.className = 'movil-titulo'; tit.textContent = 'Pantalla de ejemplo';
+        var navm = document.createElement('div'); navm.className = 'movil-nav';
+        ['Inicio', 'Buscar', 'Perfil'].forEach(function (t) { var x = document.createElement('span'); x.textContent = t; navm.appendChild(x); });
+        w.insertBefore(movil, nucleo); movil.appendChild(barra); movil.appendChild(tit); movil.appendChild(nucleo); movil.appendChild(navm);
+        if (juego) { var n = document.createElement('p'); n.className = 'nota nota-app'; w.appendChild(n); }
+      } else if (!app && movil) {
+        w.insertBefore(nucleo, movil); movil.remove();
+        var vieja = w.querySelector('.nota-app'); if (vieja) vieja.remove();
+      }
+      var nota = w.querySelector('.nota-app');
+      if (nota) nota.textContent = 'Representación en HTML de cómo se ve en la app; las medidas son las de sus tokens, en ' + NOTA_APP[plat] + '.';
+    });
+  }
+  // Todos los componentes: filtro por plataforma (la elegida) y por estado, con su cuenta
+  function iniciarFiltroComp(sec) {
+    var f = sec.querySelector('[data-filtro-comp]');
+    f.plat.value = eleccion().split('/')[0];
+    filtrarComp(sec);
+  }
+  function filtrarComp(sec) {
+    var f = sec.querySelector('[data-filtro-comp]'), plat = f.plat.value, est = f.estado.value, vistos = 0, total = 0;
+    [].forEach.call(sec.querySelectorAll('.tarjeta[data-comp], tr[data-comp]'), function (el) {
+      var plats = el.getAttribute('data-plats').split(' '), estados = {};
+      el.getAttribute('data-estados').split(' ').forEach(function (x) { var kv = x.split(':'); estados[kv[0]] = kv[1]; });
+      // Con plataforma y estado, manda el estado del contrato en esa plataforma: «Web · No aplica» enseña los que no existen en web,
+      // que no tienen documento de web (norma 1.1.0). Con plataforma sola, los que existen en ella
+      var si = plat ? (est ? estados[plat] === est : plats.indexOf(plat) >= 0) : (!est || Object.keys(estados).some(function (k) { return estados[k] === est; }));
+      el.hidden = !si;
+      if (el.tagName === 'A') { total++; if (si) vistos++; }
+    });
+    // Un grupo sin ninguna tarjeta a la vista se esconde con su título
+    [].forEach.call(sec.querySelectorAll('h2.grupo-comp'), function (h) { var t = h.nextElementSibling; if (t && t.classList.contains('tarjetas')) { var hay = !!t.querySelector('.tarjeta:not([hidden])'); h.hidden = !hay; t.hidden = !hay; } });
+    sec.querySelector('[data-filtro-cuenta]').textContent = (plat || est ? vistos + ' de ' + total : total) + ' componentes';
+  }
+  document.addEventListener('change', function (ev) {
+    var f = ev.target.closest && ev.target.closest('[data-filtro-comp]');
+    if (!f) return;
+    if (ev.target.name === 'plat') { guardarEleccion(ev.target.value); aplicarMenu(); }
+    filtrarComp(f.closest('section'));
+  });
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-elegir]');
+    if (b) { guardarEleccion(b.getAttribute('data-elegir')); aplicarFicha(b.closest('section')); aplicarMenu(); espiarIndice(); return; }
+    var ir = ev.target.closest && ev.target.closest('[data-elegir-ir]');
+    if (ir) { guardarEleccion(ir.getAttribute('data-elegir-ir')); aplicarMenu(); return; }
+    // El contrato, como fichero: se descarga el JSON que enseña la pestaña API
+    var d = ev.target.closest && ev.target.closest('[data-descargar]');
+    if (d) {
+      var pre = d.closest('section').querySelector('[data-contrato-json] pre');
+      if (!pre) return;
+      try {
+        var url = URL.createObjectURL(new Blob([pre.textContent], { type: 'application/json' })), a = document.createElement('a');
+        a.href = url; a.download = d.getAttribute('data-descargar'); document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      } catch (e) { location.hash = d.closest('section').getAttribute('data-ruta') + '/api'; }
+    }
+  });
+  aplicarMenu();
+  // Tema del chasis (F8): el del sistema, o el elegido, recordado en el navegador
+  var selTema = document.querySelector('[data-tema-sel]');
+  if (selTema) {
+    selTema.value = document.documentElement.getAttribute('data-tema') || '';
+    selTema.addEventListener('change', function () {
+      var v = selTema.value;
+      if (v) document.documentElement.setAttribute('data-tema', v); else document.documentElement.removeAttribute('data-tema');
+      try { if (v) localStorage.setItem('dsdd-tema', v); else localStorage.removeItem('dsdd-tema'); } catch (e) {}
+    });
+  }
+  // El alto real de la cabecera fija, para que un salto no deje el título debajo de ella (SC 2.4.11): en móvil ocupa varias filas
+  var cabecera = document.querySelector('.cab');
+  function medirCab() { if (cabecera) document.documentElement.style.setProperty('--alto-cab', Math.ceil(cabecera.getBoundingClientRect().height) + 'px'); }
+  medirCab(); window.addEventListener('resize', medirCab);
+  // «Saltar al contenido»: el site enruta por el hash, así que el salto lleva el foco al contenido sin tocarlo
+  var saltar = document.querySelector('[data-saltar]');
+  if (saltar) saltar.addEventListener('click', function (ev) { ev.preventDefault(); var m = document.getElementById('contenido'); if (m) m.focus(); });
+  window.addEventListener('hashchange', mostrar);
+  var boton = document.querySelector('.cab .menu');
+  if (boton) boton.addEventListener('click', function () {
+    var abierto = document.body.classList.toggle('menu-abierto'); boton.setAttribute('aria-expanded', String(abierto));
+    if (abierto) { var c = document.querySelector('.cerrar-menu'); if (c) c.focus(); }
+  });
+  [].forEach.call(document.querySelectorAll('.cerrar-menu, .velo'), function (x) { x.addEventListener('click', function () { cerrarMenu(); if (boton) boton.focus(); }); });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && document.body.classList.contains('menu-abierto')) { cerrarMenu(); if (boton) boton.focus(); return; }
+    // flechas en las pestañas (patrón ARIA tabs)
+    var t = ev.target.closest && ev.target.closest('[data-pestana]');
+    if (!t || ['ArrowRight', 'ArrowLeft', 'Home', 'End'].indexOf(ev.key) < 0) return;
+    var todas = [].slice.call(t.closest('[role="tablist"]').querySelectorAll('[data-pestana]')), i = todas.indexOf(t);
+    var j = ev.key === 'Home' ? 0 : ev.key === 'End' ? todas.length - 1 : (i + (ev.key === 'ArrowRight' ? 1 : -1) + todas.length) % todas.length;
+    ev.preventDefault(); irAPestana(todas[j], true);
+  });
+
+  // ---------------------------------------------------------- pestañas y copiar
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-pestana]');
+    if (b) { irAPestana(b, false); return; }
+    var ir = ev.target.closest && ev.target.closest('[data-ir]');
+    // Sin animar el salto si se pide menos movimiento (F8)
+    if (ir) {
+      var destino = document.getElementById(ir.getAttribute('data-ir'));
+      if (destino) { destino.scrollIntoView({ behavior: window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); destino.focus({ preventScroll: true }); }
+      [].forEach.call(ir.parentNode.querySelectorAll('[data-ir]'), function (x) { x.classList.toggle('activa', x === ir); });
+      return;
+    }
+    var c = ev.target.closest && ev.target.closest('[data-copiar]');
+    if (c) {
+      var texto = c.closest('.exportar').querySelector('pre').textContent;
+      var hecho = function () { c.textContent = 'Copiado'; setTimeout(function () { c.textContent = 'Copiar'; }, 1500); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(texto).then(hecho, function () { viejo(texto); hecho(); });
+      else { viejo(texto); hecho(); }
+    }
+  });
+  function viejo(texto) { var t = document.createElement('textarea'); t.value = texto; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); }
+
+  // ---------------------------------------------------------- vista previa: todo sale de los tokens
+  var T = D.tokens || {};
+  var color = function (v) { return typeof v === 'string' && /^(#[0-9a-fA-F]{6}|transparent|rgba\(\d{1,3}, \d{1,3}, \d{1,3}, (0|1|0?\.\d+)\))$/.test(v) ? v : null; };
+  var num = function (v) { return typeof v === 'number' && isFinite(v) ? v : null; };
+  // Una curva de un token (cubic-bezier con cuatro números), o null
+  var curva = function (v) { return typeof v === 'string' && /^cubic-bezier\(-?[0-9.]+, -?[0-9.]+, -?[0-9.]+, -?[0-9.]+\)$/.test(v) ? v : null; };
+  var SVG = 'http://www.w3.org/2000/svg';
+  // Iconos del Alert, de la biblioteca [DSDD] Icons, Spots & Assets: desplazamiento de la capa y trazado
+  var ICONOS_ALERT = {"chevron-up":[0,0,"M2.4184 17.0449C1.86053 16.4982 1.86053 15.6118 2.4184 15.0651L10.4848 7.15992C11.3216 6.33992 12.6784 6.33992 13.5153 7.15992L21.5816 15.0651C22.1395 15.6118 22.1395 16.4982 21.5816 17.0449C21.0237 17.5916 20.1192 17.5916 19.5613 17.0449L12 9.63478L4.4388 17.0449C3.88093 17.5916 2.97642 17.5916 2.4184 17.0449Z"],"chevron-abajo":[0,0,"M2.4184 6.95496C1.86053 7.50167 1.86053 8.3881 2.4184 8.93496L10.4848 16.84C11.3216 17.66 12.6784 17.66 13.5153 16.84L21.5816 8.93496C22.1395 8.3881 22.1395 7.50167 21.5816 6.95496C21.0237 6.40824 20.1192 6.40824 19.5613 6.95496L12 14.3651L4.4388 6.95496C3.88093 6.40824 2.97642 6.40824 2.4184 6.95496Z"],"remove":[0, 0, "M17 11C17.5523 11 18 11.4477 18 12C18 12.5128 17.614 12.9355 17.1166 12.9933L7 13C6.44772 13 6 12.5523 6 12C6 11.4872 6.38604 11.0645 6.88338 11.0067L17 11Z"],"delete":[0, 0, "M9.89384 4.01884C10.3861 3.52656 11.0538 3.25 11.75 3.25C12.4462 3.25 13.1139 3.52656 13.6062 4.01884C13.9172 4.3299 14.1421 4.71095 14.2656 5.125H9.23443C9.35787 4.71095 9.5828 4.3299 9.89384 4.01884ZM6.93302 5.125C7.09107 4.10982 7.56729 3.1634 8.30285 2.42785C9.2171 1.51362 10.4571 1 11.75 1C13.0429 1 14.2829 1.51362 15.1972 2.42785C15.9327 3.1634 16.409 4.10982 16.5669 5.125H20.375C20.9963 5.125 21.5 5.62868 21.5 6.25C21.5 6.87132 20.9963 7.375 20.375 7.375H19.25V19.75C19.25 20.3467 19.013 20.9191 18.591 21.341C18.1691 21.763 17.5967 22 17 22H6.5C5.90325 22 5.33096 21.763 4.90901 21.341C4.48706 20.9191 4.25 20.3467 4.25 19.75V7.375H3.125C2.50368 7.375 2 6.87132 2 6.25C2 5.62868 2.50368 5.125 3.125 5.125H6.93302ZM9.125 9.81469C9.64277 9.81469 10.0625 10.2344 10.0625 10.7522V16.7545C10.0625 17.2722 9.64277 17.692 9.125 17.692C8.60723 17.692 8.1875 17.2722 8.1875 16.7545V10.7522C8.1875 10.2344 8.60723 9.81469 9.125 9.81469ZM15.3125 10.7522C15.3125 10.2344 14.8928 9.81469 14.375 9.81469C13.8572 9.81469 13.4375 10.2344 13.4375 10.7522V16.7545C13.4375 17.2722 13.8572 17.692 14.375 17.692C14.8928 17.692 15.3125 17.2722 15.3125 16.7545V10.7522Z"],"visibility":[0,0,"M6.16126 7.11425C7.7617 5.97303 9.77101 5 12 5C14.229 5 16.2383 5.97303 17.8387 7.11425C19.4477 8.26157 20.7203 9.63352 21.4899 10.554L21.4957 10.5611C21.8293 10.9719 22 11.4852 22 12C22 12.5148 21.8293 13.028 21.4957 13.4389L21.4899 13.4461C20.7203 14.3665 19.4477 15.7384 17.8387 16.8857C16.2383 18.027 14.229 19 12 19C9.77101 19 7.7617 18.027 6.16126 16.8857C4.55229 15.7384 3.27966 14.3665 2.51018 13.446L2.50425 13.4389C2.17065 13.0281 2 12.5148 2 12C2 11.4852 2.17071 10.972 2.50431 10.5611L2.51013 10.5539C3.27961 9.63348 4.55229 8.26157 6.16126 7.11425ZM15 12C15 13.5815 13.7752 15 12 15C10.2248 15 9 13.5815 9 12C9 10.4185 10.1883 9 11.9635 9C13.7387 9 15 10.4185 15 12Z"],"mail":[0,0,"M2.00047 6.20349C2.02524 4.98232 3.0229 4 4.25 4L19.75 4C20.9771 4 21.9748 4.98232 21.9995 6.20349L12.375 13.5C12.175 13.65 11.9 13.65 11.7 13.5L2.00047 6.20349ZM2 8.54688V18.75C2 19.9926 3.00736 21 4.25 21H19.75C20.9926 21 22 19.9926 22 18.75V8.54688L13.5 15C12.6333 15.65 11.4417 15.65 10.575 15L2 8.54688Z"],"check-mark":[2,2,"M 10 20 C 15.52 20 20 15.52 20 10 C 20 4.48 15.52 0 10 0 C 4.48 0 0 4.48 0 10 C 0 15.52 4.48 20 10 20 Z M 15 7.46 C 15.37 6.99 15.3 6.32 14.84 5.95 C 14.37 5.58 13.7 5.65 13.33 6.12 L 8.27 12.45 L 6.24 10.93 C 5.77 10.57 5.09 10.67 4.74 11.14 C 4.38 11.62 4.48 12.29 4.95 12.64 L 7.81 14.79 C 8.27 15.13 8.93 15.05 9.29 14.6 L 15 7.46 Z"],"close":[2.998,2.998,"M 17.56 2.56 C 18.15 1.97 18.15 1.03 17.56 0.44 C 16.98 -0.15 16.03 -0.15 15.44 0.44 L 9 6.88 L 2.56 0.44 C 1.97 -0.15 1.03 -0.15 0.44 0.44 C -0.15 1.03 -0.15 1.97 0.44 2.56 L 6.88 9 L 0.44 15.44 C -0.15 16.03 -0.15 16.98 0.44 17.56 C 1.03 18.15 1.97 18.15 2.56 17.56 L 9 11.12 L 15.44 17.56 C 16.03 18.15 16.98 18.15 17.56 17.56 C 18.15 16.98 18.15 16.03 17.56 15.44 L 11.12 9 L 17.56 2.56 Z"],"info":[2,2,"M 10 20 C 15.8 20 20 15.8 20 10 C 20 4.2 15.8 0 10 0 C 4.2 0 0 4.2 0 10 C 0 15.8 4.2 20 10 20 Z M 7.75 13.56 C 7.23 13.56 6.81 13.98 6.81 14.5 C 6.81 15.02 7.23 15.44 7.75 15.44 L 12.25 15.44 C 12.77 15.44 13.19 15.02 13.19 14.5 C 13.19 13.98 12.77 13.56 12.25 13.56 L 10.94 13.56 L 10.94 9.25 C 10.94 8.73 10.52 8.31 10 8.31 L 8.5 8.31 C 7.98 8.31 7.56 8.73 7.56 9.25 C 7.56 9.77 7.98 10.19 8.5 10.19 L 9.06 10.19 L 9.06 13.56 L 7.75 13.56 Z M 11.5 5.5 C 11.5 6.33 10.83 7 10 7 C 9.17 7 8.5 6.33 8.5 5.5 C 8.5 4.67 9.17 4 10 4 C 10.83 4 11.5 4.67 11.5 5.5 Z"],"alert-warning":[2,3,"M 8.08 1.11 C 8.94 -0.37 11.06 -0.37 11.92 1.11 L 19.69 14.62 C 20.56 16.12 19.49 18 17.78 18 L 2.22 18 C 0.51 18 -0.56 16.12 0.31 14.62 L 8.08 1.11 Z M 10 4.7 C 10.61 4.7 11.11 5.21 11.11 5.83 L 11.11 9.95 C 11.11 10.57 10.61 11.07 10 11.07 C 9.39 11.07 8.89 10.57 8.89 9.95 L 8.89 5.83 C 8.89 5.21 9.39 4.7 10 4.7 Z M 11.48 14.07 C 11.48 14.89 10.82 15.57 10 15.57 C 9.18 15.57 8.52 14.89 8.52 14.07 C 8.52 13.24 9.18 12.57 10 12.57 C 10.82 12.57 11.48 13.24 11.48 14.07 Z"],"alert-info":[2,2,"M 10 20 C 15.8 20 20 15.8 20 10 C 20 4.2 15.8 0 10 0 C 4.2 0 0 4.2 0 10 C 0 15.8 4.2 20 10 20 Z M 10 4.19 C 10.62 4.19 11.12 4.69 11.12 5.31 L 11.12 10.19 C 11.12 10.81 10.62 11.31 10 11.31 C 9.38 11.31 8.88 10.81 8.88 10.19 L 8.88 5.31 C 8.88 4.69 9.38 4.19 10 4.19 Z M 11.5 14.31 C 11.5 15.14 10.83 15.81 10 15.81 C 9.17 15.81 8.5 15.14 8.5 14.31 C 8.5 13.48 9.17 12.81 10 12.81 C 10.83 12.81 11.5 13.48 11.5 14.31 Z"],"chevron-down":[2,6.544921875,"M 0.4184022908731168 0.41003572940826416 C -0.13946743029103897 0.9567500352859497 -0.13946743029103897 1.8431785106658936 0.4184022908731168 2.390035629272461 L 8.484844710269925 10.295036315917969 C 9.3215763678219 11.115036308765411 10.678422841507105 11.115036308765411 11.515300286626752 10.295036315917969 L 19.581597344201807 2.390035629272461 C 20.139467065365963 1.8431785106658936 20.139467065365963 0.9567500352859497 19.581597344201807 0.41003572940826416 C 19.02372762303765 -0.1366785764694214 18.119212653227173 -0.1366785764694214 17.561342932063017 0.41003572940826416 L 10 7.820178508758545 L 2.4388030379671943 0.41003572940826416 C 1.8809333168030387 -0.1366785764694214 0.9764177387841009 -0.1366785764694214 0.4184022908731168 0.41003572940826416 Z"],"check":[1.5153876543045044,3.0131709575653076,"M 20.414609882898176 0.3618353509235738 C 21.08960989568465 0.9168353433458875 21.17961079741969 1.9368353270029246 20.639610751427725 2.6118352912063707 L 9.314609235530964 16.786834271257845 C 8.18960918441785 18.196834230258787 6.149609070275064 18.361834604965054 4.814609031078509 17.176834604229608 L 0.5396089798998288 13.351834419646565 C -0.12039104651025256 12.76683445663071 -0.18039108142279497 11.761834815898302 0.3896089373219585 11.086834851694856 C 0.959608956066712 10.42683487278818 1.9496090403853197 10.35183575096701 2.609609066795401 10.936835713982866 L 6.884609296788023 14.76183518331019 L 18.194610468680505 0.5868354880029971 C 18.749610501048867 -0.10316450620070228 19.739609512483817 -0.1931646414987399 20.3996095388939 0.3618353509235738 L 20.414609882898176 0.3618353509235738 Z"],"image":[2,3,"M 17.75 18 C 18.99 18 20 16.99 20 15.75 L 20 2.25 C 20 1.01 18.99 0 17.75 0 L 2.25 0 C 1.01 0 0 1.01 0 2.25 L 0 15.75 C 0 16.99 1.01 18 2.25 18 L 17.75 18 Z M 16.32 16.13 L 7.07 5.87 C 6.77 5.58 6.3 5.58 6.01 5.87 L 1.88 10 L 1.88 15.75 C 1.88 15.96 2.04 16.13 2.25 16.13 L 16.32 16.13 Z M 16.25 6 C 16.25 4.55 15.07 3.38 13.62 3.38 C 12.18 3.38 11 4.55 11 6 C 11 7.45 12.18 8.63 13.62 8.63 C 15.07 8.63 16.25 7.45 16.25 6 Z"]};
+  // Chevrons y casa del Link y del Breadcrumb (14/11/2026), de la misma biblioteca: chevron-left, chevron-right y home
+  ICONOS_ALERT['chevron-left'] = [6.582, 2, 'M 10.714275360107422 0.41841864585876465 C 10.156418204307556 -0.13947290182113647 9.251875460147858 -0.13947290182113647 8.693975448608398 0.41841864585876465 L 0.6276321411132812 8.484771728515625 C -0.20921069383621216 9.321614563465118 -0.20921069383621216 10.678385436534882 0.6276321411132812 11.515228271484375 L 8.693975448608398 19.581571578979492 C 9.251875460147858 20.139428734779358 10.156418204307556 20.139428734779358 10.714275360107422 19.581571578979492 C 11.272132515907288 19.023714423179626 11.272132515907288 18.119142174720764 10.714275360107422 17.5612850189209 L 3.153003692626953 10 L 10.714275360107422 2.4387285709381104 C 11.272132515907288 1.8808285593986511 11.272132515907288 0.9763100743293762 10.714275360107422 0.41841864585876465 Z'];
+  ICONOS_ALERT['chevron-right'] = [6.545, 2, 'M 0.41003572940826416 0.4184022908731168 C 0.9567500352859497 -0.13946743029103897 1.8431785106658936 -0.13946743029103897 2.390035629272461 0.4184022908731168 L 10.295036315917969 8.484844710269925 C 11.115036308765411 9.3215763678219 11.115036308765411 10.678422841507105 10.295036315917969 11.515300286626752 L 2.390035629272461 19.581597344201807 C 1.8431785106658936 20.139467065365963 0.9567500352859497 20.139467065365963 0.41003572940826416 19.581597344201807 C -0.1366785764694214 19.02372762303765 -0.1366785764694214 18.119212653227173 0.41003572940826416 17.561342932063017 L 7.820178508758545 10 L 0.41003572940826416 2.4388030379671943 C -0.1366785764694214 1.8809333168030387 -0.1366785764694214 0.9764177387841009 0.41003572940826416 0.4184022908731168 Z'];
+  ICONOS_ALERT['home'] = [2, 3, 'M 8.939335823059082 0.439336895942688 C 9.52513188123703 -0.146445631980896 10.474872887134552 -0.146445631980896 11.0606689453125 0.439336895942688 L 13.50002384185791 2.378666400909424 L 13.50002384185791 1.4999802112579346 C 13.50002384185791 1.0857695043087006 13.835815012454987 0.7499788999557495 14.250025749206543 0.7499788999557495 L 16.249998092651367 0.7499788999557495 C 16.664148837327957 0.7499788999557495 17 1.0857695043087006 17 1.4999802112579346 L 17 5.999976634979248 L 19.56065559387207 9.439329147338867 C 20.146406650543213 10.02512514591217 20.146406650543213 10.974866271018982 19.56065559387207 11.560662269592285 C 18.974904537200928 12.146443247795105 18.02510118484497 12.146443247795105 17.439350128173828 11.560662269592285 L 17 11.121312141418457 L 17 16.500003814697266 C 17 17.328455209732056 16.328449547290802 18.00000762939453 15.499998092651367 18.00000762939453 L 11.500004768371582 18.000032424926758 L 11.500004768371582 13.50002384185791 C 11.500004768371582 12.671602427959442 10.828423380851746 12.000021934509277 10.000001907348633 12.000021934509277 C 9.17158043384552 12.000021934509277 8.5 12.671602427959442 8.5 13.50002384185791 L 8.5 18.000032424926758 L 4.5000081062316895 18.00000762939453 C 3.6715866327285767 18.00000762939453 3.0000052452087402 17.328455209732056 3.0000052452087402 16.500003814697266 L 3.0000052452087402 11.121312141418457 L 2.5606696605682373 11.560662269592285 C 1.9748736023902893 12.146443247795105 1.0251274406909943 12.146443247795105 0.43934038281440735 11.560662269592285 C -0.14644679427146912 10.974866271018982 -0.14644679427146912 10.02512514591217 0.43934038281440735 9.439329147338867 L 8.939335823059082 0.439336895942688 Z'];
+  // La lupa del SearchField (15/11/2026), de la misma biblioteca: loupe-search
+  ICONOS_ALERT['loupe-search'] = [2.03, 2.03, 'M 9.75 2.25 C 5.607870101928711 2.25 2.25 5.607870101928711 2.25 9.75 C 2.25 13.892129898071289 5.607870101928711 17.25 9.75 17.25 C 13.892129898071289 17.25 17.25 13.892129898071289 17.25 9.75 C 17.25 5.607870101928711 13.892129898071289 2.25 9.75 2.25 Z M 0 9.75 C 0 4.365224838256836 4.365224838256836 0 9.75 0 C 15.134850025177002 0 19.5 4.365224838256836 19.5 9.75 C 19.5 11.901149988174438 18.80340015888214 13.88959538936615 17.623350143432617 15.502050399780273 L 19.5 17.378700256347656 C 20.085900008678436 17.964450240135193 20.085900008678436 18.914250016212463 19.5 19.5 C 18.914250016212463 20.085749983787537 17.964600265026093 20.085749983787537 17.378700256347656 19.5 L 15.502050399780273 17.623350143432617 C 13.889610409736633 18.80340015888214 11.901149988174438 19.5 9.75 19.5 C 4.365224838256836 19.5 0 15.134850025177002 0 9.75 Z'];
+  // El calendario del DatePicker (15/11/2026), de la misma biblioteca: calendar
+  ICONOS_ALERT['calendar'] = [2.25, 2.25, 'M 6 1.5 C 6 0.6715725064277649 5.328419983386993 0 4.5 0 C 3.6715800166130066 0 3 0.6715725064277649 3 1.5 L 3 3 L 2.25 3 C 1.007354974746704 3 0 4.007354974746704 0 5.25 L 0 17.25 C 0 18.492599964141846 1.007354974746704 19.5 2.25 19.5 L 17.25 19.5 C 18.492599964141846 19.5 19.5 18.492599964141846 19.5 17.25 L 19.5 5.25 C 19.5 4.007354974746704 18.492599964141846 3 17.25 3 L 16.5 3 L 16.5 1.5 C 16.5 0.6715725064277649 15.82845002412796 0 15 0 C 14.171564996242523 0 13.5 0.6715725064277649 13.5 1.5 L 13.5 3 L 6 3 L 6 1.5 Z M 4.5 10.125 C 5.328419983386993 10.125 6 9.453419983386993 6 8.625 C 6 7.796580016613007 5.328419983386993 7.125 4.5 7.125 C 3.6715800166130066 7.125 3 7.796580016613007 3 8.625 C 3 9.453419983386993 3.6715800166130066 10.125 4.5 10.125 Z M 9.75 10.125 C 10.578419983386993 10.125 11.25 9.453419983386993 11.25 8.625 C 11.25 7.796580016613007 10.578419983386993 7.125 9.75 7.125 C 8.921580016613007 7.125 8.25 7.796580016613007 8.25 8.625 C 8.25 9.453419983386993 8.921580016613007 10.125 9.75 10.125 Z M 6 14.625 C 6 15.45345002412796 5.328419983386993 16.125 4.5 16.125 C 3.6715800166130066 16.125 3 15.45345002412796 3 14.625 C 3 13.796564996242523 3.6715800166130066 13.125 4.5 13.125 C 5.328419983386993 13.125 6 13.796564996242523 6 14.625 Z M 9.75 16.125 C 10.578419983386993 16.125 11.25 15.45345002412796 11.25 14.625 C 11.25 13.796564996242523 10.578419983386993 13.125 9.75 13.125 C 8.921580016613007 13.125 8.25 13.796564996242523 8.25 14.625 C 8.25 15.45345002412796 8.921580016613007 16.125 9.75 16.125 Z M 16.5 8.625 C 16.5 9.453419983386993 15.82845002412796 10.125 15 10.125 C 14.171564996242523 10.125 13.5 9.453419983386993 13.5 8.625 C 13.5 7.796580016613007 14.171564996242523 7.125 15 7.125 C 15.82845002412796 7.125 16.5 7.796580016613007 16.5 8.625 Z'];
+  // El carrito y la campana del CounterBadge (15/11/2026), de la misma biblioteca: cart (4851:381) y notifications (4851:114)
+  if (!ICONOS_ALERT.cart) ICONOS_ALERT.cart = [1.5, 1.5, 'M 5.236779457705878 16.52837246896908 C 4.008087240404625 16.52837246896908 3.0041563885213334 17.533737228261685 3.0041563885213334 18.764185280462844 C 3.0041563885213334 19.994633332664 4.008087240404625 21 5.236779457705878 21 C 6.465471675007131 21 7.469403479550649 19.994633332664 7.469403479550649 18.764185280462844 C 7.469403479550649 17.533737228261685 6.465471675007131 16.52837246896908 5.236779457705878 16.52837246896908 Z M 18.752392538111852 16.52837246896908 C 17.523700439893126 16.52837246896908 16.519770421587534 17.533737228261685 16.519770421587534 18.764185280462844 C 16.519770421587534 19.994633332664 17.523700439893126 21 18.752392538111852 21 C 19.98108463633058 21 20.985016559956623 19.994633332664 20.985016559956623 18.764185280462844 C 20.985016559956623 17.533737228261685 19.98108463633058 16.52837246896908 18.752392538111852 16.52837246896908 Z M 3.7533588758173826 13.542286466548047 C 3.348789561257323 13.542286466548047 3.0041563885213334 13.872406653860667 3.0041563885213334 14.29255965747532 C 3.0041563885213334 14.712712661089972 3.3338055258013055 15.042832848402591 3.7533588758173826 15.042832848402591 L 20.25079751270395 15.042832848402591 C 20.65536682726401 15.042832848402591 20.999998094679547 14.712712661089972 20.999998094679547 14.29255965747532 C 20.999998094679547 13.872406653860667 20.670350862720028 13.542286466548047 20.25079751270395 13.542286466548047 L 3.7533588758173826 13.542286466548047 Z M 19.426674014550116 3.5036298935520764 L 1.2959747984624608 0.022362467944729025 C 0.7115968798063976 -0.09768123992044844 0.14220294078641693 0.27745526796697706 0.022330545498405973 0.862668335424761 C -0.09754184978960498 1.4478814028825449 0.27705949433430277 2.018089207164471 0.8614374129903659 2.1381329150296486 L 2.9741883176092982 2.573291308526165 C 2.9741883176092982 2.573291308526165 2.9741883176092982 2.6183075098482584 2.9741883176092982 2.6483184368145527 L 2.9741883176092982 10.166056153353628 C 2.9741883176092982 11.201433123442504 3.8132947794763963 12.056744937938163 4.862178214057853 12.056744937938163 L 19.112010341716502 12.056744937938163 C 20.14590974084194 12.056744937938163 21 11.216438572950723 21 10.166056153353628 L 21 5.364307540614748 C 21 4.448974226217988 20.340702380393964 3.6686899872083862 19.441659359913945 3.5036298935520764 L 19.426674014550116 3.5036298935520764 Z'];
+  if (!ICONOS_ALERT.notifications) ICONOS_ALERT.notifications = [2, 4, 'M 4.160741806030273 2.171363592147827 C 5.444183349609375 0.7810641527175903 7.184908628463745 0 8.99997329711914 0 C 10.815037965774536 0 12.555775046348572 0.7810624837875366 13.83923053741455 2.171363592147827 C 15.1226304769516 3.5616616010665894 15.843738555908203 5.447314620018005 15.843738555908203 7.413497447967529 L 15.843738555908203 10.69805908203125 C 15.843738555908203 11.161886751651764 16.01376822590828 11.606724113225937 16.31658363342285 11.934736251831055 C 16.66010671854019 12.30686029791832 16.930108845233917 12.446952819824219 17.307693481445312 12.446952819824219 C 17.689985811710358 12.446952819824219 18 12.782628327608109 18 13.1968994140625 C 18 13.611020535230637 17.689985811710358 13.946847915649414 17.307693481445312 13.946847915649414 L 0.6923077702522278 13.946847915649414 C 0.30995726585388184 13.946847915649414 0 13.611020535230637 0 13.1968994140625 C 0 12.782628327608109 0.30995726585388184 12.446952819824219 0.6923077702522278 12.446952819824219 C 1.069892406463623 12.446952819824219 1.3398369550704956 12.30686029791832 1.6834015846252441 11.934736251831055 C 1.9861754477024078 11.606724113225937 2.156261444091797 11.161886751651764 2.156261444091797 10.69805908203125 L 2.156261444091797 7.413497447967529 C 2.156261444091797 5.447314620018005 2.877300262451172 3.5616616010665894 4.160741806030273 2.171363592147827 Z M 6.382101058959961 16.62681770324707 C 6.382101058959961 16.0055610537529 6.847041189670563 15.501897811889648 7.420562744140625 15.501897811889648 L 10.580728530883789 15.501821517944336 C 11.154250085353851 15.501821517944336 11.619189262390137 16.005484759807587 11.619189262390137 16.626741409301758 C 11.619189262390137 17.24799805879593 11.154250085353851 17.751663208007812 10.580728530883789 17.751663208007812 L 7.420562744140625 17.751739501953125 C 6.847041189670563 17.751739501953125 6.382101058959961 17.24807435274124 6.382101058959961 16.62681770324707 Z'];
+  // Los iconos de los destinos del BottomNav (16/11/2026), de la misma biblioteca: mosaic-view (4851:511), credit-coppel-logo (4851:524),
+  // user-profile (4851:117) y hamburguer-menu (4851:25). home ya estaba
+  if (!ICONOS_ALERT['mosaic-view']) ICONOS_ALERT['mosaic-view'] = [0, 0, 'M2 4.30767C2 3.03316 3.03318 1.99997 4.30769 1.99997H8.92308C10.1976 1.99997 11.2308 3.03316 11.2308 4.30767V8.92305C11.2308 10.1976 10.1976 11.2307 8.92308 11.2307H4.30769C3.03318 11.2307 2 10.1976 2 8.92305V4.30767ZM12.7692 4.30767C12.7692 3.03316 13.8024 1.99997 15.0769 1.99997H19.6923C20.9668 1.99997 22 3.03316 22 4.30767V8.92305C22 10.1976 20.9668 11.2307 19.6923 11.2307H15.0769C13.8024 11.2307 12.7692 10.1976 12.7692 8.92305V4.30767ZM4.30769 12.7692C3.03318 12.7692 2 13.8024 2 15.0769V19.6923C2 20.9667 3.03318 22 4.30769 22H8.92308C10.1976 22 11.2308 20.9667 11.2308 19.6923V15.0769C11.2308 13.8024 10.1976 12.7692 8.92308 12.7692H4.30769ZM12.7692 15.0769C12.7692 13.8024 13.8024 12.7692 15.0769 12.7692H19.6923C20.9668 12.7692 22 13.8024 22 15.0769V19.6923C22 20.9667 20.9668 22 19.6923 22H15.0769C13.8024 22 12.7692 20.9667 12.7692 19.6923V15.0769Z'];
+  if (!ICONOS_ALERT['credit-coppel-logo']) ICONOS_ALERT['credit-coppel-logo'] = [0, 0, 'M4.125 3.75C2.67525 3.75 1.5 4.92525 1.5 6.375V17.6251C1.5 19.0748 2.67525 20.2501 4.125 20.2501H19.875C21.3247 20.2501 22.5 19.0748 22.5 17.6251V6.375C22.5 4.92525 21.3247 3.75 19.875 3.75H4.125ZM20.218 11.6766C20.3955 12.7793 19.651 13.8179 18.555 13.9965C17.459 14.1751 16.4267 13.426 16.2492 12.3233C16.0717 11.2207 16.8162 10.1821 17.9122 10.0035C19.0082 9.82491 20.0405 10.574 20.218 11.6766ZM13.5258 14.0227C14.636 14.0227 15.5361 13.1172 15.5361 12.0002C15.5361 10.8832 14.636 9.97771 13.5258 9.97771C12.4155 9.97771 11.5155 10.8832 11.5155 12.0002C11.5155 13.1172 12.4155 14.0227 13.5258 14.0227ZM10.8475 12.0001C10.835 14.0608 9.15429 15.7313 7.09355 15.7313C5.03282 15.7313 3.37238 14.0608 3.38487 12.0001C3.39736 9.93942 5.07804 8.2689 7.13878 8.2689C9.19951 8.2689 10.8599 9.93942 10.8475 12.0001Z'];
+  if (!ICONOS_ALERT['user-profile']) ICONOS_ALERT['user-profile'] = [0, 0, 'M12 14C6.195 14 2 17.035 2 22H22C22 17.035 17.805 14 12 14Z M12 12.5C14.8995 12.5 17.25 10.1495 17.25 7.25C17.25 4.35051 14.8995 2 12 2C9.1005 2 6.75 4.35051 6.75 7.25C6.75 10.1495 9.1005 12.5 12 12.5Z'];
+  if (!ICONOS_ALERT['hamburguer-menu']) ICONOS_ALERT['hamburguer-menu'] = [0, 0, 'M2 6.25C2 5.42158 2.67157 4.75 3.5 4.75L20.5 4.75C21.3284 4.75 22 5.42158 22 6.25C22 7.07842 21.3284 7.75 20.5 7.75H3.5C2.67157 7.75 2 7.07842 2 6.25ZM2 13C2 12.1716 2.67157 11.5 3.5 11.5H20.5C21.3284 11.5 22 12.1716 22 13C22 13.8284 21.3284 14.5 20.5 14.5H3.5C2.67157 14.5 2 13.8284 2 13ZM3.5 18.25C2.67157 18.25 2 18.9216 2 19.75C2 20.5785 2.67157 21.25 3.5 21.25H20.5C21.3284 21.25 22 20.5785 22 19.75C22 18.9216 21.3284 18.25 20.5 18.25H3.5Z'];
+  function icono(tipo, tam) {
+    var s = document.createElementNS(SVG, 'svg');
+    s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('width', tam); s.setAttribute('height', tam); s.setAttribute('fill', 'currentColor');
+    s.setAttribute('aria-hidden', 'true');
+    var p = document.createElementNS(SVG, 'path');
+    // Trazados de add, arrow-right y loader, de la biblioteca [DSDD] Icons, Spots & Assets
+    p.setAttribute('d', tipo === 'mas' ? 'M12 6C12.5128 6 12.9355 6.38604 12.9933 6.88338L13 7L12.999 10.999L17 11C17.5523 11 18 11.4477 18 12C18 12.5128 17.614 12.9355 17.1166 12.9933L17 13L12.999 12.999L13 17C13 17.5523 12.5523 18 12 18C11.4872 18 11.0645 17.614 11.0067 17.1166L11 17L10.999 12.999L7 13C6.44772 13 6 12.5523 6 12C6 11.4872 6.38604 11.0645 6.88338 11.0067L7 11L10.999 10.999L11 7C11 6.44772 11.4477 6 12 6Z' : tipo === 'flecha' ? 'M17.4797 13.286L11.0649 19.7008C10.5497 20.216 10.5534 21.0523 11.0731 21.5629C11.5863 22.0671 12.41 22.0635 12.9188 21.5547L21.6179 12.8556C22.1051 12.3684 22.1051 11.5786 21.6179 11.0914L12.9188 2.39226C12.41 1.88352 11.5863 1.87987 11.0731 2.38409C10.5534 2.89466 10.5497 3.73101 11.0649 4.24616L17.4797 10.661L3.3125 10.6876C2.58763 10.6876 2 11.2752 2 12.0001C2 12.725 2.58763 13.3126 3.3125 13.3126L17.4797 13.286Z' : 'M14.204 3.24435C14.6214 2.52877 15.5402 2.28689 16.2557 2.70431C19.6982 4.71249 21.2963 7.78183 21.5096 10.8361C21.7183 13.825 20.6003 16.7969 18.6591 18.7121C16.8193 20.5271 14.4287 21.4352 12.0399 21.4992C12.0055 21.5002 11.9713 21.4987 11.9374 21.4973C9.50044 21.5336 7.05044 20.561 5.203 18.594C3.3801 16.657 2.30147 13.5844 2.58093 10.5637C2.86904 7.45143 4.60386 4.37662 8.37097 2.63791C9.12312 2.29077 10.015 2.61919 10.3622 3.37131C10.7091 4.12336 10.3807 5.01533 9.62878 5.36252C6.89627 6.62371 5.76422 8.72354 5.56824 10.8401C5.36408 13.0471 6.18308 15.2582 7.38855 16.5383L7.3905 16.5403C8.67416 17.9068 10.3401 18.5411 11.9598 18.4983C11.9725 18.4979 11.9853 18.4993 11.9979 18.4992C13.6709 18.4455 15.304 17.8082 16.5526 16.5764C17.8382 15.3079 18.6674 13.2069 18.5165 11.0451C18.37 8.94861 17.3012 6.78791 14.744 5.29611C14.0285 4.87874 13.7868 3.95989 14.204 3.24435Z');
+    s.appendChild(p);
+    if (ICONOS_ALERT[tipo]) { p.setAttribute('d', ICONOS_ALERT[tipo][2]); p.setAttribute('fill-rule', 'evenodd'); p.setAttribute('transform', 'translate(' + ICONOS_ALERT[tipo][0] + ' ' + ICONOS_ALERT[tipo][1] + ')'); }
+    if (tipo === 'giro') s.setAttribute('class', 'vp-giro');
+    return s;
+  }
+  // Un botón pintado con los tokens: f = { variant, size, estado, loading, startIcon, endIcon, texto }
+  // Una parte que es otro componente (regla 31 de /dsdd; CDS-T41, 17/11/2026): se pinta con los tokens de ese componente y responde
+  // como la parte que es. Como sinPartes de la BottomSheet: fuera las claves de dentro, y la de la parte en la raíz.
+  var PINTORES = {};
+  function compuesta(el, clave) { if (!el) return null; el.removeAttribute('data-parte'); [].forEach.call(el.querySelectorAll('[data-parte]'), function (n) { n.removeAttribute('data-parte'); }); el.setAttribute('data-parte', clave); el.style.flex = 'none'; return el; }
+  function parte(el, clave) { var s = document.createElement('span'); s.className = 'vp-parte'; s.setAttribute('data-parte', clave); s.appendChild(el); return s; }
+  function pintarBoton(id, f) {
+    var comp = (D.componentes || {})[id]; if (!comp) return null;
+    var g = comp.grupos[f.variant] || '', tk = function (n) { return T[n]; };
+    // Nombres de la nomenclatura R6 (03/11/2026): <grupo>.<propiedad>.<estado>, con default para el reposo.
+    var bg = color(tk(g + '.bg.default')), tx = color(tk(g + '.text.default')), bd = color(tk(g + '.border.default'));
+    var est = { hover: 'hover', press: 'active', disabled: 'disabled' }[f.estado];
+    if (est) { bg = color(tk(g + '.bg.' + est)) || bg; tx = color(tk(g + '.text.' + est)) || tx; bd = color(tk(g + '.border.' + est)) || bd; }
+    var pre = id + '.size.' + f.size + '.';
+    var alto = num(tk(pre + 'height')), pad = num(tk(pre + 'padding-horizontal')), sep = num(tk(pre + 'gap')), ico = num(tk(pre + 'icon-size')), letra = num(tk(pre + 'font-size'));
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'vp-boton'; b.tabIndex = -1;
+    b.style.background = bg || 'transparent';
+    b.style.color = tx || '';
+    var grosor = num(tk(id + '.border-width'));
+    b.style.borderWidth = bd && grosor !== null ? grosor + 'px' : '0';
+    b.style.borderColor = bd || 'transparent';
+    if (num(tk(id + '.radius')) !== null) b.style.borderRadius = tk(id + '.radius') + 'px';
+    if (alto !== null) { b.style.height = alto + 'px'; b.style.minWidth = alto + 'px'; }
+    if (pad !== null) b.style.padding = '0 ' + pad + 'px';
+    if (sep !== null) b.style.gap = sep + 'px';
+    if (letra !== null) b.style.fontSize = letra + 'px';
+    if (typeof tk(id + '.font-family') === 'string') b.style.fontFamily = tk(id + '.font-family');
+    if (num(tk(id + '.font-weight')) !== null) b.style.fontWeight = tk(id + '.font-weight');
+    if (num(tk(id + '.line-height')) !== null) b.style.lineHeight = tk(id + '.line-height');
+    if (f.estado === 'focus') {
+      var anillo = color(tk(g + '.focus-ring')), ancho = num(tk(id + '.focus-ring.width')), sepa = num(tk(id + '.focus-ring.offset'));
+      if (anillo && ancho !== null) { b.style.outline = ancho + 'px solid ' + anillo; b.style.outlineOffset = (sepa || 0) + 'px'; }
+    }
+    if (f.estado === 'disabled' || f.loading) b.setAttribute('aria-disabled', 'true');
+    var tam = ico !== null ? ico : 16;
+    if (f.loading) b.appendChild(parte(icono('giro', tam), 'loading-indicator')); else if (f.startIcon) b.appendChild(parte(icono('mas', tam), 'leading-icon'));
+    var et = document.createElement('span'); et.className = 'vp-parte'; et.setAttribute('data-parte', 'label'); et.textContent = f.texto || (f.loading ? 'Cargando…' : 'Botón'); b.appendChild(et);
+    if (f.endIcon && !f.loading) b.appendChild(parte(icono('flecha', tam), 'trailing-icon'));
+    b.setAttribute('data-parte', 'container');
+    return b;
+  }
+  // Una alerta pintada con los tokens: f = { variant, texto, icon, title, close, link }
+  function pintarTexto(id, f) {
+    var comp = (D.componentes || {})[id]; if (!comp) return null;
+    var g = comp.grupos[f.variant] || '', tk = function (n) { return T[n]; };
+    var r = document.createElement('p'); r.className = 'vp-texto'; r.setAttribute('data-parte', 'text'); r.style.margin = '0';
+    if (typeof tk(g + '.font-family') === 'string') r.style.fontFamily = tk(g + '.font-family');
+    if (typeof tk(g + '.font-size') === 'number') r.style.fontSize = tk(g + '.font-size') + 'px';
+    if (typeof tk(g + '.font-weight') === 'number') r.style.fontWeight = tk(g + '.font-weight');
+    if (typeof tk(g + '.line-height') === 'number') r.style.lineHeight = tk(g + '.line-height');
+    r.style.color = color(tk(comp.color)) || '';
+    r.appendChild(document.createTextNode(f.texto || comp.etiqueta));
+    if (f.link) {
+      r.appendChild(document.createTextNode(' '));
+      var l = document.createElement('span'); l.className = 'vp-parte'; l.setAttribute('data-parte', 'link'); l.textContent = 'con un enlace';
+      l.style.textDecoration = 'underline'; l.style.color = color(tk('text.link.default')) || ''; r.appendChild(l);
+    }
+    return r;
+  }
+  // Un divisor pintado con sus tokens (14/11/2026): f = { variant, vertical, insetStart, insetBoth, texto }. El contenedor ocupa el
+  // largo; la línea, lo que le deja el margen de config.inset (divider.inset al inicio, o a los dos lados). Lleva su rol, como el real.
+  function pintarCuentaEnLinea(n, max, parte, conNumero) {
+    var tk = function (k) { return T[k]; }, g = 'counter-badge.inline', gn = 'counter-badge.number';
+    var e = document.createElement('span'); e.className = 'vp-parte vp-cuenta-linea'; e.setAttribute('data-parte', parte); e.setAttribute('data-variante', 'inline'); e.setAttribute('aria-hidden', 'true');
+    e.style.background = color(tk(g + '.bg.default')) || '';
+    var rr = num(tk('counter-badge.radius')); if (rr !== null) e.style.borderRadius = Math.min(rr, 999) + 'px';
+    var alto = num(tk(gn + '.height')), minimo = num(tk(gn + '.min-width')), pad = num(tk(gn + '.padding-horizontal'));
+    if (alto !== null) e.style.height = alto + 'px'; if (minimo !== null) e.style.minWidth = minimo + 'px'; if (pad !== null) e.style.padding = '0 ' + pad + 'px';
+    var t = conNumero ? document.createElement('span') : e; if (conNumero) { t.className = 'vp-parte'; t.setAttribute('data-parte', 'number'); e.appendChild(t); }
+    t.textContent = n > max ? max + '+' : String(n); t.style.color = color(tk(g + '.text.default')) || '';
+    if (typeof tk('counter-badge.font-family') === 'string') t.style.fontFamily = tk('counter-badge.font-family');
+    if (num(tk('counter-badge.font-weight')) !== null) t.style.fontWeight = tk('counter-badge.font-weight');
+    if (num(tk('counter-badge.font-size')) !== null) t.style.fontSize = tk('counter-badge.font-size') + 'px';
+    if (num(tk('counter-badge.line-height')) !== null) t.style.lineHeight = tk('counter-badge.line-height');
+    return e;
+  }
+  // El Tabs (20/11/2026): f = { variant (three-tabs o five-tabs, de GRUPOS_VISTA), elegido (índice de la pestaña elegida), estado (el de
+  // la primera pestaña sin elegir: hover, press o focus), count (el contador en línea en su pestaña), fullWidth, texto (el nombre de la
+  // lista, de los ejemplos) }. Una fila de pestañas sobre su línea divisoria (tabs.border), cada una un Tab (pintarPestana) con los tokens
+  // tab.<situación>.*. Rol tablist con su nombre. Si no caben, la fila se desplaza en horizontal: el texto nunca se recorta. Las etiquetas
+  // son las de los casos de uso de la guía (ficha de producto y pedidos por estado).
+  // Un <th scope="col">; si ordena, toda la celda responde, lleva aria-sort en la ordenada y la flecha detrás del título.
+  function pintarPieza(id, f) { var fn = PINTORES[id]; return fn ? fn.pintar(id, f) : ((D.componentes || {})[id] || {}).tipografico ? pintarTexto(id, f) : pintarBoton(id, f); }
+  // Lo que responde al cursor y al pulsar (INTERACCIONES de Nucleo.gs, en D.componentes): cada parte toma el token .hover con el
+  // cursor encima y .active al pulsar, y al salir vuelve a lo que tenía. Los tokens se toman al pintar, con el tema elegido.
+  function interactuar(id, el, f) {
+    // La Card solo responde si se pulsa entera (config.pressable, 14/11/2026): sin ella, lo que responde son sus acciones
+    if (id === 'card' && !el.hasAttribute('data-pulsable')) return;
+    // El RadioGroup no responde él mismo: responde cada opción, como un Radio (13/11/2026)
+    if (id === 'radio-group') { [].forEach.call(el.querySelectorAll('[data-radio]'), function (o) { interactuar('radio', o, { variant: o.getAttribute('data-radio'), estado: o.getAttribute('data-radio-estado') }); }); return; }
+    // La SelectionCard tampoco: responde cada tarjeta, como una SelectionCardOption (15/11/2026)
+    if (id === 'selection-card') { [].forEach.call(el.querySelectorAll('[data-opcion-tarjeta]'), function (o) { interactuar('selection-card-option', o, { variant: o.getAttribute('data-opcion-tarjeta'), estado: o.getAttribute('data-opcion-tarjeta-estado') }); }); return; }
+    // El Accordion tampoco: responde cada cabecera, como la de un AccordionItem (14/11/2026)
+    if (id === 'accordion') { [].forEach.call(el.querySelectorAll('[data-seccion]'), function (o) { interactuar('accordion-item', o, { variant: o.getAttribute('data-seccion'), estado: o.getAttribute('data-seccion-estado') }); }); return; }
+    // El CheckboxGroup tampoco: responde cada casilla, la madre incluida, como un Checkbox (13/11/2026)
+    // El Breadcrumb tampoco: responde cada nivel, como un Link (14/11/2026)
+    if (id === 'breadcrumb') { [].forEach.call(el.querySelectorAll('[data-migas-enlace]'), function (o) { interactuar('link', o, { variant: 'default', estado: 'default' }); }); return; }
+    if (id === 'checkbox-group') { [].forEach.call(el.querySelectorAll('[data-casilla]'), function (o) { interactuar('checkbox', o, { variant: o.getAttribute('data-casilla'), estado: o.getAttribute('data-casilla-estado') }); }); return; }
+    // El BottomNav tampoco: responde cada destino, como un BottomNavItem (16/11/2026)
+    if (id === 'bottom-nav') { [].forEach.call(el.querySelectorAll('[data-destino]'), function (o) { interactuar('bottom-nav-item', o, { variant: o.getAttribute('data-destino'), estado: o.getAttribute('data-destino-estado') }); }); return; }
+    // El Pagination tampoco: responde cada número, como un PaginationItem, y cada flecha habilitada, como el IconButton tertiary-neutral que es (18/11/2026)
+    if (id === 'pagination') {
+      [].forEach.call(el.querySelectorAll('[data-pag-item]'), function (o) { interactuar('pagination-item', o, { variant: o.getAttribute('data-pag-item'), estado: o.getAttribute('data-pag-item-estado') }); });
+      [].forEach.call(el.querySelectorAll('[data-pag-flecha]'), function (o) { interactuar('icon-button', o, { variant: 'tertiary-neutral', estado: o.getAttribute('aria-disabled') === 'true' ? 'disabled' : 'default' }); });
+      return;
+    }
+    // La Table tampoco: responde cada cabecera que ordena, cada fila en reposo de una tabla sin bandas, y cada parte compuesta como el
+    // componente que es (19/11/2026): la casilla como Checkbox, el folio como Link, la acción como IconButton y el pie como Pagination
+    if (id === 'table') {
+      var vt = el.getAttribute('data-tabla'); if (vt === 'loading') return;
+      [].forEach.call(el.querySelectorAll('[data-tabla-cab]'), function (o) { interactuar('table-header-cell', o, { variant: o.getAttribute('data-tabla-cab'), estado: 'default' }); });
+      if (vt !== 'striped') [].forEach.call(el.querySelectorAll('[data-tabla-fila]'), function (o) { interactuar('table-row', o, { variant: o.getAttribute('data-tabla-fila'), estado: 'default' }); });
+      [].forEach.call(el.querySelectorAll('[data-tabla-casilla]'), function (o) { interactuar('checkbox', o, { variant: o.getAttribute('data-tabla-casilla'), estado: 'default' }); });
+      [].forEach.call(el.querySelectorAll('[data-tabla-enlace]'), function (o) { interactuar('link', o, { variant: 'default', estado: 'default' }); });
+      [].forEach.call(el.querySelectorAll('[data-tabla-accion]'), function (o) { interactuar('icon-button', o, { variant: 'tertiary-neutral', estado: 'default' }); });
+      [].forEach.call(el.querySelectorAll('[data-tabla-pag]'), function (o) { interactuar('pagination', o, {}); });
+      return;
+    }
+    // Gancho genérico T73: si el PINTORES registra interactuar, delegarle (23/11/2026)
+    var reg = PINTORES[id]; if (reg && reg.interactuar) { reg.interactuar(el, f); return; }
+    // El Tabs tampoco: responde cada pestaña, como un Tab (20/11/2026)
+    if (id === 'tabs') { [].forEach.call(el.querySelectorAll('[data-pestana]'), function (o) { interactuar('tab', o, { variant: o.getAttribute('data-pestana'), estado: o.getAttribute('data-pestana-estado') }); }); return; }
+    var comp = (D.componentes || {})[id] || {}, g = (comp.grupos || {})[f.variant] || '', tk = T;
+    (comp.interacciones || []).forEach(function (it) {
+      if ((it.salvo || []).some(function (k) { return k === f.estado || k === f.variant || (k === 'loading' && f.loading) || (k === 'selected' && f.selected); })) return;
+      // «si» (18/11/2026): la interacción solo vale en esa situación, como el IconButton activado
+      if (it.si === 'selected' && !f.selected) return;
+      var nodo = it.parte === 'container' ? el : el.querySelector('[data-parte="' + it.parte + '"]');
+      if (!nodo || !it.css) return;
+      // «cada» (15/11/2026): la parte se repite y cada una responde sola, como los días del DatePicker; las apagadas, no
+      if (it.cada) {
+        [].forEach.call(el.querySelectorAll('[data-parte="' + it.parte + '"]'), function (x) {
+          if (x.getAttribute('aria-disabled') === 'true') return;
+          var pr = Object.keys(it.css), an = {}; pr.forEach(function (p) { an[p] = x.style[p]; });
+          var po = function (e) { pr.forEach(function (p) { var w = e ? color(tk[it.css[p].replace('{g}', g) + '.' + e]) : an[p]; if (w !== null && w !== undefined) x.style[p] = w; }); };
+          x.style.cursor = 'pointer'; x.setAttribute('data-interactiva', it.parte);
+          x.addEventListener('pointerenter', function () { po('hover'); }); x.addEventListener('pointerdown', function () { po('active'); });
+          x.addEventListener('pointerup', function () { po('hover'); }); x.addEventListener('pointerleave', function () { po(null); }); x.addEventListener('pointercancel', function () { po(null); });
+        });
+        return;
+      }
+      // «en»: donde se escucha el cursor, si no es la propia parte (en el Checkbox, toda la fila)
+      var oido = !it.en || it.en === it.parte ? nodo : it.en === 'container' ? el : el.querySelector('[data-parte="' + it.en + '"]');
+      if (!oido) return;
+      // «todas» (14/11/2026): la parte se repite, como las celdas del PinField, y cambian todas a la vez
+      var nodos = it.todas ? [].slice.call(el.querySelectorAll('[data-parte="' + it.parte + '"]')) : [nodo];
+      var props = Object.keys(it.css), antes = nodos.map(function (x) { var a = {}; props.forEach(function (p) { a[p] = x.style[p]; }); return a; });
+      var poner = function (est) { nodos.forEach(function (x, j) { props.forEach(function (p) { var v = est ? color(tk[it.css[p].replace('{g}', g) + '.' + est]) : antes[j][p]; if (v !== null && v !== undefined) x.style[p] = v; }); }); };
+      oido.style.cursor = 'pointer'; oido.setAttribute('data-interactiva', it.en || it.parte);
+      oido.addEventListener('pointerenter', function () { poner('hover'); });
+      oido.addEventListener('pointerdown', function () { poner('active'); });
+      oido.addEventListener('pointerup', function () { poner('hover'); });
+      oido.addEventListener('pointerleave', function () { poner(null); });
+      oido.addEventListener('pointercancel', function () { poner(null); });
+    });
+  }
+  // El área interactiva (Anatomía › Propiedades): lee sus controles
+  function pintar(vp) {
+    var id = vp.getAttribute('data-vp'), lienzo = vp.querySelector('.vp-lienzo'), form = vp.parentNode.querySelector('[data-controles="' + id + '"]');
+    if (!lienzo || !form) return;
+    var previo = T, temas = D.temas || {}, tema = form.tema && temas[form.tema.value];
+    if (tema) { T = {}; Object.keys(previo).forEach(function (k) { T[k] = previo[k]; }); Object.keys(tema.tokens).forEach(function (k) { T[k] = tema.tokens[k]; }); }
+    lienzo.style.background = T['surface.background.default'] || '';
+    var fn = PINTORES[id];
+    var f = fn ? fn.leer(form) : { variant: form.variant.value, size: (form.size || {}).value || ((D.componentes || {})[id] || {}).talla || 'md', estado: (form.estado || {}).value || 'default', loading: !!(form.loading && form.loading.checked), startIcon: !!(form.startIcon && form.startIcon.checked), endIcon: !!(form.endIcon && form.endIcon.checked) };
+    var b = pintarPieza(id, f);
+    if (b) interactuar(id, b, { variant: f.variant || '', estado: f.estado || 'default', loading: !!f.loading, selected: !!f.selected });
+    T = previo;
+    lienzo.textContent = ''; if (b) lienzo.appendChild(b);
+  }
+  function pintarFijo(el) {
+    var id = el.getAttribute('data-vp-fijo'), items = [], marcas = null;
+    try { items = JSON.parse(el.getAttribute('data-items') || '[]'); marcas = JSON.parse(el.getAttribute('data-marcas') || 'null'); } catch (e) { items = []; }
+    el.textContent = '';
+    items.forEach(function (f) {
+      // CDS-T73: pasar todos los atributos del item sin enumerarlos; normalizar solo los derivados.
+      var fp = Object.assign({}, f);
+      fp.variant = String(f.variant || ''); fp.size = f.size ? String(f.size) : ((D.componentes || {})[id] || {}).talla || 'md';
+      fp.estado = f.estado ? String(f.estado) : 'default'; fp.texto = String(f.texto || '');
+      fp.align = f['align-start'] ? 'start' : f['align-end'] ? 'end' : 'center';
+      fp.noArrow = !!f['no-arrow']; fp.insetStart = !!f['inset-start']; fp.insetBoth = !!f['inset-both'];
+      var b = pintarPieza(id, fp);
+      if (!b) return;
+      if (el.classList.contains('vp-hero')) interactuar(id, b, { variant: String(f.variant || ''), estado: f.estado ? String(f.estado) : 'default', loading: !!f.loading, selected: !!f.selected });
+      if (marcas) marcas.forEach(function (k, i) {
+        if (!k) return;
+        var dest = k === 'container' && b.getAttribute('data-parte') !== 'scrim' ? b : k === b.getAttribute('data-parte') ? b : b.querySelector('[data-parte="' + k + '"]');
+        if (!dest) return;
+        var n = document.createElement('span'); n.className = 'vp-marca' + (k === 'container' ? ' vp-marca-cont' : ''); n.setAttribute('aria-hidden', 'true'); n.textContent = String(i + 1);
+        dest.appendChild(n);
+      });
+      el.appendChild(b);
+    });
+  }
+  [].forEach.call(document.querySelectorAll('[data-controles]'), function (form) {
+    var vp = form.parentNode.querySelector('[data-vp]');
+    form.addEventListener('change', function () { if (vp) pintar(vp); });
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+  });
+
+  // ---------------------------------------------------------- buscador: páginas, apartados, tecnologías y tokens
+  var indice = [];
+  secciones.forEach(function (s) {
+    var r = s.getAttribute('data-ruta'), t = s.getAttribute('data-titulo');
+    if (r === '/404') return;
+    // CDS-T71 (22/11/2026): los placeholders de ficha se indexan desde D.indiceComponentes más abajo; aquí los saltamos
+    if (s.classList.contains('fic-dif-carga')) return;
+    var intro = s.querySelector('.intro, .banner-frase');
+    indice.push({ t: t, d: '', r: r, b: intro ? intro.textContent : '' });
+    // Los apartados (F8): cada h2 con id de la página o de una pestaña de la ficha. Uno que solo es de una plataforma o una
+    // tecnología lleva a la ficha con ella elegida; el resultado lleva el foco al título
+    var primera = s.querySelector('[data-pestana]'), primeraClave = primera && primera.getAttribute('data-pestana');
+    [].forEach.call(s.querySelectorAll('.md h2[id], .panel-cuerpo h2[id]'), function (h) {
+      var panel = h.closest('[data-panel]'), clave = panel && panel.getAttribute('data-panel'), e = '';
+      var tec = h.closest('[data-solo-tec]'), pl = h.closest('[data-solo-plat]');
+      if (tec) e = tec.getAttribute('data-solo-tec').split(' ')[0];
+      else if (pl) { var b = s.querySelector('[data-elegir^="' + pl.getAttribute('data-solo-plat').split(' ')[0] + '/"]'); e = b ? b.getAttribute('data-elegir') : ''; }
+      indice.push({ t: h.textContent, d: t, r: r + (clave && clave !== primeraClave ? '/' + clave : ''), h: h.id, e: e, apartado: true });
+    });
+    // Cada tecnología de una ficha (F4): «Button · Jetpack Compose» lleva a la ficha con esa tecnología elegida
+    [].forEach.call(s.querySelectorAll('[data-elegir]'), function (b) { var l = b.textContent.split(' · '); indice.push({ t: t + ' · ' + (l[1] || l[0]), d: l[0], r: r, e: b.getAttribute('data-elegir') }); });
+    // Los tokens, desde la F3 en una sola página: el resultado lleva a ella con el filtro puesto.
+    // CDS-T70 (20/11/2026): indexar desde D.indiceTokens (nombres reales de la tabla, 2371 sin desgranar tipografía).
+    // D.tokens usa planos() y tiene sufijos (.font-family…) que no existen como filas; D.indiceTokens es modelo.tokens.
+    if (r === '/fundamentos/tokens/todos' && D.indiceTokens) { D.indiceTokens.forEach(function(k) { indice.push({ t: k, d: t, r: r, f: k }); }); }
+  });
+  // CDS-T71 (22/11/2026): indexar componentes desde D.indiceComponentes al arrancar (antes de que cargue ninguna ficha).
+  // Cada entrada: nombre del componente (con descripción) + sus tecnologías (igual que el loop de secciones haría si ya estuvieran cargadas).
+  if (D.indiceComponentes) D.indiceComponentes.forEach(function (comp) {
+    indice.push({ t: comp.t, d: '', r: comp.r, b: comp.b });
+    comp.tecs.forEach(function (tec) { var l = tec[1].split(' · '); indice.push({ t: comp.t + ' · ' + (l[1] || l[0]), d: l[0], r: comp.r, e: tec[0] }); });
+  });
+  var filtroPendiente = null; // filtro que conFiltro guarda antes de que la sección esté cargada
+  // CDS-T70 (20/11/2026): el índice de tokens se construye desde D.indiceTokens al iniciar; esta función es no-op (evita duplicados).
+  function indexarTokensSec(sec) { /* índice ya construido desde D.indiceTokens en iniciar() */ }
+  var entrada = document.querySelector('.busca input'), lista = document.querySelector('.busca ul'), sel = -1;
+  // Filtro de «Todos los tokens» (F3): esconde las filas que no casan, y el apartado de un componente que se queda sin ninguna
+  var filtroTok = document.getElementById('filtro-tokens');
+  function filtrarTokens() {
+    var q = normal(filtroTok.value.trim()), vista = filtroTok.closest('section'), total = 0, vistas = 0;
+    [].forEach.call(vista.querySelectorAll('.md tbody tr'), function (tr) {
+      var c = tr.querySelector('td:first-child code'), si = !q || normal(c ? c.textContent : '').indexOf(q) >= 0;
+      tr.hidden = !si; total++; if (si) vistas++;
+    });
+    [].forEach.call(vista.querySelectorAll('.md h3'), function (h) { var t = h.nextElementSibling, hay = !q || (t && t.querySelector('tbody tr:not([hidden])')); h.hidden = !hay; if (t) t.hidden = !hay; });
+    document.getElementById('filtro-tokens-cuenta').textContent = q ? vistas + ' de ' + total + ' tokens' : '';
+  }
+  if (filtroTok) filtroTok.addEventListener('input', filtrarTokens);
+  function conFiltro(a) {
+    if (filtroTok && a.getAttribute('data-f')) { filtroTok.value = a.getAttribute('data-f'); filtrarTokens(); }
+    // CDS-T70 (20/11/2026): si la sección aún no está cargada, guardar el filtro para aplicarlo después
+    else if (!filtroTok && a.getAttribute('data-f')) { filtroPendiente = a.getAttribute('data-f'); }
+    var e = a.getAttribute('data-e');
+    if (e) {
+      guardarEleccion(e); aplicarMenu();
+      var v = secciones.filter(function (x) { return !x.hidden; })[0];   // ya en esa ficha, el hash no cambia: se aplica aquí
+      if (v && '#' + v.getAttribute('data-ruta') === a.getAttribute('href') && v.querySelector('[data-elegir]')) aplicarFicha(v);
+    }
+  }
+  function normal(x) { return String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  var estadoBusca = document.getElementById('busca-estado');
+  function abrirLista(si) { lista.hidden = !si; entrada.setAttribute('aria-expanded', String(si)); if (!si) entrada.removeAttribute('aria-activedescendant'); }
+  // Lleva el foco al apartado buscado, cuando ya se ve (la ruta puede tardar un instante en pintarse)
+  function irAlApartado(id) {
+    if (!id) return;
+    var n = 0, t = setInterval(function () {
+      var h = document.getElementById(id);
+      if ((h && h.getClientRects().length) || ++n > 40) { clearInterval(t); if (h) { h.focus(); espiarIndice(); } }
+    }, 25);
+  }
+  function activar(a) { entrada.value = ''; abrirLista(false); conFiltro(a); irAlApartado(a.getAttribute('data-h')); }
+  function buscar() {
+    var q = normal(entrada.value.trim());
+    lista.textContent = ''; sel = -1;
+    if (!q) { abrirLista(false); estadoBusca.textContent = ''; return; }
+    // Primero lo que casa en el título; después, en la página a la que pertenece o en su descripción
+    var casa = function (x) { return normal(x.t).indexOf(q) >= 0; };
+    var res = indice.filter(casa).concat(indice.filter(function (x) { return !casa(x) && normal(x.d + ' ' + (x.b || '')).indexOf(q) >= 0; })).slice(0, 12);
+    if (!res.length) { var li0 = document.createElement('li'); li0.className = 'vacio'; li0.textContent = 'Sin resultados'; li0.style.padding = '8px 10px'; lista.appendChild(li0); }
+    res.forEach(function (x, i) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      li.setAttribute('role', 'option'); li.id = 'busca-op-' + i; li.setAttribute('aria-selected', 'false');
+      a.href = '#' + x.r; a.textContent = x.t; a.tabIndex = -1; if (x.f) a.setAttribute('data-f', x.f); if (x.e) a.setAttribute('data-e', x.e); if (x.h) a.setAttribute('data-h', x.h);
+      if (x.d) { var sm = document.createElement('small'); sm.textContent = (x.apartado ? 'en ' : '') + x.d; a.appendChild(sm); }
+      a.addEventListener('click', function () { activar(a); });
+      li.appendChild(a); lista.appendChild(li);
+    });
+    estadoBusca.textContent = res.length ? res.length + (res.length === 1 ? ' resultado' : ' resultados') : 'Sin resultados';
+    abrirLista(true);
+  }
+  if (entrada) {
+    entrada.addEventListener('input', buscar);
+    entrada.addEventListener('keydown', function (e) {
+      var items = lista.querySelectorAll('li a');
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, Math.min(items.length - 1, sel + (e.key === 'ArrowDown' ? 1 : -1))); [].forEach.call(lista.children, function (li, i) { li.classList.toggle('sel', i === sel); li.setAttribute('aria-selected', String(i === sel)); }); if (lista.children[sel] && lista.children[sel].id) entrada.setAttribute('aria-activedescendant', lista.children[sel].id); }
+      if (e.key === 'Enter' && items.length) { e.preventDefault(); var elegido = items[sel < 0 ? 0 : sel]; location.hash = elegido.getAttribute('href'); entrada.blur(); activar(elegido); }
+      if (e.key === 'Escape') { entrada.value = ''; abrirLista(false); }
+    });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.busca')) abrirLista(false); });
+    // Cmd+K (Mac) o Ctrl+K: al buscador desde cualquier sitio. La pista enseña la tecla de cada sistema
+    var atajo = document.querySelector('.busca .atajo');
+    if (atajo && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) atajo.textContent = '⌘K';
+    document.addEventListener('keydown', function (e) { if ((e.metaKey || e.ctrlKey) && !e.altKey && String(e.key).toLowerCase() === 'k') { e.preventDefault(); entrada.focus(); entrada.select(); } });
+  }
+
+  mostrar();
+
+  // ---------------------------------------------------------- puente con Apps Script
+  // La página vive en un iframe y la dirección del navegador no cambia sola. Al cargar, lee la almohadilla de
+  // fuera; al navegar, la escribe (sin «#», como pide google.script).
+  var gs = window.google && window.google.script;
+  if (!gs || !gs.url || !gs.history) return;
+  var limpio = function (h) { return String(h || '').replace(/^#/, ''); };
+  gs.url.getLocation(function (fuera) {
+    var h = limpio(fuera && fuera.hash);
+    if (h && limpio(location.hash) !== h) location.hash = h;
+  });
+  window.addEventListener('hashchange', function () {
+    try { gs.history.replace(null, null, limpio(location.hash)); } catch (e) {}
+  });
+}
+
+// Carga en dos tiempos (CDS-T51, 19/11/2026). Si la página trae los datos dentro (la página entera), arranca ya. Si es la carcasa
+// que sirve doGet, pide a datos() el menú, el contenido y los datos del cliente, los pone en su sitio y arranca. A los ESPERA_LARGA
+// ms la línea de estado lo dice; si falla, el motivo y «Reintentar». La dirección con la que se entró se respeta: iniciar() la lee.
+(function () {
+  var datosEl = document.getElementById('datos');
+  if (datosEl.textContent.trim()) { iniciar(); return; }
+  var ESPERA_LARGA = window.__ESPERA_LARGA_MS || 20000;
+  var main = document.getElementById('contenido'), nav = document.getElementById('menu-lat'), carga = document.getElementById('carga');
+  var plantillaCarga = carga ? carga.innerHTML : '';
+  function fallo(motivo) {
+    main.removeAttribute('aria-busy');
+    carga.textContent = ''; carga.className = 'carga carga-error';
+    var caja = document.createElement('div'); caja.className = 'carga-aviso'; caja.setAttribute('role', 'status');
+    var t = document.createElement('h2'); t.textContent = 'No se pudieron cargar los datos.';
+    var m = document.createElement('p'); m.textContent = motivo ? 'El servidor respondió: ' + motivo : 'Inténtalo de nuevo en unos segundos.';
+    caja.appendChild(t); caja.appendChild(m); carga.appendChild(caja);
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'btn-reintentar'; b.textContent = 'Reintentar';
+    b.addEventListener('click', cargar); carga.appendChild(b); b.focus();
+  }
+  // Los pasos de la tarjeta de carga: el que se pasa queda hecho y el nuevo, actual (aria-current), con su texto en la línea de estado
+  function paso(id, texto) {
+    [].forEach.call(document.querySelectorAll('.carga-pasos li'), function (li) {
+      if (li.classList.contains('actual')) { li.classList.remove('actual'); li.removeAttribute('aria-current'); li.classList.add('hecho'); var v = document.createElement('span'); v.className = 'vh'; v.textContent = ' (hecho)'; li.appendChild(v); }
+      if (li.getAttribute('data-paso') === id) { li.classList.add('actual'); li.setAttribute('aria-current', 'step'); }
+    });
+    var e = document.getElementById('carga-estado'); if (e) e.textContent = texto;
+  }
+  function cargar() {
+    var run = window.google && google.script && google.script.run;
+    carga.className = 'carga'; carga.innerHTML = plantillaCarga; main.setAttribute('aria-busy', 'true');
+    var estado = document.getElementById('carga-estado');
+    if (!run || !run.datos) { fallo('esta copia no está dentro del site publicado.'); return; }
+    var larga = setTimeout(function () { estado.textContent = 'Está tardando más de lo normal: el site está actualizando sus datos desde Drive.'; }, ESPERA_LARGA);
+    run.withSuccessHandler(function (texto) {
+      clearTimeout(larga);
+      var p;
+      try { p = JSON.parse(texto); } catch (e) { fallo('los datos no se pudieron leer.'); return; }
+      paso('montar', 'Montando las páginas…');
+      // Un respiro para que se pinte el paso antes de montar: el contenido son millones de caracteres
+      setTimeout(function () { montar(p); }, 30);
+    }).withFailureHandler(function (e) { clearTimeout(larga); fallo(e && e.message); }).datos();
+  }
+  function montar(p) {
+    // El menú y el contenido los genera Nucleo.partes en el servidor, igual que cuando iban dentro del HTML
+    var esq = nav.querySelector('.carga-nav'); if (esq) esq.remove();
+    nav.insertAdjacentHTML('beforeend', p.nav);
+    main.innerHTML = p.contenido;
+    datosEl.textContent = p.datos;
+    main.removeAttribute('aria-busy');
+    iniciar();
+  }
+  main.setAttribute('aria-busy', 'true');
+  cargar();
+})();
+</script>
+</body>
+</html>

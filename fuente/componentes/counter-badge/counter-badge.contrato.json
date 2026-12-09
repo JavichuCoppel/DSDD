@@ -1,0 +1,154 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "counter-badge",
+  "name": "CounterBadge",
+  "version": "0.3.0",
+  "category": "status",
+  "description": "Avisa de cuántos elementos o novedades hay en lo que acompaña, como el carrito, los avisos o las opiniones de una pestaña: con un número o un punto anclado a su icono, o con la cifra en línea detrás de su etiqueta.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "anchor",
+      "kind": "slot",
+      "required": true,
+      "description": "Lo que el CounterBadge acompaña, que pone quien lo usa: un icono o un IconButton, o, con config.placement inline, la etiqueta a la que sigue (la de un Tab). Lleva el nombre accesible y, si se pulsa, el área táctil: el CounterBadge no cambia ninguna de las dos. En línea, el ancla es la etiqueta que lo precede y en el código va fuera del CounterBadge, que solo pinta la píldora."
+    },
+    {
+      "name": "indicator",
+      "kind": "indicator",
+      "presentWhen": "data.count",
+      "description": "La píldora o el punto. Anclado (config.placement anchored), del color de aviso y sobre la esquina superior final del icono del ancla. En línea (inline), neutro, detrás de la etiqueta y centrado en su alto. Solo aparece con data.count mayor que 0."
+    },
+    {
+      "name": "number",
+      "kind": "text",
+      "presentWhen": "data.count",
+      "description": "La cifra, centrada en el indicador y en una línea. Solo en config.variant number: el punto no la escribe. Por encima de config.max, el máximo seguido de «+»."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, header-cart-count)."
+  },
+  "data": [
+    {
+      "name": "count",
+      "type": "number",
+      "required": true,
+      "part": "number",
+      "description": "Cuántos elementos o novedades hay, un entero. Con 0 no se enseña nada: ni el número ni el punto."
+    }
+  ],
+  "bindings": [],
+  "config": [
+    {
+      "name": "variant",
+      "type": "enum",
+      "values": [
+        "number",
+        "dot"
+      ],
+      "default": "number",
+      "part": "indicator",
+      "tokens": [
+        "counter-badge.number.*",
+        "counter-badge.dot.*"
+      ],
+      "tokenGroups": {
+        "number": "counter-badge.number",
+        "dot": "counter-badge.dot"
+      },
+      "description": "Cómo se enseña: number escribe la cifra; dot solo dice que hay novedades, cuando la cifra no importa o no cabe, como en un destino del BottomNav. En línea (config.placement inline), siempre number."
+    },
+    {
+      "name": "placement",
+      "type": "enum",
+      "values": [
+        "anchored",
+        "inline"
+      ],
+      "default": "anchored",
+      "part": "indicator",
+      "tokens": [
+        "counter-badge.inline.*"
+      ],
+      "description": "Dónde va. anchored, por defecto: sobre la esquina del icono del ancla, del color de aviso. inline: en la línea del texto, detrás de la etiqueta que nombra lo que cuenta («Opiniones 128»), en la píldora neutra counter-badge.inline.*; solo con config.variant number, y sin los offset-x ni offset-y, que son del icono."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": 99,
+      "part": "number",
+      "description": "La cifra más alta que se escribe. Por encima, el indicador dice el máximo seguido de «+» («99+»), para que no crezca sin límite."
+    }
+  ],
+  "state": [],
+  "interactions": {},
+  "accessibility": {
+    "role": "text",
+    "keyboard": [],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "description": "Lo que cuenta, con la cifra y en singular o plural («3 productos», «1 aviso nuevo», «más de 99 productos»). El componente lo añade al nombre del ancla («Carrito, 3 productos»), y el número que se ve no se anuncia aparte."
+      }
+    ]
+  },
+  "events": [],
+  "constraints": [
+    {
+      "when": {
+        "config.variant": "number"
+      },
+      "require": {
+        "present": "accessibility.label"
+      },
+      "severity": "error",
+      "message": "Un CounterBadge necesita accessibility.label: sin él, el lector de pantalla no sabe qué cuenta la cifra."
+    },
+    {
+      "when": {
+        "config.variant": "dot"
+      },
+      "require": {
+        "present": "accessibility.label"
+      },
+      "severity": "error",
+      "message": "El punto no tiene texto: accessibility.label dice qué novedades hay («Hay avisos nuevos»)."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Para contar lo que hay dentro de algo que se abre: los productos del carrito, los avisos sin leer, los pedidos con novedades.",
+      "Anclado al icono de lo que cuenta o, en línea, detrás de la etiqueta que lo nombra (config.placement inline), como en una pestaña; nunca suelto en la pantalla.",
+      "Con accessibility.label, que dice qué cuenta y con su plural: se lee junto al nombre del ancla.",
+      "El punto cuando la cifra no ayuda a decidir o no cabe, como en un destino del BottomNav.",
+      "Cuando cuenta novedades, quien lo usa pone data.count a 0 en cuanto la persona ve lo que contaba; lo que cuenta lo que hay, como el carrito, no se vacía al visitarlo."
+    ],
+    "never": [
+      "Para un estado o un atributo, como «Nuevo» u «Oferta»: eso es un Badge.",
+      "Con un 0: si no hay nada que contar, no se enseña.",
+      "Con texto, aunque sea corto: solo una cifra o un punto.",
+      "Como la única forma de saber qué hay dentro: lo que cuenta se puede consultar al abrir el ancla.",
+      "Para anunciar un cambio en el momento: eso lo hace la acción que lo provoca, como un Toast al añadir al carrito.",
+      "Más de uno sobre el mismo icono.",
+      "En línea junto a la categoría de un filtro: las selecciones van en el texto, entre paréntesis («Color (2)»), como «Filtros aplicados (8)» del Tag.",
+      "En línea con el punto: detrás de una etiqueta va siempre la cifra."
+    ]
+  },
+  "openQuestions": [
+    "En el carrito, ¿la cifra cuenta productos distintos o unidades? Con dos pantallas iguales, «2» y «3» dicen cosas distintas, y es una regla del carrito, no del componente.",
+    "¿Qué avisos de Coppel llevan punto en lugar de número? Producción documenta los dos tamaños, pero no dice dónde se usa cada uno."
+  ]
+}

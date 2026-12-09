@@ -1,0 +1,43 @@
+// Storybook del DSDD (CDS-T115). Esqueleto del 09/12/2026: lee la fuente (../fuente) sin copiarla.
+// Plan: PLANIFICADOR/projects/WORK/coppel/coppel-design-system/planes/2026-12-09-cds-t115-t116-storybook-y-paquete.md (F2).
+import { fileURLToPath } from 'node:url'
+import path from 'node:path'
+import fs from 'node:fs'
+
+const aqui = path.dirname(fileURLToPath(import.meta.url))
+const FUENTE = path.resolve(aqui, '../../fuente')
+
+// El orden de Fundamentos es el del menú del site (grupo y order del frontmatter), que el generador deja en generado/modelo.json.
+function ordenFundamentos() {
+  const f = path.resolve(aqui, '../generado/modelo.json')
+  if (!fs.existsSync(f)) return []
+  const paginas = JSON.parse(fs.readFileSync(f, 'utf8')).paginas
+  const orden = []
+  for (const p of paginas) {
+    if (!p.grupo) { orden.push(p.titulo); continue }
+    let i = orden.indexOf(p.grupo)
+    if (i < 0) { orden.push(p.grupo, []); i = orden.length - 2 }
+    orden[i + 1].push(p.titulo)
+  }
+  return orden
+}
+
+/** @type { import('@storybook/react-vite').StorybookConfig } */
+export default {
+  stories: ['../src/**/*.mdx', '../src/**/*.stories.@(js|jsx)'],
+  addons: ['@storybook/addon-docs', '@storybook/addon-a11y'],
+  framework: { name: '@storybook/react-vite', options: {} },
+  core: { disableTelemetry: true },
+  // En Storybook 11 el orden de la barra lateral vive aquí: `parameters.options.storySort` de preview.js ya no manda.
+  storySorts: [{ order: ['Bienvenida', 'Fundamentos', ordenFundamentos(), 'Componentes', ['Button', ['Documentación', 'Contrato', 'Web', ['Guía de Web', 'Principal', 'Variantes', 'Tamaños', 'Estados', 'Con iconos'], 'Android', ['Guía de Android', 'Vista de referencia'], 'iOS', ['Guía de iOS', 'Vista de referencia']]]], includeNames: true }],
+  // Sin componentes propios todavía no hay props que documentar; se activa con la librería (plan, F5).
+  typescript: { reactDocgen: false },
+  async viteFinal(config) {
+    // La fuente está fuera de la carpeta de Storybook: Vite solo sirve lo que se le permite.
+    config.server = config.server || {}
+    config.server.fs = { ...(config.server.fs || {}), allow: [...((config.server.fs || {}).allow || []), aqui + '/..', FUENTE] }
+    config.resolve = config.resolve || {}
+    config.resolve.alias = { ...(config.resolve.alias || {}), '@fuente': FUENTE }
+    return config
+  },
+}
