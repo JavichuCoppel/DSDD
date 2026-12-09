@@ -1,55 +1,42 @@
 {
   "$schema": "../../schemas/contrato.schema.json",
-  "schemaVersion": "1.3.0",
+  "schemaVersion": "1.6.0",
   "id": "stories",
   "name": "Stories",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "category": "containers",
-  "description": "Enseña en una fila de círculos las historias de Coppel y de sus marcas (promociones, novedades de producto, servicios), dice cuáles quedan por ver y las abre a pantalla completa, una detrás de otra, en el visor.",
+  "description": "Enseña en una fila las historias que Coppel publica en Storyly (promociones, novedades de producto, servicios) y las abre a pantalla completa al pulsar un grupo. Es el widget de Storyly: se configura en su panel, no se dibuja con los tokens del DSDD.",
   "owner": "Equipo DSDD",
   "platforms": {
-    "web": "not-applicable",
+    "web": "beta",
     "android": "beta",
     "ios": "beta"
   },
-  "notApplicable": {
-    "web": "Las historias son un formato de las apps (responsable del DSDD, 15/11/2026): en la web de Coppel las promociones van en el Carousel."
+  "vendorRendered": {
+    "web": "Storyly, con su SDK para la web: la vista Desktop del widget (Classic view), con portadas cuadradas de esquinas redondeadas. Su aspecto se configura en el panel de Storyly.",
+    "android": "Storyly, con su SDK de Android: la vista Mobile del widget (Classic view), con portadas circulares. Su aspecto se configura en el panel de Storyly.",
+    "ios": "Storyly, con su SDK de iOS: la vista Mobile del widget (Classic view), con portadas circulares. Su aspecto se configura en el panel de Storyly."
   },
   "anatomy": [
     {
       "name": "container",
       "kind": "container",
       "required": true,
-      "description": "La bandeja: una fila que ocupa el ancho de la pantalla y se desplaza en horizontal como una lista, sin flechas. El primer grupo y el final del desplazamiento quedan al margen de la rejilla (stories.screen-margin). No tiene fondo propio: toma el de la pantalla."
+      "description": "La barra de Storyly (Bar view): una fila que ocupa el ancho de la pantalla y se desplaza en horizontal, con el relleno y la separación que fija el panel de Storyly (Layout settings)."
     },
     {
       "name": "items",
       "kind": "slot",
       "required": true,
-      "description": "Los grupos de historias, cada uno un StoryItem: el círculo con su imagen, su anillo y su etiqueta. Los pone quien usa el componente, con los que aún no se han visto primero."
-    },
-    {
-      "name": "viewer",
-      "kind": "container",
-      "presentWhen": "bindings.value",
-      "description": "Es el StoryViewer: el visor a pantalla completa que se abre al pulsar un StoryItem, con las historias de ese grupo. Al acabar un grupo pasa al siguiente de la bandeja y, tras el último, se cierra."
+      "description": "Los grupos de historias, cada uno un StoryItem. Los publica el equipo de contenido en el panel de Storyly, en el orden que fija Storyly: no los pone el código."
     }
   ],
   "componentId": {
     "required": true,
-    "description": "Identificador de la instancia para los tests (por ejemplo, home-stories)."
+    "description": "Identificador de la instancia del widget para los tests (por ejemplo, home-stories)."
   },
   "data": [],
-  "bindings": [
-    {
-      "name": "value",
-      "type": "string",
-      "default": "",
-      "changeEvent": "onValueChange",
-      "part": "viewer",
-      "description": "El data.value del StoryItem cuyo grupo se ve en el visor; vacío, el visor está cerrado. Cambia al pulsar un grupo, al pasar el visor al grupo siguiente o al anterior y al cerrarlo: se emite onValueChange con el valor nuevo."
-    }
-  ],
+  "bindings": [],
   "config": [],
   "state": [],
   "interactions": {},
@@ -59,48 +46,42 @@
       "navigate",
       "activate"
     ],
-    "properties": [
-      {
-        "name": "label",
-        "type": "string",
-        "default": "Historias",
-        "part": "container",
-        "description": "Nombre accesible de la bandeja, que no tiene título a la vista («Historias», «Promociones de la semana»)."
-      }
-    ]
+    "properties": []
   },
   "events": [
     {
-      "name": "onValueChange",
+      "name": "onStoryGroupOpen",
       "type": "event",
       "payload": "string",
-      "description": "Se emite cuando cambia el grupo abierto, con su data.value: al pulsar un StoryItem, cuando el visor pasa al grupo siguiente o al anterior, y con un texto vacío al cerrarse. Es el aviso de cambio de bindings.value."
+      "description": "Avisa de que se ha abierto un grupo, con su identificador en Storyly. Lo emite el SDK de Storyly: es para la analítica de la app, no para abrir nada, porque el visor lo abre Storyly."
+    },
+    {
+      "name": "onActionClick",
+      "type": "event",
+      "payload": "string",
+      "description": "Avisa de que se ha pulsado la acción de una historia, con su dirección (un enlace profundo de la app o una página). Lo emite el SDK de Storyly, y la app lleva a la pantalla que corresponde."
     }
   ],
   "constraints": [],
-  "content": {
-    "guideline": "contenido/escritura"
-  },
   "rules": {
     "always": [
-      "Para historias de Coppel y de sus marcas que caducan: promociones, novedades de producto, servicios Coppel y contenido de marcas.",
-      "Una bandeja por pantalla, arriba, debajo de la barra superior.",
-      "Los grupos sin ver, primero; los vistos, detrás.",
-      "Qué historias se han visto lo guarda quien usa el componente, entre sesiones, y lo declara en state.viewed de cada StoryItem.",
-      "Cada grupo abre el visor a pantalla completa, desde la primera historia que no se haya visto."
+      "Con el contenido que el equipo de contenido publica en el panel de Storyly: promociones breves, novedades de producto y de categoría, y servicios Coppel.",
+      "Una barra por pantalla, arriba, debajo de la barra superior.",
+      "Con la configuración del widget que dice el documento de cada plataforma (Configuración del proveedor).",
+      "La app atiende onActionClick y lleva a su pantalla; el visor lo pinta Storyly."
     ],
     "never": [
-      "En web: las historias son de las apps. En la web, las promociones van en un Carousel.",
+      "Para rediseñar el widget con los tokens del DSDD: sus colores, medidas y tipografía se fijan en el panel de Storyly.",
       "Para contenido que hay que leer o comparar entero: lo que pasa solo no se puede releer con calma. Eso es una lista, una Card o un Carousel.",
       "Para un aviso que no puede perderse: eso es un Alert o un Toast.",
-      "Historias de otras personas: la bandeja solo enseña contenido de Coppel y de sus marcas.",
-      "Un grupo sin etiqueta o con una sola letra: la etiqueta dice qué hay dentro."
+      "Para ver la actividad de otras personas: solo enseña el contenido de Coppel en Storyly."
     ]
   },
   "openQuestions": [
-    "¿Se abrirá el visor fuera de la bandeja, desde un banner, una notificación o un enlace? La propuesta lo hace parte de Stories (StoryViewer con partOf); si se abre suelto, pasa a ser un componente con su propia página.",
-    "¿Qué duración da el proveedor a cada historia, y puede bajar de 5 s? La propuesta deja 6000 ms por defecto (StoryViewer, config.duration) y no admite menos de 5000.",
-    "¿El proveedor entrega vídeo con sonido? Si sí, el visor necesita un control para silenciarlo (WCAG 1.4.2): la propuesta solo cubre imagen y vídeo sin sonido.",
-    "¿Durante cuánto tiempo se recuerda que un grupo está visto, y qué pasa cuando el proveedor le añade una historia? La propuesta lo deja en manos de quien usa el componente: un grupo con una historia nueva vuelve a estar sin ver."
+    "¿Cuál es la configuración real del widget de Storyly en la web de Coppel (Desktop)? El documento de Web lleva los valores por defecto de Storyly y los del original de las apps, pendientes de confirmar en el panel.",
+    "¿Qué valores tiene el widget en modo oscuro? Storyly admite colores para el modo oscuro y el original de Coppel no los define.",
+    "¿Qué anuncian los SDK de Storyly a TalkBack, a VoiceOver y al lector de pantalla de la web (rol de lista, nombre de cada grupo, si está visto), y se llega a los grupos con teclado en la web? Hay que comprobarlo en dispositivo: el DSDD no lo controla.",
+    "¿Se oculta la barra cuando Storyly no carga o no tiene grupos que enseñar, para que no quede un hueco en la pantalla?",
+    "¿Está activado «Animate» en el panel de Storyly, y respeta el movimiento reducido del sistema?"
   ]
 }

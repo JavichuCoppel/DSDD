@@ -1,7 +1,7 @@
 {
   "name": "dsdd-storybook",
   "private": true,
-  "description": "Storybook del DSDD: lee la fuente (../fuente) sin copiarla. Esqueleto del 09/12/2026 con el Button (CDS-T115).",
+  "description": "Storybook del DSDD: lee la fuente (../fuente) sin copiarla, y dibuja los componentes con el motor del site (CDS-T115).",
   "type": "module",
   "engines": {
     "node": ">=22.12"
@@ -11,13 +11,16 @@
     "prestorybook": "npm run generar",
     "storybook": "storybook dev -p 6006",
     "prebuild-storybook": "npm run generar",
-    "build-storybook": "storybook build -o storybook-static"
+    "build-storybook": "storybook build -o storybook-static",
+    "sonda": "node scripts/sonda.mjs"
   },
   "devDependencies": {
     "@fontsource/poppins": "5.3.1",
     "@storybook/addon-a11y": "11.0.3",
     "@storybook/addon-docs": "11.0.3",
     "@storybook/react-vite": "11.0.3",
+    "acorn": "8.19.0",
+    "postcss": "8.5.34",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "storybook": "11.0.3",

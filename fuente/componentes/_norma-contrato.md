@@ -105,7 +105,7 @@ lo lea avisa de los errores mientras se escribe.
 | Campo | Obligatorio | Qué es |
 |---|---|---|
 | `$schema` | no | Ruta al esquema: `../../schemas/contrato.schema.json`. |
-| `schemaVersion` | sí | Versión de esta norma con la que se escribió el contrato: `1.0.0`, `1.1.0`, `1.2.0`, `1.3.0`, `1.4.0` o `1.5.0`. Ver «Versiones de la norma». |
+| `schemaVersion` | sí | Versión de esta norma con la que se escribió el contrato: `1.0.0`, `1.1.0`, `1.2.0`, `1.3.0`, `1.4.0`, `1.5.0` o `1.6.0`. Ver «Versiones de la norma». |
 | `id` · `name` · `version` | sí | El id (el de la carpeta), el nombre en PascalCase y la versión SemVer del contrato. |
 | `category` | sí | Una de `actions` · `containers` · `data-visualization` · `feedback` · `inputs` · `navigation` · `status` · `typography`, la lista de Adobe Spectrum. |
 | `description` | sí | Una frase que empieza por un verbo. |
@@ -114,6 +114,7 @@ lo lea avisa de los errores mientras se escribe.
 | `platforms` | sí | Estado en web, Android e iOS: `planned` · `beta` · `stable` · `deprecated` · `not-applicable`. El site lo pinta en la ficha, la matriz y el filtro por estado; el menú y el filtro por plataforma salen de los documentos de plataforma. |
 | `notApplicable` | no | El motivo, en una frase, de cada plataforma en `not-applicable`, y solo de esas (`"notApplicable": { "web": "…" }`). Ver «Un componente en varias plataformas». |
 | `systemRendered` | no | En las plataformas donde el componente es el control nativo del sistema, el motivo en una frase: qué control es (`"systemRendered": { "ios": "…" }`). Desde la norma 1.4.0. Ver «Lo pinta el sistema en una plataforma». |
+| `vendorRendered` | no | En las plataformas donde el componente es el widget de un proveedor externo, el motivo en una frase: qué proveedor y con qué SDK (`"vendorRendered": { "android": "Storyly, con su SDK de Android…" }`). Desde la norma 1.6.0. Ver «Lo pinta un proveedor externo». |
 | La API | sí | `anatomy`, `componentId`, `data`, `bindings`, `config`, `state`, `interactions`, `accessibility`, `events` y `constraints`, aunque alguna esté vacía. `validation`, solo en los campos. |
 | `content` | no | `guideline`: la página de Contenido que se aplica, por su ruta en el site: `contenido/mensajes-de-error` en un campo con `errorText` y `contenido/escritura` en el resto. Lo lleva todo componente con texto (una parte `text` o un `maxWords`); se omite si no lleva ninguno. El límite de palabras va en cada texto (`maxWords`). |
 | `rules` | sí | `always` y `never`: lo de «Cuándo usarlo» y «Cuándo no usarlo» de la guía, en frases que un agente pueda seguir. Lo que una máquina puede comprobar va en `constraints`. |
@@ -169,6 +170,7 @@ las anteriores: el esquema y el validador las admiten todas.
 | 1.3.0 | 17/11/2026 | Convenciones de navegación de las apps: una barra de navegación de las apps declara en su documento de Android y en el de iOS la sección «Convenciones de navegación» (`C-NAVEGACION`). Y «1.1.0 o posterior» y «1.2.0 o posterior» admiten cualquier versión posterior de la norma, sin una lista que haya que ampliar en cada una |
 | 1.4.0 | 23/11/2026 | Lo pinta el sistema en una plataforma: `systemRendered`, con su motivo. En esa plataforma el componente aplica, pero no lleva tokens de componente ni variables en su archivo de Figma (`C-SISTEMA`; CDS-T72, el Tabs de iOS). Desde el 29/11/2026 ningún componente lo usa: el Tabs de iOS pasó a ser de marca, sin subir la norma |
 | 1.5.0 | 23/11/2026 | Listas de números en `config`: `"items": "number"`, con un `default` que es una lista de números, como los valores que admite un Slider cuando los pasos no son iguales (CDS-T55, decisión del responsable del DSDD). Un contrato con una de ellas se escribe con la 1.5.0 |
+| 1.6.0 | 09/12/2026 | Lo pinta un proveedor externo: `vendorRendered`, con su motivo. En esa plataforma el componente es el widget de un proveedor (Storyly en Stories, CDS-T118, decisión del responsable del DSDD): su documento lleva la sección «Configuración del proveedor», con los valores que el componente tiene en el panel del proveedor, y si lo pinta el proveedor en todas sus plataformas no lleva tokens de componente (`C-PROVEEDOR`) |
 
 ## La guía: `<id>.guia.md`
 
@@ -241,6 +243,7 @@ clasificación de cada candidato está en `03 Definición del sistema de diseño
 | 3 | Otro aspecto o tamaño del mismo propósito | Una variante del componente que ya existe, no un componente nuevo |
 | 4 | Un bloque con contenido de negocio | Una composición de componentes del sistema, no un componente |
 | 5 | Lo pinta el sistema operativo | No es del DSDD. La guía del componente equivalente dice cuándo se usa lo del sistema. Por ejemplo, la píldora `android.widget.Toast` |
+| 6 | Lo pinta un proveedor externo, con su SDK, en la app o la web de Coppel | Un componente del DSDD con `vendorRendered` (norma 1.6.0): se documenta como lo tiene configurado Coppel, sin rediseñarlo con los tokens. Por ejemplo, Stories, el widget de Storyly |
 
 **`not-applicable` quiere decir que el componente no existirá en esa plataforma.** Es distinto de `planned`, que promete que
 llegará. Una plataforma en `not-applicable`:
@@ -262,6 +265,27 @@ sistema no es del DSDD, ni un hijo en `not-applicable` porque lo pinta el sistem
   sistema de `Device UI`, en `[DSDD] Icons, Spots & Assets`;
 - su spec y su ficha dicen «Lo pinta el sistema», con el motivo;
 - no puede estar en `not-applicable` (si no existe, va en `notApplicable`), y pide la norma `1.4.0` o posterior.
+
+**Lo pinta un proveedor externo** (norma 1.6.0, 09/12/2026, CDS-T118). El componente es del DSDD y existe en esa plataforma, pero lo pinta
+el SDK de un proveedor, con el aspecto que se fija en el panel del proveedor: por ejemplo, Stories, que es el widget de Storyly (decisión de
+El responsable del DSDD, 09/12/2026). No se rediseña con los tokens del DSDD ni se le aplica «la mejor versión con los tokens actuales»: se documenta tal
+como Coppel lo tiene configurado. Una plataforma así:
+
+- lleva su motivo, en una frase, en `vendorRendered`: qué proveedor y con qué SDK;
+- tiene su documento `<id>.<plataforma>.md`, con la sección `## Configuración del proveedor`: una tabla con cada ajuste del panel del
+  proveedor y su valor en Coppel, y de dónde sale cada valor. Los valores van escritos (colores, medidas, tipografía): son del proveedor,
+  no del DSDD, y por eso `C-MEDIDA` no los mira dentro de esa sección. La sección no va en una plataforma sin `vendorRendered`;
+- si lo pinta el proveedor en todas sus plataformas, no lleva tokens de componente (`tokens/componentes/<id>.tokens.json`) ni variables en
+  Figma: su máster se dibuja con los valores de la tabla, sin variables, y se declara. Si solo en alguna, lleva los tokens de las demás;
+- su contrato dice lo que se puede configurar y lo que se ve, aunque lo ponga el proveedor desde su panel o su SDK y no quien usa el
+  componente: en `data`, lo que el equipo de contenido escribe en el panel; en `config`, los ajustes del panel; en `state`, lo que el SDK
+  calcula (un grupo visto), que en esta plataforma no declara quien lo usa. Cada descripción dice quién lo pone. En `events`, lo que el SDK
+  avisa a la app;
+- su spec y su ficha dicen «Lo pinta el proveedor», con el motivo;
+- no puede estar en `not-applicable`, ni llevar a la vez `systemRendered` en esa plataforma, y pide la norma `1.6.0` o posterior.
+
+El validador lo comprueba (`C-PROVEEDOR`): el motivo, la norma, la sección en cada documento con `vendorRendered` y en ninguno más, y que
+no haya tokens de componente si lo pinta el proveedor en todas sus plataformas.
 
 Al menos una plataforma tiene que tener el componente: si no existe en ninguna, no es un componente del DSDD. Una tecnología no
 puede estar en `not-applicable`: si en una plataforma falta una tecnología, esa tecnología queda en `planned`.
@@ -318,6 +342,7 @@ Debajo van estas secciones, en este orden. Las obligatorias aparecen siempre, y 
 |---|---|
 | `## Cómo se llama cada parte del contrato` | Sí |
 | `## Solo en esta plataforma` | No |
+| `## Configuración del proveedor` | Sí, en una plataforma con `vendorRendered` (norma 1.6.0). En las demás no va |
 | `## Convenciones de navegación` | Sí, en una barra de navegación de las apps (norma 1.3.0). En los demás componentes no va |
 | `## Variantes` | No |
 | `## Estados` | No |
@@ -329,7 +354,7 @@ Debajo van estas secciones, en este orden. Las obligatorias aparecen siempre, y 
 | `## Ciclo de vida` | Sí |
 
 Si el contrato dice `beta`, `stable` o `deprecated` para una plataforma, su fichero tiene que existir; con `planned` puede
-existir o no, y con `not-applicable` no puede existir. Las **medidas no se escriben en
+existir o no, y con `not-applicable` no puede existir. Salvo en `## Configuración del proveedor` (norma 1.6.0), las **medidas no se escriben en
 estos ficheros**: salen de los tokens `<componente>.size.*` y el site las pinta en px, dp o pt.
 
 La excepción es el **área pulsable**, que no es una medida del diseño sino una regla de cada plataforma. Si el contrato

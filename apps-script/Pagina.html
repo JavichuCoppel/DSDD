@@ -263,6 +263,7 @@ h2.sec-tarjetas { font-size:19px; margin:8px 0 4px }
 .vp-boton { position:relative }
 .vp-marca { position:absolute; top:-34px; left:50%; transform:translateX(-50%); width:22px; height:22px; border-radius:50%; background:var(--tinta); color:#fff; font:700 12px/22px 'Poppins',system-ui,sans-serif; text-align:center }
 .vp-marca-cont { top:50%; left:-40px; transform:translateY(-50%) }
+.vp-marca::after { content:attr(data-n) }
 .vp { background:#fff; border:1px solid var(--linea); border-radius:14px; padding:20px }
 .vp-lienzo { min-height:150px; display:flex; align-items:center; justify-content:center }
 .vp-app { background:#F9FAFD }
@@ -679,28 +680,21 @@ section[data-plataforma^="ios/"] .vp-topbar-titulo { text-align:center }
 .vp-cintillo [data-parte="message"] > .vp-marca, .vp-cintillo [data-parte="link"] > .vp-marca { top:-30px; left:50%; transform:translateX(-50%) }
 .vp-cintillo [data-parte="trailing-icon"] > .vp-marca { top:auto; bottom:-30px; left:50%; transform:translateX(-50%) }
 /* Stories (08/12/2026): la bandeja se desplaza en horizontal sin barra; el visor va debajo para verlos juntos (en la app cubre la pantalla) */
-.vp-historias { position:relative; display:flex; flex-direction:column; gap:16px; width:100%; max-width:390px; text-align:left }
-.vp-historias-fila { display:flex !important; align-items:flex-start; overflow-x:auto; scrollbar-width:none; margin:0 -16px }
+.vp-historias { position:relative; display:flex; flex-direction:column; width:100%; max-width:390px; text-align:left }
+.vp-historias[data-vista="desktop"] { max-width:none }
+.vp-plat:not(.vp-app) .vp-historias[data-vista="mobile"], .vp-plat.vp-app .vp-historias[data-vista="desktop"] { display:none !important }
+.vp-historias-fila { display:flex !important; align-items:flex-start; overflow-x:auto; scrollbar-width:none; box-sizing:border-box; width:100% }
 .vp-historias-elem { flex:none; display:block }
 .vp-historia { display:flex; flex-direction:column; align-items:center; padding:0; border:0; background:none; font:inherit; color:inherit; cursor:pointer; text-align:center }
-.vp-historia-anillo { position:relative; display:flex !important; align-items:center; justify-content:center }
-.vp-historia-img { display:flex !important; align-items:center; justify-content:center; border-radius:50%; overflow:hidden; font-size:9px; opacity:.85 }
-.vp-historia-insignia { position:absolute; left:50%; bottom:0; transform:translate(-50%, 50%); white-space:nowrap }
-.vp-historia-et { display:-webkit-box !important; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; width:100% }
-.vp-visor { display:flex; flex-direction:column; box-sizing:border-box; width:100%; min-height:420px; border-radius:12px }
-.vp-visor-avance { display:flex !important; width:100% }
-.vp-visor-tramo { flex:1; display:flex }
-.vp-visor-cab { display:flex; align-items:center; width:100% }
-.vp-visor-titulo { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
-.vp-visor-historia { position:relative; flex:1; display:flex !important; align-items:center; justify-content:center; min-height:240px }
-.vp-visor-hueco { font-size:12px; opacity:.6 }
-.vp-visor-zona { position:absolute; top:0; bottom:0; padding:0; border:0; background:transparent; cursor:pointer }
-.vp-visor-previous { left:0; width:33.333% }
-.vp-visor-next { right:0; width:66.667% }
-.vp-visor-accion { width:100% }
+.vp-historia-portada { position:relative; display:block !important; box-sizing:border-box }
+.vp-historia-anillo { position:absolute !important; inset:0; display:block !important; box-sizing:border-box; -webkit-mask:linear-gradient(currentColor 0 0) content-box, linear-gradient(currentColor 0 0); -webkit-mask-composite:xor; mask:linear-gradient(currentColor 0 0) content-box exclude, linear-gradient(currentColor 0 0) }
+.vp-historia-img::after { content:attr(data-texto) }
+.vp-historia-img { position:absolute !important; display:flex !important; align-items:center; justify-content:center; overflow:hidden; font-size:9px; opacity:.85 }
+.vp-historia-pin { display:flex !important; align-items:center; justify-content:center }
+.vp-historia-contador { display:block !important; white-space:nowrap; padding:.2em .6em; border-radius:999px; font-variant-numeric:tabular-nums }
+.vp-historia-et { display:-webkit-box !important; -webkit-box-orient:vertical; overflow:hidden; width:100% }
 .vp-historias > .vp-marca { top:-34px; left:0; transform:none }
 .vp-historias [data-parte="items"] > .vp-marca { top:50%; left:auto; right:16px; transform:translateY(-50%) }
-.vp-historias [data-parte="viewer"] > .vp-marca { top:-14px; left:auto; right:8px; transform:none }
 /* Coachmark (15/11/2026): la flecha es un punto sin tamaño (la parte) con un cuadrado girado dentro, para que el número no gire */
 .vp-coachmark { position:relative; display:flex; flex-direction:column; box-sizing:border-box; text-align:left; margin:12px }
 .vp-coachmark-cab { display:flex; align-items:center }
@@ -1185,7 +1179,8 @@ function iniciar() {
         var vieja = w.querySelector('.nota-app'); if (vieja) vieja.remove();
       }
       var nota = w.querySelector('.nota-app');
-      if (nota) nota.textContent = 'Representación en HTML de cómo se ve en la app; las medidas son las de sus tokens, en ' + NOTA_APP[plat] + '.';
+      var deProv = !!((D.componentes || {})[w.getAttribute('data-vp')] || {}).proveedor;
+      if (nota) nota.textContent = 'Representación en HTML de cómo se ve en la app; las medidas son las ' + (deProv ? 'de la configuración del proveedor' : 'de sus tokens') + ', en ' + NOTA_APP[plat] + '.';
     });
   }
   // Todos los componentes: filtro por plataforma (la elegida) y por estado, con su cuenta
@@ -1410,6 +1405,7 @@ function iniciar() {
   // tab.<situación>.*. Rol tablist con su nombre. Si no caben, la fila se desplaza en horizontal: el texto nunca se recorta. Las etiquetas
   // son las de los casos de uso de la guía (ficha de producto y pedidos por estado).
   // Un <th scope="col">; si ordena, toda la celda responde, lleva aria-sort en la ordenada y la flecha detrás del título.
+  function enLista(b) { if (!b || b.getAttribute('role') !== 'listitem') return b; var l = document.createElement('div'); l.setAttribute('role', 'list'); l.style.display = 'contents'; l.appendChild(b); return l; }
   function pintarPieza(id, f) { var fn = PINTORES[id]; return fn ? fn.pintar(id, f) : ((D.componentes || {})[id] || {}).tipografico ? pintarTexto(id, f) : pintarBoton(id, f); }
   // Lo que responde al cursor y al pulsar (INTERACCIONES de Nucleo.gs, en D.componentes): cada parte toma el token .hover con el
   // cursor encima y .active al pulsar, y al salir vuelve a lo que tenía. Los tokens se toman al pintar, con el tema elegido.
@@ -1496,7 +1492,7 @@ function iniciar() {
     var b = pintarPieza(id, f);
     if (b) interactuar(id, b, { variant: f.variant || '', estado: f.estado || 'default', loading: !!f.loading, selected: !!f.selected });
     T = previo;
-    lienzo.textContent = ''; if (b) lienzo.appendChild(b);
+    lienzo.textContent = ''; if (b) lienzo.appendChild(enLista(b));
   }
   function pintarFijo(el) {
     var id = el.getAttribute('data-vp-fijo'), items = [], marcas = null;
@@ -1516,10 +1512,10 @@ function iniciar() {
         if (!k) return;
         var dest = k === 'container' && b.getAttribute('data-parte') !== 'scrim' ? b : k === b.getAttribute('data-parte') ? b : b.querySelector('[data-parte="' + k + '"]');
         if (!dest) return;
-        var n = document.createElement('span'); n.className = 'vp-marca' + (k === 'container' ? ' vp-marca-cont' : ''); n.setAttribute('aria-hidden', 'true'); n.textContent = String(i + 1);
+        var n = document.createElement('span'); n.className = 'vp-marca' + (k === 'container' ? ' vp-marca-cont' : ''); n.setAttribute('aria-hidden', 'true'); n.setAttribute('data-n', String(i + 1));
         dest.appendChild(n);
       });
-      el.appendChild(b);
+      el.appendChild(enLista(b));
     });
   }
   [].forEach.call(document.querySelectorAll('[data-controles]'), function (form) {

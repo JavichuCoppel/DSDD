@@ -2,83 +2,68 @@
 
 ## Definición
 
-> **Borrador (08/12/2026, CDS-T61).** Propuesta de /dsdd sobre el `_Story` de producción (Android `262:18884`, iOS Retail `2308:20852`). Los
-> nombres nativos que siguen «por confirmar» los cierra el equipo de desarrollo en el documento de cada plataforma.
+> **Borrador (09/12/2026, CDS-T118).** Propuesta de /dsdd sobre el `_Story` del archivo Android Beta Componentes Base (`262:18884`), tal como
+> es: el grupo de Storyly configurado por Coppel. Sustituye a la versión del 08/12/2026, rediseñada con los tokens del DSDD. Los nombres
+> nativos que siguen «por confirmar» los cierra el equipo de desarrollo en el documento de cada plataforma.
 
-El StoryItem es un grupo de historias de la bandeja de Stories: la imagen del grupo en un círculo, el anillo que dice si quedan historias
-por ver, la etiqueta y, si hace falta, un Badge. **Nunca se usa suelto.** Al pulsarlo, la bandeja abre el visor con sus historias: el grupo
-no sabe nada del visor, solo dice si ya se vio (`state.viewed`).
+El StoryItem es un grupo de historias de la barra de Stories: la portada con el anillo en degradado, la estrella si el grupo está fijado,
+el contador si tiene fecha de fin y el título. **Nunca se usa suelto**, y **lo pinta Storyly** (`vendorRendered`, norma 1.6.0): sus valores
+son los del panel de Storyly, en la tabla «Configuración del proveedor» del documento de cada plataforma, sin tokens del DSDD.
 
-En Figma, su máster se llama `.StoryItem` y no aparece en el panel de recursos: se edita desde la instancia de Stories.
+En Figma, su máster se llama `.StoryItem` y no aparece en el panel de recursos: se edita desde la instancia de Stories. Se dibuja con los
+valores de la tabla, sin variables.
 
-Es **parte de Stories** (`partOf`): no tiene página ni spec propias, y cuándo se usa lo dice la guía de Stories. Su contrato es la API de
-cada grupo, y se lee en la spec y en la ficha de Stories.
+Es **parte de Stories** (`partOf`): no tiene página ni spec propias, y cuándo se usa lo dice la guía de Stories.
 
 ## Variantes y jerarquías
 
-El StoryItem no tiene variantes ni tamaños. Su situación la declara quien usa el componente: sin ver o visto (`state.viewed`).
+El StoryItem no tiene variantes ni tamaños. En las apps, la portada es un círculo (vista Mobile de Storyly); en la web, un cuadrado de
+esquinas redondeadas más grande, con el título debajo (vista Desktop). Lo que cambia lo dice el documento de cada plataforma.
 
 ## Anatomía
 
-1. **Grupo** (`container`): la columna entera, del ancho del anillo. Se pulsa en cualquier punto, no solo en el círculo.
-2. **Anillo** (`ring`): el círculo de fuera, separado de la imagen por `story-item.ring-gap`. Sin ver, de `story-item.unviewed.ring-width` en
-   `story-item.unviewed.ring`; visto, de `story-item.viewed.ring-width` en `story-item.viewed.ring`. El círculo entero mide lo mismo en los dos.
-3. **Imagen** (`image`): `data.image`, de `story-item.image-size`, recortada en un círculo (`story-item.radius`). Mientras carga, o si no
-   llega, el círculo se queda en `story-item.image.bg`. Decorativa.
-4. **Badge** (`badge`): opcional, con `data.badge`. Es un Badge `promotion` con sus propios tokens (`badge.promotion.*`), centrado sobre el
-   borde inferior del anillo. Con Badge, la etiqueta baja la mitad del alto del Badge, para que no la tape.
-5. **Etiqueta** (`label`): `data.label`, a `story-item.gap` del anillo, centrada y en dos líneas como mucho. Ocupa el ancho del anillo y,
-   además, la mitad del hueco entre grupos a cada lado (`stories.gap`), para que una palabra como «Tendencias» quepa entera; en
-   `story-item.<situación>.label.text`, con `story-item.font-size` y `story-item.font-weight`.
+1. **Grupo** (`container`): la columna con la portada y el título, centrados, separados por el `Cover to title spacing` de Storyly. Se pulsa
+   entero.
+2. **Portada** (`cover`): el marco de la portada, con el anillo y la imagen dentro, y la estrella y el contador encima.
+3. **Anillo** (`ring`): el borde de la portada (`Border`), separado de la imagen por `Border to cover spacing`. Sin ver, en el degradado de
+   Coppel (`Border unseen color`); visto, en el gris de Storyly (`Border seen color`).
+4. **Imagen** (`image`): `data.image`, recortada con la forma de la portada. Decorativa.
+5. **Estrella** (`pin`): con `config.showPin`. Es el `Pin icon` de Storyly, un círculo magenta con una estrella blanca, abajo a la derecha
+   de la portada. No es el Badge del DSDD.
+6. **Contador** (`countdown`): con `config.showCountdown`. Es el `Cover badge` de Storyly, una píldora con el tiempo que queda («12:01:24»),
+   abajo en el centro de la portada. No es el Countdown ni el Badge del DSDD.
+7. **Título** (`title`): `data.title`, con `config.showTitle`. Centrado debajo de la portada, en dos líneas como mucho.
 
-**Otros tokens del componente.** Tipografía: `story-item.font-family`, `story-item.line-height`. Foco: `story-item.<situación>.focus-ring`,
-`story-item.focus-ring.width`, `story-item.focus-ring.offset`, `story-item.focus-ring.radius`. Movimiento: `story-item.transition-duration`, `story-item.transition-easing`.
-Qué pinta cada uno lo dice su descripción en `story-item.tokens.json`.
+Los valores de cada parte (medidas, colores, tipografía) están en «Configuración del proveedor» del documento de cada plataforma.
 
 ## Estados
 
 | Estado | Qué pasa |
 |---|---|
-| Sin ver | `state.viewed` en `false`: el anillo grueso, en el azul de acción (`story-item.unviewed.ring`), con 3:1 o más contra la pantalla en los dos temas. El nombre accesible termina en `accessibility.unviewedLabel`. |
-| Visto | `state.viewed` en `true`: el anillo fino y gris (`story-item.viewed.ring`), con 3:1 o más. El nombre termina en `accessibility.viewedLabel`. Lo declara quien usa el componente cuando ya se vieron todas las historias del grupo. |
-| Hover y pulsado | En todo el grupo. El anillo toma `story-item.<situación>.ring.hover` y `.active`, más oscuro; la etiqueta no cambia. |
-| Foco de teclado | El anillo de foco `story-item.<situación>.focus-ring`, de `story-item.focus-ring.width`: un rectángulo de esquinas `story-item.focus-ring.radius` que rodea el anillo y la etiqueta, a `story-item.focus-ring.offset` de los dos. |
+| Sin ver | `state.viewed` en `false`: el anillo en el degradado de Coppel. Storyly lo pone delante de los vistos. |
+| Visto | `state.viewed` en `true`: el anillo en el gris de Storyly. Lo calcula y lo guarda Storyly. |
+| Pulsado | Storyly abre su visor con las historias del grupo. Si el widget enseña algún cambio al pulsar o con el cursor en la web, es de Storyly: por confirmar. |
 
 ## Accesibilidad
 
-- Rol `button`, con su posición en la bandeja («2 de 6»). El nombre accesible es `data.label`, el texto del Badge si lo hay y el estado:
-  «Ofertas, Hot Sale, historias nuevas» o «Tendencias, historias vistas» (`accessibility.unviewedLabel` y `accessibility.viewedLabel`);
-  `accessibility.label`, solo si el nombre tiene que ser otro.
-- La imagen es decorativa y no se anuncia. El Badge no se anuncia aparte: su texto va en el nombre del grupo.
-- Activar el grupo con foco (`activate`) es pulsarlo: Intro o Espacio con teclado, y doble toque con el lector de pantalla.
-- Visto y sin ver no dependen solo del color: el anillo cambia de grosor y el nombre lo dice. Los contrastes, en la guía de Stories.
-- Todo el grupo responde al puntero: el área es la de la columna, nunca menor que la mínima de cada plataforma.
+- Lo que se espera: un botón por grupo, con el título como nombre, que se abre con `activate`. La imagen, la estrella y el contador no
+  deberían leerse aparte. Qué anuncia de verdad cada SDK de Storyly está por comprobar en dispositivo (`openQuestions` de Stories).
+- El título del original da 17,41:1 sobre blanco. El anillo sin ver no llega a 3:1 en su tramo claro (1,55:1) y el visto da 1,38:1: visto y
+  sin ver se distinguen solo por el color. El detalle, en la guía de Stories.
 - No se ha probado con lector de pantalla ni en dispositivo: esta guía no lo certifica.
 
 ## Decisiones
 
-- 08/12/2026 · Sale del `_Story` de producción (propiedades `ShowIcon`, `Text`, `ShowStroke` y `ShowText`). Es hijo de Stories y no se usa
-  suelto, como el BottomNavItem en el BottomNav. En Figma, su máster lleva un punto delante (`.StoryItem`), como el `_Story` de producción.
-- 08/12/2026 · **El anillo es sólido, no en degradado.** Producción lo pintaba con un degradado de 2 px. Los semánticos no tienen degradados, y
-  un degradado cambia de contraste a lo largo del anillo, así que no se puede asegurar el 3:1 de WCAG 1.4.11 en todo él. Sin ver va en
-  `action.secondary.border.*`, el color de los indicadores de la norma (el BottomNavItem, el Pagination y el Carousel): 4,24:1 o más.
-- 08/12/2026 · **`ShowStroke` pasa a `state.viewed`.** Un grupo sin anillo no dice si quedan historias por ver: el anillo va siempre, grueso
-  sin ver y fino visto (Instagram y WhatsApp distinguen igual). El círculo entero mide lo mismo en los dos, para que la fila no salte.
-- 08/12/2026 · **La imagen no es un Avatar ni una Image.** El Avatar representa a una persona: «Para un logotipo, un producto o una imagen de
-  contenido: eso es una imagen, no un Avatar» (`avatar.guia.md:44`). La Image tiene proporciones y radio fijos (`image.radius`) y no se
-  recorta en un círculo. Es una parte del StoryItem, con su tamaño y su fondo de carga.
-- 08/12/2026 · **La insignia es un Badge `promotion` con texto** (regla 31), no la estrella de producción (un círculo magenta con una estrella
-  blanca, `ShowIcon`). Un Badge solo con icono es un «nunca» del Badge (`badge.guia.md:58`): una estrella no dice si el grupo es nuevo, una
-  oferta o un favorito. `promotion` es el tono de las ofertas y las rebajas (`badge.guia.md:44`), que es lo que señalan estas historias, y
-  su texto va en el nombre accesible.
-- 08/12/2026 · **La etiqueta va siempre** (producción tenía `ShowText`): es el nombre del grupo y lo que lee el lector de pantalla. Pasa a
-  dos líneas si no cabe, como en producción, y no se recorta.
-- 08/12/2026 · **La imagen mide `spacing.56`, no 72 como en producción** (Avatar de 80 con imagen de 72). Es el espacio semántico más
-  grande que hay hoy (regla 2: la mejor versión con los tokens actuales), y con el anillo el grupo mide 66, lo que deja ver cinco grupos
-  en un teléfono de 390. Si Diseño quiere los 72 de producción, hace falta un semántico de tamaño nuevo: está en el informe.
-- 08/12/2026 · **La imagen es decorativa.** El grupo se llama por su etiqueta; una imagen con texto alternativo lo leería dos veces.
-- 08/12/2026 · Sin estado deshabilitado: un grupo que no se puede abrir no se enseña.
-- 09/12/2026 · **El anillo de foco es un rectángulo redondeado, no un círculo ni un estadio.** Tiene que rodear también la etiqueta,
-  que puede ir en dos líneas y es más ancha que el anillo: un estadio con el radio del círculo cortaba sus letras. Sus esquinas, en
-  `story-item.focus-ring.radius` (`rounded.sm`, 8 px).
-- 08/12/2026 · Todas estas decisiones son propuesta de /dsdd. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
+- 09/12/2026 · **Como el original, no rediseñado** (responsable del DSDD, 09/12/2026, CDS-T118). Sustituye las decisiones del 08/12/2026 que cambiaban el
+  `_Story`: el anillo vuelve al degradado de Coppel (`#F6C971`, `#E35152`, `#7D3D91`), la estrella vuelve en lugar del Badge `promotion`, la
+  imagen vuelve a sus 72,73 dentro de la portada de 80 y el título, a Helvetica Neue Regular 12 con un interlineado del 150 %.
+- 09/12/2026 · **Las propiedades del original, con nombre del contrato**: `ShowIcon` es `config.showPin`, `ShowText` es `config.showTitle` y
+  `Text` es `data.title`. `ShowStroke` no se conserva: Storyly pinta el borde siempre, y lo que cambia es su color con `state.viewed`.
+- 09/12/2026 · **El contador, apagado por defecto** (`config.showCountdown`, el responsable del DSDD, 09/12/2026): el original no lo lleva y Storyly lo enseña
+  en los grupos con fecha de fin. Con los colores por defecto de Storyly hasta que Coppel diga otros (`openQuestions`).
+- 09/12/2026 · **Los datos y el estado los pone Storyly** (norma 1.6.0): la imagen y el título los escribe el equipo de contenido en el panel
+  de Storyly, y `state.viewed` lo calcula el SDK. El contrato los nombra para que el máster, la spec y las pruebas hablen de lo mismo.
+- 09/12/2026 · **El título, en `#1B1A16`**: es el color que pinta el componente del original (su variable). La documentación del original
+  dice `#081754`; la diferencia queda en `openQuestions`.
+- 09/12/2026 · **Las partes se llaman como en Storyly, en inglés**: `cover`, `ring`, `pin`, `countdown` y `title` (regla 32 de /dsdd).
+- 09/12/2026 · Todas estas decisiones son propuesta de /dsdd. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.

@@ -8,10 +8,12 @@ const aqui = path.dirname(fileURLToPath(import.meta.url))
 const FUENTE = path.resolve(aqui, '../../fuente')
 
 // El orden de Fundamentos es el del menú del site (grupo y order del frontmatter), que el generador deja en generado/modelo.json.
-function ordenFundamentos() {
+const leerModelo = () => {
   const f = path.resolve(aqui, '../generado/modelo.json')
-  if (!fs.existsSync(f)) return []
-  const paginas = JSON.parse(fs.readFileSync(f, 'utf8')).paginas
+  return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : { paginas: [], ordenComponentes: [], ordenPatterns: [] }
+}
+function ordenFundamentos() {
+  const paginas = leerModelo().paginas
   const orden = []
   for (const p of paginas) {
     if (!p.grupo) { orden.push(p.titulo); continue }
@@ -29,7 +31,8 @@ export default {
   framework: { name: '@storybook/react-vite', options: {} },
   core: { disableTelemetry: true },
   // En Storybook 11 el orden de la barra lateral vive aquí: `parameters.options.storySort` de preview.js ya no manda.
-  storySorts: [{ order: ['Bienvenida', 'Fundamentos', ordenFundamentos(), 'Componentes', ['Button', ['Documentación', 'Contrato', 'Web', ['Guía de Web', 'Principal', 'Variantes', 'Tamaños', 'Estados', 'Con iconos'], 'Android', ['Guía de Android', 'Vista de referencia'], 'iOS', ['Guía de iOS', 'Vista de referencia']]]], includeNames: true }],
+  // Componentes y patterns: el orden lo escribe el generador (el del menú del site: componentes por categoría y patterns por tipo; dentro, Documentación, Contrato y una carpeta por tecnología).
+  storySorts: [{ order: ['Bienvenida', 'Fundamentos', ordenFundamentos(), 'Componentes', leerModelo().ordenComponentes, 'Patterns', leerModelo().ordenPatterns], includeNames: true }],
   // Sin componentes propios todavía no hay props que documentar; se activa con la librería (plan, F5).
   typescript: { reactDocgen: false },
   async viteFinal(config) {

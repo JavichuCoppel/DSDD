@@ -21,11 +21,18 @@
     {"if": {"required": ["systemRendered"], "properties": {"systemRendered": {"required": ["web"]}}}, "then": {"properties": {"platforms": {"properties": {"web": {"not": {"const": "not-applicable"}}}}}}},
     {"if": {"required": ["systemRendered"], "properties": {"systemRendered": {"required": ["android"]}}}, "then": {"properties": {"platforms": {"properties": {"android": {"not": {"const": "not-applicable"}}}}}}},
     {"if": {"required": ["systemRendered"], "properties": {"systemRendered": {"required": ["ios"]}}}, "then": {"properties": {"platforms": {"properties": {"ios": {"not": {"const": "not-applicable"}}}}}}},
+    {"if": {"required": ["vendorRendered"]}, "then": {"properties": {"schemaVersion": {"not": {"enum": ["1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0", "1.5.0"]}}}}},
+    {"if": {"required": ["vendorRendered"], "properties": {"vendorRendered": {"required": ["web"]}}}, "then": {"properties": {"platforms": {"properties": {"web": {"not": {"const": "not-applicable"}}}}}}},
+    {"if": {"required": ["vendorRendered", "systemRendered"], "properties": {"vendorRendered": {"required": ["web"]}}}, "then": {"properties": {"systemRendered": {"not": {"required": ["web"]}}}}},
+    {"if": {"required": ["vendorRendered"], "properties": {"vendorRendered": {"required": ["android"]}}}, "then": {"properties": {"platforms": {"properties": {"android": {"not": {"const": "not-applicable"}}}}}}},
+    {"if": {"required": ["vendorRendered", "systemRendered"], "properties": {"vendorRendered": {"required": ["android"]}}}, "then": {"properties": {"systemRendered": {"not": {"required": ["android"]}}}}},
+    {"if": {"required": ["vendorRendered"], "properties": {"vendorRendered": {"required": ["ios"]}}}, "then": {"properties": {"platforms": {"properties": {"ios": {"not": {"const": "not-applicable"}}}}}}},
+    {"if": {"required": ["vendorRendered", "systemRendered"], "properties": {"vendorRendered": {"required": ["ios"]}}}, "then": {"properties": {"systemRendered": {"not": {"required": ["ios"]}}}}},
     {"not": {"required": ["platforms"], "properties": {"platforms": {"properties": {"web": {"const": "not-applicable"}, "android": {"const": "not-applicable"}, "ios": {"const": "not-applicable"}}}}}}
   ],
   "properties": {
     "$schema": { "type": "string", "description": "Ruta a este esquema, para que los editores validen mientras se escribe." },
-    "schemaVersion": { "enum": ["1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0", "1.5.0"], "description": "Versión de la norma con la que se escribió el contrato. Va aparte de la versión del componente: la forma y el contenido se versionan por separado." },
+    "schemaVersion": { "enum": ["1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0", "1.5.0", "1.6.0"], "description": "Versión de la norma con la que se escribió el contrato. Va aparte de la versión del componente: la forma y el contenido se versionan por separado." },
     "id": { "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$", "description": "Identificador del componente: en minúsculas y con guiones. Es el nombre de su carpeta y va delante en el nombre de cada fichero (<id>.contrato.json, <id>.guia.md). No cambia nunca." },
     "name": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$", "description": "Nombre del componente, en PascalCase. El mismo en Figma y en código." },
     "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$", "description": "Versión SemVer del contrato. Quitar o renombrar una propiedad es MAJOR; añadir, MINOR; corregir una descripción, PATCH." },
@@ -41,6 +48,11 @@
     "systemRendered": {
       "type": "object", "additionalProperties": false, "minProperties": 1,
       "description": "Norma 1.4.0. En cada plataforma que lo lleva, el componente aplica pero lo pinta el sistema operativo: el control nativo, con su aspecto y sin tokens de componente. El motivo, en una frase, dice qué control nativo es. No vale para una plataforma en not-applicable.",
+      "properties": { "web": { "type": "string", "minLength": 1 }, "android": { "type": "string", "minLength": 1 }, "ios": { "type": "string", "minLength": 1 } }
+    },
+    "vendorRendered": {
+      "type": "object", "additionalProperties": false, "minProperties": 1,
+      "description": "Norma 1.6.0. En cada plataforma que lo lleva, el componente aplica pero lo pinta el SDK de un proveedor externo, con el aspecto de su panel: su documento lleva la sección «Configuración del proveedor». El motivo, en una frase, dice qué proveedor y con qué SDK. No vale para una plataforma en not-applicable ni en una que lleve systemRendered.",
       "properties": { "web": { "type": "string", "minLength": 1 }, "android": { "type": "string", "minLength": 1 }, "ios": { "type": "string", "minLength": 1 } }
     },
     "notApplicable": {

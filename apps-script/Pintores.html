@@ -1358,11 +1358,13 @@ PINTORES['selection-card'] = { pintar: pintarSeleccion, leer: function(form) { r
       [['lun', 'lunes'], ['mar', 'martes'], ['mié', 'miércoles'], ['jue', 'jueves'], ['vie', 'viernes'], ['sáb', 'sábado'], ['dom', 'domingo']].forEach(function (x) {
         var s = texto('', x[0], id + '.weekday.text', tsem, id + '.font-weight'); s.setAttribute('role', 'columnheader'); s.setAttribute('aria-label', x[1]); s.style.height = lado + 'px'; sem.appendChild(s);
       });
-      cal.appendChild(sem);
-      var dias = document.createElement('div'); dias.className = 'vp-fecha-dias'; dias.setAttribute('role', 'grid'); dias.setAttribute('aria-label', 'agosto de 2026'); dias.style.gridTemplateColumns = cols;
+      var rejilla = document.createElement('div'); rejilla.className = 'vp-fecha-rejilla'; rejilla.setAttribute('role', 'grid'); rejilla.setAttribute('aria-label', 'agosto de 2026');
+      rejilla.appendChild(sem);
+      var dias = document.createElement('div'); dias.className = 'vp-fecha-dias'; dias.setAttribute('role', 'rowgroup');
+      var semana = null, celdas = 0, meter = function (x) { if (celdas % 7 === 0) { semana = document.createElement('div'); semana.setAttribute('role', 'row'); semana.style.display = 'contents'; dias.appendChild(semana); } semana.appendChild(x); celdas++; }; dias.style.gridTemplateColumns = cols;
       var tdia = num(tk(pre + 'day-font-size')), radio = num(tk(id + '.day-radius')), anillo = num(tk(id + '.today-border-width')) || 1;
       var NOMBRES = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
-      for (var h = 0; h < 5; h++) dias.appendChild(document.createElement('span'));   // el 1 de agosto de 2026 es sábado: cinco huecos sin días de julio
+      for (var h = 0; h < 5; h++) { var hueco = document.createElement('span'); hueco.setAttribute('role', 'gridcell'); meter(hueco); }   // el 1 de agosto de 2026 es sábado: cinco huecos sin días de julio
       for (var n = 1; n <= 31; n++) {
         var dow = (5 + n - 1) % 7, fuera = n < 13, domingo = dow === 6, elegido = n === 17, hoy = n === 15, quieto = fuera || domingo || apagado;
         var clave = quieto ? '' : elegido ? 'selected-day' : hoy ? 'today' : 'day';
@@ -1375,9 +1377,9 @@ PINTORES['selection-card'] = { pintar: pintarSeleccion, leer: function(form) { r
         if (elegido) c.setAttribute('aria-selected', 'true');
         if (quieto) c.setAttribute('aria-disabled', 'true');
         c.setAttribute('aria-label', NOMBRES[dow] + ', ' + n + ' de agosto de 2026' + (hoy ? ', hoy' : '') + (elegido ? ', elegido' : '') + (fuera || domingo ? ', no disponible' : ''));
-        dias.appendChild(c);
+        meter(c);
       }
-      cal.appendChild(dias);
+      rejilla.appendChild(dias); cal.appendChild(rejilla);
       r.appendChild(cal);
     }
     var pie = document.createElement('div'), ht = num(tk(id + '.helper-font-size')); pie.className = 'vp-campo-pie';
@@ -1800,7 +1802,7 @@ PINTORES['bottom-nav-item'] = { pintar: pintarDestino, leer: function(form) { re
         if (f.estado === 'focus') { var anillo = color(tk(L + 'focus-ring')), ancho = num(tk('focus.width')); if (anillo) { lo.style.outline = (ancho || 2) + 'px solid ' + anillo; lo.style.outlineOffset = -(ancho || 2) + 'px'; } }
         var lado2 = num(tk(L + 'icon-size')) || 16;
         var ic = parte(icono('location', lado2), 'leading-icon'); ic.style.color = c('icon') || ''; lo.appendChild(ic);
-        var et = document.createElement('span'); et.className = 'vp-parte'; et.setAttribute('data-parte', 'label'); et.textContent = 'Entrega en:'; et.style.color = c('label.text') || ''; lo.appendChild(et);
+        var et = document.createElement('span'); et.className = 'vp-parte'; et.setAttribute('data-parte', 'label'); et.textContent = 'Entrega en:'; et.style.color = c('label.text') || ''; lo.appendChild(et); lo.appendChild(document.createTextNode(' '));
         var va = document.createElement('span'); va.className = 'vp-parte vp-topbar-ciudad-valor'; va.setAttribute('data-parte', 'value'); va.textContent = 'Culiacán, Sinaloa'; va.style.color = c('value.text') || '';
         if (num(tk(L + 'value.font-weight')) !== null) va.style.fontWeight = tk(L + 'value.font-weight'); lo.appendChild(va);
         var ch = parte(icono('chevron-down', lado2), 'expand-icon'); ch.style.color = c('icon') || ''; lo.appendChild(ch);
@@ -1858,7 +1860,7 @@ PINTORES['tabs'] = { pintar: pintarPestanas, leer: function(form) { return { var
     var lh = num(tk(id + '.line-height')); if (lh !== null) et.style.lineHeight = lh;
     r.appendChild(et);
     var n = Number(f.count) || 0;
-    if (n > 0) { r.appendChild(pintarCuentaEnLinea(n, 999, 'counter', false)); r.setAttribute('aria-label', (f.texto || 'Descripción') + ', ' + (f.cuenta || String(n))); }
+    if (n > 0) { r.appendChild(document.createTextNode(' ')); r.appendChild(pintarCuentaEnLinea(n, 999, 'counter', false)); r.setAttribute('aria-label', (f.texto || 'Descripción') + ', ' + (f.cuenta || String(n))); }
     var ind = document.createElement('span'); ind.className = 'vp-parte vp-pestana-ind'; ind.setAttribute('data-parte', 'indicator'); ind.setAttribute('aria-hidden', 'true');
     ind.style.height = (num(tk(id + '.indicator-height')) || 3) + 'px'; ind.style.background = c('indicator') || 'transparent';
     r.appendChild(ind);
@@ -1973,7 +1975,7 @@ PINTORES['pagination-item'] = { pintar: pintarNumeroPag, leer: function(form) { 
   function casillaTabla(clave, v, talla, nombre) {
     var o = pintarCasilla('checkbox', { variant: v, size: talla, estado: 'default', texto: nombre }); if (!o) return null;
     var et = o.querySelector('[data-parte="label"]'); if (et) et.parentNode.removeChild(et);   // la etiqueta, oculta (config.labelHidden)
-    o.setAttribute('data-parte', clave); o.setAttribute('aria-label', nombre); o.setAttribute('data-tabla-casilla', v); o.style.flex = 'none';
+    o.setAttribute('data-parte', clave); o.setAttribute('role', 'checkbox'); o.setAttribute('aria-checked', v === 'checked' ? 'true' : v === 'indeterminate' ? 'mixed' : 'false'); o.setAttribute('aria-label', nombre); o.setAttribute('data-tabla-casilla', v); o.style.flex = 'none';
     return o;
   }
   function celdaTabla(c, talla, compacta) {
@@ -2799,140 +2801,110 @@ PINTORES['announcement-bar'] = { pintar: pintarCintillo, leer: function(form) { 
 // @pintor:announcement-bar:fin
 
 // @pintor:story-item
-  // Un grupo de Stories (08/12/2026, CDS-T61): f = { variant (unviewed o viewed, de GRUPOS_VISTA), estado (hover, press o focus),
-  // texto (la etiqueta), badge (el texto del Badge promotion, o nada), n (el número del hueco de la imagen) }. El círculo de la imagen
-  // (story-item.image-size, recortada por story-item.radius) dentro del anillo, separado por story-item.ring-gap; el anillo, de
-  // story-item.<situación>.ring-width: el círculo entero mide lo mismo sin ver y visto. El Badge, centrado sobre el borde inferior del
-  // anillo (regla 31). Un botón con su nombre: etiqueta, Badge y estado. f.margen: lo que la etiqueta puede salirse a cada lado.
+  // Un grupo de Stories (09/12/2026, CDS-T118). Lo pinta Storyly (vendorRendered, norma 1.6.0): no tiene tokens, y cada valor sale de la
+  // tabla «Configuración del proveedor» de su documento (D.componentes[id].proveedor, que arma Nucleo.gs): la de Android en la vista
+  // mobile (portada circular) y la de Web en la desktop (cuadrado de esquinas redondeadas). Lo que separa la portada del título está en la
+  // tabla de Stories. f = { variant (unviewed o viewed), vista (mobile o desktop), texto (el título), pin, countdown, title, n (el hueco
+  // de la imagen) }. La imagen es contenido del equipo de contenido: aquí, un hueco con surface.background.primary. La estrella es un
+  // trazado provisional, de dos tercios del círculo (24 y 16 en el original), como la pausa del Carousel.
+  function ajustesProv(id, vista) { var p = ((D.componentes || {})[id] || {}).proveedor || {}; return p[vista === 'desktop' ? 'web' : 'android'] || p.ios || {}; }
+  function provTexto(a, k) { return a[k] === undefined || a[k] === null ? '' : String(a[k]); }
+  function provNum(a, k) { var m = provTexto(a, k).match(/\d+(?:[.,]\d+)?/); return m ? Number(m[0].replace(',', '.')) : null; }
+  function provColores(a, k) { return provTexto(a, k).match(/#[0-9A-Fa-f]{6}\b/g) || []; }
+  // Un degradado («#F6C971 16 % · #E35152 47 % · #7D3D91 80 %», de izquierda a derecha) o un color
+  function provPintura(a, k) {
+    var tramos = provTexto(a, k).match(/#[0-9A-Fa-f]{6}\s*\d+(?:[.,]\d+)?\s*%/g);
+    if (tramos && tramos.length > 1) return 'linear-gradient(90deg, ' + tramos.map(function (t) { var x = t.match(/(#[0-9A-Fa-f]{6})\s*(\d+(?:[.,]\d+)?)/); return x[1] + ' ' + x[2].replace(',', '.') + '%'; }).join(', ') + ')';
+    return provColores(a, k)[0] || '';
+  }
+  // «Bottom right», «Bottom Center»: dónde va sobre la portada
+  function provSitio(el, a, k) {
+    var v = provTexto(a, k).toLowerCase(); el.style.position = 'absolute';
+    if (/top/.test(v)) el.style.top = '0'; else el.style.bottom = '0';
+    if (/right/.test(v)) el.style.right = '0'; else if (/left/.test(v)) el.style.left = '0'; else { el.style.left = '50%'; el.style.transform = 'translateX(-50%)'; }
+  }
+  // La letra de «Title»: Font (familia y peso), Font size, el interlineado y Line count
+  function provLetra(el, a, pre) {
+    var fam = provTexto(a, pre + ' › Font');
+    if (fam) { el.style.fontFamily = '"' + fam.replace(/\s+(Regular|Medium|Bold)$/i, '') + '", sans-serif'; el.style.fontWeight = /bold$/i.test(fam) ? '700' : /medium$/i.test(fam) ? '500' : '400'; }
+    var t = provNum(a, pre + ' › Font size'); if (t !== null) el.style.fontSize = t + 'px';
+    var lh = provNum(a, pre + ' (interlineado)'); if (lh !== null) el.style.lineHeight = String(lh / 100);
+    var n = provNum(a, pre + ' › Line count'); if (n !== null) { el.style.webkitLineClamp = String(n); el.style.lineClamp = String(n); }
+  }
   function pintarGrupoHistoria(id, f) {
-    var comp = (D.componentes || {})[id]; if (!comp) return null;
-    var tk = function (n) { return T[n]; }, v = f.variant === 'viewed' ? 'viewed' : 'unviewed', g = comp.grupos[v] || (id + '.' + v);
-    var est = { hover: 'hover', press: 'active' }[f.estado] || 'default';
-    var img = num(tk(id + '.image-size')) || 56, hueco = num(tk(id + '.ring-gap')) || 0, ancho = num(tk(g + '.ring-width')) || 1, max = num(tk(id + '.unviewed.ring-width')) || ancho;
-    var lado = img + 2 * (hueco + max), etiqueta = f.texto && f.texto !== v ? f.texto : 'Ofertas';
-    var r = document.createElement('button'); r.type = 'button'; r.className = 'vp-historia'; r.setAttribute('data-parte', 'container'); r.style.width = lado + 'px';
-    r.setAttribute('aria-label', [etiqueta, f.badge || '', v === 'viewed' ? 'historias vistas' : 'historias nuevas'].filter(Boolean).join(', '));
-    if (typeof tk(id + '.font-family') === 'string') r.style.fontFamily = tk(id + '.font-family');
-    if (f.estado === 'focus') { var an = color(tk(g + '.focus-ring')), aw = num(tk(id + '.focus-ring.width')), ao = num(tk(id + '.focus-ring.offset')); if (an && aw !== null) { r.style.outline = aw + 'px solid ' + an; r.style.outlineOffset = (ao || 0) + 'px'; } }
-    var anillo = document.createElement('span'); anillo.className = 'vp-parte vp-historia-anillo'; anillo.setAttribute('data-parte', 'ring');
-    anillo.style.width = anillo.style.height = lado + 'px'; anillo.style.boxSizing = 'border-box'; anillo.style.borderRadius = '50%';
-    anillo.style.border = ancho + 'px solid ' + (color(tk(g + '.ring.' + est)) || color(tk(g + '.ring.default')) || 'currentColor');
-    anillo.style.padding = (hueco + max - ancho) + 'px';
-    var im = document.createElement('span'); im.className = 'vp-parte vp-historia-img'; im.setAttribute('data-parte', 'image'); im.setAttribute('aria-hidden', 'true');
-    im.style.width = im.style.height = img + 'px'; im.style.background = color(tk(id + '.image.bg.default')) || '';
-    im.textContent = 'Imagen ' + (f.n || 1);
-    anillo.appendChild(im); r.appendChild(anillo);
-    if (f.badge && (D.componentes || {}).badge) { var b = compuesta(pintarBadge('badge', { variant: 'promotion', texto: f.badge }), 'badge'); if (b) { b.classList.add('vp-historia-insignia'); b.setAttribute('aria-hidden', 'true'); anillo.appendChild(b); } }
-    var et = document.createElement('span'); et.className = 'vp-parte vp-historia-et'; et.setAttribute('data-parte', 'label'); et.textContent = etiqueta; et.setAttribute('aria-hidden', 'true');
-    et.style.color = color(tk(g + '.label.text.' + est)) || color(tk(g + '.label.text.default')) || '';
-    if (num(tk(id + '.font-size')) !== null) et.style.fontSize = tk(id + '.font-size') + 'px';
-    if (num(tk(id + '.font-weight')) !== null) et.style.fontWeight = tk(id + '.font-weight');
-    if (num(tk(id + '.line-height')) !== null) et.style.lineHeight = tk(id + '.line-height');
-    // Con Badge, la etiqueta baja la mitad del alto del Badge (2 × badge.padding-vertical + una línea de su texto), para que no la tape
-    var bpv = num(tk('badge.padding-vertical')) || 0, bfs = num(tk('badge.font-size')) || 12, blh = num(tk('badge.line-height')) || 1.33, balto = 2 * bpv + (blh > 3 ? blh : bfs * blh);
-    et.style.marginTop = ((num(tk(id + '.gap')) || 0) + (f.badge ? Math.ceil(balto / 2) : 0)) + 'px';
-    // La etiqueta puede ocupar además la mitad del hueco entre grupos a cada lado (f.margen, la mitad de stories.gap): «Tendencias» cabe en una línea
-    var mg = num(f.margen) || 0; if (mg) { et.style.width = 'calc(100% + ' + (2 * mg) + 'px)'; et.style.margin = et.style.marginTop + ' -' + mg + 'px 0'; }
-    r.appendChild(et);
+    if (!(D.componentes || {})[id]) return null;
+    var vista = f.vista === 'desktop' ? 'desktop' : 'mobile', a = ajustesProv(id, vista), b = ajustesProv('stories', vista), visto = f.variant === 'viewed';
+    var titulo = f.texto && f.texto !== f.variant ? f.texto : 'Ofertas';
+    var lado = provNum(a, 'Cover (tamaño resultante)'), radio = provNum(a, 'Cover › Radius'), borde = provNum(a, 'Cover › Border') || 0, hueco = provNum(a, 'Cover › Border to cover spacing') || 0;
+    var r = document.createElement('button'); r.type = 'button'; r.className = 'vp-historia'; r.setAttribute('data-parte', 'container');
+    r.style.width = lado !== null ? lado + 'px' : '100%';
+    var po = document.createElement('span'); po.className = 'vp-parte vp-historia-portada'; po.setAttribute('data-parte', 'cover'); po.style.width = '100%';
+    var prop = provTexto(a, 'Cover › Cover ratio').match(/(\d+)\s*:\s*(\d+)/); po.style.aspectRatio = prop ? prop[1] + ' / ' + prop[2] : '1 / 1';
+    var an = document.createElement('span'); an.className = 'vp-parte vp-historia-anillo'; an.setAttribute('data-parte', 'ring'); an.setAttribute('aria-hidden', 'true');
+    an.style.borderRadius = radio === null ? '50%' : radio + 'px'; an.style.padding = borde + 'px';
+    an.style.background = provPintura(a, visto ? 'Cover › Border seen color' : 'Cover › Border unseen color');
+    po.appendChild(an);
+    var im = document.createElement('span'), dentro = borde + hueco; im.className = 'vp-parte vp-historia-img'; im.setAttribute('data-parte', 'image'); im.setAttribute('aria-hidden', 'true');
+    im.style.inset = dentro + 'px'; im.style.borderRadius = radio === null ? '50%' : Math.max(radio - dentro, 0) + 'px';
+    im.style.background = color(T['surface.background.primary']) || ''; im.setAttribute('data-texto', 'Imagen ' + (f.n || 1));
+    po.appendChild(im);
+    if (f.pin) {
+      var pt = provNum(a, 'Pin icon › Size') || 0, pr = provNum(a, 'Pin icon › Radius'), pin = document.createElement('span');
+      pin.className = 'vp-parte vp-historia-pin'; pin.setAttribute('data-parte', 'pin'); pin.setAttribute('aria-hidden', 'true');
+      pin.style.width = pin.style.height = pt + 'px'; pin.style.borderRadius = pr === null ? '50%' : pr + 'px';
+      pin.style.background = provColores(a, 'Pin icon › Background color')[0] || ''; pin.style.color = provColores(a, 'Pin icon › Icon color')[0] || '';
+      provSitio(pin, a, 'Pin icon › Position');
+      var s = document.createElementNS(SVG, 'svg'), p = document.createElementNS(SVG, 'path'), ti = Math.round(pt * 2 / 3);
+      s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('width', ti); s.setAttribute('height', ti); s.setAttribute('fill', 'currentColor'); s.setAttribute('aria-hidden', 'true');
+      p.setAttribute('d', 'M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z'); s.appendChild(p); pin.appendChild(s);
+      po.appendChild(pin);
+    }
+    if (f.countdown) {
+      var cu = document.createElement('span'), cc = provColores(a, 'Cover badge (colores)'), ct = provNum(a, 'Cover › Cover badge › Size');
+      cu.className = 'vp-parte vp-historia-contador'; cu.setAttribute('data-parte', 'countdown'); cu.setAttribute('aria-hidden', 'true');
+      cu.style.background = cc[0] || ''; cu.style.color = cc[1] || ''; if (ct !== null) cu.style.fontSize = ct + 'px';
+      provSitio(cu, a, 'Cover › Cover badge › Position'); cu.textContent = '12:01:24';
+      po.appendChild(cu);
+    }
+    r.appendChild(po);
+    if (f.title) {
+      var et = document.createElement('span'), sep = provNum(b, 'Layout settings › Cover to title spacing');
+      et.className = 'vp-parte vp-historia-et'; et.setAttribute('data-parte', 'title'); et.textContent = titulo;
+      et.style.color = provColores(a, visto ? 'Title › Seen color' : 'Title › Unseen color')[0] || '';
+      provLetra(et, a, 'Title'); if (sep !== null) et.style.marginTop = sep + 'px';
+      r.appendChild(et);
+    }
     return r;
   }
-PINTORES['story-item'] = { pintar: pintarGrupoHistoria, leer: function(form) { return { variant: (form.variant||{}).value || 'unviewed', estado: (form.estado||{}).value || 'default', texto: '' }; } };
+PINTORES['story-item'] = { pintar: pintarGrupoHistoria, leer: function(form) { return { variant: (form.variant||{}).value || 'unviewed', pin: true, title: true, texto: '' }; } };
 // @pintor:story-item:fin
 
-// @pintor:story-viewer
-  // El visor de Stories (08/12/2026, CDS-T61): f = { variant (playing o paused), historia (la actual, desde 1), total, titulo, action
-  // (con la acción de la historia), paused }. Todo sobre story-viewer.bg, la superficie de la pantalla: arriba, un tramo por historia
-  // (story-viewer.progress.*), los vistos llenos, el actual a medias con story-viewer.progress.track-gap entre el relleno y la pista;
-  // debajo, el título, la pausa y cerrar (IconButton tertiary-neutral lg, regla 31); en medio, la historia (un hueco) con las zonas
-  // anterior (el tercio izquierdo) y siguiente (el resto), sin dibujo; abajo, la acción (Button primary lg a todo el ancho).
-  function pintarVisorHistorias(id, f) {
-    var comp = (D.componentes || {})[id]; if (!comp) return null;
-    var tk = function (n) { return T[n]; }, px = function (n) { var v = num(tk(n)); return v === null ? null : v + 'px'; };
-    var total = Math.max(parseInt(f.total, 10) || 5, 1), act = Math.min(Math.max(parseInt(f.historia, 10) || 2, 1), total), detenido = f.paused || f.variant === 'paused';
-    var r = document.createElement('div'); r.className = 'vp-visor'; r.setAttribute('data-parte', 'container'); r.setAttribute('role', 'dialog'); r.setAttribute('aria-label', f.titulo || 'Ofertas');
-    r.style.background = color(tk(id + '.bg.default')) || '';
-    r.style.padding = (px(id + '.padding-top') || '8px') + ' ' + (px(id + '.padding-horizontal') || '12px') + ' ' + (px(id + '.padding-bottom') || '16px');
-    var av = document.createElement('div'); av.className = 'vp-parte vp-visor-avance'; av.setAttribute('data-parte', 'progress'); av.setAttribute('aria-hidden', 'true');
-    if (px(id + '.progress.gap')) av.style.gap = px(id + '.progress.gap');
-    var alto = px(id + '.progress.height') || '4px', radio = num(tk(id + '.progress.radius')), rad = radio !== null ? Math.min(radio, 999) + 'px' : '999px';
-    var relleno = color(tk(id + '.progress.fill.bg.default')) || '', pista = color(tk(id + '.progress.track.bg.default')) || '', sep = px(id + '.progress.track-gap') || '2px';
-    for (var k = 1; k <= total; k++) {
-      var tr = document.createElement('span'); tr.className = 'vp-visor-tramo'; tr.style.height = alto; tr.setAttribute('data-tramo', k < act ? 'visto' : k === act ? 'actual' : 'pendiente');
-      if (k === act) {
-        var ll = document.createElement('span'), pp = document.createElement('span'); ll.style.cssText = pp.style.cssText = 'display:block;height:100%;border-radius:' + rad;
-        ll.style.width = '40%'; ll.style.background = relleno; pp.style.flex = '1'; pp.style.marginLeft = sep; pp.style.background = pista; tr.appendChild(ll); tr.appendChild(pp);
-      } else { tr.style.borderRadius = rad; tr.style.background = k < act ? relleno : pista; }
-      av.appendChild(tr);
-    }
-    r.appendChild(av);
-    var cab = document.createElement('div'); cab.className = 'vp-visor-cab'; if (px(id + '.header-gap')) cab.style.marginTop = px(id + '.header-gap');
-    var ti = document.createElement('span'); ti.className = 'vp-parte vp-visor-titulo'; ti.setAttribute('data-parte', 'title'); ti.textContent = f.titulo || 'Ofertas'; ti.style.flex = '1'; ti.style.minWidth = '0';
-    ti.style.color = color(tk(id + '.title.text.default')) || '';
-    var b = id + '.title.typography'; if (typeof tk(b + '.font-family') === 'string') ti.style.fontFamily = tk(b + '.font-family'); if (px(b + '.font-size')) ti.style.fontSize = px(b + '.font-size');
-    if (num(tk(b + '.font-weight')) !== null) ti.style.fontWeight = tk(b + '.font-weight'); if (num(tk(b + '.line-height')) !== null) ti.style.lineHeight = tk(b + '.line-height');
-    cab.appendChild(ti);
-    var ico = num(tk('icon-button.size.lg.icon-size')) || 24;
-    var pa = compuesta(pintarBotonIcono('icon-button', { variant: 'tertiary-neutral', size: 'lg', estado: 'default', texto: detenido ? 'Reanudar' : 'Pausar' }), 'pause');
-    if (pa) {
-      var s = document.createElementNS(SVG, 'svg'), p = document.createElementNS(SVG, 'path');
-      s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('width', ico); s.setAttribute('height', ico); s.setAttribute('fill', 'currentColor'); s.setAttribute('aria-hidden', 'true');
-      p.setAttribute('d', detenido ? 'M8 5v14l11-7z' : 'M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z'); s.appendChild(p); // pause y play: trazados provisionales, como en el Carousel
-      pa.textContent = ''; pa.appendChild(s); pa.setAttribute('data-icono', detenido ? 'play' : 'pause'); pa.setAttribute('data-visor-boton', ''); cab.appendChild(pa);
-    }
-    var ce = compuesta(pintarBotonIcono('icon-button', { variant: 'tertiary-neutral', size: 'lg', estado: 'default', texto: 'Cerrar' }), 'close');
-    if (ce) { ce.textContent = ''; ce.appendChild(icono('close', ico)); ce.setAttribute('data-visor-boton', ''); cab.appendChild(ce); }
-    r.appendChild(cab);
-    var co = document.createElement('div'); co.className = 'vp-parte vp-visor-historia'; co.setAttribute('data-parte', 'content'); co.setAttribute('role', 'group'); co.setAttribute('aria-label', 'Historia ' + act + ' de ' + total); co.style.width = '100%'; co.style.boxSizing = 'border-box';
-    if (px(id + '.content-gap')) co.style.marginTop = px(id + '.content-gap');
-    co.style.background = color(tk(id + '.content.bg.default')) || ''; var cr = num(tk(id + '.content.radius')); if (cr !== null) co.style.borderRadius = cr + 'px';
-    var ht = document.createElement('span'); ht.className = 'vp-visor-hueco'; ht.textContent = 'Historia ' + act + ' de ' + total; co.appendChild(ht);
-    [['previous', 'Historia anterior'], ['next', 'Historia siguiente']].forEach(function (z) {
-      var e = document.createElement('button'); e.type = 'button'; e.className = 'vp-parte vp-visor-zona vp-visor-' + z[0]; e.setAttribute('data-parte', z[0]); e.setAttribute('aria-label', z[1]); co.appendChild(e);
-    });
-    r.appendChild(co);
-    if (f.action) {
-      var ac = compuesta(pintarBoton('button', { variant: 'primary', size: 'lg', estado: 'default', texto: 'Conoce el plan' }), 'action');
-      if (ac) { ac.classList.add('vp-visor-accion'); ac.setAttribute('data-visor-accion', ''); if (px(id + '.content-gap')) ac.style.marginTop = px(id + '.content-gap'); r.appendChild(ac); }
-    }
-    return r;
-  }
-PINTORES['story-viewer'] = { pintar: pintarVisorHistorias, leer: function(form) { return { variant: (form.variant||{}).value || 'playing', historia: 2, total: 5, action: true, paused: false }; } };
-// @pintor:story-viewer:fin
-
 // @pintor:stories
-  // Stories (08/12/2026, CDS-T61): f = { variant (tray, la bandeja sola; open, con el visor de un grupo abierto), historia, estado
-  // (del segundo grupo, sin ver), badge, action, paused }. La bandeja es una lista que se desplaza en horizontal, sin flechas, desde el
-  // margen de la rejilla (stories.screen-margin) y con stories.gap entre grupos: los sin ver primero, los vistos detrás. Con open, el
-  // visor (StoryViewer) va debajo de la bandeja para verlos juntos: en la app cubre la pantalla. Responde cada grupo como un StoryItem,
-  // y la pausa, cerrar y la acción como el IconButton y el Button que son (interactuar).
+  // Stories (09/12/2026, CDS-T118): la barra de Storyly, que pinta Storyly (vendorRendered): sin tokens. El relleno, la separación entre
+  // grupos, el fondo y cuántos grupos caben salen de su tabla «Configuración del proveedor» (la de Android en mobile; la de Web en desktop,
+  // donde la portada no tiene medida: sale de Story groups per view y del ancho de la barra, con medio grupo asomando). f = { variant
+  // (mobile o desktop), vistos (cuántos de los cinco se han visto: Storyly los pone detrás), pin, countdown (en el primero), title }.
+  // Cada grupo es un StoryItem. El visor es de Storyly y no se pinta.
   function pintarHistorias(id, f) {
-    var comp = (D.componentes || {})[id]; if (!comp || !(D.componentes || {})['story-item']) return null;
-    var tk = function (n) { return T[n]; }, px = function (n) { var v = num(tk(n)); return v === null ? null : v + 'px'; };
-    var GRUPOS = [['Ofertas', 'unviewed', 'Hot Sale'], ['Exclusivos en línea', 'unviewed', ''], ['Hogar de ensueño', 'viewed', ''], ['Tendencias', 'viewed', '']];
-    var r = document.createElement('div'); r.className = 'vp-historias'; r.setAttribute('data-parte', 'container');
+    if (!(D.componentes || {})[id] || !(D.componentes || {})['story-item']) return null;
+    var vista = f.variant === 'desktop' ? 'desktop' : 'mobile', a = ajustesProv(id, vista);
+    var TITULOS = ['Ofertas', 'Hogar de ensueño', 'Exclusivos en línea', 'Tendencias', 'Lo nuevo'], nv = parseInt(f.vistos, 10), vistos = Math.max(0, Math.min(TITULOS.length, isNaN(nv) ? 2 : nv));
+    var r = document.createElement('div'); r.className = 'vp-historias'; r.setAttribute('data-parte', 'container'); r.setAttribute('data-vista', vista);
+    var fondo = provColores(a, 'Layout settings › Bar background color')[0]; if (fondo) r.style.background = fondo;
     var fila = document.createElement('div'); fila.className = 'vp-parte vp-historias-fila'; fila.setAttribute('data-parte', 'items'); fila.setAttribute('role', 'list'); fila.setAttribute('aria-label', 'Historias');
-    if (px(id + '.gap')) fila.style.gap = px(id + '.gap');
-    fila.style.padding = (px(id + '.padding-vertical') || '8px') + ' ' + (px(id + '.screen-margin') || '12px');
-    GRUPOS.forEach(function (g, i) {
-      var e = i === 1 ? (f.estado || 'default') : 'default';
-      var o = pintarGrupoHistoria('story-item', { variant: g[1], estado: e, texto: g[0], badge: i === 0 && f.badge !== false ? g[2] : '', n: i + 1, margen: (num(tk(id + '.gap')) || 0) / 2 });
+    fila.style.padding = ['Top', 'Right', 'Bottom', 'Left'].map(function (k) { return (provNum(a, 'Layout settings › Padding › ' + k) || 0) + 'px'; }).join(' ');
+    var gap = provNum(a, 'Layout settings › Story group spacing') || 0, porVista = vista === 'desktop' ? provNum(a, 'Layout settings › Story groups per view') : null; fila.style.gap = gap + 'px';
+    var ancho = porVista ? 'calc((100% - ' + (porVista * gap) + 'px) / ' + (porVista + 0.5) + ')' : '';
+    TITULOS.forEach(function (t, i) {
+      var visto = i >= TITULOS.length - vistos;
+      var o = pintarGrupoHistoria('story-item', { variant: visto ? 'viewed' : 'unviewed', vista: vista, texto: t, pin: !!f.pin, countdown: !!f.countdown && i === 0, title: !!f.title, n: i + 1 });
       if (!o) return;
-      var li = document.createElement('span'); li.setAttribute('role', 'listitem'); li.className = 'vp-historias-elem';
-      o.setAttribute('data-historia', g[1]); o.setAttribute('data-historia-estado', e); o.setAttribute('aria-posinset', String(i + 1)); o.setAttribute('aria-setsize', String(GRUPOS.length));
-      li.appendChild(o); fila.appendChild(li);
+      var li = document.createElement('span'); li.setAttribute('role', 'listitem'); li.className = 'vp-historias-elem'; if (ancho) li.style.width = ancho;
+      o.setAttribute('data-historia', visto ? 'viewed' : 'unviewed'); li.appendChild(o); fila.appendChild(li);
     });
     r.appendChild(fila);
-    if (f.variant === 'open' && (D.componentes || {})['story-viewer']) {
-      var vi = pintarVisorHistorias('story-viewer', { variant: f.paused ? 'paused' : 'playing', historia: f.historia || 2, total: 5, titulo: 'Ofertas', action: f.action !== false, paused: !!f.paused });
-      if (vi) { vi.setAttribute('data-parte', 'viewer'); vi.classList.add('vp-parte'); r.appendChild(vi); }
-    }
     return r;
   }
-PINTORES['stories'] = { pintar: pintarHistorias, leer: function(form) { return { variant: form.variant.value, historia: form.historia.value, estado: form.estado.value, badge: form.badge.checked, action: form.action.checked, paused: form.paused.checked, texto: '' }; },
-  interactuar: function(el, f) {
-    [].forEach.call(el.querySelectorAll('[data-historia]'), function(o) { interactuar('story-item', o, { variant: o.getAttribute('data-historia'), estado: o.getAttribute('data-historia-estado') }); });
-    [].forEach.call(el.querySelectorAll('[data-visor-boton]'), function(o) { interactuar('icon-button', o, { variant: 'tertiary-neutral', estado: 'default' }); });
-    [].forEach.call(el.querySelectorAll('[data-visor-accion]'), function(o) { interactuar('button', o, { variant: 'primary', estado: 'default' }); });
-  } };
+PINTORES['stories'] = { pintar: pintarHistorias, leer: function(form) { return { variant: form.variant.value, vistos: form.vistos.value, pin: form.pin.checked, countdown: form.countdown.checked, title: form.title.checked, texto: '' }; } };
 // @pintor:stories:fin
 

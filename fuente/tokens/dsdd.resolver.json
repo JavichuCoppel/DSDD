@@ -69,10 +69,7 @@
         { "$ref": "componentes/top-bar.tokens.json" },
         { "$ref": "componentes/carousel.tokens.json" },
         { "$ref": "componentes/countdown.tokens.json" },
-        { "$ref": "componentes/announcement-bar.tokens.json" },
-        { "$ref": "componentes/stories.tokens.json" },
-        { "$ref": "componentes/story-item.tokens.json" },
-        { "$ref": "componentes/story-viewer.tokens.json" }
+        { "$ref": "componentes/announcement-bar.tokens.json" }
       ]
     }
   },

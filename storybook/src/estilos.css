@@ -92,3 +92,27 @@
 /* Muestra y hex en una línea y separados: el margen de .dsdd-pm-chica lo anulaba el reinicio de span de los docs. */
 .dsdd-valor-color.dsdd-valor-color { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
 .dsdd-valor-color.dsdd-valor-color .dsdd-pm-chica { margin: 0; }
+
+/* Componentes con el motor del site (Pieza.jsx). Los lienzos del site tienen fondo blanco fijo: aquí siguen al tema elegido. */
+.dsdd-vp { margin: 12px 0; font-family: 'Poppins', system-ui, sans-serif; color: #0B1751; }
+/* En una historia, el área interactiva ya va dentro del marco de Storybook: sin la segunda caja del site */
+.dsdd-vp.dsdd-vp .vp-juego { border: 0; padding: 0; }
+.dsdd-vp.dsdd-vp .vp, .dsdd-vp.dsdd-vp .vp-fijo, .dsdd-vp.dsdd-vp .vp-lienzo { background: var(--dsdd-fondo, #fff); }
+.dsdd-rejilla-vp { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.dsdd-rejilla-vp figure { margin: 0; }
+.dsdd-rejilla-vp figcaption { text-align: center; margin-top: 6px; }
+/* El nombre de cada valor, en su píldora: se lee igual sobre el fondo claro y sobre el oscuro */
+.dsdd-rejilla-vp figcaption code { font-size: 12px; background: #EEF0FA; color: #0B1751; padding: 2px 8px; border-radius: 6px; }
+.sbdocs-content .dsdd-cabecera-comp p.dsdd-intro { font-size: 16px; color: #3B4053; }
+.sbdocs-content .dsdd-cabecera-comp p.dsdd-meta { font-size: 13px; color: #646980; }
+.sbdocs-content ul.dsdd-plats { list-style: none; padding: 0; margin: 8px 0 12px; display: grid; gap: 6px; }
+.sbdocs-content ul.dsdd-plats li { margin: 0; padding: 0; font-size: 14px; line-height: 1.5; }
+.sbdocs-content ul.dsdd-plats small { font-size: 13px; color: #646980; }
+.sbdocs-content span.dsdd-estado,
+.dsdd-estado { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #EEF0FA; color: #0B1751; }
+.sbdocs-content span.dsdd-estado.e-stable, .dsdd-estado.e-stable { background: #E5FAED; color: #0A5C2E; }
+.sbdocs-content span.dsdd-estado.e-not-applicable, .dsdd-estado.e-not-applicable { background: #F1F1F4; color: #3B4053; }
+.sbdocs-content span.dsdd-estado.e-deprecated, .dsdd-estado.e-deprecated { background: #FFEBEA; color: #8A1C14; }
+/* El interruptor de los controles (False/True) pinta la opción no elegida con la tinta a media opacidad: 3,23:1 sobre su fondo
+   (axe, 09/12/2026). Con la tinta suave, entera, pasa de 4,5:1; la elegida se sigue distinguiendo por su caja blanca. */
+.docblock-argstable label[aria-label] > span[aria-hidden='true'] { color: #3B4053; opacity: 1; }

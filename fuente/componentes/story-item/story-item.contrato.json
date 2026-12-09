@@ -1,20 +1,22 @@
 {
   "$schema": "../../schemas/contrato.schema.json",
-  "schemaVersion": "1.3.0",
+  "schemaVersion": "1.6.0",
   "id": "story-item",
   "name": "StoryItem",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "category": "containers",
-  "description": "Abre un grupo de historias desde la bandeja de Stories, con su imagen en un círculo, su etiqueta y un anillo que dice si quedan historias por ver. Nunca se usa suelto: vive en la bandeja, que es quien abre el visor.",
+  "description": "Abre un grupo de historias de Storyly desde la barra de Stories: su portada con el anillo en degradado, la estrella, el contador y el título. Nunca se usa suelto, y lo pinta Storyly con la configuración de su panel.",
   "partOf": "stories",
   "owner": "Equipo DSDD",
   "platforms": {
-    "web": "not-applicable",
+    "web": "beta",
     "android": "beta",
     "ios": "beta"
   },
-  "notApplicable": {
-    "web": "Es parte de Stories, que no existe en web: allí las promociones van en el Carousel."
+  "vendorRendered": {
+    "web": "Storyly, con su SDK para la web: cada grupo es una portada cuadrada de esquinas redondeadas (vista Desktop). Su aspecto se configura en el panel de Storyly.",
+    "android": "Storyly, con su SDK de Android: cada grupo es una portada circular (vista Mobile). Su aspecto se configura en el panel de Storyly.",
+    "ios": "Storyly, con su SDK de iOS: cada grupo es una portada circular (vista Mobile). Su aspecto se configura en el panel de Storyly."
   },
   "anatomy": [
     {
@@ -22,115 +24,106 @@
       "kind": "container",
       "required": true,
       "interactive": true,
-      "description": "El grupo entero: la columna con el anillo, la imagen y la etiqueta, del ancho del anillo. Se pulsa en cualquier punto y abre el visor con ese grupo."
+      "description": "El grupo entero: la columna con la portada y el título debajo, centrados. Al pulsarlo, Storyly abre el visor con las historias del grupo."
+    },
+    {
+      "name": "cover",
+      "kind": "container",
+      "required": true,
+      "description": "La portada del grupo (Cover en Storyly): el anillo con la imagen dentro. La estrella y el contador van encima de ella, en sus esquinas."
     },
     {
       "name": "ring",
       "kind": "indicator",
       "required": true,
-      "description": "El anillo alrededor de la imagen, separado de ella por un hueco del color de la pantalla. Sin ver, grueso y del color de acción; visto, fino y gris. Dice si quedan historias por ver por el grosor y por el color, no solo por el color."
+      "description": "El borde de la portada (Border en Storyly), separado de la imagen por un hueco. Sin ver, en el degradado de Coppel; visto, en el gris de Storyly."
     },
     {
       "name": "image",
       "kind": "indicator",
       "required": true,
-      "description": "La imagen del grupo (data.image) recortada en un círculo: una foto de producto, la portada de la promoción o el logotipo de la marca. Mientras carga, o si no llega, el círculo se queda con su fondo neutro. Es decorativa: el grupo se llama por su etiqueta."
+      "description": "La imagen de portada del grupo (data.image), recortada con la forma de la portada. Es decorativa: el grupo se llama por su título."
     },
     {
-      "name": "badge",
-      "kind": "indicator",
-      "presentWhen": "data.badge",
-      "description": "Es un Badge promotion, centrado sobre el borde inferior del anillo, con el texto de data.badge («Hot Sale», «Nuevo»). Solo con texto: una estrella o un punto sin texto no dicen nada."
+      "name": "pin",
+      "kind": "icon",
+      "presentWhen": "config.showPin",
+      "description": "La estrella de Storyly (Pin icon): un círculo magenta con una estrella blanca, abajo a la derecha de la portada. No es el Badge del DSDD: la pinta Storyly."
     },
     {
-      "name": "label",
+      "name": "countdown",
       "kind": "text",
-      "required": true,
-      "description": "El nombre del grupo («Ofertas», «Hogar de ensueño»), centrado debajo del anillo y en dos líneas como mucho, del ancho del anillo. No se recorta en una línea: pasa a la segunda."
+      "presentWhen": "config.showCountdown",
+      "description": "El contador de Storyly (Cover badge): el tiempo que le queda al grupo, en una píldora abajo, en el centro de la portada («12:01:24»). No es el Countdown ni el Badge del DSDD: lo pinta Storyly."
+    },
+    {
+      "name": "title",
+      "kind": "text",
+      "presentWhen": "config.showTitle",
+      "description": "El título del grupo (Title en Storyly), centrado debajo de la portada y en dos líneas como mucho."
     }
   ],
   "componentId": {
     "required": true,
-    "description": "Identificador del grupo para los tests (por ejemplo, home-stories-ofertas)."
+    "description": "Identificador del grupo para los tests (por ejemplo, home-stories-ofertas), si el SDK de Storyly permite ponerlo: por confirmar en cada plataforma."
   },
   "data": [
-    {
-      "name": "value",
-      "type": "string",
-      "required": true,
-      "description": "El valor que identifica el grupo en la bandeja («ofertas»). No se pinta: es lo que recibe onValueChange de Stories al pulsarlo y lo que guarda su bindings.value mientras el grupo se ve."
-    },
     {
       "name": "image",
       "type": "string",
       "required": true,
       "part": "image",
-      "description": "La dirección de la imagen del grupo, que da el proveedor de las historias. Se recorta en un círculo: lo importante, en el centro."
+      "description": "La imagen de portada del grupo. La sube el equipo de contenido al panel de Storyly, no la pone el código."
     },
     {
-      "name": "badge",
-      "type": "string",
-      "part": "badge",
-      "maxWords": 2,
-      "description": "El texto del Badge sobre el anillo («Hot Sale», «Nuevo»), sin punto final. Sin él, no hay Badge."
-    },
-    {
-      "name": "label",
+      "name": "title",
       "type": "string",
       "required": true,
-      "part": "label",
+      "part": "title",
       "maxWords": 3,
-      "description": "El nombre del grupo, sin punto final («Ofertas», «Exclusivos en línea»). Es el nombre accesible del grupo y el título del visor."
+      "description": "El título del grupo, sin punto final («Ofertas», «Exclusivos en línea»). Lo escribe el equipo de contenido en el panel de Storyly."
     }
   ],
   "bindings": [],
-  "config": [],
+  "config": [
+    {
+      "name": "showPin",
+      "type": "boolean",
+      "default": true,
+      "part": "pin",
+      "description": "Si se ve la estrella sobre la portada. En Storyly, la lleva el grupo fijado (Pin) en el panel; el original de Coppel la enseña en todos los grupos."
+    },
+    {
+      "name": "showCountdown",
+      "type": "boolean",
+      "default": false,
+      "part": "countdown",
+      "description": "Si se ve el contador del tiempo que le queda al grupo. En Storyly sale cuando el grupo tiene fecha de fin y el contador activado en el panel; el original de Coppel no lo lleva."
+    },
+    {
+      "name": "showTitle",
+      "type": "boolean",
+      "default": true,
+      "part": "title",
+      "description": "Si se ve el título debajo de la portada (Title en Storyly, encendido o apagado para todo el widget)."
+    }
+  ],
   "state": [
     {
       "name": "viewed",
       "type": "boolean",
       "default": false,
       "part": "ring",
-      "tokens": [
-        "story-item.unviewed.*",
-        "story-item.viewed.*"
-      ],
-      "description": "Si ya se han visto todas las historias del grupo. Lo declara quien usa el componente, que guarda qué historias se han visto entre sesiones: no se deduce. Visto, el anillo pasa a fino y gris; sin ver, grueso y del color de acción."
+      "description": "Si ya se han visto todas las historias del grupo. Lo calcula y lo guarda el SDK de Storyly, no la app (norma 1.6.0): visto, el anillo pasa al gris de Storyly y el grupo se va detrás de los que quedan por ver."
     }
   ],
-  "interactions": {
-    "container": [
-      "hover",
-      "press",
-      "keyboard-focus"
-    ]
-  },
+  "interactions": {},
   "accessibility": {
     "role": "button",
     "keyboard": [
       "activate"
     ],
-    "properties": [
-      {
-        "name": "label",
-        "type": "string",
-        "description": "Nombre accesible cuando tiene que ser distinto de data.label."
-      },
-      {
-        "name": "unviewedLabel",
-        "type": "string",
-        "default": "Historias nuevas",
-        "part": "ring",
-        "description": "Lo que se lee detrás del nombre cuando quedan historias por ver («Ofertas, Hot Sale, historias nuevas»): el anillo no puede ser la única señal."
-      },
-      {
-        "name": "viewedLabel",
-        "type": "string",
-        "default": "Historias vistas",
-        "part": "ring",
-        "description": "Lo que se lee detrás del nombre cuando ya se han visto todas («Tendencias, historias vistas»)."
-      }
-    ]
+    "properties": []
   },
   "events": [],
   "constraints": [],
@@ -139,16 +132,20 @@
   },
   "rules": {
     "always": [
-      "Dentro de la bandeja de Stories, siempre: la bandeja guarda el grupo abierto y avisa del cambio.",
-      "Imagen y etiqueta juntas, y la etiqueta dice qué hay dentro, sin punto final.",
-      "Todo el grupo se pulsa, no solo el círculo.",
-      "El estado visto, también en el nombre accesible: accessibility.unviewedLabel o accessibility.viewedLabel."
+      "Dentro de la barra de Stories, siempre: los grupos los pinta y los ordena Storyly.",
+      "Portada y título juntos, y el título dice qué hay dentro, sin punto final.",
+      "Los colores, las medidas y la tipografía, los del panel de Storyly que dice el documento de cada plataforma."
     ],
     "never": [
-      "Un grupo suelto, fuera de la bandeja de Stories.",
-      "Un anillo en degradado o de un color que no sea el de su estado: el anillo dice si quedan historias por ver.",
-      "Un Badge sin texto, solo con un icono o un punto.",
-      "Texto dentro de la imagen que no esté también en la etiqueta."
+      "Un grupo suelto, fuera de la barra de Stories.",
+      "Texto dentro de la imagen de portada que no esté también en el título.",
+      "Un anillo, una estrella o un contador dibujados con los tokens del DSDD: son de Storyly."
     ]
-  }
+  },
+  "openQuestions": [
+    "¿Coppel fija (Pin) todos los grupos o solo algunos? El original enseña la estrella en todos; en Storyly sale solo en los grupos fijados.",
+    "¿Qué colores tiene en Coppel el contador (Cover badge) y el anillo de un grupo visto? El original no los define, y la propuesta lleva los de Storyly por defecto.",
+    "¿El título va en #1B1A16 (el color del original) o en #081754 (el que dice su documentación)? La propuesta lleva el del componente.",
+    "¿Se puede poner un identificador de test en cada grupo con los SDK de Storyly?"
+  ]
 }

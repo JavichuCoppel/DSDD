@@ -2,125 +2,137 @@
 
 ## Definición
 
-> **Borrador (08/12/2026, CDS-T61).** Propuesta de /dsdd, pendiente de revisar con Diseño y con el equipo de desarrollo. Sale del `StorySet`
-> y el `_Story` de producción (Android `262:18881`, iOS Retail `2262:2858`, Android Retail `579:1425`), tomados como inventario de casos; el
-> visor no existe en ningún Figma de producción y se diseña desde los sistemas de referencia. Los nombres nativos que siguen «por confirmar»
-> los cierra el equipo de desarrollo en el documento de cada plataforma.
+> **Borrador (09/12/2026, CDS-T118).** Propuesta de /dsdd, pendiente de revisar con Diseño y con el equipo de desarrollo. Sustituye a la
+> versión del 08/12/2026, que rediseñó el componente con los tokens del DSDD: Stories es el widget de Storyly, y se documenta tal como Coppel
+> lo tiene configurado, como el `StorySet` del archivo Android Beta Componentes Base (`262:18894`). Los nombres nativos que siguen
+> «por confirmar» los cierra el equipo de desarrollo en el documento de cada plataforma.
 
-Enseña en una fila de círculos las historias de Coppel y de sus marcas, dice de un vistazo cuáles quedan por ver y las abre a pantalla
-completa, una detrás de otra. Es un formato breve y temporal para lo que dura poco: la promoción de la semana, la novedad de un producto, un
-servicio Coppel o el contenido de una marca. Sirve para que se vuelva a la app a ver qué hay de nuevo, no para explicar nada con calma.
+Enseña en una fila las historias que Coppel publica en **Storyly**, un servicio externo de historias, y las abre a pantalla completa al
+pulsar un grupo. Es un formato breve y temporal para lo que dura poco: la promoción de la semana, la novedad de un producto o un servicio
+Coppel. Sirve para que se vuelva a la app a ver qué hay de nuevo, no para explicar nada con calma.
 
-Tiene dos piezas y una API: la **bandeja**, la fila de grupos que se desplaza en horizontal, y el **visor**, que se abre encima de todo al
-pulsar un grupo. Cada grupo es un **StoryItem** y el visor es el **StoryViewer**; los dos son partes de Stories (`partOf`), con su contrato,
-y no se usan sueltos. Stories guarda qué grupo se ve (`bindings.value`) y lleva el visor de un grupo al siguiente.
+**No es un componente que dibuje el DSDD: lo pinta Storyly** (`vendorRendered`, norma 1.6.0). La barra, los grupos y el visor salen del SDK
+de Storyly en cada plataforma, y su aspecto se configura en el panel de Storyly, no con los tokens del DSDD. Lo que documenta el DSDD es
+cómo lo tiene configurado Coppel (la sección «Configuración del proveedor» de cada plataforma), cuándo se usa y qué avisa a la app.
+
+Cada grupo es un **StoryItem**, parte de Stories (`partOf`): su portada con el anillo, la estrella, el contador y el título. El **visor** a
+pantalla completa también es de Storyly, y no tiene contrato en el DSDD.
 
 Dónde acaba y empieza su vecino: el **Carousel** enseña piezas del mismo tipo en el sitio de una y se recorre a mano o solo, dentro de la
-pantalla; Stories abre su contenido a pantalla completa, avanza solo por definición y recuerda lo que ya se vio. Una **lista** o una
-**Card** son para lo que hay que leer o comparar. El contenido y su duración los da un proveedor externo: el DSDD es dueño de la bandeja
-y del visor, no de lo que enseñan.
+pantalla; Stories abre su contenido a pantalla completa y Storyly recuerda lo que ya se vio. Una **lista** o una **Card** son para lo que hay
+que leer o comparar.
 
 ## Casos de uso
 
-En la portada de las apps, debajo de la barra superior, con los grupos del proveedor:
+En la portada de las apps y de la web, debajo de la barra superior, con los grupos que publica el equipo de contenido en Storyly:
 
-- **Promociones breves y campañas** (Hot Sale, Buen Fin, ofertas de temporada): «Ofertas», «Exclusivos en línea». Caducan con la campaña.
-- **Novedades de producto o de una categoría**: «Tendencias», «Hogar de ensueño».
-- **Servicios Coppel**: crédito, seguros, la cuenta, con una acción que lleva al servicio («Conoce el plan»).
-- **Contenido de marcas**: una marca enseña sus productos en formato corto.
+- **Promociones breves y actualizaciones** (Hot Sale, Buen Fin, ofertas de temporada): «Ofertas», «Exclusivos en línea». Caducan con la campaña.
+- **Destacar productos o servicios**: «Tendencias», «Hogar de ensueño», «Lo nuevo», una marca como «LG».
+- **Contenido narrativo en formato corto**, una experiencia visual inmersiva a pantalla completa.
 
-En la bandeja, los grupos sin ver van primero y los vistos detrás; dentro de cada grupo, el orden lo da el proveedor. Al abrir un grupo, el
-visor empieza en la primera historia que no se haya visto y, al acabar el grupo, sigue con el siguiente.
+En las apps, Storyly enseña los grupos como círculos (vista Mobile); en la web, como portadas cuadradas grandes de esquinas redondeadas,
+con el título debajo (vista Desktop). Es el mismo widget con otra vista del panel: el mismo componente en las tres plataformas.
+
+### Lo que no se puede cambiar
+
+Las preguntas frecuentes de la documentación del original, que siguen valiendo:
+
+- **¿Se puede modificar el componente?** No: el uso, el contenido y la configuración están limitados a un proveedor externo, y los gestiona
+  la Gerencia Comercial Ecommerce App con Storyly.
+- **¿Se puede cambiar la duración de las historias?** No: depende de la configuración del proveedor.
+- **¿Se puede ver la actividad de otras personas?** No: la visualización está relacionada únicamente con el contenido de la plataforma.
+- **¿El contenido puede tener fechas?** Sí, pero dependen de los contenidos que el proveedor asigna. El contador (`config.showCountdown`
+  del StoryItem) enseña el tiempo que le queda a un grupo con fecha de fin.
 
 ## Cuándo usarlo
 
-- Para historias de Coppel y de sus marcas que caducan: promociones, novedades de producto, servicios Coppel y contenido de marcas.
-- Una bandeja por pantalla, arriba, debajo de la barra superior.
-- Los grupos sin ver, primero; los vistos, detrás.
-- Qué historias se han visto lo guarda quien usa el componente, entre sesiones, y lo declara en state.viewed de cada StoryItem.
-- Cada grupo abre el visor a pantalla completa, desde la primera historia que no se haya visto.
+- Con el contenido que el equipo de contenido publica en el panel de Storyly: promociones breves, novedades de producto y de categoría, y servicios Coppel.
+- Una barra por pantalla, arriba, debajo de la barra superior.
+- Con la configuración del widget que dice el documento de cada plataforma (Configuración del proveedor).
+- La app atiende onActionClick y lleva a su pantalla; el visor lo pinta Storyly.
 
 ## Cuándo no usarlo
 
-- En web: las historias son de las apps. En la web, las promociones van en un Carousel.
+- Para rediseñar el widget con los tokens del DSDD: sus colores, medidas y tipografía se fijan en el panel de Storyly.
 - Para contenido que hay que leer o comparar entero: lo que pasa solo no se puede releer con calma. Eso es una lista, una Card o un Carousel.
 - Para un aviso que no puede perderse: eso es un Alert o un Toast.
-- Historias de otras personas: la bandeja solo enseña contenido de Coppel y de sus marcas.
-- Un grupo sin etiqueta o con una sola letra: la etiqueta dice qué hay dentro.
+- Para ver la actividad de otras personas: solo enseña el contenido de Coppel en Storyly.
 
 ## Variantes y jerarquías
 
-Stories no tiene variantes ni tamaños. Cada grupo está sin ver o visto (`state.viewed` del StoryItem), y el visor está cerrado o abierto
-con un grupo (`bindings.value`).
+Stories no tiene variantes ni tamaños en el contrato. Storyly tiene dos plantillas, Classic view (la de Coppel) y Energized view, y dos
+vistas, Mobile y Desktop: las apps usan la Mobile y la web la Desktop. Qué plantilla y qué valores lleva cada plataforma lo dice su
+documento, en «Configuración del proveedor».
+
+```ejemplo
+mobile pin title: Apps (Mobile)
+desktop pin title: Web (Desktop)
+```
 
 ## Anatomía
 
 ```ejemplo
-open action: Historias
+mobile pin countdown title: Historias
 ```
 
-1. **Bandeja** (`container`): la fila que ocupa el ancho de la pantalla y se desplaza en horizontal, como una lista y sin flechas. El primer
-   grupo empieza en el margen de la rejilla (`stories.screen-margin`) y, al desplazarse, los grupos llegan al borde de la pantalla. Arriba y
-   abajo, `stories.padding-vertical`. No tiene fondo propio.
-2. **Grupos** (`items`): los StoryItem, separados por `stories.gap`; la etiqueta de cada uno puede ocupar la mitad de ese hueco a cada lado. Cada uno es el círculo con su imagen y su anillo, la etiqueta y, si lo
-   hay, un Badge.
-3. **Visor** (`viewer`): el StoryViewer, a pantalla completa, con el avance, el título, la pausa, cerrar, la historia y, si la tiene, su
-   acción. Solo con `bindings.value`.
+1. **Barra** (`container`): la fila de Storyly (Bar view), que ocupa el ancho de la pantalla y se desplaza en horizontal, sin flechas. Su
+   relleno y la separación entre grupos son los de Layout settings en el panel de Storyly.
+2. **Grupos** (`items`): los StoryItem, en el orden que fija Storyly: los que quedan por ver primero. Cada uno es la portada con su anillo,
+   la estrella si el grupo está fijado, el contador si tiene fecha de fin y el título.
 
-Los anillos, la imagen y la etiqueta se pintan con los tokens del StoryItem (`story-item.*`); el visor, con los suyos (`story-viewer.*`).
-El Badge, la pausa, cerrar y la acción son el Badge, el IconButton y el Button del DSDD, con sus tokens: Stories no repite los suyos.
+Nada de la barra lleva tokens del DSDD: los valores de Coppel están en la tabla «Configuración del proveedor» del documento de cada
+plataforma. En Figma, el máster se dibuja con esos valores, sin variables.
 
 ## Estados
 
-Stories no tiene `state`. Lo que cambia es el grupo abierto (`bindings.value`) y, en cada grupo, si ya se vio.
+Stories no tiene `state`. En cada grupo, Storyly guarda si ya se vio (`state.viewed` del StoryItem) y lo pinta.
 
 ```ejemplo
-tray: Visor cerrado
-tray hover: Con el cursor en un grupo sin ver
-open action: Un grupo abierto, con la acción de la historia
+mobile pin title: Dos grupos vistos, detrás
+mobile pin countdown title: Un grupo con fecha de fin
 ```
 
 | Estado | Qué pasa |
 |---|---|
-| Visor cerrado (`bindings.value` vacío) | Solo se ve la bandeja. |
-| Grupo abierto (`bindings.value` con el `data.value` de un StoryItem) | El visor cubre la pantalla con las historias de ese grupo. Al acabar la última, pasa al grupo siguiente de la bandeja; tras el último, se cierra. |
-| Visor cerrado tras verse un grupo | El foco vuelve al StoryItem del último grupo que se veía. Si ya se vieron todas sus historias, quien usa el componente lo declara visto (`state.viewed`) y su anillo pasa a fino y gris. |
-| Hover, pulsado y foco de un grupo | Los del StoryItem. |
+| Barra | Se ven los grupos; los que quedan por ver, primero y con el anillo en degradado. |
+| Grupo abierto | Storyly abre su visor a pantalla completa con las historias del grupo y avisa con `events.onStoryGroupOpen`. Al acabar, pasa al grupo siguiente. |
+| Acción de una historia | Storyly avisa con `events.onActionClick`, con su dirección, y la app lleva a su pantalla. |
+| Grupo visto | Storyly pasa su anillo al gris y lo lleva detrás de los que quedan por ver. |
 
 ## Accesibilidad
 
-- **Rol y nombre.** La bandeja es una lista (`list`) con su nombre, `accessibility.label` («Historias»), que no tiene título a la vista. Cada
-  grupo es un botón con su posición («2 de 6») y un nombre que dice si quedan historias por ver («Ofertas, Hot Sale, historias nuevas»).
-- **Teclado y lector de pantalla.** Con teclado externo o el control por botón, el foco recorre los grupos y la fila se desplaza hasta el
-  que lo tiene; Intro o Espacio lo abren (`activate`). La lista se recorre con los gestos de desplazamiento del lector de pantalla.
-- **Visor.** Al abrirse, el foco entra en él y no sale hasta cerrarlo; al cerrarlo, vuelve al grupo. El detalle, en la guía del StoryViewer.
-- **Contraste.** Medido con la sonda de la propuesta en Coppel Light y Coppel Dark sobre las tres superficies: el anillo sin ver, 4,24:1 o
-  más; el visto, 3,22:1 o más (WCAG 1.4.11); la etiqueta, 10,06:1 o más (WCAG 1.4.3). Visto y sin ver se distinguen también por el grosor del
-  anillo y por el nombre, no solo por el color (WCAG 1.4.1).
+- **Lo que se espera.** La barra es una lista (`list`) y cada grupo, un botón con su título como nombre, al que se llega con el teclado o
+  con el lector de pantalla y que se abre con `activate`; la lista se recorre con `navigate`.
+- **Lo que no asegura el DSDD.** Lo pinta Storyly: qué anuncia cada SDK a TalkBack, a VoiceOver y al lector de pantalla de la web, y si se
+  llega con teclado en la web, está por comprobar en dispositivo (`openQuestions`).
+- **Contraste, medido sobre blanco** (sondas de esta propuesta): el título del original, `#1B1A16`, 17,41:1 (WCAG 1.4.3). El anillo sin ver
+  es un degradado y **no llega a 3:1 en todo él** (WCAG 1.4.11): 1,55:1 en su tramo claro (`#F6C971`), 3,77:1 en el medio y 7,12:1 en el
+  oscuro. El gris de un grupo visto da 1,38:1. Visto y sin ver se distinguen solo por el color del anillo y por el orden (WCAG 1.4.1). La
+  estrella, blanca sobre `#CE2E7A`, 4,89:1.
 
-Comprobado con `validar.mjs` (los roles y los textos) y con la sonda de contraste de la propuesta (los anillos y el visor, con un control
-positivo). No se ha probado con lector de pantalla ni en dispositivo, y esta guía no certifica el contenido de las historias: el contraste
-de una imagen, su texto alternativo y su duración son del proveedor.
+Comprobado con `validar.mjs` (la forma del contrato) y con la sonda de contraste de la propuesta, con un control positivo (negro sobre
+blanco, 21:1). No se ha probado con lector de pantalla ni en dispositivo, y esta guía no certifica el widget de Storyly ni el contenido de
+las historias: el contraste de una imagen, su texto alternativo y su duración son del proveedor.
 
 ## Decisiones
 
-- 08/12/2026 · **Componente exclusivo de las apps** (responsable del DSDD, 15/11/2026, `_por-plataforma.md:148`): Web en `not-applicable`, sin documento; en la web,
-  las promociones van en el Carousel.
-- 08/12/2026 · **El DSDD es dueño de la bandeja y del visor** (responsable del DSDD, 08/12/2026). La documentación de producción decía que el componente no
-  se modifica porque su contenido y su configuración los gestiona un proveedor externo: el contenido y la duración siguen siendo del proveedor,
-  y la bandeja y el visor, que pintan ese contenido en las apps de Coppel, son del DSDD.
-- 08/12/2026 · **Un componente con dos partes con contrato propio**, como la Table con TableRow y TableHeaderCell: el **StoryItem**, que se repite
-  en la bandeja y tiene dato, rol y estado (como el BottomNavItem), y el **StoryViewer**, que no se abre sin la bandeja y avanza por sus grupos.
-  Un solo contrato para los dos mezclaría la API de la fila con la del visor; dos componentes públicos darían una página a un visor que no
-  se usa solo. Si Coppel abre el visor desde fuera de la bandeja (un banner, una notificación), pasa a ser público: está en `openQuestions`.
-- 08/12/2026 · **El grupo abierto es `bindings.value`, con `onValueChange` y el `data.value` del StoryItem como carga**, la misma API que el
-  BottomNav. Vacío, el visor está cerrado.
-- 08/12/2026 · **La bandeja se desplaza como una lista, sin flechas**, como un Carousel `multiple` de las apps (`carousel.guia.md:189`): con teclado externo o el control por botón, el foco recorre los grupos y la fila lo sigue.
-- 08/12/2026 · **Las vistas se recuerdan entre sesiones, y las guarda quien usa el componente** (responsable del DSDD, 22/11/2026). El componente avisa de
-  cada historia que empieza a verse (`onStoryChange` del StoryViewer) y pinta lo que se le declara (`state.viewed`): no guarda nada.
-- 08/12/2026 · **Lo de producción que no es de Stories:** el `.PulsePointer` de iOS Retail (un punto que late sin fin, en cuatro escenas) no
-  forma parte de la bandeja ni del visor; un punto que late sin parar choca además con WCAG 2.2.2 y 2.3.3. La sección oculta de casos de uso
-  de la documentación (*ribbons*, grupos de Badges y rangos de precio) es de la ProductCard.
-- 08/12/2026 · **Lo de negocio que queda abierto** está en `openQuestions`: si el visor se abre fuera de la bandeja, la duración que da el
-  proveedor, si hay vídeo con sonido y cuánto se recuerda lo visto.
-- 08/12/2026 · Todas estas decisiones son propuesta de /dsdd. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
+- 09/12/2026 · **Lo pinta Storyly, y el DSDD lo documenta como está** (responsable del DSDD, 09/12/2026, CDS-T118). Stories no es un componente que
+  diseñe el DSDD: es la librería de Storyly, con su estrella y su contador. Por eso no se aplica la regla 2 de /dsdd (la mejor versión con
+  los tokens actuales): la propuesta del 08/12/2026, con el anillo sólido azul y los tokens del DSDD, se retira, y los colores son los del
+  original. Nace la norma 1.6.0, `vendorRendered`, modelada sobre `systemRendered`.
+- 09/12/2026 · **Sin tokens** (responsable del DSDD, 09/12/2026). Se borran `stories.tokens.json`, `story-item.tokens.json` y `story-viewer.tokens.json`,
+  y no se crea ningún semántico para el degradado: los valores de Storyly viven en la tabla «Configuración del proveedor» de cada
+  plataforma. No había ningún semántico creado para Stories, así que en Foundations no hay nada que revertir.
+- 09/12/2026 · **El visor se retira** (responsable del DSDD, 09/12/2026). Revoca la decisión del 08/12/2026 por la que el DSDD era dueño de la bandeja y
+  del visor: el visor lo pinta Storyly y no tiene contrato. Stories documenta solo la barra y sus grupos (Classic view, Bar view).
+- 09/12/2026 · **En las tres plataformas** (responsable del DSDD, 09/12/2026). Sustituye la decisión del 15/11/2026 (`_por-plataforma.md:148`), que lo
+  dejaba solo en las apps: en la web, Storyly tiene la vista Desktop. Los valores de la web que no están en el original son los de Storyly
+  por defecto, pendientes de la configuración real de Coppel (`openQuestions`).
+- 09/12/2026 · **Lo que avisa a la app son dos eventos del SDK**: la apertura de un grupo (`onStoryGroupOpen`, para la analítica) y la
+  acción de una historia (`onActionClick`, que la app atiende llevando a su pantalla). El grupo abierto ya no es un `bindings.value`:
+  lo lleva Storyly, no la app.
+- 09/12/2026 · **Las capas, bien construidas** (responsable del DSDD, 09/12/2026). El máster de Figma se rehace con las partes del contrato y auto layout,
+  sin los defectos del original: un grupo («Avatar») en lugar de un marco, la elipse del anillo girada, la imagen descolocada, el texto con un
+  nombre que no es su contenido, la estrella en coordenadas a mano y el relleno lateral de la barra enlazado a una variable de tamaño de
+  letra. Los valores son los de la tabla, sin variables.
+- 09/12/2026 · Todas estas decisiones son propuesta de /dsdd. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.

@@ -1,20 +1,21 @@
 ---
-# BORRADOR (08/12/2026, CDS-T61). Lo propio de iOS; el contrato común está en stories.contrato.json y la guía en stories.guia.md.
+# BORRADOR (09/12/2026, CDS-T118). Lo propio de iOS; el contrato común está en stories.contrato.json y la guía en stories.guia.md.
+# Lo pinta Storyly (vendorRendered): sin tokens del DSDD; sus valores, en «Configuración del proveedor».
 component: stories
 platform: ios
 technologies:
   uikit:
     name: UIKit
     status: beta
-    version: 0.1.0
-    updated: 08/12/2026
-    base: UICollectionView con UICollectionViewCompositionalLayout (orthogonalScrollingBehavior .continuous) para la bandeja y un UIViewController con modalPresentationStyle .fullScreen para el visor, por confirmar con desarrollo
+    version: 0.2.0
+    updated: 09/12/2026
+    base: StorylyView, la vista del SDK de Storyly para iOS, por confirmar con desarrollo
   swiftui:
     name: SwiftUI
     status: beta
-    version: 0.1.0
-    updated: 08/12/2026
-    base: ScrollView horizontal con LazyHStack para la bandeja y fullScreenCover para el visor, por confirmar con desarrollo
+    version: 0.2.0
+    updated: 09/12/2026
+    base: StorylyView del SDK de Storyly dentro de un UIViewRepresentable, por confirmar con desarrollo
 ---
 
 # Stories · iOS
@@ -23,92 +24,83 @@ technologies:
 
 | Contrato | UIKit | SwiftUI |
 |---|---|---|
-| `componentId` | `accessibilityIdentifier` de `DsStoriesView` | `.accessibilityIdentifier` de `DsStories` |
-| `bindings.value` | Propiedad `value` de `DsStoriesView`: con un valor, presenta `DsStoryViewerController`; vacía, lo descarta | `Binding<String>` `value`, ligado a `.fullScreenCover(item:)` |
-| `accessibility.label` | `accessibilityLabel` del contenedor, con el rasgo de lista por confirmar (`accessibilityContainerType = .list`) | `.accessibilityLabel` y `.accessibilityElement(children: .contain)` |
-| `events.onValueChange` | Cierre `onValueChange`: al pulsar un grupo, al pasar de grupo y con `""` al cerrar | `.onChange(of: value)` |
+| `componentId` | `accessibilityIdentifier` del `StorylyView`, por confirmar | `.accessibilityIdentifier` del `UIViewRepresentable`, por confirmar |
+| `events.onStoryGroupOpen` | `storylyEvent` de `StorylyDelegate` con el evento de grupo abierto, por confirmar | `storylyEvent` de `StorylyDelegate` con el evento de grupo abierto, por confirmar |
+| `events.onActionClick` | `storylyActionClicked` de `StorylyDelegate`, por confirmar | `storylyActionClicked` de `StorylyDelegate`, por confirmar |
 
 ## Solo en esta plataforma
 
-- **El margen de la pantalla.** El primer grupo empieza en el margen de la rejilla (`stories.screen-margin`) y los demás llegan hasta el
-  borde: `contentInsets` de la sección en UIKit; `.contentMargins(.horizontal, …, for: .scrollContent)` en SwiftUI.
-- **Cerrar con el gesto.** Con el visor abierto, deslizar hacia abajo lo cierra; el gesto de VoiceOver de escape (dos dedos en Z) también.
+- **Lo pinta Storyly**, con su SDK de iOS, en la vista Mobile: las portadas son círculos. El DSDD no tiene código del componente: la app monta el widget,
+  le da el token de la instancia y atiende sus eventos.
+- **El visor** a pantalla completa también es de Storyly: no tiene contrato ni se configura desde la app.
+
+## Configuración del proveedor
+
+La barra de Stories en iOS, tal como está configurada en el panel de Storyly (Design › Bar view). Los valores son los de Coppel
+cuando salen del original; los demás son los de Storyly por defecto y están pendientes de confirmar (`openQuestions`). Los de cada grupo
+(portada, título, estrella y contador), en el documento del StoryItem. Son valores del proveedor: no son tokens del DSDD.
+
+| Ajuste de Storyly | Valor en Coppel | De dónde sale |
+|---|---|---|
+| `Template` | Classic view, vista Mobile | Original (`StorySet`, Android Beta `262:18894`) |
+| `Layout settings › Story groups per view` | Tres y medio (con grupos de 82 en una pantalla de 390) | Original (`StorySet`, Android Beta `262:18894`): en Storyly, por confirmar el número exacto |
+| `Layout settings › Bar background color` | Sin color propio: el de la pantalla | Original (`StorySet`, Android Beta `262:18894`): la barra no tiene relleno. Storyly trae `#FFFFFF` |
+| `Layout settings › Padding › Top` | 16 pt | Original (`StorySet`, Android Beta `262:18894`) |
+| `Layout settings › Padding › Bottom` | 16 pt | Original (`StorySet`, Android Beta `262:18894`) |
+| `Layout settings › Padding › Left` | 12 pt | Original (`StorySet`, Android Beta `262:18894`) |
+| `Layout settings › Padding › Right` | 12 pt | Original (`StorySet`, Android Beta `262:18894`) |
+| `Layout settings › Story group spacing` | 24 pt | Original (`StorySet`, Android Beta `262:18894`) |
+| `Layout settings › Cover to title spacing` | 8 pt | Original (`StorySet`, Android Beta `262:18894`) |
+| `Animate` | Apagado | Storyly por defecto: pendiente de Coppel |
 
 ## Área táctil y texto
 
-- Cada grupo es un StoryItem: su área táctil, la columna entera, con 44 × 44 pt como mínimo.
-- Los grupos se separan por `stories.gap`: las áreas de dos vecinos no se pisan.
-- La fila crece en alto con las etiquetas de dos líneas y con Dynamic Type; nunca recorta la etiqueta.
+- **Área táctil:** cada grupo entero, portada y título, que con los valores de la tabla mide 82 × 106 pt.
+- **Texto:** si el título crece con Dynamic Type lo decide el SDK de Storyly: por confirmar.
 
 ## Reglas de la plataforma
 
-- Los colores, las medidas y el movimiento salen de los tokens `stories.*`, `story-item.*` y `story-viewer.*` exportados al tema del DS; nunca un valor suelto.
-- La bandeja no lleva flechas ni indicador de desplazamiento (`showsHorizontalScrollIndicator = false`): se desplaza como una lista.
-- El visor se presenta a pantalla completa, por encima de las barras; al cerrarse, el foco de VoiceOver vuelve al grupo que se veía.
+- Los valores de la tabla se cambian en el panel de Storyly, no en el código de la app ni en los tokens del DSDD.
+- Una barra por pantalla, arriba, debajo de la barra superior.
+- El token de la instancia sale de la configuración de cada entorno: nunca se escribe en la fuente ni en un repositorio.
 
 ## Accesibilidad
 
-- **Nivel WCAG:** AA · **Rol:** contenedor de lista (`accessibilityContainerType = .list`, por confirmar) con su nombre.
+- **Nivel WCAG:** AA esperado, sin certificar · **Rol:** lista de grupos, si el SDK lo expone: por confirmar.
 
 **VoiceOver**
 
-- Lee el nombre de la bandeja al entrar y, en cada grupo, su nombre y su estado.
-- El gesto de tres dedos desplaza la fila.
-
-**Orden del foco**
-
-- Con teclado externo o Control por botón, el foco pasa de un grupo al siguiente y la fila se desplaza hasta el que lo tiene.
+- Qué anuncia el SDK de Storyly (el nombre de la barra, cada grupo con su título y si está visto) está por comprobar en dispositivo.
 
 ## Código
 
-> **Ejemplos de referencia, sin compilar.**
-
 ### UIKit · Uso
 
+> **Configuración de referencia, sin compilar.** Los nombres del SDK de Storyly (`StorylyView`, `StorylyInit`, `StorylyDelegate` y sus
+> métodos) son por confirmar con la versión que use Coppel. El token de la instancia sale de la configuración de cada entorno: nunca se
+> escribe en la fuente.
+
 ```
-let historias = DsStoriesView()
+let historias = StorylyView()
 historias.accessibilityIdentifier = "home-stories"
-historias.accessibilityLabel = "Historias"
-historias.items = grupos   // DsStoryItem: value, image, badge, label, viewed
-historias.onValueChange = { valor in estado.grupoAbierto = valor }
+historias.storylyInit = StorylyInit(storylyId: Entorno.storylyToken)
+historias.rootViewController = self
+historias.delegate = self   // storylyActionClicked → onActionClick
 ```
 
 ### SwiftUI · Uso
 
-```
-DsStories(value: $grupoAbierto, label: "Historias") {
-    ForEach(grupos) { g in
-        DsStoryItem(value: g.id, image: g.portada, badge: g.insignia, label: g.nombre, viewed: g.visto)
-    }
-}
-.accessibilityIdentifier("home-stories")
-```
-
-### SwiftUI · Componente
+> **Configuración de referencia, sin compilar.** El SDK de Storyly es una vista de UIKit: en SwiftUI se monta en un
+> `UIViewRepresentable`, por confirmar si la versión que use Coppel trae uno propio.
 
 ```
-struct DsStories<Items: View>: View {
-    @Binding var value: String
-    var label: String = "Historias"
-    @ViewBuilder var items: Items
-
-    var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            LazyHStack(spacing: DsTheme.stories.gap) { items }
-                .padding(.vertical, DsTheme.stories.paddingVertical)
-        }
-        .contentMargins(.horizontal, DsTheme.stories.screenMargin, for: .scrollContent)
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel(label)
-        .fullScreenCover(isPresented: Binding(get: { !value.isEmpty }, set: { if !$0 { value = "" } })) {
-            // DsStoryViewer con las historias del grupo value; onNextGroup y onPreviousGroup cambian value al grupo vecino
-        }
-    }
-}
+HistoriasStoryly(token: Entorno.storylyToken)   // UIViewRepresentable con el StorylyView
+    .accessibilityIdentifier("home-stories")
 ```
 
 ## Ciclo de vida
 
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
-| 0.1.0 | 08/12/2026 | Beta | Primera versión, desde el `StorySet` de iOS Retail |
+| 0.1.0 | 08/12/2026 | Beta | Primera versión, con la bandeja y el visor rediseñados con los tokens del DSDD |
+| 0.2.0 | 09/12/2026 | Beta | El widget de Storyly, como el original: sin tokens, con su configuración del proveedor; sin el visor |

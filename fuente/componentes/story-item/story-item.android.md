@@ -1,20 +1,21 @@
 ---
-# BORRADOR (08/12/2026, CDS-T61). Lo propio de Android; el contrato común está en story-item.contrato.json y la guía en story-item.guia.md.
+# BORRADOR (09/12/2026, CDS-T118). Lo propio de Android; el contrato común está en story-item.contrato.json y la guía en story-item.guia.md.
+# Lo pinta Storyly (vendorRendered): sin tokens del DSDD; sus valores, en «Configuración del proveedor».
 component: story-item
 platform: android
 technologies:
   xml:
     name: XML (Views)
     status: beta
-    version: 0.1.0
-    updated: 08/12/2026
-    base: Vista propia DsStoryItemView (ShapeableImageView circular con el anillo dibujado por el DS y un TextView), por confirmar con desarrollo
+    version: 0.2.0
+    updated: 09/12/2026
+    base: StorylyView, la vista del SDK de Storyly para Android, por confirmar con desarrollo
   jetpack-compose:
     name: Jetpack Compose
     status: beta
-    version: 0.1.0
-    updated: 08/12/2026
-    base: Column con un AsyncImage recortado en CircleShape, el anillo con Modifier.border y el DsBadge, por confirmar con desarrollo
+    version: 0.2.0
+    updated: 09/12/2026
+    base: StorylyView del SDK de Storyly dentro de un AndroidView, por confirmar con desarrollo
 ---
 
 # StoryItem · Android
@@ -23,86 +24,74 @@ technologies:
 
 | Contrato | XML (Views) | Jetpack Compose |
 |---|---|---|
-| `componentId` | `android:tag` de `DsStoryItemView` | `Modifier.testTag` |
-| `data.value` | Propiedad `value` | Parámetro `value` |
-| `data.image` | Propiedad `imageUrl`, cargada en el `ShapeableImageView` | Parámetro `image`, en un `AsyncImage` con `CircleShape` |
-| `data.badge` | Propiedad `badgeText`, que pinta un `DsBadgeView` `promotion` | Parámetro `badge`, que pinta un `DsBadge` `promotion` |
-| `data.label` | Texto del `TextView` de la etiqueta | Parámetro `label` |
-| `state.viewed` | Propiedad `viewed`: cambia el color y el grosor del anillo | Parámetro `viewed` |
-| `accessibility.label` | `contentDescription` de la vista | `Modifier.semantics { contentDescription = … }` |
-| `accessibility.unviewedLabel` | `stateDescription` sin ver | `stateDescription` sin ver |
-| `accessibility.viewedLabel` | `stateDescription` visto | `stateDescription` visto |
+| `componentId` | No lo pone la app: por confirmar si el SDK lo admite | No lo pone la app: por confirmar si el SDK lo admite |
+| `data.image` | Portada del grupo en el panel de Storyly (no es una propiedad del SDK) | Portada del grupo en el panel de Storyly (no es una propiedad del SDK) |
+| `data.title` | Título del grupo en el panel de Storyly (no es una propiedad del SDK) | Título del grupo en el panel de Storyly (no es una propiedad del SDK) |
+| `config.showPin` | Grupo fijado (Pin) en el panel de Storyly | Grupo fijado (Pin) en el panel de Storyly |
+| `config.showCountdown` | Fecha de fin y contador del grupo en el panel de Storyly | Fecha de fin y contador del grupo en el panel de Storyly |
+| `config.showTitle` | `Title` del widget en el panel de Storyly | `Title` del widget en el panel de Storyly |
+| `state.viewed` | Lo calcula y lo guarda el SDK de Storyly | Lo calcula y lo guarda el SDK de Storyly |
+
+## Solo en esta plataforma
+
+- Cada grupo es un círculo (vista Mobile). Lo pinta Storyly: la app no crea los grupos, los recibe del panel de Storyly.
+
+## Configuración del proveedor
+
+Cada grupo de Stories en Android, tal como está configurado en el panel de Storyly (Design › Bar view: Cover, Title y Pin icon). Los
+valores son los de Coppel cuando salen del original; los demás son los de Storyly por defecto y están pendientes de confirmar
+(`openQuestions`). Son valores del proveedor: no son tokens del DSDD. En Figma, el máster `.StoryItem` se dibuja con ellos, sin variables.
+
+| Ajuste de Storyly | Valor en Coppel | De dónde sale |
+|---|---|---|
+| `Cover › Cover ratio` | 1:1 | Original (`_Story`, Android Beta `262:18884`) |
+| `Cover (tamaño resultante)` | 80 dp | Original (`_Story`, Android Beta `262:18884`): en Storyly no se escribe, sale de `Story groups per view` y del ancho de la pantalla |
+| `Cover › Radius` | 40 dp | Original (`_Story`, Android Beta `262:18884`): un círculo |
+| `Cover › Border` | 2 dp | Original (`_Story`, Android Beta `262:18884`) (`EllipseStroke`, trazo interior) |
+| `Cover › Border to cover spacing` | 1,6 dp | Original (`_Story`, Android Beta `262:18884`): la imagen de 72,73 dentro de la portada de 80 |
+| `Cover › Border unseen color` | Degradado lineal de izquierda a derecha: `#F6C971` 16 % · `#E35152` 47 % · `#7D3D91` 80 % | Original (`_Story`, Android Beta `262:18884`) |
+| `Cover › Border seen color` | Degradado gris de Storyly: `#DBDBDB` | Storyly por defecto: pendiente de Coppel (color muestreado de su vista previa): el original no tiene grupos vistos |
+| `Cover › Cover badge › Size` | 8 dp | Storyly por defecto: pendiente de Coppel: el original no lleva contador |
+| `Cover › Cover badge › Position` | Bottom Center | Storyly por defecto: pendiente de Coppel |
+| `Cover badge (colores)` | Fondo `#7A4BFF` y texto `#FFFFFF` | Storyly por defecto: pendiente de Coppel (colores muestreados de su vista previa) |
+| `Title` | Encendido | Original (`_Story`, Android Beta `262:18884`) (`ShowText`) |
+| `Title › Unseen color` | `#1B1A16` | Original (`_Story`, Android Beta `262:18884`): el color del texto; su documentación dice `#081754` |
+| `Title › Seen color` | `#1B1A16` | El del original, pendiente de Coppel: Storyly trae `#020202` |
+| `Title › Position` | Centro | Original (`_Story`, Android Beta `262:18884`) |
+| `Title › Font` | Helvetica Neue Regular | Original (`_Story`, Android Beta `262:18884`) |
+| `Title › Font size` | 12 sp | Original (`_Story`, Android Beta `262:18884`) |
+| `Title (interlineado)` | 150 % | Original (`_Story`, Android Beta `262:18884`): Storyly no tiene ese ajuste, por confirmar cómo lo aplica |
+| `Title › Line count` | 2 | Original (`_Story`, Android Beta `262:18884`) |
+| `Pin icon › Icon` | Estrella (`Star_Rate_Filled`) | Original (`_Story`, Android Beta `262:18884`) (`ShowIcon`) |
+| `Pin icon › Background color` | `#CE2E7A` | Original (`_Story`, Android Beta `262:18884`) |
+| `Pin icon › Icon color` | `#FFFFFF` | Original (`_Story`, Android Beta `262:18884`) |
+| `Pin icon › Size` | 24 dp | Original (`_Story`, Android Beta `262:18884`): el círculo; la estrella, de 16, dentro |
+| `Pin icon › Radius` | 12 dp | Original (`_Story`, Android Beta `262:18884`): un círculo |
+| `Pin icon › Position` | Bottom right | Original (`_Story`, Android Beta `262:18884`) |
 
 ## Área táctil y texto
 
-- **Área táctil:** la columna entera del grupo, con 48 × 48 dp como mínimo. El círculo no crece: crece la columna.
-- **Texto escalable:** la etiqueta, en sp, crece con el tamaño de fuente del sistema y pasa a dos líneas si no cabe en una. Nunca se recorta en una línea.
+- **Área táctil:** el grupo entero, portada y título, que con los valores de la tabla mide 82 × 106 dp.
 
 ## Reglas de la plataforma
 
-- Solo dentro de un `DsStories`.
-- El anillo lo dibuja el DS: un borde de `story-item.unviewed.ring-width` o `story-item.viewed.ring-width`, en `story-item.<situación>.ring`, separado de la imagen por `story-item.ring-gap`. Sin degradados.
-- El Badge es el `DsBadge` `promotion` del DSDD con sus tokens (`badge.promotion.*`), centrado sobre el borde inferior del anillo.
-- Con Badge, la etiqueta baja la mitad del alto del Badge, para que no la tape.
-- La etiqueta ocupa el ancho del anillo y, además, la mitad del hueco entre grupos a cada lado (`stories.gap`), por confirmar cómo se
-  expresa en el layout nativo: los ejemplos de código la limitan al ancho de la columna.
-- El efecto de pulsación es el cambio de color del anillo (`story-item.<situación>.ring.active`), no la onda de Material sobre la columna.
-- Con «Quitar animaciones» del sistema, el anillo cambia sin transición.
+- Solo dentro de la barra de Stories, y con los valores de la tabla: se cambian en el panel de Storyly, no en el código de la app.
+- La estrella y el contador son de Storyly: no se sustituyen por el Badge ni por el Countdown del DSDD.
 
 ## Accesibilidad
 
-- **Nivel WCAG:** AA · **Rol:** `Role.Button`, con `stateDescription` del estado visto.
-
-**TalkBack**
-
-- Lee la etiqueta, el texto del Badge si lo hay, el estado («historias nuevas» o «historias vistas») y la posición en la bandeja.
-- La imagen no se anuncia: `contentDescription = null`. El Badge tampoco por separado: `clearAndSetSemantics` en el grupo.
+- **Nivel WCAG:** AA esperado, sin certificar · **Rol:** botón, si el SDK lo expone: por confirmar.
+- El anillo sin ver no llega a 3:1 en su tramo claro y el visto da 1,38:1: visto y sin ver se distinguen solo por el color. Lo pinta
+  Storyly, y el DSDD no lo puede corregir sin cambiar la configuración del panel.
 
 ## Código
 
-> **Ejemplos de referencia, sin compilar.**
-
-### Jetpack Compose · Un grupo sin ver, con Badge
-
-```
-DsStoryItem(
-    value = "ofertas",
-    image = "https://…/ofertas.jpg",
-    badge = "Hot Sale",
-    label = "Ofertas",
-    viewed = false,
-    modifier = Modifier.testTag("home-stories-ofertas"),
-)
-```
-
-### Jetpack Compose · Componente
-
-```
-@Composable
-fun DsStoryItem(value: String, image: String, label: String, viewed: Boolean, badge: String? = null, modifier: Modifier = Modifier) {
-    val t = DsTheme.storyItem
-    val estado = if (viewed) "Historias vistas" else "Historias nuevas"
-    Column(
-        modifier.clearAndSetSemantics { contentDescription = listOfNotNull(label, badge).joinToString(", "); stateDescription = estado; role = Role.Button },
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Box(contentAlignment = Alignment.BottomCenter) {
-            AsyncImage(
-                model = image, contentDescription = null,
-                modifier = Modifier
-                    .border(if (viewed) t.viewed.ringWidth else t.unviewed.ringWidth, if (viewed) t.viewed.ring else t.unviewed.ring, CircleShape)
-                    .padding(t.ringGap + t.unviewed.ringWidth).size(t.imageSize).clip(CircleShape).background(t.imageBg),
-            )
-            // El Badge, centrado sobre el borde inferior del anillo: la mitad de su alto por fuera, por confirmar cómo se mide
-            badge?.let { DsBadge(variant = DsBadgeVariant.Promotion, label = it) }
-        }
-        Text(label, maxLines = 2, textAlign = TextAlign.Center, modifier = Modifier.padding(top = t.gap))
-    }
-}
-```
+> **Sin código propio.** El grupo lo pinta el SDK de Storyly con la configuración de la tabla: la app no lo construye. Cómo se monta el
+> widget, en el documento de Stories.
 
 ## Ciclo de vida
 
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
-| 0.1.0 | 08/12/2026 | Beta | Primera versión, desde el `_Story` de Android |
+| 0.1.0 | 08/12/2026 | Beta | Primera versión, rediseñada con los tokens del DSDD |
+| 0.2.0 | 09/12/2026 | Beta | El grupo de Storyly, como el original: anillo en degradado, estrella, contador y sin tokens |

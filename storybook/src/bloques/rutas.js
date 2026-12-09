@@ -12,15 +12,14 @@ export function idStorybook(titulo, nombre = 'docs') {
   return s(titulo) + '--' + s(nombre)
 }
 
-// Páginas que existen en Storybook fuera de Fundamentos (crece con cada componente que se añade).
-const OTRAS = { '/componentes/button': 'Componentes/Button/Documentación' }
 
 // '#/fundamentos/color' → '?path=/docs/fundamentos-estilos-color--docs', o null si esa página aún no está en Storybook.
-export function enlaceStorybook(href, paginas) {
+// `otras`: las rutas de componentes y patterns con página aquí (modelo.otras, del generador).
+export function enlaceStorybook(href, paginas, otras = {}) {
   const m = /^#?(\/[^#?]*)/.exec(href || '')
   if (!m || !(href.startsWith('#/') || href.startsWith('/'))) return undefined // externo o ancla: se deja tal cual
   const ruta = m[1].replace(/\/$/, '') || '/'
   const p = paginas.find((x) => x.ruta === ruta)
-  const titulo = p ? p.titulo_sb : OTRAS[ruta]
+  const titulo = p ? p.titulo_sb : otras[ruta]
   return titulo ? './?path=/docs/' + idStorybook(titulo) : null
 }

@@ -8,6 +8,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { crearEntorno, carpetaDesdeDisco, FUENTE } from '../../herramientas/entorno.mjs'
 import { tituloStorybook } from '../src/bloques/rutas.js'
+import { generarComponentes } from './generar-componentes.mjs'
 
 const aqui = path.dirname(fileURLToPath(import.meta.url))
 const GENERADO = path.resolve(aqui, '../generado')
@@ -77,6 +78,99 @@ for (const p of paginas) {
     `<Meta title=${JSON.stringify(p.titulo_sb)} />\n\n` +
     `<PaginaFundamento ruta=${JSON.stringify(p.ruta)} />\n`)
 }
+// 4. Componentes y patterns: datos y motor del site (generar-componentes.mjs) y una carpeta por componente con sus páginas. Las
+// tecnologías salen del contrato: una carpeta por plataforma en la que el componente existe (status ≠ not-applicable).
+const SRC = path.resolve(aqui, '../src')
+const { componentes, patterns, padreDe, grupos, gruposP } = generarComponentes(e, d, fallar, { GENERADO, SRC })
+const DIR_C = path.join(SRC, 'generado', 'componentes'), DIR_P = path.join(SRC, 'generado', 'patterns')
+fs.rmSync(DIR_C, { recursive: true, force: true }); fs.rmSync(DIR_P, { recursive: true, force: true })
+const CAB = "{/* Generado por scripts/generar.mjs desde la fuente. No editar: se sobrescribe en cada arranque. */}\n"
+const CABJS = '// Generado por scripts/generar.mjs desde la fuente. No editar: se sobrescribe en cada arranque.\n'
+const J = JSON.stringify
+const FUENTE_DIR = path.resolve(aqui, '../../fuente')
+const existe = (rel) => fs.existsSync(path.join(FUENTE_DIR, rel))
+// Agrupados como el menú del site: por categoría del contrato, en su orden; dentro, por nombre
+const grupoDe = {}; grupos.forEach((g) => g.ids.forEach((id) => { grupoDe[id] = g.nombre }))
+const rutaC = (c) => 'Componentes/' + grupoDe[c.id] + '/' + c.nombre
+const porGrupo = {}
+for (const c of Object.values(componentes).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'))) {
+  const dir = path.join(DIR_C, c.id); fs.mkdirSync(dir, { recursive: true })
+  const titulo = rutaC(c)
+  if (!existe(c.contrato)) fallar(c.id + ': no encuentro ' + c.contrato)
+  const plats = c.plataformas.filter((p) => p.existe)
+  if (!plats.length) fallar(c.id + ': no existe en ninguna plataforma')
+  const sub = [], historias = {}
+  for (const p of plats) {
+    const nombres = p.id === 'web' ? ['Principal'] : ['Vista de referencia']
+    const exp = ['Principal']
+    const sel = (n) => c.controles.lista.some((x) => x.nombre === n && x.tipo === 'select' && x.opciones.length > 1)
+    if (c.hero.length > 1) { exp.push('Variantes'); nombres.push('Variantes') }
+    if (sel('size')) { exp.push('Tamanos'); nombres.push('Tamaños') }
+    if (sel('estado')) { exp.push('Estados'); nombres.push('Estados') }
+    historias[p.id] = exp
+    const app = p.id === 'web' ? '' : p.id
+    fs.writeFileSync(path.join(dir, p.nombre + '.stories.jsx'), CABJS +
+      "import { historias } from '../../../bloques/Pieza.jsx'\n\n" +
+      `const h = historias(${J(c.id)}, ${J(app)})\n\n` +
+      `export default { title: ${J(titulo + '/' + p.nombre)}, ...h.meta }\n\n` +
+      exp.map((x, i) => `export const ${x} = { ...h.${x}, name: ${J(nombres[i])} }\n`).join(''))
+    const doc = 'componentes/' + c.id + '/' + c.id + '.' + p.id + '.md'
+    const guiaP = p.doc && existe(doc)
+    if (guiaP) fs.writeFileSync(path.join(dir, 'Guia' + p.nombre + '.mdx'), CAB +
+      "import { Meta } from '@storybook/addon-docs/blocks'\n" +
+      `import * as Historias from './${p.nombre}.stories.jsx'\n` +
+      "import { Documento } from '../../../bloques/Documento.jsx'\n" +
+      "import { pintarBloqueDe } from '../../../bloques/Pieza.jsx'\n" +
+      `import doc from '@fuente/${doc}?raw'\n\n` +
+      `<Meta of={Historias} name=${J('Guía de ' + p.nombre)} />\n\n` +
+      `<Documento texto={doc} pintarBloque={pintarBloqueDe(${J(c.id)})} />\n`)
+    sub.push(p.nombre, [...(guiaP ? ['Guía de ' + p.nombre] : []), ...nombres])
+  }
+  const primera = plats[0]
+  fs.writeFileSync(path.join(dir, 'Documentacion.mdx'), CAB +
+    "import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'\n" +
+    `import * as Historias from './${primera.nombre}.stories.jsx'\n` +
+    "import { Documento } from '../../../bloques/Documento.jsx'\n" +
+    "import { Cabecera, pintarBloqueDe } from '../../../bloques/Pieza.jsx'\n" +
+    (c.guia && existe(c.guia) ? `import guia from '@fuente/${c.guia}?raw'\n` : '') + '\n' +
+    `<Meta title=${J(titulo + '/Documentación')} />\n\n# ${c.nombre}\n\n<Cabecera id=${J(c.id)} />\n\n` +
+    '<Canvas of={Historias.Principal} sourceState="none" />\n\n' +
+    'Cambia sus propiedades aquí: son las del área interactiva del site, que salen del contrato.\n\n<Controls of={Historias.Principal} />\n\n' +
+    (c.guia && existe(c.guia) ? `<Documento texto={guia} sinTitulo pintarBloque={pintarBloqueDe(${J(c.id)})} />\n` : ''))
+  fs.writeFileSync(path.join(dir, 'Contrato.mdx'), CAB +
+    "import { Meta } from '@storybook/addon-docs/blocks'\n" +
+    "import { TablaContrato } from '../../../bloques/TablaContrato.jsx'\n" +
+    `import contrato from '@fuente/${c.contrato}'\n\n` +
+    `<Meta title=${J(titulo + '/Contrato')} />\n\n# ${c.nombre} · contrato\n\n<TablaContrato contrato={contrato} />\n`)
+  ;(porGrupo[grupoDe[c.id]] = porGrupo[grupoDe[c.id]] || []).push(c.nombre, ['Documentación', 'Contrato', ...sub])
+}
+const orden = grupos.flatMap((g) => [g.nombre, porGrupo[g.nombre]])
+// Patterns por tipo, como su índice en el site: composiciones, plantillas y guías
+const tipoDe = {}; gruposP.forEach((g) => g.ids.forEach((id) => { tipoDe[id] = g.nombre }))
+const rutaP = (t) => 'Patterns/' + tipoDe[t.id] + '/' + t.nombre
+const porTipo = {}
+for (const t of Object.values(patterns).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'))) {
+  const dir = path.join(DIR_P, t.id); fs.mkdirSync(dir, { recursive: true })
+  fs.writeFileSync(path.join(dir, 'Documentacion.mdx'), CAB +
+    "import { Meta } from '@storybook/addon-docs/blocks'\n" +
+    "import { Documento } from '../../../bloques/Documento.jsx'\n" +
+    "import { CabeceraPattern, ComposicionPattern } from '../../../bloques/Pattern.jsx'\n" +
+    (t.guia && existe(t.guia) ? `import guia from '@fuente/${t.guia}?raw'\n` : '') + '\n' +
+    `<Meta title=${J(rutaP(t))} />\n\n# ${t.nombre}\n\n<CabeceraPattern id=${J(t.id)} />\n\n` +
+    (t.guia && existe(t.guia) ? '<Documento texto={guia} sinTitulo />\n\n' : '') + `<ComposicionPattern id=${J(t.id)} />\n`)
+  ;(porTipo[tipoDe[t.id]] = porTipo[tipoDe[t.id]] || []).push(t.nombre)
+}
+const ordenP = gruposP.flatMap((g) => [g.nombre, porTipo[g.nombre]])
+const modeloF = JSON.parse(fs.readFileSync(path.join(GENERADO, 'modelo.json'), 'utf8'))
+modeloF.ordenComponentes = orden
+modeloF.ordenPatterns = ordenP
+// Rutas del site con página aquí: la ficha de cada componente (un hijo con partOf, la de su padre) y cada pattern
+modeloF.otras = Object.assign({},
+  ...Object.values(componentes).map((c) => ({ ['/componentes/' + c.id]: rutaC(c) + '/Documentación' })),
+  ...Object.entries(padreDe).map(([h, p]) => ({ ['/componentes/' + h]: rutaC(componentes[p]) + '/Documentación' })),
+  ...Object.values(patterns).map((t) => ({ ['/patterns/' + t.id]: rutaP(t) })))
+fs.writeFileSync(path.join(GENERADO, 'modelo.json'), JSON.stringify(modeloF) + '\n')
+
 const errores = Object.values(tokens).filter((t) => t.error).length
 console.log(`generar: ${Object.keys(planos).length} tokens planos, ${Object.keys(tokens).length} en el modelo (${errores} con error), ` +
-  `${Object.keys(temas).length} tema(s), ${paginas.length} páginas de Fundamentos`)
+  `${Object.keys(temas).length} tema(s), ${paginas.length} páginas de Fundamentos, ${Object.keys(componentes).length} componentes, ${Object.keys(patterns).length} patterns`)
