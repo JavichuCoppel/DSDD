@@ -72,8 +72,8 @@ technologies:
     android:contentDescription="Navegación principal"
     app:menu="@menu/bottom_nav"
     app:labelVisibilityMode="labeled"
-    app:itemIconTint="@color/ds_bottom_nav_item_icon"
-    app:itemTextColor="@color/ds_bottom_nav_item_text"
+    app:itemIconTint="@color/bottom_nav_item_indicator_icon"
+    app:itemTextColor="@color/bottom_nav_item_label_text"
     app:itemActiveIndicatorStyle="@style/Ds.BottomNavItem.Indicator" />
 ```
 
@@ -105,3 +105,4 @@ DsBottomNav(
 |---|---|---|---|
 | 0.1.0 | 16/11/2026 | Beta | Primera versión, propuesta de /dsdd |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.2.1 | 09/12/2026 | Beta | Nombres de token del código de ejemplo, los que genera `herramientas/tokens` (CDS-T116, F3) |

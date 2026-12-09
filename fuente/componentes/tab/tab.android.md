@@ -64,7 +64,7 @@ Tab(
     modifier = Modifier.testTag("product-detail-tab-reviews")
         .semantics(mergeDescendants = true) { contentDescription = "Opiniones, 128 opiniones" },
 ) {
-    Row(horizontalArrangement = Arrangement.spacedBy(DsTokens.tabGap), verticalAlignment = Alignment.CenterVertically) {
+    Row(horizontalArrangement = Arrangement.spacedBy(DsTokens.TabGap), verticalAlignment = Alignment.CenterVertically) {
         Text("Opiniones", maxLines = 1)
         DsCounterBadge(count = 128, placement = CounterBadgePlacement.Inline, max = 999)
     }
@@ -76,3 +76,4 @@ Tab(
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 20/11/2026 | Beta | Primera versión, desde el `.Tab` de producción, con el CounterBadge en línea |
+| 0.1.1 | 09/12/2026 | Beta | Nombres de token del código de ejemplo, los que genera `herramientas/tokens` (CDS-T116, F3) |

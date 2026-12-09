@@ -133,8 +133,8 @@ technologies:
     <item name="android:minHeight">@dimen/icon_button_size_md_height</item>
     <item name="cornerRadius">@dimen/icon_button_radius</item>
     <item name="rippleColor">@android:color/transparent</item>
-    <!-- El área táctil: Material la amplía hasta el mínimo con minTouchTargetSize -->
-    <item name="minTouchTargetSize">@dimen/area_tactil_minima</item>
+    <!-- El área táctil: Material la amplía hasta el mínimo con minTouchTargetSize (48 dp, la norma de Material; no es un token del DS) -->
+    <item name="minTouchTargetSize">48dp</item>
 </style>
 ```
 
@@ -201,3 +201,4 @@ fun DsIconButton(
 |---|---|---|---|
 | 0.1.0 | 14/11/2026 | Beta | Primera versión, desde el IconButton y el ToggleIcon de producción |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.2.1 | 09/12/2026 | Beta | Nombres de token del código de ejemplo, los que genera `herramientas/tokens` (CDS-T116, F3) |

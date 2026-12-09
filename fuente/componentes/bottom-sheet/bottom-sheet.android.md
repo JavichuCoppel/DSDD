@@ -151,11 +151,11 @@ fun DsBottomSheet(
         sheetState = estado,
         sheetMaxWidth = DsTokens.BottomSheetMaxWidth,
         shape = RoundedCornerShape(topStart = DsTokens.BottomSheetRadius, topEnd = DsTokens.BottomSheetRadius),
-        containerColor = DsTokens.BottomSheetBg,
-        scrimColor = DsTokens.BottomSheetScrimBg,                             // bottom-sheet.scrim.bg
+        containerColor = DsTokens.BottomSheetBgDefault,
+        scrimColor = DsTokens.BottomSheetScrimBgDefault,                             // bottom-sheet.scrim.bg
         dragHandle = if (dismissible) ({ DsAsa() }) else null,                 // bottom-sheet.handle.*, sin semántica de botón
         properties = ModalBottomSheetProperties(shouldDismissOnBackPress = dismissible),
-        modifier = modifier.border(DsTokens.BottomSheetBorderWidth, DsTokens.BottomSheetBorder, RoundedCornerShape(topStart = DsTokens.BottomSheetRadius, topEnd = DsTokens.BottomSheetRadius))
+        modifier = modifier.border(DsTokens.BottomSheetBorderWidth, DsTokens.BottomSheetBorderDefault, RoundedCornerShape(topStart = DsTokens.BottomSheetRadius, topEnd = DsTokens.BottomSheetRadius))
             .semantics { paneTitle = title ?: label.orEmpty() },
     ) {
         Column(Modifier.padding(horizontal = DsTokens.BottomSheetPaddingHorizontal).padding(bottom = DsTokens.BottomSheetPaddingBottom)
@@ -174,3 +174,4 @@ fun DsBottomSheet(
 |---|---|---|---|
 | 0.1.0 | 16/11/2026 | Beta | Primera versión, desde el BottomSheet de producción |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.2.1 | 09/12/2026 | Beta | Nombres de token del código de ejemplo, los que genera `herramientas/tokens` (CDS-T116, F3) |

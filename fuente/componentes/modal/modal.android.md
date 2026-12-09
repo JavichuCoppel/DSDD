@@ -148,7 +148,7 @@ fun DsModal(
         onDismissRequest = { if (dismissible) onClose() },
         properties = DialogProperties(dismissOnBackPress = dismissible, dismissOnClickOutside = dismissible, usePlatformDefaultWidth = false),
     ) {
-        Box(Modifier.fillMaxSize().background(DsTokens.ModalScrimBg), contentAlignment = Alignment.Center) {   // modal.scrim.bg
+        Box(Modifier.fillMaxSize().background(DsTokens.ModalScrimBgDefault), contentAlignment = Alignment.Center) {   // modal.scrim.bg
             Surface(
                 shape = RoundedCornerShape(DsTokens.ModalRadius), color = variant.bg, shadowElevation = DsTokens.ModalShadow,
                 border = BorderStroke(DsTokens.ModalBorderWidth, variant.border),   // modal.<variante>.border: separa la caja del velo en Dark
@@ -175,3 +175,4 @@ fun DsModal(
 |---|---|---|---|
 | 0.1.0 | 14/11/2026 | Beta | Primera versión, desde el Modal y el Dialog de producción |
 | 0.3.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.3.1 | 09/12/2026 | Beta | Nombres de token del código de ejemplo, los que genera `herramientas/tokens` (CDS-T116, F3) |

@@ -78,7 +78,7 @@ technologies:
 ## Código
 
 > **Ejemplos de referencia, sin compilar.** Los colores salen del catálogo con el nombre del token
-> (`bottom-sheet.bg.default` → `Color("BottomSheetBgDefault")`). Cada ficha enseña solo los de su tecnología.
+> (`bottom-sheet.bg.default` → `Color("bottom-sheet.bg.default")`). Cada ficha enseña solo los de su tecnología.
 
 ### UIKit · Uso
 
@@ -150,7 +150,7 @@ struct DSBottomSheet<Contenido: View, Acciones: View>: View {
         .presentationDetents(altoContenido > 0 ? [.height(altoContenido + altoResto)] : [.large])
         .presentationDragIndicator(dismissible ? .visible : .hidden)
         .presentationCornerRadius(DSTokens.bottomSheetRadius)
-        .presentationBackground(Color("BottomSheetBgDefault"))
+        .presentationBackground(Color("bottom-sheet.bg.default"))
         .interactiveDismissDisabled(!dismissible)
     }
 }
@@ -162,3 +162,4 @@ struct DSBottomSheet<Contenido: View, Acciones: View>: View {
 |---|---|---|---|
 | 0.1.0 | 16/11/2026 | Beta | Primera versión, desde el BottomSheet de producción |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.2.1 | 09/12/2026 | Beta | Nombres de token del código de ejemplo, los que genera `herramientas/tokens` (CDS-T116, F3) |

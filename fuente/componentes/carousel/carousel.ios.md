@@ -121,15 +121,15 @@ final class DsCarouselView: UIView {
         let grupo = NSCollectionLayoutGroup.horizontal(layoutSize: .init(widthDimension: .fractionalWidth(1), heightDimension: .estimated(200)), subitems: [item])
         let seccion = NSCollectionLayoutSection(group: grupo)
         seccion.orthogonalScrollingBehavior = .groupPagingCentered
-        seccion.interGroupSpacing = DsTokens.Carousel.gap
+        seccion.interGroupSpacing = DsTokens.carouselGap
         seccion.visibleItemsInvalidationHandler = { [weak self] _, desplazamiento, entorno in
             let pagina = Int((desplazamiento.x / entorno.container.contentSize.width).rounded()) + 1
             self?.indicador.marcar(pagina); self?.onPageChange?(pagina)
         }
         return UICollectionViewCompositionalLayout(section: seccion)
     }
-    // Flechas: DsIconButton elevated md, centradas en alto con DsTokens.Carousel.arrowInset
-    // Indicador: DsPageIndicator, dibujado con DsTokens.Carousel.PageIndicator
+    // Flechas: DsIconButton elevated md, centradas en alto con DsTokens.carouselArrowInset
+    // Indicador: DsPageIndicator, dibujado con los tokens carousel.page-indicator.*
 }
 ```
 
@@ -160,15 +160,15 @@ struct DsCarousel<Contenido: View>: View {
     @State private var posicion: Int?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: DsTokens.Carousel.headerGap) {
+        VStack(alignment: .leading, spacing: DsTokens.carouselHeaderGap) {
             // Fila del título: Text(title) con .isHeader y DsLink de «Ver todo»
             ZStack {
                 ScrollView(.horizontal, showsIndicators: false) {
-                    LazyHStack(spacing: DsTokens.Carousel.gap) { content() }.scrollTargetLayout()
+                    LazyHStack(spacing: DsTokens.carouselGap) { content() }.scrollTargetLayout()
                 }
                 .scrollTargetBehavior(.viewAligned)
                 .scrollPosition(id: $posicion)
-                // Flechas: DsIconButton elevated md en cada borde, con DsTokens.Carousel.arrowInset; con .accessibilitySortPriority,
+                // Flechas: DsIconButton elevated md en cada borde, con DsTokens.carouselArrowInset; con .accessibilitySortPriority,
                 // la anterior antes de las diapositivas y la siguiente después
             }
             // Fila del indicador (single): la pausa, un DsIconButton tertiary-neutral sm sin toggleable, con
@@ -188,3 +188,4 @@ struct DsCarousel<Contenido: View>: View {
 |---|---|---|---|
 | 0.1.0 | 28/11/2026 | Beta | Primera versión, desde el «Slider» (con su PageControl) y el ComercialBets de iOS |
 | 0.1.1 | 28/11/2026 | Beta | La pausa deja de ser un botón de alternar: sin `toggleable`, cambia de icono y de nombre («Pausar», «Reanudar») con `bindings.paused` (contrato 0.1.3) |
+| 0.1.2 | 09/12/2026 | Beta | Nombres de token del código de ejemplo, los que genera `herramientas/tokens` (CDS-T116, F3) |

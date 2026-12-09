@@ -173,10 +173,10 @@ fun DsCarousel(
         // Fila del título: Text con heading() y DsLink de «Ver todo»
         Box {
             // Orden del foco: la flecha anterior se compone antes del pager y la siguiente después (traversalIndex si hace falta)
-            HorizontalPager(state = estado, pageSpacing = DsTheme.carousel.gap) { i ->
+            HorizontalPager(state = estado, pageSpacing = DsTokens.CarouselGap) { i ->
                 Box(Modifier.semantics { stateDescription = "${i + 1} de ${piezas.size}" }) { piezas[i]() }
             }
-            // Flechas: DsIconButton elevated md, alineadas al centro de cada borde con DsTheme.carousel.arrowInset
+            // Flechas: DsIconButton elevated md, alineadas al centro de cada borde con DsTokens.CarouselArrowInset
         }
         // Fila del indicador: la pausa (si autoplay), un DsIconButton tertiary-neutral sm sin toggleable, con
         //   icon = if (paused) Icons.Play else Icons.Pause y label = if (paused) "Reanudar" else "Pausar"; y DsPageIndicator(estado.currentPage, piezas.size)
@@ -190,3 +190,4 @@ fun DsCarousel(
 |---|---|---|---|
 | 0.1.0 | 28/11/2026 | Beta | Primera versión, desde el «Slider», el ProductCarousel y el ComercialBets de Android |
 | 0.1.1 | 28/11/2026 | Beta | La pausa deja de ser un botón de alternar: sin `toggleable`, cambia de icono y de nombre («Pausar», «Reanudar») con `bindings.paused` (contrato 0.1.3) |
+| 0.1.2 | 09/12/2026 | Beta | Nombres de token del código de ejemplo, los que genera `herramientas/tokens` (CDS-T116, F3) |
