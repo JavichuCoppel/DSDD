@@ -102,7 +102,7 @@ Al abrir o cerrar, el panel se despliega en `accordion-item.transition-duration`
 - El estado no se mete en el nombre: el título es el nombre, y «abierto» o «cerrado» lo dice el estado de cada plataforma. Así no se repite al leerlo.
 - Teclado: Tab pasa de una cabecera a la siguiente y entra en el panel abierto; Intro o Espacio abren y cierran (`toggle`, del AccordionItem). Las flechas arriba y abajo, Inicio y Fin mueven el foco entre cabeceras (`navigate`).
 - El título y el icono no dependen del color: el icono gira con la sección abierta y el lector de pantalla dice el estado.
-- Contraste medido con la fórmula de WCAG 2.2, sobre `surface.raised`, `surface.background.default` y `surface.background.primary`: el título, 10,06:1 como mínimo en Coppel Light y 10,58:1 en Coppel Dark; el icono, lo mismo. Sobre el sombreado de la cabecera, 7,85:1 en Light y 10,77:1 en Dark. El separador es decorativo (WCAG 1.4.11 no se aplica): la estructura la dicen las cabeceras.
+- Contraste medido con la fórmula de WCAG 2.2, sobre `surface.raised`, `surface.background.subtle` y `surface.background.primary`: el título, 10,06:1 como mínimo en Coppel Light y 10,58:1 en Coppel Dark; el icono, lo mismo. Sobre el sombreado de la cabecera, 7,85:1 en Light y 10,77:1 en Dark. El separador es decorativo (WCAG 1.4.11 no se aplica): la estructura la dicen las cabeceras.
 - Con «reducir movimiento», el panel y el icono cambian al momento, sin animación.
 - Está medido el contraste, con los semánticos de la fuente. No se ha probado con lector de pantalla ni en dispositivo: esta guía no lo certifica.
 

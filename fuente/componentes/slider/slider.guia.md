@@ -108,7 +108,7 @@ Con «reducir movimiento», el pulgar salta a su sitio sin transición.
 - **No depende del color.** La posición la dicen el pulgar, su forma y el valor escrito; el relleno la refuerza.
 - **Contraste.** Lo que hay que ver para entender y usar el Slider, el pulgar, el relleno y los puntos de fin, llega a 3:1 frente a todo lo que lo rodea, que es siempre la superficie: el hueco de `slider.track-gap` separa los pulgares de la pista, como el de la ProgressBar. La pista es decorativa a efectos de WCAG 1.4.11: el final lo marcan los puntos de fin y el valor lo dice el texto. Contra la pista, el relleno se queda en 2,81:1 en Coppel Dark, y por eso no se tocan. El texto llega a 4,5:1. Las marcas de paso son una ayuda: el paso lo dicen el valor y las teclas.
 
-| Token | Tema | `surface.raised` | `surface.background.default` | `surface.background.primary` |
+| Token | Tema | `surface.raised` | `surface.background.subtle` | `surface.background.primary` |
 |---|---|---|---|---|
 | `slider.fill.bg.default` · `slider.stop.bg.default` · `slider.thumb.bg.default` | Coppel Light | 7,01:1 | 5,47:1 | 4,24:1 |
 | `slider.fill.bg.default` · `slider.stop.bg.default` · `slider.thumb.bg.default` | Coppel Dark | 4,31:1 | 5,52:1 | 4,31:1 |

@@ -105,7 +105,7 @@ No hay `state`: un vacío que se está resolviendo («Reintentar» pulsado) vuel
 - La ilustración es decorativa: no tiene nombre accesible ni se anuncia, porque el título ya dice lo que dibuja. Nada depende de ella.
 - Las acciones son Button: se llega a ellas con el tabulador, en el orden de lectura (la principal antes), y se activan con Intro o Espacio. Su texto dice lo que hacen.
 - Si la persona pulsó algo que deja la pantalla vacía (quitar el último producto del carrito), el foco va al título o a la acción principal: el botón que tenía ya no existe.
-- Cumple el contraste en Coppel Light y en Coppel Dark, medido sobre las tres superficies (`surface.raised`, `surface.background.default` y `surface.background.primary`): el título, al menos 10,06:1 en Light y 10,58:1 en Dark; el texto, al menos 5,35:1 y 6,62:1; la línea del dibujo, al menos 10,06:1 y 10,58:1. Las acciones, las del Button. El tema lo ponen los tokens: el componente no tiene propiedad de tema.
+- Cumple el contraste en Coppel Light y en Coppel Dark, medido sobre las tres superficies (`surface.raised`, `surface.background.subtle` y `surface.background.primary`): el título, al menos 10,06:1 en Light y 10,58:1 en Dark; el texto, al menos 5,35:1 y 6,62:1; la línea del dibujo, al menos 10,06:1 y 10,58:1. Las acciones, las del Button. El tema lo ponen los tokens: el componente no tiene propiedad de tema.
 
 Comprobado: el contraste de cada pareja, con `validar.mjs` y con la fórmula de WCAG 2.2 sobre los semánticos resueltos en los dos temas, con un control de cifra conocida (el texto del Toast, 16,65:1 y 10,58:1). No se ha probado con NVDA, JAWS, TalkBack ni VoiceOver, y esta guía no certifica el anuncio de cada plataforma.
 

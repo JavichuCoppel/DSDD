@@ -335,7 +335,7 @@
       },
       "halo": {
         "$type": "color",
-        "$value": "{surface.background.default}",
+        "$value": "{surface.background.subtle}",
         "$description": "El borde de la línea del tachado, que la separa de una muestra o una imagen del mismo tono que la línea."
       },
       "text": {

@@ -4,7 +4,7 @@
     "bg": {
       "default": {
         "$type": "color",
-        "$value": "{surface.background.default}",
+        "$value": "{surface.background.subtle}",
         "$description": "Superficie del visor, la de la pantalla en cada tema: las franjas, el avance y los botones se leen siempre sobre ella, nunca sobre la historia."
       }
     },

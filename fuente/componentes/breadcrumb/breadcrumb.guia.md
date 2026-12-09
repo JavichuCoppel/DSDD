@@ -90,7 +90,7 @@ three-levels: Tenis
 - La página actual lleva `aria-current="page"` y no es un enlace: se anuncia como «página actual», y no se puede pulsar algo que lleva a donde ya se está.
 - Los separadores son decorativos: no se anuncian. El primer nivel es «Inicio», con texto y sin icono, y se anuncia como los demás.
 - Cada Link se distingue del texto por su subrayado, no solo por el color, y la página actual va además en 400 frente al 600 de los Links.
-- Contraste, medido sobre `surface.raised` y `surface.background.default`: la página actual y los separadores, 16,65:1 y 12,98:1 en Coppel Light, y 10,58:1 y 13,56:1 en Coppel Dark. Los Links, los de su guía.
+- Contraste, medido sobre `surface.raised` y `surface.background.subtle`: la página actual y los separadores, 16,65:1 y 12,98:1 en Coppel Light, y 10,58:1 y 13,56:1 en Coppel Dark. Los Links, los de su guía.
 - El área que se pulsa es la de cada Link. Dos niveles en la misma fila quedan separados por el separador y `breadcrumb.gap`; el valor del área está en cada implementación de plataforma.
 - Comprobado: el contraste con la fórmula de WCAG 2.2 sobre los semánticos de Coppel Light y Coppel Dark, y `validar.mjs`. No comprobado: el anuncio con NVDA, JAWS y VoiceOver en Safari, que tiene que hacer el equipo de desarrollo con el código real.
 

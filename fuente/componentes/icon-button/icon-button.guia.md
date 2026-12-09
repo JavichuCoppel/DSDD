@@ -109,7 +109,7 @@ primary loading: Agregar
 - **Tooltip:** en web, el mismo `data.label` se enseña al pasar el cursor y al llegar con el teclado. No sustituye al nombre accesible.
 - **Botón de alternar:** con `config.toggleable` se anuncia su estado, activado o no (`aria-pressed` en web). El nombre no cambia al activarlo: cambia el estado.
 - **Área que se pulsa:** cada implementación de plataforma da su valor, y en las apps los tamaños `sm` y `md` la amplían sin crecer.
-- **Contraste del icono**, medido con la fórmula de WCAG 2.2 sobre su fondo, o sobre `surface.raised`, `surface.background.default` y `surface.background.primary` si el fondo es transparente; se da el peor de reposo, hover y pulsado. Todos pasan el 3:1 de un gráfico (1.4.11):
+- **Contraste del icono**, medido con la fórmula de WCAG 2.2 sobre su fondo, o sobre `surface.raised`, `surface.background.subtle` y `surface.background.primary` si el fondo es transparente; se da el peor de reposo, hover y pulsado. Todos pasan el 3:1 de un gráfico (1.4.11):
 
 | Variante | Coppel Light | Coppel Dark |
 |---|---|---|

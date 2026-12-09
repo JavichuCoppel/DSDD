@@ -10,11 +10,11 @@
         },
         "hover": {
           "$type": "color",
-          "$value": "{surface.background.default}"
+          "$value": "{surface.background.subtle}"
         },
         "active": {
           "$type": "color",
-          "$value": "{surface.background.default}"
+          "$value": "{surface.background.subtle}"
         },
         "disabled": {
           "$type": "color",
@@ -66,7 +66,7 @@
       "bg": {
         "default": {
           "$type": "color",
-          "$value": "{surface.background.default}",
+          "$value": "{surface.background.subtle}",
           "$description": "Fondo de la banda: 1,28:1 contra el de las demás filas en los dos temas."
         }
       },

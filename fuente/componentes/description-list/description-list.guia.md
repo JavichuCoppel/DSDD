@@ -99,7 +99,7 @@ order title link action divider: Detalle del pedido
 - **Lo que no depende del color:** la fila destacada va en negrita; el término y el valor se distinguen por la columna, y en vertical por su
   orden.
 - **Contraste**, medido con `sonda-contraste.py` de la propuesta (control: `text.body.default` sobre blanco, 16,65:1): el término
-  (`text.body.secondary`) da 8,86:1 sobre `surface.raised`, 6,91:1 sobre `surface.background.default` y 5,35:1 sobre
+  (`text.body.secondary`) da 8,86:1 sobre `surface.raised`, 6,91:1 sobre `surface.background.subtle` y 5,35:1 sobre
   `surface.background.primary` en Coppel Light, y 6,62:1, 8,49:1 y 6,62:1 en Coppel Dark; el valor, el título y la fila destacada, 10,06:1
   o más en los dos temas. El separador es decorativo: no transmite información y no se le pide 3:1.
 - **Zoom y texto grande:** el texto crece con el tamaño de letra del sistema, y el valor pasa a la línea siguiente en lugar de cortarse

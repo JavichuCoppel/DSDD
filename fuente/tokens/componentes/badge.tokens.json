@@ -6,7 +6,7 @@
       "bg": {
         "default": {
           "$type": "color",
-          "$value": "{surface.background.default}",
+          "$value": "{surface.background.subtle}",
           "$description": "Fondo."
         }
       },

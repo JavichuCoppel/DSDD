@@ -87,7 +87,7 @@ No se pulsa ni se enfoca: `state` e `interactions` van vacíos. Lo que cambia es
 - **Movimiento:** el fundido es un cambio de opacidad corto, sin desplazamiento, y se quita con «reducir movimiento».
 - **Contraste.** El icono de respaldo informa de que la imagen no está, y pide 3:1 sobre el fondo del marco (WCAG 1.4.11). El marco es decorativo, y se mide igual:
 
-| Tema | Icono `image.placeholder.icon.default` sobre el marco | Marco sobre `surface.raised` | Marco sobre `surface.background.default` | Marco sobre `surface.background.primary` |
+| Tema | Icono `image.placeholder.icon.default` sobre el marco | Marco sobre `surface.raised` | Marco sobre `surface.background.subtle` | Marco sobre `surface.background.primary` |
 |---|---|---|---|---|
 | Coppel Light | 10,06:1 | 1,66:1 | 1,29:1 | 1,00:1 |
 | Coppel Dark | 6,91:1 | 1,53:1 | 1,96:1 | 1,53:1 |

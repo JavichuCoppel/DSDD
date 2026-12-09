@@ -106,7 +106,7 @@ El Spinner no se pulsa ni se enfoca: no tiene hover, pulsado ni foco.
 - Respeta «reducir movimiento» de cada sistema: sin giro, y con la etiqueta a la vista.
 - El final de la espera no lo anuncia el Spinner: lo anuncia la pantalla con el resultado, o mueve el foco a lo que se ha cargado.
 - No parpadea: gira a velocidad constante, una vuelta por `spinner.rotation-duration` (WCAG 2.3.1 no se aplica).
-- Contraste medido con la fórmula de WCAG 2.2, sobre `surface.raised`, `surface.background.default` y `surface.background.primary`: el indicador (`icon.default`), 10,06:1 como mínimo en Coppel Light y 10,58:1 en Coppel Dark, por encima del 3:1 de un gráfico que informa (1.4.11); la etiqueta, lo mismo, por encima del 4,5:1 del texto.
+- Contraste medido con la fórmula de WCAG 2.2, sobre `surface.raised`, `surface.background.subtle` y `surface.background.primary`: el indicador (`icon.default`), 10,06:1 como mínimo en Coppel Light y 10,58:1 en Coppel Dark, por encima del 3:1 de un gráfico que informa (1.4.11); la etiqueta, lo mismo, por encima del 4,5:1 del texto.
 - Está medido el contraste, con los semánticos de la fuente. No se ha probado con lector de pantalla ni en dispositivo: esta guía no lo certifica.
 
 ## Decisiones

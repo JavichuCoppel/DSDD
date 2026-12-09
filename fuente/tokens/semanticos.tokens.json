@@ -10,8 +10,13 @@
       },
       "default": {
         "$type": "color",
+        "$value": "{color.base.white}",
+        "$description": "Fondo general de la página, en la web y en la app: blanco en Coppel Light. Para un relleno gris sutil, surface.background.subtle."
+      },
+      "subtle": {
+        "$type": "color",
         "$value": "{color.grey.100}",
-        "$description": "Fondo general de la app"
+        "$description": "Relleno gris sutil sobre la página: un campo de solo lectura, la banda de una tabla, la caja del badge neutral."
       }
     },
     "inverse": {
@@ -105,7 +110,7 @@
       "default": {
         "$type": "color",
         "$value": "{color.red.700}",
-        "$description": "Fondo del aviso de cantidad: 3:1 sobre surface.raised, surface.background.default y surface.background.primary."
+        "$description": "Fondo del aviso de cantidad: 3:1 sobre surface.raised, surface.background.subtle y surface.background.primary."
       }
     },
     "raised": {
@@ -272,7 +277,7 @@
       "deep": {
         "$type": "color",
         "$value": "{color.red.700}",
-        "$description": "El precio de una oferta sobre una superficie: 4,5:1 sobre surface.raised, surface.background.default y surface.background.primary."
+        "$description": "El precio de una oferta sobre una superficie: 4,5:1 sobre surface.raised, surface.background.subtle y surface.background.primary."
       }
     },
     "notification": {

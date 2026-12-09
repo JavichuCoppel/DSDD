@@ -99,7 +99,7 @@ No se pulsa ni se enfoca: `interactions` va vacío. Lo que cambia es la situaci�
 - **Movimiento:** la indeterminada respeta «reducir movimiento» en las tres plataformas (Estados), y la transición del relleno también.
 - **Contraste.** El relleno y la marca de fin son lo que hay que ver para entender el avance, y llegan a 3:1 frente a todo lo que los rodea, que es siempre la superficie: el hueco de `progress-bar.track-gap` los separa de la pista. La pista es decorativa a efectos de WCAG 1.4.11, porque el final lo marca la marca de fin y el número lo da el valor. El texto llega a 4,5:1.
 
-| Token | Tema | `surface.raised` | `surface.background.default` | `surface.background.primary` |
+| Token | Tema | `surface.raised` | `surface.background.subtle` | `surface.background.primary` |
 |---|---|---|---|---|
 | `progress-bar.fill.bg.default` | Coppel Light | 7,01:1 | 5,47:1 | 4,24:1 |
 | `progress-bar.fill.bg.default` | Coppel Dark | 4,31:1 | 5,52:1 | 4,31:1 |

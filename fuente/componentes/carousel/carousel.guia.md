@@ -144,7 +144,7 @@ guía no certifica el contenido de las diapositivas: el contraste de un banner y
   2,82:1 en Coppel Dark contra la superficie y no llega al 3:1 de WCAG 1.4.11. Es la solución del BottomNavItem (16/11/2026) y del
   Pagination (18/11/2026). La actual es además una píldora de `carousel.page-indicator.selected-width`.
 - 28/11/2026 · **Los demás puntos van en `field.border.strong`, no en `border.default`**: medido, `border.default` da 2,62:1 y 2,03:1 en Coppel
-  Light sobre `surface.background.default` y `surface.background.primary`. `field.border.strong` es el contorno de lo que solo se reconoce por
+  Light sobre `surface.background.subtle` y `surface.background.primary`. `field.border.strong` es el contorno de lo que solo se reconoce por
   su forma (la casilla sin marcar del Checkbox) y da 3,22:1 o más en las tres superficies y los dos temas. Si el equipo prefiere un rol propio
   de los indicadores (`indicator.inactive`), es un semántico nuevo con el mismo valor: está en el informe.
 - 28/11/2026 · **El indicador va debajo de las diapositivas, nunca encima**: sobre una foto su contraste depende de la foto. Producción

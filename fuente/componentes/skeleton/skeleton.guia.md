@@ -89,7 +89,7 @@ No se pulsa, no se enfoca y no cambia mientras está en pantalla: `state` e `int
 - **Movimiento:** el pulso es un cambio de opacidad, sin desplazamiento, lento (cada ida o vuelta dura `motion.duration.loop`) y sin destellos; aun así, con «reducir movimiento» se quita.
 - **Contraste.** La forma es decorativa a efectos de WCAG 1.4.11: lo que hay que saber, que el contenido está cargando, se anuncia con la región ocupada y lo dice el propio hueco. Se mide igual, en pleno y en el punto más tenue del pulso (la forma al 50 % sobre la superficie):
 
-| Tema | Momento | `surface.raised` | `surface.background.default` | `surface.background.primary` |
+| Tema | Momento | `surface.raised` | `surface.background.subtle` | `surface.background.primary` |
 |---|---|---|---|---|
 | Coppel Light | Pleno | 1,66:1 | 1,29:1 | 1,00:1 |
 | Coppel Light | Valle del pulso | 1,27:1 | 1,13:1 | 1,00:1 |

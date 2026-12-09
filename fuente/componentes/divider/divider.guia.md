@@ -87,7 +87,7 @@ No tiene estados: no se pulsa, no se enfoca y no cambia mientras está en pantal
 - **No es la única señal.** Por eso la línea es decorativa a efectos de WCAG 1.4.11: el contraste no gráfico de 3:1 se exige a lo que hace falta para entender el contenido, y aquí lo entienden los títulos, el espacio y el propio contenido. Si una pantalla dependiera solo de la línea para separar dos bloques, el divisor estaría mal usado (`rules.never`).
 - **Contraste medido** de la línea sobre las tres superficies del sistema, con la fórmula de WCAG 2.2:
 
-| Variante | Tema | `surface.raised` | `surface.background.default` | `surface.background.primary` |
+| Variante | Tema | `surface.raised` | `surface.background.subtle` | `surface.background.primary` |
 |---|---|---|---|---|
 | `subtle` | Coppel Light | 1,66:1 | 1,29:1 | 1,00:1 |
 | `strong` | Coppel Light | 3,36:1 | 2,62:1 | 2,03:1 |

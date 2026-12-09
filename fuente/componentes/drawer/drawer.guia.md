@@ -100,7 +100,7 @@ Si la pantalla cambia de ancho con el panel abierto (al girar la tableta o al re
 - **Arrastre con alternativa (WCAG 2.5.7):** todo lo que hace el arrastre de la hoja inferior lo hace también un solo toque: cerrar y el velo cierran. La hoja no cambia de alto arrastrándola, así que no hay otra función que necesite alternativa.
 - **Cerrar** solo lleva icono: su nombre accesible es `accessibility.closeLabel`, y su área es la del IconButton.
 - **Nunca se cierra solo:** la persona decide cuándo sale.
-- **Contraste**, medido con la fórmula de WCAG 2.2 sobre el panel (`surface.raised`) y, para su límite, contra el fondo de la página velado (`surface.overlay` sobre `surface.background.default`, mezclado en 8 bits como lo pinta el navegador):
+- **Contraste**, medido con la fórmula de WCAG 2.2 sobre el panel (`surface.raised`) y, para su límite, contra el fondo de la página velado (`surface.overlay` sobre `surface.background.subtle`, mezclado en 8 bits como lo pinta el navegador):
 
 | Pareja | Coppel Light | Coppel Dark | Mínimo |
 |---|---|---|---|

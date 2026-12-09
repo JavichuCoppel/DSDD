@@ -90,7 +90,7 @@ alternativo y su duración son del proveedor.
 
 - 08/12/2026 · **El visor es del DSDD aunque no exista en producción** (responsable del DSDD, 08/12/2026). Se diseña con Material 3, las HIG, el ARIA APG y
   la práctica de Instagram y WhatsApp como dato de patrón: tramos arriba, toque a los lados, mantener pulsado para detener.
-- 08/12/2026 · **Nada encima de la historia: dos franjas sobre la superficie de la pantalla** (`surface.background.default`, que cambia con el
+- 08/12/2026 · **Nada encima de la historia: dos franjas sobre la superficie de la pantalla** (`surface.background.subtle`, que cambia con el
   tema). Los visores de referencia ponen el avance y los botones sobre la foto con un velo, y ahí el contraste depende de la foto: no se
   puede medir ni asegurar. Es la misma razón por la que el indicador del Carousel va debajo de las diapositivas, nunca encima (`carousel.guia.md:150`). Con las
   franjas, la pausa y cerrar son IconButton `tertiary-neutral`, que en las franjas dan 12,98:1 o más, y no hace falta un rol nuevo constante

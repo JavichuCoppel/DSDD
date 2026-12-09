@@ -9,6 +9,10 @@
       "default": {
         "$type": "color",
         "$value": "{color.grey.900}"
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.grey.900}"
       }
     },
     "inverse": {

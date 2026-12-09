@@ -5,14 +5,14 @@
       "default": {
         "$type": "color",
         "$value": "{surface.raised}",
-        "$description": "Fondo de la tarjeta. Da 1,28:1 contra surface.background.default en Coppel Light y en Coppel Dark: la separa de la página el borde coachmark.border.default."
+        "$description": "Fondo de la tarjeta. Da 1,28:1 contra surface.background.subtle en Coppel Light y en Coppel Dark: la separa de la página el borde coachmark.border.default."
       }
     },
     "border": {
       "default": {
         "$type": "color",
         "$value": "{field.border.strong}",
-        "$description": "Borde de la tarjeta: sin velo, es lo único que la separa de la página. Contra surface.background.default da 4,15:1 en Coppel Light y 5,18:1 en Coppel Dark, por encima del 3:1 de WCAG 2.2 para componentes (border.default daba 2,62:1 en Light). El mismo criterio que la Card outline."
+        "$description": "Borde de la tarjeta: sin velo, es lo único que la separa de la página. Contra surface.background.subtle da 4,15:1 en Coppel Light y 5,18:1 en Coppel Dark, por encima del 3:1 de WCAG 2.2 para componentes (border.default daba 2,62:1 en Light). El mismo criterio que la Card outline."
       }
     },
     "border-width": {

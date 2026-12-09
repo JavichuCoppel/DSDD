@@ -18,7 +18,7 @@
         },
         "read-only": {
           "$type": "color",
-          "$value": "{surface.background.default}"
+          "$value": "{surface.background.subtle}"
         },
         "disabled": {
           "$type": "color",

@@ -72,7 +72,7 @@ closed disabled: Deshabilitada
 - El botón controla su panel, y el panel lleva como nombre el título (región con nombre en web).
 - Intro o Espacio abren y cierran la sección (`toggle`). Moverse entre cabeceras es del Accordion.
 - El icono no se anuncia: el estado lo dice la plataforma.
-- Contraste medido con la fórmula de WCAG 2.2: el título y el icono llegan a 7,85:1 como mínimo sobre el sombreado de la cabecera, en Coppel Light y en Coppel Dark, y a 10,06:1 sobre las tres superficies. El anillo de foco, `focus.color.default`, llega a 3:1 sobre las tres superficies (`surface.raised`, `surface.background.default` y `surface.background.primary`) en los dos temas: 4,24:1 como mínimo en Coppel Light.
+- Contraste medido con la fórmula de WCAG 2.2: el título y el icono llegan a 7,85:1 como mínimo sobre el sombreado de la cabecera, en Coppel Light y en Coppel Dark, y a 10,06:1 sobre las tres superficies. El anillo de foco, `focus.color.default`, llega a 3:1 sobre las tres superficies (`surface.raised`, `surface.background.subtle` y `surface.background.primary`) en los dos temas: 4,24:1 como mínimo en Coppel Light.
 - Lo deshabilitado está exento de contraste (WCAG 1.4.3), y por eso se explica en la pantalla.
 - No se ha probado con lector de pantalla ni en dispositivo: esta guía no lo certifica.
 
