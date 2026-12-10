@@ -6,16 +6,16 @@ technologies:
   chakra-ui:
     name: Chakra UI
     status: beta
-    version: 1.3.0
-    updated: 06/11/2026
-    base: Button e IconButton de Chakra UI v3, con una receta propia del DS
+    version: 1.4.0
+    updated: 09/12/2026
+    base: DsButton de @coppel/dsdd/componentes, sobre el Button de Chakra UI v3 con una receta propia del DS
 ---
 
 # Button · Web
 
 ## Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsButton` (`@coppel/dsdd/componentes`) |
 |---|---|
 | `componentId` | `data-testid` |
 | `data.startIcon` · `data.endIcon` | Hijos del botón, antes y después del texto |
@@ -24,7 +24,7 @@ technologies:
 | `config.variant` · `config.size` | `variant` · `size` (receta del DS) |
 | `state.loading` · `state.disabled` | `loading` · `disabled` |
 | `accessibility.label` | `aria-label` |
-| `accessibility.hint` | `aria-describedby`, hacia un texto de la pantalla |
+| `accessibility.hint` | `hint`: el componente lo pinta oculto y lo enlaza con `aria-describedby` |
 | `events.onPress` | `onClick` |
 
 ## Solo en esta plataforma
@@ -71,61 +71,59 @@ technologies:
 
 ## Código
 
-### Proveedor y tipos
+### Proveedor
 
 ```
-// main.tsx — la app entera usa el sistema del DS
-import { ChakraProvider } from '@chakra-ui/react'
-import { system } from './theme'
+// main.tsx — la app entera usa el sistema del DS. Necesita react, react-dom, @chakra-ui/react y @emotion/react.
+import { DsProvider } from '@coppel/dsdd/componentes'
 
 export function Providers({ children }: { children: React.ReactNode }) {
-  return <ChakraProvider value={system}>{children}</ChakraProvider>
+  return <DsProvider>{children}</DsProvider>
 }
-
-// Para que TypeScript conozca las variantes nuevas (primary, danger…):
-// npx @chakra-ui/cli typegen ./theme.ts
+// El tema oscuro (Coppel Dark), con la clase `dark` en un antepasado. Los tipos vienen con el paquete.
 ```
 
 ### Variantes
 
 ```
-import { Button } from '@chakra-ui/react'
+import { DsButton } from '@coppel/dsdd/componentes'
 
-<Button variant="primary">Guardar</Button>
-<Button variant="secondary">Cancelar</Button>
-<Button variant="secondary-neutral">Opciones</Button>
-<Button variant="tertiary">Más info</Button>
-<Button variant="danger">Eliminar</Button>
+<DsButton variant="primary">Guardar</DsButton>
+<DsButton variant="secondary">Cancelar</DsButton>
+<DsButton variant="secondary-neutral">Opciones</DsButton>
+<DsButton variant="tertiary">Más info</DsButton>
+<DsButton variant="danger">Eliminar</DsButton>
 ```
 
 ### Tamaños
 
 ```
-<Button size="sm">Pequeño</Button>
-<Button size="md">Mediano</Button>
-<Button size="lg">Grande</Button>
+<DsButton size="sm">Pequeño</DsButton>
+<DsButton size="md">Mediano</DsButton>
+<DsButton size="lg">Grande</DsButton>
 ```
 
 ### Estados
 
 ```
-<Button disabled>Deshabilitado</Button>
-<Button loading loadingText="Guardando">Guardar</Button>
+<DsButton disabled>Deshabilitado</DsButton>
+<DsButton loading loadingText="Guardando">Guardar</DsButton>
+<DsButton variant="danger" hint="No se puede deshacer" onClick={eliminar}>Eliminar</DsButton>
 ```
 
 ### Con iconos
 
 ```
-import { Button, IconButton } from '@chakra-ui/react'
-// Iconos add y arrow-right de la biblioteca del DSDD. Cómo llegan al código: PENDIENTE
+import { DsButton, DsIconButton } from '@coppel/dsdd/componentes'
+// Iconos add y arrow-right de la biblioteca del DSDD. Cómo llegan al código: PENDIENTE (CDS-T16)
 import { IconAdd, IconArrowRight } from './iconos'
 
-// En Chakra v3 los iconos van como hijos
-<Button><IconAdd /> Añadir</Button>
-<Button>Siguiente <IconArrowRight /></Button>
+// Los iconos van como hijos
+<DsButton><IconAdd /> Añadir</DsButton>
+<DsButton>Siguiente <IconArrowRight /></DsButton>
 
-// Solo icono: IconButton, con aria-label obligatorio
-<IconButton aria-label="Añadir" variant="secondary"><IconAdd /></IconButton>
+// Solo icono: DsIconButton, con aria-label obligatorio
+<DsIconButton aria-label="Añadir" variant="secondary"><IconAdd /></DsIconButton>
 ```
 
 ## Ciclo de vida
@@ -142,3 +140,4 @@ import { IconAdd, IconArrowRight } from './iconos'
 | 1.3.0 | 12/11/2026 | Beta | Iconos en `data.startIcon` y `data.endIcon` |
 | 0.5.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.8.0 | 02/12/2026 | Beta | Texto largo: alto mínimo y salto de línea, nunca recortado |
+| 1.4.0 | 09/12/2026 | Beta | El componente React del paquete, `DsButton` de `@coppel/dsdd/componentes` (CDS-T116 F5): los ejemplos lo usan, y `accessibility.hint` es la prop `hint` |

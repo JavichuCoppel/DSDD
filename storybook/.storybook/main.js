@@ -6,6 +6,7 @@ import fs from 'node:fs'
 
 const aqui = path.dirname(fileURLToPath(import.meta.url))
 const FUENTE = path.resolve(aqui, '../../fuente')
+const GENERADO = path.resolve(aqui, '../../generado')
 
 // El orden de Fundamentos es el del menú del site (grupo y order del frontmatter), que el generador deja en generado/modelo.json.
 const leerModelo = () => {
@@ -38,14 +39,19 @@ export default {
   storySorts: [{ order: ['Inicio', 'Acerca de este Storybook', 'Empezar', s('Empezar'), 'Fundamentos', ordenFundamentos(), 'Componentes', leerModelo().ordenComponentes,
     'Patterns', leerModelo().ordenPatterns, 'Contenido', s('Contenido'), 'Accesibilidad', s('Accesibilidad'), 'Fuente de verdad', s('Fuente de verdad'),
   ], includeNames: true }],
-  // Sin componentes propios todavía no hay props que documentar; se activa con la librería (plan, F5).
+  // Las props de los componentes vivos salen del contrato (src/vivos), no de los tipos: el docgen no aporta nada.
   typescript: { reactDocgen: false },
   async viteFinal(config) {
     // La fuente está fuera de la carpeta de Storybook: Vite solo sirve lo que se le permite.
     config.server = config.server || {}
-    config.server.fs = { ...(config.server.fs || {}), allow: [...((config.server.fs || {}).allow || []), aqui + '/..', FUENTE] }
+    config.server.fs = { ...(config.server.fs || {}), allow: [...((config.server.fs || {}).allow || []), aqui + '/..', FUENTE, GENERADO] }
     config.resolve = config.resolve || {}
-    config.resolve.alias = { ...(config.resolve.alias || {}), '@fuente': FUENTE }
+    // Los componentes vivos (CDS-T116 F5) se importan como los importa un producto, del paquete ya compilado (generado/componentes),
+    // que pide los tokens por su nombre. Una sola copia de React, Chakra y Emotion: la de esta carpeta.
+    config.resolve.alias = { ...(config.resolve.alias || {}), '@fuente': FUENTE,
+      '@coppel/dsdd/componentes': path.join(GENERADO, 'componentes', 'index.mjs'),
+      '@coppel/dsdd/tokens/chakra': path.join(GENERADO, 'tokens', 'chakra', 'dsdd-chakra.mjs') }
+    config.resolve.dedupe = [...(config.resolve.dedupe || []), 'react', 'react-dom', '@chakra-ui/react', '@emotion/react']
     return config
   },
 }

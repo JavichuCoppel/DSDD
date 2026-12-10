@@ -1,5 +1,6 @@
 // Generado por herramientas/tokens/generar.mjs desde fuente/tokens. No editar: se regenera con «npm run tokens».
 // Chakra UI v3: `createSystem(defaultConfig, dsddConfig)`. El nombre de cada token es su id: `bg="button.primary.bg.default"`.
+// Salvo el segmento `value`, que Chakra reserva: se escribe `value_` (`color="text-field.value_.text.default"`).
 // Sin categoría de Chakra (se quedan fuera, están en el CSS y en el JSON): grid.2xl.columns, grid.base.columns, grid.lg.columns, grid.md.columns, grid.sm.columns, grid.xl.columns.
 export const dsddConfig = {
   "theme": {
@@ -1093,7 +1094,7 @@ export const dsddConfig = {
         },
         "top-bar": {
           "location": {
-            "value": {
+            "value_": {
               "font-weight": {
                 "value": 600,
                 "description": "La ciudad, en seminegrita."
@@ -10080,7 +10081,7 @@ export const dsddConfig = {
               "description": "El anillo del día de hoy: lo marca sin depender del color, con el anillo y con «hoy» en su nombre accesible."
             }
           },
-          "value": {
+          "value_": {
             "text": {
               "default": {
                 "value": {
@@ -10135,7 +10136,7 @@ export const dsddConfig = {
               }
             }
           },
-          "value": {
+          "value_": {
             "text": {
               "default": {
                 "value": {
@@ -11415,7 +11416,7 @@ export const dsddConfig = {
               }
             }
           },
-          "value": {
+          "value_": {
             "text": {
               "default": {
                 "value": {
@@ -11725,7 +11726,7 @@ export const dsddConfig = {
               }
             }
           },
-          "value": {
+          "value_": {
             "text": {
               "default": {
                 "value": {
@@ -11855,7 +11856,7 @@ export const dsddConfig = {
               }
             }
           },
-          "value": {
+          "value_": {
             "text": {
               "default": {
                 "value": {
@@ -12406,7 +12407,7 @@ export const dsddConfig = {
               }
             }
           },
-          "value": {
+          "value_": {
             "text": {
               "default": {
                 "value": {
@@ -12647,7 +12648,7 @@ export const dsddConfig = {
               }
             }
           },
-          "value": {
+          "value_": {
             "text": {
               "default": {
                 "value": {
@@ -13526,7 +13527,7 @@ export const dsddConfig = {
               }
             }
           },
-          "value": {
+          "value_": {
             "text": {
               "default": {
                 "value": {
@@ -14881,7 +14882,7 @@ export const dsddConfig = {
               "description": "El mismo gris que el borde: 3:1 sobre la caja."
             }
           },
-          "value": {
+          "value_": {
             "text": {
               "default": {
                 "value": {
@@ -15098,7 +15099,7 @@ export const dsddConfig = {
               }
             }
           },
-          "value": {
+          "value_": {
             "text": {
               "default": {
                 "value": {
@@ -15593,7 +15594,7 @@ export const dsddConfig = {
                 }
               }
             },
-            "value": {
+            "value_": {
               "text": {
                 "active": {
                   "value": {
@@ -16110,7 +16111,7 @@ export const dsddConfig = {
               }
             }
           },
-          "value": {
+          "value_": {
             "text": {
               "default": {
                 "value": {

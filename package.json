@@ -1,6 +1,6 @@
 {
   "name": "@coppel/dsdd",
-  "version": "10.4.2",
+  "version": "10.5.0",
   "private": true,
   "description": "Design System Dirección Digital (Coppel): tokens por plataforma, contratos de componente, guías y DESIGN.md. La versión de verdad es la tag de git: dsdd-publicar-github.py la escribe al publicar.",
   "license": "UNLICENSED",
@@ -10,6 +10,10 @@
     "./tokens/coppel-dark.json": "./generado/tokens/json/coppel-dark.json",
     "./tokens/chakra": "./generado/tokens/chakra/dsdd-chakra.mjs",
     "./contratos": "./generado/catalog.json",
+    "./componentes": {
+      "types": "./generado/componentes/index.d.ts",
+      "import": "./generado/componentes/index.mjs"
+    },
     "./DESIGN.md": "./generado/DESIGN.md",
     "./AGENTS.md": "./AGENTS.md",
     "./CHANGELOG.md": "./CHANGELOG.md",
@@ -18,6 +22,7 @@
   },
   "files": [
     "generado/tokens/",
+    "generado/componentes/",
     "generado/catalog.json",
     "generado/DESIGN.md",
     "fuente/",
@@ -28,12 +33,39 @@
     "tokens": "node herramientas/tokens/generar.mjs",
     "tokens:comprobar": "node herramientas/tokens/comprobar.mjs",
     "semver": "node herramientas/semver.mjs",
-    "verify": "node herramientas/verify.mjs"
+    "verify": "node herramientas/verify.mjs",
+    "componentes": "node herramientas/componentes/compilar.mjs",
+    "componentes:comprobar": "node herramientas/componentes/compilar.mjs --comprobar"
+  },
+  "peerDependencies": {
+    "@chakra-ui/react": ">=3.38.0 <4",
+    "@emotion/react": ">=11",
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "@chakra-ui/react": {
+      "optional": true
+    },
+    "@emotion/react": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
   },
   "devDependencies": {
+    "@chakra-ui/react": "3.38.0",
+    "@emotion/react": "11.14.0",
     "@terrazzo/cli": "2.11.0",
     "@terrazzo/plugin-css": "2.11.0",
     "ajv": "8.20.0",
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "style-dictionary": "5.8.0"
   }
 }

@@ -31,6 +31,8 @@ description: Qué ofrece el DSDD a desarrollo en Web, Android e iOS y cómo se c
 - **Tecnología:** React con Chakra UI, la base web del sistema. La web Coppel se compone de micro-frontends.
 - **Tokens:** variables CSS con la ruta del token unida por guiones (`--text-link-hover`). Unidad: rem (16 px = 1rem), salvo los
   grosores de borde y de foco, en px. Con Chakra UI, el nombre del token tal cual (`color="text.link.hover"`).
+- **Componentes:** Button, IconButton y TextField ya son componentes React del paquete (`@coppel/dsdd/componentes`), con sus
+  props sacadas del contrato. Cómo se instala: [Tokens en código](#/fundamentos/tokens/en-codigo).
 - En cada ficha, «Ver en» › Web · Chakra UI.
 
 ## Android

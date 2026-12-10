@@ -14,7 +14,7 @@ import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import StyleDictionary from 'style-dictionary'
-import { nombreKotlin, nombreXml, nombreSwift, esLetra, esTrazo, rem, rgba } from './nombres.mjs'
+import { nombreKotlin, nombreXml, nombreSwift, esLetra, esTrazo, rem, rgba, rutaChakra } from './nombres.mjs'
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url))
 const RAIZ = path.resolve(AQUI, '..', '..')
@@ -239,13 +239,14 @@ SD.registerFormat({
       const v = chakraValor(id, tipo, t.$value), vo = chakraValor(id, tipo, options.oscuro[id].valor)
       if (!cat) { fuera.push(id); continue }
       if (cat === 'breakpoints') { breakpoints[t.path.slice(1).join('.')] = v; continue }
-      if (cat === 'textStyles') { poner(textStyles, t.path, { value: v }); continue }
+      if (cat === 'textStyles') { poner(textStyles, rutaChakra(t.path), { value: v }); continue }
       const hoja = { value: igual(v, vo) ? v : { base: v, _dark: vo } }
       if (t.$description) hoja.description = t.$description
-      poner(igual(v, vo) ? tokens : semanticTokens, [cat, ...t.path], hoja)
+      poner(igual(v, vo) ? tokens : semanticTokens, [cat, ...rutaChakra(t.path)], hoja)
     }
     // Chakra suma los `spacing` también a `sizes`, así que las medidas sirven para width y height sin duplicarlas.
     return [`// ${CABECERA}`, '// Chakra UI v3: `createSystem(defaultConfig, dsddConfig)`. El nombre de cada token es su id: `bg="button.primary.bg.default"`.',
+      '// Salvo el segmento `value`, que Chakra reserva: se escribe `value_` (`color="text-field.value_.text.default"`).',
       `// Sin categoría de Chakra (se quedan fuera, están en el CSS y en el JSON): ${fuera.length ? fuera.join(', ') : 'ninguno'}.`,
       `export const dsddConfig = ${JSON.stringify({ theme: { breakpoints, tokens, semanticTokens, textStyles } }, null, 2)}`, '', 'export default dsddConfig', ''].join('\n')
   },

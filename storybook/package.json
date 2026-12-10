@@ -1,7 +1,7 @@
 {
   "name": "dsdd-storybook",
   "private": true,
-  "description": "Storybook del DSDD: lee la fuente (../fuente) sin copiarla, y dibuja los componentes con el motor del site (CDS-T115).",
+  "description": "Storybook del DSDD: lee la fuente (../fuente) sin copiarla. Los componentes que ya tienen React (@coppel/dsdd/componentes) se ven vivos; el resto, con el motor del site (CDS-T115, CDS-T116).",
   "type": "module",
   "engines": {
     "node": ">=22.12"
@@ -12,9 +12,12 @@
     "storybook": "storybook dev -p 6006",
     "prebuild-storybook": "npm run generar",
     "build-storybook": "storybook build -o storybook-static",
-    "sonda": "node scripts/sonda.mjs"
+    "sonda": "node scripts/sonda.mjs",
+    "cobertura-vivos": "node scripts/cobertura-vivos.mjs"
   },
   "devDependencies": {
+    "@chakra-ui/react": "3.38.0",
+    "@emotion/react": "11.14.0",
     "@fontsource/poppins": "5.3.1",
     "@storybook/addon-a11y": "11.0.3",
     "@storybook/addon-docs": "11.0.3",

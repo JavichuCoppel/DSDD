@@ -6,40 +6,40 @@ technologies:
   chakra-ui:
     name: Chakra UI
     status: beta
-    version: 0.1.0
-    updated: 13/11/2026
-    base: Field de Chakra UI v3 (Field.Root, Field.Label, Field.HelperText y Field.ErrorText) con InputGroup e Input, envuelto en DsTextField con una receta propia del DS
+    version: 0.3.0
+    updated: 09/12/2026
+    base: DsTextField de @coppel/dsdd/componentes, sobre el Field de Chakra UI v3 (Field.Root, Field.Label, Field.HelperText y Field.ErrorText) e Input, con una receta propia del DS
 ---
 
 # TextField · Web
 
 ## Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsTextField` (`@coppel/dsdd/componentes`) |
 |---|---|
-| `componentId` | `data-testid` en el `input` |
-| `data.label` | `Field.Label` |
-| `data.leadingIcon` · `data.trailingIcon` | `InputGroup` con `startElement` y `endElement`, iconos con `aria-hidden` |
-| `data.prefix` · `data.suffix` | `InputGroup` con `startElement` y `endElement` de texto |
+| `componentId` | `data-testid`, que va al `input` |
+| `data.label` | `label`, en `Field.Label` |
+| `data.leadingIcon` · `data.trailingIcon` | `leadingIcon` · `trailingIcon`: dentro de la caja, antes y después del `input`, con `aria-hidden` |
+| `data.prefix` · `data.suffix` | `prefix` · `suffix`: texto dentro de la caja, con `aria-hidden`; con `currency`, el prefijo es `$` |
 | `data.placeholder` | `placeholder` |
-| `data.helperText` | `Field.HelperText` |
-| `data.errorText` | `Field.ErrorText`, con el icono de error delante |
-| `bindings.value` | `value` |
+| `data.helperText` | `helperText`, en `Field.HelperText` |
+| `data.errorText` | `errorText`, en `Field.ErrorText`, con el icono de error delante |
+| `bindings.value` | `value` (controlado) o `defaultValue`; con `currency`, el importe sin formato |
 | `config.type` | `type` del `input` (`text`, `email`, `tel`, `url`, `password`) e `inputMode`; `currency` es `type="text"` con `inputMode="decimal"` y formato del DS |
 | `config.size` | `size` (receta del DS) |
-| `config.clearable` | `IconButton` del DS en `endElement`, con `CloseButton` de Chakra (por confirmar) |
-| `config.showCounter` | Texto del DS bajo la caja, enlazado con `aria-describedby` (por confirmar) |
+| `config.clearable` | `clearable`: un botón dentro de la caja, con el icono de cerrar, cuando hay texto |
+| `config.showCounter` | `showCounter` (con `maxLength`): «n/máximo» bajo la caja, enlazado con `aria-describedby` |
 | `config.required` | `required` en `Field.Root`, con `Field.RequiredIndicator` |
 | `config.minLength` | `minLength`, comprobado por el DS al salir del campo |
 | `config.maxLength` | `maxLength` |
 | `config.pattern` | `pattern`, comprobado por el DS al salir del campo |
 | `config.autocomplete` | `autoComplete` |
-| `state.invalid` | `invalid` en `Field.Root` |
+| `state.invalid` | `invalid` en `Field.Root`; sin él, lo decide la validación al salir del campo |
 | `state.readOnly` | `readOnly` en `Field.Root` |
 | `state.disabled` | `disabled` en `Field.Root` |
-| `accessibility.hint` | `aria-describedby`, hacia un texto de la pantalla |
-| `accessibility.clearLabel` · `accessibility.showPasswordLabel` | `aria-label` de cada botón |
-| `events.onValueChange` | `onChange`, que recibe el evento: el DS entrega `e.target.value` |
+| `accessibility.hint` | `hint`: el componente lo pinta oculto y lo enlaza con `aria-describedby` |
+| `accessibility.clearLabel` · `accessibility.showPasswordLabel` | `clearLabel` · `showPasswordLabel`, el `aria-label` de cada botón |
+| `events.onValueChange` | `onValueChange(valor)`, con el texto (con `currency`, el importe sin formato). El `onChange` nativo también llega, con el evento |
 
 ## Solo en esta plataforma
 
@@ -95,7 +95,8 @@ Los colores salen de los tokens `text-field.*`, que cambian con el tema (Coppel 
 ### Básico
 
 ```
-import { DsTextField } from '@coppel/dsdd'
+// Dentro de DsProvider (ver la guía web del Button). Necesita react, react-dom, @chakra-ui/react y @emotion/react.
+import { DsTextField } from '@coppel/dsdd/componentes'
 
 const [email, setEmail] = useState('')
 
@@ -107,7 +108,7 @@ const [email, setEmail] = useState('')
   helperText="Te enviaremos aquí la confirmación"
   errorText="Escribe un correo con @"
   value={email}
-  onChange={(e) => setEmail(e.target.value)}
+  onValueChange={setEmail}
   data-testid="checkout-email"
 />
 ```
@@ -126,3 +127,4 @@ const [email, setEmail] = useState('')
 |---|---|---|---|
 | 0.1.0 | 13/11/2026 | Beta | Propuesta de /dsdd. Sustituye a `Input` de producción, que pasa a llamarse TextField |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.3.0 | 09/12/2026 | Beta | El componente React del paquete, `DsTextField` de `@coppel/dsdd/componentes` (CDS-T116 F5): cada parte del contrato con su prop, `onValueChange` con el valor y `hint` |

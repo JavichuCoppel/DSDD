@@ -31,7 +31,7 @@ El nombre de la fuente va en minúsculas, con un punto entre grupos (`text.link.
 | Plataforma | Forma | Ejemplo |
 | --- | --- | --- |
 | Web | Variable CSS, con la ruta unida por guiones | `--text-link-hover` |
-| Web, Chakra UI | El nombre de la fuente | `color="text.link.hover"` |
+| Web, Chakra UI | El nombre de la fuente; un grupo llamado `value`, que Chakra reserva, se escribe `value_` | `color="text.link.hover"` · `color="text-field.value_.text.default"` |
 | Android, Compose | PascalCase, en `DsTokens` | `DsTokens.TextLinkHover` |
 | Android, recursos XML | snake_case | `@color/text_link_hover` |
 | iOS, SwiftUI | camelCase, en `DsTokens` | `DsTokens.textLinkHover` |
@@ -44,7 +44,8 @@ se quedan en px.
 
 ## Instalar el sistema en un proyecto
 
-Un comando instala los tokens de todas las plataformas, los contratos y las guías, fijados a una versión:
+Un comando instala los tokens de todas las plataformas, los contratos, las guías y los componentes React que ya existen, fijados
+a una versión:
 
 ```bash
 npm install github:JavichuCoppel/DSDD#vX.Y.Z
@@ -56,9 +57,13 @@ npm install github:JavichuCoppel/DSDD#vX.Y.Z
 | --- | --- |
 | Las variables CSS, con los dos temas | `import '@coppel/dsdd/tokens.css'` |
 | El tema de Chakra UI v3 | `import { dsddConfig } from '@coppel/dsdd/tokens/chakra'` |
+| Los componentes React (Button, IconButton y TextField), con sus tipos | `import { DsProvider, DsButton } from '@coppel/dsdd/componentes'` |
 | Los valores resueltos de un tema | `@coppel/dsdd/tokens/coppel-light.json` y `@coppel/dsdd/tokens/coppel-dark.json` |
 | El catálogo de componentes | `@coppel/dsdd/contratos` |
 | La identidad visual para una IA | `@coppel/dsdd/DESIGN.md` |
+
+Los componentes necesitan `react`, `react-dom`, `@chakra-ui/react` y `@emotion/react`, que pone el proyecto: el paquete los pide,
+pero no los instala, para que quien solo quiere los tokens no los reciba.
 
 El tema oscuro se activa con `data-tema="coppel-dark"` en un elemento: lo hereda todo lo que tiene dentro. Antes de subir de
 versión, el `CHANGELOG.md` del paquete dice qué cambió; un cambio MAYOR quita o renombra algo.

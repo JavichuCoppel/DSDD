@@ -37,3 +37,8 @@ export function rgba(c) {
   const a = c.alpha === undefined ? 1 : c.alpha
   return { hex: c.hex.toUpperCase(), r: parseInt(c.hex.slice(1, 3), 16), g: parseInt(c.hex.slice(3, 5), 16), b: parseInt(c.hex.slice(5, 7), 16), a, a255: Math.round(a * 255) }
 }
+
+// Chakra toma por token cualquier nodo que tenga la clave `value`: un grupo llamado `value` (`text-field.value.text.default`) convierte
+// en token a su padre y deja sin resolver el componente entero (lo mide la comprobación 5 de comprobar.mjs con el Chakra real). En Chakra, ese segmento se escribe `value_`.
+export const RESERVADOS_CHAKRA = ['value']
+export const rutaChakra = (ruta) => ruta.map((p) => (RESERVADOS_CHAKRA.includes(p) ? p + '_' : p))

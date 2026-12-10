@@ -94,7 +94,7 @@ export function pintarBloqueDe(id) {
   }
 }
 
-export function Cabecera({ id }) {
+export function Cabecera({ id, vivo }) {
   const c = componentes[id]
   return (
     <div className="dsdd-cabecera-comp">
@@ -108,10 +108,17 @@ export function Cabecera({ id }) {
         ))}
       </ul>
       <p className="dsdd-meta">Contrato v{c.version}{c.partes.length ? ' · Incluye: ' + c.partes.join(', ') : ''}</p>
-      <div className="dsdd-nota">
-        Es la vista de <strong>referencia</strong> del DSDD: la dibuja el mismo código que el site, con los tokens de la fuente. No es el
-        componente de la librería de producción.
-      </div>
+      {vivo ? (
+        <div className="dsdd-nota">
+          En Web es el <strong>componente React</strong> del paquete (<code>{vivo}</code> de <code>@coppel/dsdd/componentes</code>), con
+          sus props sacadas del contrato. En Android e iOS, la vista de referencia, que dibuja el mismo código que el site.
+        </div>
+      ) : (
+        <div className="dsdd-nota">
+          Es la vista de <strong>referencia</strong> del DSDD: la dibuja el mismo código que el site, con los tokens de la fuente. No es el
+          componente de la librería de producción.
+        </div>
+      )}
     </div>
   )
 }

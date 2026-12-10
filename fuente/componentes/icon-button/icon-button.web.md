@@ -6,28 +6,28 @@ technologies:
   chakra-ui:
     name: Chakra UI
     status: beta
-    version: 0.1.0
-    updated: 14/11/2026
-    base: IconButton de Chakra UI v3, con una receta propia del DS
+    version: 0.3.0
+    updated: 09/12/2026
+    base: DsIconButton de @coppel/dsdd/componentes, sobre el Button de Chakra UI v3 con una receta propia del DS
 ---
 
 # IconButton · Web
 
 ## Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsIconButton` (`@coppel/dsdd/componentes`) |
 |---|---|
 | `componentId` | `data-testid` |
-| `data.label` | `aria-label`, y el texto del `Tooltip` que lo envuelve |
+| `data.label` | `aria-label` (obligatorio), y el texto del `Tooltip` que lo envuelve |
 | `data.icon` | Hijo del botón: el icono de la librería del DSDD |
-| `data.selectedIcon` | Hijo del botón mientras `aria-pressed` es `true` |
+| `data.selectedIcon` | `selectedIcon`: lo pinta en lugar del hijo mientras `aria-pressed` es `true` |
 | `bindings.selected` | Prop `selected` de `DsIconButton`, que pinta `aria-pressed` |
 | `config.variant` · `config.size` | `variant` · `size` (receta del DS) |
 | `config.toggleable` | Prop `toggleable` de `DsIconButton`: con ella, el botón lleva `aria-pressed` |
 | `state.loading` · `state.disabled` | `loading` · `disabled` |
-| `accessibility.hint` | `aria-describedby`, hacia un texto de la pantalla |
+| `accessibility.hint` | `hint`: el componente lo pinta oculto y lo enlaza con `aria-describedby` |
 | `events.onPress` | `onClick` |
-| `events.onSelectedChange` | Prop `onSelectedChange` de `DsIconButton`, que se llama en `onClick` con el valor contrario |
+| `events.onSelectedChange` | Prop `onSelectedChange` de `DsIconButton`, que se llama después de `onClick` con el valor contrario (salvo `preventDefault`) |
 
 ## Solo en esta plataforma
 
@@ -74,56 +74,33 @@ technologies:
 
 ## Código
 
-> **Ejemplos de referencia, sin compilar.**
-
 ### Uso
 
 ```
-import { DsIconButton } from './DsIconButton'
-// Iconos de la biblioteca del DSDD. Cómo llegan al código: PENDIENTE
+// Dentro de DsProvider (ver la guía web del Button). Necesita react, react-dom, @chakra-ui/react y @emotion/react.
+import { DsIconButton } from '@coppel/dsdd/componentes'
+// Iconos de la biblioteca del DSDD. Cómo llegan al código: PENDIENTE (CDS-T16)
 import { IconClose, IconHeart, IconHeartFilled, IconArrowRight } from './iconos'
 
-<DsIconButton label="Cerrar" icon={<IconClose />} onPress={cerrar} />
+<DsIconButton aria-label="Cerrar" onClick={cerrar}><IconClose /></DsIconButton>
 
-<DsIconButton variant="elevated" label="Imagen siguiente" icon={<IconArrowRight />} onPress={siguiente} />
+<DsIconButton variant="elevated" aria-label="Imagen siguiente" onClick={siguiente}><IconArrowRight /></DsIconButton>
 
 <DsIconButton
   variant="tertiary-neutral"
-  label="Agregar a favoritos"
-  icon={<IconHeart />}
+  aria-label="Agregar a favoritos"
   selectedIcon={<IconHeartFilled />}
   toggleable
   selected={favorito}
   onSelectedChange={setFavorito}
   loading={guardando}
-/>
+>
+  <IconHeart />
+</DsIconButton>
 ```
 
-### Componente
-
-```
-import { IconButton, Tooltip } from '@chakra-ui/react'
-
-export function DsIconButton({ variant = 'tertiary-neutral', size = 'md', label, icon, selectedIcon, toggleable = false,
-  selected = false, onSelectedChange, onPress, loading = false, disabled = false, tooltip = true, ...resto }) {
-  const boton = (
-    <IconButton
-      aria-label={label}
-      aria-pressed={toggleable ? selected : undefined}
-      variant={variant}
-      size={size}
-      loading={loading}
-      disabled={disabled}
-      onClick={() => { if (toggleable) onSelectedChange?.(!selected); onPress?.() }}
-      {...resto}
-    >
-      {toggleable && selected ? selectedIcon : icon}
-    </IconButton>
-  )
-  // El Tooltip de Chakra v3 se compone con Tooltip.Root, Trigger y Content: por confirmar en el repositorio
-  return tooltip ? <Tooltip content={label}>{boton}</Tooltip> : boton
-}
-```
+`toggleable` solo actúa en `tertiary-neutral` y `elevated`; en otra variante el componente lo ignora y avisa en la consola, igual
+que si falta `aria-label`. El `Tooltip` sale por defecto; `tooltip={false}` lo quita.
 
 ## Ciclo de vida
 
@@ -131,3 +108,4 @@ export function DsIconButton({ variant = 'tertiary-neutral', size = 'md', label,
 |---|---|---|---|
 | 0.1.0 | 14/11/2026 | Beta | Primera versión, desde el IconButton de Web y el IconButton y el ToggleIcon de las apps |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.3.0 | 09/12/2026 | Beta | El componente React del paquete, `DsIconButton` de `@coppel/dsdd/componentes` (CDS-T116 F5): el icono va como hijo, `onPress` es `onClick` y `accessibility.hint` es `hint`. Sale el código del componente de ejemplo |

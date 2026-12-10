@@ -3,18 +3,20 @@
 //
 //   npm run verify                 → todos los pasos, aunque falle uno; sale con 1 si falla alguno
 //   npm run verify -- --solo <id>  → un paso (para probarlo o repetirlo); <id>: esquema, cobertura, tokens, al-dia,
-//                                    semver, a11y
+//                                    semver, a11y, vivos
 //
 // La corre dsdd-publicar-github.py sobre un worktree de la tag que va a publicar, con `npm ci` hecho en esta carpeta y en
 // storybook/. Pasos:
 //   esquema    los contratos cumplen schemas/contrato.schema.json          (validar-esquema.mjs)
 //   cobertura  cada opción del contrato está en las guías de plataforma    (cobertura-contrato.mjs)
 //   tokens     lint de tokens y contraste, con 0 errores Y 0 avisos       (validar.mjs --estricto)
-//   al-dia     generado/ es lo que sale de la fuente                       (tokens/comprobar.mjs --al-dia)
+//   al-dia     generado/ es lo que sale de la fuente: tokens y componentes (tokens/comprobar.mjs --al-dia y componentes/compilar.mjs --comprobar)
 //   semver     si HEAD es una tag: la subida basta y CHANGELOG.md la recoge (semver.mjs --comprobar); si no, informa.
 //              Con DSDD_TAG_PREVISTA=vX.Y.Z (lo pone dsdd-publicar.py, F6) comprueba lo mismo para la tag que HEAD va a ser
 //   a11y       build del Storybook y la sonda: axe sobre todas las historias y páginas de docs (storybook/scripts/sonda.mjs).
 //              Decisión del responsable del DSDD (09/12/2026): la sonda y no addon-vitest, que solo ve las historias (447 de 766).
+//   vivos      los componentes React del paquete hacen lo que dicen su contrato y sus tokens, pintados en Chrome sobre el mismo
+//              build (storybook/scripts/cobertura-vivos.mjs; CDS-T116 F5). Va después de a11y, que hace el build.
 // ============================================================
 import { spawnSync } from 'node:child_process'
 import path from 'node:path'
@@ -29,13 +31,14 @@ const PASOS = [
   ['esquema', () => [node('herramientas/validar-esquema.mjs')]],
   ['cobertura', () => [node('herramientas/cobertura-contrato.mjs')]],
   ['tokens', () => [node('herramientas/validar.mjs', '--estricto')]],
-  ['al-dia', () => [node('herramientas/tokens/comprobar.mjs', '--al-dia')]],
+  ['al-dia', () => [node('herramientas/tokens/comprobar.mjs', '--al-dia'), node('herramientas/componentes/compilar.mjs', '--comprobar')]],
   ['semver', () => {
     const t = tag(), { env } = process, prevista = env['DSDD_TAG_PREVISTA']
     if (t) return [node('herramientas/semver.mjs', '--comprobar', t)]
     return prevista ? [node('herramientas/semver.mjs', '--comprobar', prevista, '--en', 'HEAD')] : [node('herramientas/semver.mjs')]
   }],
   ['a11y', () => [['npm', ['run', 'build-storybook'], SB], [process.execPath, [path.join(SB, 'scripts/sonda.mjs')], SB]]],
+  ['vivos', () => [[process.execPath, [path.join(SB, 'scripts/cobertura-vivos.mjs')], SB]]],
 ]
 
 const solo = process.argv.includes('--solo') ? process.argv[process.argv.indexOf('--solo') + 1] : null

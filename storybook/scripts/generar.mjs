@@ -11,6 +11,7 @@ import { crearEntorno, carpetaDesdeDisco, FUENTE } from '../../herramientas/ento
 import { tituloStorybook } from '../src/bloques/rutas.js'
 import { generarComponentes } from './generar-componentes.mjs'
 import { generarSitio } from './generar-sitio.mjs'
+import { iconosDelSite } from '../../herramientas/componentes/iconos-site.mjs'
 
 const aqui = path.dirname(fileURLToPath(import.meta.url))
 const GENERADO = path.resolve(aqui, '../generado')
@@ -91,6 +92,12 @@ const CABJS = '// Generado por scripts/generar.mjs desde la fuente. No editar: s
 const J = JSON.stringify
 const FUENTE_DIR = path.resolve(aqui, '../../fuente')
 const existe = (rel) => fs.existsSync(path.join(FUENTE_DIR, rel))
+// Componentes VIVOS (CDS-T116 F5): los que ya tienen componente React en @coppel/dsdd/componentes. Su carpeta Web importa sus historias
+// de src/vivos/<id>.jsx en vez de dibujarlas con el motor del site; Android e iOS siguen con la vista de referencia.
+const dsNombre = (c) => 'Ds' + c.nombre.replace(/[^A-Za-z]/g, '')
+const VIVOS = new Set(fs.readdirSync(path.join(SRC, 'vivos')).filter((f) => f.endsWith('.jsx') && f !== 'comun.jsx').map((f) => f.slice(0, -4)))
+// Los iconos de los ejemplos de los vivos: los del site, sin copiarlos a mano
+fs.writeFileSync(path.join(SRC, 'generado', 'iconos.json'), JSON.stringify(iconosDelSite(path.resolve(aqui, '../..'))))
 // Agrupados como el menú del site: por categoría del contrato, en su orden; dentro, por nombre
 const grupoDe = {}; grupos.forEach((g) => g.ids.forEach((id) => { grupoDe[id] = g.nombre }))
 const rutaC = (c) => 'Componentes/' + grupoDe[c.id] + '/' + c.nombre
@@ -111,9 +118,10 @@ for (const c of Object.values(componentes).sort((a, b) => a.nombre.localeCompare
     if (sel('estado')) { exp.push('Estados'); nombres.push('Estados') }
     historias[p.id] = exp
     const app = p.id === 'web' ? '' : p.id
+    const vivo = p.id === 'web' && VIVOS.has(c.id)
     fs.writeFileSync(path.join(dir, p.nombre + '.stories.jsx'), CABJS +
-      "import { historias } from '../../../bloques/Pieza.jsx'\n\n" +
-      `const h = historias(${J(c.id)}, ${J(app)})\n\n` +
+      (vivo ? `import { historias } from '../../../vivos/${c.id}.jsx'\n\nconst h = historias\n\n`
+        : "import { historias } from '../../../bloques/Pieza.jsx'\n\n" + `const h = historias(${J(c.id)}, ${J(app)})\n\n`) +
       `export default { title: ${J(titulo + '/' + p.nombre)}, ...h.meta }\n\n` +
       exp.map((x, i) => `export const ${x} = { ...h.${x}, name: ${J(nombres[i])} }\n`).join(''))
     const doc = 'componentes/' + c.id + '/' + c.id + '.' + p.id + '.md'
@@ -135,9 +143,12 @@ for (const c of Object.values(componentes).sort((a, b) => a.nombre.localeCompare
     "import { Documento } from '../../../bloques/Documento.jsx'\n" +
     "import { Cabecera, pintarBloqueDe } from '../../../bloques/Pieza.jsx'\n" +
     (c.guia && existe(c.guia) ? `import guia from '@fuente/${c.guia}?raw'\n` : '') + '\n' +
-    `<Meta title=${J(titulo + '/Documentación')} />\n\n# ${c.nombre}\n\n<Cabecera id=${J(c.id)} />\n\n` +
-    '<Canvas of={Historias.Principal} sourceState="none" />\n\n' +
-    'Cambia sus propiedades aquí: son las del área interactiva del site, que salen del contrato.\n\n<Controls of={Historias.Principal} />\n\n' +
+    `<Meta title=${J(titulo + '/Documentación')} />\n\n# ${c.nombre}\n\n<Cabecera id=${J(c.id)}${VIVOS.has(c.id) ? ' vivo=' + J(dsNombre(c)) : ''} />\n\n` +
+    (primera.id === 'web' && VIVOS.has(c.id)
+      ? '<Canvas of={Historias.Principal} sourceState="shown" />\n\n' +
+        'Es el componente React del paquete (`import { ' + dsNombre(c) + " } from '@coppel/dsdd/componentes'`). Cambia sus props aquí: salen del contrato.\n\n<Controls of={Historias.Principal} />\n\n"
+      : '<Canvas of={Historias.Principal} sourceState="none" />\n\n' +
+        'Cambia sus propiedades aquí: son las del área interactiva del site, que salen del contrato.\n\n<Controls of={Historias.Principal} />\n\n') +
     (c.guia && existe(c.guia) ? `<Documento texto={guia} sinTitulo pintarBloque={pintarBloqueDe(${J(c.id)})} />\n` : ''))
   fs.writeFileSync(path.join(dir, 'Contrato.mdx'), CAB +
     "import { Meta } from '@storybook/addon-docs/blocks'\n" +

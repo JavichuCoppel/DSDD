@@ -10,7 +10,7 @@ import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { crearEntorno, carpetaDesdeDisco, FUENTE } from '../entorno.mjs'
-import { nombreKotlin, nombreXml, nombreSwift, esTrazo, esLetra, BASE_REM, rem, rgba } from './nombres.mjs'
+import { nombreKotlin, nombreXml, nombreSwift, esTrazo, esLetra, BASE_REM, rem, rgba, rutaChakra } from './nombres.mjs'
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url))
 const RAIZ = path.resolve(AQUI, '..', '..')
@@ -191,7 +191,7 @@ function normal(tipo, v) {
   let ok = 0; const mal = []
   for (const id of IDS) {
     if (fuera.includes(id)) { ok++; continue }
-    const ruta = id.split('.'), r = REF['coppel-light'][id], ro = REF['coppel-dark'][id]
+    const ruta = rutaChakra(id.split('.')), r = REF['coppel-light'][id], ro = REF['coppel-dark'][id]
     if (r.tipo === 'typography') { if (buscar(c.theme.textStyles, ruta)) ok++; else mal.push('falta textStyle ' + id); continue }
     if (/^breakpoint\./.test(id)) { if (c.theme.breakpoints[ruta.slice(1).join('.')] === `${px(r.final)}px`) ok++; else mal.push('punto de corte ' + id); continue }
     const hoja = Object.values(c.theme.tokens).map((cat) => buscar(cat, ruta)).find(Boolean) || Object.values(c.theme.semanticTokens).map((cat) => buscar(cat, ruta)).find(Boolean)
@@ -203,6 +203,22 @@ function normal(tipo, v) {
     if (bien) ok++; else mal.push(`${id}: ${JSON.stringify(hoja.value).slice(0, 80)}`)
   }
   informe('Chakra v3: cada token en tokens, semanticTokens, textStyles o breakpoints (o declarado fuera)', ok, IDS.length, mal)
+  // Que esté en el objeto no prueba que Chakra lo lea: un grupo llamado `value` estaba en el objeto y dejaba 246 tokens sin resolver
+  // (09/12/2026). Aquí lo dice el propio Chakra: cada token que no está fuera ni es textStyle o breakpoint, por su nombre.
+  {
+    const { createSystem, defaultBaseConfig } = await import('@chakra-ui/react')
+    const sistema = createSystem(defaultBaseConfig, c)
+    // Las dos ramas por separado: `colors` está en las dos, y juntarlas con `...` dejaría solo una
+    const enRama = (ruta) => [c.theme.tokens, c.theme.semanticTokens].flatMap((rama) => Object.keys(rama).filter((k) => buscar(rama[k], ruta)))[0]
+    let n = 0; const sin = []
+    for (const id of IDS) {
+      if (fuera.includes(id) || REF['coppel-light'][id].tipo === 'typography' || /^breakpoint\./.test(id)) continue
+      const ruta = rutaChakra(id.split('.')), cat = enRama(ruta)
+      n++
+      if (!cat || !sistema.tokens.getByName(`${cat}.${ruta.join('.')}`)) sin.push(id)
+    }
+    informe('Chakra v3 los resuelve de verdad (createSystem y getByName)', n - sin.length, n, sin)
+  }
   console.log(`    (fuera de Chakra, por no tener categoría: ${fuera.length}${fuera.length ? ' — ' + fuera.join(', ') : ''})`)
 }
 
