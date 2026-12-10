@@ -756,3 +756,15 @@ export const recetas = {
 
 // Las variantes del IconButton que se pueden activar (config.toggleable): las que tienen tokens `selected`
 export const CONMUTABLES = ["tertiary-neutral","elevated"]
+
+// Cómo se registra cada receta en el sistema de Chakra (web/sistema.jsx): clave del tema → id de la receta
+export const TEMA = {
+  "recipes": {
+    "button": "button",
+    "dsddIconButton": "icon-button"
+  },
+  "slotRecipes": {
+    "dsddTooltip": "tooltip",
+    "dsddTextField": "text-field"
+  }
+}

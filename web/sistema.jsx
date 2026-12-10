@@ -5,13 +5,17 @@
 import React from 'react'
 import { ChakraProvider, createSystem, defaultBaseConfig, defineConfig } from '@chakra-ui/react'
 import { dsddConfig } from '@coppel/dsdd/tokens/chakra'
-import { recetas } from '../generado/componentes/recetas.mjs'
+import { recetas, TEMA } from '../generado/componentes/recetas.mjs'
+
+// Las recetas se registran con la clave que dice cada pieza (herramientas/componentes/piezas/<id>.mjs, `tema`): un componente nuevo
+// entra sin tocar este fichero
+const registro = (tipo) => Object.fromEntries(Object.entries(TEMA[tipo]).map(([clave, id]) => [clave, recetas[id]]))
 
 export const dsddSystem = createSystem(defaultBaseConfig, dsddConfig, defineConfig({
   preflight: false,
   theme: {
-    recipes: { button: recetas.button, dsddIconButton: recetas['icon-button'] },
-    slotRecipes: { dsddTextField: recetas['text-field'], dsddTooltip: recetas.tooltip },
+    recipes: registro('recipes'),
+    slotRecipes: registro('slotRecipes'),
     keyframes: { dsddGiro: { from: { transform: 'rotate(0deg)' }, to: { transform: 'rotate(360deg)' } } },
   },
 }))

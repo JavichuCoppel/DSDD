@@ -16,7 +16,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { build } from 'esbuild'
-import { PILOTO, recetaTooltip, recetaIconButton, referencias } from './recetas.mjs'
+import { recetaTooltip, referencias } from './recetas.mjs'
 import { iconosDelSite } from './iconos-site.mjs'
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
@@ -27,16 +27,43 @@ const EXTERNOS = ['react', 'react-dom', 'react/jsx-runtime', '@chakra-ui/react',
 
 const leerContrato = (id) => JSON.parse(fs.readFileSync(path.join(RAIZ, 'fuente', 'componentes', id, `${id}.contrato.json`), 'utf8'))
 
+// --- las piezas: una por componente vivo, descubiertas por el directorio (tanda T0). Cada una exporta `tema`, `receta` y `tipos`.
+const PIEZAS = path.join(RAIZ, 'herramientas', 'componentes', 'piezas')
+const piezas = await Promise.all(fs.readdirSync(PIEZAS).filter((f) => f.endsWith('.mjs')).sort()
+  .map(async (f) => ({ id: f.slice(0, -4), ...(await import(pathToFileURL(path.join(PIEZAS, f)).href)) })))
+// El nombre del componente: «Ds» + el `name` del contrato (DsButton, DsIconButton…), igual que en generar.mjs del Storybook
+const dsNombre = (id) => 'Ds' + leerContrato(id).name.replace(/[^A-Za-z]/g, '')
+
+// Cada pieza tiene que estar entera: su componente en web/ y exportado en web/index.js, sus historias en el Storybook y sus
+// comprobaciones en Chrome. Y al revés: unas historias vivas sin pieza tampoco valen. Si falta algo, no se compila.
+function completas() {
+  const indice = fs.readFileSync(path.join(RAIZ, 'web', 'index.js'), 'utf8'), faltas = []
+  const vivos = fs.readdirSync(path.join(RAIZ, 'storybook', 'src', 'vivos')).filter((f) => f.endsWith('.jsx') && f !== 'comun.jsx').map((f) => f.slice(0, -4))
+  for (const { id, tema, receta, tipos } of piezas) {
+    const n = dsNombre(id)
+    if (!tema || typeof receta !== 'function' || typeof tipos !== 'function') faltas.push(`piezas/${id}.mjs no exporta tema, receta y tipos`)
+    if (!fs.existsSync(path.join(RAIZ, 'web', `${n}.jsx`))) faltas.push(`falta web/${n}.jsx`)
+    if (!new RegExp(`export \\{ ${n} \\} from './${n}\\.jsx'`).test(indice)) faltas.push(`web/index.js no exporta ${n}`)
+    if (!vivos.includes(id)) faltas.push(`faltan sus historias: storybook/src/vivos/${id}.jsx`)
+    if (!fs.existsSync(path.join(RAIZ, 'storybook', 'scripts', 'cobertura', `${id}.mjs`))) faltas.push(`faltan sus comprobaciones: storybook/scripts/cobertura/${id}.mjs`)
+  }
+  for (const id of vivos) if (!piezas.some((p) => p.id === id)) faltas.push(`storybook/src/vivos/${id}.jsx no tiene pieza (herramientas/componentes/piezas/${id}.mjs)`)
+  if (faltas.length) { console.error('✗ piezas incompletas:\n  ' + faltas.join('\n  ')); process.exit(1) }
+}
+completas()
+
 // --- recetas
 async function recetas() {
   const { dsddConfig } = await import(pathToFileURL(path.join(RAIZ, 'generado', 'tokens', 'chakra', 'dsdd-chakra.mjs')).href)
   const { ref } = referencias(dsddConfig)
   const r = {}
-  for (const [id, f] of Object.entries(PILOTO)) r[id] = f(leerContrato(id), ref)
+  const tema = { recipes: {}, slotRecipes: { dsddTooltip: 'tooltip' } }
+  for (const p of piezas) { r[p.id] = p.receta(leerContrato(p.id), ref); tema[p.tema.tipo][p.tema.clave] = p.id }
   r.tooltip = recetaTooltip(ref)
   return [CABECERA, `export const recetas = ${JSON.stringify(r, null, 2)}`, '',
-    '// Las variantes del IconButton que se pueden activar (config.toggleable): las que tienen tokens `selected`',
-    `export const CONMUTABLES = ${JSON.stringify(recetaIconButton.conmutables)}`, ''].join('\n')
+    ...piezas.flatMap((p) => (p.exportar ? p.exportar() : [])), '',
+    '// Cómo se registra cada receta en el sistema de Chakra (web/sistema.jsx): clave del tema → id de la receta',
+    `export const TEMA = ${JSON.stringify(tema, null, 2)}`, ''].join('\n')
 }
 
 // --- iconos internos (cargando, borrar, contraseña y error): los del site, que los copió de la biblioteca de Figma
@@ -53,8 +80,7 @@ function iconos() {
 
 // --- tipos: los valores de cada enum salen del contrato
 function tipos() {
-  const c = Object.fromEntries(Object.keys(PILOTO).map((id) => [id, leerContrato(id)]))
-  const valores = (id, nombre) => c[id].config.find((x) => x.name === nombre).values.map((v) => JSON.stringify(v)).join(' | ')
+  const valores = (id) => (nombre) => leerContrato(id).config.find((x) => x.name === nombre).values.map((v) => JSON.stringify(v)).join(' | ')
   return `${CABECERA}
 import type { ReactNode, ChangeEvent, FocusEvent, MouseEventHandler, ButtonHTMLAttributes, ForwardRefExoticComponent, RefAttributes } from 'react'
 import type { SystemContext } from '@chakra-ui/react'
@@ -65,76 +91,7 @@ export declare function DsProvider(props: { children?: ReactNode }): JSX.Element
 
 type Nativos = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'disabled'>
 
-export interface DsButtonProps extends Nativos {
-  /** config.variant */ variant?: ${valores('button', 'variant')}
-  /** config.size */ size?: ${valores('button', 'size')}
-  /** data.label y, antes y después, data.startIcon y data.endIcon */ children?: ReactNode
-  /** state.loading */ loading?: boolean
-  /** data.loadingText */ loadingText?: ReactNode
-  /** state.disabled */ disabled?: boolean
-  /** events.onPress */ onClick?: MouseEventHandler<HTMLButtonElement>
-  /** accessibility.label: el nombre accesible cuando tiene que ser distinto de data.label */ 'aria-label'?: string
-  /** accessibility.hint: una pista que no está en pantalla, enlazada con aria-describedby */ hint?: string
-  /** Solo en web: lado del indicador de carga */ spinnerPlacement?: 'start' | 'end'
-  /** Solo en web: aplica el estilo a un hijo (un enlace) */ asChild?: boolean
-  /** componentId */ 'data-testid'?: string
-}
-export declare const DsButton: ForwardRefExoticComponent<DsButtonProps & RefAttributes<HTMLButtonElement>>
-
-export interface DsIconButtonProps extends Omit<Nativos, 'aria-label'> {
-  /** data.label: el nombre accesible y el texto del Tooltip. Obligatorio. */ 'aria-label': string
-  /** data.icon */ children: ReactNode
-  /** data.selectedIcon: el icono mientras está activado */ selectedIcon?: ReactNode
-  /** config.variant */ variant?: ${valores('icon-button', 'variant')}
-  /** config.size */ size?: ${valores('icon-button', 'size')}
-  /** config.toggleable: solo en ${recetaIconButton.conmutables.join(' y ')} */ toggleable?: boolean
-  /** bindings.selected */ selected?: boolean
-  /** events.onPress */ onClick?: MouseEventHandler<HTMLButtonElement>
-  /** events.onSelectedChange */ onSelectedChange?: (seleccionado: boolean) => void
-  /** accessibility.hint: una pista que no está en pantalla, enlazada con aria-describedby */ hint?: string
-  /** state.loading */ loading?: boolean
-  /** state.disabled */ disabled?: boolean
-  /** Solo en web: el Tooltip con data.label al pasar el cursor y con el teclado */ tooltip?: boolean
-  /** componentId */ 'data-testid'?: string
-}
-export declare const DsIconButton: ForwardRefExoticComponent<DsIconButtonProps & RefAttributes<HTMLButtonElement>>
-
-export interface DsTextFieldProps {
-  /** data.label */ label: string
-  /** config.type */ type?: ${valores('text-field', 'type')}
-  /** config.size */ size?: ${valores('text-field', 'size')}
-  /** bindings.value (con currency, el importe sin formato) */ value?: string
-  /** Solo en web: el valor inicial sin controlarlo */ defaultValue?: string
-  /** events.onValueChange */ onValueChange?: (valor: string) => void
-  /** Solo en web: el evento nativo, además de onValueChange */ onChange?: (e: ChangeEvent<HTMLInputElement>) => void
-  /** Solo en web */ onFocus?: (e: FocusEvent<HTMLInputElement>) => void
-  /** Solo en web */ onBlur?: (e: FocusEvent<HTMLInputElement>) => void
-  /** data.placeholder */ placeholder?: string
-  /** data.helperText */ helperText?: ReactNode
-  /** data.errorText */ errorText?: ReactNode
-  /** data.leadingIcon */ leadingIcon?: ReactNode
-  /** data.trailingIcon */ trailingIcon?: ReactNode
-  /** data.prefix */ prefix?: string
-  /** data.suffix */ suffix?: string
-  /** config.clearable */ clearable?: boolean
-  /** config.showCounter (con maxLength) */ showCounter?: boolean
-  /** config.required */ required?: boolean
-  /** config.minLength */ minLength?: number
-  /** config.maxLength */ maxLength?: number
-  /** config.pattern */ pattern?: string
-  /** config.autocomplete */ autoComplete?: string
-  /** state.invalid (sin él, lo decide validation al salir del campo) */ invalid?: boolean
-  /** state.readOnly */ readOnly?: boolean
-  /** state.disabled */ disabled?: boolean
-  /** accessibility.hint */ hint?: string
-  /** accessibility.clearLabel */ clearLabel?: string
-  /** accessibility.showPasswordLabel */ showPasswordLabel?: string
-  /** Solo en web */ name?: string
-  /** Solo en web: el id del input (si no, uno propio) */ id?: string
-  /** componentId, en el input */ 'data-testid'?: string
-}
-export declare const DsTextField: ForwardRefExoticComponent<DsTextFieldProps & RefAttributes<HTMLInputElement>>
-`
+${piezas.map((p) => p.tipos(valores(p.id))).join('\n')}`
 }
 
 // --- todo junto: en `carpeta`

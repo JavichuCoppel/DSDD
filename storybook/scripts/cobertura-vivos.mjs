@@ -26,6 +26,9 @@ const token = (n, tema) => { const t = tema && datos.temas[tema] ? datos.temas[t
 const contrato = (id) => JSON.parse(fs.readFileSync(path.join(RAIZ, 'fuente', 'componentes', id, `${id}.contrato.json`), 'utf8'))
 const de = (c, s, n) => c[s].find((x) => x.name === n)
 const { CONMUTABLES } = await import(path.join(RAIZ, 'generado', 'componentes', 'recetas.mjs'))
+// La población: los componentes vivos, que son los que tienen historias en src/vivos/ (como VIVOS en generar.mjs). Cada uno trae sus
+// comprobaciones en scripts/cobertura/<id>.mjs; uno sin ellas hace fallar la cobertura (tanda T0: antes la lista iba escrita aquí)
+const VIVOS = fs.readdirSync(path.join(AQUI, '..', 'src', 'vivos')).filter((f) => f.endsWith('.jsx') && f !== 'comun.jsx').map((f) => f.slice(0, -4)).sort()
 
 // Un color de token (#RRGGBB o rgba(…)) y uno computado (rgb/rgba) son el mismo si coinciden canal a canal
 const canales = (s) => { if (typeof s !== 'string') return [NaN, NaN, NaN, NaN]; if (s === 'transparent') return [0, 0, 0, 0]; if (/^#/.test(s)) return [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16)).concat(1); const m = (s.match(/[\d.]+/g) || []).map(Number); return m.length === 3 ? m.concat(1) : m }
@@ -71,7 +74,7 @@ const enChrome = new Set(), cubre = (id, ...campos) => campos.forEach((x) => enC
 const SECCIONES = ['config', 'data', 'state', 'events', 'bindings']
 const dts = fs.readFileSync(path.join(RAIZ, 'generado', 'componentes', 'index.d.ts'), 'utf8')
 const informe = []
-for (const id of ['button', 'icon-button', 'text-field']) {
+for (const id of VIVOS) {
   const c = contrato(id), nombre = 'Ds' + id.split('-').map((x) => x[0].toUpperCase() + x.slice(1)).join('') + 'Props'
   const bloque = (dts.match(new RegExp(`export interface ${nombre}[^{]*\\{([\\s\\S]*?)\\n\\}`)) || [])[1]
   if (!bloque) { comprobar(`${id}: tipos ${nombre} en index.d.ts`, false); continue }
@@ -101,166 +104,16 @@ for (const id of ['button', 'icon-button', 'text-field']) {
   informe.push(`${id}: ${pedidos.length - faltan.length} de ${pedidos.length} campos del contrato con prop · ${props.filter((p) => /^Solo en web/.test(p.comentario)).length} props solo de web`)
 }
 
-// --- Button
-{
-  const c = contrato('button'), h = 'componentes-acciones-button-web--principal', variant = de(c, 'config', 'variant'), size = de(c, 'config', 'size')
-  const leer = `function(v){ var b = v.querySelector('button'); return Object.assign((${ESTILO})(b), { disabled: b.disabled, busy: b.getAttribute('aria-busy'), cargando: b.hasAttribute('data-loading') }) }`
-  for (const tema of ['', 'coppel-dark']) for (const v of variant.values) {
-    const g = variant.tokenGroups[v], r = await medir(h, { variant: v }, tema, leer), t = tema || 'claro'
-    comprobar(`Button ${v} [${t}] fondo`, r && igualColor(r.bg, token(`${g}.bg.default`, tema)), r && `${r.bg} ≠ ${token(`${g}.bg.default`, tema)}`)
-    comprobar(`Button ${v} [${t}] texto`, r && igualColor(r.color, token(`${g}.text.default`, tema)), r && `${r.color} ≠ ${token(`${g}.text.default`, tema)}`)
-    comprobar(`Button ${v} [${t}] borde`, r && igualColor(r.borde, token(`${g}.border.default`, tema)), r && `${r.borde} ≠ ${token(`${g}.border.default`, tema)}`)
-  }
-  for (const s of size.values) {
-    const r = await medir(h, { size: s }, '', leer), p = `button.size.${s}`
-    comprobar(`Button ${s} alto mínimo`, r && r.minAlto === px(token(`${p}.height`)), r && `${r.minAlto} ≠ ${token(`${p}.height`)}`)
-    comprobar(`Button ${s} relleno`, r && r.relleno === px(token(`${p}.padding-horizontal`)), r && r.relleno)
-    comprobar(`Button ${s} letra`, r && r.letra === px(token(`${p}.font-size`)), r && r.letra)
-  }
-  const g = variant.tokenGroups[variant.default]
-  const cargando = await medir(h, { loading: true }, '', leer)
-  comprobar('Button loading: aria-busy, deshabilitado y data-loading', cargando && cargando.busy === 'true' && cargando.disabled && cargando.cargando)
-  comprobar('Button loading: colores de reposo', cargando && igualColor(cargando.bg, token(`${g}.bg.default`)), cargando && cargando.bg)
-  const apagado = await medir(h, { disabled: true }, '', leer)
-  comprobar('Button disabled: deshabilitado y sus colores', apagado && apagado.disabled && igualColor(apagado.bg, token(`${g}.bg.disabled`)), apagado && apagado.bg)
-  await medir(h, {}, '', leer)
-  const pulsado = await tras(`function(v){ v.querySelector('button').click() }`, EVENTOS)
-  cubre('button', 'config.variant', 'config.size', 'state.loading', 'state.disabled', 'events.onPress')
-  comprobar('Button: events.onPress al pulsar', pulsado === 'onPress', pulsado)
-  await medir(h, { disabled: true }, '', leer)
-  const sinEvento = await tras(`function(v){ v.querySelector('button').click() }`, EVENTOS)
-  comprobar('Button disabled: no emite onPress', sinEvento === '', sinEvento)
-  await medir(h, { hint: 'pista-de-prueba' }, '', leer)
-  const pista = await tras('function(){}', PISTA)
-  comprobar('Button: accessibility.hint por aria-describedby', pista === 'pista-de-prueba', pista)
-}
-
-// --- IconButton
-{
-  const c = contrato('icon-button'), h = 'componentes-acciones-iconbutton-web--principal', variant = de(c, 'config', 'variant'), size = de(c, 'config', 'size')
-  const leer = `function(v){ var b = v.querySelector('button'); return Object.assign((${ESTILO})(b), { nombre: b.getAttribute('aria-label'), pulsado: b.getAttribute('aria-pressed'), disabled: b.disabled, busy: b.getAttribute('aria-busy') }) }`
-  for (const tema of ['', 'coppel-dark']) for (const v of variant.values) {
-    const g = variant.tokenGroups[v], r = await medir(h, { variant: v }, tema, leer), t = tema || 'claro'
-    comprobar(`IconButton ${v} [${t}] fondo`, r && igualColor(r.bg, token(`${g}.bg.default`, tema)), r && `${r.bg} ≠ ${token(`${g}.bg.default`, tema)}`)
-    comprobar(`IconButton ${v} [${t}] icono`, r && igualColor(r.color, token(`${g}.icon.default`, tema)), r && `${r.color} ≠ ${token(`${g}.icon.default`, tema)}`)
-  }
-  for (const s of size.values) {
-    const r = await medir(h, { size: s }, '', leer), lado = px(token(`icon-button.size.${s}.height`))
-    comprobar(`IconButton ${s} círculo`, r && r.alto === lado && r.ancho === lado, r && `${r.ancho}×${r.alto} ≠ ${lado}`)
-  }
-  const r = await medir(h, {}, '', leer)
-  comprobar('IconButton: aria-label = data.label', r && r.nombre === 'Cerrar', r && String(r.nombre))
-  // toggleable: solo en las variantes que el contrato permite; en las demás no hay aria-pressed
-  comprobar('IconButton conmutables = «Solo en …» del contrato', de(c, 'config', 'toggleable').description.includes(`Solo en ${CONMUTABLES.join(' y ')}`), CONMUTABLES.join(', '))
-  for (const v of variant.values) {
-    const x = await medir(h, { variant: v, toggleable: true, selected: true }, '', leer), g = variant.tokenGroups[v]
-    if (CONMUTABLES.includes(v)) comprobar(`IconButton ${v} activado: aria-pressed y sus colores`, x && x.pulsado === 'true' && igualColor(x.bg, token(`${g}.selected.bg.default`)), x && `${x.pulsado} ${x.bg}`)
-    else comprobar(`IconButton ${v}: toggleable no hace nada`, x && x.pulsado === null, x && String(x.pulsado))
-  }
-  const cargando = await medir(h, { loading: true }, '', leer)
-  comprobar('IconButton loading: aria-busy y deshabilitado', cargando && cargando.busy === 'true' && cargando.disabled)
-  const apagado = await medir(h, { disabled: true, variant: 'primary' }, '', leer)
-  const gp = variant.tokenGroups.primary
-  comprobar('IconButton disabled: deshabilitado y sus colores', apagado && apagado.disabled && igualColor(apagado.bg, token(`${gp}.bg.disabled`)), apagado && `${apagado.disabled} ${apagado.bg}`)
-  const sinEvento = await tras(`function(v){ v.querySelector('button').click() }`, EVENTOS)
-  comprobar('IconButton disabled: no emite onPress', sinEvento === '', sinEvento)
-  await medir(h, { variant: CONMUTABLES[0], toggleable: true }, '', leer)
-  const conmuta = await tras(`function(v){ v.querySelector('button').click() }`, `function(v){ return v.dataset.eventos + ' ' + v.querySelector('button').getAttribute('aria-pressed') }`)
-  comprobar('IconButton toggleable: events.onPress y events.onSelectedChange(true) al pulsar, y aria-pressed pasa a true', conmuta === 'onPress,onSelectedChange:true true', conmuta)
-  await medir(h, { hint: 'pista-de-prueba' }, '', leer)
-  const pista = await tras('function(){}', PISTA)
-  comprobar('IconButton: accessibility.hint por aria-describedby', pista === 'pista-de-prueba', pista)
-  cubre('icon-button', 'config.variant', 'config.size', 'config.toggleable', 'state.loading', 'state.disabled', 'events.onPress', 'events.onSelectedChange')
-}
-
-// --- TextField
-{
-  const c = contrato('text-field'), h = 'componentes-entradas-textfield-web--principal', size = de(c, 'config', 'size')
-  const leer = `function(v){ var i = v.querySelector('input'), caja = i.parentElement, l = v.querySelector('label'), d = (i.getAttribute('aria-describedby') || '').split(' ').filter(Boolean);
-    return { caja: (${ESTILO})(caja), letra: getComputedStyle(i).fontSize, para: l && l.getAttribute('for') === i.id, invalido: i.getAttribute('aria-invalid'), requerido: i.required,
-      lectura: i.readOnly, apagado: i.disabled, describe: d.length && d.every(function(x){ return !!document.getElementById(x) }), describeError: d.some(function(x){ var e = document.getElementById(x); return e && e.getAttribute('data-part') === 'error-text' }) } }`
-  for (const s of size.values) {
-    const r = await medir(h, { size: s }, '', leer), p = `text-field.size.${s}`
-    comprobar(`TextField ${s} alto mínimo de la caja`, r && r.caja.minAlto === px(token(`${p}.height`)), r && r.caja.minAlto)
-    comprobar(`TextField ${s} letra`, r && r.letra === px(token(`${p}.font-size`)), r && r.letra)
-  }
-  for (const tema of ['', 'coppel-dark']) {
-    const r = await medir(h, {}, tema, leer), t = tema || 'claro'
-    comprobar(`TextField [${t}] caja: fondo y borde`, r && igualColor(r.caja.bg, token('text-field.box.bg.default', tema)) && igualColor(r.caja.borde, token('text-field.box.border.default', tema)), r && `${r.caja.bg} ${r.caja.borde}`)
-  }
-  const r = await medir(h, {}, '', leer)
-  comprobar('TextField: label for = id del input, required y aria-describedby a elementos que existen', r && r.para && r.requerido && r.describe)
-  const mal = await medir(h, { invalid: true }, '', leer)
-  comprobar('TextField invalid: aria-invalid, borde de error y el error descrito', mal && mal.invalido === 'true' && igualColor(mal.caja.borde, token('text-field.box.border.invalid')) && mal.describeError, mal && `${mal.invalido} ${mal.caja.borde}`)
-  const lee = await medir(h, { readOnly: true, invalid: true }, '', leer)
-  comprobar('TextField readOnly: readonly, sus colores y anula invalid', lee && lee.lectura && igualColor(lee.caja.bg, token('text-field.box.bg.read-only')) && lee.invalido === null, lee && `${lee.caja.bg} ${lee.invalido}`)
-  const off = await medir(h, { disabled: true, invalid: true }, '', leer)
-  comprobar('TextField disabled: deshabilitado, sus colores y anula invalid', off && off.apagado && igualColor(off.caja.bg, token('text-field.box.bg.disabled')) && off.invalido === null, off && `${off.caja.bg} ${off.invalido}`)
-  await medir(h, {}, '', leer)
-  const escrito = await tras(ESCRIBIR('ana@correo.com'), EVENTOS)
-  comprobar('TextField: events.onValueChange con el valor al escribir', escrito === 'onValueChange:ana@correo.com', escrito)
-  // validation: required, al salir del campo vacío → state.invalid y data.errorText anunciado
-  const v = c.validation || {}
-  await medir(h, { required: true }, '', leer)
-  const vacio = await tras(`function(v){ var i = v.querySelector('input'); ${ESCRIBIR('').slice('function(v){ '.length, -1)}; i.blur() }`,
-    `function(v){ var i = v.querySelector('input'); return i.getAttribute('aria-invalid') + ' ' + (i.getAttribute('aria-describedby') || '').split(' ').some(function(x){ var e = document.getElementById(x); return e && e.getAttribute('data-part') === 'error-text' }) }`)
-  comprobar(`TextField validation: ${(v.checks || []).includes('required') ? 'required' : '?'} al salir (${v.showOn}) pone state.invalid y anuncia data.errorText`, v.showOn === 'blur' && vacio === 'true true', vacio)
-  await medir(h, { hint: 'pista-de-prueba', helperText: '' }, '', leer)
-  const pista = await tras('function(){}', PISTA)
-  comprobar('TextField: accessibility.hint por aria-describedby', pista.split('|').includes('pista-de-prueba'), pista)
-
-  // config.type: cada valor del contrato, con su tipo nativo y su teclado (text-field.web.md)
-  const NATIVO = { text: ['text', ''], email: ['email', 'email'], tel: ['tel', 'tel'], url: ['url', 'url'], password: ['password', ''], currency: ['text', 'decimal'] }
-  const leerTipo = `function(v){ var i = v.querySelector('input'); return { tipo: i.type, teclado: i.inputMode, caja: i.parentElement.textContent } }`
-  for (const tv of de(c, 'config', 'type').values) {
-    const x = await medir(h, { type: tv }, '', leerTipo), e = NATIVO[tv]
-    comprobar(`TextField type=${tv}: input type y teclado`, e && x && x.tipo === e[0] && x.teclado === e[1], x && `${x.tipo} ${x.teclado}`)
-  }
-  // currency: «$» delante, y el importe se pinta con formato al salir; onValueChange recibe el importe sin formato
-  await medir(h, { type: 'currency', leadingIcon: false }, '', leerTipo)
-  const importe = await tras(`function(v){ ${ESCRIBIR('1234.5').slice('function(v){ '.length, -1)}; v.querySelector('input').blur() }`,
-    `function(v){ var i = v.querySelector('input'); return i.value + ' ' + (v.dataset.eventos || '') + ' ' + (i.parentElement.textContent.indexOf('$') >= 0) }`)
-  comprobar('TextField type=currency: «$», formato al salir y onValueChange sin formato', importe === '1,234.50 onValueChange:1234.5 true', importe)
-  // password: el botón de mostrar, con accessibility.showPasswordLabel y aria-pressed
-  const ojoDe = `function(v){ var i = v.querySelector('input'), b = v.querySelector('button[aria-pressed]'); return b ? i.type + ' ' + b.getAttribute('aria-pressed') + ' ' + b.getAttribute('aria-label') : 'sin botón' }`
-  const ojo = await medir(h, { type: 'password', clearable: false }, '', ojoDe)
-  const visto = await tras(`function(v){ var b = v.querySelector('button[aria-pressed]'); if (b) b.click() }`, ojoDe)
-  comprobar('TextField type=password: accessibility.showPasswordLabel y mostrar con aria-pressed', ojo === `password false ${de(c.accessibility, 'properties', 'showPasswordLabel').default}` && visto === 'text true Ocultar contraseña', `${ojo} → ${visto}`)
-  // config.clearable y accessibility.clearLabel: con texto aparece el botón, que vacía el campo y avisa con onValueChange('')
-  const borrarDe = `function(v){ var b = v.querySelector('button[aria-label="${de(c.accessibility, 'properties', 'clearLabel').default}"]'); return b ? 'con botón' : 'sin botón' }`
-  await medir(h, { clearable: true }, '', borrarDe)
-  const conBoton = await tras(ESCRIBIR('abc'), borrarDe)
-  const vaciado = await tras(`function(v){ var b = v.querySelector('button[aria-label="${de(c.accessibility, 'properties', 'clearLabel').default}"]'); if (b) b.click() }`,
-    `function(v){ return v.querySelector('input').value + '|' + (v.dataset.eventos || '').split(',').pop() }`)
-  await medir(h, { clearable: false }, '', borrarDe)
-  const sinBoton = await tras(ESCRIBIR('abc'), borrarDe)
-  comprobar('TextField config.clearable: botón con clearLabel que vacía y emite onValueChange(\'\'); sin clearable, no hay botón', conBoton === 'con botón' && vaciado === '|onValueChange:' && sinBoton === 'sin botón', `${conBoton} ${vaciado} ${sinBoton}`)
-  // config.showCounter y config.maxLength: «n/máximo» bajo la caja, descrito, y el input no deja pasar del máximo
-  await medir(h, { showCounter: true, maxLength: 10 }, '', leerTipo)
-  const contador = await tras(ESCRIBIR('abcd'), `function(v){ var i = v.querySelector('input'), d = (i.getAttribute('aria-describedby') || '').split(' ').map(function(x){ return document.getElementById(x) }).filter(Boolean); return i.maxLength + ' ' + d.map(function(e){ return e.textContent }).filter(function(x){ return x.indexOf('/') > 0 }).join('') }`)
-  comprobar('TextField config.showCounter y config.maxLength: contador descrito y maxlength', contador === '10 4/10', contador)
-  // config.minLength y config.pattern (validation): al salir con un valor que no cumple, state.invalid; con uno que cumple, no
-  const invalidoTras = (texto) => `function(v){ ${ESCRIBIR(texto).slice('function(v){ '.length, -1)}; v.querySelector('input').blur() }`
-  const leerInvalido = `function(v){ return v.querySelector('input').getAttribute('aria-invalid') }`
-  await medir(h, { minLength: 5, required: false }, '', leerInvalido)
-  const corto = await tras(invalidoTras('abc'), leerInvalido)
-  await medir(h, { minLength: 5, required: false }, '', leerInvalido)
-  const largo = await tras(invalidoTras('abcdef'), leerInvalido)
-  comprobar('TextField config.minLength: más corto pone state.invalid al salir; suficiente, no', corto === 'true' && largo !== 'true', `${corto} ${largo}`)
-  await medir(h, { pattern: 'abc', required: false }, '', leerInvalido)
-  const noCasa = await tras(invalidoTras('xyz'), leerInvalido)
-  await medir(h, { pattern: 'abc', required: false }, '', leerInvalido)
-  const casa = await tras(invalidoTras('abc'), leerInvalido)
-  comprobar('TextField config.pattern: lo que no casa pone state.invalid al salir; lo que casa, no', noCasa === 'true' && casa !== 'true', `${noCasa} ${casa}`)
-  // config.autocomplete: el atributo del input
-  const auto = await medir(h, { autoComplete: 'email' }, '', `function(v){ return v.querySelector('input').getAttribute('autocomplete') || 'ninguno' }`)
-  comprobar('TextField config.autocomplete: atributo autocomplete del input', auto === 'email', auto)
-  cubre('text-field', 'config.type', 'config.size', 'config.clearable', 'config.showCounter', 'config.required', 'config.minLength', 'config.maxLength',
-    'config.pattern', 'config.autocomplete', 'state.invalid', 'state.readOnly', 'state.disabled', 'events.onValueChange')
+// --- 2. En Chrome: las comprobaciones de cada componente vivo, de su fichero
+const utiles = { contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, EVENTOS, PISTA, ESCRIBIR, ESTILO, CONMUTABLES }
+for (const id of VIVOS) {
+  const f = path.join(AQUI, 'cobertura', `${id}.mjs`)
+  if (!fs.existsSync(f)) { comprobar(`${id}: tiene sus comprobaciones en Chrome (scripts/cobertura/${id}.mjs)`, false); continue }
+  await (await import(f)).default(utiles)
 }
 
 // Completitud: cada config, estado y evento del contrato se pinta y se comprueba arriba
-for (const id of ['button', 'icon-button', 'text-field']) {
+for (const id of VIVOS) {
   const c = contrato(id)
   for (const s of ['config', 'state', 'events']) for (const x of c[s] || []) {
     comprobar(`${id}: ${s}.${x.name} se comprueba en Chrome`, enChrome.has(`${id}:${s}.${x.name}`))

@@ -11,6 +11,7 @@ Lo anterior al 03/11/2026, en el [historial del site anterior](#/empezar/histori
 
 ## 9 de diciembre de 2026
 
+- **v10.5.1** · Componentes React por piezas descubiertas (CDS-T116 F5, tanda T0).
 - **v10.5.0** · Componentes React del paquete: Button, IconButton y TextField (CDS-T116 F5).
 - **v10.4.2** · StoryItem 0.2.2: pulsado y foco de teclado del grupo.
 - **v10.4.1** · StoryItem 0.2.1: el contador de Storyly, con texto de 12.

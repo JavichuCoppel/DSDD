@@ -761,14 +761,25 @@ var recetas = {
   }
 };
 var CONMUTABLES = ["tertiary-neutral", "elevated"];
+var TEMA = {
+  "recipes": {
+    "button": "button",
+    "dsddIconButton": "icon-button"
+  },
+  "slotRecipes": {
+    "dsddTooltip": "tooltip",
+    "dsddTextField": "text-field"
+  }
+};
 
 // web/sistema.jsx
 import { jsx } from "react/jsx-runtime";
+var registro = (tipo) => Object.fromEntries(Object.entries(TEMA[tipo]).map(([clave, id]) => [clave, recetas[id]]));
 var dsddSystem = createSystem(defaultBaseConfig, dsddConfig, defineConfig({
   preflight: false,
   theme: {
-    recipes: { button: recetas.button, dsddIconButton: recetas["icon-button"] },
-    slotRecipes: { dsddTextField: recetas["text-field"], dsddTooltip: recetas.tooltip },
+    recipes: registro("recipes"),
+    slotRecipes: registro("slotRecipes"),
     keyframes: { dsddGiro: { from: { transform: "rotate(0deg)" }, to: { transform: "rotate(360deg)" } } }
   }
 }));

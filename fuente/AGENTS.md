@@ -25,7 +25,10 @@ Este fichero lo lee un agente de IA antes de tocar la carpeta. Las personas enco
    `node herramientas/validar-esquema.mjs` (desde la carpeta superior). El primero tiene que dar 0 errores, 0 avisos y todas las parejas de contraste en verde. Un aviso se corrige con datos, nunca tocando la regla
    que lo da. Un componente interactivo lleva fondo, texto y borde en los cuatro estados de cada variante, aunque alguno sea
    transparente. Uno sin estados, como el Alert, lleva su reposo.
-8. **Si el componente ya es React** (`web/`, hoy Button, IconButton y TextField), un cambio en su contrato, sus tokens o su guía
-   web llega también al componente: `node herramientas/componentes/compilar.mjs`, y la tabla «Cómo se llama cada parte del
-   contrato» de su `<id>.web.md` dice qué prop es cada campo. Lo comprueba `storybook/scripts/cobertura-vivos.mjs` (dentro de
-   `npm run verify`): cada campo del contrato con su prop, y cada valor, estado y evento pintado en Chrome.
+8. **Si el componente ya es React** (tiene pieza en `herramientas/componentes/piezas/<id>.mjs`), un cambio en su contrato, sus
+   tokens o su guía web llega también al componente: `node herramientas/componentes/compilar.mjs`, y la tabla «Cómo se llama cada
+   parte del contrato» de su `<id>.web.md` dice qué prop es cada campo. Un componente React son cuatro ficheros, y `compilar.mjs`
+   no compila si falta uno: la pieza (receta, registro y tipos), `web/Ds<Nombre>.jsx` exportado en `web/index.js`, sus historias
+   (`storybook/src/vivos/<id>.jsx`) y sus comprobaciones (`storybook/scripts/cobertura/<id>.mjs`). Lo comprueba
+   `storybook/scripts/cobertura-vivos.mjs` (dentro de `npm run verify`): cada campo del contrato con su prop, y cada valor, estado y
+   evento pintado en Chrome.
