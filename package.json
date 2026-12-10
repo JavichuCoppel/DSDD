@@ -1,6 +1,6 @@
 {
   "name": "@coppel/dsdd",
-  "version": "10.4.1",
+  "version": "10.4.2",
   "private": true,
   "description": "Design System Dirección Digital (Coppel): tokens por plataforma, contratos de componente, guías y DESIGN.md. La versión de verdad es la tag de git: dsdd-publicar-github.py la escribe al publicar.",
   "license": "UNLICENSED",

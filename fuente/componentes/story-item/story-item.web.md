@@ -89,3 +89,4 @@ valores son los de Coppel cuando salen del original; los demás son los de Story
 |---|---|---|---|
 | 0.1.0 | 09/12/2026 | Beta | Primera versión: el grupo de Storyly en su vista Desktop, con los valores de Storyly por defecto pendientes de Coppel |
 | 0.2.1 | 09/12/2026 | Beta | El contador, con texto de 12 en un rectángulo de esquinas redondeadas, como en la vista previa de Storyly |
+| 0.2.2 | 09/12/2026 | Beta | El grupo declara pulsado y foco de teclado (`interactions`), que pinta Storyly |

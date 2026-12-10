@@ -3,7 +3,7 @@
   "schemaVersion": "1.6.0",
   "id": "story-item",
   "name": "StoryItem",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "category": "containers",
   "description": "Abre un grupo de historias de Storyly desde la barra de Stories: su portada con el anillo en degradado, la estrella, el contador y el título. Nunca se usa suelto, y lo pinta Storyly con la configuración de su panel.",
   "partOf": "stories",
@@ -117,7 +117,12 @@
       "description": "Si ya se han visto todas las historias del grupo. Lo calcula y lo guarda el SDK de Storyly, no la app (norma 1.6.0): visto, el anillo pasa al gris de Storyly y el grupo se va detrás de los que quedan por ver."
     }
   ],
-  "interactions": {},
+  "interactions": {
+    "container": [
+      "press",
+      "keyboard-focus"
+    ]
+  },
   "accessibility": {
     "role": "button",
     "keyboard": [

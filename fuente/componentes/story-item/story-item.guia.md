@@ -43,6 +43,7 @@ Los valores de cada parte (medidas, colores, tipografía) están en «Configurac
 | Sin ver | `state.viewed` en `false`: el anillo en el degradado de Coppel. Storyly lo pone delante de los vistos. |
 | Visto | `state.viewed` en `true`: el anillo en el gris de Storyly. Lo calcula y lo guarda Storyly. |
 | Pulsado | Storyly abre su visor con las historias del grupo. Si el widget enseña algún cambio al pulsar o con el cursor en la web, es de Storyly: por confirmar. |
+| Foco de teclado | El grupo es un botón: recibe el foco con el teclado y se abre con `activate`. El indicador de foco lo pinta Storyly (o el sistema): por confirmar en cada SDK. |
 
 ## Accesibilidad
 
@@ -64,6 +65,8 @@ Los valores de cada parte (medidas, colores, tipografía) están en «Configurac
 - 09/12/2026 · **El contador, como en la vista previa de Storyly** (responsable del DSDD, 09/12/2026, con su captura): texto de 12 en un rectángulo de
   esquinas redondeadas, abajo en el centro de la portada; antes decía 8, que no era lo que enseña Storyly. En los ejemplos, el grupo con
   contador va sin estrella, como en esa vista previa.
+- 09/12/2026 · **El grupo declara pulsado y foco de teclado** (`interactions`, el responsable del DSDD, 09/12/2026, selector): es un botón que abre el
+  visor de Storyly, así que lo que pasa al tocarlo existe aunque lo pinte Storyly. Sin tokens: el aspecto de los dos es de Storyly.
 - 09/12/2026 · **Los datos y el estado los pone Storyly** (norma 1.6.0): la imagen y el título los escribe el equipo de contenido en el panel
   de Storyly, y `state.viewed` lo calcula el SDK. El contrato los nombra para que el máster, la spec y las pruebas hablen de lo mismo.
 - 09/12/2026 · **El título, en `#1B1A16`**: es el color que pinta el componente del original (su variable). La documentación del original

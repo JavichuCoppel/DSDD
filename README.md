@@ -9,7 +9,7 @@ guías y documentación, y el Storybook que se genera de ellos.
 ## Instalar el sistema en un proyecto
 
 ```bash
-npm install github:JavichuCoppel/DSDD#v10.4.1
+npm install github:JavichuCoppel/DSDD#v10.4.2
 ```
 
 | Subruta | Qué es |

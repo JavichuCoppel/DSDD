@@ -206,7 +206,9 @@ Ninguno: la persona no cambia ningún valor que guarde quien lo usa.
 
 ##### interactions · lo que pone la plataforma
 
-Ninguna.
+| **Parte** | **Interacciones** |
+|---|---|
+| `container` | `press` · `keyboard-focus` |
 
 ##### accessibility · lo que se anuncia
 
@@ -233,6 +235,7 @@ Ninguna.
 | Sin ver | `state.viewed` en `false`: el anillo en el degradado de Coppel. Storyly lo pone delante de los vistos. |
 | Visto | `state.viewed` en `true`: el anillo en el gris de Storyly. Lo calcula y lo guarda Storyly. |
 | Pulsado | Storyly abre su visor con las historias del grupo. Si el widget enseña algún cambio al pulsar o con el cursor en la web, es de Storyly: por confirmar. |
+| Foco de teclado | El grupo es un botón: recibe el foco con el teclado y se abre con `activate`. El indicador de foco lo pinta Storyly (o el sistema): por confirmar en cada SDK. |
 
 #### Accesibilidad
 
@@ -354,6 +357,8 @@ En Android lo pinta el proveedor: Storyly, con su SDK de Android: cada grupo es 
 - 09/12/2026 · **El contador, como en la vista previa de Storyly** (responsable del DSDD, 09/12/2026, con su captura): texto de 12 en un rectángulo de
   esquinas redondeadas, abajo en el centro de la portada; antes decía 8, que no era lo que enseña Storyly. En los ejemplos, el grupo con
   contador va sin estrella, como en esa vista previa.
+- 09/12/2026 · **El grupo declara pulsado y foco de teclado** (`interactions`, el responsable del DSDD, 09/12/2026, selector): es un botón que abre el
+  visor de Storyly, así que lo que pasa al tocarlo existe aunque lo pinte Storyly. Sin tokens: el aspecto de los dos es de Storyly.
 - 09/12/2026 · **Los datos y el estado los pone Storyly** (norma 1.6.0): la imagen y el título los escribe el equipo de contenido en el panel
   de Storyly, y `state.viewed` lo calcula el SDK. El contrato los nombra para que el máster, la spec y las pruebas hablen de lo mismo.
 - 09/12/2026 · **El título, en `#1B1A16`**: es el color que pinta el componente del original (su variable). La documentación del original
@@ -375,10 +380,11 @@ En Android lo pinta el proveedor: Storyly, con su SDK de Android: cada grupo es 
 | 0.1.0 | 08/12/2026 | Beta | Primera versión, rediseñada con los tokens del DSDD |
 | 0.2.0 | 09/12/2026 | Beta | El grupo de Storyly, como el original: anillo en degradado, estrella, contador y sin tokens |
 | 0.2.1 | 09/12/2026 | Beta | El contador, con texto de 12 en un rectángulo de esquinas redondeadas, como en la vista previa de Storyly |
+| 0.2.2 | 09/12/2026 | Beta | El grupo declara pulsado y foco de teclado (`interactions`), que pinta Storyly |
 
 #### Contrato completo · JSON
 
-Contenido íntegro de `componentes/story-item/story-item.contrato.json`, con SHA-1 `e68373cf4bb955fd9bb1f66d4f2d6809a8c70728`.
+Contenido íntegro de `componentes/story-item/story-item.contrato.json`, con SHA-1 `6f18c2fe6beba6addc87a8af382286bd1ce0325f`.
 
 ```json
 {
@@ -386,7 +392,7 @@ Contenido íntegro de `componentes/story-item/story-item.contrato.json`, con SHA
   "schemaVersion": "1.6.0",
   "id": "story-item",
   "name": "StoryItem",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "category": "containers",
   "description": "Abre un grupo de historias de Storyly desde la barra de Stories: su portada con el anillo en degradado, la estrella, el contador y el título. Nunca se usa suelto, y lo pinta Storyly con la configuración de su panel.",
   "partOf": "stories",
@@ -500,7 +506,12 @@ Contenido íntegro de `componentes/story-item/story-item.contrato.json`, con SHA
       "description": "Si ya se han visto todas las historias del grupo. Lo calcula y lo guarda el SDK de Storyly, no la app (norma 1.6.0): visto, el anillo pasa al gris de Storyly y el grupo se va detrás de los que quedan por ver."
     }
   ],
-  "interactions": {},
+  "interactions": {
+    "container": [
+      "press",
+      "keyboard-focus"
+    ]
+  },
   "accessibility": {
     "role": "button",
     "keyboard": [
@@ -841,6 +852,6 @@ Contenido íntegro de `componentes/stories/stories.contrato.json`, con SHA-1 `ed
 | `componentes/stories/stories.contrato.json` | `ed014930c23cd6e4a44ffd7a77de5fb0cc02d4bd` |
 | `componentes/stories/stories.guia.md` | `ea9a2416d49bd2f8c8831215572f923d5027e2e9` |
 | `componentes/stories/stories.android.md` | `04b278ac5cbbb3480dbb76785a9dce427ee3840a` |
-| `componentes/story-item/story-item.contrato.json` | `e68373cf4bb955fd9bb1f66d4f2d6809a8c70728` |
-| `componentes/story-item/story-item.guia.md` | `c7d4452c830a128f6dcf5d9c64f612699f991bdf` |
-| `componentes/story-item/story-item.android.md` | `d4c3b0eb39e9ccd4f75476d0365fbf8da8e2441b` |
+| `componentes/story-item/story-item.contrato.json` | `6f18c2fe6beba6addc87a8af382286bd1ce0325f` |
+| `componentes/story-item/story-item.guia.md` | `f6477e25b80824ec4549ac06c922bfaa634b8036` |
+| `componentes/story-item/story-item.android.md` | `0e5191cf7bf6b72e6294b7d00cf3729b968f1d78` |
