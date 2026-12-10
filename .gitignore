@@ -1,5 +1,5 @@
 node_modules/
 storybook-static/
-generado/
+storybook/generado/
 storybook/src/generado/
 .DS_Store

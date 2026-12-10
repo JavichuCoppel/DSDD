@@ -3,7 +3,7 @@ title: En código
 section: Fundamentos
 grupo: Tokens
 order: 13
-description: Los ficheros de tokens, su formato DTCG 2025.10 y cómo se llama y se mide un token en Web, Android e iOS.
+description: Los ficheros de tokens, su formato DTCG 2025.10, cómo se llama y se mide un token en Web, Android e iOS, y cómo se instala el sistema en un proyecto.
 ---
 
 ## Los ficheros
@@ -26,18 +26,42 @@ Qué es cada fichero y por qué ese formato: [Formato de los ficheros](#/fuente-
 
 ## Cómo se llama en cada plataforma
 
-El nombre de la fuente va en minúsculas, con un punto entre grupos (`text.link.hover`). Al exportar:
+El nombre de la fuente va en minúsculas, con un punto entre grupos (`text.link.hover`). Así sale en el código generado:
 
 | Plataforma | Forma | Ejemplo |
 | --- | --- | --- |
 | Web | Variable CSS, con la ruta unida por guiones | `--text-link-hover` |
-| Android | camelCase | `textLinkHover` |
-| iOS | camelCase | `textLinkHover` |
+| Web, Chakra UI | El nombre de la fuente | `color="text.link.hover"` |
+| Android, Compose | PascalCase, en `DsTokens` | `DsTokens.TextLinkHover` |
+| Android, recursos XML | snake_case | `@color/text_link_hover` |
+| iOS, SwiftUI | camelCase, en `DsTokens` | `DsTokens.textLinkHover` |
 
 ## Cómo se mide en cada plataforma
 
-1 px del token equivale a 1 px en web, 1 dp en Android y 1 pt en iOS. En Android, los tamaños de letra van en sp, para que
-respeten el tamaño de letra de quien usa la app.
+1 px del token equivale a 1 dp en Android y 1 pt en iOS. En Android, los tamaños de letra van en sp, para que respeten el
+tamaño de letra de quien usa la app. En web van en rem, con 16 px = 1rem, por la misma razón; los grosores de borde y de foco
+se quedan en px.
+
+## Instalar el sistema en un proyecto
+
+Un comando instala los tokens de todas las plataformas, los contratos y las guías, fijados a una versión:
+
+```bash
+npm install github:JavichuCoppel/DSDD#vX.Y.Z
+```
+
+`vX.Y.Z` es la versión que quieres, con su `v`: la última es la primera de [Novedades](#/empezar/novedades).
+
+| Qué | Cómo se importa |
+| --- | --- |
+| Las variables CSS, con los dos temas | `import '@coppel/dsdd/tokens.css'` |
+| El tema de Chakra UI v3 | `import { dsddConfig } from '@coppel/dsdd/tokens/chakra'` |
+| Los valores resueltos de un tema | `@coppel/dsdd/tokens/coppel-light.json` y `@coppel/dsdd/tokens/coppel-dark.json` |
+| El catálogo de componentes | `@coppel/dsdd/contratos` |
+| La identidad visual para una IA | `@coppel/dsdd/DESIGN.md` |
+
+El tema oscuro se activa con `data-tema="coppel-dark"` en un elemento: lo hereda todo lo que tiene dentro. Antes de subir de
+versión, el `CHANGELOG.md` del paquete dice qué cambió; un cambio MAYOR quita o renombra algo.
 
 ## Exportar como CSS
 

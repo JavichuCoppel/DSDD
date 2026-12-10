@@ -1,0 +1,39 @@
+{
+  "name": "@coppel/dsdd",
+  "version": "10.4.0",
+  "private": true,
+  "description": "Design System Dirección Digital (Coppel): tokens por plataforma, contratos de componente, guías y DESIGN.md. La versión de verdad es la tag de git: dsdd-publicar-github.py la escribe al publicar.",
+  "license": "UNLICENSED",
+  "exports": {
+    "./tokens.css": "./generado/tokens/css/tokens.css",
+    "./tokens/coppel-light.json": "./generado/tokens/json/coppel-light.json",
+    "./tokens/coppel-dark.json": "./generado/tokens/json/coppel-dark.json",
+    "./tokens/chakra": "./generado/tokens/chakra/dsdd-chakra.mjs",
+    "./contratos": "./generado/catalog.json",
+    "./DESIGN.md": "./generado/DESIGN.md",
+    "./AGENTS.md": "./AGENTS.md",
+    "./CHANGELOG.md": "./CHANGELOG.md",
+    "./fuente/*": "./fuente/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "generado/tokens/",
+    "generado/catalog.json",
+    "generado/DESIGN.md",
+    "fuente/",
+    "AGENTS.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "tokens": "node herramientas/tokens/generar.mjs",
+    "tokens:comprobar": "node herramientas/tokens/comprobar.mjs",
+    "semver": "node herramientas/semver.mjs",
+    "verify": "node herramientas/verify.mjs"
+  },
+  "devDependencies": {
+    "@terrazzo/cli": "2.11.0",
+    "@terrazzo/plugin-css": "2.11.0",
+    "ajv": "8.20.0",
+    "style-dictionary": "5.8.0"
+  }
+}

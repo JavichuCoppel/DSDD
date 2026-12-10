@@ -29,19 +29,20 @@ description: Qué ofrece el DSDD a desarrollo en Web, Android e iOS y cómo se c
 ## Web
 
 - **Tecnología:** React con Chakra UI, la base web del sistema. La web Coppel se compone de micro-frontends.
-- **Tokens:** variables CSS con la ruta del token unida por guiones (`--text-link-hover`). Unidad: px.
+- **Tokens:** variables CSS con la ruta del token unida por guiones (`--text-link-hover`). Unidad: rem (16 px = 1rem), salvo los
+  grosores de borde y de foco, en px. Con Chakra UI, el nombre del token tal cual (`color="text.link.hover"`).
 - En cada ficha, «Ver en» › Web · Chakra UI.
 
 ## Android
 
 - **Tecnologías:** XML y Jetpack Compose. Cada componente dice en su ficha sobre qué se construye en cada una (Historial ›
   Estado, «Construido sobre»).
-- **Tokens:** nombres en camelCase. Unidad: dp; los tamaños de letra, en sp, para que respeten el tamaño de letra de quien usa
-  la app.
+- **Tokens:** en Compose, PascalCase dentro de `DsTokens` (`DsTokens.TextLinkHover`); en los recursos XML, snake_case
+  (`@color/text_link_hover`). Unidad: dp; los tamaños de letra, en sp, para que respeten el tamaño de letra de quien usa la app.
 - En cada ficha, «Ver en» › Android · XML o Android · Jetpack Compose.
 
 ## iOS
 
 - **Tecnologías:** UIKit y SwiftUI. La versión mínima de iOS la dice cada componente, en su ficha.
-- **Tokens:** nombres en camelCase. Unidad: pt.
+- **Tokens:** camelCase dentro de `DsTokens` (`DsTokens.textLinkHover`). Unidad: pt.
 - En cada ficha, «Ver en» › iOS · UIKit o iOS · SwiftUI.

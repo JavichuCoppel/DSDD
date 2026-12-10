@@ -1,0 +1,1685 @@
+{
+  "$comentario": "Generado por herramientas/tokens/generar.mjs desde los contratos de fuente/componentes y fuente/patterns. No editar: se regenera con «npm run tokens».",
+  "componentes": [
+    {
+      "id": "accordion",
+      "nombre": "Accordion",
+      "version": "0.2.1",
+      "categoria": "containers",
+      "descripcion": "Agrupa contenido largo en secciones apiladas que la persona abre y cierra desde su cabecera, para ver solo lo que le interesa.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/accordion/accordion.android.md",
+        "fuente/componentes/accordion/accordion.contrato.json",
+        "fuente/componentes/accordion/accordion.guia.md",
+        "fuente/componentes/accordion/accordion.ios.md",
+        "fuente/componentes/accordion/accordion.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/accordion.tokens.json"
+    },
+    {
+      "id": "accordion-item",
+      "nombre": "AccordionItem",
+      "version": "0.2.1",
+      "categoria": "containers",
+      "descripcion": "Muestra una sección de un Accordion: una cabecera que se pulsa para abrirla o cerrarla y el panel con su contenido.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "parteDe": "accordion",
+      "ficheros": [
+        "fuente/componentes/accordion-item/accordion-item.android.md",
+        "fuente/componentes/accordion-item/accordion-item.contrato.json",
+        "fuente/componentes/accordion-item/accordion-item.guia.md",
+        "fuente/componentes/accordion-item/accordion-item.ios.md",
+        "fuente/componentes/accordion-item/accordion-item.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/accordion-item.tokens.json"
+    },
+    {
+      "id": "alert",
+      "nombre": "Alert",
+      "version": "0.7.1",
+      "categoria": "feedback",
+      "descripcion": "Mensaje dentro de la pantalla que informa de algo con un tipo reconocible: información, éxito, error o advertencia.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/alert/alert.android.md",
+        "fuente/componentes/alert/alert.contrato.json",
+        "fuente/componentes/alert/alert.guia.md",
+        "fuente/componentes/alert/alert.ios.md",
+        "fuente/componentes/alert/alert.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/alert.tokens.json"
+    },
+    {
+      "id": "announcement-bar",
+      "nombre": "AnnouncementBar",
+      "version": "0.1.0",
+      "categoria": "feedback",
+      "descripcion": "Anuncia una promoción o una campaña de la tienda en una franja a todo el ancho, arriba de la pantalla, con un enlace opcional a lo que anuncia.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/announcement-bar/announcement-bar.android.md",
+        "fuente/componentes/announcement-bar/announcement-bar.contrato.json",
+        "fuente/componentes/announcement-bar/announcement-bar.guia.md",
+        "fuente/componentes/announcement-bar/announcement-bar.ios.md",
+        "fuente/componentes/announcement-bar/announcement-bar.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/announcement-bar.tokens.json"
+    },
+    {
+      "id": "avatar",
+      "nombre": "Avatar",
+      "version": "0.2.1",
+      "categoria": "status",
+      "descripcion": "Representa a una persona o a una cuenta con su foto, sus iniciales o un icono, y puede decir si está disponible.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/avatar/avatar.android.md",
+        "fuente/componentes/avatar/avatar.contrato.json",
+        "fuente/componentes/avatar/avatar.guia.md",
+        "fuente/componentes/avatar/avatar.ios.md",
+        "fuente/componentes/avatar/avatar.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/avatar.tokens.json"
+    },
+    {
+      "id": "badge",
+      "nombre": "Badge",
+      "version": "0.4.1",
+      "categoria": "status",
+      "descripcion": "Señala un estado o un atributo de lo que acompaña, como un producto nuevo, en oferta o sin existencias, con una etiqueta corta que no se pulsa.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/badge/badge.android.md",
+        "fuente/componentes/badge/badge.contrato.json",
+        "fuente/componentes/badge/badge.guia.md",
+        "fuente/componentes/badge/badge.ios.md",
+        "fuente/componentes/badge/badge.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/badge.tokens.json"
+    },
+    {
+      "id": "bottom-nav",
+      "nombre": "BottomNav",
+      "version": "0.3.0",
+      "categoria": "navigation",
+      "descripcion": "Lleva de una sección principal de la app a otra con un toque, desde una barra fija abajo de la pantalla que dice en qué sección se está.",
+      "plataformas": {
+        "web": "not-applicable",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/bottom-nav/bottom-nav.android.md",
+        "fuente/componentes/bottom-nav/bottom-nav.contrato.json",
+        "fuente/componentes/bottom-nav/bottom-nav.guia.md",
+        "fuente/componentes/bottom-nav/bottom-nav.ios.md"
+      ],
+      "tokens": "fuente/tokens/componentes/bottom-nav.tokens.json"
+    },
+    {
+      "id": "bottom-nav-item",
+      "nombre": "BottomNavItem",
+      "version": "0.2.1",
+      "categoria": "navigation",
+      "descripcion": "Lleva a una sección principal de la app desde el BottomNav, con su icono y su etiqueta. Nunca se usa suelto: vive dentro de la barra, que es quien guarda el destino elegido.",
+      "plataformas": {
+        "web": "not-applicable",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "parteDe": "bottom-nav",
+      "ficheros": [
+        "fuente/componentes/bottom-nav-item/bottom-nav-item.android.md",
+        "fuente/componentes/bottom-nav-item/bottom-nav-item.contrato.json",
+        "fuente/componentes/bottom-nav-item/bottom-nav-item.guia.md",
+        "fuente/componentes/bottom-nav-item/bottom-nav-item.ios.md"
+      ],
+      "tokens": "fuente/tokens/componentes/bottom-nav-item.tokens.json"
+    },
+    {
+      "id": "bottom-sheet",
+      "nombre": "BottomSheet",
+      "version": "0.3.1",
+      "categoria": "containers",
+      "descripcion": "Muestra opciones, un formulario corto o el detalle de algo sin salir de la pantalla, en una hoja que sube desde el borde inferior y bloquea lo de detrás hasta que se cierra.",
+      "plataformas": {
+        "web": "not-applicable",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/bottom-sheet/bottom-sheet.android.md",
+        "fuente/componentes/bottom-sheet/bottom-sheet.contrato.json",
+        "fuente/componentes/bottom-sheet/bottom-sheet.guia.md",
+        "fuente/componentes/bottom-sheet/bottom-sheet.ios.md"
+      ],
+      "tokens": "fuente/tokens/componentes/bottom-sheet.tokens.json"
+    },
+    {
+      "id": "breadcrumb",
+      "nombre": "Breadcrumb",
+      "version": "0.4.0",
+      "categoria": "navigation",
+      "descripcion": "Enseña dónde está la página dentro de la jerarquía del sitio y lleva a cualquiera de sus niveles superiores.",
+      "plataformas": {
+        "web": "beta",
+        "android": "not-applicable",
+        "ios": "not-applicable"
+      },
+      "ficheros": [
+        "fuente/componentes/breadcrumb/_retirado-breadcrumb.android.md",
+        "fuente/componentes/breadcrumb/_retirado-breadcrumb.ios.md",
+        "fuente/componentes/breadcrumb/breadcrumb.contrato.json",
+        "fuente/componentes/breadcrumb/breadcrumb.guia.md",
+        "fuente/componentes/breadcrumb/breadcrumb.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/breadcrumb.tokens.json"
+    },
+    {
+      "id": "button",
+      "nombre": "Button",
+      "version": "0.8.0",
+      "categoria": "actions",
+      "descripcion": "Elemento interactivo que ejecuta una acción al pulsarlo. Soporta variantes, tamaños y estados.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/button/button.android.md",
+        "fuente/componentes/button/button.contrato.json",
+        "fuente/componentes/button/button.guia.md",
+        "fuente/componentes/button/button.ios.md",
+        "fuente/componentes/button/button.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/button.tokens.json"
+    },
+    {
+      "id": "card",
+      "nombre": "Card",
+      "version": "0.3.0",
+      "categoria": "containers",
+      "descripcion": "Agrupa en una superficie el contenido que trata de una sola cosa, con cabecera, cuerpo y acciones que pone quien la usa, y puede llevar a esa cosa si se pulsa entera.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/card/card.android.md",
+        "fuente/componentes/card/card.contrato.json",
+        "fuente/componentes/card/card.guia.md",
+        "fuente/componentes/card/card.ios.md",
+        "fuente/componentes/card/card.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/card.tokens.json"
+    },
+    {
+      "id": "carousel",
+      "nombre": "Carousel",
+      "version": "0.2.0",
+      "categoria": "containers",
+      "descripcion": "Enseña en el espacio de una sola pieza varias del mismo tipo (los banners de una campaña, las tarjetas de una selección de productos, las marcas de una categoría) y deja pasar de unas a otras con las flechas, con el gesto de deslizar o con el teclado.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/carousel/carousel.android.md",
+        "fuente/componentes/carousel/carousel.contrato.json",
+        "fuente/componentes/carousel/carousel.guia.md",
+        "fuente/componentes/carousel/carousel.ios.md",
+        "fuente/componentes/carousel/carousel.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/carousel.tokens.json"
+    },
+    {
+      "id": "checkbox",
+      "nombre": "Checkbox",
+      "version": "0.3.2",
+      "categoria": "inputs",
+      "descripcion": "Permite marcar o desmarcar una opción independiente de las demás, con su etiqueta, su texto de ayuda y su error.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/checkbox/checkbox.android.md",
+        "fuente/componentes/checkbox/checkbox.contrato.json",
+        "fuente/componentes/checkbox/checkbox.guia.md",
+        "fuente/componentes/checkbox/checkbox.ios.md",
+        "fuente/componentes/checkbox/checkbox.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/checkbox.tokens.json"
+    },
+    {
+      "id": "checkbox-group",
+      "nombre": "CheckboxGroup",
+      "version": "0.2.1",
+      "categoria": "inputs",
+      "descripcion": "Permite marcar varias opciones de una lista, con su leyenda, su texto de ayuda y su error, y si hace falta una casilla madre que las marca todas. Cada opción es un Checkbox.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/checkbox-group/checkbox-group.android.md",
+        "fuente/componentes/checkbox-group/checkbox-group.contrato.json",
+        "fuente/componentes/checkbox-group/checkbox-group.guia.md",
+        "fuente/componentes/checkbox-group/checkbox-group.ios.md",
+        "fuente/componentes/checkbox-group/checkbox-group.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/checkbox-group.tokens.json"
+    },
+    {
+      "id": "coachmark",
+      "nombre": "Coachmark",
+      "version": "0.3.0",
+      "categoria": "containers",
+      "descripcion": "Tarjeta flotante anclada a un elemento de la pantalla que guía a quien lo usa por una función nueva, paso a paso. No bloquea la pantalla ni requiere una decisión; se cierra cuando se completa el recorrido o se descarta.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "planned"
+      },
+      "ficheros": [
+        "fuente/componentes/coachmark/coachmark.android.md",
+        "fuente/componentes/coachmark/coachmark.contrato.json",
+        "fuente/componentes/coachmark/coachmark.guia.md",
+        "fuente/componentes/coachmark/coachmark.ios.md",
+        "fuente/componentes/coachmark/coachmark.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/coachmark.tokens.json"
+    },
+    {
+      "id": "countdown",
+      "nombre": "Countdown",
+      "version": "0.1.0",
+      "categoria": "status",
+      "descripcion": "Dice cuánto falta para que termine o empiece algo con fecha: una oferta, el apartado o la reserva, el reenvío de un código o un evento.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/countdown/countdown.android.md",
+        "fuente/componentes/countdown/countdown.contrato.json",
+        "fuente/componentes/countdown/countdown.guia.md",
+        "fuente/componentes/countdown/countdown.ios.md",
+        "fuente/componentes/countdown/countdown.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/countdown.tokens.json"
+    },
+    {
+      "id": "counter-badge",
+      "nombre": "CounterBadge",
+      "version": "0.3.0",
+      "categoria": "status",
+      "descripcion": "Avisa de cuántos elementos o novedades hay en lo que acompaña, como el carrito, los avisos o las opiniones de una pestaña: con un número o un punto anclado a su icono, o con la cifra en línea detrás de su etiqueta.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/counter-badge/counter-badge.android.md",
+        "fuente/componentes/counter-badge/counter-badge.contrato.json",
+        "fuente/componentes/counter-badge/counter-badge.guia.md",
+        "fuente/componentes/counter-badge/counter-badge.ios.md",
+        "fuente/componentes/counter-badge/counter-badge.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/counter-badge.tokens.json"
+    },
+    {
+      "id": "date-picker",
+      "nombre": "DatePicker",
+      "version": "0.2.3",
+      "categoria": "inputs",
+      "descripcion": "Campo para elegir un día, normalmente futuro (una entrega, una cita, un pago): se escribe en DD/MM/AAAA o se elige en un calendario que abre su botón, con la etiqueta encima, su texto de ayuda y su error.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/date-picker/date-picker.android.md",
+        "fuente/componentes/date-picker/date-picker.contrato.json",
+        "fuente/componentes/date-picker/date-picker.guia.md",
+        "fuente/componentes/date-picker/date-picker.ios.md",
+        "fuente/componentes/date-picker/date-picker.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/date-picker.tokens.json"
+    },
+    {
+      "id": "description-list",
+      "nombre": "DescriptionList",
+      "version": "0.1.0",
+      "categoria": "containers",
+      "descripcion": "Presenta los datos de una sola cosa en pares de término y valor, uno por fila: las especificaciones de un producto, el detalle de un pedido, los datos de Mi cuenta o el resumen de una compra.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/description-list/description-list.android.md",
+        "fuente/componentes/description-list/description-list.contrato.json",
+        "fuente/componentes/description-list/description-list.guia.md",
+        "fuente/componentes/description-list/description-list.ios.md",
+        "fuente/componentes/description-list/description-list.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/description-list.tokens.json"
+    },
+    {
+      "id": "description-list-item",
+      "nombre": "DescriptionListItem",
+      "version": "0.1.0",
+      "categoria": "containers",
+      "descripcion": "Muestra un dato de la DescriptionList en una fila: su término, su valor en texto o con un Price y, si hace falta, un Link o un IconButton al final.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "parteDe": "description-list",
+      "ficheros": [
+        "fuente/componentes/description-list-item/description-list-item.android.md",
+        "fuente/componentes/description-list-item/description-list-item.contrato.json",
+        "fuente/componentes/description-list-item/description-list-item.guia.md",
+        "fuente/componentes/description-list-item/description-list-item.ios.md",
+        "fuente/componentes/description-list-item/description-list-item.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/description-list-item.tokens.json"
+    },
+    {
+      "id": "display",
+      "nombre": "Display",
+      "version": "0.2.1",
+      "categoria": "typography",
+      "descripcion": "Pone el titular de una portada o de una campaña con el estilo display, el único con la familia de titulares (Reckless).",
+      "plataformas": {
+        "web": "planned",
+        "android": "planned",
+        "ios": "planned"
+      },
+      "ficheros": [
+        "fuente/componentes/display/display.android.md",
+        "fuente/componentes/display/display.contrato.json",
+        "fuente/componentes/display/display.guia.md",
+        "fuente/componentes/display/display.ios.md",
+        "fuente/componentes/display/display.web.md"
+      ],
+      "tokens": null
+    },
+    {
+      "id": "divider",
+      "nombre": "Divider",
+      "version": "0.2.2",
+      "categoria": "containers",
+      "descripcion": "Separa con una línea dos bloques de contenido o dos grupos de una misma pantalla.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/divider/divider.android.md",
+        "fuente/componentes/divider/divider.contrato.json",
+        "fuente/componentes/divider/divider.guia.md",
+        "fuente/componentes/divider/divider.ios.md",
+        "fuente/componentes/divider/divider.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/divider.tokens.json"
+    },
+    {
+      "id": "drawer",
+      "nombre": "Drawer",
+      "version": "0.1.1",
+      "categoria": "containers",
+      "descripcion": "Muestra los filtros de un listado, lo que se acaba de agregar al carrito o un formulario corto sin salir de la página, en un panel que entra desde el borde derecho, o desde abajo en una pantalla estrecha, y bloquea lo de detrás hasta que se cierra.",
+      "plataformas": {
+        "web": "beta",
+        "android": "not-applicable",
+        "ios": "not-applicable"
+      },
+      "ficheros": [
+        "fuente/componentes/drawer/drawer.contrato.json",
+        "fuente/componentes/drawer/drawer.guia.md",
+        "fuente/componentes/drawer/drawer.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/drawer.tokens.json"
+    },
+    {
+      "id": "empty-state",
+      "nombre": "EmptyState",
+      "version": "0.1.0",
+      "categoria": "feedback",
+      "descripcion": "Explica por qué no hay nada que enseñar en una pantalla, una sección o una tarjeta, y ofrece la salida: el carrito vacío, una búsqueda sin resultados, la primera vez sin pedidos o lo que no se pudo cargar.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/empty-state/empty-state.android.md",
+        "fuente/componentes/empty-state/empty-state.contrato.json",
+        "fuente/componentes/empty-state/empty-state.guia.md",
+        "fuente/componentes/empty-state/empty-state.ios.md",
+        "fuente/componentes/empty-state/empty-state.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/empty-state.tokens.json"
+    },
+    {
+      "id": "heading",
+      "nombre": "Heading",
+      "version": "0.2.1",
+      "categoria": "typography",
+      "descripcion": "Pone el titular de una pantalla o de una sección con uno de los cinco estilos de titular.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/heading/heading.android.md",
+        "fuente/componentes/heading/heading.contrato.json",
+        "fuente/componentes/heading/heading.guia.md",
+        "fuente/componentes/heading/heading.ios.md",
+        "fuente/componentes/heading/heading.web.md"
+      ],
+      "tokens": null
+    },
+    {
+      "id": "icon-button",
+      "nombre": "IconButton",
+      "version": "0.7.0",
+      "categoria": "actions",
+      "descripcion": "Ejecuta una acción con un solo icono, sin texto visible, cuando el icono basta para entenderla: cerrar, compartir, marcar como favorito o pasar de imagen.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/icon-button/icon-button.android.md",
+        "fuente/componentes/icon-button/icon-button.contrato.json",
+        "fuente/componentes/icon-button/icon-button.guia.md",
+        "fuente/componentes/icon-button/icon-button.ios.md",
+        "fuente/componentes/icon-button/icon-button.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/icon-button.tokens.json"
+    },
+    {
+      "id": "image",
+      "nombre": "Image",
+      "version": "0.2.1",
+      "categoria": "containers",
+      "descripcion": "Muestra una foto o una ilustración en un marco de proporción fija, con su texto alternativo, y guarda su sitio mientras carga o si no llega.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/image/image.android.md",
+        "fuente/componentes/image/image.contrato.json",
+        "fuente/componentes/image/image.guia.md",
+        "fuente/componentes/image/image.ios.md",
+        "fuente/componentes/image/image.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/image.tokens.json"
+    },
+    {
+      "id": "link",
+      "nombre": "Link",
+      "version": "0.2.1",
+      "categoria": "navigation",
+      "descripcion": "Lleva a otra página, a otra pantalla de la app, a otra parte de la misma página o a un archivo, con un texto subrayado.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/link/link.android.md",
+        "fuente/componentes/link/link.contrato.json",
+        "fuente/componentes/link/link.guia.md",
+        "fuente/componentes/link/link.ios.md",
+        "fuente/componentes/link/link.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/link.tokens.json"
+    },
+    {
+      "id": "list-item",
+      "nombre": "ListItem",
+      "version": "0.3.0",
+      "categoria": "containers",
+      "descripcion": "Presenta una fila de una lista con su título y su texto de apoyo, y si hace falta un icono, un Avatar o una Image al inicio y una flecha, una casilla o un interruptor al final; si se pulsa, se pulsa entera.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/list-item/list-item.android.md",
+        "fuente/componentes/list-item/list-item.contrato.json",
+        "fuente/componentes/list-item/list-item.guia.md",
+        "fuente/componentes/list-item/list-item.ios.md",
+        "fuente/componentes/list-item/list-item.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/list-item.tokens.json"
+    },
+    {
+      "id": "modal",
+      "nombre": "Modal",
+      "version": "0.5.4",
+      "categoria": "containers",
+      "descripcion": "Detiene lo que se está haciendo para pedir una decisión, enseñar algo que no puede esperar o dar una ayuda que la persona pide y no cabe en la pantalla, en una caja encima de la pantalla que bloquea lo de detrás hasta que se cierra.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/modal/modal.android.md",
+        "fuente/componentes/modal/modal.contrato.json",
+        "fuente/componentes/modal/modal.guia.md",
+        "fuente/componentes/modal/modal.ios.md",
+        "fuente/componentes/modal/modal.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/modal.tokens.json"
+    },
+    {
+      "id": "number-field",
+      "nombre": "NumberField",
+      "version": "0.3.1",
+      "categoria": "inputs",
+      "descripcion": "Campo para elegir una cantidad entera con los botones de menos y más (a los lados del valor o como dos flechas a la derecha), o escribiéndola, entre un mínimo y un máximo, con su etiqueta encima, su texto de ayuda, su aviso y su error.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/number-field/number-field.android.md",
+        "fuente/componentes/number-field/number-field.contrato.json",
+        "fuente/componentes/number-field/number-field.guia.md",
+        "fuente/componentes/number-field/number-field.ios.md",
+        "fuente/componentes/number-field/number-field.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/number-field.tokens.json"
+    },
+    {
+      "id": "pagination",
+      "nombre": "Pagination",
+      "version": "0.1.0",
+      "categoria": "navigation",
+      "descripcion": "Lleva de una página de resultados a otra cuando una lista larga se reparte en páginas: dice en cuál se está y deja ir a la anterior, a la siguiente o a una concreta.",
+      "plataformas": {
+        "web": "beta",
+        "android": "not-applicable",
+        "ios": "not-applicable"
+      },
+      "ficheros": [
+        "fuente/componentes/pagination/pagination.contrato.json",
+        "fuente/componentes/pagination/pagination.guia.md",
+        "fuente/componentes/pagination/pagination.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/pagination.tokens.json"
+    },
+    {
+      "id": "pagination-item",
+      "nombre": "PaginationItem",
+      "version": "0.1.0",
+      "categoria": "navigation",
+      "descripcion": "Lleva a una página concreta desde el Pagination, con su número. Nunca se usa suelto: vive dentro del Pagination, que es quien guarda la página que se ve.",
+      "plataformas": {
+        "web": "beta",
+        "android": "not-applicable",
+        "ios": "not-applicable"
+      },
+      "parteDe": "pagination",
+      "ficheros": [
+        "fuente/componentes/pagination-item/pagination-item.contrato.json",
+        "fuente/componentes/pagination-item/pagination-item.guia.md",
+        "fuente/componentes/pagination-item/pagination-item.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/pagination-item.tokens.json"
+    },
+    {
+      "id": "pin-field",
+      "nombre": "PinField",
+      "version": "0.2.1",
+      "categoria": "inputs",
+      "descripcion": "Recoge un código corto de longitud fija, como un código de verificación de un solo uso o un NIP, repartido a la vista en una celda por carácter, con su etiqueta encima, su texto de ayuda y su error.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/pin-field/pin-field.android.md",
+        "fuente/componentes/pin-field/pin-field.contrato.json",
+        "fuente/componentes/pin-field/pin-field.guia.md",
+        "fuente/componentes/pin-field/pin-field.ios.md",
+        "fuente/componentes/pin-field/pin-field.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/pin-field.tokens.json"
+    },
+    {
+      "id": "price",
+      "nombre": "Price",
+      "version": "0.3.0",
+      "categoria": "status",
+      "descripcion": "Enseña lo que cuesta un producto, en pesos y sin centavos: el precio normal, la oferta con el precio de antes, un rango o un precio aún no disponible.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/price/price.android.md",
+        "fuente/componentes/price/price.contrato.json",
+        "fuente/componentes/price/price.guia.md",
+        "fuente/componentes/price/price.ios.md",
+        "fuente/componentes/price/price.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/price.tokens.json"
+    },
+    {
+      "id": "progress-bar",
+      "nombre": "ProgressBar",
+      "version": "0.3.1",
+      "categoria": "status",
+      "descripcion": "Enseña cuánto lleva completado un proceso, o que sigue en curso cuando no se sabe cuánto le falta.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/progress-bar/progress-bar.android.md",
+        "fuente/componentes/progress-bar/progress-bar.contrato.json",
+        "fuente/componentes/progress-bar/progress-bar.guia.md",
+        "fuente/componentes/progress-bar/progress-bar.ios.md",
+        "fuente/componentes/progress-bar/progress-bar.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/progress-bar.tokens.json"
+    },
+    {
+      "id": "radio",
+      "nombre": "Radio",
+      "version": "0.3.1",
+      "categoria": "inputs",
+      "descripcion": "Una opción de un RadioGroup, con su etiqueta y su texto de ayuda. Nunca se usa suelto: vive dentro de un grupo, que es quien guarda la opción elegida.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "parteDe": "radio-group",
+      "ficheros": [
+        "fuente/componentes/radio/radio.android.md",
+        "fuente/componentes/radio/radio.contrato.json",
+        "fuente/componentes/radio/radio.guia.md",
+        "fuente/componentes/radio/radio.ios.md",
+        "fuente/componentes/radio/radio.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/radio.tokens.json"
+    },
+    {
+      "id": "radio-group",
+      "nombre": "RadioGroup",
+      "version": "0.2.3",
+      "categoria": "inputs",
+      "descripcion": "Permite elegir una sola opción entre varias excluyentes, con su leyenda, su texto de ayuda y su error. Cada opción es un radio.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/radio-group/radio-group.android.md",
+        "fuente/componentes/radio-group/radio-group.contrato.json",
+        "fuente/componentes/radio-group/radio-group.guia.md",
+        "fuente/componentes/radio-group/radio-group.ios.md",
+        "fuente/componentes/radio-group/radio-group.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/radio-group.tokens.json"
+    },
+    {
+      "id": "search-field",
+      "nombre": "SearchField",
+      "version": "0.4.1",
+      "categoria": "inputs",
+      "descripcion": "Busca en un catálogo o en una lista: un campo de una línea con la lupa al principio, el botón de borrar al final y, si hace falta, el botón de buscar.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/search-field/search-field.android.md",
+        "fuente/componentes/search-field/search-field.contrato.json",
+        "fuente/componentes/search-field/search-field.guia.md",
+        "fuente/componentes/search-field/search-field.ios.md",
+        "fuente/componentes/search-field/search-field.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/search-field.tokens.json"
+    },
+    {
+      "id": "select",
+      "nombre": "Select",
+      "version": "0.3.0",
+      "categoria": "inputs",
+      "descripcion": "Campo para elegir una opción de una lista cerrada, con su etiqueta encima, la opción elegida en la caja, su texto de ayuda y su error. La lista se abre debajo de la caja.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/select/select.android.md",
+        "fuente/componentes/select/select.contrato.json",
+        "fuente/componentes/select/select.guia.md",
+        "fuente/componentes/select/select.ios.md",
+        "fuente/componentes/select/select.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/select.tokens.json"
+    },
+    {
+      "id": "select-option",
+      "nombre": "SelectOption",
+      "version": "0.4.0",
+      "categoria": "inputs",
+      "descripcion": "Una opción de la lista de un Select. Nunca se usa suelta: vive dentro de un Select, que es quien guarda la opción elegida.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "parteDe": "select",
+      "ficheros": [
+        "fuente/componentes/select-option/select-option.android.md",
+        "fuente/componentes/select-option/select-option.contrato.json",
+        "fuente/componentes/select-option/select-option.guia.md",
+        "fuente/componentes/select-option/select-option.ios.md",
+        "fuente/componentes/select-option/select-option.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/select-option.tokens.json"
+    },
+    {
+      "id": "selection-card",
+      "nombre": "SelectionCard",
+      "version": "0.2.3",
+      "categoria": "inputs",
+      "descripcion": "Permite elegir una sola opción entre varias excluyentes presentadas como tarjetas, con su leyenda, su texto de ayuda y su error. Cada tarjeta es una SelectionCardOption.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/selection-card/selection-card.android.md",
+        "fuente/componentes/selection-card/selection-card.contrato.json",
+        "fuente/componentes/selection-card/selection-card.guia.md",
+        "fuente/componentes/selection-card/selection-card.ios.md",
+        "fuente/componentes/selection-card/selection-card.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/selection-card.tokens.json"
+    },
+    {
+      "id": "selection-card-option",
+      "nombre": "SelectionCardOption",
+      "version": "0.2.1",
+      "categoria": "inputs",
+      "descripcion": "Una tarjeta de una SelectionCard, con su icono, su título, su descripción y el indicador de elegida. Nunca se usa suelta: vive dentro de una SelectionCard, que es quien guarda la tarjeta elegida.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "parteDe": "selection-card",
+      "ficheros": [
+        "fuente/componentes/selection-card-option/selection-card-option.android.md",
+        "fuente/componentes/selection-card-option/selection-card-option.contrato.json",
+        "fuente/componentes/selection-card-option/selection-card-option.guia.md",
+        "fuente/componentes/selection-card-option/selection-card-option.ios.md",
+        "fuente/componentes/selection-card-option/selection-card-option.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/selection-card-option.tokens.json"
+    },
+    {
+      "id": "skeleton",
+      "nombre": "Skeleton",
+      "version": "0.2.1",
+      "categoria": "status",
+      "descripcion": "Ocupa el sitio del contenido mientras carga, con su forma, para que se vea que algo llega y la pantalla no salte cuando llega.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/skeleton/skeleton.android.md",
+        "fuente/componentes/skeleton/skeleton.contrato.json",
+        "fuente/componentes/skeleton/skeleton.guia.md",
+        "fuente/componentes/skeleton/skeleton.ios.md",
+        "fuente/componentes/skeleton/skeleton.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/skeleton.tokens.json"
+    },
+    {
+      "id": "slider",
+      "nombre": "Slider",
+      "version": "0.1.0",
+      "categoria": "inputs",
+      "descripcion": "Elige un valor, o un rango con dos extremos, dentro de unos límites conocidos, arrastrando un pulgar sobre una pista o tocando en ella.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/slider/slider.android.md",
+        "fuente/componentes/slider/slider.contrato.json",
+        "fuente/componentes/slider/slider.guia.md",
+        "fuente/componentes/slider/slider.ios.md",
+        "fuente/componentes/slider/slider.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/slider.tokens.json"
+    },
+    {
+      "id": "spinner",
+      "nombre": "Spinner",
+      "version": "0.4.0",
+      "categoria": "status",
+      "descripcion": "Indica que algo se está cargando y no se sabe cuánto va a tardar, con un icono que gira y una etiqueta que dice qué se carga.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/spinner/spinner.android.md",
+        "fuente/componentes/spinner/spinner.contrato.json",
+        "fuente/componentes/spinner/spinner.guia.md",
+        "fuente/componentes/spinner/spinner.ios.md",
+        "fuente/componentes/spinner/spinner.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/spinner.tokens.json"
+    },
+    {
+      "id": "stepper",
+      "nombre": "Stepper",
+      "version": "0.3.2",
+      "categoria": "status",
+      "descripcion": "Indica en qué paso de un proceso de varios pasos está la persona, cuáles ha completado y cuáles le faltan. No se pulsa: informa.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/stepper/stepper.android.md",
+        "fuente/componentes/stepper/stepper.contrato.json",
+        "fuente/componentes/stepper/stepper.guia.md",
+        "fuente/componentes/stepper/stepper.ios.md",
+        "fuente/componentes/stepper/stepper.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/stepper.tokens.json"
+    },
+    {
+      "id": "stepper-step",
+      "nombre": "StepperStep",
+      "version": "0.3.1",
+      "categoria": "status",
+      "descripcion": "Un paso de un Stepper: su indicador, su etiqueta y el conector hasta el siguiente. Nunca se usa suelto: vive dentro de un Stepper, que le dice si está completado, es el actual o está pendiente.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "parteDe": "stepper",
+      "ficheros": [
+        "fuente/componentes/stepper-step/stepper-step.android.md",
+        "fuente/componentes/stepper-step/stepper-step.contrato.json",
+        "fuente/componentes/stepper-step/stepper-step.guia.md",
+        "fuente/componentes/stepper-step/stepper-step.ios.md",
+        "fuente/componentes/stepper-step/stepper-step.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/stepper-step.tokens.json"
+    },
+    {
+      "id": "stories",
+      "nombre": "Stories",
+      "version": "0.2.0",
+      "categoria": "containers",
+      "descripcion": "Enseña en una fila las historias que Coppel publica en Storyly (promociones, novedades de producto, servicios) y las abre a pantalla completa al pulsar un grupo. Es el widget de Storyly: se configura en su panel, no se dibuja con los tokens del DSDD.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/stories/stories.android.md",
+        "fuente/componentes/stories/stories.contrato.json",
+        "fuente/componentes/stories/stories.guia.md",
+        "fuente/componentes/stories/stories.ios.md",
+        "fuente/componentes/stories/stories.web.md"
+      ],
+      "tokens": null
+    },
+    {
+      "id": "story-item",
+      "nombre": "StoryItem",
+      "version": "0.2.0",
+      "categoria": "containers",
+      "descripcion": "Abre un grupo de historias de Storyly desde la barra de Stories: su portada con el anillo en degradado, la estrella, el contador y el título. Nunca se usa suelto, y lo pinta Storyly con la configuración de su panel.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "parteDe": "stories",
+      "ficheros": [
+        "fuente/componentes/story-item/story-item.android.md",
+        "fuente/componentes/story-item/story-item.contrato.json",
+        "fuente/componentes/story-item/story-item.guia.md",
+        "fuente/componentes/story-item/story-item.ios.md",
+        "fuente/componentes/story-item/story-item.web.md"
+      ],
+      "tokens": null
+    },
+    {
+      "id": "switch",
+      "nombre": "Switch",
+      "version": "0.2.1",
+      "categoria": "inputs",
+      "descripcion": "Activa o desactiva un ajuste que surte efecto al momento, con su etiqueta y su texto de ayuda.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/switch/switch.android.md",
+        "fuente/componentes/switch/switch.contrato.json",
+        "fuente/componentes/switch/switch.guia.md",
+        "fuente/componentes/switch/switch.ios.md",
+        "fuente/componentes/switch/switch.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/switch.tokens.json"
+    },
+    {
+      "id": "tab",
+      "nombre": "Tab",
+      "version": "0.2.0",
+      "categoria": "navigation",
+      "descripcion": "Lleva a una de las vistas de un Tabs, con su nombre y, si hace falta, cuántos elementos tiene. Nunca se usa suelta: vive dentro del Tabs, que es quien guarda la vista que se ve.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "parteDe": "tabs",
+      "ficheros": [
+        "fuente/componentes/tab/tab.android.md",
+        "fuente/componentes/tab/tab.contrato.json",
+        "fuente/componentes/tab/tab.guia.md",
+        "fuente/componentes/tab/tab.ios.md",
+        "fuente/componentes/tab/tab.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/tab.tokens.json"
+    },
+    {
+      "id": "table",
+      "nombre": "Table",
+      "version": "0.1.0",
+      "categoria": "containers",
+      "descripcion": "Ordena registros en filas y columnas para que se puedan leer, comparar, ordenar y seleccionar: cada fila es un registro y cada columna, un dato de todos ellos.",
+      "plataformas": {
+        "web": "beta",
+        "android": "not-applicable",
+        "ios": "not-applicable"
+      },
+      "ficheros": [
+        "fuente/componentes/table/table.contrato.json",
+        "fuente/componentes/table/table.guia.md",
+        "fuente/componentes/table/table.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/table.tokens.json"
+    },
+    {
+      "id": "table-header-cell",
+      "nombre": "TableHeaderCell",
+      "version": "0.1.0",
+      "categoria": "containers",
+      "descripcion": "Nombra una columna de la Table y, si se puede, la ordena al pulsarla. Nunca se usa suelta: vive en la cabecera de la Table.",
+      "plataformas": {
+        "web": "beta",
+        "android": "not-applicable",
+        "ios": "not-applicable"
+      },
+      "parteDe": "table",
+      "ficheros": [
+        "fuente/componentes/table-header-cell/table-header-cell.contrato.json",
+        "fuente/componentes/table-header-cell/table-header-cell.guia.md",
+        "fuente/componentes/table-header-cell/table-header-cell.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/table-header-cell.tokens.json"
+    },
+    {
+      "id": "table-row",
+      "nombre": "TableRow",
+      "version": "0.1.0",
+      "categoria": "containers",
+      "descripcion": "Muestra un registro de la Table en una fila, con un dato por columna. Nunca se usa suelta: vive en el cuerpo de la Table.",
+      "plataformas": {
+        "web": "beta",
+        "android": "not-applicable",
+        "ios": "not-applicable"
+      },
+      "parteDe": "table",
+      "ficheros": [
+        "fuente/componentes/table-row/table-row.contrato.json",
+        "fuente/componentes/table-row/table-row.guia.md",
+        "fuente/componentes/table-row/table-row.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/table-row.tokens.json"
+    },
+    {
+      "id": "tabs",
+      "nombre": "Tabs",
+      "version": "0.3.0",
+      "categoria": "navigation",
+      "descripcion": "Cambia entre vistas del mismo contenido dentro de una pantalla, como la descripción, las especificaciones y las opiniones de un producto, sin salir de ella: enseña una sola vista a la vez y dice cuál es.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/tabs/tabs.android.md",
+        "fuente/componentes/tabs/tabs.contrato.json",
+        "fuente/componentes/tabs/tabs.guia.md",
+        "fuente/componentes/tabs/tabs.ios.md",
+        "fuente/componentes/tabs/tabs.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/tabs.tokens.json"
+    },
+    {
+      "id": "tag",
+      "nombre": "Tag",
+      "version": "0.3.2",
+      "categoria": "inputs",
+      "descripcion": "Marca o quita un valor de un conjunto, como un filtro de búsqueda, con una etiqueta corta en forma de píldora.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/tag/tag.android.md",
+        "fuente/componentes/tag/tag.contrato.json",
+        "fuente/componentes/tag/tag.guia.md",
+        "fuente/componentes/tag/tag.ios.md",
+        "fuente/componentes/tag/tag.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/tag.tokens.json"
+    },
+    {
+      "id": "text",
+      "nombre": "Text",
+      "version": "0.2.1",
+      "categoria": "typography",
+      "descripcion": "Pone en pantalla texto corrido con uno de los tres estilos de cuerpo y un rol de color.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/text/text.android.md",
+        "fuente/componentes/text/text.contrato.json",
+        "fuente/componentes/text/text.guia.md",
+        "fuente/componentes/text/text.ios.md",
+        "fuente/componentes/text/text.web.md"
+      ],
+      "tokens": null
+    },
+    {
+      "id": "text-area",
+      "nombre": "TextArea",
+      "version": "0.2.2",
+      "categoria": "inputs",
+      "descripcion": "Campo de varias líneas para escribir un texto libre, como un comentario o unas indicaciones de entrega, con su etiqueta encima, su texto de ayuda, su error y su contador.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/text-area/text-area.android.md",
+        "fuente/componentes/text-area/text-area.contrato.json",
+        "fuente/componentes/text-area/text-area.guia.md",
+        "fuente/componentes/text-area/text-area.ios.md",
+        "fuente/componentes/text-area/text-area.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/text-area.tokens.json"
+    },
+    {
+      "id": "text-field",
+      "nombre": "TextField",
+      "version": "0.2.2",
+      "categoria": "inputs",
+      "descripcion": "Campo de una línea para escribir un dato: texto, correo, teléfono, URL, contraseña o importe, con su etiqueta encima, su texto de ayuda y su error.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/text-field/text-field.android.md",
+        "fuente/componentes/text-field/text-field.contrato.json",
+        "fuente/componentes/text-field/text-field.guia.md",
+        "fuente/componentes/text-field/text-field.ios.md",
+        "fuente/componentes/text-field/text-field.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/text-field.tokens.json"
+    },
+    {
+      "id": "toast",
+      "nombre": "Toast",
+      "version": "0.5.1",
+      "categoria": "feedback",
+      "descripcion": "Confirma el resultado de una acción con un mensaje breve que flota sobre la pantalla, sin interrumpir ni mover el foco.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/toast/toast.android.md",
+        "fuente/componentes/toast/toast.contrato.json",
+        "fuente/componentes/toast/toast.guia.md",
+        "fuente/componentes/toast/toast.ios.md",
+        "fuente/componentes/toast/toast.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/toast.tokens.json"
+    },
+    {
+      "id": "tooltip",
+      "nombre": "Tooltip",
+      "version": "0.5.1",
+      "categoria": "feedback",
+      "descripcion": "Nombra o explica en una frase corta el control sobre el que se pasa el cursor o que recibe el foco, sin sacar de la pantalla.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "not-applicable"
+      },
+      "ficheros": [
+        "fuente/componentes/tooltip/_retirado-tooltip.ios.md",
+        "fuente/componentes/tooltip/tooltip.android.md",
+        "fuente/componentes/tooltip/tooltip.contrato.json",
+        "fuente/componentes/tooltip/tooltip.guia.md",
+        "fuente/componentes/tooltip/tooltip.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/tooltip.tokens.json"
+    },
+    {
+      "id": "top-bar",
+      "nombre": "TopBar",
+      "version": "0.1.3",
+      "categoria": "navigation",
+      "descripcion": "Dice en qué pantalla de la app se está y da las salidas de esa pantalla: volver, buscar y el carrito, desde una barra fija arriba.",
+      "plataformas": {
+        "web": "not-applicable",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/top-bar/top-bar.android.md",
+        "fuente/componentes/top-bar/top-bar.contrato.json",
+        "fuente/componentes/top-bar/top-bar.guia.md",
+        "fuente/componentes/top-bar/top-bar.ios.md"
+      ],
+      "tokens": "fuente/tokens/componentes/top-bar.tokens.json"
+    },
+    {
+      "id": "variant-selector",
+      "nombre": "VariantSelector",
+      "version": "0.1.0",
+      "categoria": "inputs",
+      "descripcion": "Permite elegir la variante de un producto antes de comprarlo (su talla, su color, su capacidad, su modelo o su material), una sola entre varias, con su leyenda, la elegida al lado y el error. Cada opción es una VariantSelectorOption.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/componentes/variant-selector/variant-selector.android.md",
+        "fuente/componentes/variant-selector/variant-selector.contrato.json",
+        "fuente/componentes/variant-selector/variant-selector.guia.md",
+        "fuente/componentes/variant-selector/variant-selector.ios.md",
+        "fuente/componentes/variant-selector/variant-selector.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/variant-selector.tokens.json"
+    },
+    {
+      "id": "variant-selector-option",
+      "nombre": "VariantSelectorOption",
+      "version": "0.1.0",
+      "categoria": "inputs",
+      "descripcion": "Una opción de un VariantSelector: el nombre de una variante del producto en una caja, o su color en una muestra, con su precio si cambia con ella. Nunca se usa suelta: vive dentro de un VariantSelector, que es quien guarda la opción elegida.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "parteDe": "variant-selector",
+      "ficheros": [
+        "fuente/componentes/variant-selector-option/variant-selector-option.android.md",
+        "fuente/componentes/variant-selector-option/variant-selector-option.contrato.json",
+        "fuente/componentes/variant-selector-option/variant-selector-option.guia.md",
+        "fuente/componentes/variant-selector-option/variant-selector-option.ios.md",
+        "fuente/componentes/variant-selector-option/variant-selector-option.web.md"
+      ],
+      "tokens": "fuente/tokens/componentes/variant-selector-option.tokens.json"
+    }
+  ],
+  "patterns": [
+    {
+      "id": "added-to-cart",
+      "nombre": "AddedToCart",
+      "version": "0.1.0",
+      "categoria": null,
+      "tipo": "composition",
+      "estado": "beta",
+      "descripcion": "La confirmación de que un producto entró en el carrito: el producto con su precio, lo que se le puede sumar si tiene un seguro o una garantía, y las dos salidas, seguir comprando o ver el carrito.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/patterns/added-to-cart/added-to-cart.guia.md",
+        "fuente/patterns/added-to-cart/added-to-cart.pattern.json"
+      ],
+      "tokens": null
+    },
+    {
+      "id": "buy-together",
+      "nombre": "BuyTogether",
+      "version": "0.1.0",
+      "categoria": null,
+      "tipo": "composition",
+      "estado": "beta",
+      "descripcion": "«Cómpralos juntos» en la ficha de un producto: el producto que se está viendo y los que lo complementan, cada uno con su foto, su nombre, su precio y una casilla, el total de lo marcado y un botón que los agrega al carrito de una vez.",
+      "plataformas": {
+        "web": "not-applicable",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/patterns/buy-together/buy-together.guia.md",
+        "fuente/patterns/buy-together/buy-together.pattern.json"
+      ],
+      "tokens": null
+    },
+    {
+      "id": "cart-item",
+      "nombre": "CartItem",
+      "version": "0.1.2",
+      "categoria": null,
+      "tipo": "composition",
+      "estado": "beta",
+      "descripcion": "La fila de un producto en el carrito o en un pedido: foto, nombre, precio y quién lo vende; en el carrito, además, la cantidad, guardar, eliminar y los servicios del producto.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/patterns/cart-item/cart-item.guia.md",
+        "fuente/patterns/cart-item/cart-item.pattern.json"
+      ],
+      "tokens": null
+    },
+    {
+      "id": "empty-page",
+      "nombre": "EmptyPage",
+      "version": "0.2.1",
+      "categoria": null,
+      "tipo": "template",
+      "estado": "beta",
+      "descripcion": "La pantalla entera sin contenido: un carrito o unos favoritos vacíos, una búsqueda sin resultados, la primera vez sin pedidos o lo que no se pudo cargar. El EmptyState con el título de la pantalla, un aviso opcional encima y productos recomendados debajo (un ProductCarousel).",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/patterns/empty-page/empty-page.guia.md",
+        "fuente/patterns/empty-page/empty-page.pattern.json"
+      ],
+      "tokens": null
+    },
+    {
+      "id": "feedback",
+      "nombre": "Feedback",
+      "version": "0.1.0",
+      "categoria": null,
+      "tipo": "guideline",
+      "estado": "beta",
+      "descripcion": "Cómo se le dice a la persona lo que pasa: qué aviso corresponde a cada mensaje (en la página, tras una acción o antes de seguir), qué indicador enseña una espera según lo que dure y qué se hace cuando la carga falla.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/patterns/feedback/feedback.guia.md",
+        "fuente/patterns/feedback/feedback.pattern.json"
+      ],
+      "tokens": null
+    },
+    {
+      "id": "filters",
+      "nombre": "Filters",
+      "version": "0.1.0",
+      "categoria": null,
+      "tipo": "guideline",
+      "estado": "beta",
+      "descripcion": "Cómo se acota un listado: dónde van los filtros según la plataforma y el ancho, cuándo se aplican, qué control lleva cada faceta, cómo se enseñan y se quitan los filtros aplicados, dónde va «Ordenar por» y qué pasa si no queda nada.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/patterns/filters/filters.guia.md",
+        "fuente/patterns/filters/filters.pattern.json"
+      ],
+      "tokens": null
+    },
+    {
+      "id": "footer",
+      "nombre": "Footer",
+      "version": "1.0.1",
+      "categoria": null,
+      "tipo": "composition",
+      "estado": "beta",
+      "descripcion": "El pie del sitio web: columnas de enlaces, descarga de la app, certificados y el texto legal. En móvil, las columnas se pliegan en un Accordion.",
+      "plataformas": {
+        "web": "beta",
+        "android": "not-applicable",
+        "ios": "not-applicable"
+      },
+      "ficheros": [
+        "fuente/patterns/footer/footer.guia.md",
+        "fuente/patterns/footer/footer.pattern.json"
+      ],
+      "tokens": null
+    },
+    {
+      "id": "form",
+      "nombre": "Form",
+      "version": "0.1.0",
+      "categoria": null,
+      "tipo": "guideline",
+      "estado": "beta",
+      "descripcion": "Cómo se pide información a la persona: cómo se colocan los campos, qué se marca como obligatorio, cuándo se valida, cómo se dice lo que falla y cómo se reparte un proceso largo en pasos.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/patterns/form/form.guia.md",
+        "fuente/patterns/form/form.pattern.json"
+      ],
+      "tokens": null
+    },
+    {
+      "id": "header",
+      "nombre": "Header",
+      "version": "1.0.1",
+      "categoria": null,
+      "tipo": "composition",
+      "estado": "beta",
+      "descripcion": "La cabecera del sitio web de Coppel: logotipo, búsqueda, cuenta, favoritos y carrito con su contador, y la navegación por categorías.",
+      "plataformas": {
+        "web": "beta",
+        "android": "not-applicable",
+        "ios": "not-applicable"
+      },
+      "ficheros": [
+        "fuente/patterns/header/header.guia.md",
+        "fuente/patterns/header/header.pattern.json"
+      ],
+      "tokens": null
+    },
+    {
+      "id": "help-card",
+      "nombre": "HelpCard",
+      "version": "0.1.0",
+      "categoria": null,
+      "tipo": "composition",
+      "estado": "beta",
+      "descripcion": "Los caminos para pedir ayuda sobre un pedido, una compra en curso o una póliza: el centro de ayuda y los canales de atención, cada uno en una fila que se pulsa, con su número o su dirección a la vista.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/patterns/help-card/help-card.guia.md",
+        "fuente/patterns/help-card/help-card.pattern.json"
+      ],
+      "tokens": null
+    },
+    {
+      "id": "login-card",
+      "nombre": "LoginCard",
+      "version": "1.0.1",
+      "categoria": null,
+      "tipo": "composition",
+      "estado": "beta",
+      "descripcion": "La invitación a iniciar sesión dentro de una pantalla de la app: un título, una frase y los botones de iniciar sesión y crear cuenta.",
+      "plataformas": {
+        "web": "not-applicable",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/patterns/login-card/login-card.guia.md",
+        "fuente/patterns/login-card/login-card.pattern.json"
+      ],
+      "tokens": null
+    },
+    {
+      "id": "order-card",
+      "nombre": "OrderCard",
+      "version": "0.1.0",
+      "categoria": null,
+      "tipo": "composition",
+      "estado": "beta",
+      "descripcion": "El resumen de un pedido o de una póliza en la lista de «Mis pedidos»: qué es, en qué estado está y cuándo llega o hasta cuándo vale, y lleva a su detalle.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/patterns/order-card/order-card.guia.md",
+        "fuente/patterns/order-card/order-card.pattern.json"
+      ],
+      "tokens": null
+    },
+    {
+      "id": "otp",
+      "nombre": "OTP",
+      "version": "1.0.1",
+      "categoria": null,
+      "tipo": "composition",
+      "estado": "beta",
+      "descripcion": "El paso de verificar a la persona con un código de un solo uso: a dónde se envía, el campo del código, el botón de verificar y el reenvío.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/patterns/otp/otp.guia.md",
+        "fuente/patterns/otp/otp.pattern.json"
+      ],
+      "tokens": null
+    },
+    {
+      "id": "payment-summary",
+      "nombre": "PaymentSummary",
+      "version": "0.1.1",
+      "categoria": null,
+      "tipo": "composition",
+      "estado": "beta",
+      "descripcion": "El desglose de lo que se paga en el carrito, el checkout y el detalle de un pedido: formas de pago, resumen de compra con su total y, a crédito, el pago inicial, lo financiado y los abonos.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/patterns/payment-summary/payment-summary.guia.md",
+        "fuente/patterns/payment-summary/payment-summary.pattern.json"
+      ],
+      "tokens": null
+    },
+    {
+      "id": "product-card",
+      "nombre": "ProductCard",
+      "version": "1.0.1",
+      "categoria": null,
+      "tipo": "composition",
+      "estado": "beta",
+      "descripcion": "La tarjeta de un producto en una lista o un carrusel: imagen, nombre, precio y, si hace falta, una etiqueta y el botón de agregar al carrito.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/patterns/product-card/product-card.guia.md",
+        "fuente/patterns/product-card/product-card.pattern.json"
+      ],
+      "tokens": null
+    },
+    {
+      "id": "product-carousel",
+      "nombre": "ProductCarousel",
+      "version": "0.1.1",
+      "categoria": null,
+      "tipo": "composition",
+      "estado": "beta",
+      "descripcion": "Una selección de productos que se desliza: «Te puede interesar», «Lo más vendido en celulares». Un Carousel multiple con una ProductCard en cada diapositiva, con el título de la selección y el enlace al listado completo.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/patterns/product-carousel/product-carousel.guia.md",
+        "fuente/patterns/product-carousel/product-carousel.pattern.json"
+      ],
+      "tokens": null
+    },
+    {
+      "id": "product-group",
+      "nombre": "ProductGroup",
+      "version": "0.1.0",
+      "categoria": null,
+      "tipo": "composition",
+      "estado": "beta",
+      "descripcion": "Una selección corta de productos que se ve entera, sin deslizar: «Productos recomendados». El título de la selección, una ProductCard por producto en una cuadrícula de filas completas y, si hay listado detrás, «Ver todo».",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/patterns/product-group/product-group.guia.md",
+        "fuente/patterns/product-group/product-group.pattern.json"
+      ],
+      "tokens": null
+    },
+    {
+      "id": "section-header",
+      "nombre": "SectionHeader",
+      "version": "0.1.1",
+      "categoria": null,
+      "tipo": "composition",
+      "estado": "beta",
+      "descripcion": "La cabecera de una página interior de Coppel.com, debajo del Header del sitio: dónde está la página (las migas de pan), cómo se llama (su título) y, si tiene varias vistas, las pestañas para cambiar entre ellas. «Inicio › Mi cuenta › Mis pedidos», el título «Mis pedidos» y «En curso · Entregados · Cancelados».",
+      "plataformas": {
+        "web": "beta",
+        "android": "not-applicable",
+        "ios": "not-applicable"
+      },
+      "ficheros": [
+        "fuente/patterns/section-header/section-header.guia.md",
+        "fuente/patterns/section-header/section-header.pattern.json"
+      ],
+      "tokens": null
+    },
+    {
+      "id": "sticky-action-bar",
+      "nombre": "StickyActionBar",
+      "version": "0.1.0",
+      "categoria": null,
+      "tipo": "composition",
+      "estado": "beta",
+      "descripcion": "La acción principal de una pantalla larga de la app, fija abajo y a todo el ancho para que siga a mano mientras se lee: un botón y, si hace falta, la casilla con la que la persona confirma algo antes de pulsarlo.",
+      "plataformas": {
+        "web": "not-applicable",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/patterns/sticky-action-bar/sticky-action-bar.guia.md",
+        "fuente/patterns/sticky-action-bar/sticky-action-bar.pattern.json"
+      ],
+      "tokens": null
+    }
+  ]
+}

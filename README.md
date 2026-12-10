@@ -6,6 +6,25 @@ guías y documentación, y el Storybook que se genera de ellos.
 - **Storybook:** https://javichucoppel.github.io/DSDD/
 - **Fuente:** `fuente/` (tokens, componentes, patterns, páginas). Las reglas para editarla, en `fuente/README.md` y `fuente/AGENTS.md`.
 
+## Instalar el sistema en un proyecto
+
+```bash
+npm install github:JavichuCoppel/DSDD#v10.4.0
+```
+
+| Subruta | Qué es |
+| --- | --- |
+| `@coppel/dsdd/tokens.css` | Las variables CSS, con los temas Coppel Light y Coppel Dark (`data-tema="coppel-dark"`) |
+| `@coppel/dsdd/tokens/chakra` | El tema de Chakra UI v3: `createSystem(defaultConfig, dsddConfig)` |
+| `@coppel/dsdd/tokens/coppel-light.json`, `…/coppel-dark.json` | Los valores resueltos de cada tema |
+| `@coppel/dsdd/contratos` | El catálogo de componentes y patterns, con sus ficheros |
+| `@coppel/dsdd/fuente/*` | Los contratos y las guías (`fuente/componentes/<id>/…`) |
+| `@coppel/dsdd/DESIGN.md` | La identidad visual, para una IA |
+| `@coppel/dsdd/AGENTS.md` | Las reglas para la IA de un producto que usa el sistema |
+
+Los tokens de Android (Compose y recursos XML) e iOS (SwiftUI y catálogo de colores) están en `generado/tokens/`. Qué
+cambió en cada versión, y qué versión exigía: `CHANGELOG.md`.
+
 ## Ver el Storybook en local
 
 ```bash
@@ -17,4 +36,5 @@ npm run storybook
 Necesita Node 22.12 o superior. `npm run storybook` genera primero las páginas desde `fuente/` con el núcleo del site
 (`apps-script/Nucleo.gs`, que se ejecuta en Node con `herramientas/entorno.mjs`).
 
-Este repositorio es un espejo de publicación: se actualiza con cada versión, con una tag por versión.
+Antes de cada versión pasa la puerta `npm run verify` (esquema, cobertura, lint y contraste, generado al día, SemVer y
+accesibilidad). Este repositorio es un espejo de publicación: se actualiza con cada versión, con una tag por versión.
