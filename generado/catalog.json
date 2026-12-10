@@ -1003,7 +1003,7 @@
     {
       "id": "story-item",
       "nombre": "StoryItem",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "categoria": "containers",
       "descripcion": "Abre un grupo de historias de Storyly desde la barra de Stories: su portada con el anillo en degradado, la estrella, el contador y el título. Nunca se usa suelto, y lo pinta Storyly con la configuración de su panel.",
       "plataformas": {

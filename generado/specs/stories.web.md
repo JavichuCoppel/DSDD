@@ -151,7 +151,7 @@ Es **parte de Stories** (`partOf`): no tiene página ni spec propias, y cuándo 
 4. **Imagen** (`image`): `data.image`, recortada con la forma de la portada. Decorativa.
 5. **Estrella** (`pin`): con `config.showPin`. Es el `Pin icon` de Storyly, un círculo magenta con una estrella blanca, abajo a la derecha
    de la portada. No es el Badge del DSDD.
-6. **Contador** (`countdown`): con `config.showCountdown`. Es el `Cover badge` de Storyly, una píldora con el tiempo que queda («12:01:24»),
+6. **Contador** (`countdown`): con `config.showCountdown`. Es el `Cover badge` de Storyly, un rectángulo de esquinas redondeadas con el tiempo que queda («12:01:24»),
    abajo en el centro de la portada. No es el Countdown ni el Badge del DSDD.
 7. **Título** (`title`): `data.title`, con `config.showTitle`. Centrado debajo de la portada, en dos líneas como mucho.
 
@@ -172,7 +172,7 @@ El StoryItem no tiene variantes ni tamaños. En las apps, la portada es un círc
 | `ring` | indicator | Siempre | No | El borde de la portada (Border en Storyly), separado de la imagen por un hueco. Sin ver, en el degradado de Coppel; visto, en el gris de Storyly. |
 | `image` | indicator | Siempre | No | La imagen de portada del grupo (data.image), recortada con la forma de la portada. Es decorativa: el grupo se llama por su título. |
 | `pin` | icon | Con `config.showPin` | No | La estrella de Storyly (Pin icon): un círculo magenta con una estrella blanca, abajo a la derecha de la portada. No es el Badge del DSDD: la pinta Storyly. |
-| `countdown` | text | Con `config.showCountdown` | No | El contador de Storyly (Cover badge): el tiempo que le queda al grupo, en una píldora abajo, en el centro de la portada («12:01:24»). No es el Countdown ni el Badge del DSDD: lo pinta Storyly. |
+| `countdown` | text | Con `config.showCountdown` | No | El contador de Storyly (Cover badge): el tiempo que le queda al grupo, en un rectángulo de esquinas redondeadas abajo, en el centro de la portada («12:01:24»). No es el Countdown ni el Badge del DSDD: lo pinta Storyly. |
 | `title` | text | Con `config.showTitle` | No | El título del grupo (Title en Storyly), centrado debajo de la portada y en dos líneas como mucho. |
 
 ##### componentId · lo da quien lo usa
@@ -291,7 +291,7 @@ Cada grupo de Stories en Web, tal como está configurado en el panel de Storyly 
 | `Cover › Border to cover spacing` | 1,5 px | Storyly por defecto: pendiente de Coppel |
 | `Cover › Border unseen color` | Degradado lineal de izquierda a derecha: `#F6C971` 16 % · `#E35152` 47 % · `#7D3D91` 80 % | Se supone el de las apps: pendiente de Coppel |
 | `Cover › Border seen color` | Degradado gris de Storyly: `#DBDBDB` | Storyly por defecto: pendiente de Coppel (color muestreado de su vista previa) |
-| `Cover › Cover badge › Size` | 8 px | Storyly por defecto: pendiente de Coppel |
+| `Cover › Cover badge › Size` | 12 px | Vista previa de Storyly (captura del responsable del DSDD, 09/12/2026): pendiente de confirmar en el panel de Coppel |
 | `Cover › Cover badge › Position` | Bottom Center | Storyly por defecto: pendiente de Coppel |
 | `Cover badge (colores)` | Fondo `#7A4BFF` y texto `#FFFFFF` | Storyly por defecto: pendiente de Coppel (colores muestreados de su vista previa) |
 | `Title` | Encendido | Se supone el de las apps: pendiente de Coppel |
@@ -350,6 +350,9 @@ En Web lo pinta el proveedor: Storyly, con su SDK para la web: cada grupo es una
   `Text` es `data.title`. `ShowStroke` no se conserva: Storyly pinta el borde siempre, y lo que cambia es su color con `state.viewed`.
 - 09/12/2026 · **El contador, apagado por defecto** (`config.showCountdown`, el responsable del DSDD, 09/12/2026): el original no lo lleva y Storyly lo enseña
   en los grupos con fecha de fin. Con los colores por defecto de Storyly hasta que Coppel diga otros (`openQuestions`).
+- 09/12/2026 · **El contador, como en la vista previa de Storyly** (responsable del DSDD, 09/12/2026, con su captura): texto de 12 en un rectángulo de
+  esquinas redondeadas, abajo en el centro de la portada; antes decía 8, que no era lo que enseña Storyly. En los ejemplos, el grupo con
+  contador va sin estrella, como en esa vista previa.
 - 09/12/2026 · **Los datos y el estado los pone Storyly** (norma 1.6.0): la imagen y el título los escribe el equipo de contenido en el panel
   de Storyly, y `state.viewed` lo calcula el SDK. El contrato los nombra para que el máster, la spec y las pruebas hablen de lo mismo.
 - 09/12/2026 · **El título, en `#1B1A16`**: es el color que pinta el componente del original (su variable). La documentación del original
@@ -369,10 +372,11 @@ En Web lo pinta el proveedor: Storyly, con su SDK para la web: cada grupo es una
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 09/12/2026 | Beta | Primera versión: el grupo de Storyly en su vista Desktop, con los valores de Storyly por defecto pendientes de Coppel |
+| 0.2.1 | 09/12/2026 | Beta | El contador, con texto de 12 en un rectángulo de esquinas redondeadas, como en la vista previa de Storyly |
 
 #### Contrato completo · JSON
 
-Contenido íntegro de `componentes/story-item/story-item.contrato.json`, con SHA-1 `76fd2dd774b28b58143d540e2776cfe3f926e235`.
+Contenido íntegro de `componentes/story-item/story-item.contrato.json`, con SHA-1 `e68373cf4bb955fd9bb1f66d4f2d6809a8c70728`.
 
 ```json
 {
@@ -380,7 +384,7 @@ Contenido íntegro de `componentes/story-item/story-item.contrato.json`, con SHA
   "schemaVersion": "1.6.0",
   "id": "story-item",
   "name": "StoryItem",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "category": "containers",
   "description": "Abre un grupo de historias de Storyly desde la barra de Stories: su portada con el anillo en degradado, la estrella, el contador y el título. Nunca se usa suelto, y lo pinta Storyly con la configuración de su panel.",
   "partOf": "stories",
@@ -431,7 +435,7 @@ Contenido íntegro de `componentes/story-item/story-item.contrato.json`, con SHA
       "name": "countdown",
       "kind": "text",
       "presentWhen": "config.showCountdown",
-      "description": "El contador de Storyly (Cover badge): el tiempo que le queda al grupo, en una píldora abajo, en el centro de la portada («12:01:24»). No es el Countdown ni el Badge del DSDD: lo pinta Storyly."
+      "description": "El contador de Storyly (Cover badge): el tiempo que le queda al grupo, en un rectángulo de esquinas redondeadas abajo, en el centro de la portada («12:01:24»). No es el Countdown ni el Badge del DSDD: lo pinta Storyly."
     },
     {
       "name": "title",
@@ -819,6 +823,6 @@ Contenido íntegro de `componentes/stories/stories.contrato.json`, con SHA-1 `ed
 | `componentes/stories/stories.contrato.json` | `ed014930c23cd6e4a44ffd7a77de5fb0cc02d4bd` |
 | `componentes/stories/stories.guia.md` | `ea9a2416d49bd2f8c8831215572f923d5027e2e9` |
 | `componentes/stories/stories.web.md` | `bac81d16bbf557c975cd1b9225ebf1e23c5f26d8` |
-| `componentes/story-item/story-item.contrato.json` | `76fd2dd774b28b58143d540e2776cfe3f926e235` |
-| `componentes/story-item/story-item.guia.md` | `72853c89bcee5aae2b4f63c4cca3be46698be877` |
-| `componentes/story-item/story-item.web.md` | `e3ada732746341bfb91babd7ed9c9cd99974afc1` |
+| `componentes/story-item/story-item.contrato.json` | `e68373cf4bb955fd9bb1f66d4f2d6809a8c70728` |
+| `componentes/story-item/story-item.guia.md` | `c7d4452c830a128f6dcf5d9c64f612699f991bdf` |
+| `componentes/story-item/story-item.web.md` | `1982061cb17c7e1c8100adbed985975f5be03f18` |

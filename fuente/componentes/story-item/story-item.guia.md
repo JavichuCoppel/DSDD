@@ -30,7 +30,7 @@ esquinas redondeadas más grande, con el título debajo (vista Desktop). Lo que 
 4. **Imagen** (`image`): `data.image`, recortada con la forma de la portada. Decorativa.
 5. **Estrella** (`pin`): con `config.showPin`. Es el `Pin icon` de Storyly, un círculo magenta con una estrella blanca, abajo a la derecha
    de la portada. No es el Badge del DSDD.
-6. **Contador** (`countdown`): con `config.showCountdown`. Es el `Cover badge` de Storyly, una píldora con el tiempo que queda («12:01:24»),
+6. **Contador** (`countdown`): con `config.showCountdown`. Es el `Cover badge` de Storyly, un rectángulo de esquinas redondeadas con el tiempo que queda («12:01:24»),
    abajo en el centro de la portada. No es el Countdown ni el Badge del DSDD.
 7. **Título** (`title`): `data.title`, con `config.showTitle`. Centrado debajo de la portada, en dos líneas como mucho.
 
@@ -61,6 +61,9 @@ Los valores de cada parte (medidas, colores, tipografía) están en «Configurac
   `Text` es `data.title`. `ShowStroke` no se conserva: Storyly pinta el borde siempre, y lo que cambia es su color con `state.viewed`.
 - 09/12/2026 · **El contador, apagado por defecto** (`config.showCountdown`, el responsable del DSDD, 09/12/2026): el original no lo lleva y Storyly lo enseña
   en los grupos con fecha de fin. Con los colores por defecto de Storyly hasta que Coppel diga otros (`openQuestions`).
+- 09/12/2026 · **El contador, como en la vista previa de Storyly** (responsable del DSDD, 09/12/2026, con su captura): texto de 12 en un rectángulo de
+  esquinas redondeadas, abajo en el centro de la portada; antes decía 8, que no era lo que enseña Storyly. En los ejemplos, el grupo con
+  contador va sin estrella, como en esa vista previa.
 - 09/12/2026 · **Los datos y el estado los pone Storyly** (norma 1.6.0): la imagen y el título los escribe el equipo de contenido en el panel
   de Storyly, y `state.viewed` lo calcula el SDK. El contrato los nombra para que el máster, la spec y las pruebas hablen de lo mismo.
 - 09/12/2026 · **El título, en `#1B1A16`**: es el color que pinta el componente del original (su variable). La documentación del original

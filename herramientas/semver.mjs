@@ -7,6 +7,9 @@
 //                                                          entrada a CHANGELOG.md (de la última tag a HEAD, commiteado)
 //   node herramientas/semver.mjs --comprobar v10.4.0     → al publicar: de la tag anterior a v10.4.0, la subida basta y la
 //                                                          primera entrada de CHANGELOG.md en esa tag es v10.4.0
+//   node herramientas/semver.mjs --comprobar v10.5.0 --en HEAD → lo mismo ANTES de etiquetar: HEAD será v10.5.0 (la tag aún no
+//                                                          existe). Lo usa la puerta de dsdd-publicar.py (F6), que la pasa una
+//                                                          vez antes de la tag para no dejar una tag local que no publica
 //   node herramientas/semver.mjs --control               → control positivo: casos sintéticos y la historia real
 //
 // Lo que miran: la API del sistema para quien lo instala (los tokens, los contratos de componente y las subrutas del paquete).
@@ -173,17 +176,19 @@ function control() {
 const args = process.argv.slice(2), arg = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : null }
 if (args.includes('--control')) control()
 else if (arg('--comprobar')) {
-  const t = arg('--comprobar'), todas = tags()
-  if (!todas.includes(t)) { console.log(`✗ ${t} no es una tag de este repo`); process.exit(1) }
+  const t = arg('--comprobar'), todas = tags(), en = arg('--en')
+  if (en) { if (todas.includes(t)) { console.log(`✗ ${t} ya es una tag: sin --en`); process.exit(1) } }
+  else if (!todas.includes(t)) { console.log(`✗ ${t} no es una tag de este repo`); process.exit(1) }
+  const ref = en || t
   const prev = todas.find((x) => subida(x, t) !== null)
   if (!prev) { console.log(`✗ no hay tag anterior a ${t}`); process.exit(1) }
-  const r = comparar(prev, t); imprimir(r, prev, t)
+  const r = comparar(prev, ref); imprimir(r, prev, ref)
   const hecha = subida(prev, t)
-  const log = git(['show', `${t}:${PREF}CHANGELOG.md`], { permitirFallo: true })
+  const log = git(['show', `${ref}:${PREF}CHANGELOG.md`], { permitirFallo: true })
   const primera = log && (/^## (v\d+\.\d+\.\d+)/m.exec(log) || [])[1]
   let mal = 0
   if (!basta(hecha, r.nivel)) { console.log(`✗ ${t} es una subida ${hecha} y el cambio exige ${r.nivel}`); mal++ }
-  if (primera !== t) { console.log(`✗ la primera entrada de CHANGELOG.md en ${t} es ${primera || '(ninguna)'}, no ${t}: falta \`npm run semver -- --escribir ${t}\` antes de etiquetar`); mal++ }
+  if (primera !== t) { console.log(`✗ la primera entrada de CHANGELOG.md en ${ref} es ${primera || '(ninguna)'}, no ${t}: falta \`npm run semver -- --escribir ${t}\` antes de etiquetar`); mal++ }
   if (!mal) console.log(`✓ ${t}: subida ${hecha}, exigía ${r.nivel}; CHANGELOG.md la recoge`)
   process.exit(mal ? 1 : 0)
 } else if (arg('--escribir')) {

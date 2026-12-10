@@ -3,7 +3,7 @@
   "schemaVersion": "1.6.0",
   "id": "story-item",
   "name": "StoryItem",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "category": "containers",
   "description": "Abre un grupo de historias de Storyly desde la barra de Stories: su portada con el anillo en degradado, la estrella, el contador y el título. Nunca se usa suelto, y lo pinta Storyly con la configuración de su panel.",
   "partOf": "stories",
@@ -54,7 +54,7 @@
       "name": "countdown",
       "kind": "text",
       "presentWhen": "config.showCountdown",
-      "description": "El contador de Storyly (Cover badge): el tiempo que le queda al grupo, en una píldora abajo, en el centro de la portada («12:01:24»). No es el Countdown ni el Badge del DSDD: lo pinta Storyly."
+      "description": "El contador de Storyly (Cover badge): el tiempo que le queda al grupo, en un rectángulo de esquinas redondeadas abajo, en el centro de la portada («12:01:24»). No es el Countdown ni el Badge del DSDD: lo pinta Storyly."
     },
     {
       "name": "title",

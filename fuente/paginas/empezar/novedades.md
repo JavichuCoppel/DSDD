@@ -11,6 +11,7 @@ Lo anterior al 03/11/2026, en el [historial del site anterior](#/empezar/histori
 
 ## 9 de diciembre de 2026
 
+- **v10.4.1** · StoryItem 0.2.1: el contador de Storyly, con texto de 12.
 - **v10.4.0** · El sistema se instala con un comando (CDS-T116 F4).
 - **v10.3.0** · Tokens por plataforma (CSS, Chakra, Compose, XML, Swift, xcassets) y catalog.json; 9 guías con los nombres de token generados (CDS-T116, F3).
 - **v10.2.0** · El Storybook tiene todas las páginas del site (119 de 119) y los <pre> y tablas desplazables son enfocables (CDS-T115).

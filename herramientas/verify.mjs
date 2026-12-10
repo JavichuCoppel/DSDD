@@ -11,7 +11,8 @@
 //   cobertura  cada opción del contrato está en las guías de plataforma    (cobertura-contrato.mjs)
 //   tokens     lint de tokens y contraste, con 0 errores Y 0 avisos       (validar.mjs --estricto)
 //   al-dia     generado/ es lo que sale de la fuente                       (tokens/comprobar.mjs --al-dia)
-//   semver     si HEAD es una tag: la subida basta y CHANGELOG.md la recoge (semver.mjs --comprobar); si no, informa
+//   semver     si HEAD es una tag: la subida basta y CHANGELOG.md la recoge (semver.mjs --comprobar); si no, informa.
+//              Con DSDD_TAG_PREVISTA=vX.Y.Z (lo pone dsdd-publicar.py, F6) comprueba lo mismo para la tag que HEAD va a ser
 //   a11y       build del Storybook y la sonda: axe sobre todas las historias y páginas de docs (storybook/scripts/sonda.mjs).
 //              Decisión del responsable del DSDD (09/12/2026): la sonda y no addon-vitest, que solo ve las historias (447 de 766).
 // ============================================================
@@ -29,7 +30,11 @@ const PASOS = [
   ['cobertura', () => [node('herramientas/cobertura-contrato.mjs')]],
   ['tokens', () => [node('herramientas/validar.mjs', '--estricto')]],
   ['al-dia', () => [node('herramientas/tokens/comprobar.mjs', '--al-dia')]],
-  ['semver', () => { const t = tag(); return t ? [node('herramientas/semver.mjs', '--comprobar', t)] : [node('herramientas/semver.mjs')] }],
+  ['semver', () => {
+    const t = tag(), { env } = process, prevista = env['DSDD_TAG_PREVISTA']
+    if (t) return [node('herramientas/semver.mjs', '--comprobar', t)]
+    return prevista ? [node('herramientas/semver.mjs', '--comprobar', prevista, '--en', 'HEAD')] : [node('herramientas/semver.mjs')]
+  }],
   ['a11y', () => [['npm', ['run', 'build-storybook'], SB], [process.execPath, [path.join(SB, 'scripts/sonda.mjs')], SB]]],
 ]
 
@@ -52,8 +57,8 @@ for (const [id, cmds] of PASOS) {
     console.log(`✗ ${id} (${s} s) — salida:\n` + salida.trimEnd().split('\n').slice(-40).map((l) => '    ' + l).join('\n'))
   }
 }
-if (id_semver_informativo()) console.log('  (HEAD no es una tag: semver solo informa; al publicar, la tag tiene que tener su entrada en CHANGELOG.md)')
+if (semverSoloInforma()) console.log('  (HEAD no es una tag: semver solo informa; al publicar, la tag tiene que tener su entrada en CHANGELOG.md)')
 console.log(fallidos.length ? `✗ verify: falla ${fallidos.join(', ')} — no se publica` : '✓ verify: la puerta está abierta')
 process.exit(fallidos.length ? 1 : 0)
 
-function id_semver_informativo() { return (!solo || solo === 'semver') && !tag() }
+function semverSoloInforma() { const { env } = process; return (!solo || solo === 'semver') && !tag() && !env['DSDD_TAG_PREVISTA'] }

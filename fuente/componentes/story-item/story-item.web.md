@@ -45,7 +45,7 @@ valores son los de Coppel cuando salen del original; los demás son los de Story
 | `Cover › Border to cover spacing` | 1,5 px | Storyly por defecto: pendiente de Coppel |
 | `Cover › Border unseen color` | Degradado lineal de izquierda a derecha: `#F6C971` 16 % · `#E35152` 47 % · `#7D3D91` 80 % | Se supone el de las apps: pendiente de Coppel |
 | `Cover › Border seen color` | Degradado gris de Storyly: `#DBDBDB` | Storyly por defecto: pendiente de Coppel (color muestreado de su vista previa) |
-| `Cover › Cover badge › Size` | 8 px | Storyly por defecto: pendiente de Coppel |
+| `Cover › Cover badge › Size` | 12 px | Vista previa de Storyly (captura del responsable del DSDD, 09/12/2026): pendiente de confirmar en el panel de Coppel |
 | `Cover › Cover badge › Position` | Bottom Center | Storyly por defecto: pendiente de Coppel |
 | `Cover badge (colores)` | Fondo `#7A4BFF` y texto `#FFFFFF` | Storyly por defecto: pendiente de Coppel (colores muestreados de su vista previa) |
 | `Title` | Encendido | Se supone el de las apps: pendiente de Coppel |
@@ -88,3 +88,4 @@ valores son los de Coppel cuando salen del original; los demás son los de Story
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 09/12/2026 | Beta | Primera versión: el grupo de Storyly en su vista Desktop, con los valores de Storyly por defecto pendientes de Coppel |
+| 0.2.1 | 09/12/2026 | Beta | El contador, con texto de 12 en un rectángulo de esquinas redondeadas, como en la vista previa de Storyly |
