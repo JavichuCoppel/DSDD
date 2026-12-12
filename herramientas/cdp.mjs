@@ -74,7 +74,9 @@ async function abrirPagina(cdp, url, ancho, alto) {
     const { data } = await s('Page.captureScreenshot', { format: 'png' })
     fs.writeFileSync(archivo, Buffer.from(data, 'base64'))
   }
-  return { ev, tecla, avisos, captura, esquema }
+  // Cambia el ancho de la ventana (el alto se queda): las pruebas de móvil miden por debajo del punto de quiebre md
+  const cambiarAncho = (w) => s('Emulation.setDeviceMetricsOverride', { width: w, height: alto, deviceScaleFactor: 1, mobile: w < 600 })
+  return { ev, tecla, avisos, captura, esquema, cambiarAncho }
 }
 
 export { lanzarChrome, abrirPagina }

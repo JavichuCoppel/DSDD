@@ -253,20 +253,20 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 15/11/2026 | Componente propio DsPrice, con Flex y Text de Chakra UI v3 y el formato de Intl.NumberFormat |
+| Chakra UI | beta | 0.4.0 | 10/12/2026 | DsPrice de @coppel/dsdd/componentes, un chakra.span con Intl.NumberFormat; receta slotRecipes dsddPrice |
 
 #### Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsPrice` (`@coppel/dsdd/componentes`) |
 |---|---|
 | `componentId` | `data-testid` del contenedor |
-| `data.value` | Prop `value` (número, en pesos) |
+| `data.value` | Prop `value` (número entero, en pesos) |
 | `data.maxValue` | Prop `maxValue` |
 | `data.previousValue` | Prop `previousValue` |
 | `data.discountPercent` | Prop `discountPercent` |
 | `config.variant` | Prop `variant` (`regular`, `sale`, `range`, `pending`) |
 | `config.size` | Prop `size` (`sm`, `md`, `lg`) |
-| `config.negative` | Prop `negative` (booleano): un `-` delante de la cifra y «menos» en el nombre accesible |
+| `config.negative` | Prop `negative` (booleano): pone `−` (U+2212) delante de la cifra y «menos» en el nombre accesible |
 
 #### Solo en esta plataforma
 
@@ -284,50 +284,33 @@ Estado en Web según el contrato: `beta`.
 - Los colores y estilos salen de los tokens `price.*`; nunca un color suelto ni un `textStyle` de Chakra.
 - El tachado es `text-decoration: line-through` en un `span`, no un `<del>`: el nombre accesible ya dice «antes», y `<del>` no se anuncia igual en todos los lectores.
 - Las cifras van con `font-variant-numeric: tabular-nums`, para que dos precios en una lista se alineen.
+- El signo negativo es `−` (U+2212, menos matemático), no el guion `-` (U+002D): lo pone `DsPrice` automáticamente con la prop `negative`; no se pasa el signo en `value`.
 
 ## Ejemplos de uso
 
-> **Ejemplos de referencia, sin compilar.**
-
-#### Uso
+#### Proveedor
 
 ```
+// La app entera, dentro de DsProvider. El tema oscuro, con la clase `dark` en un antepasado.
+import { DsProvider } from '@coppel/dsdd/componentes'
+```
+
+#### Variantes
+
+```
+import { DsPrice } from '@coppel/dsdd/componentes'
+
+// Precio en oferta
 <DsPrice value={5000} variant="sale" previousValue={10000} discountPercent={50} data-testid="product-price" />
+
+// Rango de precio
 <DsPrice value={1299} variant="range" maxValue={2499} size="sm" />
+
+// Precio por confirmar
 <DsPrice variant="pending" />
-```
 
-#### Componente
-
-```
-import { Flex, Text, VisuallyHidden } from '@chakra-ui/react'
-
-const MXN = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', minimumFractionDigits: 0, maximumFractionDigits: 0 })
-const CIFRA = new Intl.NumberFormat('es-MX', { maximumFractionDigits: 0 })
-const entero = (n) => {
-  if (__DEV__ && n != null && !Number.isInteger(n)) console.error(`DsPrice: ${n} no es un precio en pesos enteros`)
-  return n == null ? n : Math.trunc(n)
-}
-const pesos = (n) => `${CIFRA.format(n)} pesos`
-
-export function DsPrice({ value: v, variant = 'regular', size = 'md', negative = false, maxValue: m, previousValue: p, discountPercent, ...resto }) {
-  const [value, maxValue, previousValue] = [v, m, p].map(entero)
-  const dicho = variant === 'pending' ? 'Precio por confirmar'
-    : variant === 'sale' ? `Antes ${pesos(previousValue)}, ahora ${pesos(value)}${discountPercent ? `, ${discountPercent}% de descuento` : ''}`
-    : variant === 'range' ? `Desde ${CIFRA.format(value)} hasta ${pesos(maxValue)}`
-    : (negative ? 'menos ' : '') + pesos(value)
-  return (
-    <Flex as="span" wrap="wrap" align="baseline" gap="price.gap" {...resto}>
-      <Flex as="span" aria-hidden="true" wrap="wrap" align="baseline" gap={variant === 'range' ? 'price.range-gap' : 'price.gap'} layerStyle={`price.${variant}.${size}`}>
-        {variant === 'pending' ? <Text as="span">Precio por confirmar</Text> : <Text as="span">{(negative && variant === 'regular' ? '-' : '') + MXN.format(value)}</Text>}
-        {variant === 'range' && <Text as="span">– {MXN.format(maxValue)}</Text>}
-        {variant === 'sale' && <Text as="span" textDecoration="line-through">{MXN.format(previousValue)}</Text>}
-        {variant === 'sale' && discountPercent ? <Text as="span">-{discountPercent}%</Text> : null}
-      </Flex>
-      <VisuallyHidden>{dicho}</VisuallyHidden>
-    </Flex>
-  )
-}
+// Precio que resta (ej. descuento aplicado en el resumen del carrito)
+<DsPrice value={500} negative />
 ```
 
 ## Traducción a Figma
@@ -389,6 +372,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 | 0.1.0 | 15/11/2026 | Beta | Propuesta desde el Price de Web y el .Price de las apps de producción, con la API del contrato |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.3.0 | 20/11/2026 | Beta | `config.negative`: importe que resta («-$500»), para la DescriptionList |
+| 0.4.0 | 10/12/2026 | Beta | Componente React DsPrice (CDS-T116 F5): receta slotRecipes con ref.texto() para los 9 textStyles, Intl.NumberFormat MXN, forwardRef, historias Storybook y cobertura Chrome |
 
 ## Contrato completo · JSON
 
@@ -650,5 +634,5 @@ Contenido íntegro de `componentes/price/price.contrato.json`, con SHA-1 `5fae3c
 |---|---|
 | `componentes/price/price.contrato.json` | `5fae3c24747031c50d7c3e7936d150b34e23c065` |
 | `componentes/price/price.guia.md` | `c62c1d75efa138a348f9380bb633b2ded5d5093f` |
-| `componentes/price/price.web.md` | `314a4fa451e19bc376609e18d90fa16a47dd2b10` |
+| `componentes/price/price.web.md` | `0e1aeeac46d9841f6a9002fe57f0402f417d2ae3` |
 | `tokens/componentes/price.tokens.json` | `a0efe037cdf5b5e93623a327ca8f8eb16dbc9b9a` |

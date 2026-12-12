@@ -35,6 +35,13 @@ export function referencias(config) {
     usados.add(id); return r
   }
   ref.existe = (id) => encontrar(id) !== null
+  // Un token tipográfico compuesto (familia, tamaño, peso, interlineado y espaciado) es un textStyle de Chakra, no un token:
+  // `textStyle: ref.texto('countdown.size.md.typography')`. Para con el id si no está en el tema. Nunca sus primitivos a mano.
+  ref.texto = (id) => {
+    const ruta = rutaChakra(id.split('.')), hoja = buscar(config.theme.textStyles || {}, ruta)
+    if (!hoja || !('value' in hoja)) throw new Error(`la receta pide el estilo de texto ${id}, que no está en el tema de Chakra`)
+    usados.add(id); return ruta.join('.')
+  }
   return { ref, usados }
 }
 

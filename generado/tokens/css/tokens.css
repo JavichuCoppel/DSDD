@@ -8867,3 +8867,18 @@
   --z-index-1700: 1700;
   --z-index-1800: 1800;
 }
+
+/* Tamaño de letra en móvil (mobileFontSize de las extensiones del DSDD), por debajo del punto de quiebre md (768px) */
+@media (max-width: 767.98px) {
+  :root, [data-tema], .dark {
+    --typography-body-lg-font-size: 1rem;
+    --typography-body-md-font-size: 0.875rem;
+    --typography-body-sm-font-size: 0.75rem;
+    --typography-display-font-size: 2.25rem;
+    --typography-header-1-font-size: 1.75rem;
+    --typography-header-2-font-size: 1.5rem;
+    --typography-header-3-font-size: 1.25rem;
+    --typography-subheader-1-font-size: 1.125rem;
+    --typography-subheader-2-font-size: 1rem;
+  }
+}

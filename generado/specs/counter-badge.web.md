@@ -233,11 +233,11 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 15/11/2026 | Componente propio DsCounterBadge, con Box y Float de Chakra UI v3 para anclarlo al icono; no el Badge de Chakra, que es la etiqueta del DSDD |
+| Chakra UI | beta | 0.4.0 | 10/12/2026 | DsCounterBadge de @coppel/dsdd/componentes, con Float de Chakra UI v3 para el modo anchored; receta slotRecipes dsddCounterBadge |
 
 #### Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsCounterBadge` (`@coppel/dsdd/componentes`) |
 |---|---|
 | `componentId` | `data-testid` del indicador |
 | `data.count` | Prop `count` (número entero) |
@@ -262,48 +262,43 @@ Estado en Web según el contrato: `beta`.
 - Los colores y medidas salen de los tokens `counter-badge.*`; nunca un color suelto. No se usa el `colorPalette` de Chakra.
 - Con `count` igual a 0 no se pinta nada: ni el indicador ni el texto oculto.
 - Por encima de `max`, la cifra que se ve es `${max}+`; `accessibilityLabel` ya lo dice con palabras («más de 99 productos»).
+- Si el ancla ya tiene `aria-label`, `DsCounterBadge` lo completa en lugar de añadir un `VisuallyHidden`: `aria-label="Carrito, 3 productos"`.
 - No lleva `role="status"` ni `aria-live`: no anuncia los cambios.
 
 ## Ejemplos de uso
 
-> **Ejemplos de referencia, sin compilar.**
-
-#### Uso
+#### Proveedor
 
 ```
+// La app entera, dentro de DsProvider. El tema oscuro, con la clase `dark` en un antepasado.
+import { DsProvider } from '@coppel/dsdd/componentes'
+```
+
+#### Anclado a un icono o botón
+
+```
+import { DsCounterBadge, DsIconButton } from '@coppel/dsdd/componentes'
+
+// Número sobre un icono de carrito
 <DsCounterBadge count={3} accessibilityLabel="3 productos" data-testid="header-cart-count">
-  <DsIconButton icon={IconCart} label="Carrito" />
+  <DsIconButton aria-label="Carrito"><IconCart /></DsIconButton>
 </DsCounterBadge>
 
+// Punto rojo (sin cifra) sobre notificaciones
 <DsCounterBadge variant="dot" count={1} accessibilityLabel="Hay avisos nuevos">
-  <DsIconButton icon={IconNotifications} label="Avisos" />
+  <DsIconButton aria-label="Avisos"><IconNotifications /></DsIconButton>
 </DsCounterBadge>
-
-<Tab value="reviews">Opiniones <DsCounterBadge placement="inline" count={128} max={999} accessibilityLabel="128 opiniones" /></Tab>
 ```
 
-#### Componente
+#### En línea
 
 ```
-import { Box, Float } from '@chakra-ui/react'
+import { DsCounterBadge } from '@coppel/dsdd/componentes'
 
-export function DsCounterBadge({ count, variant = 'number', max = 99, accessibilityLabel, children, ...resto }) {
-  if (!count || count <= 0) return children
-  const cifra = count > max ? `${max}+` : String(count)
-  return (
-    <Box position="relative" display="inline-flex">
-      {withAccessibleSuffix(children, accessibilityLabel)}
-      <Float placement="top-end" offsetX={`counterBadge.${variant}.offsetX`} offsetY={`counterBadge.${variant}.offsetY`}>
-        <Box as="span" aria-hidden="true" {...resto} layerStyle={`counterBadge.${variant}`}>
-          {variant === 'number' ? cifra : null}
-        </Box>
-      </Float>
-    </Box>
-  )
-}
+<Tab value="reviews">
+  Opiniones <DsCounterBadge placement="inline" count={128} max={999} accessibilityLabel="128 opiniones" />
+</Tab>
 ```
-
-`withAccessibleSuffix` añade el `VisuallyHidden`, o completa el `aria-label`, en el elemento del ancla que recibe el foco: por confirmar con desarrollo cómo se resuelve en `DsIconButton`. También por confirmar: `Float` centra el elemento en la esquina, así que `offsetX` y `offsetY` se calculan desde los tokens `offset-x` y `offset-y` y el tamaño del indicador.
 
 ## Traducción a Figma
 
@@ -363,6 +358,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 | 0.1.0 | 15/11/2026 | Beta | Propuesta desde los Badges de Android e iOS de producción, con la API del contrato |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.3.0 | 20/11/2026 | Beta | En línea detrás de una etiqueta (`config.placement` `inline`, prop `placement`), con la píldora neutra `counter-badge.inline.*`, para el Tab (CDS-T54) |
+| 0.4.0 | 10/12/2026 | Beta | Componente React DsCounterBadge (CDS-T116 F5): receta slotRecipes, Float para modo anchored, offset dinámico con useToken, forwardRef, historias Storybook y cobertura Chrome |
 
 ## Contrato completo · JSON
 
@@ -531,5 +527,5 @@ Contenido íntegro de `componentes/counter-badge/counter-badge.contrato.json`, c
 |---|---|
 | `componentes/counter-badge/counter-badge.contrato.json` | `f87af41a368d5870240e58d63235743f75383fc7` |
 | `componentes/counter-badge/counter-badge.guia.md` | `5e95833999a5665a7d4065b0adce14b416e3046b` |
-| `componentes/counter-badge/counter-badge.web.md` | `0e8ffcaadd0d8dc4b5bf7dbfb617f4e31728c4fc` |
+| `componentes/counter-badge/counter-badge.web.md` | `e94d74eb2c8ad5ca9c492b6ff93ad850c9e06152` |
 | `tokens/componentes/counter-badge.tokens.json` | `e0f049499156979e6e43ea6fa5c5c6ae65dd65c9` |

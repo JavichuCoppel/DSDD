@@ -16468,7 +16468,10 @@ export const dsddConfig = {
           "lg": {
             "value": {
               "fontFamily": "\"Sharp Sans Disp No2\", Poppins, Arial, sans-serif",
-              "fontSize": "1rem",
+              "fontSize": {
+                "base": "1rem",
+                "md": "1rem"
+              },
               "fontWeight": 400,
               "lineHeight": 1.5,
               "letterSpacing": "0rem"
@@ -16477,7 +16480,10 @@ export const dsddConfig = {
           "md": {
             "value": {
               "fontFamily": "\"Sharp Sans Disp No2\", Poppins, Arial, sans-serif",
-              "fontSize": "0.875rem",
+              "fontSize": {
+                "base": "0.875rem",
+                "md": "0.875rem"
+              },
               "fontWeight": 400,
               "lineHeight": 1.5,
               "letterSpacing": "0rem"
@@ -16486,7 +16492,10 @@ export const dsddConfig = {
           "sm": {
             "value": {
               "fontFamily": "\"Sharp Sans Disp No2\", Poppins, Arial, sans-serif",
-              "fontSize": "0.75rem",
+              "fontSize": {
+                "base": "0.75rem",
+                "md": "0.75rem"
+              },
               "fontWeight": 400,
               "lineHeight": 1.5,
               "letterSpacing": "0rem"
@@ -16496,7 +16505,10 @@ export const dsddConfig = {
         "display": {
           "value": {
             "fontFamily": "\"Reckless Neue\", \"Playfair Display\", \"Times New Roman\", serif",
-            "fontSize": "3rem",
+            "fontSize": {
+              "base": "2.25rem",
+              "md": "3rem"
+            },
             "fontWeight": 500,
             "lineHeight": 1.3,
             "letterSpacing": "0rem"
@@ -16506,7 +16518,10 @@ export const dsddConfig = {
           "1": {
             "value": {
               "fontFamily": "\"Sharp Sans Disp No2\", Poppins, Arial, sans-serif",
-              "fontSize": "2.25rem",
+              "fontSize": {
+                "base": "1.75rem",
+                "md": "2.25rem"
+              },
               "fontWeight": 600,
               "lineHeight": 1.3,
               "letterSpacing": "0rem"
@@ -16515,7 +16530,10 @@ export const dsddConfig = {
           "2": {
             "value": {
               "fontFamily": "\"Sharp Sans Disp No2\", Poppins, Arial, sans-serif",
-              "fontSize": "1.75rem",
+              "fontSize": {
+                "base": "1.5rem",
+                "md": "1.75rem"
+              },
               "fontWeight": 600,
               "lineHeight": 1.3,
               "letterSpacing": "0rem"
@@ -16524,7 +16542,10 @@ export const dsddConfig = {
           "3": {
             "value": {
               "fontFamily": "\"Sharp Sans Disp No2\", Poppins, Arial, sans-serif",
-              "fontSize": "1.5rem",
+              "fontSize": {
+                "base": "1.25rem",
+                "md": "1.5rem"
+              },
               "fontWeight": 600,
               "lineHeight": 1.3,
               "letterSpacing": "0rem"
@@ -16535,7 +16556,10 @@ export const dsddConfig = {
           "1": {
             "value": {
               "fontFamily": "\"Sharp Sans Disp No2\", Poppins, Arial, sans-serif",
-              "fontSize": "1.25rem",
+              "fontSize": {
+                "base": "1.125rem",
+                "md": "1.25rem"
+              },
               "fontWeight": 600,
               "lineHeight": 1.3,
               "letterSpacing": "0rem"
@@ -16544,7 +16568,10 @@ export const dsddConfig = {
           "2": {
             "value": {
               "fontFamily": "\"Sharp Sans Disp No2\", Poppins, Arial, sans-serif",
-              "fontSize": "1.125rem",
+              "fontSize": {
+                "base": "1rem",
+                "md": "1.125rem"
+              },
               "fontWeight": 600,
               "lineHeight": 1.3,
               "letterSpacing": "0rem"

@@ -6,23 +6,23 @@ technologies:
   chakra-ui:
     name: Chakra UI
     status: beta
-    version: 0.2.0
-    updated: 15/11/2026
-    base: Badge de Chakra UI v3, envuelto en DsBadge con una receta propia del DS
+    version: 0.4.0
+    updated: 10/12/2026
+    base: DsBadge de @coppel/dsdd/componentes, un span de Chakra UI v3 con una receta propia del DS
 ---
 
 # Badge · Web
 
 ## Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsBadge` (`@coppel/dsdd/componentes`) |
 |---|---|
 | `componentId` | `data-testid` |
-| `data.icon` | Primer hijo del `Badge`, con el icono de la biblioteca del DSDD |
-| `data.label` | Texto hijo del `Badge` |
+| `data.icon` | Primer hijo, con el icono de la biblioteca del DSDD |
+| `data.label` | `children`, después del icono |
 | `config.variant` | `variant` de la receta del DS (`neutral`, `info`, `success`, `warning`, `error`, `promotion`) |
 | `config.appearance` | `appearance` de la receta del DS (`subtle`, `plain`) |
-| `accessibility.label` | Texto oculto dentro del `Badge` (`VisuallyHidden`), que sustituye a la etiqueta para el lector de pantalla |
+| `accessibility.label` | `accessibilityLabel`: texto oculto (`VisuallyHidden`) que sustituye a la etiqueta para el lector de pantalla |
 
 ## Área táctil y texto
 
@@ -32,7 +32,7 @@ technologies:
 ## Reglas de la plataforma
 
 - Los colores salen de la receta del DS, que lee los tokens `badge.*`; nunca un color suelto en el componente. No se usa el `colorPalette` de Chakra.
-- La receta combina `variant` y `appearance` con `compoundVariants`: con `plain`, cada tono toma `badge.plain.<variante>.text` e `icon`, sin `background`, y el relleno lateral es `badge.plain.padding-horizontal`. La receta no define `plain` con `promotion`.
+- La receta combina `variant` y `appearance` con `compoundVariants`: con `plain`, cada tono toma `badge.plain.<variante>.text` e `icon`, sin `background`, y el relleno lateral es `badge.plain.padding-horizontal`. La receta no define `plain` con `promotion`, y `DsBadge` la deja con su caja aunque llegue `appearance="plain"`.
 - Es un `span`: no recibe el foco ni lleva `onClick`.
 - Va dentro del mismo bloque que lo que describe, para que el lector de pantalla los lea juntos.
 
@@ -49,30 +49,28 @@ technologies:
 
 ## Código
 
-> **Ejemplos de referencia, sin compilar.**
-
-### Uso
+### Proveedor
 
 ```
-<DsBadge variant="promotion" label="Oferta" data-testid="product-badge-offer" />
-<DsBadge variant="neutral" icon={IconStar} label="Domicilio favorito" />
-<DsBadge variant="neutral" appearance="plain" icon={IconStore} label="Vendido por Coppel" />
+// La app entera, dentro de DsProvider (igual que el Button). El tema oscuro, con la clase `dark` en un antepasado.
+import { DsProvider } from '@coppel/dsdd/componentes'
 ```
 
-### Componente
+### Tonos y aspecto
 
 ```
-import { Badge, VisuallyHidden } from '@chakra-ui/react'
+import { DsBadge } from '@coppel/dsdd/componentes'
+import { IconStar, IconStore } from './iconos'   // los de la biblioteca del DSDD
 
-export function DsBadge({ variant = 'neutral', appearance = 'subtle', icon: Icono, label, accessibilityLabel, ...resto }) {
-  return (
-    <Badge variant={variant} appearance={appearance} {...resto}>
-      {Icono && <Icono aria-hidden />}
-      <span aria-hidden={accessibilityLabel ? true : undefined}>{label}</span>
-      {accessibilityLabel && <VisuallyHidden>{accessibilityLabel}</VisuallyHidden>}
-    </Badge>
-  )
-}
+<DsBadge variant="promotion" data-testid="product-badge-offer">Oferta</DsBadge>
+<DsBadge variant="neutral"><IconStar aria-hidden />Domicilio favorito</DsBadge>
+<DsBadge variant="neutral" appearance="plain"><IconStore aria-hidden />Vendido por Coppel</DsBadge>
+```
+
+### Nombre accesible
+
+```
+<DsBadge variant="promotion" accessibilityLabel="Producto en oferta">Oferta</DsBadge>
 ```
 
 ## Ciclo de vida
@@ -82,3 +80,4 @@ export function DsBadge({ variant = 'neutral', appearance = 'subtle', icon: Icon
 | 0.1.0 | 14/11/2026 | Beta | Propuesta desde el Badges (Ribbon) de producción, con la API del contrato |
 | 0.2.0 | 15/11/2026 | Beta | El estilo sin caja (`config.appearance` `plain`): icono del tono y texto del cuerpo, sin fondo ni relleno lateral |
 | 0.3.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.4.0 | 10/12/2026 | Beta | El componente React del paquete, `DsBadge` de `@coppel/dsdd/componentes` (CDS-T116 F5): los ejemplos lo usan; icono y etiqueta van como hijos, y `accessibility.label` es la prop `accessibilityLabel` |

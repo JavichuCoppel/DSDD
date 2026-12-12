@@ -281,11 +281,11 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 28/11/2026 | Componente propio, DsCountdown, sobre Box y HStack de Chakra UI v3 con una receta del DS; la pausa es DsIconButton |
+| Chakra UI | beta | 0.2.0 | 10/12/2026 | DsCountdown de @coppel/dsdd/componentes, sobre chakra.div con una slotRecipe propia del DS; la pausa es DsIconButton |
 
 #### Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsCountdown` (`@coppel/dsdd/componentes`) |
 |---|---|
 | `componentId` | `data-testid` en la raíz de `DsCountdown` |
 | `data.endsAt` | `endsAt`, un texto ISO 8601 que `DsCountdown` pasa a `Date` |
@@ -317,6 +317,7 @@ Estado en Web según el contrato: `beta`.
 #### Área táctil y texto
 
 - La pausa es un IconButton `sm`: su área táctil, 32 × 32 px, supera los 24 de WCAG 2.5.8.
+- Los iconos `pause` y `play` van dentro de `DsCountdown`, dibujados aparte y provisionales: la biblioteca de iconos aún no existe en código (CDS-T16), y cuando exista se cambian por los suyos (responsable del DSDD, 12/12/2026).
 - Lo demás no se pulsa y no tiene área.
 - Las cifras usan `font-variant-numeric: tabular-nums`, para que la cuenta no baile al cambiar.
 - El texto crece con el tamaño de letra del navegador; las cajas crecen con él y pasan a la línea siguiente sin partir una unidad.
@@ -333,12 +334,10 @@ Estado en Web según el contrato: `beta`.
 
 ## Ejemplos de uso
 
-> **Ejemplos de referencia, sin compilar.**
-
 #### Uso
 
-```
-import { DsCountdown } from './DsCountdown'
+```tsx
+import { DsCountdown } from '@coppel/dsdd/componentes'
 
 <DsCountdown
   data-testid="hot-sale-countdown"
@@ -352,52 +351,14 @@ import { DsCountdown } from './DsCountdown'
 />
 ```
 
-#### Componente
+#### Con y sin segundos
 
-```
-import { Box, HStack, Stack, Text } from '@chakra-ui/react'
-import { DsIconButton } from './DsIconButton'
-// Iconos de la biblioteca del DSDD. Cómo llegan al código: PENDIENTE
-import { IconPause, IconPlay } from './iconos'
-import { partes, enPalabras } from './cuenta' // partes(ms, seconds) da [{ valor, unidad }] con el redondeo hacia arriba de la guía
+```tsx
+{/* Siempre con segundos */}
+<DsCountdown endsAt={fin} label="Puedes pedir otro código en" seconds="always" pausable={false} />
 
-export function DsCountdown({ endsAt, label, endedText, variant = 'boxed', size = 'md', seconds = 'last-hour', pausable = true,
-  paused = false, onPausedChange, onEnd, pauseLabel = 'Pausar la cuenta regresiva', resumeLabel = 'Reanudar la cuenta regresiva', now = Date.now, ...resto }) {
-  const fin = React.useMemo(() => Date.parse(endsAt), [endsAt])
-  const [ahora, setAhora] = React.useState(now())
-  const falta = Math.max(0, fin - ahora), terminada = falta === 0
-  React.useEffect(() => {
-    if (paused || terminada) return
-    const conSegundos = partes(falta, seconds).some((p) => p.unidad === 'seg')
-    const t = setTimeout(() => setAhora(now()), conSegundos ? 1000 : 60000 - (now() % 60000))
-    return () => clearTimeout(t)
-  }, [ahora, paused, terminada])
-  React.useEffect(() => { const t = setTimeout(() => { setAhora(now()); onEnd?.() }, Math.max(0, fin - now())); return () => clearTimeout(t) }, [fin])
-  const unidades = partes(falta, seconds)
-  return (
-    <Box data-countdown {...resto}>
-      <Box role="status">{terminada && endedText ? <Text>{endedText}</Text> : null}</Box>
-      {!(terminada && endedText) && (
-        <Stack direction={variant === 'inline' ? 'row' : 'column'} role="timer">
-          <Text className="ds-visually-hidden">{`${label} ${enPalabras(unidades)}`}</Text>
-          <Text aria-hidden>{label}</Text>
-          <HStack aria-hidden className={`ds-countdown-${variant}`}>
-            {unidades.map((u) => (
-              <Box key={u.unidad} className="ds-countdown-unit">
-                <span className="ds-countdown-value">{variant === 'boxed' ? String(u.valor).padStart(2, '0') : u.valor}</span>
-                <span className="ds-countdown-unit-label">{u.unidad}</span>
-              </Box>
-            ))}
-          </HStack>
-          {pausable && (
-            <DsIconButton variant="tertiary-neutral" size="sm" label={paused ? resumeLabel : pauseLabel}
-              icon={paused ? <IconPlay /> : <IconPause />} onClick={() => onPausedChange?.(!paused)} />
-          )}
-        </Stack>
-      )}
-    </Box>
-  )
-}
+{/* Nunca segundos */}
+<DsCountdown endsAt={fin} label="Termina en" seconds="never" variant="inline" />
 ```
 
 ## Traducción a Figma
@@ -489,6 +450,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 28/11/2026 | Beta | Primera versión, desde el Timer de Web (versiones 1.0 y 2.1 de producción) |
+| 0.2.0 | 10/12/2026 | Beta | El componente React del paquete, `DsCountdown` de `@coppel/dsdd/componentes` (CDS-T116 F5): slotRecipe `dsddCountdown`, con los estilos de texto de los tokens tipográficos compuestos `countdown.size.{size}.*typography`; los iconos de pausa/reanudar son SVG provisional (CDS-T16 pendiente) |
 
 ## Contrato completo · JSON
 
@@ -734,5 +696,5 @@ Contenido íntegro de `componentes/countdown/countdown.contrato.json`, con SHA-1
 |---|---|
 | `componentes/countdown/countdown.contrato.json` | `f9cbe461a3aea89897ccd41383faf4913c04e263` |
 | `componentes/countdown/countdown.guia.md` | `2db3939072727761972dc077a37101afab79f1d5` |
-| `componentes/countdown/countdown.web.md` | `a0cb8cfdf430b52841ebfe210bf541e820fbf647` |
+| `componentes/countdown/countdown.web.md` | `4ed5208f3cb32d9cecd1eef52a687562303b7185` |
 | `tokens/componentes/countdown.tokens.json` | `e60337851d57a1e67b4e7393c90130de0e8a6ac5` |

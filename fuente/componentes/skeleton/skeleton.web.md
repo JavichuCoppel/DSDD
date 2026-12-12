@@ -6,57 +6,87 @@ technologies:
   chakra-ui:
     name: Chakra UI
     status: beta
-    version: 0.1.0
-    updated: 14/11/2026
-    base: Skeleton, SkeletonCircle y SkeletonText de Chakra UI v3, envueltos en DsSkeleton con los colores y el pulso del DS
+    version: 0.3.0
+    updated: 10/12/2026
+    base: DsSkeleton de @coppel/dsdd/componentes, chakra.span con una receta propia del DS
 ---
 
 # Skeleton · Web
 
 ## Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsSkeleton` (`@coppel/dsdd/componentes`) |
 |---|---|
-| `componentId` | `data-testid` |
-| `config.variant` | Prop `variant` de `DsSkeleton`, que pinta `SkeletonText`, `SkeletonCircle` o `Skeleton`. No es el `variant` de Chakra, que fija la animación y se queda en `pulse` |
-| `config.lines` | `noOfLines` de `SkeletonText` |
+| `componentId` | `data-testid` en la raíz |
+| `config.variant` | Prop `variant` (`circle` / `rectangle` / `text`): decide qué se renderiza. `circle` y `rectangle` son un único `<chakra.span>`; `text` es un `<div>` contenedor con N `<chakra.span>` internos |
+| `config.lines` | Prop `lines` (número, solo para `text`): cuántos tramos de texto se pinta. El último ocupa el 60 % del ancho |
+
+## Solo en esta plataforma
+
+- En `circle` y `rectangle`, el tamaño lo fija quien lo usa pasando `boxSize`, o `width` y `height` directamente.
+- El último tramo de `text` tiene siempre el 60 % del ancho del contenedor; es una constante de diseño, no un token.
+- El `variant` de Chakra no se usa: la receta `dsddSkeleton` controla la animación y los colores directamente.
 
 ## Estados
 
-- **Cargando:** el pulso es una animación CSS de opacidad, de 1 a `skeleton.pulse-opacity`, en `skeleton.pulse-duration` y con `skeleton.pulse-easing`.
-- **«Reducir movimiento»:** con `@media (prefers-reduced-motion: reduce)` la animación se quita y la forma queda con opacidad completa.
+- **Cargando:** animación de opacidad `dsddPulso`, de 1 a `skeleton.pulse-opacity`, con `skeleton.pulse-duration` y `skeleton.pulse-easing`.
+- **«Reducir movimiento»:** con `@media (prefers-reduced-motion: reduce)` la animación se elimina (`animationName: 'none'`). La forma queda visible a opacidad plena.
+
+## Área táctil y texto
+
+- No es interactivo: no tiene área táctil.
+- El Skeleton no contiene texto propio; imita la silueta del contenido que sustituye.
 
 ## Reglas de la plataforma
 
-- El color, las esquinas y el pulso salen de los tokens `skeleton.*`; nunca un color suelto en el componente.
-- En `circle` y `rectangle`, el tamaño es el de la pieza que sustituye: `boxSize`, o `width` y `height`, que pone quien lo usa. En `text`, el ancho del contenedor.
-- La región que carga es de quien lo usa: su contenedor lleva `aria-busy="true"` mientras dura, y se quita al pintar el contenido.
+- El color, las esquinas y el pulso salen de tokens `skeleton.*`; nunca un valor suelto en el componente.
+- La región que carga es responsabilidad de quien lo usa: su contenedor lleva `aria-busy="true"` mientras dura, y lo quita al pintar el contenido real.
 
 ## Accesibilidad
 
-- **Nivel WCAG:** AA · **Rol:** `presentation`.
+- **Nivel WCAG:** AA · **Rol:** ninguno (elemento decorativo oculto).
 
 **Lector de pantalla**
 
-- Cada `DsSkeleton` lleva `aria-hidden="true"`: no se lee ninguna forma.
-- El contenedor de la región lleva `aria-busy="true"` mientras carga. Si la espera es larga, un texto oculto a la vista dentro de la región («Cargando») se anuncia una vez, con `role="status"`. Qué hace cada lector con `aria-busy`, por confirmar.
+- Cada elemento `DsSkeleton` lleva `aria-hidden="true"`: el lector no lee ninguna forma.
+- El contenedor de la región lleva `aria-busy="true"` mientras carga. Si la espera es larga, un texto oculto a la vista dentro de la región («Cargando», con `role="status"`) se anuncia una vez, sin interrumpir.
 - No recibe el foco.
 
 **Atributos ARIA**
 
-- `aria-hidden="true"` en cada forma; `aria-busy` en el contenedor de la región.
+- `aria-hidden="true"` en cada elemento `DsSkeleton`.
 
 ## Código
 
 > **Ejemplos de referencia, sin compilar.**
 
-### Uso
+### Texto (varias líneas)
 
+```jsx
+import { DsSkeleton } from '@coppel/dsdd/componentes'
+
+<DsSkeleton variant="text" lines={3} />
+<DsSkeleton variant="text" lines={5} />
 ```
+
+### Formas
+
+```jsx
+{/* Rectángulo (imagen, tarjeta…) */}
+<DsSkeleton variant="rectangle" height="200px" width="100%" />
+
+{/* Círculo (avatar…) */}
+<DsSkeleton variant="circle" boxSize="48px" />
+```
+
+### Dentro de una región de carga
+
+```jsx
+{/* El contenedor lleva aria-busy mientras carga y lo quita al pintar el contenido */}
 <Box aria-busy={cargando}>
   {cargando ? (
     <Stack gap="3">
-      <DsSkeleton variant="rectangle" height="200px" />
+      <DsSkeleton variant="rectangle" height="200px" width="100%" />
       <DsSkeleton variant="text" lines={2} />
       <VisuallyHidden role="status">Cargando</VisuallyHidden>
     </Stack>
@@ -66,24 +96,10 @@ technologies:
 </Box>
 ```
 
-### Componente
-
-```
-import { Skeleton, SkeletonCircle, SkeletonText } from '@chakra-ui/react'
-
-// La receta del DS pone el color, las esquinas y el pulso de los tokens, y quita la animación con
-// @media (prefers-reduced-motion: reduce). Cómo se sobrescribe la animación pulse de Chakra v3, por confirmar.
-export function DsSkeleton({ variant = 'text', lines = 3, ...resto }) {
-  const comun = { 'aria-hidden': true, variant: 'pulse', className: 'ds-skeleton', ...resto }
-  if (variant === 'circle') return <SkeletonCircle {...comun} />
-  if (variant === 'rectangle') return <Skeleton {...comun} />
-  return <SkeletonText noOfLines={lines} {...comun} />
-}
-```
-
 ## Ciclo de vida
 
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 14/11/2026 | Beta | Primera versión, desde el inventario de los Figma de producción |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.3.0 | 10/12/2026 | Beta | Componente implementado (`DsSkeleton`): recipe `dsddSkeleton`, variante `text` con div contenedor y N spans internos; último tramo al 60 % (`ULTIMA_LINEA`), animación `dsddPulso` global |

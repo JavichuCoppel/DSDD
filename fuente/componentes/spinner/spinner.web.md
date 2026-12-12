@@ -6,76 +6,90 @@ technologies:
   chakra-ui:
     name: Chakra UI
     status: beta
-    version: 0.1.0
-    updated: 14/11/2026
-    base: DsSpinner propio del DS, con un Box de rol status, el icono loader de la librería y VisuallyHidden de Chakra UI v3; no usa el Spinner de Chakra, que dibuja un borde
+    version: 0.3.0
+    updated: 10/12/2026
+    base: DsSpinner de @coppel/dsdd/componentes, un chakra.div con rol status y una slotRecipe propia del DS
 ---
 
 # Spinner · Web
 
 ## Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsSpinner` (`@coppel/dsdd/componentes`) |
 |---|---|
-| `componentId` | `data-testid` en el `Box` |
-| `data.label` | Prop `label`: el texto debajo del icono |
-| `config.size` | Prop `size` (receta del DS) |
-| `config.appearance` | Prop `appearance`: `brand` y `brand-navy` pintan los cuatro puntos en lugar del icono |
-| `config.labelHidden` | Prop `labelHidden`: la etiqueta va en `VisuallyHidden` |
+| `componentId` | `data-testid` en el elemento raíz |
+| `data.label` | Prop `label`: el texto debajo del icono (o del bloque de puntos); sirve también de `aria-label` del `role="status"` |
+| `config.size` | Prop `size` (`sm` / `md` / `lg`): controla el tamaño del icono con `spinner.size.<tamaño>.box` y la tipografía de la etiqueta con `spinner.size.<tamaño>.font-size` |
+| `config.appearance` | Prop `appearance` (`default` / `brand` / `brand-navy`): `brand` y `brand-navy` sustituyen el icono SVG por cuatro puntos animados en ola |
+| `config.labelHidden` | Prop `labelHidden` (boolean): cuando es `true`, aplica CSS de visually-hidden a la etiqueta; con `prefers-reduced-motion` el CSS se revierte para hacer visible la etiqueta |
 
 ## Solo en esta plataforma
 
-- El `Spinner` de Chakra no se usa: pinta un círculo con un borde que gira, y el DS usa el icono `loader` de la librería, el mismo que el estado de carga del Button.
+- El Spinner de Chakra no se usa: dibuja un borde que gira, y el DS usa el icono `loader` de la librería (el mismo que el estado de carga del Button).
+- `appearance="brand"` fuerza `labelHidden=false` porque el contraste de los puntos amarillos es 1,51:1 (inferior a 3:1); la etiqueta visible es el único nombre accesible en ese modo.
 
 ## Reglas de la plataforma
 
-- El color, las medidas y el giro salen de los tokens `spinner.*`: nunca un valor suelto en el componente.
-- El giro es una animación CSS de una vuelta en `spinner.rotation-duration`, con `spinner.rotation-easing` y repetida sin fin.
-- Con `appearance="brand"` o `"brand-navy"`, cuatro puntos de `spinner.brand.dot` o `spinner.brand-navy.dot` avanzan en ola: una animación CSS del primer paso al segundo en `spinner.rotation-duration` que vuelve al primero de golpe y se repite. Con `prefers-reduced-motion`, se quedan en el primer paso.
-- Con `@media (prefers-reduced-motion: reduce)`, la animación se quita y `VisuallyHidden` deja de ocultar la etiqueta.
-- El `Box` de rol `status` se pinta con el Spinner y se quita con él.
+- Colores, medidas y animación salen de tokens `spinner.*`; nunca valores sueltos en el componente.
+- El giro del icono usa la animación global `dsddGiro` (`1turn` en `spinner.rotation-duration`, `spinner.rotation-easing`).
+- La ola de los puntos usa la animación global `dsddOla`: cada punto interpola entre dos posiciones y dos tamaños (`--x1`, `--d1` → `--x2`, `--d2`) calculados como fracción de `--ds-spin-box`.
+- Con `@media (prefers-reduced-motion: reduce)`, ambas animaciones se anulan (`animationName: 'none'`).
+- El elemento raíz tiene `role="status"` (`aria-live="polite"` implícito): al aparecer el lector anuncia `data.label` sin interrumpir.
 
 ## Accesibilidad
 
-- **Nivel WCAG:** AA · **Rol:** `status`
+- **Nivel WCAG:** AA · **Rol:** `status`.
 
 **Lector de pantalla**
 
-- Al aparecer se anuncia `data.label`, sin interrumpir lo que se esté leyendo (`role="status"` ya es `aria-live="polite"`).
-- El icono lleva `aria-hidden="true"`.
+- Al insertarse en el DOM, `role="status"` anuncia la etiqueta de forma no intrusiva.
+- El icono SVG lleva `aria-hidden="true"`; los puntos de `brand` y `brand-navy` también.
 - El Spinner no recibe el foco.
+- `labelHidden=true` oculta la etiqueta visualmente con CSS visually-hidden, pero la mantiene accesible. Con `prefers-reduced-motion`, el CSS se revierte y la etiqueta pasa a ser visible.
+- `appearance="brand"` siempre muestra la etiqueta visible porque los puntos amarillos no tienen contraste suficiente como único indicador.
+
+**Atributos ARIA**
+
+- `role="status"` · `aria-label` (con el texto de `data.label`).
 
 ## Código
 
 > **Ejemplos de referencia, sin compilar.**
 
-### Uso
+### Uso básico
 
+```jsx
+import { DsSpinner } from '@coppel/dsdd/componentes'
+
+{cargando && <DsSpinner label="Buscando resultados" />}
 ```
-{cargando ? <DsSpinner label="Buscando resultados" size="lg" data-testid="search-results-loading" /> : <Resultados />}
 
+### Tamaños
+
+```jsx
+<DsSpinner label="Pequeño" size="sm" />
+<DsSpinner label="Mediano" size="md" />
+<DsSpinner label="Grande" size="lg" />
+```
+
+### Apariencias
+
+```jsx
+{/* Por defecto: icono SVG giratorio */}
+<DsSpinner label="Cargando" appearance="default" />
+
+{/* brand: cuatro puntos amarillos en ola; label siempre visible */}
+<DsSpinner label="Cargando" appearance="brand" />
+
+{/* brand-navy: cuatro puntos azules en ola */}
+<DsSpinner label="Cargando" appearance="brand-navy" />
+```
+
+### Etiqueta oculta
+
+```jsx
+{/* Solo visible para lectores de pantalla; con prefers-reduced-motion la etiqueta se hace visible */}
 <DsSpinner label="Actualizando el total" size="sm" labelHidden />
-```
-
-### Componente
-
-```
-import { Box, VisuallyHidden, Text } from '@chakra-ui/react'
-// loader, de la biblioteca del DSDD. Cómo llega al código: PENDIENTE
-import { Loader } from './iconos'
-
-export function DsSpinner({ label, size = 'md', labelHidden = false, ...resto }) {
-  const Etiqueta = labelHidden ? VisuallyHidden : Text
-  return (
-    <Box role="status" className={`ds-spinner ds-spinner--${size}`} {...resto}>
-      <Loader className="ds-spinner__icono" aria-hidden />
-      <Etiqueta className="ds-spinner__etiqueta">{label}</Etiqueta>
-    </Box>
-  )
-}
-
-// .ds-spinner__icono { animation: ds-giro var(--spinner-rotation-duration) var(--spinner-rotation-easing) infinite }
-// @media (prefers-reduced-motion: reduce) { .ds-spinner__icono { animation: none } .ds-spinner__etiqueta { position: static; width: auto; height: auto; clip: auto; overflow: visible; white-space: normal } }
 ```
 
 ## Ciclo de vida
@@ -85,3 +99,4 @@ export function DsSpinner({ label, size = 'md', labelHidden = false, ...resto })
 | 0.1.0 | 14/11/2026 | Beta | Primera versión, desde el inventario de los Figma de producción |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.2.1 | 16/11/2026 | Beta | La talla `lg` en la escala de iconos: `size.icon.2xl` (48), en lugar de `size.control.lg` |
+| 0.3.0 | 10/12/2026 | Beta | Componente implementado (`DsSpinner`): slot recipe `dsddSpinner`, animación `dsddOla` para puntos de brand/brand-navy, `labelHidden` vía CSS visually-hidden con reversión en `prefers-reduced-motion`, `brand` fuerza `labelHidden=false` |

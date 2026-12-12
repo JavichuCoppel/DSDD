@@ -268,4 +268,28 @@ function normal(tipo, v) {
   informe('catalog.json: patterns', cat.patterns.length === nP ? nP : 0, nP)
 }
 
+// ------------------------------------------------------------------ 9. Tamaño de letra en móvil (CDS-T116 F5, 12/12/2026)
+// La referencia son las extensiones del núcleo (mobileFontSize); Terrazzo no las lee, así que JSON, CSS y Chakra se comprueban aquí.
+{
+  const movil = Object.entries(m.tokens).filter(([, t]) => t.tipo === 'typography' && t.extensiones?.['mx.coppel.dsdd']?.mobileFontSize)
+  const { dsddConfig: c } = await import(pathToFileURL(path.join(G, 'chakra', 'dsdd-chakra.mjs')).href + '?t=' + Date.now())
+  const css = leer('css/tokens.css'), i = css.indexOf('@media (max-width: '), bloqueMovil = i < 0 ? '' : css.slice(i, css.indexOf('\n}', i))
+  const md = REF['coppel-light']['breakpoint.md']
+  for (const tema of ['coppel-light', 'coppel-dark']) {
+    const j = JSON.parse(leer(`json/${tema}.json`)); let ok = 0; const mal = []
+    for (const [id, t] of movil) { const v = px(t.extensiones['mx.coppel.dsdd'].mobileFontSize); if (cerca(px(j[id]?.movil), v)) ok++; else mal.push(`${id}: ${JSON.stringify(j[id]?.movil)} (núcleo ${v})`) }
+    informe(`JSON ${tema}: tamaño en móvil de cada estilo de texto`, ok, movil.length, mal)
+  }
+  let ok = 0; const mal = []
+  const cabecera = md && bloqueMovil.startsWith(`@media (max-width: ${px(md.final) - 0.02}px)`)
+  for (const [id, t] of movil) {
+    const v = px(t.extensiones['mx.coppel.dsdd'].mobileFontSize), esc = px(REF['coppel-light'][id].final.fontSize)
+    const hoja = rutaChakra(id.split('.')).reduce((o, p) => (o ? o[p] : undefined), c.theme.textStyles)
+    const fs_ = hoja?.value?.fontSize, enCss = new RegExp(`--${id.replace(/\./g, '-')}-font-size: ([\\d.]+)rem;`).exec(bloqueMovil)
+    const bien = cabecera && fs_?.base === rem(v) && fs_?.md === rem(esc) && enCss && cerca(Number(enCss[1]) * BASE_REM, v)
+    if (bien) ok++; else mal.push(`${id}: Chakra ${JSON.stringify(fs_)} · CSS ${enCss ? enCss[1] + 'rem' : 'sin @media'} (móvil ${v}, escritorio ${esc})`)
+  }
+  informe('Chakra (base, y md desde el punto de quiebre) y CSS (@media): tamaño en móvil de cada estilo de texto', ok, movil.length, mal)
+}
+
 process.exit(fallos ? 1 : 0)

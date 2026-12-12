@@ -16,7 +16,26 @@ export const dsddSystem = createSystem(defaultBaseConfig, dsddConfig, defineConf
   theme: {
     recipes: registro('recipes'),
     slotRecipes: registro('slotRecipes'),
-    keyframes: { dsddGiro: { from: { transform: 'rotate(0deg)' }, to: { transform: 'rotate(360deg)' } } },
+    keyframes: {
+      // Existente: giro para el indicador de carga del Button y el Spinner default
+      dsddGiro: { from: { transform: 'rotate(0deg)' }, to: { transform: 'rotate(360deg)' } },
+      // Pulso de opacidad: Skeleton (alternate infinite) y Spinner indeterminado con «reducir movimiento»
+      dsddPulso: { from: { opacity: 1 }, to: { opacity: 'var(--ds-pulse-opacity, 0.5)' } },
+      // Deslizamiento horizontal: ProgressBar indeterminada (en modo estándar)
+      dsddDeslizar: { from: { transform: 'translateX(-100%)' }, to: { transform: 'translateX(250%)' } },
+      // Ola de puntos: Spinner con appearance brand y brand-navy; los puntos usan --x1/--d1/--x2/--d2 inline
+      dsddOla: {
+        '0%, 100%': {
+          left: 'var(--x1)', top: 'calc((var(--ds-spin-box) - var(--d1)) / 2)',
+          width: 'var(--d1)', height: 'var(--d1)',
+        },
+        '50%': {
+          left: 'var(--x2)', top: 'calc((var(--ds-spin-box) - var(--d2)) / 2)',
+          width: 'var(--d2)', height: 'var(--d2)',
+          animationTimingFunction: 'step-start',
+        },
+      },
+    },
   },
 }))
 

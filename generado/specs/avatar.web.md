@@ -229,9 +229,9 @@ Guía de voz: contenido/escritura.
 
 **Lector de pantalla**
 
-- `Avatar.Root` lleva `role="img"` y `aria-label` con el nombre y la disponibilidad: «Laura Pérez, disponible».
-- `Avatar.Image` lleva `alt=""` y las iniciales y el icono, `aria-hidden="true"`: el nombre ya lo da la raíz.
-- Con `accessibility.decorative`, `aria-hidden="true"` en la raíz y nada más.
+- `DsAvatar` lleva `role="img"` y `aria-label` con el nombre y la disponibilidad: «Laura Pérez, disponible».
+- La imagen, las iniciales y el icono llevan `aria-hidden="true"`: el nombre ya lo da el span raíz.
+- Con `accessibility.decorative`, `aria-hidden="true"` en el span raíz y nada más.
 - No recibe el foco: no tiene `tabindex`.
 
 ## Reglas: siempre y nunca
@@ -258,61 +258,54 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 14/11/2026 | Avatar de Chakra UI v3 (Avatar.Root, Avatar.Image y Avatar.Fallback), con una receta propia del DS y un Float para el indicador |
+| Chakra UI | beta | 0.3.0 | 10/12/2026 | DsAvatar de @coppel/dsdd/componentes, un chakra.span con Float e Icono; receta slotRecipes dsddAvatar |
 
 #### Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsAvatar` (`@coppel/dsdd/componentes`) |
 |---|---|
-| `componentId` | `data-testid` en `Avatar.Root` |
-| `data.src` | `src` de `Avatar.Image` |
-| `data.name` | `name` de `Avatar.Fallback`: Chakra saca las iniciales |
-| `config.size` | `size` de `Avatar.Root` (receta del DS) |
-| `state.status` | Prop `status` del `DsAvatar`: pinta el punto en un `Float` |
-| `accessibility.label` | `aria-label` en `Avatar.Root` |
-| `accessibility.decorative` | `aria-hidden="true"` en `Avatar.Root` |
+| `componentId` | `data-testid` en el span raíz |
+| `data.src` | Prop `src`: si no llega o falla la carga, cae a las iniciales o al icono `user-profile` |
+| `data.name` | Prop `name`: da las iniciales (hasta 2 letras) y el nombre accesible por defecto |
+| `config.size` | Prop `size` de la receta del DS (`sm`, `md`, `lg`) |
+| `state.status` | Prop `status`: pinta el punto de disponibilidad en un `Float` (`bottom-end`) |
+| `accessibility.label` | Prop `label`: nombre accesible alternativo en `aria-label`; si no se da, se usa `name` |
+| `accessibility.decorative` | Prop `decorative`: pone `aria-hidden="true"` en el span raíz |
 
 #### Reglas de la plataforma
 
 - Los colores y medidas salen de los tokens `avatar.*` por la receta del DS; nunca un color suelto en el componente.
-- La cadena foto → iniciales → icono es la de Chakra: `Avatar.Fallback` se ve hasta que `Avatar.Image` carga, y si no hay `name`, pinta el icono `user-profile`.
+- La cadena de fallback es: foto (`src`) → iniciales → icono `user-profile`. Si `src` carga, se ve la foto; si falla `onError`, o no llega `src`, se ven las iniciales; si tampoco hay `name`, se ve el icono `user-profile` del DSDD.
+- Las iniciales salen de `name`: dos palabras o más dan la primera letra de cada una («Laura Pérez» → «LP»); una sola palabra da las dos primeras letras («Laura» → «LA»). Siempre en mayúsculas; máximo 2 letras.
 - La foto va con `object-fit: cover`, para que no se deforme.
-- El punto de disponibilidad va en un `Float` abajo a la derecha, con un `box-shadow` del grosor `avatar.status.ring-width` y el color `avatar.status.ring` como aro.
+- El punto de disponibilidad va en un `Float` abajo a la derecha (`placement="bottom-end"`), con un `box-shadow` del grosor `avatar.status.ring-width` y el color `avatar.status.ring` como aro.
 - No se usa `colorPalette` por persona: todos los Avatar sin foto llevan `avatar.bg.default`.
 
 ## Ejemplos de uso
 
-> **Ejemplos de referencia, sin compilar.**
-
-#### Uso
+#### Proveedor
 
 ```
+// La app entera, dentro de DsProvider. El tema oscuro, con la clase `dark` en un antepasado.
+import { DsProvider } from '@coppel/dsdd/componentes'
+```
+
+#### Foto, iniciales e icono de fallback
+
+```
+import { DsAvatar } from '@coppel/dsdd/componentes'
+
+// Con foto y estado: si la foto carga, se ve la foto; si falla, cae a las iniciales
 <DsAvatar name="Laura Pérez" src={foto} status="available" data-testid="advisor-avatar" />
 
-<HStack><DsAvatar name="Jorge Martínez" size="md" decorative /><Text>Jorge Martínez</Text></HStack>
+// Sin foto: muestra las iniciales «LM»
+<DsAvatar name="Luis Martínez" size="lg" />
 
-<DsAvatar label="Tu cuenta" size="sm" />
-```
+// Sin nombre ni foto: muestra el icono user-profile
+<DsAvatar size="sm" label="Tu cuenta" />
 
-#### Componente
-
-```
-import { Avatar, Float } from '@chakra-ui/react'
-// user-profile, de la biblioteca del DSDD. Cómo llega al código: PENDIENTE
-import { UserProfile } from './iconos'
-
-const ESTADO = { available: 'disponible', unavailable: 'no disponible', inactive: 'sin actividad' }
-
-export function DsAvatar({ name, src, size = 'md', status = 'none', label, decorative = false, ...resto }) {
-  const nombre = [label || name, ESTADO[status]].filter(Boolean).join(', ')
-  return (
-    <Avatar.Root size={size} role="img" aria-label={decorative ? undefined : nombre} aria-hidden={decorative || undefined} {...resto}>
-      <Avatar.Fallback name={name} aria-hidden>{name ? undefined : <UserProfile />}</Avatar.Fallback>
-      {src && <Avatar.Image src={src} alt="" />}
-      {status !== 'none' && <Float placement="bottom-end"><span className={`ds-avatar__estado ds-avatar__estado--${status}`} /></Float>}
-    </Avatar.Root>
-  )
-}
+// Decorativo: el nombre ya aparece escrito al lado
+<DsAvatar name="Jorge Martínez" decorative />
 ```
 
 ## Traducción a Figma
@@ -361,6 +354,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 |---|---|---|---|
 | 0.1.0 | 14/11/2026 | Beta | Primera versión, desde el inventario de los Figma de producción |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.3.0 | 10/12/2026 | Beta | Componente React DsAvatar (CDS-T116 F5): receta slotRecipes, Float para indicador de estado, iniciales, icono de fallback, forwardRef, historias Storybook y cobertura Chrome |
 
 ## Contrato completo · JSON
 
@@ -530,5 +524,5 @@ Contenido íntegro de `componentes/avatar/avatar.contrato.json`, con SHA-1 `2ad5
 |---|---|
 | `componentes/avatar/avatar.contrato.json` | `2ad5f15afe29c0de3ec93a458da200255c1b2ee5` |
 | `componentes/avatar/avatar.guia.md` | `08dcbaeeeb0092a15c4e88157a3adffe9e43d8d8` |
-| `componentes/avatar/avatar.web.md` | `dd9201f7cfb16316207a8fa9e0f9837fe14f4100` |
+| `componentes/avatar/avatar.web.md` | `4d190e20303d13223444c56bd67300587ced89e5` |
 | `tokens/componentes/avatar.tokens.json` | `af6368d5ddd8a6fb7a8cf8f142eea0868fef6062` |

@@ -16,7 +16,10 @@ export default function plano({ temas, carpeta = 'json' }) {
         }
         salida[tema] = Object.fromEntries(Object.keys(toks).sort().map((id) => {
           const t = toks[id]
-          return [id, { tipo: t.$type, valor: valor(id), alias: t.aliasOf ?? null, descripcion: t.$description ?? '' }]
+          // El tamaño de letra en móvil (por debajo del punto de quiebre md) viaja en las extensiones del DSDD: el JSON lo lleva
+          // como `movil`, y de ahí lo toman el tema de Chakra y el CSS (CDS-T116 F5, 12/12/2026)
+          const movil = t.$type === 'typography' ? t.$extensions?.['mx.coppel.dsdd']?.mobileFontSize : undefined
+          return [id, { tipo: t.$type, valor: valor(id), alias: t.aliasOf ?? null, descripcion: t.$description ?? '', ...(movil ? { movil } : {}) }]
         }))
       }
     },

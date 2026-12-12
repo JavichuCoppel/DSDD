@@ -23,6 +23,13 @@ const AQUI = path.dirname(fileURLToPath(import.meta.url)), RAIZ = path.join(AQUI
 const dir = path.resolve(process.argv[2] || path.join(AQUI, '..', 'storybook-static'))
 const datos = JSON.parse(fs.readFileSync(path.join(AQUI, '..', 'generado', 'tokens.json'), 'utf8'))
 const token = (n, tema) => { const t = tema && datos.temas[tema] ? datos.temas[tema].tokens[n] : undefined; return t !== undefined ? t : datos.tokens[n] }
+// Los estilos de texto del paquete (JSON resuelto, con su tamaño en móvil): el tamaño que pinta cada componente se compara con ellos
+const PLANO = JSON.parse(fs.readFileSync(path.join(RAIZ, 'generado', 'tokens', 'json', 'coppel-light.json'), 'utf8'))
+const letra = (id) => {
+  const t = PLANO[id]
+  if (!t || t.tipo !== 'typography' || t.valor.fontSize.unit !== 'px') throw new Error(`letra(${id}): no es un estilo de texto en px`)
+  return { escritorio: t.valor.fontSize.value + 'px', movil: (t.movil || t.valor.fontSize).value + 'px' }
+}
 const contrato = (id) => JSON.parse(fs.readFileSync(path.join(RAIZ, 'fuente', 'componentes', id, `${id}.contrato.json`), 'utf8'))
 const de = (c, s, n) => c[s].find((x) => x.name === n)
 const { CONMUTABLES } = await import(path.join(RAIZ, 'generado', 'componentes', 'recetas.mjs'))
@@ -39,7 +46,7 @@ const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applic
 const srv = http.createServer((q, r) => { const f = path.join(dir, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(dir) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end() } r.writeHead(200, { 'content-type': TIPOS[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r) })
 await new Promise((ok) => srv.listen(0, '127.0.0.1', ok))
 const base = 'http://127.0.0.1:' + srv.address().port
-const cdp = await lanzarChrome(), pg = await abrirPagina(cdp, base + '/iframe.html', 900, 700)
+const cdp = await lanzarChrome(), pg = await abrirPagina(cdp, base + '/iframe.html', 900, 700) // 900 = ANCHO
 
 // Abre la historia Principal con esos args y ese tema, y devuelve lo que `leer` saque del primer control vivo
 const arg = (v) => (v === true ? '!true' : v === false ? '!false' : String(v))
@@ -65,7 +72,25 @@ const ESCRIBIR = (texto) => `function(v){ var i = v.querySelector('input'); i.fo
 const ESTILO = `function(el){ var s = getComputedStyle(el); return { bg: s.backgroundColor, color: s.color, borde: s.borderTopColor, alto: s.height, minAlto: s.minHeight, ancho: s.width, relleno: s.paddingLeft, letra: s.fontSize } }`
 
 const fallos = [], cuenta = { ok: 0, total: 0 }
-const comprobar = (que, ok, detalle = '') => { cuenta.total++; if (ok) cuenta.ok++; else fallos.push(`${que}${detalle ? ' · ' + detalle : ''}`) }
+// Una comprobación compara: su resultado es true o false. Un valor que solo es «verdadero» (un color, un texto) es una lectura que
+// existe, no una comparación, y aprobaría cualquier valor: se cuenta como fallo (12/12/2026, el color del enlace del Text)
+const comprobar = (que, ok, detalle = '') => {
+  cuenta.total++
+  if (ok === true) cuenta.ok++
+  else fallos.push(`${que}${ok && typeof ok !== 'boolean' ? ' · NO COMPARA: devuelve ' + JSON.stringify(ok).slice(0, 60) + ' en vez de true o false' : detalle ? ' · ' + detalle : ''}`)
+}
+// Lo genérico (tanda T1): por cada valor de un enum, en cada tema, pinta la historia con ese valor, lee y compara con lo que dicen los
+// tokens. `esperado(valor, tema)` devuelve { clave: valor }; un color (#…, rgb…, transparent) se compara canal a canal, lo demás tal cual
+const esColor = (x) => typeof x === 'string' && /^(#|rgb|transparent)/.test(x)
+async function porValor(nombre, historia, campo, { temas = [''], args = {}, leer, esperado }) {
+  for (const tema of temas) for (const v of campo.values) {
+    const r = await medir(historia, { ...args, [campo.name]: v }, tema, leer), e = esperado(v, tema)
+    for (const [k, x] of Object.entries(e)) {
+      const ok = !!r && (esColor(x) ? igualColor(r[k], x) : String(r[k]) === String(x))
+      comprobar(`${nombre} ${campo.name}=${v}${tema ? ' [' + tema + ']' : ''}: ${k}`, ok, r ? `${r[k]} ≠ ${x}` : 'no se pintó')
+    }
+  }
+}
 // Lo que la parte 2 pinta y comprueba, campo a campo. Al final, cada config, estado y evento del contrato tiene que estar aquí: un campo
 // nuevo en el contrato sin su comprobación en Chrome hace fallar la cobertura (el plan pide «config, valores, estados y eventos»)
 const enChrome = new Set(), cubre = (id, ...campos) => campos.forEach((x) => enChrome.add(id + ':' + x))
@@ -105,7 +130,12 @@ for (const id of VIVOS) {
 }
 
 // --- 2. En Chrome: las comprobaciones de cada componente vivo, de su fichero
-const utiles = { contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, EVENTOS, PISTA, ESCRIBIR, ESTILO, CONMUTABLES }
+// Ancho de la ventana: la cobertura corre a 900 px (escritorio); para medir el móvil, `ventana(MOVIL)` y después `ventana()`
+const ANCHO = 900, MOVIL = 390
+const ventana = (w = ANCHO) => pg.cambiarAncho(w)
+// «Reducir movimiento»: `movimiento('reduce')` y después `movimiento()`; el tema del sistema se queda en claro
+const movimiento = (valor = 'no-preference') => pg.esquema('light', valor)
+const utiles = { contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, EVENTOS, PISTA, ESCRIBIR, ESTILO, CONMUTABLES, porValor, letra, ventana, MOVIL, movimiento }
 for (const id of VIVOS) {
   const f = path.join(AQUI, 'cobertura', `${id}.mjs`)
   if (!fs.existsSync(f)) { comprobar(`${id}: tiene sus comprobaciones en Chrome (scripts/cobertura/${id}.mjs)`, false); continue }

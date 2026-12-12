@@ -32,6 +32,18 @@ const oscuro = JSON.parse(fs.readFileSync(path.join(SALIDA, 'json', 'coppel-dark
 const ids = Object.keys(claro)
 if (ids.length === 0 || ids.join() !== Object.keys(oscuro).join()) fallar('Los dos temas no tienen los mismos tokens')
 
+// El tamaño de letra en móvil: Terrazzo no lee las extensiones, así que el CSS lo recibe aquí, en un @media por debajo del
+// punto de quiebre md. El resto de la variable (`--typography-*`) se recalcula sola, porque se arma con var() en el mismo :root.
+const MOVIL = ids.filter((id) => claro[id].movil)
+const MD = claro['breakpoint.md']?.valor
+if (MOVIL.length && !(MD && MD.unit === 'px')) fallar('Hay tamaños de letra para móvil y no hay punto de quiebre breakpoint.md en px')
+if (MOVIL.length) {
+  fs.appendFileSync(path.join(SALIDA, 'css', 'tokens.css'), [
+    '', `/* Tamaño de letra en móvil (mobileFontSize de las extensiones del DSDD), por debajo del punto de quiebre md (${MD.value}px) */`,
+    `@media (max-width: ${MD.value - 0.02}px) {`, '  :root, [data-tema], .dark {',
+    ...MOVIL.map((id) => `    --${id.replace(/\./g, '-')}-font-size: ${rem(claro[id].movil.value)};`), '  }', '}', ''].join('\n'))
+}
+
 // Ningún nombre de plataforma puede repetirse: dos ids distintos que acaban en el mismo identificador se pisarían.
 for (const [plat, fn] of [['Kotlin', (i) => nombreKotlin(i, claro[i].tipo)], ['XML', nombreXml], ['Swift', nombreSwift]]) {
   const vistos = new Map()
@@ -239,7 +251,11 @@ SD.registerFormat({
       const v = chakraValor(id, tipo, t.$value), vo = chakraValor(id, tipo, options.oscuro[id].valor)
       if (!cat) { fuera.push(id); continue }
       if (cat === 'breakpoints') { breakpoints[t.path.slice(1).join('.')] = v; continue }
-      if (cat === 'textStyles') { poner(textStyles, rutaChakra(t.path), { value: v }); continue }
+      if (cat === 'textStyles') {
+        // Con tamaño para móvil, el de base es ese y el de escritorio entra desde md (mobile-first, como los breakpoints de Chakra)
+        if (claro[id].movil) v.fontSize = { base: rem(claro[id].movil.value), md: v.fontSize }
+        poner(textStyles, rutaChakra(t.path), { value: v }); continue
+      }
       const hoja = { value: igual(v, vo) ? v : { base: v, _dark: vo } }
       if (t.$description) hoja.description = t.$description
       poner(igual(v, vo) ? tokens : semanticTokens, [cat, ...rutaChakra(t.path)], hoja)

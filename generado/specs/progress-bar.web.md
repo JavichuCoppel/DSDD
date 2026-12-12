@@ -172,9 +172,10 @@ No se pulsa ni se enfoca: `interactions` va vacío. Lo que cambia es la situaci�
 
 ### En Web
 
-- **Determinada:** el relleno anima su ancho con `progress-bar.transition-duration` y `progress-bar.transition-easing`.
-- **Indeterminada:** el tramo se desplaza con una animación CSS de `progress-bar.loop-duration`, en bucle.
-- **«Reducir movimiento»:** con `@media (prefers-reduced-motion: reduce)`, la transición del relleno se quita y el tramo de la indeterminada queda quieto en el centro, con una animación de opacidad hasta `progress-bar.pulse-opacity`.
+- **Determinada:** el ancho del relleno refleja `var(--ds-pb-pct)`, calculado en JSX como `Math.round((value / max) * 100)%`.
+- **Indeterminada:** el tramo de relleno (40 % de la barra) se desplaza con la animación `dsddDeslizar` durante `progress-bar.loop-duration`.
+- **«Reducir movimiento» (determinada):** el relleno salta a su largo nuevo, sin transición.
+- **«Reducir movimiento» (indeterminada):** el tramo queda quieto en el centro y pulsa con `dsddPulso` (opacidad), en vez de desplazarse.
 
 ## Tokens autorizados
 
@@ -239,16 +240,15 @@ Está comprobado el contraste de la tabla, calculado desde los semánticos con l
 
 **Lector de pantalla**
 
-- `Progress.Root` lleva `role="progressbar"`, `aria-valuemin="0"`, `aria-valuemax` con `config.max` y `aria-valuenow` con `data.value`. Qué elemento lleva el rol en Chakra v3, por confirmar.
-- Con `data.valueText`, `aria-valuetext` lo lleva, y el lector anuncia «Paso 2 de 4» en vez del porcentaje.
-- En la indeterminada no lleva `aria-valuenow` ni `aria-valuetext`.
-- El nombre sale de `Progress.Label` (`aria-labelledby`) o de `aria-label` con `accessibility.label`.
-- No es una región viva: un cambio de valor no se anuncia solo. El resultado, al terminar, lo dice otro componente.
-- El relleno y la marca de fin llegan a 3:1 sobre las superficies en Coppel Light y en Coppel Dark; la tabla está en la guía.
+- El elemento raíz lleva `role="progressbar"`, `aria-valuemin="0"`, `aria-valuemax` con `config.max` y `aria-valuenow` con el valor calculado. En el estado indeterminado no lleva ninguno de los tres.
+- Con `data.valueText`, `aria-valuetext` sustituye el anuncio numérico: el lector dice «Paso 2 de 4» en vez de «50%».
+- El nombre sale de `aria-labelledby` (cuando hay `label` visible) o de `aria-label` (con `accessibility.label`). Sin ninguno de los dos la barra carece de nombre accesible.
+- No es una región viva: un cambio de valor no se anuncia automáticamente. El resultado al terminar lo dice otro componente.
+- El relleno y la marca de fin tienen 3:1 sobre las superficies en Coppel Light y Coppel Dark; la tabla de contraste está en la guía.
 
 **Atributos ARIA**
 
-- `role="progressbar"`, `aria-valuemin`, `aria-valuemax`, `aria-valuenow`, `aria-valuetext` y `aria-labelledby` o `aria-label`.
+- `role="progressbar"` · `aria-valuemin` · `aria-valuemax` · `aria-valuenow` · `aria-valuetext` · `aria-labelledby` o `aria-label`.
 
 ## Reglas: siempre y nunca
 
@@ -277,81 +277,69 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 14/11/2026 | Progress de Chakra UI v3, envuelto en DsProgressBar con la pista, el hueco y la marca de fin del DS |
+| Chakra UI | beta | 0.3.0 | 10/12/2026 | DsProgressBar de @coppel/dsdd/componentes, un chakra.div con rol progressbar y una slotRecipe propia del DS |
 
 #### Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsProgressBar` (`@coppel/dsdd/componentes`) |
 |---|---|
-| `componentId` | `data-testid` |
-| `data.label` | `Progress.Label`, que da también el nombre accesible |
-| `data.valueText` | Prop `valueText` de `DsProgressBar`: el texto de `Progress.ValueText` y el `aria-valuetext` |
-| `data.value` | `value` de `Progress.Root` |
-| `config.size` | Prop `size` de `DsProgressBar`, que fija el grosor con `progress-bar.size.<tamaño>.height` |
-| `config.showValue` | Prop `showValue` de `DsProgressBar`, que pinta `Progress.ValueText` |
-| `config.max` | `max` de `Progress.Root` |
-| `state.indeterminate` | Prop `indeterminate` de `DsProgressBar`, que pasa `value={null}` a `Progress.Root` |
-| `accessibility.label` | `aria-label` de `Progress.Root` |
+| `componentId` | `data-testid` en la raíz |
+| `data.label` | Prop `label`: pinta el texto de etiqueta visible y activa `aria-labelledby` al `<span>` con ese texto |
+| `data.valueText` | Prop `valueText`: sustituye el porcentaje calculado en el texto del valor y en `aria-valuetext` |
+| `data.value` | Prop `value` (número, 0 a `max`); se satura en `[0, max]` |
+| `config.size` | Prop `size` (`sm` / `md` / `lg`); controla el grosor de la barra con `progress-bar.size.<tamaño>.height` |
+| `config.showValue` | Prop `showValue` (boolean): pinta o suprime el texto del valor en la cabecera |
+| `config.max` | Prop `max` (número, por defecto 100): va a `aria-valuemax` |
+| `state.indeterminate` | Prop `indeterminate` (boolean): anula `aria-valuenow` / `aria-valuemin` / `aria-valuemax` y activa la animación de desplazamiento |
+| `accessibility.label` | Prop `aria-label`: se aplica al elemento raíz cuando no hay `label` visible |
 
 #### Solo en esta plataforma
 
-- El inicio de la barra es el inicio de la línea (`inset-inline-start`): en un idioma que se lee de derecha a izquierda, el relleno crece desde la derecha sin cambiar nada.
+- El relleno avanza desde el inicio de la línea (`inset-inline-start`): en un idioma que se lee de derecha a izquierda el avance es automático sin cambiar nada.
+- La pista, el hueco y la marca de fin no existen en Chakra UI; los pinta la slot recipe `dsddProgressBar`.
 
 #### Área táctil y texto
 
-- No se pulsa: no tiene área táctil.
-- La etiqueta y el valor crecen con el tamaño de letra del navegador; si no caben en una línea, la etiqueta pasa a dos y el valor se queda a la derecha.
+- No es interactivo: no tiene área táctil.
+- La etiqueta y el valor heredan el tamaño de letra del contexto; si no caben en una línea la etiqueta pasa a dos y el valor se queda a la derecha.
 
 #### Reglas de la plataforma
 
-- Los colores y las medidas salen de los tokens `progress-bar.*`; nunca un color suelto en el componente.
-- Ocupa el ancho de su contenedor, `width: 100%`. La medida del máster de Figma no se traslada.
-- La pista, el hueco y la marca de fin no existen en `Progress` de Chakra: los pinta la receta de `DsProgressBar`. Cómo se monta exactamente sobre `Progress.Track`, por confirmar.
+- Colores y medidas vienen de tokens `progress-bar.*`; nunca valores sueltos en el componente.
+- Ocupa el ancho de su contenedor (`width: 100%`). La medida del máster de Figma no se traslada.
 
 ## Ejemplos de uso
 
 > **Ejemplos de referencia, sin compilar.**
 
-#### Uso
+#### Determinada
 
-```
+```jsx
+import { DsProgressBar } from '@coppel/dsdd/componentes'
+
 <DsProgressBar label="Subiendo tu identificación" value={60} />
-
 <DsProgressBar label="Elige cómo quieres pagar" value={2} max={4} valueText="Paso 2 de 4" />
+```
 
+#### Indeterminada
+
+```jsx
 <DsProgressBar label="Validando tu solicitud" indeterminate />
 ```
 
-#### Componente
+#### Tamaños
 
+```jsx
+<DsProgressBar size="sm" label="Pequeña" value={40} />
+<DsProgressBar size="md" label="Mediana" value={40} />
+<DsProgressBar size="lg" label="Grande" value={40} />
 ```
-import { Progress, HStack } from '@chakra-ui/react'
 
-// La receta del DS (por confirmar) pinta la pista desde el final del relleno más --progress-bar-track-gap hasta el final,
-// y la marca de fin en el extremo, con --progress-bar-stop-bg-default. Con prefers-reduced-motion quita la transición
-// y cambia el desplazamiento de la indeterminada por un pulso de opacidad hasta --progress-bar-pulse-opacity.
-export function DsProgressBar({ label, valueText, value = 0, size = 'md', showValue = true, max = 100,
-  indeterminate = false, 'aria-label': ariaLabel, ...resto }) {
-  const porcentaje = Math.round((Math.min(Math.max(value, 0), max) / max) * 100)
-  return (
-    <Progress.Root
-      value={indeterminate ? null : value}
-      max={max}
-      aria-label={label ? undefined : ariaLabel}
-      aria-valuetext={indeterminate ? undefined : valueText}
-      className={`ds-progress-bar ds-progress-bar--${size}`}
-      {...resto}
-    >
-      <HStack justify="space-between" mb="var(--progress-bar-label-gap)">
-        {label && <Progress.Label>{label}</Progress.Label>}
-        {showValue && !indeterminate && <Progress.ValueText>{valueText || `${porcentaje}%`}</Progress.ValueText>}
-      </HStack>
-      <Progress.Track>
-        <Progress.Range />
-      </Progress.Track>
-    </Progress.Root>
-  )
-}
+#### Sin etiqueta visible
+
+```jsx
+{/* Sin label: usa aria-label como nombre accesible */}
+<DsProgressBar aria-label="Progreso de carga" value={40} />
 ```
 
 ## Traducción a Figma
@@ -413,6 +401,7 @@ Ninguna.
 |---|---|---|---|
 | 0.1.0 | 14/11/2026 | Beta | Primera versión, desde el inventario de los Figma de producción |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.3.0 | 10/12/2026 | Beta | Componente implementado (`DsProgressBar`): slot recipe `dsddProgressBar`, JSX con `useId` para aria-labelledby, inline style `--ds-pb-pct`, track y stop solo cuando `pct < 100`; historia `Variantes` con uso sin etiqueta visible |
 
 ## Contrato completo · JSON
 
@@ -619,5 +608,5 @@ Contenido íntegro de `componentes/progress-bar/progress-bar.contrato.json`, con
 |---|---|
 | `componentes/progress-bar/progress-bar.contrato.json` | `be5d7f9c5ac63ec0fec2390656d7ad4087d5c396` |
 | `componentes/progress-bar/progress-bar.guia.md` | `76d606682af98aed8166a482e0c8a64cac468464` |
-| `componentes/progress-bar/progress-bar.web.md` | `396f465a2a21cfb6857579d2e4988b88f03b653a` |
+| `componentes/progress-bar/progress-bar.web.md` | `938f02a13b51c100fc544068617edc725f768d4b` |
 | `tokens/componentes/progress-bar.tokens.json` | `3e0d854dfec8936ad55bc2d1bdf4293549096904` |

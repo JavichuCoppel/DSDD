@@ -9,6 +9,10 @@ Cada versión de la fuente de verdad, con lo que cambió. Se genera de las versi
 cada número, en [Estados y versiones](#/empezar/estados-y-versiones); los cambios de un componente, en su ficha, pestaña Historial.
 Lo anterior al 03/11/2026, en el [historial del site anterior](#/empezar/historial-site-anterior).
 
+## 12 de diciembre de 2026
+
+- **v10.6.0** · Los 12 componentes React de la tanda T1 (CDS-T116 F5).
+
 ## 9 de diciembre de 2026
 
 - **v10.5.1** · Componentes React por piezas descubiertas (CDS-T116 F5, tanda T0).
