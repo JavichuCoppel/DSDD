@@ -1,0 +1,201 @@
+{
+  "$schema": "../../schemas/pattern.schema.json",
+  "schemaVersion": "1.2.0",
+  "kind": "composition",
+  "id": "image-gallery",
+  "name": "ImageGallery",
+  "version": "0.1.0",
+  "status": "beta",
+  "description": "Las imágenes de un producto en su ficha: un Carousel single con las fotos y, si el producto las trae, la vista 360 y el vídeo, cada uno en una diapositiva cuadrada con su póster. Desde cada diapositiva se abre el visor, una pantalla propia con la imagen grande, el zoom y el giro de la vista 360.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "parts": [
+    {
+      "name": "gallery",
+      "component": "carousel",
+      "config": {
+        "variant": "single",
+        "autoplay": false,
+        "showArrows": true
+      },
+      "required": true,
+      "order": 1,
+      "description": "El Carousel single de la ficha, sin título, con las flechas y el indicador de página debajo, y sin avance automático. Su nombre accesible es accessibility.label: «Imágenes de Sofá de tres plazas gris». Como mucho 6 diapositivas en total, con la vista 360 y el vídeo dentro de esas 6."
+    },
+    {
+      "name": "photo",
+      "component": "image",
+      "in": "gallery.slides",
+      "config": {
+        "aspectRatio": "1-1",
+        "fit": "contain",
+        "decorative": false
+      },
+      "required": true,
+      "order": 2,
+      "description": "Una diapositiva por foto, cuadrada y entera (contain), con su texto alternativo, que pone quien usa el pattern: qué enseña esa foto, «Vista lateral del sofá con el respaldo reclinado». La primera es la foto principal del producto."
+    },
+    {
+      "name": "enlarge",
+      "component": "icon-button",
+      "in": "gallery.slides",
+      "config": {
+        "variant": "elevated",
+        "size": "md"
+      },
+      "required": true,
+      "order": 3,
+      "description": "«Ampliar imagen», con el icono loupe-zoom-in, arriba a la derecha de cada foto: abre el visor en esa foto. Pulsar la foto hace lo mismo, como atajo del puntero; el botón es lo que recibe el foco y lo que anuncia el lector."
+    },
+    {
+      "name": "spin",
+      "component": "image",
+      "in": "gallery.slides",
+      "config": {
+        "aspectRatio": "1-1",
+        "fit": "contain",
+        "decorative": false
+      },
+      "required": false,
+      "order": 4,
+      "description": "La diapositiva de la vista 360, si el producto la trae: su primer fotograma como póster, cuadrado y entero, con el texto alternativo «Vista 360 de Sofá de tres plazas gris». En la ficha no gira: deslizar cambia de diapositiva."
+    },
+    {
+      "name": "spin-open",
+      "component": "icon-button",
+      "in": "gallery.slides",
+      "config": {
+        "variant": "elevated",
+        "size": "md"
+      },
+      "required": false,
+      "order": 5,
+      "description": "«Ver en 360 grados», con el icono rotate, en el mismo sitio que «Ampliar imagen»: abre el visor en la vista 360."
+    },
+    {
+      "name": "video",
+      "component": "image",
+      "in": "gallery.slides",
+      "config": {
+        "aspectRatio": "1-1",
+        "fit": "contain",
+        "decorative": false
+      },
+      "required": false,
+      "order": 6,
+      "description": "La diapositiva del vídeo, si el producto lo trae: un fotograma como póster, cuadrado y entero, con el texto alternativo que dice de qué trata, «Vídeo: cómo se reclina el sofá». No arranca solo."
+    },
+    {
+      "name": "play",
+      "component": "icon-button",
+      "in": "gallery.slides",
+      "config": {
+        "variant": "elevated",
+        "size": "lg"
+      },
+      "required": false,
+      "order": 7,
+      "description": "«Reproducir vídeo», con el icono play, en el centro del póster: abre el vídeo en el reproductor de la plataforma, con sus controles, su pausa, su sonido y sus subtítulos."
+    },
+    {
+      "name": "viewer-close",
+      "component": "icon-button",
+      "config": {
+        "variant": "tertiary-neutral",
+        "size": "md"
+      },
+      "required": true,
+      "order": 8,
+      "description": "El visor es una pantalla propia, a pantalla completa. «Cerrar», arriba a la derecha, vuelve a la ficha con la galería en la diapositiva que se veía y el foco en el botón que abrió el visor. Escape y el gesto o el botón de volver hacen lo mismo."
+    },
+    {
+      "name": "viewer-gallery",
+      "component": "carousel",
+      "config": {
+        "variant": "single",
+        "autoplay": false,
+        "showArrows": true
+      },
+      "required": true,
+      "order": 9,
+      "description": "Las mismas diapositivas, en el mismo orden y en la que se abrió, a todo el ancho del visor. Las flechas y el indicador son los del Carousel; deslizar cambia de diapositiva salvo con la imagen ampliada o en la vista 360, donde arrastrar mueve la imagen."
+    },
+    {
+      "name": "viewer-photo",
+      "component": "image",
+      "in": "viewer-gallery.slides",
+      "config": {
+        "aspectRatio": "1-1",
+        "fit": "contain",
+        "decorative": false
+      },
+      "required": true,
+      "order": 10,
+      "description": "Cada foto, grande y entera, con el mismo texto alternativo que en la ficha. Se amplía con pellizco o doble toque en las apps y con doble clic en web, y con los botones de zoom en todas."
+    },
+    {
+      "name": "zoom-out",
+      "component": "icon-button",
+      "config": {
+        "variant": "tertiary-neutral",
+        "size": "md"
+      },
+      "required": true,
+      "order": 11,
+      "description": "«Alejar», con el icono loupe-zoom-out, debajo del Carousel y a la izquierda de «Acercar». Sin ampliar, se deshabilita."
+    },
+    {
+      "name": "zoom-in",
+      "component": "icon-button",
+      "config": {
+        "variant": "tertiary-neutral",
+        "size": "md"
+      },
+      "required": true,
+      "order": 12,
+      "description": "«Acercar», con el icono loupe-zoom-in: amplía la foto un paso hacia su centro, hasta el máximo, donde se deshabilita. Es la alternativa de un solo toque al pellizco (WCAG 2.5.7)."
+    },
+    {
+      "name": "rotate-left",
+      "component": "button",
+      "config": {
+        "variant": "secondary",
+        "size": "sm"
+      },
+      "required": false,
+      "order": 13,
+      "description": "Solo en la vista 360 del visor, en lugar de los botones de zoom: «Girar a la izquierda» gira el producto un paso. Es la alternativa de un solo toque a arrastrar (WCAG 2.5.7)."
+    },
+    {
+      "name": "rotate-right",
+      "component": "button",
+      "config": {
+        "variant": "secondary",
+        "size": "sm"
+      },
+      "required": false,
+      "order": 14,
+      "description": "«Girar a la derecha», al lado de «Girar a la izquierda». El giro nunca arranca solo."
+    }
+  ],
+  "rules": {
+    "always": [
+      "Un Carousel single con el indicador de página debajo, las flechas y sin avance automático, con un nombre accesible que diga de qué producto son las imágenes.",
+      "Cada diapositiva, una Image cuadrada y entera (1-1 y contain), con el texto alternativo de lo que enseña; la primera, la foto principal.",
+      "La vista 360 y el vídeo, después de las fotos y dentro de las 6 diapositivas del Carousel single, cada uno con su póster y su botón.",
+      "El visor, una pantalla propia a pantalla completa: se cierra con «Cerrar», Escape o volver, y el foco vuelve al botón que lo abrió.",
+      "Una alternativa con botones para cada gesto: «Acercar» y «Alejar» para el zoom, «Girar a la izquierda» y «Girar a la derecha» para la vista 360, y las flechas para cambiar de diapositiva."
+    ],
+    "never": [
+      "El vídeo con avance o sonido automático, ni la vista 360 girando sola.",
+      "El indicador de página ni un contador «1/10» encima de la foto: la posición la dicen el indicador debajo y cada diapositiva al lector.",
+      "Más de 6 diapositivas: lo que no cabe es un listado de fotos, no una galería.",
+      "El visor dentro de un Modal: necesita la pantalla entera, y el Modal no la ocupa.",
+      "Girar la vista 360 o ampliar la foto en la ficha: deslizar ahí cambia de diapositiva, y el zoom y el giro viven en el visor."
+    ]
+  }
+}

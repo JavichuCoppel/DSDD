@@ -23,8 +23,8 @@ Los carruseles de Coppel, en la portada, la landing de una marca, la ficha de pr
 
 - **Banners de campaña** (Buen Fin, Hot Sale, ofertas de temporada) en la portada: `single`, a todo el ancho, con el indicador de página.
   En la portada avanzan solos, cada 6 s, con la pausa a la vista (`config.autoplay`).
-- **Las imágenes de un producto** en su ficha (PDP): `single`, con el indicador de página y sin avance automático. El zoom y la vista 360
-  son composición de negocio, por encima del Carousel.
+- **Las imágenes de un producto** en su ficha (PDP): `single`, con el indicador de página y sin avance automático. Las fotos, la vista
+  360 y el vídeo, con su visor, el zoom y el giro, son el pattern ImageGallery, por encima del Carousel.
 - **Selección de productos** con una lógica que la agrupa: «Te puede interesar», recomendaciones personalizadas, lo más vendido de una
   categoría, ofertas destacadas. Es `multiple` con ProductCard, el título de la selección y, si existe, «Ver todo».
 - **Marcas o categorías** en círculo con su nombre (el ComercialBets de las apps): `multiple` con esas piezas, con o sin título.
@@ -834,6 +834,6 @@ Contenido íntegro de `componentes/carousel/carousel.contrato.json`, con SHA-1 `
 | **Fichero** | **SHA-1** |
 |---|---|
 | `componentes/carousel/carousel.contrato.json` | `cafe9db3e7719f9621a8128ef2d55e754dc81ede` |
-| `componentes/carousel/carousel.guia.md` | `d095e5849cd625e6744a7e56915248348594f451` |
+| `componentes/carousel/carousel.guia.md` | `774e1d867854eda507650cb28c86c013f9f0915c` |
 | `componentes/carousel/carousel.android.md` | `bcd7c3d771618bec314600de9a031b473f76e7e8` |
 | `tokens/componentes/carousel.tokens.json` | `864055a67cdc6e3d269cff3567be64ee3c445b19` |

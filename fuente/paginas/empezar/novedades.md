@@ -9,6 +9,10 @@ Cada versión de la fuente de verdad, con lo que cambió. Se genera de las versi
 cada número, en [Estados y versiones](#/empezar/estados-y-versiones); los cambios de un componente, en su ficha, pestaña Historial.
 Lo anterior al 03/11/2026, en el [historial del site anterior](#/empezar/historial-site-anterior).
 
+## 13 de diciembre de 2026
+
+- **v10.9.0** · ImageGallery, pattern sobre el Carousel (CDS-T101).
+
 ## 12 de diciembre de 2026
 
 - **v10.8.0** · FloatingActionButton, solo Android (CDS-T97).

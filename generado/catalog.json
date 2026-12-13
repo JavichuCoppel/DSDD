@@ -1529,6 +1529,25 @@
       "tokens": null
     },
     {
+      "id": "image-gallery",
+      "nombre": "ImageGallery",
+      "version": "0.1.0",
+      "categoria": null,
+      "tipo": "composition",
+      "estado": "beta",
+      "descripcion": "Las imágenes de un producto en su ficha: un Carousel single con las fotos y, si el producto las trae, la vista 360 y el vídeo, cada uno en una diapositiva cuadrada con su póster. Desde cada diapositiva se abre el visor, una pantalla propia con la imagen grande, el zoom y el giro de la vista 360.",
+      "plataformas": {
+        "web": "beta",
+        "android": "beta",
+        "ios": "beta"
+      },
+      "ficheros": [
+        "fuente/patterns/image-gallery/image-gallery.guia.md",
+        "fuente/patterns/image-gallery/image-gallery.pattern.json"
+      ],
+      "tokens": null
+    },
+    {
       "id": "login-card",
       "nombre": "LoginCard",
       "version": "1.0.1",
