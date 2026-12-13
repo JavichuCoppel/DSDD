@@ -95,3 +95,4 @@ import { DsCounterBadge } from '@coppel/dsdd' // el CounterBadge del DS
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 20/11/2026 | Beta | Primera versión, desde los Tabs de Web de producción como inventario de casos: un estilo, sin variantes ni tamaños, y cada pestaña un Tab |
+| 0.1.1 | 13/12/2026 | Beta | El SegmentedButton, en «Cuándo no usarlo» como forma de elegir un valor, en la guía y el contrato 0.3.1 (CDS-T126). Sin cambios en esta plataforma |

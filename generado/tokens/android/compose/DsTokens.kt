@@ -3336,6 +3336,175 @@ object DsTokens {
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF6B6B6B) else Color(0xFF8C8C8C)
     val SearchFieldValueTextPlaceholder: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFA0A0A0) else Color(0xFF6B6B6B)
+    /// Grosor del borde del segmento: se ve en el elegido; en los demás es transparente, para que todos midan lo mismo.
+    val SegmentedButtonItemBorderWidth = 1.dp
+    /// Relleno de marca del elegido. Al pulsar.
+    val SegmentedButtonItemEmphasizedBgActive: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFCAD2F3) else Color(0xFF102375)
+    /// Relleno de marca del elegido. En reposo.
+    val SegmentedButtonItemEmphasizedBgDefault: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
+    /// Relleno de marca del elegido. Con el cursor encima.
+    val SegmentedButtonItemEmphasizedBgHover: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFA1AFEF) else Color(0xFF1430A9)
+    /// Borde del elegido, del mismo color que su relleno. Al pulsar.
+    val SegmentedButtonItemEmphasizedBorderActive: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFCAD2F3) else Color(0xFF102375)
+    /// Borde del elegido, del mismo color que su relleno. En reposo.
+    val SegmentedButtonItemEmphasizedBorderDefault: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
+    /// Borde del elegido, del mismo color que su relleno. Con el cursor encima.
+    val SegmentedButtonItemEmphasizedBorderHover: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFA1AFEF) else Color(0xFF1430A9)
+    /// Color del anillo de foco: va por fuera del relleno de marca, separado por focus.offset de carril, porque es el mismo azul que el relleno en los dos temas (1,00:1).
+    val SegmentedButtonItemEmphasizedFocusRing: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
+    /// Icono sobre el relleno de marca. Al pulsar.
+    val SegmentedButtonItemEmphasizedIconActive: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
+    /// Icono sobre el relleno de marca. En reposo.
+    val SegmentedButtonItemEmphasizedIconDefault: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
+    /// Icono sobre el relleno de marca. Con el cursor encima.
+    val SegmentedButtonItemEmphasizedIconHover: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
+    /// Etiqueta y detalle sobre el relleno de marca. Al pulsar.
+    val SegmentedButtonItemEmphasizedTextActive: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFE3E3E3)
+    /// Etiqueta y detalle sobre el relleno de marca. En reposo.
+    val SegmentedButtonItemEmphasizedTextDefault: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFE3E3E3)
+    /// Etiqueta y detalle sobre el relleno de marca. Con el cursor encima.
+    val SegmentedButtonItemEmphasizedTextHover: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFE3E3E3)
+    /// Separación del anillo por fuera del segmento: el anillo cae en el aire del carril (segmented-button.padding) y sobre el relleno lateral del vecino, sin tapar su contenido.
+    val SegmentedButtonItemFocusRingOffset = 2.dp
+    /// Grosor del anillo de foco.
+    val SegmentedButtonItemFocusRingWidth = 2.dp
+    /// Esquinas de cada segmento y de la caja del elegido: las del contenedor menos su relleno y su borde, para que las dos curvas vayan paralelas.
+    val SegmentedButtonItemRadius = 4.dp
+    /// Fondo del segmento elegido, la superficie elevada: se distingue del carril por su borde. Al pulsar.
+    val SegmentedButtonItemSelectedBgActive: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF2E2E2E) else Color(0xFFFFFFFF)
+    /// Fondo del segmento elegido, la superficie elevada: se distingue del carril por su borde. En reposo.
+    val SegmentedButtonItemSelectedBgDefault: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF2E2E2E) else Color(0xFFFFFFFF)
+    /// Fondo del segmento elegido, la superficie elevada: se distingue del carril por su borde. Con el cursor encima.
+    val SegmentedButtonItemSelectedBgHover: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF2E2E2E) else Color(0xFFFFFFFF)
+    /// Borde de la caja del elegido, el de los campos: es lo que marca la elección, con 3:1 o más contra el carril y contra su propio fondo en los dos temas (WCAG 1.4.11). Al pulsar.
+    val SegmentedButtonItemSelectedBorderActive: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFB5B5B5) else Color(0xFF4A4A4A)
+    /// Borde de la caja del elegido, el de los campos: es lo que marca la elección, con 3:1 o más contra el carril y contra su propio fondo en los dos temas (WCAG 1.4.11). En reposo.
+    val SegmentedButtonItemSelectedBorderDefault: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF8C8C8C) else Color(0xFF6B6B6B)
+    /// Borde de la caja del elegido, el de los campos: es lo que marca la elección, con 3:1 o más contra el carril y contra su propio fondo en los dos temas (WCAG 1.4.11). Con el cursor encima.
+    val SegmentedButtonItemSelectedBorderHover: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFB5B5B5) else Color(0xFF4A4A4A)
+    /// Color del anillo de foco.
+    val SegmentedButtonItemSelectedFocusRing: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
+    /// Icono del segmento elegido. Al pulsar.
+    val SegmentedButtonItemSelectedIconActive: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFE3E3E3) else Color(0xFF081754)
+    /// Icono del segmento elegido. En reposo.
+    val SegmentedButtonItemSelectedIconDefault: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFE3E3E3) else Color(0xFF081754)
+    /// Icono del segmento elegido. Con el cursor encima.
+    val SegmentedButtonItemSelectedIconHover: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFE3E3E3) else Color(0xFF081754)
+    /// Etiqueta y detalle del segmento elegido. Al pulsar.
+    val SegmentedButtonItemSelectedTextActive: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFE3E3E3) else Color(0xFF081754)
+    /// Etiqueta y detalle del segmento elegido. En reposo.
+    val SegmentedButtonItemSelectedTextDefault: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFE3E3E3) else Color(0xFF081754)
+    /// Etiqueta y detalle del segmento elegido. Con el cursor encima.
+    val SegmentedButtonItemSelectedTextHover: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFE3E3E3) else Color(0xFF081754)
+    /// Fondo del segmento sin elegir: transparente, y sombreado con el cursor y al pulsar. Al pulsar.
+    val SegmentedButtonItemUnselectedBgActive: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF102375) else Color(0xFFA1AFEF)
+    /// Fondo del segmento sin elegir: transparente, y sombreado con el cursor y al pulsar. En reposo.
+    val SegmentedButtonItemUnselectedBgDefault: Color = Color(0x00000000)
+    /// Fondo del segmento sin elegir: transparente, y sombreado con el cursor y al pulsar. Deshabilitado.
+    val SegmentedButtonItemUnselectedBgDisabled: Color = Color(0x00000000)
+    /// Fondo del segmento sin elegir: transparente, y sombreado con el cursor y al pulsar. Con el cursor encima.
+    val SegmentedButtonItemUnselectedBgHover: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF0B1542) else Color(0xFFCAD2F3)
+    /// Borde del segmento sin elegir: transparente. Al pulsar.
+    val SegmentedButtonItemUnselectedBorderActive: Color = Color(0x00000000)
+    /// Borde del segmento sin elegir: transparente. En reposo.
+    val SegmentedButtonItemUnselectedBorderDefault: Color = Color(0x00000000)
+    /// Borde del segmento sin elegir: transparente. Deshabilitado.
+    val SegmentedButtonItemUnselectedBorderDisabled: Color = Color(0x00000000)
+    /// Borde del segmento sin elegir: transparente. Con el cursor encima.
+    val SegmentedButtonItemUnselectedBorderHover: Color = Color(0x00000000)
+    /// Color del anillo de foco.
+    val SegmentedButtonItemUnselectedFocusRing: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
+    /// Icono del segmento sin elegir. Al pulsar.
+    val SegmentedButtonItemUnselectedIconActive: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFE3E3E3) else Color(0xFF081754)
+    /// Icono del segmento sin elegir. En reposo.
+    val SegmentedButtonItemUnselectedIconDefault: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFB5B5B5) else Color(0xFF4A4A4A)
+    /// Icono del segmento sin elegir. Deshabilitado.
+    val SegmentedButtonItemUnselectedIconDisabled: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF6B6B6B) else Color(0xFFA0A0A0)
+    /// Icono del segmento sin elegir. Con el cursor encima.
+    val SegmentedButtonItemUnselectedIconHover: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFE3E3E3) else Color(0xFF081754)
+    /// Etiqueta y detalle del segmento sin elegir: apagados en reposo, como en Lyft, y en el color del texto con el cursor y al pulsar. Al pulsar.
+    val SegmentedButtonItemUnselectedTextActive: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFE3E3E3) else Color(0xFF081754)
+    /// Etiqueta y detalle del segmento sin elegir: apagados en reposo, como en Lyft, y en el color del texto con el cursor y al pulsar. En reposo.
+    val SegmentedButtonItemUnselectedTextDefault: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFB5B5B5) else Color(0xFF4A4A4A)
+    /// Etiqueta y detalle del segmento sin elegir: apagados en reposo, como en Lyft, y en el color del texto con el cursor y al pulsar. Deshabilitado.
+    val SegmentedButtonItemUnselectedTextDisabled: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF6B6B6B) else Color(0xFFA0A0A0)
+    /// Etiqueta y detalle del segmento sin elegir: apagados en reposo, como en Lyft, y en el color del texto con el cursor y al pulsar. Con el cursor encima.
+    val SegmentedButtonItemUnselectedTextHover: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFE3E3E3) else Color(0xFF081754)
+    /// Fondo del contenedor, el del campo de solo lectura (text-field.box.bg.read-only): un carril hundido, para que la caja de superficie del elegido se vea encima. El fondo del campo editable, field.bg.default, es el mismo color que surface.raised en los dos temas (1,00:1) y la caja no se vería.
+    val SegmentedButtonBg: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF1A1A1A) else Color(0xFFE3E3E3)
+    /// Borde del contenedor, el de los campos: es el límite del control y da 3:1 o más contra su fondo y contra las superficies en los dos temas (WCAG 1.4.11).
+    val SegmentedButtonBorder: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF8C8C8C) else Color(0xFF6B6B6B)
+    /// Grosor del borde del contenedor.
+    val SegmentedButtonBorderWidth = 1.dp
+    /// Tamaño del texto de detalle, menor que la etiqueta.
+    val SegmentedButtonDetailFontSize = 12.sp
+    /// Peso del texto de detalle, el del texto corrido: la etiqueta manda.
+    val SegmentedButtonDetailFontWeight: FontWeight = FontWeight(400)
+    /// Relleno encima de la etiqueta y debajo del detalle: con detalle, el alto lo da el contenido.
+    val SegmentedButtonDetailPaddingVertical = 6.dp
+    /// Familia de la etiqueta y del texto de detalle.
+    val SegmentedButtonFontFamily: List<String> = listOf("Sharp Sans Disp No2", "Poppins", "Arial", "sans-serif")
+    /// Tamaño de la etiqueta.
+    val SegmentedButtonFontSize = 14.sp
+    /// Peso de la etiqueta, el mismo elegida o no: cambiar de peso al elegir ensancharía el texto.
+    val SegmentedButtonFontWeight: FontWeight = FontWeight(600)
+    /// Separación entre dos segmentos: ninguna, para que sus áreas se toquen sin pisarse; el aire lo da el relleno horizontal de cada segmento.
+    val SegmentedButtonGap = 0.dp
+    /// Alto del contenedor con su borde y su relleno, el de un campo md (text-field.size.md.height), con config.type text o icon. Con detail lo da el contenido (detail.padding-vertical). El segmento mide height menos dos veces padding y border-width; el área que se pulsa la escribe cada implementación de plataforma.
+    val SegmentedButtonHeight = 40.dp
+    /// Tamaño del icono con config.type icon.
+    val SegmentedButtonIconSize = 20.dp
+    /// Interlineado de la etiqueta y del texto de detalle.
+    val SegmentedButtonLineHeight: Float = 1.3f
+    /// Aire entre el borde del contenedor y los segmentos, por los cuatro lados: la caja del elegido se ve dentro del carril, y cabe el anillo de foco (focus.width más focus.offset) sin salirse del borde.
+    val SegmentedButtonPadding = 4.dp
+    /// Relleno a izquierda y derecha del texto o del icono de cada segmento.
+    val SegmentedButtonPaddingHorizontal = 16.dp
+    /// Esquinas del contenedor, las de un campo (text-field.radius): ni la píldora del Tag ni la fila sin caja del Tabs.
+    val SegmentedButtonRadius = 8.dp
+    /// Lo que tarda la caja del elegido en deslizarse de un segmento a otro. Sin movimiento si la persona lo ha pedido en su sistema.
+    val SegmentedButtonTransitionDurationMs: Int = 200
+    /// Curva del deslizamiento de la caja: sale rápida y frena al llegar.
+    val SegmentedButtonTransitionEasing: Easing = CubicBezierEasing(0f, 0f, 0.58f, 1f)
     val SelectOptionBgActive: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF102375) else Color(0xFFA1AFEF)
     val SelectOptionBgDefault: Color

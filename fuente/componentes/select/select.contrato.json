@@ -3,7 +3,7 @@
   "schemaVersion": "1.0.0",
   "id": "select",
   "name": "Select",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "category": "inputs",
   "description": "Campo para elegir una opción de una lista cerrada, con su etiqueta encima, la opción elegida en la caja, su texto de ayuda y su error. La lista se abre debajo de la caja.",
   "owner": "Equipo DSDD",
@@ -245,7 +245,7 @@
     "always": [
       "La etiqueta encima de la caja, siempre visible: corta, con mayúscula inicial y sin punto final.",
       "Opciones cortas, que se distinguen por su primera palabra, en un orden que se entienda: alfabético, por frecuencia o el natural del dato.",
-      "Entre 5 y 15 opciones. Con menos, se ven todas en un RadioGroup; con muchas más, la persona busca: eso es un SearchField.",
+      "Entre 6 y 15 opciones. Con cinco o menos, se ven todas en un RadioGroup, o en un SegmentedButton si son de dos a cinco, cortas y homogéneas; con muchas más, la persona busca: eso es un SearchField.",
       "El error se enseña al salir del campo y dice cómo corregirlo, en data.errorText.",
       "El mismo config.size que el resto de campos del formulario; en las apps, lg."
     ],

@@ -128,3 +128,4 @@ const [envio, setEnvio] = useState('')
 | 0.1.0 | 13/11/2026 | Beta | Propuesta desde el RadioGroup v2.0.0 de producción, con la API del contrato |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.3.0 | 12/12/2026 | Beta | Componente implementado (DsRadioGroup + DsRadioGroup.Radio); receta, historias y cobertura completas |
+| 0.3.1 | 13/12/2026 | Beta | La frontera con el SegmentedButton en «Cuándo no usarlo» y el contrato 0.2.4 (CDS-T126). Sin cambios en esta plataforma |

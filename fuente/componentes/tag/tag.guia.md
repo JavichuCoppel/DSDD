@@ -13,7 +13,7 @@ selected count: Negro
 ```
 
 Si el valor no se pulsa y solo informa (un estado, una promoción), es un Badge. Si al pulsarlo pasa algo, como abrir el panel de
-filtros, es un Button. Si hay que elegir una sola opción entre varias, es un RadioGroup o un Select.
+filtros, es un Button. Si hay que elegir una sola opción entre varias, es un RadioGroup o un Select, o un SegmentedButton si son de dos a cinco, cortas y homogéneas, y se ven todas a la vez.
 
 ## Casos de uso
 
@@ -46,7 +46,7 @@ unselected icon: Filtrar mis pedidos
 
 - Para ejecutar una acción, como abrir un panel o lanzar una búsqueda: eso es un Button.
 - Para un estado o un aviso que no se pulsa: eso es un Badge.
-- Para elegir una sola opción entre varias: eso es un RadioGroup o un Select, y si es la talla, el color o el modelo del producto que se compra, un VariantSelector.
+- Para elegir una sola opción entre varias: eso es un SegmentedButton, un RadioGroup o un Select, y si es la talla, el color o el modelo del producto que se compra, un VariantSelector.
 - Con más de uno a la vez de `data.icon`, `data.swatch` y `data.swatchImage`.
 - `data.swatchImage` para decir algo que la etiqueta no dice: la imagen no se anuncia.
 - Un Tag que se quita y además se marca.
@@ -147,3 +147,4 @@ unselected disabled: Café
 - 14/11/2026 · Todas estas decisiones son propuesta de /dsdd, a petición del responsable del sistema de diseño. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
 - 17/11/2026 · **`bindings.selected`.** Un Tag de filtro lo enciende y lo apaga la persona, así que va en `bindings` con su evento, como el `checked` del Checkbox. En las opciones de un grupo (SelectionCardOption, SelectOption) va en `state`, porque lo guarda el grupo.
 - 23/11/2026 · **Cuándo va el VariantSelector** (CDS-T56, propuesta de /dsdd): la talla, el color o el modelo de un producto antes de comprarlo se eligen con un VariantSelector, no con un Tag. Va en «Cuándo no usarlo» y en `rules.never`. Contrato 0.3.2.
+- 13/12/2026 · **El SegmentedButton, en la frontera de la Definición** (CDS-T126; frontera decidida por el responsable del DSDD el 13/12/2026): elegir un solo valor entre dos y cinco opciones cortas y homogéneas, todas a la vista, es un SegmentedButton. Marcar valores de un conjunto para filtrar sigue siendo del Tag, y el SegmentedButton no filtra. Cambian el párrafo de la frontera y «Cuándo no usarlo», en su sitio. Contrato 0.3.3.

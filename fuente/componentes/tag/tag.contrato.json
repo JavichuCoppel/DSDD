@@ -3,7 +3,7 @@
   "schemaVersion": "1.0.0",
   "id": "tag",
   "name": "Tag",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "category": "inputs",
   "description": "Marca o quita un valor de un conjunto, como un filtro de búsqueda, con una etiqueta corta en forma de píldora.",
   "owner": "Equipo DSDD",
@@ -245,7 +245,7 @@
     "never": [
       "Para ejecutar una acción, como abrir un panel o lanzar una búsqueda: eso es un Button.",
       "Para un estado o un aviso que no se pulsa: eso es un Badge.",
-      "Para elegir una sola opción entre varias: eso es un RadioGroup o un Select, y si es la talla, el color o el modelo del producto que se compra, un VariantSelector.",
+      "Para elegir una sola opción entre varias: eso es un SegmentedButton, un RadioGroup o un Select, y si es la talla, el color o el modelo del producto que se compra, un VariantSelector.",
       "Con más de uno a la vez de data.icon, data.swatch y data.swatchImage.",
       "data.swatchImage para decir algo que la etiqueta no dice: la imagen no se anuncia.",
       "Un Tag que se quita y además se marca.",

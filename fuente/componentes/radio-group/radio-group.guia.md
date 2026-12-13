@@ -42,6 +42,7 @@ vertical: ¿Cómo prefieres que te contactemos?
 - El color como única señal del error: `data.errorText` lo dice con palabras.
 - `disabled` sin explicar en la pantalla por qué.
 - Para elegir la talla, el color o el modelo de un producto antes de comprarlo: eso es un VariantSelector.
+- Para dos a cinco opciones cortas y homogéneas que se ven todas a la vez, fuera de un formulario: eso es un SegmentedButton. El RadioGroup sigue para opciones largas, con descripción o dentro de un formulario.
 
 ## Variantes y jerarquías
 
@@ -122,3 +123,4 @@ vertical disabled: Deshabilitado
 - 17/11/2026 · **Hasta seis opciones.** Con siete o más, un Select: una lista de radios más larga obliga a desplazarse para compararlas.
 - 18/11/2026 · **Las opciones que se comparan por su icono o su descripción son una SelectionCard**, y el caso de planes y coberturas pasa a ella: el RadioGroup queda para opciones que se entienden por su etiqueta, con una ayuda corta si hace falta (CDS-T46; contrastado con Carbon, GOV.UK y WCAG 1.3.1).
 - 23/11/2026 · **Cuándo va el VariantSelector** (CDS-T56, propuesta de /dsdd): la talla, el color o el modelo de un producto antes de comprarlo se eligen con un VariantSelector, no con un RadioGroup. Va en «Cuándo no usarlo» y en `rules.never`. Contrato 0.2.3.
+- 13/12/2026 · **La frontera con el SegmentedButton** (CDS-T126; frontera decidida por el responsable del DSDD el 13/12/2026, como la de Lyft): de dos a cinco opciones cortas y homogéneas, todas a la vista y fuera de un formulario, se eligen con un SegmentedButton; el RadioGroup sigue para opciones largas, con descripción o dentro de un formulario. Va en «Cuándo no usarlo» y en `rules.never`. Contrato 0.2.4.

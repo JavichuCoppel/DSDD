@@ -58,7 +58,8 @@ async function trabajador(cola) {
         return { sit: sit, enl: enl, css: cs ? cs.borderRadius === '14px' : null, fondo: cs ? cs.backgroundColor : null, colores: colores, pint: pint, vacios: vacios, listados: raiz.querySelectorAll('.dsdd-ejemplo').length, err: !!document.querySelector('.sb-errordisplay:not([hidden]), #error-message:not(:empty)') && document.body.classList.contains('sb-show-errordisplay') }; })()`).catch(() => null)
       if (r && (r.pint > 0 || i > 20)) break
     }
-    if (AXE && c.e.type === 'docs' && !c.tema) {
+    // Una página que no carga en 9 s deja r a null: se cuenta como fallo con su nombre, no revienta axe (13/12/2026, v10.9.0)
+    if (r && AXE && c.e.type === 'docs' && !c.tema) {
       await pg.ev(fs.readFileSync(AXE, 'utf8') + '; true')
       r.axe = await pg.ev(`axe.run(document.querySelector('#storybook-docs'), { resultTypes: ['violations'], rules: { 'landmark-unique': { enabled: false }, 'landmark-no-duplicate-banner': { enabled: false } } }).then(function(x){ return x.violations.map(function(v){ return v.impact + ' ' + v.id + ' ×' + v.nodes.length; }); })`).catch((er) => ['axe falló: ' + er.message])
     }

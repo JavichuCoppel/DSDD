@@ -3,7 +3,7 @@
   "schemaVersion": "1.0.0",
   "id": "radio-group",
   "name": "RadioGroup",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "category": "inputs",
   "description": "Permite elegir una sola opción entre varias excluyentes, con su leyenda, su texto de ayuda y su error. Cada opción es un radio.",
   "owner": "Equipo DSDD",
@@ -218,7 +218,8 @@
       "Opciones que necesitan un icono o una descripción para compararse: eso es una SelectionCard.",
       "El color como única señal del error: data.errorText lo dice con palabras.",
       "disabled sin explicar en la pantalla por qué.",
-      "Para elegir la talla, el color o el modelo de un producto antes de comprarlo: eso es un VariantSelector."
+      "Para elegir la talla, el color o el modelo de un producto antes de comprarlo: eso es un VariantSelector.",
+      "Para dos a cinco opciones cortas y homogéneas que se ven todas a la vez, fuera de un formulario: eso es un SegmentedButton. El RadioGroup sigue para opciones largas, con descripción o dentro de un formulario."
     ]
   }
 }

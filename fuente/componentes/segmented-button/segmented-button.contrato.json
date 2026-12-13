@@ -1,0 +1,138 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.3.0",
+  "id": "segmented-button",
+  "name": "SegmentedButton",
+  "version": "0.1.0",
+  "category": "inputs",
+  "description": "Elige un valor entre dos y cinco opciones cortas y homogéneas que se ven todas a la vez, como un plazo o un monto, como alternativa al RadioGroup y al Select. No filtra, no navega ni cambia el contenido de la pantalla.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "description": "El contenedor de los segmentos, con aspecto de campo: un carril con el fondo segmented-button.bg, el borde de campo segmented-button.border y las esquinas de un campo, que deja segmented-button.padding de aire por dentro. Mide lo que sus segmentos, o todo el ancho con config.fullWidth, y nunca se parte en varias líneas. Con nombre accesible (accessibility.label)."
+    },
+    {
+      "name": "items",
+      "kind": "slot",
+      "required": true,
+      "interactive": true,
+      "description": "De dos a cinco segmentos, cada uno un SegmentedButtonItem, del mismo ancho y todos del mismo tipo (config.type). Siempre hay uno elegido, el de bindings.value: una caja de superficie con borde dentro del carril, o rellena del color de marca con config.emphasized."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, credit-term)."
+  },
+  "data": [],
+  "bindings": [
+    {
+      "name": "value",
+      "type": "string",
+      "changeEvent": "onValueChange",
+      "part": "items",
+      "description": "El data.value del segmento elegido. La persona lo cambia al pulsar otro segmento o al llegar a él con las flechas del teclado: se emite onValueChange con el valor nuevo, y quien usa el componente lo guarda. Siempre tiene valor: el componente nunca se queda sin uno elegido."
+    }
+  ],
+  "config": [
+    {
+      "name": "type",
+      "type": "enum",
+      "values": [
+        "text",
+        "detail",
+        "icon"
+      ],
+      "default": "text",
+      "part": "items",
+      "tokens": [
+        "segmented-button.detail.*",
+        "segmented-button.icon-size"
+      ],
+      "description": "Lo que enseñan todos los segmentos del grupo: text, la etiqueta; detail, la etiqueta y debajo un texto de detalle con el dato que ayuda a decidir (data.detail, como el importe de cada plazo); icon, solo el icono (data.icon), con data.label como nombre accesible, y solo si cada icono se entiende sin texto."
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": false,
+      "part": "container",
+      "description": "El componente ocupa todo el ancho de su contenedor y los segmentos se lo reparten a partes iguales. Sin él, cada segmento mide lo que el más ancho."
+    },
+    {
+      "name": "emphasized",
+      "type": "boolean",
+      "default": false,
+      "part": "items",
+      "tokens": [
+        "segmented-button-item.emphasized.*"
+      ],
+      "description": "Énfasis primario: el segmento elegido va relleno del color de marca en lugar de la caja de superficie. Solo cuando elegir en este control es la acción principal de la pantalla, y como mucho uno por pantalla."
+    }
+  ],
+  "state": [],
+  "interactions": {},
+  "accessibility": {
+    "role": "radiogroup",
+    "keyboard": [
+      "navigate",
+      "select"
+    ],
+    "properties": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "part": "container",
+        "description": "Nombre accesible del grupo, que dice qué se elige («Plazo», «Monto de la recarga», «Entrega»). Si encima hay un título visible que lo dice, se toma de él."
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onValueChange",
+      "type": "event",
+      "payload": "string",
+      "description": "Se emite al elegir un segmento que no es el elegido, con su data.value: al pulsarlo o al llegar a él con las flechas del teclado. Es el aviso de cambio de bindings.value. No se emite al pulsar el que ya está elegido ni uno con state.disabled."
+    }
+  ],
+  "constraints": [],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Para elegir un valor entre dos y cinco opciones cortas y homogéneas que se ven todas a la vez, fuera de un formulario: un plazo, un monto predefinido, una forma de entrega.",
+      "Con un segmento siempre elegido al entrar: el valor por defecto que fija quien diseña la pantalla.",
+      "Etiquetas de una o dos palabras, sin punto final y del mismo tipo de dato: todas importes, todas plazos o todas formas de entrega.",
+      "Las opciones en un orden lógico, de menor a mayor, y con el mismo nombre cada vez que se entra en la pantalla.",
+      "config.type detail cuando un dato de cada opción ayuda a decidir, como el importe de cada plazo; config.type icon solo si cada icono se entiende sin texto.",
+      "config.emphasized solo cuando elegir en este control es la acción principal de la pantalla, y como mucho uno por pantalla.",
+      "config.fullWidth en el teléfono, cuando el componente va solo en su fila."
+    ],
+    "never": [
+      "Para filtrar lo que se ve, como el periodo de unos movimientos o el color de unos productos: eso son Tags; para cambiar entre vistas del mismo contenido, como la lista o la cuadrícula: eso es un Tabs.",
+      "Dentro de un formulario, o con opciones largas o con descripción: eso es un RadioGroup.",
+      "Con una sola opción o con más de cinco: con más, un Select.",
+      "Para elegir la talla, el color o el modelo del producto que se compra: eso es un VariantSelector.",
+      "Para encender o apagar algo: eso es un Switch.",
+      "Para elegir varias opciones a la vez: eso son Tags.",
+      "Para ejecutar una acción, como pagar o compartir: eso es un Button.",
+      "Con segmentos de tipos distintos mezclados.",
+      "Con etiquetas que no caben en el ancho: el componente no se parte en dos líneas ni recorta el texto, así que se acortan las etiquetas o se usa un Select."
+    ]
+  },
+  "openQuestions": [
+    "¿En qué pantallas de Coppel se elige hoy un valor entre dos y cinco opciones cortas (el plazo de un crédito o de un abono, un monto predefinido de recarga o de abono, la forma de entrega) y cuál viene elegido al entrar?",
+    "En el plazo de un crédito, ¿qué dato va en el detalle de cada segmento (la mensualidad, el total a pagar) y con qué formato legal tiene que enseñarse?",
+    "¿Hay alguna pantalla donde elegir en el SegmentedButton sea la acción principal, para el énfasis primario, o se queda sin uso hasta que la haya?",
+    "Cuando el monto no está entre las opciones, ¿se ofrece «Otro monto» junto al componente (un Link o un Button que abre un NumberField), como el «Custom tip» de Lyft?",
+    "Si una opción no se puede elegir (un plazo que no aplica al importe), ¿se enseña deshabilitada con su explicación, o no se enseña?"
+  ]
+}

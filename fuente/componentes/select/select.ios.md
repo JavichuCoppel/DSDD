@@ -118,3 +118,4 @@ estado.addTarget(self, action: #selector(estadoCambiado), for: .valueChanged)
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.2.1 | 17/11/2026 | Beta | Las opciones de iOS, del sistema: su correspondencia pasa a select.ios.md |
 | 0.3.0 | 29/11/2026 | Beta | La lista, de marca como en Android, con sus tokens y sus opciones SelectOption (decisión del responsable del DSDD): deja de ser el menú del sistema |
+| 0.3.1 | 13/12/2026 | Beta | El SegmentedButton en la Definición y en la regla del número de opciones de la guía, contrato 0.3.1 (CDS-T126). Sin cambios en esta plataforma |

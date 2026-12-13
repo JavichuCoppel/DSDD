@@ -134,3 +134,4 @@ import { MiIcono } from './iconos'
 | 0.2.0 | 15/11/2026 | Beta | La muestra admite también una imagen (`data.swatchImage`), decorativa, con su relleno de espera; las dos muestras se atenúan deshabilitadas |
 | 0.3.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.4.0 | 12/12/2026 | Beta | El componente React del paquete, `DsTag` de `@coppel/dsdd/componentes` (CDS-T116 F5): receta dsddTag con 5 slots, `Tag.Root asChild` sobre `<button>` con `aria-pressed`, modo controlado y no controlado, `Suprimir`/`Retroceso` para eliminables, y el movimiento de foco tras eliminar como responsabilidad del padre |
+| 0.4.1 | 13/12/2026 | Beta | El SegmentedButton en la frontera de la Definición de la guía, contrato 0.3.3 (CDS-T126). Sin cambios en esta plataforma |

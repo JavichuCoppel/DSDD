@@ -103,3 +103,4 @@ const [estado, setEstado] = useState('')
 | 0.1.0 | 13/11/2026 | Beta | Propuesta de /dsdd. Sustituye a `Select` de producción |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.2.1 | 17/11/2026 | Beta | Sin cambios en esta plataforma: el SelectOption de iOS pasa a not-applicable |
+| 0.2.2 | 13/12/2026 | Beta | El SegmentedButton en la Definición y en la regla del número de opciones de la guía, contrato 0.3.1 (CDS-T126). Sin cambios en esta plataforma |

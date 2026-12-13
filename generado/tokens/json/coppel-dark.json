@@ -21128,6 +21128,856 @@
     "alias": "color.grey.400",
     "descripcion": ""
   },
+  "segmented-button-item.border-width": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 1,
+      "unit": "px"
+    },
+    "alias": "stroke.1",
+    "descripcion": "Grosor del borde del segmento: se ve en el elegido; en los demás es transparente, para que todos midan lo mismo."
+  },
+  "segmented-button-item.emphasized.bg.active": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.7922,
+        0.8235,
+        0.9529
+      ],
+      "hex": "#CAD2F3",
+      "alpha": 1
+    },
+    "alias": "color.blue.100",
+    "descripcion": "Relleno de marca del elegido. Al pulsar."
+  },
+  "segmented-button-item.emphasized.bg.default": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.4588,
+        0.5451,
+        0.9255
+      ],
+      "hex": "#758BEC",
+      "alpha": 1
+    },
+    "alias": "color.blue.300",
+    "descripcion": "Relleno de marca del elegido. En reposo."
+  },
+  "segmented-button-item.emphasized.bg.hover": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.6314,
+        0.6863,
+        0.9373
+      ],
+      "hex": "#A1AFEF",
+      "alpha": 1
+    },
+    "alias": "color.blue.200",
+    "descripcion": "Relleno de marca del elegido. Con el cursor encima."
+  },
+  "segmented-button-item.emphasized.border.active": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.7922,
+        0.8235,
+        0.9529
+      ],
+      "hex": "#CAD2F3",
+      "alpha": 1
+    },
+    "alias": "color.blue.100",
+    "descripcion": "Borde del elegido, del mismo color que su relleno. Al pulsar."
+  },
+  "segmented-button-item.emphasized.border.default": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.4588,
+        0.5451,
+        0.9255
+      ],
+      "hex": "#758BEC",
+      "alpha": 1
+    },
+    "alias": "color.blue.300",
+    "descripcion": "Borde del elegido, del mismo color que su relleno. En reposo."
+  },
+  "segmented-button-item.emphasized.border.hover": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.6314,
+        0.6863,
+        0.9373
+      ],
+      "hex": "#A1AFEF",
+      "alpha": 1
+    },
+    "alias": "color.blue.200",
+    "descripcion": "Borde del elegido, del mismo color que su relleno. Con el cursor encima."
+  },
+  "segmented-button-item.emphasized.focus-ring": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.4588,
+        0.5451,
+        0.9255
+      ],
+      "hex": "#758BEC",
+      "alpha": 1
+    },
+    "alias": "color.blue.300",
+    "descripcion": "Color del anillo de foco: va por fuera del relleno de marca, separado por focus.offset de carril, porque es el mismo azul que el relleno en los dos temas (1,00:1)."
+  },
+  "segmented-button-item.emphasized.icon.active": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0314,
+        0.0902,
+        0.3294
+      ],
+      "hex": "#081754",
+      "alpha": 1
+    },
+    "alias": "color.navy.600",
+    "descripcion": "Icono sobre el relleno de marca. Al pulsar."
+  },
+  "segmented-button-item.emphasized.icon.default": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0314,
+        0.0902,
+        0.3294
+      ],
+      "hex": "#081754",
+      "alpha": 1
+    },
+    "alias": "color.navy.600",
+    "descripcion": "Icono sobre el relleno de marca. En reposo."
+  },
+  "segmented-button-item.emphasized.icon.hover": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0314,
+        0.0902,
+        0.3294
+      ],
+      "hex": "#081754",
+      "alpha": 1
+    },
+    "alias": "color.navy.600",
+    "descripcion": "Icono sobre el relleno de marca. Con el cursor encima."
+  },
+  "segmented-button-item.emphasized.text.active": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0314,
+        0.0902,
+        0.3294
+      ],
+      "hex": "#081754",
+      "alpha": 1
+    },
+    "alias": "color.navy.600",
+    "descripcion": "Etiqueta y detalle sobre el relleno de marca. Al pulsar."
+  },
+  "segmented-button-item.emphasized.text.default": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0314,
+        0.0902,
+        0.3294
+      ],
+      "hex": "#081754",
+      "alpha": 1
+    },
+    "alias": "color.navy.600",
+    "descripcion": "Etiqueta y detalle sobre el relleno de marca. En reposo."
+  },
+  "segmented-button-item.emphasized.text.hover": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0314,
+        0.0902,
+        0.3294
+      ],
+      "hex": "#081754",
+      "alpha": 1
+    },
+    "alias": "color.navy.600",
+    "descripcion": "Etiqueta y detalle sobre el relleno de marca. Con el cursor encima."
+  },
+  "segmented-button-item.focus-ring.offset": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 2,
+      "unit": "px"
+    },
+    "alias": "space.2",
+    "descripcion": "Separación del anillo por fuera del segmento: el anillo cae en el aire del carril (segmented-button.padding) y sobre el relleno lateral del vecino, sin tapar su contenido."
+  },
+  "segmented-button-item.focus-ring.width": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 2,
+      "unit": "px"
+    },
+    "alias": "stroke.2",
+    "descripcion": "Grosor del anillo de foco."
+  },
+  "segmented-button-item.radius": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 4,
+      "unit": "px"
+    },
+    "alias": "radius.4",
+    "descripcion": "Esquinas de cada segmento y de la caja del elegido: las del contenedor menos su relleno y su borde, para que las dos curvas vayan paralelas."
+  },
+  "segmented-button-item.selected.bg.active": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.1804,
+        0.1804,
+        0.1804
+      ],
+      "hex": "#2E2E2E",
+      "alpha": 1
+    },
+    "alias": "color.grey.800",
+    "descripcion": "Fondo del segmento elegido, la superficie elevada: se distingue del carril por su borde. Al pulsar."
+  },
+  "segmented-button-item.selected.bg.default": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.1804,
+        0.1804,
+        0.1804
+      ],
+      "hex": "#2E2E2E",
+      "alpha": 1
+    },
+    "alias": "color.grey.800",
+    "descripcion": "Fondo del segmento elegido, la superficie elevada: se distingue del carril por su borde. En reposo."
+  },
+  "segmented-button-item.selected.bg.hover": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.1804,
+        0.1804,
+        0.1804
+      ],
+      "hex": "#2E2E2E",
+      "alpha": 1
+    },
+    "alias": "color.grey.800",
+    "descripcion": "Fondo del segmento elegido, la superficie elevada: se distingue del carril por su borde. Con el cursor encima."
+  },
+  "segmented-button-item.selected.border.active": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.7098,
+        0.7098,
+        0.7098
+      ],
+      "hex": "#B5B5B5",
+      "alpha": 1
+    },
+    "alias": "color.grey.300",
+    "descripcion": "Borde de la caja del elegido, el de los campos: es lo que marca la elección, con 3:1 o más contra el carril y contra su propio fondo en los dos temas (WCAG 1.4.11). Al pulsar."
+  },
+  "segmented-button-item.selected.border.default": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.549,
+        0.549,
+        0.549
+      ],
+      "hex": "#8C8C8C",
+      "alpha": 1
+    },
+    "alias": "color.grey.500",
+    "descripcion": "Borde de la caja del elegido, el de los campos: es lo que marca la elección, con 3:1 o más contra el carril y contra su propio fondo en los dos temas (WCAG 1.4.11). En reposo."
+  },
+  "segmented-button-item.selected.border.hover": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.7098,
+        0.7098,
+        0.7098
+      ],
+      "hex": "#B5B5B5",
+      "alpha": 1
+    },
+    "alias": "color.grey.300",
+    "descripcion": "Borde de la caja del elegido, el de los campos: es lo que marca la elección, con 3:1 o más contra el carril y contra su propio fondo en los dos temas (WCAG 1.4.11). Con el cursor encima."
+  },
+  "segmented-button-item.selected.focus-ring": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.4588,
+        0.5451,
+        0.9255
+      ],
+      "hex": "#758BEC",
+      "alpha": 1
+    },
+    "alias": "color.blue.300",
+    "descripcion": "Color del anillo de foco."
+  },
+  "segmented-button-item.selected.icon.active": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.8902,
+        0.8902,
+        0.8902
+      ],
+      "hex": "#E3E3E3",
+      "alpha": 1
+    },
+    "alias": "color.grey.100",
+    "descripcion": "Icono del segmento elegido. Al pulsar."
+  },
+  "segmented-button-item.selected.icon.default": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.8902,
+        0.8902,
+        0.8902
+      ],
+      "hex": "#E3E3E3",
+      "alpha": 1
+    },
+    "alias": "color.grey.100",
+    "descripcion": "Icono del segmento elegido. En reposo."
+  },
+  "segmented-button-item.selected.icon.hover": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.8902,
+        0.8902,
+        0.8902
+      ],
+      "hex": "#E3E3E3",
+      "alpha": 1
+    },
+    "alias": "color.grey.100",
+    "descripcion": "Icono del segmento elegido. Con el cursor encima."
+  },
+  "segmented-button-item.selected.text.active": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.8902,
+        0.8902,
+        0.8902
+      ],
+      "hex": "#E3E3E3",
+      "alpha": 1
+    },
+    "alias": "color.grey.100",
+    "descripcion": "Etiqueta y detalle del segmento elegido. Al pulsar."
+  },
+  "segmented-button-item.selected.text.default": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.8902,
+        0.8902,
+        0.8902
+      ],
+      "hex": "#E3E3E3",
+      "alpha": 1
+    },
+    "alias": "color.grey.100",
+    "descripcion": "Etiqueta y detalle del segmento elegido. En reposo."
+  },
+  "segmented-button-item.selected.text.hover": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.8902,
+        0.8902,
+        0.8902
+      ],
+      "hex": "#E3E3E3",
+      "alpha": 1
+    },
+    "alias": "color.grey.100",
+    "descripcion": "Etiqueta y detalle del segmento elegido. Con el cursor encima."
+  },
+  "segmented-button-item.unselected.bg.active": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0627,
+        0.1373,
+        0.4588
+      ],
+      "hex": "#102375",
+      "alpha": 1
+    },
+    "alias": "color.blue.700",
+    "descripcion": "Fondo del segmento sin elegir: transparente, y sombreado con el cursor y al pulsar. Al pulsar."
+  },
+  "segmented-button-item.unselected.bg.default": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0,
+        0,
+        0
+      ],
+      "alpha": 0,
+      "hex": "#000000"
+    },
+    "alias": "color.base.transparent",
+    "descripcion": "Fondo del segmento sin elegir: transparente, y sombreado con el cursor y al pulsar. En reposo."
+  },
+  "segmented-button-item.unselected.bg.disabled": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0,
+        0,
+        0
+      ],
+      "alpha": 0,
+      "hex": "#000000"
+    },
+    "alias": "color.base.transparent",
+    "descripcion": "Fondo del segmento sin elegir: transparente, y sombreado con el cursor y al pulsar. Deshabilitado."
+  },
+  "segmented-button-item.unselected.bg.hover": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0431,
+        0.0824,
+        0.2588
+      ],
+      "hex": "#0B1542",
+      "alpha": 1
+    },
+    "alias": "color.blue.800",
+    "descripcion": "Fondo del segmento sin elegir: transparente, y sombreado con el cursor y al pulsar. Con el cursor encima."
+  },
+  "segmented-button-item.unselected.border.active": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0,
+        0,
+        0
+      ],
+      "alpha": 0,
+      "hex": "#000000"
+    },
+    "alias": "color.base.transparent",
+    "descripcion": "Borde del segmento sin elegir: transparente. Al pulsar."
+  },
+  "segmented-button-item.unselected.border.default": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0,
+        0,
+        0
+      ],
+      "alpha": 0,
+      "hex": "#000000"
+    },
+    "alias": "color.base.transparent",
+    "descripcion": "Borde del segmento sin elegir: transparente. En reposo."
+  },
+  "segmented-button-item.unselected.border.disabled": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0,
+        0,
+        0
+      ],
+      "alpha": 0,
+      "hex": "#000000"
+    },
+    "alias": "color.base.transparent",
+    "descripcion": "Borde del segmento sin elegir: transparente. Deshabilitado."
+  },
+  "segmented-button-item.unselected.border.hover": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0,
+        0,
+        0
+      ],
+      "alpha": 0,
+      "hex": "#000000"
+    },
+    "alias": "color.base.transparent",
+    "descripcion": "Borde del segmento sin elegir: transparente. Con el cursor encima."
+  },
+  "segmented-button-item.unselected.focus-ring": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.4588,
+        0.5451,
+        0.9255
+      ],
+      "hex": "#758BEC",
+      "alpha": 1
+    },
+    "alias": "color.blue.300",
+    "descripcion": "Color del anillo de foco."
+  },
+  "segmented-button-item.unselected.icon.active": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.8902,
+        0.8902,
+        0.8902
+      ],
+      "hex": "#E3E3E3",
+      "alpha": 1
+    },
+    "alias": "color.grey.100",
+    "descripcion": "Icono del segmento sin elegir. Al pulsar."
+  },
+  "segmented-button-item.unselected.icon.default": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.7098,
+        0.7098,
+        0.7098
+      ],
+      "hex": "#B5B5B5",
+      "alpha": 1
+    },
+    "alias": "color.grey.300",
+    "descripcion": "Icono del segmento sin elegir. En reposo."
+  },
+  "segmented-button-item.unselected.icon.disabled": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.4196,
+        0.4196,
+        0.4196
+      ],
+      "hex": "#6B6B6B",
+      "alpha": 1
+    },
+    "alias": "color.grey.600",
+    "descripcion": "Icono del segmento sin elegir. Deshabilitado."
+  },
+  "segmented-button-item.unselected.icon.hover": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.8902,
+        0.8902,
+        0.8902
+      ],
+      "hex": "#E3E3E3",
+      "alpha": 1
+    },
+    "alias": "color.grey.100",
+    "descripcion": "Icono del segmento sin elegir. Con el cursor encima."
+  },
+  "segmented-button-item.unselected.text.active": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.8902,
+        0.8902,
+        0.8902
+      ],
+      "hex": "#E3E3E3",
+      "alpha": 1
+    },
+    "alias": "color.grey.100",
+    "descripcion": "Etiqueta y detalle del segmento sin elegir: apagados en reposo, como en Lyft, y en el color del texto con el cursor y al pulsar. Al pulsar."
+  },
+  "segmented-button-item.unselected.text.default": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.7098,
+        0.7098,
+        0.7098
+      ],
+      "hex": "#B5B5B5",
+      "alpha": 1
+    },
+    "alias": "color.grey.300",
+    "descripcion": "Etiqueta y detalle del segmento sin elegir: apagados en reposo, como en Lyft, y en el color del texto con el cursor y al pulsar. En reposo."
+  },
+  "segmented-button-item.unselected.text.disabled": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.4196,
+        0.4196,
+        0.4196
+      ],
+      "hex": "#6B6B6B",
+      "alpha": 1
+    },
+    "alias": "color.grey.600",
+    "descripcion": "Etiqueta y detalle del segmento sin elegir: apagados en reposo, como en Lyft, y en el color del texto con el cursor y al pulsar. Deshabilitado."
+  },
+  "segmented-button-item.unselected.text.hover": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.8902,
+        0.8902,
+        0.8902
+      ],
+      "hex": "#E3E3E3",
+      "alpha": 1
+    },
+    "alias": "color.grey.100",
+    "descripcion": "Etiqueta y detalle del segmento sin elegir: apagados en reposo, como en Lyft, y en el color del texto con el cursor y al pulsar. Con el cursor encima."
+  },
+  "segmented-button.bg": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.102,
+        0.102,
+        0.102
+      ],
+      "hex": "#1A1A1A",
+      "alpha": 1
+    },
+    "alias": "color.grey.900",
+    "descripcion": "Fondo del contenedor, el del campo de solo lectura (text-field.box.bg.read-only): un carril hundido, para que la caja de superficie del elegido se vea encima. El fondo del campo editable, field.bg.default, es el mismo color que surface.raised en los dos temas (1,00:1) y la caja no se vería."
+  },
+  "segmented-button.border": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.549,
+        0.549,
+        0.549
+      ],
+      "hex": "#8C8C8C",
+      "alpha": 1
+    },
+    "alias": "color.grey.500",
+    "descripcion": "Borde del contenedor, el de los campos: es el límite del control y da 3:1 o más contra su fondo y contra las superficies en los dos temas (WCAG 1.4.11)."
+  },
+  "segmented-button.border-width": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 1,
+      "unit": "px"
+    },
+    "alias": "stroke.1",
+    "descripcion": "Grosor del borde del contenedor."
+  },
+  "segmented-button.detail.font-size": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 12,
+      "unit": "px"
+    },
+    "alias": "font.size.12",
+    "descripcion": "Tamaño del texto de detalle, menor que la etiqueta."
+  },
+  "segmented-button.detail.font-weight": {
+    "tipo": "fontWeight",
+    "valor": 400,
+    "alias": "font.weight.regular",
+    "descripcion": "Peso del texto de detalle, el del texto corrido: la etiqueta manda."
+  },
+  "segmented-button.detail.padding-vertical": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 6,
+      "unit": "px"
+    },
+    "alias": "space.6",
+    "descripcion": "Relleno encima de la etiqueta y debajo del detalle: con detalle, el alto lo da el contenido."
+  },
+  "segmented-button.font-family": {
+    "tipo": "fontFamily",
+    "valor": [
+      "Sharp Sans Disp No2",
+      "Poppins",
+      "Arial",
+      "sans-serif"
+    ],
+    "alias": "font.family.sans",
+    "descripcion": "Familia de la etiqueta y del texto de detalle."
+  },
+  "segmented-button.font-size": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 14,
+      "unit": "px"
+    },
+    "alias": "font.size.14",
+    "descripcion": "Tamaño de la etiqueta."
+  },
+  "segmented-button.font-weight": {
+    "tipo": "fontWeight",
+    "valor": 600,
+    "alias": "font.weight.semibold",
+    "descripcion": "Peso de la etiqueta, el mismo elegida o no: cambiar de peso al elegir ensancharía el texto."
+  },
+  "segmented-button.gap": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 0,
+      "unit": "px"
+    },
+    "alias": "space.0",
+    "descripcion": "Separación entre dos segmentos: ninguna, para que sus áreas se toquen sin pisarse; el aire lo da el relleno horizontal de cada segmento."
+  },
+  "segmented-button.height": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 40,
+      "unit": "px"
+    },
+    "alias": "space.40",
+    "descripcion": "Alto del contenedor con su borde y su relleno, el de un campo md (text-field.size.md.height), con config.type text o icon. Con detail lo da el contenido (detail.padding-vertical). El segmento mide height menos dos veces padding y border-width; el área que se pulsa la escribe cada implementación de plataforma."
+  },
+  "segmented-button.icon-size": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 20,
+      "unit": "px"
+    },
+    "alias": "space.20",
+    "descripcion": "Tamaño del icono con config.type icon."
+  },
+  "segmented-button.line-height": {
+    "tipo": "number",
+    "valor": 1.3,
+    "alias": "font.line-height.130",
+    "descripcion": "Interlineado de la etiqueta y del texto de detalle."
+  },
+  "segmented-button.padding": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 4,
+      "unit": "px"
+    },
+    "alias": "space.4",
+    "descripcion": "Aire entre el borde del contenedor y los segmentos, por los cuatro lados: la caja del elegido se ve dentro del carril, y cabe el anillo de foco (focus.width más focus.offset) sin salirse del borde."
+  },
+  "segmented-button.padding-horizontal": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 16,
+      "unit": "px"
+    },
+    "alias": "space.16",
+    "descripcion": "Relleno a izquierda y derecha del texto o del icono de cada segmento."
+  },
+  "segmented-button.radius": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 8,
+      "unit": "px"
+    },
+    "alias": "radius.8",
+    "descripcion": "Esquinas del contenedor, las de un campo (text-field.radius): ni la píldora del Tag ni la fila sin caja del Tabs."
+  },
+  "segmented-button.transition-duration": {
+    "tipo": "duration",
+    "valor": {
+      "value": 200,
+      "unit": "ms"
+    },
+    "alias": "duration.200",
+    "descripcion": "Lo que tarda la caja del elegido en deslizarse de un segmento a otro. Sin movimiento si la persona lo ha pedido en su sistema."
+  },
+  "segmented-button.transition-easing": {
+    "tipo": "cubicBezier",
+    "valor": [
+      0,
+      0,
+      0.58,
+      1
+    ],
+    "alias": "easing.ease-out",
+    "descripcion": "Curva del deslizamiento de la caja: sale rápida y frena al llegar."
+  },
   "select-option.bg.active": {
     "tipo": "color",
     "valor": {

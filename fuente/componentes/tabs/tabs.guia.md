@@ -15,7 +15,7 @@ three-tabs count: Información del producto
 Su vecino más parecido es el BottomNav, que también es una fila de destinos con uno elegido: el BottomNav cambia de **sección de la
 app** y vive abajo en todas sus pantallas; el Tabs cambia de **vista dentro de una pantalla** y vive encima de esa vista. Un Stepper
 también enseña una cosa a la vez, pero en un orden que hay que recorrer; las pestañas se visitan en cualquier orden. Y un RadioGroup o
-una SelectionCard eligen un valor que se guarda; elegir una pestaña solo cambia lo que se ve.
+una SelectionCard eligen un valor que se guarda, y también un SegmentedButton si son de dos a cinco opciones cortas y homogéneas a la vista; elegir una pestaña solo cambia lo que se ve.
 
 ## Casos de uso
 
@@ -43,7 +43,7 @@ five-tabs count: Mis pedidos
 
 - Para las secciones principales de la app: eso es el BottomNav.
 - Para los pasos de un proceso que se recorren en orden: eso es un Stepper.
-- Para elegir un valor que se guarda, como una talla o un plazo: eso es un RadioGroup o una SelectionCard.
+- Para elegir un valor que se guarda, como una talla o un plazo: eso es un RadioGroup o una SelectionCard, o un SegmentedButton si son de dos a cinco opciones cortas y homogéneas a la vista.
 - Con una sola vista, o con más de cinco: con más hace falta otra forma de organizar el contenido.
 - Una pestaña deshabilitada, o que aparece y desaparece según lo que haya dentro.
 - Para filtrar una lista: los filtros cambian lo que se ve dentro de la misma vista y van en Tag.
@@ -106,3 +106,4 @@ guía del Tab.
 - 23/11/2026 · **En iOS lo pinta el sistema, y el contrato lo dice** (`systemRendered`, norma 1.4.0; decisión del responsable del DSDD, CDS-T72). Los tokens del Tabs son de Web y Android: en iOS el generador ya no crea sus variables, que nada usaba, y la spec y la ficha lo dicen con su motivo.
 - 29/11/2026 · **En iOS, el Tabs es de marca, igual que en Android** (decisión del responsable del DSDD, CDS-T72). Sustituye la parte de iOS de las decisiones del 20/11 sobre el componente en las tres plataformas (el control segmentado y el Tab en `not-applicable`), el límite de dos a cuatro y el selector de menú con más de cuatro vistas, la frase de iOS de «Cambiar de vista no es elegir un valor», y la del 23/11 sobre `systemRendered`. Producción ya usa en iOS una pestaña propia igual a la de Android (el TabList `3:4`, con su subrayado, los rasgos `.button` y `.selected` y 44 × 44 pt), y casi toda la app es igual en las dos plataformas. En iOS rigen las mismas reglas que en Android: de dos a cinco pestañas que se desplazan y nunca se recortan, con el contador en línea, y el Tab aplica en iOS. Desaparece el selector de menú, que solo existía por el límite de cuatro del control segmentado. Es el criterio general del DSDD desde este día: todo componente es de marca e igual en las dos apps, y al sistema solo va lo que pinta el sistema operativo (teclados, barras del sistema, alertas, hojas de acciones, la hoja de compartir). El contrato deja de llevar `systemRendered`, que se queda en la norma sin ningún componente que lo use.
 - 20/11/2026 · Todas estas decisiones son propuesta de /dsdd, a petición del responsable del sistema de diseño. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
+- 13/12/2026 · **Elegir un valor también puede ser un SegmentedButton** (CDS-T126; frontera decidida por el responsable del DSDD el 13/12/2026, como la de Lyft): elige un valor entre dos y cinco opciones cortas y homogéneas, todas a la vista. No filtra, no navega ni cambia el contenido de la pantalla: eso sigue siendo del Tabs, y la decisión del 20/11/2026 «Cambiar de vista no es elegir un valor» sigue valiendo. Se añade donde la Definición dice qué es elegir un valor y en «Cuándo no usarlo», en su sitio y sin mover ninguna línea. Contrato 0.3.1.

@@ -95,3 +95,4 @@ DsTabs(
 |---|---|---|---|
 | 0.1.0 | 20/11/2026 | Beta | Primera versión, desde el TabList de Android de producción como inventario de casos: hasta cinco pestañas que se desplazan, sin el límite de dos de la V1.1 |
 | 0.1.1 | 09/12/2026 | Beta | Nombres de token del código de ejemplo, los que genera `herramientas/tokens` (CDS-T116, F3) |
+| 0.1.2 | 13/12/2026 | Beta | El SegmentedButton, en «Cuándo no usarlo» como forma de elegir un valor, en la guía y el contrato 0.3.1 (CDS-T126). Sin cambios en esta plataforma |

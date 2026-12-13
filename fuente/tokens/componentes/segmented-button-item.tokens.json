@@ -1,0 +1,288 @@
+{
+  "segmented-button-item": {
+    "$description": "Tokens del SegmentedButtonItem, el segmento del SegmentedButton. Regla: componente → semántico → primitivo. Propuesta de /dsdd (13/12/2026, CDS-T126; frontera «como Lyft, solo elegir»). Las medidas son las del SegmentedButton (segmented-button.*): aquí, los colores de cada situación, el radio, el borde y el anillo de foco.",
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.xs}",
+      "$description": "Esquinas de cada segmento y de la caja del elegido: las del contenedor menos su relleno y su borde, para que las dos curvas vayan paralelas."
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.1}",
+      "$description": "Grosor del borde del segmento: se ve en el elegido; en los demás es transparente, para que todos midan lo mismo."
+    },
+    "unselected": {
+      "$description": "Segmento sin elegir: sin caja, sobre el carril del contenedor.",
+      "bg": {
+        "$description": "Fondo del segmento sin elegir: transparente, y sombreado con el cursor y al pulsar",
+        "default": {
+          "$type": "color",
+          "$value": "{action.tertiary.bg.default}",
+          "$description": "Fondo del segmento sin elegir: transparente, y sombreado con el cursor y al pulsar. En reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{surface.states.hover-subtle}",
+          "$description": "Fondo del segmento sin elegir: transparente, y sombreado con el cursor y al pulsar. Con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{surface.states.active-subtle}",
+          "$description": "Fondo del segmento sin elegir: transparente, y sombreado con el cursor y al pulsar. Al pulsar."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.tertiary.bg.disabled}",
+          "$description": "Fondo del segmento sin elegir: transparente, y sombreado con el cursor y al pulsar. Deshabilitado."
+        }
+      },
+      "border": {
+        "$description": "Borde del segmento sin elegir: transparente",
+        "default": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.default}",
+          "$description": "Borde del segmento sin elegir: transparente. En reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.hover}",
+          "$description": "Borde del segmento sin elegir: transparente. Con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.active}",
+          "$description": "Borde del segmento sin elegir: transparente. Al pulsar."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.disabled}",
+          "$description": "Borde del segmento sin elegir: transparente. Deshabilitado."
+        }
+      },
+      "text": {
+        "$description": "Etiqueta y detalle del segmento sin elegir: apagados en reposo, como en Lyft, y en el color del texto con el cursor y al pulsar",
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.secondary}",
+          "$description": "Etiqueta y detalle del segmento sin elegir: apagados en reposo, como en Lyft, y en el color del texto con el cursor y al pulsar. En reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Etiqueta y detalle del segmento sin elegir: apagados en reposo, como en Lyft, y en el color del texto con el cursor y al pulsar. Con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Etiqueta y detalle del segmento sin elegir: apagados en reposo, como en Lyft, y en el color del texto con el cursor y al pulsar. Al pulsar."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}",
+          "$description": "Etiqueta y detalle del segmento sin elegir: apagados en reposo, como en Lyft, y en el color del texto con el cursor y al pulsar. Deshabilitado."
+        }
+      },
+      "icon": {
+        "$description": "Icono del segmento sin elegir",
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.secondary}",
+          "$description": "Icono del segmento sin elegir. En reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{icon.default}",
+          "$description": "Icono del segmento sin elegir. Con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{icon.default}",
+          "$description": "Icono del segmento sin elegir. Al pulsar."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}",
+          "$description": "Icono del segmento sin elegir. Deshabilitado."
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Color del anillo de foco."
+      }
+    },
+    "selected": {
+      "$description": "Segmento elegido: una caja de superficie con borde dentro del carril, como en Lyft.",
+      "bg": {
+        "$description": "Fondo del segmento elegido, la superficie elevada: se distingue del carril por su borde",
+        "default": {
+          "$type": "color",
+          "$value": "{surface.raised}",
+          "$description": "Fondo del segmento elegido, la superficie elevada: se distingue del carril por su borde. En reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{surface.raised}",
+          "$description": "Fondo del segmento elegido, la superficie elevada: se distingue del carril por su borde. Con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{surface.raised}",
+          "$description": "Fondo del segmento elegido, la superficie elevada: se distingue del carril por su borde. Al pulsar."
+        }
+      },
+      "border": {
+        "$description": "Borde de la caja del elegido, el de los campos: es lo que marca la elección, con 3:1 o más contra el carril y contra su propio fondo en los dos temas (WCAG 1.4.11)",
+        "default": {
+          "$type": "color",
+          "$value": "{field.border.strong}",
+          "$description": "Borde de la caja del elegido, el de los campos: es lo que marca la elección, con 3:1 o más contra el carril y contra su propio fondo en los dos temas (WCAG 1.4.11). En reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{field.border.hover}",
+          "$description": "Borde de la caja del elegido, el de los campos: es lo que marca la elección, con 3:1 o más contra el carril y contra su propio fondo en los dos temas (WCAG 1.4.11). Con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{field.border.hover}",
+          "$description": "Borde de la caja del elegido, el de los campos: es lo que marca la elección, con 3:1 o más contra el carril y contra su propio fondo en los dos temas (WCAG 1.4.11). Al pulsar."
+        }
+      },
+      "text": {
+        "$description": "Etiqueta y detalle del segmento elegido",
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Etiqueta y detalle del segmento elegido. En reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Etiqueta y detalle del segmento elegido. Con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{text.body.default}",
+          "$description": "Etiqueta y detalle del segmento elegido. Al pulsar."
+        }
+      },
+      "icon": {
+        "$description": "Icono del segmento elegido",
+        "default": {
+          "$type": "color",
+          "$value": "{icon.default}",
+          "$description": "Icono del segmento elegido. En reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{icon.default}",
+          "$description": "Icono del segmento elegido. Con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{icon.default}",
+          "$description": "Icono del segmento elegido. Al pulsar."
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Color del anillo de foco."
+      }
+    },
+    "emphasized": {
+      "$description": "Segmento elegido con config.emphasized del SegmentedButton (énfasis primario): la caja rellena del color de marca, solo cuando el control es la acción principal de la pantalla. Es la familia de relleno de selección de /dsdd: action.primary.bg.* no llega al 3:1 en Coppel Dark (2,82, 1,94 y 1,31 contra surface.raised).",
+      "bg": {
+        "$description": "Relleno de marca del elegido",
+        "default": {
+          "$type": "color",
+          "$value": "{action.secondary.border.default}",
+          "$description": "Relleno de marca del elegido. En reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.secondary.border.hover}",
+          "$description": "Relleno de marca del elegido. Con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.secondary.border.active}",
+          "$description": "Relleno de marca del elegido. Al pulsar."
+        }
+      },
+      "border": {
+        "$description": "Borde del elegido, del mismo color que su relleno",
+        "default": {
+          "$type": "color",
+          "$value": "{action.secondary.border.default}",
+          "$description": "Borde del elegido, del mismo color que su relleno. En reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.secondary.border.hover}",
+          "$description": "Borde del elegido, del mismo color que su relleno. Con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.secondary.border.active}",
+          "$description": "Borde del elegido, del mismo color que su relleno. Al pulsar."
+        }
+      },
+      "text": {
+        "$description": "Etiqueta y detalle sobre el relleno de marca",
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.inverse}",
+          "$description": "Etiqueta y detalle sobre el relleno de marca. En reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{text.body.inverse}",
+          "$description": "Etiqueta y detalle sobre el relleno de marca. Con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{text.body.inverse}",
+          "$description": "Etiqueta y detalle sobre el relleno de marca. Al pulsar."
+        }
+      },
+      "icon": {
+        "$description": "Icono sobre el relleno de marca",
+        "default": {
+          "$type": "color",
+          "$value": "{icon.inverse}",
+          "$description": "Icono sobre el relleno de marca. En reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{icon.inverse}",
+          "$description": "Icono sobre el relleno de marca. Con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{icon.inverse}",
+          "$description": "Icono sobre el relleno de marca. Al pulsar."
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.default}",
+        "$description": "Color del anillo de foco: va por fuera del relleno de marca, separado por focus.offset de carril, porque es el mismo azul que el relleno en los dos temas (1,00:1)."
+      }
+    },
+    "focus-ring": {
+      "$description": "El anillo de foco de teclado.",
+      "width": {
+        "$type": "dimension",
+        "$value": "{focus.width}",
+        "$description": "Grosor del anillo de foco."
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{focus.offset}",
+        "$description": "Separación del anillo por fuera del segmento: el anillo cae en el aire del carril (segmented-button.padding) y sobre el relleno lateral del vecino, sin tapar su contenido."
+      }
+    }
+  }
+}

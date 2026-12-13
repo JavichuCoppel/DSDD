@@ -1,0 +1,149 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.3.0",
+  "id": "segmented-button-item",
+  "name": "SegmentedButtonItem",
+  "version": "0.1.0",
+  "category": "inputs",
+  "description": "Ofrece una de las opciones de un SegmentedButton, con su etiqueta, su etiqueta y un texto de detalle, o su icono, y dice si es la elegida. Nunca se usa suelto: vive dentro del SegmentedButton, que es quien guarda la opción elegida.",
+  "partOf": "segmented-button",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "beta",
+    "android": "beta",
+    "ios": "beta"
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "interactive": true,
+      "description": "El segmento entero, del alto del carril menos su relleno, con el contenido centrado y las esquinas de segmented-button-item.radius. Elegido, es una caja de superficie con borde (segmented-button-item.selected.*), o rellena del color de marca con el énfasis primario (segmented-button-item.emphasized.*); sin elegir, no tiene caja y se sombrea con el cursor y al pulsar. Se pulsa en cualquier punto. No es un Button ni un IconButton: es una pieza del SegmentedButton."
+    },
+    {
+      "name": "icon",
+      "kind": "icon",
+      "presentWhen": "data.icon",
+      "description": "El icono de la opción, de la librería, en lugar del texto (config.type icon del SegmentedButton): con él, data.label no se ve y es el nombre accesible."
+    },
+    {
+      "name": "label",
+      "kind": "text",
+      "required": true,
+      "description": "El nombre de la opción, en una línea y nunca recortado. Con data.icon no se ve: es el nombre accesible del segmento."
+    },
+    {
+      "name": "detail",
+      "kind": "text",
+      "presentWhen": "data.detail",
+      "description": "El texto de detalle, debajo de la etiqueta y más pequeño (config.type detail del SegmentedButton): el dato que ayuda a decidir, como el importe de cada plazo. En una línea y nunca recortado."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador del segmento para los tests (por ejemplo, credit-term-12)."
+  },
+  "data": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "El valor que identifica la opción dentro del SegmentedButton («12»). No se pinta: es lo que recibe onValueChange del SegmentedButton y lo que guarda su bindings.value."
+    },
+    {
+      "name": "icon",
+      "type": "icon",
+      "part": "icon",
+      "description": "Un icono de la librería del DSDD en lugar del texto, como home y store para la entrega a domicilio o en tienda. Solo con config.type icon del SegmentedButton, y entonces en todos los segmentos."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "part": "label",
+      "maxWords": 2,
+      "description": "El nombre de la opción, de una o dos palabras y sin punto final («12 meses», «$500»). Se pinta entero; con data.icon no se ve y es el nombre accesible («A domicilio»)."
+    },
+    {
+      "name": "detail",
+      "type": "string",
+      "part": "detail",
+      "maxWords": 3,
+      "description": "El dato que ayuda a decidir, debajo de la etiqueta («$1,250 al mes»). Solo con config.type detail del SegmentedButton, y entonces en todos los segmentos. Se anuncia detrás de la etiqueta."
+    }
+  ],
+  "bindings": [],
+  "config": [],
+  "state": [
+    {
+      "name": "selected",
+      "type": "boolean",
+      "default": false,
+      "part": "container",
+      "tokens": [
+        "segmented-button-item.selected.*",
+        "segmented-button-item.emphasized.*"
+      ],
+      "description": "Si es la opción elegida: su data.value es el bindings.value del SegmentedButton. Lo pone el SegmentedButton, no se cambia segmento por segmento. Se ve en la caja de superficie con borde, o en el relleno de marca con config.emphasized del SegmentedButton, con el texto en el color del texto."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Esta opción no se puede elegir ahora, y el foco la salta. Debe explicarse por qué en la pantalla. Nunca el segmento elegido.",
+      "overrides": [
+        "interactions"
+      ]
+    }
+  ],
+  "interactions": {
+    "container": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "radio",
+    "keyboard": [
+      "select"
+    ],
+    "properties": [
+      {
+        "name": "hint",
+        "type": "string",
+        "description": "Pista adicional que no está en la pantalla, como por qué un segmento deshabilitado no se puede elegir si la pantalla no lo dice junto a él."
+      }
+    ]
+  },
+  "events": [],
+  "constraints": [
+    {
+      "when": {
+        "state.disabled": true
+      },
+      "require": {
+        "absent": "state.selected"
+      },
+      "severity": "error",
+      "message": "El segmento elegido no puede estar deshabilitado: siempre hay uno elegido y tiene que poder verse qué es."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Dentro de un SegmentedButton, siempre: él guarda la opción elegida y avisa del cambio.",
+      "Con data.label siempre, también con icono: es su nombre accesible.",
+      "Con el mismo ancho que los demás segmentos del grupo."
+    ],
+    "never": [
+      "Un segmento suelto, fuera de un SegmentedButton.",
+      "Con el icono y el texto visibles a la vez, o con data.icon y data.detail.",
+      "El segmento elegido marcado solo con el color del texto.",
+      "Deshabilitado sin explicar en la pantalla por qué, o siendo el elegido."
+    ]
+  }
+}

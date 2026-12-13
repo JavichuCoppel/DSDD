@@ -4,7 +4,7 @@
   "kind": "guideline",
   "id": "filters",
   "name": "Filters",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "status": "beta",
   "description": "Cómo se acota un listado: dónde van los filtros según la plataforma y el ancho, cuándo se aplican, qué control lleva cada faceta, cómo se enseñan y se quitan los filtros aplicados, dónde va «Ordenar por» y qué pasa si no queda nada.",
   "owner": "Equipo DSDD",

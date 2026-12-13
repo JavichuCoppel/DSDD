@@ -2970,6 +2970,103 @@
   --search-field-value-text-default: var(--field-text-default);
   --search-field-value-text-disabled: var(--field-text-disabled);
   --search-field-value-text-placeholder: var(--field-text-placeholder);
+  --segmented-button-bg: var(--surface-background-subtle);
+  --segmented-button-border: var(--field-border-strong);
+  /* Grosor de borde de 1 px */
+  --segmented-button-border-width: var(--border-width-1);
+  /* Igual que typography.body.sm. */
+  --segmented-button-detail-font-size: var(--font-size-body-sm);
+  /* Texto corrido. */
+  --segmented-button-detail-font-weight: var(--font-weight-body);
+  /* Relleno encima de la etiqueta y debajo del detalle: con detalle, el alto lo da el contenido. */
+  --segmented-button-detail-padding-vertical: var(--spacing-6);
+  --segmented-button-font-family: var(--typeface-label);
+  /* Control por defecto. */
+  --segmented-button-font-size: var(--font-size-label-md);
+  /* Texto de controles. */
+  --segmented-button-font-weight: var(--font-weight-label);
+  /* Separación entre dos segmentos: ninguna, para que sus áreas se toquen sin pisarse; el aire lo da el relleno horizontal de cada segmento. */
+  --segmented-button-gap: var(--spacing-none);
+  /* Alto del contenedor con su borde y su relleno, el de un campo md (text-field.size.md.height), con config.type text o icon. Con detail lo da el contenido (detail.padding-vertical). El segmento mide height menos dos veces padding y border-width; el área que se pulsa la escribe cada implementación de plataforma. */
+  --segmented-button-height: var(--size-control-md);
+  /* Tamaño del icono con config.type icon. */
+  --segmented-button-icon-size: var(--size-icon-md);
+  /* Grosor de borde de 1 px */
+  --segmented-button-item-border-width: var(--border-width-1);
+  /* Borde pulsado. */
+  --segmented-button-item-emphasized-bg-active: var(--action-secondary-border-active);
+  /* Borde en reposo. */
+  --segmented-button-item-emphasized-bg-default: var(--action-secondary-border-default);
+  /* Borde con el cursor encima. */
+  --segmented-button-item-emphasized-bg-hover: var(--action-secondary-border-hover);
+  /* Borde pulsado. */
+  --segmented-button-item-emphasized-border-active: var(--action-secondary-border-active);
+  /* Borde en reposo. */
+  --segmented-button-item-emphasized-border-default: var(--action-secondary-border-default);
+  /* Borde con el cursor encima. */
+  --segmented-button-item-emphasized-border-hover: var(--action-secondary-border-hover);
+  --segmented-button-item-emphasized-focus-ring: var(--focus-color-default);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
+  --segmented-button-item-emphasized-icon-active: var(--icon-inverse);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
+  --segmented-button-item-emphasized-icon-default: var(--icon-inverse);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
+  --segmented-button-item-emphasized-icon-hover: var(--icon-inverse);
+  --segmented-button-item-emphasized-text-active: var(--text-body-inverse);
+  --segmented-button-item-emphasized-text-default: var(--text-body-inverse);
+  --segmented-button-item-emphasized-text-hover: var(--text-body-inverse);
+  /* Separación entre el control y su anillo de foco. */
+  --segmented-button-item-focus-ring-offset: 2px;
+  /* Grosor del anillo de foco. */
+  --segmented-button-item-focus-ring-width: var(--focus-width);
+  --segmented-button-item-radius: var(--rounded-xs);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
+  --segmented-button-item-selected-bg-active: var(--surface-raised);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
+  --segmented-button-item-selected-bg-default: var(--surface-raised);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
+  --segmented-button-item-selected-bg-hover: var(--surface-raised);
+  --segmented-button-item-selected-border-active: var(--field-border-hover);
+  --segmented-button-item-selected-border-default: var(--field-border-strong);
+  --segmented-button-item-selected-border-hover: var(--field-border-hover);
+  --segmented-button-item-selected-focus-ring: var(--focus-color-default);
+  --segmented-button-item-selected-icon-active: var(--icon-default);
+  --segmented-button-item-selected-icon-default: var(--icon-default);
+  --segmented-button-item-selected-icon-hover: var(--icon-default);
+  --segmented-button-item-selected-text-active: var(--text-body-default);
+  --segmented-button-item-selected-text-default: var(--text-body-default);
+  --segmented-button-item-selected-text-hover: var(--text-body-default);
+  --segmented-button-item-unselected-bg-active: var(--surface-states-active-subtle);
+  /* Fondo en reposo. Transparente: esta variante no lo pinta. */
+  --segmented-button-item-unselected-bg-default: var(--action-tertiary-bg-default);
+  /* Fondo deshabilitado. Transparente: esta variante no lo pinta. */
+  --segmented-button-item-unselected-bg-disabled: var(--action-tertiary-bg-disabled);
+  --segmented-button-item-unselected-bg-hover: var(--surface-states-hover-subtle);
+  /* Borde pulsado. Transparente: esta variante no lo pinta. */
+  --segmented-button-item-unselected-border-active: var(--action-tertiary-border-active);
+  /* Borde en reposo. Transparente: esta variante no lo pinta. */
+  --segmented-button-item-unselected-border-default: var(--action-tertiary-border-default);
+  /* Borde deshabilitado. Transparente: esta variante no lo pinta. */
+  --segmented-button-item-unselected-border-disabled: var(--action-tertiary-border-disabled);
+  /* Borde con el cursor encima. Transparente: esta variante no lo pinta. */
+  --segmented-button-item-unselected-border-hover: var(--action-tertiary-border-hover);
+  --segmented-button-item-unselected-focus-ring: var(--focus-color-default);
+  --segmented-button-item-unselected-icon-active: var(--icon-default);
+  --segmented-button-item-unselected-icon-default: var(--text-body-secondary);
+  --segmented-button-item-unselected-icon-disabled: var(--text-disabled);
+  --segmented-button-item-unselected-icon-hover: var(--icon-default);
+  --segmented-button-item-unselected-text-active: var(--text-body-default);
+  --segmented-button-item-unselected-text-default: var(--text-body-secondary);
+  --segmented-button-item-unselected-text-disabled: var(--text-disabled);
+  --segmented-button-item-unselected-text-hover: var(--text-body-default);
+  --segmented-button-line-height: var(--line-height-label);
+  /* Aire entre el borde del contenedor y los segmentos, por los cuatro lados: la caja del elegido se ve dentro del carril, y cabe el anillo de foco (focus.width más focus.offset) sin salirse del borde. */
+  --segmented-button-padding: var(--spacing-4);
+  /* Relleno a izquierda y derecha del texto o del icono de cada segmento. */
+  --segmented-button-padding-horizontal: var(--spacing-16);
+  --segmented-button-radius: var(--rounded-sm);
+  --segmented-button-transition-duration: var(--motion-duration-base);
+  --segmented-button-transition-easing: var(--motion-easing-enter);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --select-box-bg-default: var(--field-bg-default);
   --select-box-bg-disabled: var(--field-bg-disabled);
@@ -7454,6 +7551,103 @@
   --search-field-value-text-default: var(--field-text-default);
   --search-field-value-text-disabled: var(--field-text-disabled);
   --search-field-value-text-placeholder: var(--field-text-placeholder);
+  --segmented-button-bg: var(--surface-background-subtle);
+  --segmented-button-border: var(--field-border-strong);
+  /* Grosor de borde de 1 px */
+  --segmented-button-border-width: var(--border-width-1);
+  /* Igual que typography.body.sm. */
+  --segmented-button-detail-font-size: var(--font-size-body-sm);
+  /* Texto corrido. */
+  --segmented-button-detail-font-weight: var(--font-weight-body);
+  /* Relleno encima de la etiqueta y debajo del detalle: con detalle, el alto lo da el contenido. */
+  --segmented-button-detail-padding-vertical: var(--spacing-6);
+  --segmented-button-font-family: var(--typeface-label);
+  /* Control por defecto. */
+  --segmented-button-font-size: var(--font-size-label-md);
+  /* Texto de controles. */
+  --segmented-button-font-weight: var(--font-weight-label);
+  /* Separación entre dos segmentos: ninguna, para que sus áreas se toquen sin pisarse; el aire lo da el relleno horizontal de cada segmento. */
+  --segmented-button-gap: var(--spacing-none);
+  /* Alto del contenedor con su borde y su relleno, el de un campo md (text-field.size.md.height), con config.type text o icon. Con detail lo da el contenido (detail.padding-vertical). El segmento mide height menos dos veces padding y border-width; el área que se pulsa la escribe cada implementación de plataforma. */
+  --segmented-button-height: var(--size-control-md);
+  /* Tamaño del icono con config.type icon. */
+  --segmented-button-icon-size: var(--size-icon-md);
+  /* Grosor de borde de 1 px */
+  --segmented-button-item-border-width: var(--border-width-1);
+  /* Borde pulsado. */
+  --segmented-button-item-emphasized-bg-active: var(--action-secondary-border-active);
+  /* Borde en reposo. */
+  --segmented-button-item-emphasized-bg-default: var(--action-secondary-border-default);
+  /* Borde con el cursor encima. */
+  --segmented-button-item-emphasized-bg-hover: var(--action-secondary-border-hover);
+  /* Borde pulsado. */
+  --segmented-button-item-emphasized-border-active: var(--action-secondary-border-active);
+  /* Borde en reposo. */
+  --segmented-button-item-emphasized-border-default: var(--action-secondary-border-default);
+  /* Borde con el cursor encima. */
+  --segmented-button-item-emphasized-border-hover: var(--action-secondary-border-hover);
+  --segmented-button-item-emphasized-focus-ring: var(--focus-color-default);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
+  --segmented-button-item-emphasized-icon-active: var(--icon-inverse);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
+  --segmented-button-item-emphasized-icon-default: var(--icon-inverse);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
+  --segmented-button-item-emphasized-icon-hover: var(--icon-inverse);
+  --segmented-button-item-emphasized-text-active: var(--text-body-inverse);
+  --segmented-button-item-emphasized-text-default: var(--text-body-inverse);
+  --segmented-button-item-emphasized-text-hover: var(--text-body-inverse);
+  /* Separación entre el control y su anillo de foco. */
+  --segmented-button-item-focus-ring-offset: 2px;
+  /* Grosor del anillo de foco. */
+  --segmented-button-item-focus-ring-width: var(--focus-width);
+  --segmented-button-item-radius: var(--rounded-xs);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
+  --segmented-button-item-selected-bg-active: var(--surface-raised);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
+  --segmented-button-item-selected-bg-default: var(--surface-raised);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
+  --segmented-button-item-selected-bg-hover: var(--surface-raised);
+  --segmented-button-item-selected-border-active: var(--field-border-hover);
+  --segmented-button-item-selected-border-default: var(--field-border-strong);
+  --segmented-button-item-selected-border-hover: var(--field-border-hover);
+  --segmented-button-item-selected-focus-ring: var(--focus-color-default);
+  --segmented-button-item-selected-icon-active: var(--icon-default);
+  --segmented-button-item-selected-icon-default: var(--icon-default);
+  --segmented-button-item-selected-icon-hover: var(--icon-default);
+  --segmented-button-item-selected-text-active: var(--text-body-default);
+  --segmented-button-item-selected-text-default: var(--text-body-default);
+  --segmented-button-item-selected-text-hover: var(--text-body-default);
+  --segmented-button-item-unselected-bg-active: var(--surface-states-active-subtle);
+  /* Fondo en reposo. Transparente: esta variante no lo pinta. */
+  --segmented-button-item-unselected-bg-default: var(--action-tertiary-bg-default);
+  /* Fondo deshabilitado. Transparente: esta variante no lo pinta. */
+  --segmented-button-item-unselected-bg-disabled: var(--action-tertiary-bg-disabled);
+  --segmented-button-item-unselected-bg-hover: var(--surface-states-hover-subtle);
+  /* Borde pulsado. Transparente: esta variante no lo pinta. */
+  --segmented-button-item-unselected-border-active: var(--action-tertiary-border-active);
+  /* Borde en reposo. Transparente: esta variante no lo pinta. */
+  --segmented-button-item-unselected-border-default: var(--action-tertiary-border-default);
+  /* Borde deshabilitado. Transparente: esta variante no lo pinta. */
+  --segmented-button-item-unselected-border-disabled: var(--action-tertiary-border-disabled);
+  /* Borde con el cursor encima. Transparente: esta variante no lo pinta. */
+  --segmented-button-item-unselected-border-hover: var(--action-tertiary-border-hover);
+  --segmented-button-item-unselected-focus-ring: var(--focus-color-default);
+  --segmented-button-item-unselected-icon-active: var(--icon-default);
+  --segmented-button-item-unselected-icon-default: var(--text-body-secondary);
+  --segmented-button-item-unselected-icon-disabled: var(--text-disabled);
+  --segmented-button-item-unselected-icon-hover: var(--icon-default);
+  --segmented-button-item-unselected-text-active: var(--text-body-default);
+  --segmented-button-item-unselected-text-default: var(--text-body-secondary);
+  --segmented-button-item-unselected-text-disabled: var(--text-disabled);
+  --segmented-button-item-unselected-text-hover: var(--text-body-default);
+  --segmented-button-line-height: var(--line-height-label);
+  /* Aire entre el borde del contenedor y los segmentos, por los cuatro lados: la caja del elegido se ve dentro del carril, y cabe el anillo de foco (focus.width más focus.offset) sin salirse del borde. */
+  --segmented-button-padding: var(--spacing-4);
+  /* Relleno a izquierda y derecha del texto o del icono de cada segmento. */
+  --segmented-button-padding-horizontal: var(--spacing-16);
+  --segmented-button-radius: var(--rounded-sm);
+  --segmented-button-transition-duration: var(--motion-duration-base);
+  --segmented-button-transition-easing: var(--motion-easing-enter);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --select-box-bg-default: var(--field-bg-default);
   --select-box-bg-disabled: var(--field-bg-disabled);

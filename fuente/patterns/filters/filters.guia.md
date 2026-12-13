@@ -161,7 +161,7 @@ Select y el EmptyState, y enlaza a ellas. Borrador en `beta` hasta revisarlo con
 - 08/12/2026 · **Ordenar va con filtrar en el panel y aparte en la columna.** Producción de iOS lo tenía en una hoja propia, con una lista
   que marca la opción. Con dos botones, «Ordenar» y «Filtrar», en una pantalla estrecha hay dos hojas para una misma tarea; en una sola,
   «Filtrar y ordenar», una. En la web ancha hay sitio: un Select encima de los resultados, como en la mayoría de las tiendas. En el
-  panel es un RadioGroup porque son pocas opciones que se ven todas, y el Select lo deja para entre 5 y 15
+  panel es un RadioGroup porque son pocas opciones que se ven todas, y el Select lo deja para entre 6 y 15
   (`fuente/componentes/select/select.guia.md:32`).
 - 08/12/2026 · **Valores cortos en Tag, nombres en CheckboxGroup.** El Select no sirve para los valores de un filtro
   (`fuente/componentes/select/select.guia.md:137`), y la talla de un listado es un Tag, no un VariantSelector
@@ -202,3 +202,5 @@ Select y el EmptyState, y enlaza a ellas. Borrador en `beta` hasta revisarlo con
 - ¿Qué opciones tiene «Ordenar por» y cuál va por defecto? Producción de iOS tenía «Relevancia», «Marcas», «Nombre», «Menor precio» y
   «Mayor precio». Esta guía usa «Más relevantes» como ejemplo.
 - ¿Los filtros de una categoría se conservan al pasar a otra categoría, o se reinician como con una búsqueda nueva?
+- 13/12/2026 · **El Select, de 6 a 15 opciones** (CDS-T126): con el SegmentedButton, que cubre de dos a cinco, la regla del Select pasó de
+  «entre 5 y 15» a «entre 6 y 15» (`fuente/componentes/select/select.guia.md:32`), y esta guía la cita así.

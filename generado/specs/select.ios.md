@@ -1,6 +1,6 @@
 # Select · iOS
 
-**Versión del contrato:** 0.3.0 · **Categoría:** inputs · **Responsable:** Equipo DSDD · **Estado en iOS:** beta · **Tecnologías:** UIKit, SwiftUI
+**Versión del contrato:** 0.3.1 · **Categoría:** inputs · **Responsable:** Equipo DSDD · **Estado en iOS:** beta · **Tecnologías:** UIKit, SwiftUI
 
 ## Propósito y alcance
 
@@ -14,7 +14,7 @@ El Select sirve para elegir una opción de una lista cerrada: un estado de la re
 filled required helper: Estado de entrega
 ```
 
-Comparte con el TextField la etiqueta, la marca de obligatorio, la caja, el texto de ayuda, el de error y los tokens `field.*`. La diferencia es que no se escribe: se elige. Para escribir un dato libre está el TextField; para ver todas las opciones a la vez, si son pocas, el RadioGroup, o la SelectionCard si cada una necesita un icono o una descripción para compararse.
+Comparte con el TextField la etiqueta, la marca de obligatorio, la caja, el texto de ayuda, el de error y los tokens `field.*`. La diferencia es que no se escribe: se elige. Para escribir un dato libre está el TextField; para ver todas las opciones a la vez, si son pocas, el RadioGroup, el SegmentedButton si son de dos a cinco cortas y homogéneas, o la SelectionCard si cada una necesita un icono o una descripción para compararse.
 
 Esta spec se genera desde `componentes/select/select.contrato.json`, `componentes/select/select.guia.md`, `componentes/select/select.ios.md`, `tokens/componentes/select.tokens.json`, `componentes/select-option/select-option.contrato.json`, `componentes/select-option/select-option.guia.md`, `componentes/select-option/select-option.ios.md`, `tokens/componentes/select-option.tokens.json`. Es una copia: cualquier cambio se hace en la Fuente de verdad y la spec se vuelve a generar.
 
@@ -37,7 +37,7 @@ filled helper: Motivo de devolución
 
 - La etiqueta encima de la caja, siempre visible: corta, con mayúscula inicial y sin punto final.
 - Opciones cortas, que se distinguen por su primera palabra, en un orden que se entienda: alfabético, por frecuencia o el natural del dato.
-- Entre 5 y 15 opciones. Con menos, se ven todas en un RadioGroup; con muchas más, la persona busca: eso es un SearchField.
+- Entre 6 y 15 opciones. Con cinco o menos, se ven todas en un RadioGroup, o en un SegmentedButton si son de dos a cinco, cortas y homogéneas; con muchas más, la persona busca: eso es un SearchField.
 - El error se enseña al salir del campo y dice cómo corregirlo, en `data.errorText`.
 - El mismo `config.size` que el resto de campos del formulario; en las apps, `lg`.
 
@@ -696,7 +696,7 @@ Guía de voz: contenido/mensajes-de-error. Límites: `label`, como mucho 3 palab
 
 - La etiqueta encima de la caja, siempre visible: corta, con mayúscula inicial y sin punto final.
 - Opciones cortas, que se distinguen por su primera palabra, en un orden que se entienda: alfabético, por frecuencia o el natural del dato.
-- Entre 5 y 15 opciones. Con menos, se ven todas en un RadioGroup; con muchas más, la persona busca: eso es un SearchField.
+- Entre 6 y 15 opciones. Con cinco o menos, se ven todas en un RadioGroup, o en un SegmentedButton si son de dos a cinco, cortas y homogéneas; con muchas más, la persona busca: eso es un SearchField.
 - El error se enseña al salir del campo y dice cómo corregirlo, en data.errorText.
 - El mismo config.size que el resto de campos del formulario; en las apps, lg.
 
@@ -853,6 +853,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 18/11/2026 · **Una cantidad es un NumberField**, como ya decía la guía del TextField (CDS-T46; contrastado con Apple HIG, Spectrum y Carbon).
 - 18/11/2026 · **Las opciones de un filtro de resultados, si son pocas y cortas, son Tags**, que ya cubren los filtros; el Select queda para un filtro de una opción entre muchas (CDS-T46; contrastado con Material 3 y Polaris).
 - 29/11/2026 · **En iOS, la lista es de marca, igual que en Android** (decisión del responsable del DSDD, que la mantiene aunque el Figma de producción de iOS documenta la rueda, `UIPickerView`, o la hoja de acciones, `UIAlertController`; con el criterio general del DSDD: todo componente es de marca e igual en Android e iOS, y al sistema solo va lo que pinta el sistema operativo; `_norma-contrato.md`, «Marca o sistema», fuente v6.28.1). Sustituye la del 13/11 sobre el menú del sistema (`Picker` con estilo `.menu` y `UIMenu`) y la del 17/11 sobre las opciones de iOS, sin borrarlas: la lista se abre debajo de la caja con los tokens `select.list.*`, y cada opción es un SelectOption con sus tokens, su check y sus estados, como en Android. La rueda sigue reservada para fechas y horas. Producción de iOS tampoco usaba el menú: su `SelectField` documenta la rueda (`UIPickerView`), que el DSDD descartó el 13/11, o una hoja de acciones (`UIAlertController`), y las dos son del sistema.
+- 13/12/2026 · **De dos a cinco opciones cortas a la vista, un SegmentedButton** (CDS-T126; frontera decidida por el responsable del DSDD el 13/12/2026, como la de Lyft): con seis o más, el Select (la regla pasa de «entre 5 y 15» a «entre 6 y 15», para que el cinco no sea de los dos); con dos a cinco, cortas y homogéneas, se ven todas en un SegmentedButton, y si son largas o llevan descripción, en un RadioGroup. Cambian la Definición y la regla del número de opciones, en su sitio. Contrato 0.3.1.
 
 ## Preguntas abiertas
 
@@ -866,10 +867,11 @@ Ninguna.
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.2.1 | 17/11/2026 | Beta | Las opciones de iOS, del sistema: su correspondencia pasa a select.ios.md |
 | 0.3.0 | 29/11/2026 | Beta | La lista, de marca como en Android, con sus tokens y sus opciones SelectOption (decisión del responsable del DSDD): deja de ser el menú del sistema |
+| 0.3.1 | 13/12/2026 | Beta | El SegmentedButton en la Definición y en la regla del número de opciones de la guía, contrato 0.3.1 (CDS-T126). Sin cambios en esta plataforma |
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/select/select.contrato.json`, con SHA-1 `4611629ee8f9d6e2ab0cd27cba025427f4639288`.
+Contenido íntegro de `componentes/select/select.contrato.json`, con SHA-1 `6a0dcfafccff697f4b056963b89016f3411893cc`.
 
 ```json
 {
@@ -877,7 +879,7 @@ Contenido íntegro de `componentes/select/select.contrato.json`, con SHA-1 `4611
   "schemaVersion": "1.0.0",
   "id": "select",
   "name": "Select",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "category": "inputs",
   "description": "Campo para elegir una opción de una lista cerrada, con su etiqueta encima, la opción elegida en la caja, su texto de ayuda y su error. La lista se abre debajo de la caja.",
   "owner": "Equipo DSDD",
@@ -1119,7 +1121,7 @@ Contenido íntegro de `componentes/select/select.contrato.json`, con SHA-1 `4611
     "always": [
       "La etiqueta encima de la caja, siempre visible: corta, con mayúscula inicial y sin punto final.",
       "Opciones cortas, que se distinguen por su primera palabra, en un orden que se entienda: alfabético, por frecuencia o el natural del dato.",
-      "Entre 5 y 15 opciones. Con menos, se ven todas en un RadioGroup; con muchas más, la persona busca: eso es un SearchField.",
+      "Entre 6 y 15 opciones. Con cinco o menos, se ven todas en un RadioGroup, o en un SegmentedButton si son de dos a cinco, cortas y homogéneas; con muchas más, la persona busca: eso es un SearchField.",
       "El error se enseña al salir del campo y dice cómo corregirlo, en data.errorText.",
       "El mismo config.size que el resto de campos del formulario; en las apps, lg."
     ],
@@ -1142,9 +1144,9 @@ Contenido íntegro de `componentes/select/select.contrato.json`, con SHA-1 `4611
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/select/select.contrato.json` | `4611629ee8f9d6e2ab0cd27cba025427f4639288` |
-| `componentes/select/select.guia.md` | `dfe96fd027c81f2603b5e0e446af59698e3df236` |
-| `componentes/select/select.ios.md` | `4fe8d2fc5c7640974f25547b01dfe4ff4bc7b8b5` |
+| `componentes/select/select.contrato.json` | `6a0dcfafccff697f4b056963b89016f3411893cc` |
+| `componentes/select/select.guia.md` | `966a9af9577431508da3211bf608aaeee7609fb4` |
+| `componentes/select/select.ios.md` | `7bc741842138426e5a92935f2b5580924a3d11f0` |
 | `tokens/componentes/select.tokens.json` | `8347e6dcb7030c9ac715a4cd9ee461b8732beed7` |
 | `componentes/select-option/select-option.contrato.json` | `76a3f44f8db3b22d36ab0e2a910f8629aee68c53` |
 | `componentes/select-option/select-option.guia.md` | `a2bb18754cd27b2998158d40df30b252c1c1696e` |

@@ -1,6 +1,6 @@
 # Tag · Android
 
-**Versión del contrato:** 0.3.2 · **Categoría:** inputs · **Responsable:** Equipo DSDD · **Estado en Android:** beta · **Tecnologías:** Jetpack Compose
+**Versión del contrato:** 0.3.3 · **Categoría:** inputs · **Responsable:** Equipo DSDD · **Estado en Android:** beta · **Tecnologías:** Jetpack Compose
 
 ## Propósito y alcance
 
@@ -14,7 +14,7 @@ El Tag marca o quita un valor de un conjunto: un color, una marca o un periodo c
 selected count: Negro
 ```
 
-Si el valor no se pulsa y solo informa (un estado, una promoción), es un Badge. Si al pulsarlo pasa algo, como abrir el panel de filtros, es un Button. Si hay que elegir una sola opción entre varias, es un RadioGroup o un Select.
+Si el valor no se pulsa y solo informa (un estado, una promoción), es un Badge. Si al pulsarlo pasa algo, como abrir el panel de filtros, es un Button. Si hay que elegir una sola opción entre varias, es un RadioGroup o un Select, o un SegmentedButton si son de dos a cinco, cortas y homogéneas, y se ven todas a la vez.
 
 Esta spec se genera desde `componentes/tag/tag.contrato.json`, `componentes/tag/tag.guia.md`, `componentes/tag/tag.android.md`, `tokens/componentes/tag.tokens.json`. Es una copia: cualquier cambio se hace en la Fuente de verdad y la spec se vuelve a generar.
 
@@ -51,7 +51,7 @@ unselected icon: Filtrar mis pedidos
 
 - Para ejecutar una acción, como abrir un panel o lanzar una búsqueda: eso es un Button.
 - Para un estado o un aviso que no se pulsa: eso es un Badge.
-- Para elegir una sola opción entre varias: eso es un RadioGroup o un Select, y si es la talla, el color o el modelo del producto que se compra, un VariantSelector.
+- Para elegir una sola opción entre varias: eso es un SegmentedButton, un RadioGroup o un Select, y si es la talla, el color o el modelo del producto que se compra, un VariantSelector.
 - Con más de uno a la vez de `data.icon`, `data.swatch` y `data.swatchImage`.
 - `data.swatchImage` para decir algo que la etiqueta no dice: la imagen no se anuncia.
 - Un Tag que se quita y además se marca.
@@ -294,7 +294,7 @@ Guía de voz: contenido/escritura. Límites: `label`, como mucho 3 palabras.
 
 - Para ejecutar una acción, como abrir un panel o lanzar una búsqueda: eso es un Button.
 - Para un estado o un aviso que no se pulsa: eso es un Badge.
-- Para elegir una sola opción entre varias: eso es un RadioGroup o un Select, y si es la talla, el color o el modelo del producto que se compra, un VariantSelector.
+- Para elegir una sola opción entre varias: eso es un SegmentedButton, un RadioGroup o un Select, y si es la talla, el color o el modelo del producto que se compra, un VariantSelector.
 - Con más de uno a la vez de data.icon, data.swatch y data.swatchImage.
 - data.swatchImage para decir algo que la etiqueta no dice: la imagen no se anuncia.
 - Un Tag que se quita y además se marca.
@@ -479,6 +479,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 14/11/2026 · Todas estas decisiones son propuesta de /dsdd, a petición del responsable del sistema de diseño. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
 - 17/11/2026 · **`bindings.selected`.** Un Tag de filtro lo enciende y lo apaga la persona, así que va en `bindings` con su evento, como el `checked` del Checkbox. En las opciones de un grupo (SelectionCardOption, SelectOption) va en `state`, porque lo guarda el grupo.
 - 23/11/2026 · **Cuándo va el VariantSelector** (CDS-T56, propuesta de /dsdd): la talla, el color o el modelo de un producto antes de comprarlo se eligen con un VariantSelector, no con un Tag. Va en «Cuándo no usarlo» y en `rules.never`. Contrato 0.3.2.
+- 13/12/2026 · **El SegmentedButton, en la frontera de la Definición** (CDS-T126; frontera decidida por el responsable del DSDD el 13/12/2026): elegir un solo valor entre dos y cinco opciones cortas y homogéneas, todas a la vista, es un SegmentedButton. Marcar valores de un conjunto para filtrar sigue siendo del Tag, y el SegmentedButton no filtra. Cambian el párrafo de la frontera y «Cuándo no usarlo», en su sitio. Contrato 0.3.3.
 
 ## Preguntas abiertas
 
@@ -493,10 +494,11 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 | 0.1.0 | 14/11/2026 | Beta | Propuesta desde el Chip de producción, con la API del contrato |
 | 0.2.0 | 15/11/2026 | Beta | La muestra admite también una imagen (`data.swatchImage`), decorativa, con su relleno de espera; las dos muestras se atenúan deshabilitadas |
 | 0.3.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.3.1 | 13/12/2026 | Beta | El SegmentedButton en la frontera de la Definición de la guía, contrato 0.3.3 (CDS-T126). Sin cambios en esta plataforma |
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/tag/tag.contrato.json`, con SHA-1 `eca0f7f0fcadef91761f9566678a630de733c6b7`.
+Contenido íntegro de `componentes/tag/tag.contrato.json`, con SHA-1 `3d6aa142e24966226f9cefb1acf2c65f7d18e4ea`.
 
 ```json
 {
@@ -504,7 +506,7 @@ Contenido íntegro de `componentes/tag/tag.contrato.json`, con SHA-1 `eca0f7f0fc
   "schemaVersion": "1.0.0",
   "id": "tag",
   "name": "Tag",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "category": "inputs",
   "description": "Marca o quita un valor de un conjunto, como un filtro de búsqueda, con una etiqueta corta en forma de píldora.",
   "owner": "Equipo DSDD",
@@ -746,7 +748,7 @@ Contenido íntegro de `componentes/tag/tag.contrato.json`, con SHA-1 `eca0f7f0fc
     "never": [
       "Para ejecutar una acción, como abrir un panel o lanzar una búsqueda: eso es un Button.",
       "Para un estado o un aviso que no se pulsa: eso es un Badge.",
-      "Para elegir una sola opción entre varias: eso es un RadioGroup o un Select, y si es la talla, el color o el modelo del producto que se compra, un VariantSelector.",
+      "Para elegir una sola opción entre varias: eso es un SegmentedButton, un RadioGroup o un Select, y si es la talla, el color o el modelo del producto que se compra, un VariantSelector.",
       "Con más de uno a la vez de data.icon, data.swatch y data.swatchImage.",
       "data.swatchImage para decir algo que la etiqueta no dice: la imagen no se anuncia.",
       "Un Tag que se quita y además se marca.",
@@ -765,7 +767,7 @@ Contenido íntegro de `componentes/tag/tag.contrato.json`, con SHA-1 `eca0f7f0fc
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/tag/tag.contrato.json` | `eca0f7f0fcadef91761f9566678a630de733c6b7` |
-| `componentes/tag/tag.guia.md` | `3bb3c2b8a36df0d037026ecd5b57ebd0141a5d5e` |
-| `componentes/tag/tag.android.md` | `cd3aec0b69836e9f6b28df17233d56391d6d8e33` |
+| `componentes/tag/tag.contrato.json` | `3d6aa142e24966226f9cefb1acf2c65f7d18e4ea` |
+| `componentes/tag/tag.guia.md` | `24ab43965602c5032cf3c57efc91e8b6e5ac951a` |
+| `componentes/tag/tag.android.md` | `82392397b82de58b79bc1207feb1226b35e8448b` |
 | `tokens/componentes/tag.tokens.json` | `cc0e6c70f0ffeacf7bd92a4bbb9be4fd0a920aaa` |

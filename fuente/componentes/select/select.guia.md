@@ -10,7 +10,7 @@ El Select sirve para elegir una opción de una lista cerrada: un estado de la re
 filled required helper: Estado de entrega
 ```
 
-Comparte con el TextField la etiqueta, la marca de obligatorio, la caja, el texto de ayuda, el de error y los tokens `field.*`. La diferencia es que no se escribe: se elige. Para escribir un dato libre está el TextField; para ver todas las opciones a la vez, si son pocas, el RadioGroup, o la SelectionCard si cada una necesita un icono o una descripción para compararse.
+Comparte con el TextField la etiqueta, la marca de obligatorio, la caja, el texto de ayuda, el de error y los tokens `field.*`. La diferencia es que no se escribe: se elige. Para escribir un dato libre está el TextField; para ver todas las opciones a la vez, si son pocas, el RadioGroup, el SegmentedButton si son de dos a cinco cortas y homogéneas, o la SelectionCard si cada una necesita un icono o una descripción para compararse.
 
 ## Casos de uso
 
@@ -29,7 +29,7 @@ filled helper: Motivo de devolución
 
 - La etiqueta encima de la caja, siempre visible: corta, con mayúscula inicial y sin punto final.
 - Opciones cortas, que se distinguen por su primera palabra, en un orden que se entienda: alfabético, por frecuencia o el natural del dato.
-- Entre 5 y 15 opciones. Con menos, se ven todas en un RadioGroup; con muchas más, la persona busca: eso es un SearchField.
+- Entre 6 y 15 opciones. Con cinco o menos, se ven todas en un RadioGroup, o en un SegmentedButton si son de dos a cinco, cortas y homogéneas; con muchas más, la persona busca: eso es un SearchField.
 - El error se enseña al salir del campo y dice cómo corregirlo, en `data.errorText`.
 - El mismo `config.size` que el resto de campos del formulario; en las apps, `lg`.
 
@@ -136,3 +136,4 @@ Las opciones de la lista son SelectOption (`select-option`), con sus propios est
 - 18/11/2026 · **Una cantidad es un NumberField**, como ya decía la guía del TextField (CDS-T46; contrastado con Apple HIG, Spectrum y Carbon).
 - 18/11/2026 · **Las opciones de un filtro de resultados, si son pocas y cortas, son Tags**, que ya cubren los filtros; el Select queda para un filtro de una opción entre muchas (CDS-T46; contrastado con Material 3 y Polaris).
 - 29/11/2026 · **En iOS, la lista es de marca, igual que en Android** (decisión del responsable del DSDD, que la mantiene aunque el Figma de producción de iOS documenta la rueda, `UIPickerView`, o la hoja de acciones, `UIAlertController`; con el criterio general del DSDD: todo componente es de marca e igual en Android e iOS, y al sistema solo va lo que pinta el sistema operativo; `_norma-contrato.md`, «Marca o sistema», fuente v6.28.1). Sustituye la del 13/11 sobre el menú del sistema (`Picker` con estilo `.menu` y `UIMenu`) y la del 17/11 sobre las opciones de iOS, sin borrarlas: la lista se abre debajo de la caja con los tokens `select.list.*`, y cada opción es un SelectOption con sus tokens, su check y sus estados, como en Android. La rueda sigue reservada para fechas y horas. Producción de iOS tampoco usaba el menú: su `SelectField` documenta la rueda (`UIPickerView`), que el DSDD descartó el 13/11, o una hoja de acciones (`UIAlertController`), y las dos son del sistema.
+- 13/12/2026 · **De dos a cinco opciones cortas a la vista, un SegmentedButton** (CDS-T126; frontera decidida por el responsable del DSDD el 13/12/2026, como la de Lyft): con seis o más, el Select (la regla pasa de «entre 5 y 15» a «entre 6 y 15», para que el cinco no sea de los dos); con dos a cinco, cortas y homogéneas, se ven todas en un SegmentedButton, y si son largas o llevan descripción, en un RadioGroup. Cambian la Definición y la regla del número de opciones, en su sitio. Contrato 0.3.1.

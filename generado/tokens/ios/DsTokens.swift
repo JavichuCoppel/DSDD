@@ -2729,6 +2729,136 @@ public enum DsTokens {
     public static var searchFieldValueTextDefault: Color { Color("search-field.value.text.default") }
     public static var searchFieldValueTextDisabled: Color { Color("search-field.value.text.disabled") }
     public static var searchFieldValueTextPlaceholder: Color { Color("search-field.value.text.placeholder") }
+    /// Grosor del borde del segmento: se ve en el elegido; en los demás es transparente, para que todos midan lo mismo.
+    public static let segmentedButtonItemBorderWidth: CGFloat = 1
+    /// Relleno de marca del elegido. Al pulsar.
+    public static var segmentedButtonItemEmphasizedBgActive: Color { Color("segmented-button-item.emphasized.bg.active") }
+    /// Relleno de marca del elegido. En reposo.
+    public static var segmentedButtonItemEmphasizedBgDefault: Color { Color("segmented-button-item.emphasized.bg.default") }
+    /// Relleno de marca del elegido. Con el cursor encima.
+    public static var segmentedButtonItemEmphasizedBgHover: Color { Color("segmented-button-item.emphasized.bg.hover") }
+    /// Borde del elegido, del mismo color que su relleno. Al pulsar.
+    public static var segmentedButtonItemEmphasizedBorderActive: Color { Color("segmented-button-item.emphasized.border.active") }
+    /// Borde del elegido, del mismo color que su relleno. En reposo.
+    public static var segmentedButtonItemEmphasizedBorderDefault: Color { Color("segmented-button-item.emphasized.border.default") }
+    /// Borde del elegido, del mismo color que su relleno. Con el cursor encima.
+    public static var segmentedButtonItemEmphasizedBorderHover: Color { Color("segmented-button-item.emphasized.border.hover") }
+    /// Color del anillo de foco: va por fuera del relleno de marca, separado por focus.offset de carril, porque es el mismo azul que el relleno en los dos temas (1,00:1).
+    public static var segmentedButtonItemEmphasizedFocusRing: Color { Color("segmented-button-item.emphasized.focus-ring") }
+    /// Icono sobre el relleno de marca. Al pulsar.
+    public static var segmentedButtonItemEmphasizedIconActive: Color { Color("segmented-button-item.emphasized.icon.active") }
+    /// Icono sobre el relleno de marca. En reposo.
+    public static var segmentedButtonItemEmphasizedIconDefault: Color { Color("segmented-button-item.emphasized.icon.default") }
+    /// Icono sobre el relleno de marca. Con el cursor encima.
+    public static var segmentedButtonItemEmphasizedIconHover: Color { Color("segmented-button-item.emphasized.icon.hover") }
+    /// Etiqueta y detalle sobre el relleno de marca. Al pulsar.
+    public static var segmentedButtonItemEmphasizedTextActive: Color { Color("segmented-button-item.emphasized.text.active") }
+    /// Etiqueta y detalle sobre el relleno de marca. En reposo.
+    public static var segmentedButtonItemEmphasizedTextDefault: Color { Color("segmented-button-item.emphasized.text.default") }
+    /// Etiqueta y detalle sobre el relleno de marca. Con el cursor encima.
+    public static var segmentedButtonItemEmphasizedTextHover: Color { Color("segmented-button-item.emphasized.text.hover") }
+    /// Separación del anillo por fuera del segmento: el anillo cae en el aire del carril (segmented-button.padding) y sobre el relleno lateral del vecino, sin tapar su contenido.
+    public static let segmentedButtonItemFocusRingOffset: CGFloat = 2
+    /// Grosor del anillo de foco.
+    public static let segmentedButtonItemFocusRingWidth: CGFloat = 2
+    /// Esquinas de cada segmento y de la caja del elegido: las del contenedor menos su relleno y su borde, para que las dos curvas vayan paralelas.
+    public static let segmentedButtonItemRadius: CGFloat = 4
+    /// Fondo del segmento elegido, la superficie elevada: se distingue del carril por su borde. Al pulsar.
+    public static var segmentedButtonItemSelectedBgActive: Color { Color("segmented-button-item.selected.bg.active") }
+    /// Fondo del segmento elegido, la superficie elevada: se distingue del carril por su borde. En reposo.
+    public static var segmentedButtonItemSelectedBgDefault: Color { Color("segmented-button-item.selected.bg.default") }
+    /// Fondo del segmento elegido, la superficie elevada: se distingue del carril por su borde. Con el cursor encima.
+    public static var segmentedButtonItemSelectedBgHover: Color { Color("segmented-button-item.selected.bg.hover") }
+    /// Borde de la caja del elegido, el de los campos: es lo que marca la elección, con 3:1 o más contra el carril y contra su propio fondo en los dos temas (WCAG 1.4.11). Al pulsar.
+    public static var segmentedButtonItemSelectedBorderActive: Color { Color("segmented-button-item.selected.border.active") }
+    /// Borde de la caja del elegido, el de los campos: es lo que marca la elección, con 3:1 o más contra el carril y contra su propio fondo en los dos temas (WCAG 1.4.11). En reposo.
+    public static var segmentedButtonItemSelectedBorderDefault: Color { Color("segmented-button-item.selected.border.default") }
+    /// Borde de la caja del elegido, el de los campos: es lo que marca la elección, con 3:1 o más contra el carril y contra su propio fondo en los dos temas (WCAG 1.4.11). Con el cursor encima.
+    public static var segmentedButtonItemSelectedBorderHover: Color { Color("segmented-button-item.selected.border.hover") }
+    /// Color del anillo de foco.
+    public static var segmentedButtonItemSelectedFocusRing: Color { Color("segmented-button-item.selected.focus-ring") }
+    /// Icono del segmento elegido. Al pulsar.
+    public static var segmentedButtonItemSelectedIconActive: Color { Color("segmented-button-item.selected.icon.active") }
+    /// Icono del segmento elegido. En reposo.
+    public static var segmentedButtonItemSelectedIconDefault: Color { Color("segmented-button-item.selected.icon.default") }
+    /// Icono del segmento elegido. Con el cursor encima.
+    public static var segmentedButtonItemSelectedIconHover: Color { Color("segmented-button-item.selected.icon.hover") }
+    /// Etiqueta y detalle del segmento elegido. Al pulsar.
+    public static var segmentedButtonItemSelectedTextActive: Color { Color("segmented-button-item.selected.text.active") }
+    /// Etiqueta y detalle del segmento elegido. En reposo.
+    public static var segmentedButtonItemSelectedTextDefault: Color { Color("segmented-button-item.selected.text.default") }
+    /// Etiqueta y detalle del segmento elegido. Con el cursor encima.
+    public static var segmentedButtonItemSelectedTextHover: Color { Color("segmented-button-item.selected.text.hover") }
+    /// Fondo del segmento sin elegir: transparente, y sombreado con el cursor y al pulsar. Al pulsar.
+    public static var segmentedButtonItemUnselectedBgActive: Color { Color("segmented-button-item.unselected.bg.active") }
+    /// Fondo del segmento sin elegir: transparente, y sombreado con el cursor y al pulsar. En reposo.
+    public static var segmentedButtonItemUnselectedBgDefault: Color { Color("segmented-button-item.unselected.bg.default") }
+    /// Fondo del segmento sin elegir: transparente, y sombreado con el cursor y al pulsar. Deshabilitado.
+    public static var segmentedButtonItemUnselectedBgDisabled: Color { Color("segmented-button-item.unselected.bg.disabled") }
+    /// Fondo del segmento sin elegir: transparente, y sombreado con el cursor y al pulsar. Con el cursor encima.
+    public static var segmentedButtonItemUnselectedBgHover: Color { Color("segmented-button-item.unselected.bg.hover") }
+    /// Borde del segmento sin elegir: transparente. Al pulsar.
+    public static var segmentedButtonItemUnselectedBorderActive: Color { Color("segmented-button-item.unselected.border.active") }
+    /// Borde del segmento sin elegir: transparente. En reposo.
+    public static var segmentedButtonItemUnselectedBorderDefault: Color { Color("segmented-button-item.unselected.border.default") }
+    /// Borde del segmento sin elegir: transparente. Deshabilitado.
+    public static var segmentedButtonItemUnselectedBorderDisabled: Color { Color("segmented-button-item.unselected.border.disabled") }
+    /// Borde del segmento sin elegir: transparente. Con el cursor encima.
+    public static var segmentedButtonItemUnselectedBorderHover: Color { Color("segmented-button-item.unselected.border.hover") }
+    /// Color del anillo de foco.
+    public static var segmentedButtonItemUnselectedFocusRing: Color { Color("segmented-button-item.unselected.focus-ring") }
+    /// Icono del segmento sin elegir. Al pulsar.
+    public static var segmentedButtonItemUnselectedIconActive: Color { Color("segmented-button-item.unselected.icon.active") }
+    /// Icono del segmento sin elegir. En reposo.
+    public static var segmentedButtonItemUnselectedIconDefault: Color { Color("segmented-button-item.unselected.icon.default") }
+    /// Icono del segmento sin elegir. Deshabilitado.
+    public static var segmentedButtonItemUnselectedIconDisabled: Color { Color("segmented-button-item.unselected.icon.disabled") }
+    /// Icono del segmento sin elegir. Con el cursor encima.
+    public static var segmentedButtonItemUnselectedIconHover: Color { Color("segmented-button-item.unselected.icon.hover") }
+    /// Etiqueta y detalle del segmento sin elegir: apagados en reposo, como en Lyft, y en el color del texto con el cursor y al pulsar. Al pulsar.
+    public static var segmentedButtonItemUnselectedTextActive: Color { Color("segmented-button-item.unselected.text.active") }
+    /// Etiqueta y detalle del segmento sin elegir: apagados en reposo, como en Lyft, y en el color del texto con el cursor y al pulsar. En reposo.
+    public static var segmentedButtonItemUnselectedTextDefault: Color { Color("segmented-button-item.unselected.text.default") }
+    /// Etiqueta y detalle del segmento sin elegir: apagados en reposo, como en Lyft, y en el color del texto con el cursor y al pulsar. Deshabilitado.
+    public static var segmentedButtonItemUnselectedTextDisabled: Color { Color("segmented-button-item.unselected.text.disabled") }
+    /// Etiqueta y detalle del segmento sin elegir: apagados en reposo, como en Lyft, y en el color del texto con el cursor y al pulsar. Con el cursor encima.
+    public static var segmentedButtonItemUnselectedTextHover: Color { Color("segmented-button-item.unselected.text.hover") }
+    /// Fondo del contenedor, el del campo de solo lectura (text-field.box.bg.read-only): un carril hundido, para que la caja de superficie del elegido se vea encima. El fondo del campo editable, field.bg.default, es el mismo color que surface.raised en los dos temas (1,00:1) y la caja no se vería.
+    public static var segmentedButtonBg: Color { Color("segmented-button.bg") }
+    /// Borde del contenedor, el de los campos: es el límite del control y da 3:1 o más contra su fondo y contra las superficies en los dos temas (WCAG 1.4.11).
+    public static var segmentedButtonBorder: Color { Color("segmented-button.border") }
+    /// Grosor del borde del contenedor.
+    public static let segmentedButtonBorderWidth: CGFloat = 1
+    /// Tamaño del texto de detalle, menor que la etiqueta.
+    public static let segmentedButtonDetailFontSize: CGFloat = 12
+    /// Peso del texto de detalle, el del texto corrido: la etiqueta manda.
+    public static let segmentedButtonDetailFontWeight: Font.Weight = .regular
+    /// Relleno encima de la etiqueta y debajo del detalle: con detalle, el alto lo da el contenido.
+    public static let segmentedButtonDetailPaddingVertical: CGFloat = 6
+    /// Familia de la etiqueta y del texto de detalle.
+    public static let segmentedButtonFontFamily: [String] = ["Sharp Sans Disp No2", "Poppins", "Arial", "sans-serif"]
+    /// Tamaño de la etiqueta.
+    public static let segmentedButtonFontSize: CGFloat = 14
+    /// Peso de la etiqueta, el mismo elegida o no: cambiar de peso al elegir ensancharía el texto.
+    public static let segmentedButtonFontWeight: Font.Weight = .semibold
+    /// Separación entre dos segmentos: ninguna, para que sus áreas se toquen sin pisarse; el aire lo da el relleno horizontal de cada segmento.
+    public static let segmentedButtonGap: CGFloat = 0
+    /// Alto del contenedor con su borde y su relleno, el de un campo md (text-field.size.md.height), con config.type text o icon. Con detail lo da el contenido (detail.padding-vertical). El segmento mide height menos dos veces padding y border-width; el área que se pulsa la escribe cada implementación de plataforma.
+    public static let segmentedButtonHeight: CGFloat = 40
+    /// Tamaño del icono con config.type icon.
+    public static let segmentedButtonIconSize: CGFloat = 20
+    /// Interlineado de la etiqueta y del texto de detalle.
+    public static let segmentedButtonLineHeight: Double = 1.3
+    /// Aire entre el borde del contenedor y los segmentos, por los cuatro lados: la caja del elegido se ve dentro del carril, y cabe el anillo de foco (focus.width más focus.offset) sin salirse del borde.
+    public static let segmentedButtonPadding: CGFloat = 4
+    /// Relleno a izquierda y derecha del texto o del icono de cada segmento.
+    public static let segmentedButtonPaddingHorizontal: CGFloat = 16
+    /// Esquinas del contenedor, las de un campo (text-field.radius): ni la píldora del Tag ni la fila sin caja del Tabs.
+    public static let segmentedButtonRadius: CGFloat = 8
+    /// Lo que tarda la caja del elegido en deslizarse de un segmento a otro. Sin movimiento si la persona lo ha pedido en su sistema.
+    public static let segmentedButtonTransitionDuration: TimeInterval = 0.2
+    /// Curva del deslizamiento de la caja: sale rápida y frena al llegar.
+    public static let segmentedButtonTransitionEasing: DsEasing = DsEasing(0, 0, 0.58, 1)
     public static var selectOptionBgActive: Color { Color("select-option.bg.active") }
     public static var selectOptionBgDefault: Color { Color("select-option.bg.default") }
     public static var selectOptionBgDisabled: Color { Color("select-option.bg.disabled") }

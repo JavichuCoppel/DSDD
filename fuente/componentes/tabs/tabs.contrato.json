@@ -3,7 +3,7 @@
   "schemaVersion": "1.4.0",
   "id": "tabs",
   "name": "Tabs",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "category": "navigation",
   "description": "Cambia entre vistas del mismo contenido dentro de una pantalla, como la descripción, las especificaciones y las opiniones de un producto, sin salir de ella: enseña una sola vista a la vez y dice cuál es.",
   "owner": "Equipo DSDD",
@@ -88,7 +88,7 @@
     "never": [
       "Para las secciones principales de la app: eso es el BottomNav.",
       "Para los pasos de un proceso que se recorren en orden: eso es un Stepper.",
-      "Para elegir un valor que se guarda, como una talla o un plazo: eso es un RadioGroup o una SelectionCard.",
+      "Para elegir un valor que se guarda, como una talla o un plazo: eso es un RadioGroup o una SelectionCard, o un SegmentedButton si son de dos a cinco opciones cortas y homogéneas a la vista.",
       "Con una sola vista, o con más de cinco: con más hace falta otra forma de organizar el contenido.",
       "Una pestaña deshabilitada, o que aparece y desaparece según lo que haya dentro.",
       "Para filtrar una lista: los filtros cambian lo que se ve dentro de la misma vista y van en Tag."

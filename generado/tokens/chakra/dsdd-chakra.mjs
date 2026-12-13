@@ -229,6 +229,18 @@ export const dsddConfig = {
             }
           }
         },
+        "segmented-button-item": {
+          "border-width": {
+            "value": "1px",
+            "description": "Grosor del borde del segmento: se ve en el elegido; en los demás es transparente, para que todos midan lo mismo."
+          }
+        },
+        "segmented-button": {
+          "border-width": {
+            "value": "1px",
+            "description": "Grosor del borde del contenedor."
+          }
+        },
         "select": {
           "box": {
             "border-width": {
@@ -547,6 +559,12 @@ export const dsddConfig = {
         "search-field": {
           "font-family": {
             "value": "\"Sharp Sans Disp No2\", Poppins, Arial, sans-serif"
+          }
+        },
+        "segmented-button": {
+          "font-family": {
+            "value": "\"Sharp Sans Disp No2\", Poppins, Arial, sans-serif",
+            "description": "Familia de la etiqueta y del texto de detalle."
           }
         },
         "select-option": {
@@ -954,6 +972,18 @@ export const dsddConfig = {
           },
           "label-font-weight": {
             "value": 600
+          }
+        },
+        "segmented-button": {
+          "detail": {
+            "font-weight": {
+              "value": 400,
+              "description": "Peso del texto de detalle, el del texto corrido: la etiqueta manda."
+            }
+          },
+          "font-weight": {
+            "value": 600,
+            "description": "Peso de la etiqueta, el mismo elegida o no: cambiar de peso al elegir ensancharía el texto."
           }
         },
         "select-option": {
@@ -2787,6 +2817,46 @@ export const dsddConfig = {
                 "value": "0.5rem"
               }
             }
+          }
+        },
+        "segmented-button-item": {
+          "focus-ring": {
+            "offset": {
+              "value": "2px",
+              "description": "Separación del anillo por fuera del segmento: el anillo cae en el aire del carril (segmented-button.padding) y sobre el relleno lateral del vecino, sin tapar su contenido."
+            },
+            "width": {
+              "value": "2px",
+              "description": "Grosor del anillo de foco."
+            }
+          }
+        },
+        "segmented-button": {
+          "detail": {
+            "padding-vertical": {
+              "value": "0.375rem",
+              "description": "Relleno encima de la etiqueta y debajo del detalle: con detalle, el alto lo da el contenido."
+            }
+          },
+          "gap": {
+            "value": "0rem",
+            "description": "Separación entre dos segmentos: ninguna, para que sus áreas se toquen sin pisarse; el aire lo da el relleno horizontal de cada segmento."
+          },
+          "height": {
+            "value": "2.5rem",
+            "description": "Alto del contenedor con su borde y su relleno, el de un campo md (text-field.size.md.height), con config.type text o icon. Con detail lo da el contenido (detail.padding-vertical). El segmento mide height menos dos veces padding y border-width; el área que se pulsa la escribe cada implementación de plataforma."
+          },
+          "icon-size": {
+            "value": "1.25rem",
+            "description": "Tamaño del icono con config.type icon."
+          },
+          "padding": {
+            "value": "0.25rem",
+            "description": "Aire entre el borde del contenedor y los segmentos, por los cuatro lados: la caja del elegido se ve dentro del carril, y cabe el anillo de foco (focus.width más focus.offset) sin salirse del borde."
+          },
+          "padding-horizontal": {
+            "value": "1rem",
+            "description": "Relleno a izquierda y derecha del texto o del icono de cada segmento."
           }
         },
         "select-option": {
@@ -5218,6 +5288,38 @@ export const dsddConfig = {
             }
           }
         },
+        "segmented-button-item": {
+          "unselected": {
+            "bg": {
+              "default": {
+                "value": "rgba(0, 0, 0, 0)",
+                "description": "Fondo del segmento sin elegir: transparente, y sombreado con el cursor y al pulsar. En reposo."
+              },
+              "disabled": {
+                "value": "rgba(0, 0, 0, 0)",
+                "description": "Fondo del segmento sin elegir: transparente, y sombreado con el cursor y al pulsar. Deshabilitado."
+              }
+            },
+            "border": {
+              "active": {
+                "value": "rgba(0, 0, 0, 0)",
+                "description": "Borde del segmento sin elegir: transparente. Al pulsar."
+              },
+              "default": {
+                "value": "rgba(0, 0, 0, 0)",
+                "description": "Borde del segmento sin elegir: transparente. En reposo."
+              },
+              "disabled": {
+                "value": "rgba(0, 0, 0, 0)",
+                "description": "Borde del segmento sin elegir: transparente. Deshabilitado."
+              },
+              "hover": {
+                "value": "rgba(0, 0, 0, 0)",
+                "description": "Borde del segmento sin elegir: transparente. Con el cursor encima."
+              }
+            }
+          }
+        },
         "select": {
           "list": {
             "border": {
@@ -5562,6 +5664,12 @@ export const dsddConfig = {
             "value": 1.5
           }
         },
+        "segmented-button": {
+          "line-height": {
+            "value": 1.3,
+            "description": "Interlineado de la etiqueta y del texto de detalle."
+          }
+        },
         "select-option": {
           "line-height": {
             "value": 1.5
@@ -5883,6 +5991,18 @@ export const dsddConfig = {
           "radius": {
             "value": "0.5rem",
             "description": "El mismo radio que los demás campos, en los tres tamaños. El botón de buscar lo toma en sus dos esquinas de fuera."
+          }
+        },
+        "segmented-button-item": {
+          "radius": {
+            "value": "0.25rem",
+            "description": "Esquinas de cada segmento y de la caja del elegido: las del contenedor menos su relleno y su borde, para que las dos curvas vayan paralelas."
+          }
+        },
+        "segmented-button": {
+          "radius": {
+            "value": "0.5rem",
+            "description": "Esquinas del contenedor, las de un campo (text-field.radius): ni la píldora del Tag ni la fila sin caja del Tabs."
           }
         },
         "select-option": {
@@ -6491,6 +6611,18 @@ export const dsddConfig = {
             }
           }
         },
+        "segmented-button": {
+          "detail": {
+            "font-size": {
+              "value": "0.75rem",
+              "description": "Tamaño del texto de detalle, menor que la etiqueta."
+            }
+          },
+          "font-size": {
+            "value": "0.875rem",
+            "description": "Tamaño de la etiqueta."
+          }
+        },
         "select-option": {
           "size": {
             "lg": {
@@ -7011,6 +7143,12 @@ export const dsddConfig = {
             "value": "100ms"
           }
         },
+        "segmented-button": {
+          "transition-duration": {
+            "value": "200ms",
+            "description": "Lo que tarda la caja del elegido en deslizarse de un segmento a otro. Sin movimiento si la persona lo ha pedido en su sistema."
+          }
+        },
         "select-option": {
           "transition-duration": {
             "value": "100ms"
@@ -7282,6 +7420,12 @@ export const dsddConfig = {
         "search-field": {
           "transition-easing": {
             "value": "cubic-bezier(0.25, 0.1, 0.25, 1)"
+          }
+        },
+        "segmented-button": {
+          "transition-easing": {
+            "value": "cubic-bezier(0, 0, 0.58, 1)",
+            "description": "Curva del deslizamiento de la caja: sale rápida y frena al llegar."
           }
         },
         "select-option": {
@@ -12594,6 +12738,311 @@ export const dsddConfig = {
                 }
               }
             }
+          }
+        },
+        "segmented-button-item": {
+          "emphasized": {
+            "bg": {
+              "active": {
+                "value": {
+                  "base": "#102375",
+                  "_dark": "#CAD2F3"
+                },
+                "description": "Relleno de marca del elegido. Al pulsar."
+              },
+              "default": {
+                "value": {
+                  "base": "#1C42E8",
+                  "_dark": "#758BEC"
+                },
+                "description": "Relleno de marca del elegido. En reposo."
+              },
+              "hover": {
+                "value": {
+                  "base": "#1430A9",
+                  "_dark": "#A1AFEF"
+                },
+                "description": "Relleno de marca del elegido. Con el cursor encima."
+              }
+            },
+            "border": {
+              "active": {
+                "value": {
+                  "base": "#102375",
+                  "_dark": "#CAD2F3"
+                },
+                "description": "Borde del elegido, del mismo color que su relleno. Al pulsar."
+              },
+              "default": {
+                "value": {
+                  "base": "#1C42E8",
+                  "_dark": "#758BEC"
+                },
+                "description": "Borde del elegido, del mismo color que su relleno. En reposo."
+              },
+              "hover": {
+                "value": {
+                  "base": "#1430A9",
+                  "_dark": "#A1AFEF"
+                },
+                "description": "Borde del elegido, del mismo color que su relleno. Con el cursor encima."
+              }
+            },
+            "focus-ring": {
+              "value": {
+                "base": "#1C42E8",
+                "_dark": "#758BEC"
+              },
+              "description": "Color del anillo de foco: va por fuera del relleno de marca, separado por focus.offset de carril, porque es el mismo azul que el relleno en los dos temas (1,00:1)."
+            },
+            "icon": {
+              "active": {
+                "value": {
+                  "base": "#FFFFFF",
+                  "_dark": "#081754"
+                },
+                "description": "Icono sobre el relleno de marca. Al pulsar."
+              },
+              "default": {
+                "value": {
+                  "base": "#FFFFFF",
+                  "_dark": "#081754"
+                },
+                "description": "Icono sobre el relleno de marca. En reposo."
+              },
+              "hover": {
+                "value": {
+                  "base": "#FFFFFF",
+                  "_dark": "#081754"
+                },
+                "description": "Icono sobre el relleno de marca. Con el cursor encima."
+              }
+            },
+            "text": {
+              "active": {
+                "value": {
+                  "base": "#E3E3E3",
+                  "_dark": "#081754"
+                },
+                "description": "Etiqueta y detalle sobre el relleno de marca. Al pulsar."
+              },
+              "default": {
+                "value": {
+                  "base": "#E3E3E3",
+                  "_dark": "#081754"
+                },
+                "description": "Etiqueta y detalle sobre el relleno de marca. En reposo."
+              },
+              "hover": {
+                "value": {
+                  "base": "#E3E3E3",
+                  "_dark": "#081754"
+                },
+                "description": "Etiqueta y detalle sobre el relleno de marca. Con el cursor encima."
+              }
+            }
+          },
+          "selected": {
+            "bg": {
+              "active": {
+                "value": {
+                  "base": "#FFFFFF",
+                  "_dark": "#2E2E2E"
+                },
+                "description": "Fondo del segmento elegido, la superficie elevada: se distingue del carril por su borde. Al pulsar."
+              },
+              "default": {
+                "value": {
+                  "base": "#FFFFFF",
+                  "_dark": "#2E2E2E"
+                },
+                "description": "Fondo del segmento elegido, la superficie elevada: se distingue del carril por su borde. En reposo."
+              },
+              "hover": {
+                "value": {
+                  "base": "#FFFFFF",
+                  "_dark": "#2E2E2E"
+                },
+                "description": "Fondo del segmento elegido, la superficie elevada: se distingue del carril por su borde. Con el cursor encima."
+              }
+            },
+            "border": {
+              "active": {
+                "value": {
+                  "base": "#4A4A4A",
+                  "_dark": "#B5B5B5"
+                },
+                "description": "Borde de la caja del elegido, el de los campos: es lo que marca la elección, con 3:1 o más contra el carril y contra su propio fondo en los dos temas (WCAG 1.4.11). Al pulsar."
+              },
+              "default": {
+                "value": {
+                  "base": "#6B6B6B",
+                  "_dark": "#8C8C8C"
+                },
+                "description": "Borde de la caja del elegido, el de los campos: es lo que marca la elección, con 3:1 o más contra el carril y contra su propio fondo en los dos temas (WCAG 1.4.11). En reposo."
+              },
+              "hover": {
+                "value": {
+                  "base": "#4A4A4A",
+                  "_dark": "#B5B5B5"
+                },
+                "description": "Borde de la caja del elegido, el de los campos: es lo que marca la elección, con 3:1 o más contra el carril y contra su propio fondo en los dos temas (WCAG 1.4.11). Con el cursor encima."
+              }
+            },
+            "focus-ring": {
+              "value": {
+                "base": "#1C42E8",
+                "_dark": "#758BEC"
+              },
+              "description": "Color del anillo de foco."
+            },
+            "icon": {
+              "active": {
+                "value": {
+                  "base": "#081754",
+                  "_dark": "#E3E3E3"
+                },
+                "description": "Icono del segmento elegido. Al pulsar."
+              },
+              "default": {
+                "value": {
+                  "base": "#081754",
+                  "_dark": "#E3E3E3"
+                },
+                "description": "Icono del segmento elegido. En reposo."
+              },
+              "hover": {
+                "value": {
+                  "base": "#081754",
+                  "_dark": "#E3E3E3"
+                },
+                "description": "Icono del segmento elegido. Con el cursor encima."
+              }
+            },
+            "text": {
+              "active": {
+                "value": {
+                  "base": "#081754",
+                  "_dark": "#E3E3E3"
+                },
+                "description": "Etiqueta y detalle del segmento elegido. Al pulsar."
+              },
+              "default": {
+                "value": {
+                  "base": "#081754",
+                  "_dark": "#E3E3E3"
+                },
+                "description": "Etiqueta y detalle del segmento elegido. En reposo."
+              },
+              "hover": {
+                "value": {
+                  "base": "#081754",
+                  "_dark": "#E3E3E3"
+                },
+                "description": "Etiqueta y detalle del segmento elegido. Con el cursor encima."
+              }
+            }
+          },
+          "unselected": {
+            "bg": {
+              "active": {
+                "value": {
+                  "base": "#A1AFEF",
+                  "_dark": "#102375"
+                },
+                "description": "Fondo del segmento sin elegir: transparente, y sombreado con el cursor y al pulsar. Al pulsar."
+              },
+              "hover": {
+                "value": {
+                  "base": "#CAD2F3",
+                  "_dark": "#0B1542"
+                },
+                "description": "Fondo del segmento sin elegir: transparente, y sombreado con el cursor y al pulsar. Con el cursor encima."
+              }
+            },
+            "focus-ring": {
+              "value": {
+                "base": "#1C42E8",
+                "_dark": "#758BEC"
+              },
+              "description": "Color del anillo de foco."
+            },
+            "icon": {
+              "active": {
+                "value": {
+                  "base": "#081754",
+                  "_dark": "#E3E3E3"
+                },
+                "description": "Icono del segmento sin elegir. Al pulsar."
+              },
+              "default": {
+                "value": {
+                  "base": "#4A4A4A",
+                  "_dark": "#B5B5B5"
+                },
+                "description": "Icono del segmento sin elegir. En reposo."
+              },
+              "disabled": {
+                "value": {
+                  "base": "#A0A0A0",
+                  "_dark": "#6B6B6B"
+                },
+                "description": "Icono del segmento sin elegir. Deshabilitado."
+              },
+              "hover": {
+                "value": {
+                  "base": "#081754",
+                  "_dark": "#E3E3E3"
+                },
+                "description": "Icono del segmento sin elegir. Con el cursor encima."
+              }
+            },
+            "text": {
+              "active": {
+                "value": {
+                  "base": "#081754",
+                  "_dark": "#E3E3E3"
+                },
+                "description": "Etiqueta y detalle del segmento sin elegir: apagados en reposo, como en Lyft, y en el color del texto con el cursor y al pulsar. Al pulsar."
+              },
+              "default": {
+                "value": {
+                  "base": "#4A4A4A",
+                  "_dark": "#B5B5B5"
+                },
+                "description": "Etiqueta y detalle del segmento sin elegir: apagados en reposo, como en Lyft, y en el color del texto con el cursor y al pulsar. En reposo."
+              },
+              "disabled": {
+                "value": {
+                  "base": "#A0A0A0",
+                  "_dark": "#6B6B6B"
+                },
+                "description": "Etiqueta y detalle del segmento sin elegir: apagados en reposo, como en Lyft, y en el color del texto con el cursor y al pulsar. Deshabilitado."
+              },
+              "hover": {
+                "value": {
+                  "base": "#081754",
+                  "_dark": "#E3E3E3"
+                },
+                "description": "Etiqueta y detalle del segmento sin elegir: apagados en reposo, como en Lyft, y en el color del texto con el cursor y al pulsar. Con el cursor encima."
+              }
+            }
+          }
+        },
+        "segmented-button": {
+          "bg": {
+            "value": {
+              "base": "#E3E3E3",
+              "_dark": "#1A1A1A"
+            },
+            "description": "Fondo del contenedor, el del campo de solo lectura (text-field.box.bg.read-only): un carril hundido, para que la caja de superficie del elegido se vea encima. El fondo del campo editable, field.bg.default, es el mismo color que surface.raised en los dos temas (1,00:1) y la caja no se vería."
+          },
+          "border": {
+            "value": {
+              "base": "#6B6B6B",
+              "_dark": "#8C8C8C"
+            },
+            "description": "Borde del contenedor, el de los campos: es el límite del control y da 3:1 o más contra su fondo y contra las superficies en los dos temas (WCAG 1.4.11)."
           }
         },
         "select-option": {

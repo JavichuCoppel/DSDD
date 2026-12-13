@@ -686,6 +686,16 @@ section[data-plataforma^="ios/"] .vp-topbar-titulo { text-align:center }
 .vp-fab > .vp-marca { top:-30px; left:0; transform:none }
 .vp-fab [data-parte="icon"] > .vp-marca { top:auto; bottom:-38px; left:50%; transform:translateX(-50%) }
 .vp-fab [data-parte="label"] > .vp-marca { top:-38px; left:50%; transform:translateX(-50%) }
+/* SegmentedButton (13/12/2026, CDS-T126): un carril con aspecto de campo; los segmentos miden lo mismo (el más ancho); con ancho completo se reparten la fila */
+.vp-segmentado { position:relative; display:inline-flex; align-items:center; box-sizing:border-box; border-style:solid; max-width:100% }
+.vp-segmentado-ancho { display:flex; width:100% }
+.vp-segmentado-items { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; flex:1 1 auto }
+.vp-segmento { position:relative; display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; white-space:nowrap; cursor:pointer }
+.vp-segmento[aria-disabled="true"] { cursor:default }
+.vp-segmento .vp-segmento-icono { display:inline-flex !important; align-items:center; justify-content:center; flex:none }
+.vp-segmento .vp-segmento-et { display:block !important }
+.vp-segmento-detalle { flex-direction:column; white-space:normal; text-align:center }
+.vp-segmento .vp-segmento-det { display:block !important }
 /* Stories (08/12/2026): la bandeja se desplaza en horizontal sin barra; el visor va debajo para verlos juntos (en la app cubre la pantalla) */
 .vp-historias { position:relative; display:flex; flex-direction:column; width:100%; max-width:390px; text-align:left }
 .vp-historias[data-vista="desktop"] { max-width:none }

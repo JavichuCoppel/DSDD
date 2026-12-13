@@ -97,3 +97,4 @@ estados.onValueChange = { mostrar($0) }
 |---|---|---|---|
 | 0.1.0 | 20/11/2026 | Beta | Primera versión, desde el TabList de iOS de producción como inventario de casos: es el control segmentado del sistema, de dos a cuatro segmentos y sin contador, y con más de cuatro vistas, el selector de menú (decisión del responsable del DSDD) |
 | 0.2.0 | 29/11/2026 | Beta | El Tabs de iOS es de marca, igual que el de Android (decisión del responsable del DSDD): la fila de pestañas con el indicador, el contador en línea y los tokens `tabs.*` y `tab.*`, de dos a cinco pestañas que se desplazan. Se retiran el control segmentado y el selector de menú |
+| 0.2.1 | 13/12/2026 | Beta | El SegmentedButton, en «Cuándo no usarlo» como forma de elegir un valor, en la guía y el contrato 0.3.1 (CDS-T126). Sin cambios en esta plataforma |

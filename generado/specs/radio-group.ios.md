@@ -1,6 +1,6 @@
 # RadioGroup · iOS
 
-**Versión del contrato:** 0.2.3 · **Categoría:** inputs · **Responsable:** Equipo DSDD · **Estado en iOS:** beta · **Tecnologías:** UIKit, SwiftUI
+**Versión del contrato:** 0.2.4 · **Categoría:** inputs · **Responsable:** Equipo DSDD · **Estado en iOS:** beta · **Tecnologías:** UIKit, SwiftUI
 
 ## Propósito y alcance
 
@@ -47,6 +47,7 @@ vertical: ¿Cómo prefieres que te contactemos?
 - El color como única señal del error: `data.errorText` lo dice con palabras.
 - `disabled` sin explicar en la pantalla por qué.
 - Para elegir la talla, el color o el modelo de un producto antes de comprarlo: eso es un VariantSelector.
+- Para dos a cinco opciones cortas y homogéneas que se ven todas a la vez, fuera de un formulario: eso es un SegmentedButton. El RadioGroup sigue para opciones largas, con descripción o dentro de un formulario.
 
 ## Anatomía
 
@@ -774,6 +775,7 @@ Guía de voz: contenido/mensajes-de-error.
 - El color como única señal del error: data.errorText lo dice con palabras.
 - disabled sin explicar en la pantalla por qué.
 - Para elegir la talla, el color o el modelo de un producto antes de comprarlo: eso es un VariantSelector.
+- Para dos a cinco opciones cortas y homogéneas que se ven todas a la vez, fuera de un formulario: eso es un SegmentedButton. El RadioGroup sigue para opciones largas, con descripción o dentro de un formulario.
 
 ## Implementación por plataforma
 
@@ -898,6 +900,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 17/11/2026 · **Hasta seis opciones.** Con siete o más, un Select: una lista de radios más larga obliga a desplazarse para compararlas.
 - 18/11/2026 · **Las opciones que se comparan por su icono o su descripción son una SelectionCard**, y el caso de planes y coberturas pasa a ella: el RadioGroup queda para opciones que se entienden por su etiqueta, con una ayuda corta si hace falta (CDS-T46; contrastado con Carbon, GOV.UK y WCAG 1.3.1).
 - 23/11/2026 · **Cuándo va el VariantSelector** (CDS-T56, propuesta de /dsdd): la talla, el color o el modelo de un producto antes de comprarlo se eligen con un VariantSelector, no con un RadioGroup. Va en «Cuándo no usarlo» y en `rules.never`. Contrato 0.2.3.
+- 13/12/2026 · **La frontera con el SegmentedButton** (CDS-T126; frontera decidida por el responsable del DSDD el 13/12/2026, como la de Lyft): de dos a cinco opciones cortas y homogéneas, todas a la vista y fuera de un formulario, se eligen con un SegmentedButton; el RadioGroup sigue para opciones largas, con descripción o dentro de un formulario. Va en «Cuándo no usarlo» y en `rules.never`. Contrato 0.2.4.
 
 ## Preguntas abiertas
 
@@ -909,10 +912,11 @@ Ninguna.
 |---|---|---|---|
 | 0.1.0 | 13/11/2026 | Beta | Propuesta desde el RadioGroup v2.0.0 de producción, con la API del contrato |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.2.1 | 13/12/2026 | Beta | La frontera con el SegmentedButton en «Cuándo no usarlo» y el contrato 0.2.4 (CDS-T126). Sin cambios en esta plataforma |
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/radio-group/radio-group.contrato.json`, con SHA-1 `dc997c9a00605bd17dd2a8bb939808878b05e90e`.
+Contenido íntegro de `componentes/radio-group/radio-group.contrato.json`, con SHA-1 `0d2732df6cb62f3df1a9ac17c01b68c6a1aa3589`.
 
 ```json
 {
@@ -920,7 +924,7 @@ Contenido íntegro de `componentes/radio-group/radio-group.contrato.json`, con S
   "schemaVersion": "1.0.0",
   "id": "radio-group",
   "name": "RadioGroup",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "category": "inputs",
   "description": "Permite elegir una sola opción entre varias excluyentes, con su leyenda, su texto de ayuda y su error. Cada opción es un radio.",
   "owner": "Equipo DSDD",
@@ -1135,7 +1139,8 @@ Contenido íntegro de `componentes/radio-group/radio-group.contrato.json`, con S
       "Opciones que necesitan un icono o una descripción para compararse: eso es una SelectionCard.",
       "El color como única señal del error: data.errorText lo dice con palabras.",
       "disabled sin explicar en la pantalla por qué.",
-      "Para elegir la talla, el color o el modelo de un producto antes de comprarlo: eso es un VariantSelector."
+      "Para elegir la talla, el color o el modelo de un producto antes de comprarlo: eso es un VariantSelector.",
+      "Para dos a cinco opciones cortas y homogéneas que se ven todas a la vez, fuera de un formulario: eso es un SegmentedButton. El RadioGroup sigue para opciones largas, con descripción o dentro de un formulario."
     ]
   }
 }
@@ -1145,9 +1150,9 @@ Contenido íntegro de `componentes/radio-group/radio-group.contrato.json`, con S
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/radio-group/radio-group.contrato.json` | `dc997c9a00605bd17dd2a8bb939808878b05e90e` |
-| `componentes/radio-group/radio-group.guia.md` | `1f936a11e851bc23280d5a723904d4eac748e5e0` |
-| `componentes/radio-group/radio-group.ios.md` | `02a84259bca36ab3c1fefaa25d30eeed57fc4041` |
+| `componentes/radio-group/radio-group.contrato.json` | `0d2732df6cb62f3df1a9ac17c01b68c6a1aa3589` |
+| `componentes/radio-group/radio-group.guia.md` | `f92210351d919e9f4a03a645e7412a6aedb0e171` |
+| `componentes/radio-group/radio-group.ios.md` | `8d084fce7772b18c9a148b2774234c5277c85703` |
 | `tokens/componentes/radio-group.tokens.json` | `c02fdbac07ac9e0ef54103b0b3ada5c22c420990` |
 | `componentes/radio/radio.contrato.json` | `88a65aa888f38786fdd89639f49778f1817a482f` |
 | `componentes/radio/radio.guia.md` | `b68d6726c55a33e9faa9b0f67e999def66003bb4` |

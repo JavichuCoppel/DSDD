@@ -1,0 +1,107 @@
+---
+# BORRADOR (13/12/2026). Lo propio de Android; el contrato común está en segmented-button.contrato.json y la guía en segmented-button.guia.md.
+component: segmented-button
+platform: android
+technologies:
+  xml:
+    name: XML (Views)
+    status: beta
+    version: 0.1.0
+    updated: 13/12/2026
+    base: RadioGroup horizontal del framework con un RadioButton sin círculo por segmento, y el fondo y los colores de los tokens (por confirmar con desarrollo)
+  jetpack-compose:
+    name: Jetpack Compose
+    status: beta
+    version: 0.1.0
+    updated: 13/12/2026
+    base: Vista propia del DSDD (DsSegmentedButton), un Row con Modifier.selectableGroup y un segmento seleccionable por opción, con los colores y medidas de los tokens; no el SegmentedButton de Material 3
+---
+
+# SegmentedButton · Android
+
+## Cómo se llama cada parte del contrato
+
+| Contrato | XML (Views) | Jetpack Compose |
+|---|---|---|
+| `componentId` | `android:tag` del `RadioGroup` (por confirmar) | `Modifier.testTag` |
+| `bindings.value` | El `RadioButton` marcado (`check`), con el `data.value` de cada segmento en su `tag` | Parámetro `value` |
+| `config.type` | Atributo `app:dsType` del estilo `Widget.DSDD.SegmentedButton` (`text`, `detail`, `icon`; por confirmar) | Parámetro `type`, `DsSegmentedButtonType.Text`, `.Detail` o `.Icon` |
+| `config.fullWidth` | `android:layout_width="match_parent"` y `android:layout_weight="1"` en cada segmento | Parámetro `fullWidth`: `Modifier.fillMaxWidth()` en la fila y `Modifier.weight(1f)` en cada segmento |
+| `config.emphasized` | Atributo `app:dsEmphasized` (por confirmar) | Parámetro `emphasized` |
+| `accessibility.label` | `contentDescription` del `RadioGroup` (por confirmar que TalkBack lo lee al entrar) | `Modifier.semantics { contentDescription = … }` en la fila |
+| `events.onValueChange` | `OnCheckedChangeListener` del `RadioGroup`, con el `tag` del segmento | Parámetro `onValueChange: (String) -> Unit` |
+
+## Área táctil y texto
+
+- Cada segmento: su área táctil, de 48 × 48 dp como mínimo.
+- Con `config.type` `text` o `icon`, el segmento se ve de 30 dp de alto (`segmented-button.height`, 40, menos dos veces el relleno, 4, y dos veces el borde, 1): el área crece hacia arriba y hacia abajo sin que crezca el control (`Modifier.minimumInteractiveComponentSize()`), y en ancho el segmento ya la cubre. Con `detail`, el segmento ya mide más de 48. Las áreas de dos segmentos vecinos no se pisan: van seguidos, sin hueco y sin solaparse.
+- **Texto escalable:** la etiqueta y el detalle, en sp, crecen con el tamaño de fuente del sistema; el segmento crece con ellos y, si no caben en una línea, pasan a la segunda, sin `TextOverflow.Ellipsis`. La fila nunca se parte.
+
+## Reglas de la plataforma
+
+- No se usa el `SegmentedButton` de Material 3 (`SingleChoiceSegmentedButtonRow`) ni el `MaterialButtonToggleGroup` tal cual: el componente es de marca, igual que en iOS.
+- El efecto de pulsación es el sombreado `segmented-button-item.unselected.bg.active`, no la onda de Material.
+- La caja del elegido se desliza de un segmento a otro con `segmented-button.transition-duration` (`animateDpAsState` sobre su posición); sin movimiento si la persona ha quitado las animaciones del sistema.
+- Los colores salen de los tokens `segmented-button.*` y `segmented-button-item.*`; nunca el `primary` del tema de Material.
+
+## Accesibilidad
+
+- **Nivel WCAG:** AA · **Rol:** la fila es un grupo seleccionable (`Modifier.selectableGroup()`), y cada segmento, `Role.RadioButton` con `selected` en la semántica del elegido.
+
+**TalkBack**
+
+- Lee el nombre del grupo al entrar, y cada segmento con su etiqueta y su detalle, «botón de opción», «seleccionado» si lo está y su posición («2 de 4»).
+- Un segmento de icono se lee por su `data.label` (`contentDescription` del segmento; el icono, con `contentDescription = null`).
+- Doble toque elige el segmento, y el foco se queda en él.
+- Con teclado físico o D-pad, las flechas pasan de un segmento a otro y Espacio o Intro lo eligen.
+
+## Código
+
+> **Ejemplos de referencia, sin compilar.** Los colores y medidas salen de los tokens (`segmented-button-item.selected.border.default` → `DsTokens.SegmentedButtonItemSelectedBorderDefault`).
+
+### Compose · Plazo, con texto de detalle
+
+```kotlin
+val plazos = listOf(Triple("6", "6 meses", "$2,400 al mes"), Triple("12", "12 meses", "$1,250 al mes"), Triple("18", "18 meses", "$870 al mes"))
+DsSegmentedButton(
+    value = plazo,
+    onValueChange = { plazo = it },
+    accessibilityLabel = "Plazo",
+    type = DsSegmentedButtonType.Detail,
+    fullWidth = true,
+    modifier = Modifier.testTag("credit-term"),
+) {
+    plazos.forEach { (valor, etiqueta, detalle) -> DsSegmentedButtonItem(value = valor, label = etiqueta, detail = detalle) }
+}
+```
+
+### Compose · Monto del abono, con énfasis primario
+
+```kotlin
+DsSegmentedButton(value = monto, onValueChange = { monto = it }, accessibilityLabel = "Monto del abono", emphasized = true) {
+    listOf("200" to "$200", "500" to "$500", "1000" to "$1,000").forEach { (valor, etiqueta) -> DsSegmentedButtonItem(value = valor, label = etiqueta) }
+}
+```
+
+### XML · Entrega
+
+```xml
+<RadioGroup
+    android:id="@+id/delivery"
+    android:orientation="horizontal"
+    android:contentDescription="Entrega"
+    android:background="@drawable/ds_segmented_button_bg">
+    <RadioButton android:tag="home" android:text="A domicilio" android:button="@null"
+        android:background="@drawable/ds_segmented_button_item_bg"
+        android:textColor="@color/segmented_button_item_text" />
+    <RadioButton android:tag="store" android:text="En tienda" android:button="@null"
+        android:background="@drawable/ds_segmented_button_item_bg"
+        android:textColor="@color/segmented_button_item_text" />
+</RadioGroup>
+```
+
+## Ciclo de vida
+
+| Versión | Fecha | Estado | Cambios |
+|---|---|---|---|
+| 0.1.0 | 13/12/2026 | Beta | Primera versión (CDS-T126): elige un valor, como Lyft, con sus cuatro estilos; de marca e igual en las tres plataformas |

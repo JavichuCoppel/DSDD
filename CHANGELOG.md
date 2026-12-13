@@ -4,6 +4,78 @@ Lo escribe `npm run semver -- --escribir vX.Y.Z` antes de cada tag: qué cambió
 componente y subrutas del paquete) y qué versión exigía. La historia contada de cada versión está en Novedades
 (`fuente/paginas/empezar/novedades.md`).
 
+## v10.10.0 (13/12/2026)
+
+Desde v10.9.0; exigía MINOR.
+
+- MINOR · token nuevo: `segmented-button-item.radius`
+- MINOR · token nuevo: `segmented-button-item.border-width`
+- MINOR · token nuevo: `segmented-button-item.unselected.bg.default`
+- MINOR · token nuevo: `segmented-button-item.unselected.bg.hover`
+- MINOR · token nuevo: `segmented-button-item.unselected.bg.active`
+- MINOR · token nuevo: `segmented-button-item.unselected.bg.disabled`
+- MINOR · token nuevo: `segmented-button-item.unselected.border.default`
+- MINOR · token nuevo: `segmented-button-item.unselected.border.hover`
+- MINOR · token nuevo: `segmented-button-item.unselected.border.active`
+- MINOR · token nuevo: `segmented-button-item.unselected.border.disabled`
+- MINOR · token nuevo: `segmented-button-item.unselected.text.default`
+- MINOR · token nuevo: `segmented-button-item.unselected.text.hover`
+- MINOR · token nuevo: `segmented-button-item.unselected.text.active`
+- MINOR · token nuevo: `segmented-button-item.unselected.text.disabled`
+- MINOR · token nuevo: `segmented-button-item.unselected.icon.default`
+- MINOR · token nuevo: `segmented-button-item.unselected.icon.hover`
+- MINOR · token nuevo: `segmented-button-item.unselected.icon.active`
+- MINOR · token nuevo: `segmented-button-item.unselected.icon.disabled`
+- MINOR · token nuevo: `segmented-button-item.unselected.focus-ring`
+- MINOR · token nuevo: `segmented-button-item.selected.bg.default`
+- MINOR · token nuevo: `segmented-button-item.selected.bg.hover`
+- MINOR · token nuevo: `segmented-button-item.selected.bg.active`
+- MINOR · token nuevo: `segmented-button-item.selected.border.default`
+- MINOR · token nuevo: `segmented-button-item.selected.border.hover`
+- MINOR · token nuevo: `segmented-button-item.selected.border.active`
+- MINOR · token nuevo: `segmented-button-item.selected.text.default`
+- MINOR · token nuevo: `segmented-button-item.selected.text.hover`
+- MINOR · token nuevo: `segmented-button-item.selected.text.active`
+- MINOR · token nuevo: `segmented-button-item.selected.icon.default`
+- MINOR · token nuevo: `segmented-button-item.selected.icon.hover`
+- MINOR · token nuevo: `segmented-button-item.selected.icon.active`
+- MINOR · token nuevo: `segmented-button-item.selected.focus-ring`
+- MINOR · token nuevo: `segmented-button-item.emphasized.bg.default`
+- MINOR · token nuevo: `segmented-button-item.emphasized.bg.hover`
+- MINOR · token nuevo: `segmented-button-item.emphasized.bg.active`
+- MINOR · token nuevo: `segmented-button-item.emphasized.border.default`
+- MINOR · token nuevo: `segmented-button-item.emphasized.border.hover`
+- MINOR · token nuevo: `segmented-button-item.emphasized.border.active`
+- MINOR · token nuevo: `segmented-button-item.emphasized.text.default`
+- MINOR · token nuevo: `segmented-button-item.emphasized.text.hover`
+- MINOR · token nuevo: `segmented-button-item.emphasized.text.active`
+- MINOR · token nuevo: `segmented-button-item.emphasized.icon.default`
+- MINOR · token nuevo: `segmented-button-item.emphasized.icon.hover`
+- MINOR · token nuevo: `segmented-button-item.emphasized.icon.active`
+- MINOR · token nuevo: `segmented-button-item.emphasized.focus-ring`
+- MINOR · token nuevo: `segmented-button-item.focus-ring.width`
+- MINOR · token nuevo: `segmented-button-item.focus-ring.offset`
+- MINOR · token nuevo: `segmented-button.bg`
+- MINOR · token nuevo: `segmented-button.border`
+- MINOR · token nuevo: `segmented-button.border-width`
+- MINOR · token nuevo: `segmented-button.radius`
+- MINOR · token nuevo: `segmented-button.padding`
+- MINOR · token nuevo: `segmented-button.gap`
+- MINOR · token nuevo: `segmented-button.height`
+- MINOR · token nuevo: `segmented-button.padding-horizontal`
+- MINOR · token nuevo: `segmented-button.icon-size`
+- MINOR · token nuevo: `segmented-button.font-family`
+- MINOR · token nuevo: `segmented-button.font-size`
+- MINOR · token nuevo: `segmented-button.font-weight`
+- MINOR · token nuevo: `segmented-button.line-height`
+- MINOR · token nuevo: `segmented-button.detail.font-size`
+- MINOR · token nuevo: `segmented-button.detail.font-weight`
+- MINOR · token nuevo: `segmented-button.detail.padding-vertical`
+- MINOR · token nuevo: `segmented-button.transition-duration`
+- MINOR · token nuevo: `segmented-button.transition-easing`
+- MINOR · componente nuevo: `segmented-button-item`
+- MINOR · componente nuevo: `segmented-button`
+
 ## v10.9.0 (12/12/2026)
 
 Desde v10.8.0; exigía PATCH.
