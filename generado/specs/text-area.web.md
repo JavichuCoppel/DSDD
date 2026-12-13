@@ -300,7 +300,7 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 13/11/2026 | Field de Chakra UI v3 con Textarea y autoresize, envuelto en DsTextArea con una receta propia del DS |
+| Chakra UI | beta | 0.3.0 | 12/12/2026 | Field de Chakra UI v3 con Textarea y autoresize, envuelto en DsTextArea con una receta propia del DS |
 
 #### Cómo se llama cada parte del contrato
 
@@ -313,8 +313,8 @@ Estado en Web según el contrato: `beta`.
 | `data.errorText` | `Field.ErrorText`, con el icono de error delante |
 | `bindings.value` | `value` |
 | `config.size` | `size` (receta del DS) |
-| `config.rows` · `config.maxRows` | `autoresize` con `minRows` y `maxRows` (por confirmar) |
-| `config.showCounter` | Texto del DS bajo la caja, enlazado con `aria-describedby` (por confirmar) |
+| `config.rows` · `config.maxRows` | Atributo `rows` nativo (autoresize observa sus cambios para fijar el alto mínimo); CSS `max-height` calculado con `--ta-max-rows` × `1lh` + `2 × padding-vertical` del tamaño actual; al llegar al máximo, `overflow-y` cambia a `scroll` |
+| `config.showCounter` | Span con `{texto.length}/{maxLength}` bajo la caja, enlazado con `aria-describedby`; solo visible cuando hay `maxLength` |
 | `config.required` | `required` en `Field.Root`, con `Field.RequiredIndicator` |
 | `config.minLength` | `minLength`, comprobado por el DS al salir del campo |
 | `config.maxLength` | `maxLength` |
@@ -353,8 +353,8 @@ Los colores salen de los tokens `text-area.*`, que cambian con el tema (Coppel L
 
 #### Básico
 
-```
-import { DsTextArea } from '@coppel/dsdd'
+```jsx
+import { DsTextArea } from '@coppel/dsdd/componentes'
 
 const [notas, setNotas] = useState('')
 
@@ -364,7 +364,7 @@ const [notas, setNotas] = useState('')
   maxLength={200}
   showCounter
   value={notas}
-  onChange={(e) => setNotas(e.target.value)}
+  onValueChange={setNotas}
   data-testid="checkout-delivery-notes"
 />
 ```
@@ -434,6 +434,7 @@ Ninguna.
 | 0.1.0 | 13/11/2026 | Beta | Propuesta de /dsdd. Sustituye a `Textarea` de producción |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.2.1 | 16/11/2026 | Beta | Intenciones de teclado como el TextField (`activate`) |
+| 0.3.0 | 12/12/2026 | Beta | Componente React `DsTextArea`: pieza, JSX, historias Storybook y cobertura. Resueltas las filas dinámicas (`rows`/`maxRows` vía CSS calc `1lh`) y el contador. Código de ejemplo actualizado a `@coppel/dsdd/componentes` y `onValueChange` |
 
 ## Contrato completo · JSON
 
@@ -724,5 +725,5 @@ Contenido íntegro de `componentes/text-area/text-area.contrato.json`, con SHA-1
 |---|---|
 | `componentes/text-area/text-area.contrato.json` | `99ed178d8dec7e1850ff1499388bd78443d2eb46` |
 | `componentes/text-area/text-area.guia.md` | `be777c84cb39d47705b7af3e9a1cc193aff1f9c7` |
-| `componentes/text-area/text-area.web.md` | `405b89ca02c77f32dd38b65ad3714f4b55e61b30` |
+| `componentes/text-area/text-area.web.md` | `75850db6311c5168acfc540780dd412f3984d3b6` |
 | `tokens/componentes/text-area.tokens.json` | `3bfb8ced679fe6cf72d58aeec052d624b84c5a2c` |

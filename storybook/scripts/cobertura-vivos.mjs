@@ -32,10 +32,14 @@ const letra = (id) => {
 }
 const contrato = (id) => JSON.parse(fs.readFileSync(path.join(RAIZ, 'fuente', 'componentes', id, `${id}.contrato.json`), 'utf8'))
 const de = (c, s, n) => c[s].find((x) => x.name === n)
-const { CONMUTABLES } = await import(path.join(RAIZ, 'generado', 'componentes', 'recetas.mjs'))
+const { CONMUTABLES, recetas: RECETAS } = await import(path.join(RAIZ, 'generado', 'componentes', 'recetas.mjs'))
 // La población: los componentes vivos, que son los que tienen historias en src/vivos/ (como VIVOS en generar.mjs). Cada uno trae sus
 // comprobaciones en scripts/cobertura/<id>.mjs; uno sin ellas hace fallar la cobertura (tanda T0: antes la lista iba escrita aquí)
 const VIVOS = fs.readdirSync(path.join(AQUI, '..', 'src', 'vivos')).filter((f) => f.endsWith('.jsx') && f !== 'comun.jsx').map((f) => f.slice(0, -4)).sort()
+// Y sus hijos: los contratos con `partOf` de un vivo (stepper-step, radio…) no tienen historia propia; los pinta y los comprueba el padre,
+// y la guarda de completitud los exige igual (tanda T2: antes, el `cubre` de un hijo no lo pedía nadie)
+const HIJOS = fs.readdirSync(path.join(RAIZ, 'fuente', 'componentes')).filter((id) => fs.existsSync(path.join(RAIZ, 'fuente', 'componentes', id, `${id}.contrato.json`)))
+  .map((id) => [id, contrato(id).partOf]).filter(([, padre]) => VIVOS.includes(padre)).sort()
 
 // Un color de token (#RRGGBB o rgba(…)) y uno computado (rgb/rgba) son el mismo si coinciden canal a canal
 const canales = (s) => { if (typeof s !== 'string') return [NaN, NaN, NaN, NaN]; if (s === 'transparent') return [0, 0, 0, 0]; if (/^#/.test(s)) return [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16)).concat(1); const m = (s.match(/[\d.]+/g) || []).map(Number); return m.length === 3 ? m.concat(1) : m }
@@ -48,15 +52,31 @@ await new Promise((ok) => srv.listen(0, '127.0.0.1', ok))
 const base = 'http://127.0.0.1:' + srv.address().port
 const cdp = await lanzarChrome(), pg = await abrirPagina(cdp, base + '/iframe.html', 900, 700) // 900 = ANCHO
 
+// Los eventos que se VEN disparar: cada lectura de medir() y tras() trae también el data-eventos del lienzo, y se apuntan al componente
+// cuyas comprobaciones corren. La guarda final exige que cada evento del contrato se haya visto, no que el fichero diga cubrirlo
+let actual = null
+const vistos = {}
+const CONEVENTOS = `var __e = v ? (v.dataset.eventos || '') : ''; return { __r: `
+const apuntar = (x) => {
+  if (!x || typeof x !== 'object' || !('__r' in x)) return x
+  if (actual && x.__e) x.__e.split(',').forEach((s) => (vistos[actual] = vistos[actual] || new Set()).add(s.split(':')[0]))
+  return x.__r
+}
 // Abre la historia Principal con esos args y ese tema, y devuelve lo que `leer` saque del primer control vivo
 const arg = (v) => (v === true ? '!true' : v === false ? '!false' : String(v))
+// Cada navegación lleva una marca propia en la URL (`n=…`, que Storybook ignora): leer con la misma historia y otros args podía coger
+// el lienzo de la navegación ANTERIOR, que aún seguía en pantalla. Si en 7 s no pinta, se reintenta una vez (una carga lenta daba null)
+let navegaciones = 0
 async function medir(historia, args, tema, leer) {
-  const url = `${base}/iframe.html?id=${historia}&viewMode=story&args=${Object.entries(args).map(([k, v]) => `${k}:${arg(v)}`).join(';')}${tema ? '&globals=tema:' + tema : ''}`
-  await pg.ev('location.href = ' + JSON.stringify(url) + '; true').catch(() => {})
-  for (let i = 0; i < 60; i++) {
-    await new Promise((ok) => setTimeout(ok, 120))
-    const r = await pg.ev(`(function(){ var v = document.querySelector('#storybook-root [data-dsdd-vivo]'); if (!v || decodeURIComponent(location.href).indexOf(${JSON.stringify(historia)}) < 0) return null; return (${leer})(v) })()`).catch(() => null)
-    if (r) return r
+  const url0 = `${base}/iframe.html?id=${historia}&viewMode=story&args=${Object.entries(args).flatMap(([k, v]) => (Array.isArray(v) ? v.map((x, i) => `${k}[${i}]:${arg(x)}`) : [`${k}:${arg(v)}`])).join(';')}${tema ? '&globals=tema:' + tema : ''}`
+  for (let intento = 0; intento < 2; intento++) {
+    const marca = `n=${++navegaciones}z`, url = url0 + '&' + marca
+    await pg.ev('location.href = ' + JSON.stringify(url) + '; true').catch(() => {})
+    for (let i = 0; i < 60; i++) {
+      await new Promise((ok) => setTimeout(ok, 120))
+      const r = await pg.ev(`(function(){ var v = document.querySelector('#storybook-root [data-dsdd-vivo]'); if (!v || location.href.indexOf(${JSON.stringify(marca)}) < 0) return null; ${CONEVENTOS}(${leer})(v), __e: __e } })()`).then(apuntar).catch(() => null)
+      if (r) return r
+    }
   }
   return null
 }
@@ -64,7 +84,7 @@ async function medir(historia, args, tema, leer) {
 async function tras(accion, leer) {
   await pg.ev(`(function(){ var v = document.querySelector('#storybook-root [data-dsdd-vivo]'); (${accion})(v); return true })()`)
   await new Promise((ok) => setTimeout(ok, 300))
-  return pg.ev(`(function(){ var v = document.querySelector('#storybook-root [data-dsdd-vivo]'); return (${leer})(v) })()`)
+  return pg.ev(`(function(){ var v = document.querySelector('#storybook-root [data-dsdd-vivo]'); ${CONEVENTOS}(${leer})(v), __e: __e } })()`).then(apuntar)
 }
 const EVENTOS = `function(v){ return v.dataset.eventos || '' }`
 const PISTA = `function(v){ var b = v.querySelector('button, input'), d = (b.getAttribute('aria-describedby') || '').split(' ').map(function(x){ return document.getElementById(x) }).filter(Boolean); return d.map(function(x){ return x.textContent }).join('|') }`
@@ -90,6 +110,58 @@ async function porValor(nombre, historia, campo, { temas = [''], args = {}, leer
       comprobar(`${nombre} ${campo.name}=${v}${tema ? ' [' + tema + ']' : ''}: ${k}`, ok, r ? `${r[k]} ≠ ${x}` : 'no se pintó')
     }
   }
+}
+// Lo genérico de los booleanos (tanda T2): pinta la historia con el booleano en true y en false y exige que se vea distinto. La huella
+// es cada elemento del lienzo con sus atributos (sin data-* ni ids, que no se ven) y lo que pinta: display, tamaño, colores, opacidad,
+// recorte; y de un control de formulario, su valor y su marca (propiedades del DOM, que React no refleja en atributos: sin ellas
+// la huella no veía el texto de un campo). Así cae la prop que se acepta y se ignora. Las animaciones se congelan antes (las infinitas en su inicio, las demás en su
+// final): un Spinner que gira daba otra huella en cada lectura, y el booleano «cambiaba» aunque el componente lo ignorase. Y control:
+// pintar dos veces lo mismo tiene que dar la misma huella, o la comparación no prueba nada. `args` monta lo que el booleano necesita para notarse, y `accion` lo que hay que
+// hacer en la historia antes de tomar la huella (p. ej. escribir: el botón de borrar solo aparece con texto)
+const HUELLA = `function(v){ document.getAnimations().forEach(function(a){ var it = a.effect && a.effect.getTiming ? a.effect.getTiming().iterations : 1; if (it === Infinity) { a.pause(); a.currentTime = 0 } else { try { a.finish() } catch (e) {} } }); return [v].concat([].slice.call(v.querySelectorAll('*'))).map(function(e){ var s = getComputedStyle(e); return e.tagName + ('value' in e && /^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName) ? '|valor=' + e.value + '|marcado=' + e.checked + '|mixto=' + e.indeterminate : '') + '|' + [].slice.call(e.attributes).filter(function(a){ return !/^data-/.test(a.name) && !/^(id|for|aria-labelledby|aria-describedby|aria-controls)$/.test(a.name) }).map(function(a){ return a.name + '=' + a.value }).join(' ') + '|' + (e.children.length ? '' : e.textContent) + '|' + [s.display, s.visibility, s.opacity, s.width, s.height, s.color, s.backgroundColor, s.borderTopColor, s.position, s.clip, s.clipPath, s.transform].join(',') }).join('\\n') }`
+// La huella se toma cuando el lienzo está QUIETO: dos lecturas seguidas iguales (hasta 10, cada 150 ms). Sin esto, una lectura
+// justo tras pintar cogía un efecto de React a medio aplicar y el control de estabilidad fallaba a ratos (lo vio un agente de la T2)
+async function quieta() {
+  let antes = await tras('function(){}', HUELLA)
+  for (let i = 0; i < 10; i++) {
+    await new Promise((ok) => setTimeout(ok, 150))
+    const ahora = await tras('function(){}', HUELLA)
+    if (ahora === antes) return ahora
+    antes = ahora
+  }
+  return antes
+}
+const booleanos = new Set()
+async function porBooleano(nombre, historia, campo, { args = {}, tema = '', accion = null } = {}) {
+  if (!campo || campo.type !== 'boolean') throw new Error(`porBooleano(${nombre}): ${campo && campo.name} no es un booleano del contrato`)
+  const huella = async (v) => {
+    if (!(await medir(historia, { ...args, [campo.name]: v }, tema, `function(){ return true }`))) return null
+    if (accion) await tras(accion, 'function(){ return true }')
+    return quieta()
+  }
+  const si = await huella(true), no = await huella(false), otra = await huella(true)
+  comprobar(`${nombre} ${campo.name}: la huella es estable (dos veces true, la misma)`, !!si && si === otra, !si ? 'no se pintó' : 'cambia sola')
+  comprobar(`${nombre} ${campo.name}: con true y con false se pinta distinto`, !!si && !!no && si !== no, !si || !no ? 'no se pintó' : 'misma huella')
+  booleanos.add(actual + ':' + campo.name)
+  // Un booleano puede ser del config o del state (indeterminate, invalid…): se cubre en su sección, no siempre en config
+  const propio = contrato(actual), seccion = ['config', 'state'].find((s) => (propio[s] || []).some((x) => x.name === campo.name && x.type === 'boolean'))
+  if (seccion) cubre(actual, `${seccion}.${campo.name}`)
+}
+// Lo genérico de los bindings (tanda T2): el modo CONTROLADO. Pinta la historia con el binding en `valor` y con su `default` del contrato
+// y exige huellas distintas (y estables). Un componente que ignora `checked` o `value` y solo cambia al pulsar pasaba todas las pruebas
+// hechas con clic: el Checkbox de la T2 se entregó así. Dos condiciones para que el valor llegue: la historia DECLARA el binding en
+// argTypes (Storybook descarta el arg de la URL que no declara) y el valor es seguro en la URL (letras sin tilde, números, espacio, - y _)
+const bindingsVistos = new Set()
+async function porBinding(nombre, historia, campo, valor, { args = {}, tema = '' } = {}) {
+  if (!campo || !campo.changeEvent && !('default' in campo)) throw new Error(`porBinding(${nombre}): ${campo && campo.name} no es un binding del contrato`)
+  // Sin `default` en el contrato (radio-group: «sin valor, empieza sin ninguna marcada»), se compara con la historia sin el binding
+  const sinValor = !('default' in campo) || campo.default === null
+  const pinta = async (v, quitar) => { const a = { ...args, [campo.name]: v }; if (quitar) delete a[campo.name]; return (await medir(historia, a, tema, `function(){ return true }`)) ? quieta() : null }
+  const con = await pinta(valor), sin = await pinta(campo.default, sinValor), otra = await pinta(valor)
+  comprobar(`${nombre} ${campo.name} controlado: la huella es estable`, !!con && con === otra, !con ? 'no se pintó' : 'cambia sola')
+  comprobar(`${nombre} ${campo.name} controlado: con ${JSON.stringify(valor)} se pinta distinto que con ${sinValor ? 'ninguno' : JSON.stringify(campo.default)}`, !!con && !!sin && con !== sin, !con || !sin ? 'no se pintó' : 'misma huella: el componente no respeta el valor que recibe')
+  bindingsVistos.add(actual + ':' + campo.name)
+  cubre(actual, 'bindings.' + campo.name)
 }
 // Lo que la parte 2 pinta y comprueba, campo a campo. Al final, cada config, estado y evento del contrato tiene que estar aquí: un campo
 // nuevo en el contrato sin su comprobación en Chrome hace fallar la cobertura (el plan pide «config, valores, estados y eventos»)
@@ -135,18 +207,46 @@ const ANCHO = 900, MOVIL = 390
 const ventana = (w = ANCHO) => pg.cambiarAncho(w)
 // «Reducir movimiento»: `movimiento('reduce')` y después `movimiento()`; el tema del sistema se queda en claro
 const movimiento = (valor = 'no-preference') => pg.esquema('light', valor)
-const utiles = { contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, EVENTOS, PISTA, ESCRIBIR, ESTILO, CONMUTABLES, porValor, letra, ventana, MOVIL, movimiento }
+const utiles = { contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, EVENTOS, PISTA, ESCRIBIR, ESTILO, CONMUTABLES, porValor, porBooleano, porBinding, tecla: pg.tecla, letra, ventana, MOVIL, movimiento }
 for (const id of VIVOS) {
   const f = path.join(AQUI, 'cobertura', `${id}.mjs`)
   if (!fs.existsSync(f)) { comprobar(`${id}: tiene sus comprobaciones en Chrome (scripts/cobertura/${id}.mjs)`, false); continue }
+  actual = id
   await (await import(f)).default(utiles)
+  actual = null
 }
 
-// Completitud: cada config, estado y evento del contrato se pinta y se comprueba arriba
-for (const id of VIVOS) {
+// Completitud: cada config, estado y evento del contrato se pinta y se comprueba arriba, de los vivos y de sus hijos. Además, por
+// observación y no por declaración: cada booleano, con porBooleano; cada evento, visto disparar en data-eventos (el de un hijo, mientras
+// corrían las comprobaciones de su padre)
+for (const [id, padre] of [...VIVOS.map((v) => [v, v]), ...HIJOS]) {
   const c = contrato(id)
   for (const s of ['config', 'state', 'events']) for (const x of c[s] || []) {
     comprobar(`${id}: ${s}.${x.name} se comprueba en Chrome`, enChrome.has(`${id}:${s}.${x.name}`))
+  }
+  for (const x of (c.config || []).filter((x) => x.type === 'boolean')) {
+    comprobar(`${id}: config.${x.name} se prueba con porBooleano (true y false se ven distintos)`, booleanos.has(`${padre}:${x.name}`))
+  }
+  for (const x of c.bindings || []) {
+    comprobar(`${id}: bindings.${x.name} se prueba controlado con porBinding`, bindingsVistos.has(`${padre}:${x.name}`))
+  }
+  for (const x of c.events || []) {
+    comprobar(`${id}: events.${x.name} se vio disparar en Chrome`, !!vistos[padre] && vistos[padre].has(x.name), vistos[padre] ? [...vistos[padre]].join(' ') : 'ninguno')
+  }
+}
+// Y sin pintar: el valor por defecto que pone el componente es el `default` del contrato. Lo pone uno de tres sitios: el destructuring de
+// web/Ds<X>.jsx (`size = 'md'`), un `?? 'x'` sobre la prop, o los defaultVariants de su receta (generado/componentes/recetas.mjs). Si
+// alguno lo dice, tiene que coincidir; si ninguno lo dice, solo vale un default false o 0 (undefined se lee igual)
+for (const id of VIVOS) {
+  const c = contrato(id), jsx = fs.readFileSync(path.join(RAIZ, 'web', 'Ds' + id.split('-').map((x) => x[0].toUpperCase() + x.slice(1)).join('') + '.jsx'), 'utf8')
+  const variantes = (RECETAS[id] && (RECETAS[id].defaultVariants || (RECETAS[id].receta || {}).defaultVariants)) || {}
+  for (const x of (c.config || []).filter((x) => x.default !== undefined && ['boolean', 'enum', 'number'].includes(x.type))) {
+    // Comilla simple: en web/ los defaults van así, y los atributos JSX de un hijo (variant="tertiary-neutral"), con dobles
+    const literal = `(true|false|-?[\\d.]+|'[^']*')`
+    const dichos = [...jsx.matchAll(new RegExp(`[{,\\s]${x.name}\\s*(?:=|\\?\\?)\\s*${literal}`, 'g'))].map((m) => m[1].replace(/^["']|["']$/g, ''))
+    if (x.name in variantes) dichos.push(String(variantes[x.name]))
+    const vale = dichos.length ? dichos.every((d) => d === String(x.default)) : x.default === false || x.default === 0
+    comprobar(`${id}: config.${x.name} vale por defecto ${JSON.stringify(x.default)}, como el contrato`, vale, dichos.length ? 'dice ' + dichos.join(' y ') : 'sin valor por defecto en el componente ni en su receta')
   }
 }
 

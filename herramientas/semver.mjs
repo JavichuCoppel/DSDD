@@ -198,8 +198,14 @@ else if (arg('--comprobar')) {
   const r = comparar(prev, 'HEAD'); imprimir(r, prev, 'HEAD')
   if (!basta(subida(prev, v), r.nivel)) { console.log(`✗ ${v} es una subida ${subida(prev, v) || 'no válida'} desde ${prev} y el cambio exige ${r.nivel}`); process.exit(1) }
   const f = path.join(RAIZ, 'CHANGELOG.md')
-  const actual = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : CABECERA
-  if (new RegExp('^## ' + v.replace(/\./g, '\\.') + '\\b', 'm').test(actual)) { console.log(`✗ CHANGELOG.md ya tiene ${v}`); process.exit(1) }
+  let actual = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : CABECERA
+  // Una entrada de esta versión SIN su tag es de un intento que la puerta paró (12/12/2026, v10.7.0): se rehace con lo de ahora.
+  // Con la tag puesta, la versión ya salió y su entrada no se toca
+  const suya = new RegExp('^## ' + v.replace(/\./g, '\\.') + '\\b[\\s\\S]*?(?=^## |(?![\\s\\S]))', 'm')
+  if (suya.test(actual)) {
+    if (tags().includes(v)) { console.log(`✗ CHANGELOG.md ya tiene ${v}, y ${v} ya está etiquetada`); process.exit(1) }
+    actual = actual.replace(suya, ''); console.log(`⚠ CHANGELOG.md tenía ${v} de un intento sin tag: se rehace`)
+  }
   const i = actual.search(/^## /m)
   const nuevo = i < 0 ? actual.trimEnd() + '\n\n' + entrada(v, r, prev) : actual.slice(0, i) + entrada(v, r, prev) + '\n' + actual.slice(i)
   fs.writeFileSync(f, nuevo)

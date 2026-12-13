@@ -288,21 +288,19 @@ checked disabled: Deshabilitada
 
 ##### En Web
 
-- **Nivel WCAG:** AA · **Rol:** `radio`
-
-**Interacción con teclado**
-
-- El teclado es del grupo: las flechas pasan de una opción a otra y la eligen. Espacio elige la opción con foco.
+- **Nivel WCAG:** AA · **Rol:** `radio` (en el input nativo oculto, que es el elemento accesible)
 
 **Lector de pantalla**
 
-- Se anuncia como radio, con su posición en el grupo y su estado: marcado o sin marcar.
-- El texto de ayuda se lee tras la etiqueta, por `aria-describedby`.
+- El nombre accesible es el texto de `RadioGroup.ItemText` (el contenido del `<label>`), o `accessibility.label` si se proporciona.
+- El texto de ayuda (`data.helperText`) se anuncia por `aria-describedby` en el input, y lleva `aria-hidden="true"` en el DOM para que no entre en el nombre del label.
+- El input no recibe `aria-checked` explícito: es nativo `type="radio"` y el navegador gestiona su estado anunciado. Los lectores de pantalla lo anuncian como «marcado» o «sin marcar» a partir de `input.checked`.
 
 **Atributos ARIA**
 
-- `aria-checked` lo pone Chakra en el `input` de tipo radio.
-- `aria-describedby` hacia el texto de ayuda.
+- `aria-invalid` lo propaga Zag al input oculto a partir de `itemState.invalid`.
+- `aria-describedby` en el input oculto apunta al helper text del radio (si lo hay).
+- El input nativo recibe `required`, `disabled` y `checked` como propiedades estándar, no como atributos ARIA adicionales.
 
 #### Tokens autorizados
 
@@ -392,52 +390,56 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.2.0 | 13/11/2026 | RadioGroup.Item de Chakra UI v3 (RadioGroup.ItemControl, RadioGroup.ItemIndicator y RadioGroup.ItemText), con una receta propia del DS |
+| Chakra UI | beta | 0.4.0 | 12/12/2026 | RadioGroup.Item de Chakra UI v3 (RadioGroup.Item, RadioGroup.ItemHiddenInput, RadioGroup.ItemContext, RadioGroup.ItemText), con la receta del DS y sin RadioGroup.ItemIndicator ni RadioGroup.ItemControl |
 
 ##### Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | Implementación web |
 |---|---|
 | `componentId` | `data-testid` en `RadioGroup.Item` |
-| `data.value` | `value` |
-| `data.label` | `RadioGroup.ItemText` |
-| `data.helperText` | Texto debajo de la etiqueta, enlazado con `aria-describedby` (por confirmar) |
-| `config.size` | El `size` del `RadioGroup.Root` |
-| `state.checked` | Lo calcula Chakra: el `value` del `RadioGroup.Item` es el del `RadioGroup.Root` |
-| `state.invalid` | El `invalid` del `RadioGroup.Root` (por confirmar) |
-| `state.disabled` | `disabled` en el `RadioGroup.Item` |
-| `accessibility.label` | `aria-label` |
-| `accessibility.hint` | `aria-describedby`, hacia un texto de la pantalla |
+| `data.value` | `value` en `RadioGroup.Item` |
+| `data.label` | `RadioGroup.ItemText` (el texto del item es el nombre accesible del radio) |
+| `data.helperText` | `<span aria-hidden id>` bajo la etiqueta; enlazado en `aria-describedby` del input oculto para el lector, oculto al árbol de accesibilidad del label para no contaminar el nombre de la opción |
+| `config.size` | Viene del contexto del `DsRadioGroup` padre; afecta control, punto, fuente y separación vía la receta del DS |
+| `state.checked` | Lo calcula Zag: `itemState.checked = (groupValue === item.value)`. El DOM del input nativo refleja `input.checked` |
+| `state.invalid` | Viene del grupo vía Zag: `itemState.invalid` es cierto si lo es el `invalid` del item o el del grupo. El input recibe `aria-invalid` automáticamente |
+| `state.disabled` | `disabled` en `RadioGroup.Item`; Zag lo combina con el `disabled` del grupo. El input recibe `disabled` nativo |
+| `accessibility.label` | `aria-label` en `RadioGroup.ItemHiddenInput`; reemplaza al nombre calculado desde `RadioGroup.ItemText` |
+| `accessibility.hint` | `hint` → `<span hidden id>` enlazado en el `aria-describedby` del input oculto, detrás del texto de ayuda |
+
+##### Solo en esta plataforma
+
+No hay propiedades solo-web adicionales.
 
 ##### Área táctil y texto
 
-- **Área de pulsación:** la fila entera, `RadioGroup.Item` como `<label>`, con 24 × 24 px como mínimo, el de WCAG 2.5.8. El control no crece.
-- La etiqueta y el texto de ayuda crecen hacia abajo si aumenta el tamaño de letra del navegador; el control se alinea con la primera línea.
+- **Área de pulsación:** la fila entera del `RadioGroup.Item` (un `<label>`), con 24 × 24 px mínimo (WCAG 2.5.8).
+- El control se alinea con el inicio del bloque de texto (`align-items: flex-start`).
 
 ##### Reglas de la plataforma
 
-- Solo dentro de un `RadioGroup.Root`.
-- Los colores salen de la receta del DS, que lee los tokens `radio.*`; nunca un color suelto.
-- El control es un elemento redondo con borde, y el punto, un círculo dentro de `RadioGroup.ItemIndicator`, de diámetro `radio.size.<tamaño>.dot`. No se usa la librería de iconos.
-- El halo es un pseudoelemento detrás del control, de diámetro `radio.size.<tamaño>.halo`.
-- El foco visible es un contorno alrededor del control, del grosor `radio.focus-ring.width`, separado `radio.focus-ring.offset`, y solo con teclado (`:focus-visible`).
+- Solo como `DsRadioGroup.Radio` dentro de un `DsRadioGroup`.
+- Los colores salen de la receta del DS con tokens `radio.*`; nunca un color suelto.
+- El estado `invalid` del item puede venir del grupo (`state.invalid` del RadioGroup) o del item individual (`state.invalid` del Radio).
+- Cuando `disabled` y `invalid` coinciden, el visual `disabled` suprime el de `invalid` (`:not([data-disabled])` en la receta).
+- El control circular se dibuja como un `<span>` con la receta del DS (slot `control`), no con `RadioGroup.ItemControl` ni con `RadioGroup.ItemIndicator`. El estado visual se lee de `RadioGroup.ItemContext` y se aplica como atributos de datos al span (`data-state`, `data-disabled`, `data-invalid`, `data-hover`, `data-active`, `data-focus-visible`).
+- El punto interior es un `<span>` adicional (slot `dot`) que escala de 0 a 1 con `transform: scale()` al marcarse, en la duración `radio.transition-duration`. Con `prefers-reduced-motion: reduce`, la duración es 0.
+- El halo se implementa como `box-shadow` del control, con spread = `(halo - box) / 2`, para no afectar al flujo. Se muestra en hover y en active; desaparece con `data-disabled`.
 
 #### Ejemplos de uso
 
-##### Básico
-
+```jsx
+<DsRadioGroup.Radio
+  value="express"
+  label="Express"
+  helperText="Entrega en 24 horas"
+  data-testid="checkout-delivery-express"
+/>
 ```
-<RadioGroup.Item value="home" data-testid="checkout-delivery-home">
-  <RadioGroup.ItemHiddenInput />
-  <RadioGroup.ItemIndicator />
-  <RadioGroup.ItemText>Envío a domicilio</RadioGroup.ItemText>
-</RadioGroup.Item>
-```
 
-##### Deshabilitada
-
-```
-<RadioGroup.Item value="express" disabled>…</RadioGroup.Item>
+```jsx
+{/* Deshabilitada */}
+<DsRadioGroup.Radio value="tienda" label="Recogida en tienda" disabled />
 ```
 
 #### Traducción a Figma
@@ -509,6 +511,7 @@ Ninguna.
 | 0.1.0 | 13/11/2026 | Beta | Propuesta desde el RadioButton v2.0.0 de producción, con la API del contrato |
 | 0.2.0 | 13/11/2026 | Beta | Parte del RadioGroup (`partOf`): sin página ni spec propias, su API va en las del grupo |
 | 0.3.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.4.0 | 12/12/2026 | Beta | Componente implementado como DsRadioGroup.Radio; descripción real de control visual, halo, dot y atributos ARIA |
 
 #### Contrato completo · JSON
 
@@ -751,24 +754,26 @@ Guía de voz: contenido/mensajes-de-error.
 
 ### En Web
 
-- **Nivel WCAG:** AA · **Rol:** `radiogroup`
+- **Nivel WCAG:** AA · **Rol:** `radiogroup` (lo pone Zag en el Root)
 
-**Interacción con teclado**
+**Interacción con teclado (Zag gestiona el tabindex itinerante)**
 
-- Tab entra en el grupo por la opción marcada, o por la primera si no hay ninguna. Tab sale del grupo.
-- Flechas arriba y abajo, o izquierda y derecha, para pasar a la opción siguiente o anterior y elegirla. Saltan las deshabilitadas.
-- Espacio elige la opción con foco si no está marcada.
+- Tab entra por la opción marcada, o por la primera si no hay ninguna. Tab sale del grupo en un único paso.
+- Flechas arriba/izquierda y abajo/derecha pasan de una opción a la siguiente o anterior y la eligen. Saltan las opciones deshabilitadas.
+- Espacio elige la opción con foco si no estaba marcada (el navegador no la desmarca).
 
 **Lector de pantalla**
 
-- Se anuncia como grupo de radios con su leyenda, y cada opción con su posición («2 de 3») y su estado.
-- El texto de ayuda y el de error se leen con el grupo, por `aria-describedby`.
+- Se anuncia como grupo de radios con su leyenda (`aria-labelledby` hacia `RadioGroup.Label`).
+- Cada opción se anuncia con su posición («2 de 3»), su estado (marcado o sin marcar) y su etiqueta.
+- El texto de ayuda del grupo y el de error se leen al entrar en el grupo, por `aria-describedby` en el Root.
+- El texto de ayuda de cada opción se lee al enfocarla, por `aria-describedby` en el input oculto. Se marca como `aria-hidden` en el DOM visible para que no forme parte del nombre de la opción.
 
 **Atributos ARIA**
 
-- `role="radiogroup"` y `aria-labelledby` hacia la leyenda (los pone Chakra).
-- `aria-orientation` según `orientation`.
-- `aria-invalid` y `aria-describedby` con `state.invalid`.
+- `role="radiogroup"`, `aria-labelledby`, `aria-orientation`, `aria-required` y `aria-disabled` los pone Zag en el Root.
+- `aria-invalid` y `aria-disabled` los pone Zag también en cada input oculto a partir de `itemState`.
+- `aria-describedby` en el Root enlaza el helper, el error y la pista accesible (los que apliquen).
 
 ## Reglas: siempre y nunca
 
@@ -798,72 +803,91 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 13/11/2026 | RadioGroup de Chakra UI v3 (RadioGroup.Root, RadioGroup.Label y RadioGroup.Item), con una receta propia del DS |
+| Chakra UI | beta | 0.3.0 | 12/12/2026 | RadioGroup de Chakra UI v3 (RadioGroup.Root, RadioGroup.Label, RadioGroup.Item, RadioGroup.ItemHiddenInput, RadioGroup.ItemContext, RadioGroup.ItemText), con la receta del DS y DsRadioGroup.Radio como parte hijo |
 
 #### Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | Implementación web |
 |---|---|
 | `componentId` | `data-testid` en `RadioGroup.Root` |
-| `data.label` | `RadioGroup.Label` |
-| `data.helperText` | Texto debajo de las opciones, enlazado con `aria-describedby` (por confirmar) |
-| `data.errorText` | Texto debajo de las opciones, enlazado con `aria-describedby` (por confirmar) |
-| `bindings.value` | `value` |
-| `config.size` | `size` (receta del DS), que se aplica a todos los `RadioGroup.Item` |
-| `config.orientation` | `orientation` |
-| `config.labelHidden` | `RadioGroup.Label` con la clase de solo lectores de pantalla |
-| `config.required` | `required` (por confirmar) |
-| `state.invalid` | `invalid` (por confirmar) |
-| `state.disabled` | `disabled` |
-| `accessibility.label` | `aria-label` |
-| `accessibility.hint` | `aria-describedby`, hacia un texto de la pantalla |
-| `events.onValueChange` | `onValueChange`, que recibe `{ value }` |
+| `data.label` | `RadioGroup.Label` (leyenda del grupo; con `config.labelHidden`, en `VisuallyHidden`) |
+| `data.helperText` | `<span>` con `id` enlazado en `aria-describedby` del Root; solo visible si no hay error |
+| `data.errorText` | `<span data-dsdd-radio-error>` con `id` enlazado en `aria-describedby` del Root; solo visible con error |
+| `bindings.value` | `value` en modo controlado; `defaultValue` para modo no controlado |
+| `config.size` | `size` (receta del DS vía `useSlotRecipe`), heredado en contexto por cada DsRadioGroup.Radio |
+| `config.orientation` | `orientation` en `RadioGroup.Root` y en la receta del DS para el flex del contenedor |
+| `config.labelHidden` | `VisuallyHidden` alrededor de `RadioGroup.Label` |
+| `config.required` | `required` en `RadioGroup.Root`; Zag lo propaga a cada input oculto |
+| `state.invalid` | `invalid` en `RadioGroup.Root`; Zag lo propaga en `itemState.invalid` a cada item |
+| `state.disabled` | `disabled` en `RadioGroup.Root`; Zag lo propaga en `itemState.disabled` a cada item |
+| `accessibility.label` | `aria-label` en `RadioGroup.Root`; complementa a `aria-labelledby` que apunta a la leyenda |
+| `accessibility.hint` | `hint` → `<span hidden id>` enlazado en `aria-describedby` del Root |
+| `events.onValueChange` | `onValueChange` recibe `details.value` (string del radio elegido); no se emite si el valor ya está seleccionado ni si el grupo está deshabilitado |
 
 #### Solo en esta plataforma
 
 | Propiedad | Tipo | Por defecto | Por qué solo aquí |
 |---|---|---|---|
-| `name` | `string` | — | El nombre del campo que envía el formulario HTML. Compose y SwiftUI no envían formularios. |
+| `defaultValue` | `string` | — | Valor inicial para el modo no controlado. Compose y SwiftUI no tienen este patrón. |
+| `name` | `string` | — | Nombre del grupo en el formulario HTML nativo. Compose y SwiftUI no envían formularios. |
+| `children` | `ReactNode` | — | Los radios del grupo, como `DsRadioGroup.Radio`. Solo en React. |
 
 #### Área táctil y texto
 
-- **Área de pulsación:** cada opción, la fila entera de su `RadioGroup.Item`, con 24 × 24 px como mínimo, el de WCAG 2.5.8. El control no crece.
-- La leyenda, las etiquetas y los textos crecen hacia abajo si aumenta el tamaño de letra del navegador.
+- **Área de pulsación:** cada opción es una fila entera (`RadioGroup.Item` como `<label>`), con 24 × 24 px como mínimo (WCAG 2.5.8). El control visual no crece; el halo se expande mediante `box-shadow`.
+- La leyenda, las etiquetas y los textos de ayuda crecen hacia abajo si aumenta el tamaño de letra del navegador.
 
 #### Reglas de la plataforma
 
 - Los colores salen de la receta del DS, que lee los tokens `radio-group.*` y `radio.*`; nunca un color suelto.
-- La separación entre opciones es `radio-group.gap.vertical` o `radio-group.gap.horizontal`, según `orientation`.
-- Un `RadioGroup.Item` siempre va dentro de un `RadioGroup.Root`: Chakra no lo permite fuera.
-- El valor de cada opción es el `value` de su `RadioGroup.Item`, y el del grupo, el `value` de `RadioGroup.Root`.
+- La separación entre opciones es `radio-group.gap.vertical` (orientación vertical) o `radio-group.gap.horizontal` (horizontal).
+- El estado `invalid` en el grupo aplica `itemState.invalid = true` a todas las opciones vía el contexto de Zag.
+- Cuando `disabled = true` y también hay `invalid`, el estado `disabled` suprime el visual de error (`:not([data-disabled])` en la receta).
+- La validación al enviar se activa automáticamente: el evento nativo `invalid` del input oculto (cuando el formulario se envía con el grupo vacío y `required`) pone el estado interno `intentado`, lo que activa el error si no se ha elegido ninguna opción.
+- `accessibility.label` como `aria-label` en el Root convive con el `aria-labelledby` que añade Zag apuntando a la leyenda. Según el estándar ARIA, `aria-labelledby` tiene precedencia; `aria-label` actúa como valor alternativo.
 
 ## Ejemplos de uso
 
 #### Básico
 
-```
-import { RadioGroup } from '@chakra-ui/react'
-
-const [value, setValue] = useState(null)
-
-<RadioGroup.Root value={value} onValueChange={(e) => setValue(e.value)} data-testid="checkout-delivery">
-  <RadioGroup.Label>Forma de entrega</RadioGroup.Label>
-  <RadioGroup.Item value="home">…</RadioGroup.Item>
-  <RadioGroup.Item value="store">…</RadioGroup.Item>
-</RadioGroup.Root>
-```
-
-#### Orientación y tamaño
-
-```
-<RadioGroup.Root orientation="horizontal" size="sm">…</RadioGroup.Root>
+```jsx
+<DsRadioGroup
+  label="Método de envío"
+  defaultValue="estandar"
+  onValueChange={(v) => console.log(v)}
+  data-testid="checkout-delivery"
+>
+  <DsRadioGroup.Radio value="estandar" label="Estándar" helperText="Entrega en 3-5 días" />
+  <DsRadioGroup.Radio value="express" label="Express" />
+  <DsRadioGroup.Radio value="tienda" label="Recogida en tienda" disabled />
+</DsRadioGroup>
 ```
 
-#### Estados
+#### Modo controlado con error
 
+```jsx
+const [envio, setEnvio] = useState('')
+
+<DsRadioGroup
+  label="Método de envío"
+  value={envio}
+  onValueChange={setEnvio}
+  invalid={enviado && !envio}
+  errorText="Selecciona un método de envío"
+  required
+>
+  <DsRadioGroup.Radio value="estandar" label="Estándar" />
+  <DsRadioGroup.Radio value="express" label="Express" />
+</DsRadioGroup>
 ```
-<RadioGroup.Root invalid required>…</RadioGroup.Root>
-<RadioGroup.Root disabled>…</RadioGroup.Root>
+
+#### Orientación horizontal y tamaño pequeño
+
+```jsx
+<DsRadioGroup orientation="horizontal" size="sm" label="Urgencia">
+  <DsRadioGroup.Radio value="normal" label="Normal" />
+  <DsRadioGroup.Radio value="urgente" label="Urgente" />
+</DsRadioGroup>
 ```
 
 ## Traducción a Figma
@@ -926,6 +950,7 @@ Ninguna.
 |---|---|---|---|
 | 0.1.0 | 13/11/2026 | Beta | Propuesta desde el RadioGroup v2.0.0 de producción, con la API del contrato |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.3.0 | 12/12/2026 | Beta | Componente implementado (DsRadioGroup + DsRadioGroup.Radio); receta, historias y cobertura completas |
 
 ## Contrato completo · JSON
 
@@ -1164,9 +1189,9 @@ Contenido íntegro de `componentes/radio-group/radio-group.contrato.json`, con S
 |---|---|
 | `componentes/radio-group/radio-group.contrato.json` | `dc997c9a00605bd17dd2a8bb939808878b05e90e` |
 | `componentes/radio-group/radio-group.guia.md` | `1f936a11e851bc23280d5a723904d4eac748e5e0` |
-| `componentes/radio-group/radio-group.web.md` | `beb3222e5c1a219276f9f2c42311397a548e2bd8` |
+| `componentes/radio-group/radio-group.web.md` | `bddef3e29eea2e082790701f1e55b74e72f9829c` |
 | `tokens/componentes/radio-group.tokens.json` | `c02fdbac07ac9e0ef54103b0b3ada5c22c420990` |
 | `componentes/radio/radio.contrato.json` | `88a65aa888f38786fdd89639f49778f1817a482f` |
 | `componentes/radio/radio.guia.md` | `b68d6726c55a33e9faa9b0f67e999def66003bb4` |
-| `componentes/radio/radio.web.md` | `01355f6ca6a10bdd689d50bd3730b74706baca2f` |
+| `componentes/radio/radio.web.md` | `f0ce81e3da60ff2df168d5d5e7169020c8004d46` |
 | `tokens/componentes/radio.tokens.json` | `d34a0614f92fc067cf82944e645b0866931968e7` |

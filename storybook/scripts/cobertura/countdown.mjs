@@ -16,7 +16,7 @@ const textoEstilo = (id) => {
 // Convierte rem (string "1.125rem") a px enteros (base 16)
 const remPx = (rem) => typeof rem === 'string' && rem.endsWith('rem') ? `${Math.round(parseFloat(rem) * 16)}px` : rem
 
-export default async function ({ contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, EVENTOS, ESTILO }) {
+export default async function ({ contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, EVENTOS, ESTILO, porBooleano, porBinding }) {
   const c = contrato('countdown'), h = 'componentes-estado-countdown-web--principal'
   const variant = de(c, 'config', 'variant')
   const size = de(c, 'config', 'size')
@@ -130,6 +130,10 @@ export default async function ({ contrato, de, medir, tras, comprobar, cubre, to
   comprobar('Countdown: role=status siempre en DOM (vacío antes de terminar)', a11y && a11y.hasStatus && a11y.statusEmpty, a11y)
 
   // ── Declaración de cobertura ──────────────────────────────────────────────
+  // Genérico (tanda T2): cada booleano del contrato, pintado en true y en false, tiene que verse distinto
+  await porBooleano('countdown', h, de(c, 'config', 'pausable'), {})
+  // Genérico (tanda T2): el binding en modo controlado
+  await porBinding('countdown', h, de(c, 'bindings', 'paused'), true)
   cubre('countdown',
     'config.variant', 'config.size', 'config.seconds', 'config.pausable',
     'data.endsAt', 'data.label', 'data.endedText',

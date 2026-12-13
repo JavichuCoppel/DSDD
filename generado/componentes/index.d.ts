@@ -41,6 +41,49 @@ export interface DsButtonProps extends Nativos {
 }
 export declare const DsButton: ForwardRefExoticComponent<DsButtonProps & RefAttributes<HTMLButtonElement>>
 
+export interface DsCheckboxGroupProps extends Omit<HTMLAttributes<HTMLFieldSetElement>, 'children'> {
+  /** data.label (leyenda del grupo, obligatoria) */ label: string
+  /** data.selectAllLabel (etiqueta de la casilla madre, obligatoria con config.selectAll) */ selectAllLabel?: string
+  /** data.helperText */ helperText?: string
+  /** data.errorText (obligatorio con state.invalid) */ errorText?: string
+  /** bindings.value */ value?: string[]
+  /** Solo en web: valor inicial sin controlarlo */ defaultValue?: string[]
+  /** events.onValueChange */ onValueChange?: (value: string[]) => void
+  /** config.size */ size?: "sm" | "md" | "lg"
+  /** config.orientation */ orientation?: "vertical" | "horizontal"
+  /** config.labelHidden */ labelHidden?: boolean
+  /** config.selectAll */ selectAll?: boolean
+  /** config.required */ required?: boolean
+  /** state.invalid */ invalid?: boolean
+  /** state.disabled */ disabled?: boolean
+  /** accessibility.label */ 'aria-label'?: string
+  /** accessibility.hint */ hint?: string
+  /** componentId */ 'data-testid'?: string
+  /** Solo en web */ children: ReactNode
+}
+export declare const DsCheckboxGroup: ForwardRefExoticComponent<DsCheckboxGroupProps & RefAttributes<HTMLFieldSetElement>>
+
+export interface DsCheckboxProps extends Omit<HTMLAttributes<HTMLLabelElement>, 'children'> {
+  /** data.label (texto de la opción, obligatorio) */ label: string
+  /** data.value (identificador dentro de un CheckboxGroup) */ value?: string
+  /** data.helperText */ helperText?: string
+  /** data.errorText (obligatorio con state.invalid) */ errorText?: string
+  /** bindings.checked */ checked?: boolean | 'indeterminate'
+  /** Solo en web: valor inicial sin controlarlo */ defaultChecked?: boolean
+  /** events.onCheckedChange */ onCheckedChange?: (checked: boolean) => void
+  /** config.size */ size?: "sm" | "md" | "lg"
+  /** config.labelHidden */ labelHidden?: boolean
+  /** config.required */ required?: boolean
+  /** state.indeterminate */ indeterminate?: boolean
+  /** state.invalid */ invalid?: boolean
+  /** state.disabled */ disabled?: boolean
+  /** accessibility.label */ 'aria-label'?: string
+  /** accessibility.hint */ hint?: string
+  /** Solo en web */ name?: string
+  /** componentId */ 'data-testid'?: string
+}
+export declare const DsCheckbox: ForwardRefExoticComponent<DsCheckboxProps & RefAttributes<HTMLLabelElement>>
+
 export interface DsCountdownProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
   /** data.endsAt: fecha/hora ISO 8601 de fin del plazo (obligatorio) */ endsAt: string
   /** data.label: texto visible del componente, como "Termina en" (obligatorio) */ label: string
@@ -101,6 +144,38 @@ export interface DsIconButtonProps extends Omit<Nativos, 'aria-label'> {
 }
 export declare const DsIconButton: ForwardRefExoticComponent<DsIconButtonProps & RefAttributes<HTMLButtonElement>>
 
+export interface DsNumberFieldProps {
+  /** data.label */ label: string
+  /** config.size */ size?: "sm" | "md" | "lg"
+  /** config.buttons */ buttons?: "sides" | "end"
+  /** config.removable */ removable?: boolean
+  /** config.min */ min?: number
+  /** config.max */ max?: number
+  /** config.step */ step?: number
+  /** bindings.value */ value?: number
+  /** Solo en web: el valor inicial sin controlarlo */ defaultValue?: number
+  /** events.onValueChange */ onValueChange?: (valor: number) => void
+  /** events.onRemove (solo con config.removable en el mínimo) */ onRemove?: () => void
+  /** Solo en web */ onBlur?: (e: FocusEvent<HTMLInputElement>) => void
+  /** Solo en web */ onFocus?: (e: FocusEvent<HTMLInputElement>) => void
+  /** data.helperText */ helperText?: ReactNode
+  /** data.warningText */ warningText?: ReactNode
+  /** data.errorText */ errorText?: ReactNode
+  /** state.warning */ warning?: boolean
+  /** state.invalid (sin él, lo decide validation al salir del campo) */ invalid?: boolean
+  /** state.readOnly */ readOnly?: boolean
+  /** state.disabled */ disabled?: boolean
+  /** accessibility.hint */ hint?: string
+  /** accessibility.decrementLabel */ decrementLabel?: string
+  /** accessibility.incrementLabel */ incrementLabel?: string
+  /** accessibility.removeLabel */ removeLabel?: string
+  /** Solo en web */ name?: string
+  /** Solo en web: el id del input (si no, uno propio) */ id?: string
+  /** componentId, en el input */ 'data-testid'?: string
+  /** Solo en web: si es campo requerido en el formulario */ required?: boolean
+}
+export declare const DsNumberField: ForwardRefExoticComponent<DsNumberFieldProps & RefAttributes<HTMLInputElement>>
+
 export interface DsPriceProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
   /** config.variant */ variant?: "regular" | "sale" | "range" | "pending"
   /** config.size */ size?: "sm" | "md" | "lg"
@@ -122,6 +197,61 @@ export interface DsProgressBarProps extends HTMLAttributes<HTMLDivElement> {
   /** componentId */ 'data-testid'?: string
 }
 export declare const DsProgressBar: ForwardRefExoticComponent<DsProgressBarProps & RefAttributes<HTMLDivElement>>
+
+export interface DsRadioGroupProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
+  /** data.label: leyenda del grupo, encima de las opciones */ label?: string
+  /** data.helperText: texto de apoyo cuando no hay error */ helperText?: string
+  /** data.errorText: descripción del error */ errorText?: string
+  /** config.size */ size?: "sm" | "md" | "lg"
+  /** config.orientation */ orientation?: "vertical" | "horizontal"
+  /** config.labelHidden: oculta la leyenda visualmente (sigue siendo el nombre accesible) */ labelHidden?: boolean
+  /** config.required: exige que se elija una opción antes de enviar */ required?: boolean
+  /** state.invalid: fuerza el estado de error desde fuera */ invalid?: boolean
+  /** state.disabled: desactiva todo el grupo */ disabled?: boolean
+  /** bindings.value: valor seleccionado (modo controlado) */ value?: string
+  /** Solo en web: valor inicial sin controlarlo */ defaultValue?: string
+  /** events.onValueChange: se llama con el value del radio elegido */ onValueChange?: (valor: string) => void
+  /** accessibility.label: nombre accesible alternativo (si se omite, usa data.label) */ 'aria-label'?: string
+  /** accessibility.hint: pista adicional enlazada con aria-describedby */ hint?: string
+  /** Solo en web: nombre del grupo en el formulario nativo */ name?: string
+  /** Solo en web: los radios del grupo, como DsRadioGroup.Radio */ children: ReactNode
+  /** componentId */ 'data-testid'?: string
+}
+export interface DsRadioGroupRadioProps {
+  /** data.value: el valor que aporta al grupo al seleccionarse */ value: string
+  /** data.label: texto de la opción */ label: string
+  /** data.helperText: aclaración extra bajo la etiqueta de la opción */ helperText?: string
+  /** state.invalid: marca este radio como inválido (independiente del grupo) */ invalid?: boolean
+  /** state.disabled: desactiva solo esta opción */ disabled?: boolean
+  /** accessibility.label: nombre accesible alternativo para este radio */ 'aria-label'?: string
+  /** accessibility.hint: pista para el lector de pantalla que no está en la pantalla */ hint?: string
+  /** componentId */ 'data-testid'?: string
+}
+export declare const DsRadioGroup: ForwardRefExoticComponent<DsRadioGroupProps & RefAttributes<HTMLElement>> & {
+  /** Una opción del grupo. Solo como hijo directo de DsRadioGroup. */
+  Radio: ForwardRefExoticComponent<DsRadioGroupRadioProps & RefAttributes<HTMLElement>>
+}
+export interface DsSearchFieldProps {
+  /** data.label */ label: string
+  /** config.size */ size?: "sm" | "md" | "lg"
+  /** bindings.value */ value?: string
+  /** Solo en web: el valor inicial sin controlarlo */ defaultValue?: string
+  /** events.onValueChange */ onValueChange?: (valor: string) => void
+  /** Solo en web: el evento nativo, además de onValueChange */ onChange?: (e: ChangeEvent<HTMLInputElement>) => void
+  /** data.placeholder */ placeholder?: string
+  /** data.submitText */ submitText?: string
+  /** config.labelHidden */ labelHidden?: boolean
+  /** config.showSubmitButton */ showSubmitButton?: boolean
+  /** state.disabled */ disabled?: boolean
+  /** accessibility.hint */ hint?: string
+  /** accessibility.clearLabel */ clearLabel?: string
+  /** events.onSubmit: recibe el texto recortado; no se emite si está vacío tras recortar */ onSubmit?: (texto: string) => void
+  /** Solo en web: el nombre del parámetro de búsqueda en el formulario */ name?: string
+  /** Solo en web: la URL de resultados (si la búsqueda navega sin JavaScript) */ action?: string
+  /** Solo en web: el id del input (si no, uno propio) */ id?: string
+  /** componentId, en el input */ 'data-testid'?: string
+}
+export declare const DsSearchField: ForwardRefExoticComponent<DsSearchFieldProps & RefAttributes<HTMLInputElement>>
 
 export interface DsSkeletonProps extends HTMLAttributes<HTMLElement> {
   /** config.variant */ variant?: "text" | "circle" | "rectangle"
@@ -159,6 +289,70 @@ export declare const DsStepper: ForwardRefExoticComponent<DsStepperProps & RefAt
   /** El paso del Stepper. Solo como hijo directo de DsStepper. */
   Step: ForwardRefExoticComponent<DsStepperStepProps & RefAttributes<HTMLLIElement>>
 }
+export interface DsSwitchProps {
+  /** data.label */ label: string
+  /** data.helperText */ helperText?: ReactNode
+  /** bindings.checked */ checked?: boolean
+  /** Solo en web: valor inicial sin controlar */ defaultChecked?: boolean
+  /** config.size */ size?: "sm" | "md" | "lg"
+  /** config.labelHidden */ labelHidden?: boolean
+  /** state.disabled */ disabled?: boolean
+  /** accessibility.label: sobrescribe el nombre accesible sin cambiar la etiqueta visible */ 'aria-label'?: string
+  /** accessibility.hint */ hint?: string
+  /** events.onCheckedChange */ onCheckedChange?: (checked: boolean) => void
+  /** Solo en web */ name?: string
+  /** Solo en web */ value?: string
+  /** componentId, en el input oculto */ 'data-testid'?: string
+}
+export declare const DsSwitch: ForwardRefExoticComponent<DsSwitchProps & RefAttributes<HTMLElement>>
+
+export interface DsTagProps {
+  /** data.label */ label: string
+  /** data.icon */ icon?: ReactNode
+  /** data.swatch */ swatch?: string
+  /** data.swatchImage */ swatchImage?: string
+  /** data.count */ count?: number
+  /** bindings.selected */ selected?: boolean
+  /** Solo en web: valor inicial sin controlar */ defaultSelected?: boolean
+  /** config.size */ size?: "sm" | "md"
+  /** config.removable */ removable?: boolean
+  /** state.disabled */ disabled?: boolean
+  /** accessibility.label: sobrescribe el aria-label automático */ 'aria-label'?: string
+  /** accessibility.removeLabel: se antepone al nombre accesible de un Tag eliminable */ removeLabel?: string
+  /** events.onSelectedChange */ onSelectedChange?: (selected: boolean) => void
+  /** events.onRemove */ onRemove?: () => void
+  /** componentId */ 'data-testid'?: string
+}
+export declare const DsTag: ForwardRefExoticComponent<DsTagProps & Nativos & RefAttributes<HTMLButtonElement>>
+
+export interface DsTextAreaProps {
+  /** data.label */ label: string
+  /** config.size */ size?: "sm" | "md" | "lg"
+  /** bindings.value */ value?: string
+  /** Solo en web: el valor inicial sin controlarlo */ defaultValue?: string
+  /** events.onValueChange */ onValueChange?: (valor: string) => void
+  /** Solo en web: el evento nativo, además de onValueChange */ onChange?: (e: ChangeEvent<HTMLTextAreaElement>) => void
+  /** Solo en web */ onFocus?: (e: FocusEvent<HTMLTextAreaElement>) => void
+  /** Solo en web */ onBlur?: (e: FocusEvent<HTMLTextAreaElement>) => void
+  /** data.placeholder */ placeholder?: string
+  /** data.helperText */ helperText?: ReactNode
+  /** data.errorText */ errorText?: ReactNode
+  /** config.rows */ rows?: number
+  /** config.maxRows */ maxRows?: number
+  /** config.showCounter (con maxLength) */ showCounter?: boolean
+  /** config.required */ required?: boolean
+  /** config.minLength */ minLength?: number
+  /** config.maxLength */ maxLength?: number
+  /** state.invalid (sin él, lo decide validation al salir del campo) */ invalid?: boolean
+  /** state.readOnly */ readOnly?: boolean
+  /** state.disabled */ disabled?: boolean
+  /** accessibility.hint */ hint?: string
+  /** Solo en web */ name?: string
+  /** Solo en web: el id del textarea (si no, uno propio) */ id?: string
+  /** componentId, en el textarea */ 'data-testid'?: string
+}
+export declare const DsTextArea: ForwardRefExoticComponent<DsTextAreaProps & RefAttributes<HTMLTextAreaElement>>
+
 export interface DsTextFieldProps {
   /** data.label */ label: string
   /** config.type */ type?: "text" | "email" | "tel" | "url" | "password" | "currency"

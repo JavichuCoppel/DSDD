@@ -1,6 +1,6 @@
 // Comprobaciones en Chrome del componente vivo «spinner» (CDS-T116 F5, tanda T1). Las llama cobertura-vivos.mjs con sus
 // utilidades; cada campo comprobado se declara con `cubre`, y la guarda de completitud exige todos los del contrato.
-export default async function ({ contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, ESTILO, porValor, movimiento }) {
+export default async function ({ contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, ESTILO, porValor, movimiento, porBooleano }) {
   const c = contrato('spinner'), h = 'componentes-estado-spinner-web--principal'
   const size = de(c, 'config', 'size'), appearance = de(c, 'config', 'appearance')
 
@@ -59,5 +59,7 @@ export default async function ({ contrato, de, medir, tras, comprobar, cubre, to
   comprobar('Spinner: el icono gira (dsddGiro) y los puntos van en ola (dsddOla)', giro === 'dsddGiro' && ola === 'dsddOla', giro + ' · ' + ola)
   comprobar('Spinner: con «reducir movimiento», sin animación en el icono ni en los puntos', giroR === 'none' && olaR === 'none', giroR + ' · ' + olaR)
   comprobar('Spinner: labelHidden oculta la etiqueta, y con «reducir movimiento» se ve', etiqueta !== null && etiqueta <= 1 && etiquetaR > 1, etiqueta + ' · ' + etiquetaR)
+  // Genérico (tanda T2): cada booleano del contrato, pintado en true y en false, tiene que verse distinto
+  await porBooleano('spinner', h, de(c, 'config', 'labelHidden'), {})
   cubre('spinner', 'config.size', 'config.appearance', 'config.labelHidden', 'data.label')
 }

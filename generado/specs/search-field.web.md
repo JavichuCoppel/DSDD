@@ -315,25 +315,25 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 15/11/2026 | Field de Chakra UI v3 (Field.Root y Field.Label) con InputGroup e Input type="search", dentro de un form role="search", envuelto en DsSearchField con una receta propia del DS |
+| Chakra UI | beta | 0.4.0 | 12/12/2026 | chakra.form con role="search" y chakra.input type="search", envueltos en DsSearchField con una receta propia del DS; sin Field.Root (gestión manual de aria para permitir el form como raíz semántica) |
 
 #### Cómo se llama cada parte del contrato
 
 | Contrato | Chakra UI |
 |---|---|
 | `componentId` | `data-testid` en el `input` |
-| `data.label` | `Field.Label`; con `labelHidden`, dentro de `VisuallyHidden` |
+| `data.label` | `chakra.label`; con `labelHidden`, se aplica el patrón CSS visually-hidden mediante `data-oculto` en la etiqueta |
 | `data.placeholder` | `placeholder` |
 | `data.submitText` | Texto del `button type="submit"` del DS |
 | `bindings.value` | `value` |
 | `config.size` | `size` (receta del DS) |
-| `config.labelHidden` | Propiedad `labelHidden` del DS, que envuelve la etiqueta en `VisuallyHidden` |
-| `config.showSubmitButton` | Propiedad `showSubmitButton` del DS, que pinta el botón en `endElement` |
+| `config.labelHidden` | Atributo `data-oculto` en el `label`; la receta aplica el patrón CSS visually-hidden estándar (`clip`, `clip-path`, `overflow: hidden`, `white-space: nowrap`) |
+| `config.showSubmitButton` | `DsButton` primary hermano de la caja, encajado con `border-top-left-radius: 0` y `border-bottom-left-radius: 0`; la caja anula su border-radius derecho con `[data-con-envio]` |
 | `state.disabled` | `disabled` en `Field.Root` |
 | `accessibility.hint` | `aria-describedby`, hacia un texto de la pantalla |
 | `accessibility.clearLabel` | `aria-label` del botón de borrar |
 | `events.onValueChange` | `onChange`, que recibe el evento: el DS entrega `e.target.value` |
-| `events.onSubmit` | `onSubmit` del `form`, con el texto sin espacios a los lados (por confirmar) |
+| `events.onSubmit` | `onSubmit` del `form`; el DS cancela el `submit` si `value.trim() === ''` y llama `onSubmit(value.trim())` con el texto recortado |
 
 #### Solo en esta plataforma
 
@@ -366,8 +366,8 @@ Los colores salen de los tokens `search-field.*`, que cambian con el tema (Coppe
 
 #### Básico
 
-```
-import { DsSearchField } from '@coppel/dsdd'
+```jsx
+import { DsSearchField } from '@coppel/dsdd/componentes'
 
 const [q, setQ] = useState('')
 
@@ -375,7 +375,7 @@ const [q, setQ] = useState('')
   label="Buscar productos"
   placeholder="Busca tus productos"
   value={q}
-  onChange={(e) => setQ(e.target.value)}
+  onValueChange={setQ}
   onSubmit={(texto) => router.push(`/buscar?q=${encodeURIComponent(texto)}`)}
   data-testid="header-search"
 />
@@ -383,14 +383,16 @@ const [q, setQ] = useState('')
 
 #### Con botón de buscar
 
-```
+```jsx
+import { DsSearchField } from '@coppel/dsdd/componentes'
+
 <DsSearchField
   label="Buscar productos"
   placeholder="Busca tus productos"
   size="lg"
   showSubmitButton
   value={q}
-  onChange={(e) => setQ(e.target.value)}
+  onValueChange={setQ}
   onSubmit={buscar}
 />
 ```
@@ -463,6 +465,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 | 0.1.0 | 15/11/2026 | Beta | Propuesta de /dsdd. Sustituye a `.InputSearch` y `Search-v2` de producción; la lista de sugerencias pasa a otro componente |
 | 0.2.0 | 16/11/2026 | Beta | El botón de buscar es un Button primary encajado (regla 31) |
 | 0.3.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.4.0 | 12/12/2026 | Beta | Componente React `DsSearchField`: pieza, JSX, historias Storybook y cobertura. Confirmado `events.onSubmit` con texto recortado. Implementación con `chakra.form` y gestión manual de aria. Código de ejemplo actualizado a `@coppel/dsdd/componentes` y `onValueChange` |
 
 ## Contrato completo · JSON
 
@@ -703,5 +706,5 @@ Contenido íntegro de `componentes/search-field/search-field.contrato.json`, con
 |---|---|
 | `componentes/search-field/search-field.contrato.json` | `18ff7546cf43ab312b1ba9fdb383f75509405cd5` |
 | `componentes/search-field/search-field.guia.md` | `c436231cf8ce5360db070a1c4fcd32a56d583501` |
-| `componentes/search-field/search-field.web.md` | `99e649c26966da40f61571daa02cdb50e09057eb` |
+| `componentes/search-field/search-field.web.md` | `3ed63b83b97de14e2ee01d12f71f747c630febbe` |
 | `tokens/componentes/search-field.tokens.json` | `202884c7f878136cf242521a3c650146e4c488e1` |

@@ -262,15 +262,16 @@ Guía de voz: contenido/escritura.
 
 **Lector de pantalla**
 
-- Se anuncia como interruptor, con su estado: activado o desactivado (`aria-checked`, que pone Chakra).
+- Se anuncia como interruptor, con su estado: activado o desactivado (el `checked` nativo del input oculto, que es `type="checkbox"` con `role="switch"`).
 - El texto de ayuda se lee tras la etiqueta, por `aria-describedby`.
-- Con `config.labelHidden`, la etiqueta sigue en el DOM para el lector de pantalla.
+- La pista (`hint`) también entra por `aria-describedby` como span oculto.
+- Con `config.labelHidden`, la etiqueta sigue en el DOM para el lector de pantalla (SR-only).
+- Con `accessibility.label`, el texto visible lleva `aria-hidden` y el nombre accesible va en un `VisuallyHidden` dentro de `Switch.Label`.
 
 **Atributos ARIA**
 
-- `role="switch"` en el `input` oculto (lo pone Chakra).
-- `aria-checked` con `bindings.checked`.
-- `aria-describedby` hacia el texto de ayuda.
+- `role="switch"` en el input oculto: lo pone `DsSwitch`, porque zag no lo hace (sin él se anunciaría como casilla). El estado sale del `checked` nativo, sin `aria-checked`.
+- `aria-describedby` hacia el texto de ayuda y/o la pista.
 
 ## Reglas: siempre y nunca
 
@@ -297,71 +298,88 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 14/11/2026 | Switch de Chakra UI v3 (Switch.Root, Switch.Control, Switch.Thumb y Switch.Label), con una receta propia del DS |
+| Chakra UI | beta | 0.3.0 | 12/12/2026 | DsSwitch de @coppel/dsdd/componentes, sobre el Switch de Chakra UI v3 (Switch.Root, Switch.Control, Switch.Thumb y Switch.Label de zag) con la receta dsddSwitch |
 
 #### Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsSwitch` (`@coppel/dsdd/componentes`) |
 |---|---|
-| `componentId` | `data-testid` en `Switch.Root` |
-| `data.label` | `Switch.Label` |
-| `data.helperText` | Texto debajo de la etiqueta, enlazado con `aria-describedby` (por confirmar) |
-| `bindings.checked` | `checked` |
-| `config.size` | `size` (receta del DS) |
-| `config.labelHidden` | `Switch.Label` con la clase de solo lectores de pantalla |
+| `componentId` | `data-testid` en `Switch.Root`, el `<label>` de la fila |
+| `data.label` | `label` (prop string; contenido de `Switch.Label`) |
+| `data.helperText` | `helperText` (ReactNode; aparece bajo la etiqueta con su propio id enlazado por `aria-describedby`) |
+| `bindings.checked` | `checked` (modo controlado) · `defaultChecked` (modo no controlado) |
+| `config.size` | `size` (receta dsddSwitch: `'sm'`, `'md'`, `'lg'`; por defecto `'md'`) |
+| `config.labelHidden` | `labelHidden` (aplica SR-only al slot `label`; el texto de ayuda sigue visible; por defecto `false`) |
 | `state.disabled` | `disabled` |
-| `accessibility.label` | `aria-label` |
-| `accessibility.hint` | `aria-describedby`, hacia un texto de la pantalla |
-| `events.onCheckedChange` | `onCheckedChange`, que recibe `{ checked }` |
+| `accessibility.label` | `aria-label`: sobrescribe el nombre accesible sin cambiar la etiqueta visible (VisuallyHidden dentro de `Switch.Label`) |
+| `accessibility.hint` | `hint`: el componente lo pinta oculto y lo enlaza con `aria-describedby` |
+| `events.onCheckedChange` | `onCheckedChange(checked: boolean)` (zag pasa `{ checked }`; el componente desenvuelve el valor) |
 
 #### Solo en esta plataforma
 
 | Propiedad | Tipo | Por defecto | Por qué solo aquí |
 |---|---|---|---|
 | `name` · `value` | `string` | — | Lo que envía el formulario HTML si el interruptor está dentro de uno. Compose y SwiftUI no envían formularios. |
+| `defaultChecked` | `boolean` | — | Modo no controlado; zag gestiona el estado interno. |
 
 #### Área táctil y texto
 
-- **Área de pulsación:** la fila entera, `Switch.Root` como `<label>`. Con `config.labelHidden`, el área del carril es de 24 × 24 px como mínimo, el de WCAG 2.5.8, y el carril no crece.
+- **Área de pulsación:** la fila entera, `Switch.Root` como `<label>`, con 24 × 24 px como mínimo WCAG 2.5.8. Con `config.labelHidden`, solo el carril es visible; en ese caso, el tamaño `sm` (`switch.size.sm.height`) queda por debajo de ese mínimo y se recomienda usar `size='md'` o `size='lg'`.
 - La etiqueta va primero y el carril después, separados por `switch.size.<tamaño>.gap`: en el JSX, `Switch.Label` antes de `Switch.Control`.
 - La etiqueta y el texto de ayuda crecen hacia abajo si aumenta el tamaño de letra del navegador; el carril se alinea con la primera línea.
 
 #### Reglas de la plataforma
 
 - Los colores salen de la receta del DS, que lee los tokens `switch.*`; nunca un color suelto en el componente.
-- El carril es `Switch.Control`, con el contorno `switch.border-width` y el radio `switch.radius`. El pulgar es `Switch.Thumb`, de diámetro `switch.size.<tamaño>.thumb`, a `switch.thumb-inset` del borde.
+- El carril es `Switch.Control` (slot `carril`), con el contorno `switch.border-width` y el radio `switch.radius`. El pulgar es `Switch.Thumb` (slot `pulgar`), de diámetro `switch.size.<tamaño>.thumb`, a `switch.thumb-inset` del borde exterior del carril.
 - El pulgar se desliza con `switch.transition-duration` y `switch.transition-easing`; con `prefers-reduced-motion: reduce`, sin transición.
-- El foco visible es un contorno alrededor del carril, del grosor `switch.focus-ring.width`, separado `switch.focus-ring.offset`, y solo con teclado (`:focus-visible`).
+- El foco visible es un contorno alrededor del carril, del grosor `switch.focus-ring.width`, separado `switch.focus-ring.offset`, y solo con `:focus-visible`.
+- Los estados hover y active usan `:not([data-disabled])` para no solaparse con el estado deshabilitado.
 
 ## Ejemplos de uso
+
+#### Proveedor
+
+```
+// main.tsx — la app entera usa el sistema del DS
+import { DsProvider } from '@coppel/dsdd/componentes'
+
+export function Providers({ children }) {
+  return <DsProvider>{children}</DsProvider>
+}
+```
 
 #### Básico
 
 ```
-import { Switch } from '@chakra-ui/react'
+import { DsSwitch } from '@coppel/dsdd/componentes'
+import { useState } from 'react'
 
 const [checked, setChecked] = useState(false)
 
-<Switch.Root checked={checked} onCheckedChange={(e) => setChecked(e.checked)} data-testid="settings-notifications">
-  <Switch.HiddenInput />
-  <Switch.Label>Notificaciones</Switch.Label>
-  <Switch.Control><Switch.Thumb /></Switch.Control>
-</Switch.Root>
+<DsSwitch label="Notificaciones" checked={checked} onCheckedChange={setChecked} data-testid="settings-notifications" />
 ```
 
 #### Tamaños
 
 ```
-<Switch.Root size="sm">…</Switch.Root>
-<Switch.Root size="md">…</Switch.Root>
-<Switch.Root size="lg">…</Switch.Root>
+<DsSwitch size="sm" label="Pequeño" />
+<DsSwitch size="md" label="Mediano" />
+<DsSwitch size="lg" label="Grande" />
+```
+
+#### Con texto de ayuda
+
+```
+<DsSwitch label="Alertas de pedidos" helperText="Se envían por correo y por la app" />
 ```
 
 #### Estados
 
 ```
-<Switch.Root checked>…</Switch.Root>
-<Switch.Root disabled>…</Switch.Root>
+<DsSwitch label="Activado" checked />
+<DsSwitch label="Bloqueado" disabled />
+<DsSwitch label="Oculto (SR-only)" labelHidden />
 ```
 
 ## Traducción a Figma
@@ -422,6 +440,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 |---|---|---|---|
 | 0.1.0 | 14/11/2026 | Beta | Propuesta desde el Switch v1.0.0 de producción, con la API del contrato |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.3.0 | 12/12/2026 | Beta | El componente React del paquete, `DsSwitch` de `@coppel/dsdd/componentes` (CDS-T116 F5): receta dsddSwitch, `role="switch"` en el input, thumb con animación y `prefers-reduced-motion`, `accessibility.hint` como pista oculta, `labelHidden` SR-only solo en el slot `label`, y el «por confirmar» de `data.helperText` → `aria-describedby` resuelto |
 
 ## Contrato completo · JSON
 
@@ -604,5 +623,5 @@ Contenido íntegro de `componentes/switch/switch.contrato.json`, con SHA-1 `b4c3
 |---|---|
 | `componentes/switch/switch.contrato.json` | `b4c33d709c52af794078306c33fff570eeb02394` |
 | `componentes/switch/switch.guia.md` | `514fb6f894a1ff41e7f626cafe1ecd49eed5337e` |
-| `componentes/switch/switch.web.md` | `b5933db75d90aaa8e77b6476be239fd878557a77` |
+| `componentes/switch/switch.web.md` | `2797ed318f0a2720703d245e2d3ec77ce03ad60e` |
 | `tokens/componentes/switch.tokens.json` | `935fc742912eaf34b0cc4eb71e73643a771c397e` |

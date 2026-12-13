@@ -349,7 +349,7 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 14/11/2026 | NumberInput de Chakra UI v3 (NumberInput.Root, NumberInput.Input, NumberInput.DecrementTrigger y NumberInput.IncrementTrigger) dentro de Field, envuelto en DsNumberField con una receta propia del DS |
+| Chakra UI | beta | 0.4.0 | 12/12/2026 | NumberInput de Chakra UI v3 (NumberInput.Root, NumberInput.Input, NumberInput.DecrementTrigger, NumberInput.IncrementTrigger y NumberInput.Control) dentro de Field.Root, envuelto en DsNumberField con una receta de slots propia del DS |
 
 #### Cómo se llama cada parte del contrato
 
@@ -358,23 +358,23 @@ Estado en Web según el contrato: `beta`.
 | `componentId` | `data-testid` en el `input` |
 | `data.label` | `Field.Label` |
 | `data.helperText` | `Field.HelperText` |
-| `data.warningText` | Texto del DS bajo la caja, con el icono de aviso, enlazado con `aria-describedby` (por confirmar) |
+| `data.warningText` | `chakra.span` con `role="status"` y `aria-live="polite"`, con el icono de aviso delante, enlazado con `aria-describedby` en el `input`. Solo aparece con `state.warning` |
 | `data.errorText` | `Field.ErrorText`, con el icono de error delante |
 | `bindings.value` | `value` (como número; Chakra lo entrega como texto y número en `onValueChange`) |
 | `config.size` | `size` (receta del DS) |
 | `config.buttons` | `sides`: los dos disparadores a los lados del `NumberInput.Input`; `end`: `NumberInput.Control` con los dos disparadores apilados, como el NumberInput por defecto de Chakra |
-| `config.removable` | El DS cambia `NumberInput.DecrementTrigger` por un `IconButton` con la papelera en el mínimo (por confirmar) |
+| `config.removable` | El DS sustituye `NumberInput.DecrementTrigger` por un `chakra.button` con el icono de papelera (`eliminar`) cuando `value === min`. Emite `events.onRemove` en vez de decrementar |
 | `config.min` | `min` |
 | `config.max` | `max` |
 | `config.step` | `step` |
-| `state.warning` | Atributo `data-warning` de la receta del DS (por confirmar) |
+| `state.warning` | `data-warning=""` en `NumberInput.Root`: cambia el borde al token de aviso vía `&[data-warning]` en la receta. `data.warningText` reemplaza a `data.helperText` debajo de la caja |
 | `state.invalid` | `invalid` en `Field.Root` |
 | `state.readOnly` | `readOnly` en `Field.Root` |
 | `state.disabled` | `disabled` en `Field.Root` |
 | `accessibility.hint` | `aria-describedby`, hacia un texto de la pantalla |
 | `accessibility.decrementLabel` · `accessibility.incrementLabel` · `accessibility.removeLabel` | `aria-label` de cada botón |
-| `events.onValueChange` | `onValueChange`, que recibe `{ value, valueAsNumber }`: el DS entrega `valueAsNumber` |
-| `events.onRemove` | Clic en el botón de eliminar (por confirmar) |
+| `events.onValueChange` | `onValueChange`, que recibe un `number` directamente. Se emite al pulsar un botón, con las teclas de flecha o al cambiar el valor. No se emite si el valor no es un número válido |
+| `events.onRemove` | Clic en el `chakra.button` de papelera, solo con `config.removable` y `value === min` |
 
 #### Solo en esta plataforma
 
@@ -419,7 +419,7 @@ const [piezas, setPiezas] = useState(1)
   helperText="Máximo 50 piezas"
   errorText="Puedes agregar hasta 50 piezas"
   value={piezas}
-  onValueChange={({ valueAsNumber }) => setPiezas(valueAsNumber)}
+  onValueChange={(v) => setPiezas(v)}
   data-testid="cart-quantity"
 />
 ```
@@ -502,6 +502,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 | 0.2.0 | 14/11/2026 | Beta | `config.buttons` (las dos flechas a la derecha, `end`) y `config.max` por defecto 50 |
 | 0.1.0 | 14/11/2026 | Beta | Propuesta de /dsdd. Sustituye a `NumberInput` de producción, que pasa a llamarse NumberField |
 | 0.3.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.4.0 | 12/12/2026 | Beta | Implementación web T2 (CDS-T116 F5): DsNumberField, receta de slots, stories y cobertura. Resueltas todas las secciones «por confirmar» |
 
 ## Contrato completo · JSON
 
@@ -858,5 +859,5 @@ Contenido íntegro de `componentes/number-field/number-field.contrato.json`, con
 |---|---|
 | `componentes/number-field/number-field.contrato.json` | `b8b92ab6f3fd9622968bf7890aa56999bd9b73d6` |
 | `componentes/number-field/number-field.guia.md` | `363a572e36f472c5873878b29417a14154603bfa` |
-| `componentes/number-field/number-field.web.md` | `a427f28da0d0f4fc58528dd783456fb9152e3aa4` |
+| `componentes/number-field/number-field.web.md` | `16aa1d6dd678e5ccfec236bb708f4a8f75c87a8d` |
 | `tokens/componentes/number-field.tokens.json` | `c91eda0ffecd9ffd978a419671bd3f60d9c20fad` |

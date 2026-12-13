@@ -16,6 +16,8 @@ export const historias = {
     component: DsTextField, decorators: decoradores, render: pintar,
     argTypes: {
       label: control(de(contrato, 'data', 'label'), 'Etiqueta'), type: control(type, 'Tipo'), size: control(size, 'Tamaño'),
+      // bindings.value: declarado sin valor en args (sin él, el campo no es controlado). Storybook descarta el arg de la URL que no declara
+      value: control(de(contrato, 'bindings', 'value'), 'Valor (controlado)'),
       placeholder: control(de(contrato, 'data', 'placeholder'), 'Ejemplo'), helperText: control(de(contrato, 'data', 'helperText'), 'Ayuda'),
       errorText: control(de(contrato, 'data', 'errorText'), 'Error'),
       leadingIcon: { name: 'Icono', description: '`data.leadingIcon` · un icono de la biblioteca del DSDD', control: 'boolean' },

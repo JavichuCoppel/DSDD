@@ -1,14 +1,14 @@
 ---
-# BORRADOR (13/11/2026). Lo propio de web; el contrato común está en checkbox-group.contrato.json y la guía en checkbox-group.guia.md.
+# Implementado (12/12/2026). Lo propio de web; el contrato común está en checkbox-group.contrato.json y la guía en checkbox-group.guia.md.
 component: checkbox-group
 platform: web
 technologies:
   chakra-ui:
     name: Chakra UI
     status: beta
-    version: 0.1.0
-    updated: 13/11/2026
-    base: CheckboxGroup de Chakra UI v3 con Checkbox.Root dentro, y una receta propia del DS
+    version: 0.3.0
+    updated: 12/12/2026
+    base: DsCheckboxGroup de @coppel/dsdd/componentes
 ---
 
 # CheckboxGroup · Web
@@ -18,16 +18,16 @@ technologies:
 | Contrato | Chakra UI |
 |---|---|
 | `componentId` | `data-testid` en el contenedor del grupo |
-| `data.label` | `Fieldset.Legend` del `Fieldset.Root` que envuelve al grupo (por confirmar) |
+| `data.label` | `Fieldset.Legend` del `Fieldset.Root` que es el contenedor del grupo |
 | `data.selectAllLabel` | La etiqueta del `Checkbox.Root` de la casilla madre |
-| `data.helperText` | `Fieldset.HelperText` (por confirmar) |
-| `data.errorText` | `Fieldset.ErrorText` (por confirmar) |
+| `data.helperText` | `<span>` debajo de las opciones, enlazado con `aria-describedby` al fieldset |
+| `data.errorText` | `<span>` debajo de las opciones, enlazado con `aria-describedby` al fieldset; solo visible con `state.invalid` sin `state.disabled` |
 | `bindings.value` | `value` de `CheckboxGroup`, un array de textos |
 | `config.size` | `size` (receta del DS), que se aplica a todos los `Checkbox.Root` |
 | `config.orientation` | Dirección del contenedor de las opciones (`Stack` en columna o en fila) |
 | `config.labelHidden` | `Fieldset.Legend` con la clase de solo lectores de pantalla |
 | `config.selectAll` | Un `Checkbox.Root` encima de las opciones, con `checked` calculado: `true`, `false` o `"indeterminate"` |
-| `config.required` | `required` en `Fieldset.Root` (por confirmar) |
+| `config.required` | `required` en `Fieldset.Root` |
 | `state.invalid` | `invalid` en `Fieldset.Root` |
 | `state.disabled` | `disabled` en `Fieldset.Root` y en `CheckboxGroup` |
 | `accessibility.label` | `aria-label` |
@@ -78,33 +78,46 @@ technologies:
 ### Básico
 
 ```
-import { Checkbox, CheckboxGroup, Fieldset } from '@chakra-ui/react'
+import { DsCheckbox, DsCheckboxGroup } from '@coppel/dsdd/componentes'
 
 const [value, setValue] = useState([])
 
-<Fieldset.Root data-testid="filters-weekdays">
-  <Fieldset.Legend>Días de entrega</Fieldset.Legend>
-  <CheckboxGroup value={value} onValueChange={setValue}>
-    <Checkbox.Root value="mon">…</Checkbox.Root>
-    <Checkbox.Root value="tue">…</Checkbox.Root>
-  </CheckboxGroup>
-</Fieldset.Root>
+<DsCheckboxGroup
+  label="Días de entrega"
+  value={value}
+  onValueChange={setValue}
+  helperText="Se entregará en los días marcados"
+  errorText="Marca al menos un día para continuar"
+  required
+  data-testid="filters-weekdays"
+>
+  <DsCheckbox value="lunes" label="Lunes" />
+  <DsCheckbox value="martes" label="Martes" />
+  <DsCheckbox value="miercoles" label="Miércoles" />
+</DsCheckboxGroup>
 ```
 
-### Casilla madre
+### Con casilla madre
 
 ```
-const todos = ['mon', 'tue', 'wed']
-const marcada = value.length === todos.length ? true : value.length ? 'indeterminate' : false
-
-<Checkbox.Root checked={marcada} onCheckedChange={(e) => setValue(e.checked ? todos : [])}>…</Checkbox.Root>
+<DsCheckboxGroup
+  label="Días de entrega"
+  value={value}
+  onValueChange={setValue}
+  selectAll
+  selectAllLabel="Todos los días"
+>
+  <DsCheckbox value="lunes" label="Lunes" />
+  <DsCheckbox value="martes" label="Martes" />
+  <DsCheckbox value="miercoles" label="Miércoles" />
+</DsCheckboxGroup>
 ```
 
 ### Estados
 
 ```
-<Fieldset.Root invalid required>…</Fieldset.Root>
-<Fieldset.Root disabled>…</Fieldset.Root>
+<DsCheckboxGroup invalid required label="…">…</DsCheckboxGroup>
+<DsCheckboxGroup disabled label="…">…</DsCheckboxGroup>
 ```
 
 ## Ciclo de vida
@@ -113,3 +126,4 @@ const marcada = value.length === todos.length ? true : value.length ? 'indetermi
 |---|---|---|---|
 | 0.1.0 | 13/11/2026 | Beta | Propuesta desde las demos de grupo del Checkbox v2.0.0 de producción, con la API del contrato |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.3.0 | 12/12/2026 | Beta | Implementado en React como DsCheckboxGroup de @coppel/dsdd/componentes; pieza, historia y cobertura completas |

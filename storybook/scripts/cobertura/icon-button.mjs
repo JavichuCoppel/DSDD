@@ -1,7 +1,7 @@
 // Comprobaciones en Chrome del componente vivo «icon-button» (CDS-T116 F5; fichero propio desde la tanda T0). Las llama
 // cobertura-vivos.mjs con sus utilidades; cada campo comprobado se declara con `cubre`, y la guarda de completitud exige todos los del
 // contrato.
-export default async function ({ contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, EVENTOS, PISTA, ESCRIBIR, ESTILO, CONMUTABLES }) {
+export default async function ({ contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, EVENTOS, PISTA, ESCRIBIR, ESTILO, CONMUTABLES, porBooleano, porBinding }) {
   const c = contrato('icon-button'), h = 'componentes-acciones-iconbutton-web--principal', variant = de(c, 'config', 'variant'), size = de(c, 'config', 'size')
   const leer = `function(v){ var b = v.querySelector('button'); return Object.assign((${ESTILO})(b), { nombre: b.getAttribute('aria-label'), pulsado: b.getAttribute('aria-pressed'), disabled: b.disabled, busy: b.getAttribute('aria-busy') }) }`
   for (const tema of ['', 'coppel-dark']) for (const v of variant.values) {
@@ -35,5 +35,9 @@ export default async function ({ contrato, de, medir, tras, comprobar, cubre, to
   await medir(h, { hint: 'pista-de-prueba' }, '', leer)
   const pista = await tras('function(){}', PISTA)
   comprobar('IconButton: accessibility.hint por aria-describedby', pista === 'pista-de-prueba', pista)
+  // Genérico (tanda T2): cada booleano del contrato, pintado en true y en false, tiene que verse distinto
+  await porBooleano('icon-button', h, de(c, 'config', 'toggleable'), {})
+  // Genérico (tanda T2): el binding en modo controlado
+  await porBinding('icon-button', h, de(c, 'bindings', 'selected'), true, { args: { toggleable: true } })
   cubre('icon-button', 'config.variant', 'config.size', 'config.toggleable', 'state.loading', 'state.disabled', 'events.onPress', 'events.onSelectedChange')
 }

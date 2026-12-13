@@ -1,6 +1,6 @@
 // Comprobaciones en Chrome del componente vivo «price» (CDS-T116 F5, tanda T1). Las llama cobertura-vivos.mjs con sus utilidades;
 // cada campo comprobado se declara con `cubre`, y la guarda de completitud exige todos los del contrato.
-export default async function ({ contrato, de, medir, comprobar, cubre, token, igualColor, px, ESTILO, porValor }) {
+export default async function ({ contrato, de, medir, comprobar, cubre, token, igualColor, px, ESTILO, porValor, porBooleano }) {
   const c = contrato('price'), h = 'componentes-estado-price-web--principal'
 
   // ---- Color del contenedor: variante regular ----
@@ -74,5 +74,7 @@ export default async function ({ contrato, de, medir, comprobar, cubre, token, i
   const a11yPending = await medir(h, { variant: 'pending' }, '', leerA11y)
   comprobar('Price pending: VisuallyHidden dice «Precio por confirmar»', a11yPending === 'Precio por confirmar', a11yPending)
 
+  // Genérico (tanda T2): cada booleano del contrato, pintado en true y en false, tiene que verse distinto
+  await porBooleano('price', h, de(c, 'config', 'negative'), {})
   cubre('price', 'config.variant', 'config.size', 'config.negative', 'data.value', 'data.previousValue', 'data.discountPercent', 'data.maxValue')
 }

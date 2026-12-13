@@ -1,7 +1,7 @@
 // Comprobaciones en Chrome del componente vivo «text-field» (CDS-T116 F5; fichero propio desde la tanda T0). Las llama
 // cobertura-vivos.mjs con sus utilidades; cada campo comprobado se declara con `cubre`, y la guarda de completitud exige todos los del
 // contrato.
-export default async function ({ contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, EVENTOS, PISTA, ESCRIBIR, ESTILO, CONMUTABLES }) {
+export default async function ({ contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, EVENTOS, PISTA, ESCRIBIR, ESTILO, CONMUTABLES, porBooleano, porBinding }) {
   const c = contrato('text-field'), h = 'componentes-entradas-textfield-web--principal', size = de(c, 'config', 'size')
   const leer = `function(v){ var i = v.querySelector('input'), caja = i.parentElement, l = v.querySelector('label'), d = (i.getAttribute('aria-describedby') || '').split(' ').filter(Boolean);
     return { caja: (${ESTILO})(caja), letra: getComputedStyle(i).fontSize, para: l && l.getAttribute('for') === i.id, invalido: i.getAttribute('aria-invalid'), requerido: i.required,
@@ -82,6 +82,12 @@ export default async function ({ contrato, de, medir, tras, comprobar, cubre, to
   // config.autocomplete: el atributo del input
   const auto = await medir(h, { autoComplete: 'email' }, '', `function(v){ return v.querySelector('input').getAttribute('autocomplete') || 'ninguno' }`)
   comprobar('TextField config.autocomplete: atributo autocomplete del input', auto === 'email', auto)
+  // Genérico (tanda T2): cada booleano del contrato, pintado en true y en false, tiene que verse distinto
+  await porBooleano('text-field', h, de(c, 'config', 'clearable'), { accion: ESCRIBIR('ana@correo.com') })
+  await porBooleano('text-field', h, de(c, 'config', 'showCounter'), {})
+  await porBooleano('text-field', h, de(c, 'config', 'required'), {})
+  // Genérico (tanda T2): el binding en modo controlado
+  await porBinding('text-field', h, de(c, 'bindings', 'value'), 'ana correo')
   cubre('text-field', 'config.type', 'config.size', 'config.clearable', 'config.showCounter', 'config.required', 'config.minLength', 'config.maxLength',
     'config.pattern', 'config.autocomplete', 'state.invalid', 'state.readOnly', 'state.disabled', 'events.onValueChange')
 }

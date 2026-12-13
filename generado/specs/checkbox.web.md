@@ -332,7 +332,7 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.2.0 | 13/11/2026 | Checkbox de Chakra UI v3 (Checkbox.Root, Checkbox.Control, Checkbox.Indicator y Checkbox.Label), con una receta propia del DS |
+| Chakra UI | beta | 0.4.0 | 12/12/2026 | DsCheckbox de @coppel/dsdd/componentes |
 
 #### Cómo se llama cada parte del contrato
 
@@ -341,8 +341,8 @@ Estado en Web según el contrato: `beta`.
 | `componentId` | `data-testid` en `Checkbox.Root` |
 | `data.value` | `value` de `Checkbox.Root`, dentro de un `CheckboxGroup` |
 | `data.label` | `Checkbox.Label` |
-| `data.helperText` | Texto debajo de la etiqueta, enlazado con `aria-describedby` (por confirmar) |
-| `data.errorText` | Texto debajo de la etiqueta, enlazado con `aria-describedby` y `aria-invalid` (por confirmar) |
+| `data.helperText` | Texto debajo del Root como `<span>`, enlazado con `aria-describedby` al `HiddenInput` |
+| `data.errorText` | Texto debajo del Root como `<span>`, enlazado con `aria-describedby` y `aria-invalid="true"` al `HiddenInput`; solo visible con `state.invalid` y sin `state.disabled` |
 | `bindings.checked` | `checked` |
 | `config.size` | `size` (receta del DS) |
 | `config.labelHidden` | `Checkbox.Label` con la clase de solo lectores de pantalla |
@@ -377,31 +377,35 @@ Estado en Web según el contrato: `beta`.
 #### Básico
 
 ```
-import { Checkbox } from '@chakra-ui/react'
+import { DsCheckbox } from '@coppel/dsdd/componentes'
 
 const [checked, setChecked] = useState(false)
 
-<Checkbox.Root checked={checked} onCheckedChange={(e) => setChecked(!!e.checked)} data-testid="checkout-terms">
-  <Checkbox.HiddenInput />
-  <Checkbox.Control><Checkbox.Indicator /></Checkbox.Control>
-  <Checkbox.Label>Acepto los términos y condiciones</Checkbox.Label>
-</Checkbox.Root>
+<DsCheckbox
+  label="Acepto los términos y condiciones"
+  checked={checked}
+  onCheckedChange={setChecked}
+  helperText="Debes aceptarlos para continuar"
+  errorText="Acepta los términos para continuar"
+  required
+  data-testid="checkout-terms"
+/>
 ```
 
 #### Tamaños
 
 ```
-<Checkbox.Root size="sm">…</Checkbox.Root>
-<Checkbox.Root size="md">…</Checkbox.Root>
-<Checkbox.Root size="lg">…</Checkbox.Root>
+<DsCheckbox size="sm" label="Pequeño" />
+<DsCheckbox size="md" label="Mediano" />
+<DsCheckbox size="lg" label="Grande" />
 ```
 
 #### Estados
 
 ```
-<Checkbox.Root checked="indeterminate">…</Checkbox.Root>
-<Checkbox.Root invalid required>…</Checkbox.Root>
-<Checkbox.Root disabled>…</Checkbox.Root>
+<DsCheckbox indeterminate label="A medias" />
+<DsCheckbox invalid errorText="Debes aceptar" label="Con error" />
+<DsCheckbox disabled label="Deshabilitado" />
 ```
 
 ## Traducción a Figma
@@ -473,6 +477,7 @@ Ninguna.
 | 0.1.0 | 13/11/2026 | Beta | Propuesta desde el Checkbox v2.1.1 de producción, con la API del contrato |
 | 0.2.0 | 13/11/2026 | Beta | `data.value`, para el CheckboxGroup |
 | 0.3.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.4.0 | 12/12/2026 | Beta | Implementado en React como DsCheckbox de @coppel/dsdd/componentes; pieza, historia y cobertura completas |
 
 ## Contrato completo · JSON
 
@@ -726,5 +731,5 @@ Contenido íntegro de `componentes/checkbox/checkbox.contrato.json`, con SHA-1 `
 |---|---|
 | `componentes/checkbox/checkbox.contrato.json` | `c480df8852c63fcdd8a3fad462d8571a3b9ec62b` |
 | `componentes/checkbox/checkbox.guia.md` | `bfca6ba289154aaa1d25e007e22cde8b3dc67d54` |
-| `componentes/checkbox/checkbox.web.md` | `9e90160bc020892a5ae7f68228aa34f23483ed80` |
+| `componentes/checkbox/checkbox.web.md` | `7c6d73faf62afca4098dda6099118906ce6238e7` |
 | `tokens/componentes/checkbox.tokens.json` | `f53fd34fd1d01b636b6dcfbb10c2c2571236edc6` |

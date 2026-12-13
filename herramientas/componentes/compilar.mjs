@@ -67,7 +67,9 @@ async function recetas() {
 }
 
 // --- iconos internos (cargando, borrar, contraseña y error): los del site, que los copió de la biblioteca de Figma
-const ICONOS = { cargando: 'loader', borrar: 'close', contrasena: 'visibility', error: 'alert-info', checkmark: 'check-mark', userProfile: 'user-profile' }
+const ICONOS = { cargando: 'loader', borrar: 'close', contrasena: 'visibility', error: 'alert-info', checkmark: 'check-mark', userProfile: 'user-profile',
+  lupa: 'loupe-search', // search-field (T2)
+  menos: 'remove', mas: 'add', subirFlecha: 'chevron-up', bajarFlecha: 'chevron-abajo', eliminar: 'delete', aviso: 'alert-warning' } // number-field (T2)
 function iconos() {
   const site = iconosDelSite(RAIZ), trazos = {}
   for (const [nombre, clave] of Object.entries(ICONOS)) {

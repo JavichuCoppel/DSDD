@@ -39,6 +39,35 @@ var TRAZOS = {
   },
   "userProfile": {
     "d": "M12 14C6.195 14 2 17.035 2 22H22C22 17.035 17.805 14 12 14Z M12 12.5C14.8995 12.5 17.25 10.1495 17.25 7.25C17.25 4.35051 14.8995 2 12 2C9.1005 2 6.75 4.35051 6.75 7.25C6.75 10.1495 9.1005 12.5 12 12.5Z"
+  },
+  "lupa": {
+    "d": "M 9.75 2.25 C 5.607870101928711 2.25 2.25 5.607870101928711 2.25 9.75 C 2.25 13.892129898071289 5.607870101928711 17.25 9.75 17.25 C 13.892129898071289 17.25 17.25 13.892129898071289 17.25 9.75 C 17.25 5.607870101928711 13.892129898071289 2.25 9.75 2.25 Z M 0 9.75 C 0 4.365224838256836 4.365224838256836 0 9.75 0 C 15.134850025177002 0 19.5 4.365224838256836 19.5 9.75 C 19.5 11.901149988174438 18.80340015888214 13.88959538936615 17.623350143432617 15.502050399780273 L 19.5 17.378700256347656 C 20.085900008678436 17.964450240135193 20.085900008678436 18.914250016212463 19.5 19.5 C 18.914250016212463 20.085749983787537 17.964600265026093 20.085749983787537 17.378700256347656 19.5 L 15.502050399780273 17.623350143432617 C 13.889610409736633 18.80340015888214 11.901149988174438 19.5 9.75 19.5 C 4.365224838256836 19.5 0 15.134850025177002 0 9.75 Z",
+    "desplazamiento": [
+      2.03,
+      2.03
+    ]
+  },
+  "menos": {
+    "d": "M17 11C17.5523 11 18 11.4477 18 12C18 12.5128 17.614 12.9355 17.1166 12.9933L7 13C6.44772 13 6 12.5523 6 12C6 11.4872 6.38604 11.0645 6.88338 11.0067L17 11Z"
+  },
+  "mas": {
+    "d": "M12 6C12.5128 6 12.9355 6.38604 12.9933 6.88338L13 7L12.999 10.999L17 11C17.5523 11 18 11.4477 18 12C18 12.5128 17.614 12.9355 17.1166 12.9933L17 13L12.999 12.999L13 17C13 17.5523 12.5523 18 12 18C11.4872 18 11.0645 17.614 11.0067 17.1166L11 17L10.999 12.999L7 13C6.44772 13 6 12.5523 6 12C6 11.4872 6.38604 11.0645 6.88338 11.0067L7 11L10.999 10.999L11 7C11 6.44772 11.4477 6 12 6Z"
+  },
+  "subirFlecha": {
+    "d": "M2.4184 17.0449C1.86053 16.4982 1.86053 15.6118 2.4184 15.0651L10.4848 7.15992C11.3216 6.33992 12.6784 6.33992 13.5153 7.15992L21.5816 15.0651C22.1395 15.6118 22.1395 16.4982 21.5816 17.0449C21.0237 17.5916 20.1192 17.5916 19.5613 17.0449L12 9.63478L4.4388 17.0449C3.88093 17.5916 2.97642 17.5916 2.4184 17.0449Z"
+  },
+  "bajarFlecha": {
+    "d": "M2.4184 6.95496C1.86053 7.50167 1.86053 8.3881 2.4184 8.93496L10.4848 16.84C11.3216 17.66 12.6784 17.66 13.5153 16.84L21.5816 8.93496C22.1395 8.3881 22.1395 7.50167 21.5816 6.95496C21.0237 6.40824 20.1192 6.40824 19.5613 6.95496L12 14.3651L4.4388 6.95496C3.88093 6.40824 2.97642 6.40824 2.4184 6.95496Z"
+  },
+  "eliminar": {
+    "d": "M9.89384 4.01884C10.3861 3.52656 11.0538 3.25 11.75 3.25C12.4462 3.25 13.1139 3.52656 13.6062 4.01884C13.9172 4.3299 14.1421 4.71095 14.2656 5.125H9.23443C9.35787 4.71095 9.5828 4.3299 9.89384 4.01884ZM6.93302 5.125C7.09107 4.10982 7.56729 3.1634 8.30285 2.42785C9.2171 1.51362 10.4571 1 11.75 1C13.0429 1 14.2829 1.51362 15.1972 2.42785C15.9327 3.1634 16.409 4.10982 16.5669 5.125H20.375C20.9963 5.125 21.5 5.62868 21.5 6.25C21.5 6.87132 20.9963 7.375 20.375 7.375H19.25V19.75C19.25 20.3467 19.013 20.9191 18.591 21.341C18.1691 21.763 17.5967 22 17 22H6.5C5.90325 22 5.33096 21.763 4.90901 21.341C4.48706 20.9191 4.25 20.3467 4.25 19.75V7.375H3.125C2.50368 7.375 2 6.87132 2 6.25C2 5.62868 2.50368 5.125 3.125 5.125H6.93302ZM9.125 9.81469C9.64277 9.81469 10.0625 10.2344 10.0625 10.7522V16.7545C10.0625 17.2722 9.64277 17.692 9.125 17.692C8.60723 17.692 8.1875 17.2722 8.1875 16.7545V10.7522C8.1875 10.2344 8.60723 9.81469 9.125 9.81469ZM15.3125 10.7522C15.3125 10.2344 14.8928 9.81469 14.375 9.81469C13.8572 9.81469 13.4375 10.2344 13.4375 10.7522V16.7545C13.4375 17.2722 13.8572 17.692 14.375 17.692C14.8928 17.692 15.3125 17.2722 15.3125 16.7545V10.7522Z"
+  },
+  "aviso": {
+    "d": "M 8.08 1.11 C 8.94 -0.37 11.06 -0.37 11.92 1.11 L 19.69 14.62 C 20.56 16.12 19.49 18 17.78 18 L 2.22 18 C 0.51 18 -0.56 16.12 0.31 14.62 L 8.08 1.11 Z M 10 4.7 C 10.61 4.7 11.11 5.21 11.11 5.83 L 11.11 9.95 C 11.11 10.57 10.61 11.07 10 11.07 C 9.39 11.07 8.89 10.57 8.89 9.95 L 8.89 5.83 C 8.89 5.21 9.39 4.7 10 4.7 Z M 11.48 14.07 C 11.48 14.89 10.82 15.57 10 15.57 C 9.18 15.57 8.52 14.89 8.52 14.07 C 8.52 13.24 9.18 12.57 10 12.57 C 10.82 12.57 11.48 13.24 11.48 14.07 Z",
+    "desplazamiento": [
+      2,
+      3
+    ]
   }
 };
 
@@ -148,13 +177,189 @@ var DsButton = forwardRef3(function DsButton2({ loading = false, spinner, hint, 
   ] }) : boton;
 });
 
+// web/DsCheckbox.jsx
+import React6, { forwardRef as forwardRef4, useId as useId2 } from "react";
+import { Checkbox, VisuallyHidden as VisuallyHidden3, chakra as chakra5, useSlotRecipe as useSlotRecipe2 } from "@chakra-ui/react";
+import { jsx as jsx6, jsxs as jsxs4 } from "react/jsx-runtime";
+var MarcaCheck = () => /* @__PURE__ */ jsx6("svg", { viewBox: "0 0 12 12", fill: "none", "aria-hidden": "true", focusable: "false", children: /* @__PURE__ */ jsx6("polyline", { points: "1.5,6 4.5,9.5 10.5,2.5", stroke: "currentColor", strokeLinecap: "round", strokeLinejoin: "round" }) });
+var MarcaParcial = () => /* @__PURE__ */ jsx6("svg", { viewBox: "0 0 12 12", fill: "none", "aria-hidden": "true", focusable: "false", children: /* @__PURE__ */ jsx6("line", { x1: "2", y1: "6", x2: "10", y2: "6", stroke: "currentColor", strokeLinecap: "round" }) });
+var DsCheckbox = forwardRef4(function DsCheckbox2(props, ref) {
+  const {
+    label,
+    value,
+    helperText,
+    errorText,
+    checked,
+    defaultChecked,
+    onCheckedChange,
+    size,
+    labelHidden = false,
+    required = false,
+    indeterminate = false,
+    invalid = false,
+    disabled = false,
+    "aria-label": ariaLabel,
+    hint,
+    name,
+    "data-testid": testId,
+    ...resto
+  } = props;
+  const idPropio = useId2(), base = `dsdd-chk-${idPropio.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const ids = { ayuda: `${base}-ayuda`, error: `${base}-error`, pista: `${base}-pista` };
+  const estilos = useSlotRecipe2({ key: "dsddCheckbox" })({ size });
+  const estadoChecked = indeterminate ? "indeterminate" : checked;
+  const conError = invalid && !disabled;
+  const describe = [conError && errorText ? ids.error : helperText ? ids.ayuda : null, hint ? ids.pista : null].filter(Boolean).join(" ") || void 0;
+  return /* @__PURE__ */ jsxs4(chakra5.div, { "data-dsdd-checkbox": "", ...resto, children: [
+    /* @__PURE__ */ jsxs4(
+      Checkbox.Root,
+      {
+        ref,
+        checked: estadoChecked,
+        defaultChecked,
+        ...conError ? { invalid: true } : {},
+        disabled,
+        required,
+        name,
+        value,
+        onCheckedChange: (e) => {
+          if (!disabled) onCheckedChange?.(e.checked === true);
+        },
+        "aria-label": ariaLabel,
+        "data-testid": testId,
+        css: estilos.root,
+        children: [
+          /* @__PURE__ */ jsx6(Checkbox.HiddenInput, { "aria-describedby": describe }),
+          /* @__PURE__ */ jsx6(chakra5.div, { "data-dsdd-checkbox-caja": "", css: estilos.caja, children: /* @__PURE__ */ jsx6(Checkbox.Control, { unstyled: true, css: estilos.control, children: /* @__PURE__ */ jsx6(
+            Checkbox.Indicator,
+            {
+              checked: /* @__PURE__ */ jsx6(MarcaCheck, {}),
+              indeterminate: /* @__PURE__ */ jsx6(MarcaParcial, {}),
+              css: estilos.indicador
+            }
+          ) }) }),
+          /* @__PURE__ */ jsx6(Checkbox.Label, { css: estilos.etiqueta, children: labelHidden ? /* @__PURE__ */ jsx6(VisuallyHidden3, { children: label }) : label })
+        ]
+      }
+    ),
+    conError && errorText ? /* @__PURE__ */ jsx6(chakra5.span, { id: ids.error, css: estilos.error, "data-disabled": disabled ? "" : void 0, children: errorText }) : helperText ? /* @__PURE__ */ jsx6(chakra5.span, { id: ids.ayuda, css: estilos.ayuda, "data-disabled": disabled ? "" : void 0, children: helperText }) : null,
+    hint ? /* @__PURE__ */ jsx6(chakra5.span, { id: ids.pista, hidden: true, children: hint }) : null
+  ] });
+});
+
+// web/DsCheckboxGroup.jsx
+import React7, { forwardRef as forwardRef5, useId as useId3, Children, isValidElement } from "react";
+import { Fieldset, Checkbox as Checkbox2, VisuallyHidden as VisuallyHidden4, chakra as chakra6, useSlotRecipe as useSlotRecipe3 } from "@chakra-ui/react";
+import { jsx as jsx7, jsxs as jsxs5 } from "react/jsx-runtime";
+var DsCheckboxGroup = forwardRef5(function DsCheckboxGroup2(props, ref) {
+  const {
+    label,
+    selectAllLabel,
+    helperText,
+    errorText,
+    value: valueProp,
+    defaultValue,
+    onValueChange,
+    size,
+    orientation = "vertical",
+    labelHidden = false,
+    selectAll = false,
+    required = false,
+    invalid = false,
+    disabled = false,
+    "aria-label": ariaLabel,
+    hint,
+    children,
+    "data-testid": testId,
+    ...resto
+  } = props;
+  const idPropio = useId3(), base = `dsdd-chkgrp-${idPropio.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const ids = { error: `${base}-error`, ayuda: `${base}-ayuda`, pista: `${base}-pista` };
+  const estilos = useSlotRecipe3({ key: "dsddCheckboxGroup" })({ size, orientation });
+  const conError = invalid && !disabled;
+  const normalizar = (v) => {
+    if (v === void 0 || v === null) return void 0;
+    if (Array.isArray(v)) return v;
+    if (v === "") return [];
+    return [String(v)];
+  };
+  const valuePropNorm = normalizar(valueProp);
+  const defaultValueNorm = normalizar(defaultValue) ?? [];
+  const valoresPosibles = React7.useMemo(() => {
+    const vals = [];
+    Children.forEach(children, (child) => {
+      if (isValidElement(child) && child.props.value) vals.push(String(child.props.value));
+    });
+    return vals;
+  }, [children]);
+  const describe = [conError && errorText ? ids.error : helperText ? ids.ayuda : null, hint ? ids.pista : null].filter(Boolean).join(" ") || void 0;
+  const [valorLocal, setValorLocal] = React7.useState(valuePropNorm ?? defaultValueNorm);
+  const valorActivo = valuePropNorm !== void 0 ? valuePropNorm : valorLocal;
+  const manejarCambio = (vals) => {
+    if (valuePropNorm === void 0) setValorLocal(vals);
+    onValueChange?.(vals);
+  };
+  const todasMarcadas = valoresPosibles.length > 0 && valoresPosibles.every((v) => valorActivo.includes(v));
+  const algunasMarcadas = !todasMarcadas && valoresPosibles.some((v) => valorActivo.includes(v));
+  const estadoMadre = todasMarcadas ? true : algunasMarcadas ? "indeterminate" : false;
+  const handleSelectAll = (checked) => {
+    if (disabled) return;
+    manejarCambio(checked ? [...valoresPosibles] : []);
+  };
+  return /* @__PURE__ */ jsxs5(
+    Fieldset.Root,
+    {
+      ref,
+      disabled,
+      invalid: conError,
+      "data-dsdd-checkbox-group": "",
+      "data-disabled": disabled ? "" : void 0,
+      "data-invalid": conError ? "" : void 0,
+      "aria-label": ariaLabel,
+      "aria-describedby": describe,
+      "data-testid": testId,
+      css: estilos.root,
+      ...resto,
+      children: [
+        /* @__PURE__ */ jsx7(Fieldset.Legend, { css: estilos.legend, children: labelHidden ? /* @__PURE__ */ jsx7(VisuallyHidden4, { children: label }) : label }),
+        selectAll && selectAllLabel && /* @__PURE__ */ jsx7(chakra6.div, { css: estilos.madre, children: /* @__PURE__ */ jsx7(
+          DsCheckbox,
+          {
+            label: selectAllLabel,
+            checked: estadoMadre,
+            indeterminate: estadoMadre === "indeterminate",
+            onCheckedChange: handleSelectAll,
+            disabled,
+            size
+          }
+        ) }),
+        /* @__PURE__ */ jsx7(
+          Checkbox2.Group,
+          {
+            value: valorActivo,
+            onValueChange: manejarCambio,
+            disabled,
+            invalid: conError,
+            required,
+            name: base,
+            css: estilos.opciones,
+            children
+          }
+        ),
+        conError && errorText ? /* @__PURE__ */ jsx7(chakra6.span, { id: ids.error, css: estilos.error, children: errorText }) : helperText ? /* @__PURE__ */ jsx7(chakra6.span, { id: ids.ayuda, css: estilos.ayuda, children: helperText }) : null,
+        hint ? /* @__PURE__ */ jsx7(chakra6.span, { id: ids.pista, hidden: true, children: hint }) : null
+      ]
+    }
+  );
+});
+
 // web/DsCountdown.jsx
-import React7, { forwardRef as forwardRef5, useEffect, useMemo, useRef, useState as useState2 } from "react";
-import { chakra as chakra5, useSlotRecipe as useSlotRecipe3, VisuallyHidden as VisuallyHidden3 } from "@chakra-ui/react";
+import React9, { forwardRef as forwardRef7, useEffect, useMemo, useRef, useState as useState2 } from "react";
+import { chakra as chakra7, useSlotRecipe as useSlotRecipe5, VisuallyHidden as VisuallyHidden5 } from "@chakra-ui/react";
 
 // web/DsIconButton.jsx
-import React6, { forwardRef as forwardRef4 } from "react";
-import { Button as Button2, Portal, Tooltip, useSlotRecipe as useSlotRecipe2 } from "@chakra-ui/react";
+import React8, { forwardRef as forwardRef6 } from "react";
+import { Button as Button2, Portal, Tooltip, useSlotRecipe as useSlotRecipe4 } from "@chakra-ui/react";
 
 // generado/componentes/recetas.mjs
 var recetas = {
@@ -613,6 +818,353 @@ var recetas = {
     },
     "defaultVariants": {
       "variant": "primary",
+      "size": "md"
+    }
+  },
+  "checkbox-group": {
+    "className": "dsdd-checkbox-group",
+    "slots": [
+      "root",
+      "legend",
+      "madre",
+      "opciones",
+      "ayuda",
+      "error"
+    ],
+    "base": {
+      "root": {
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": 0,
+        "border": "none",
+        "padding": 0,
+        "margin": 0,
+        "fontFamily": "{fonts.checkbox-group.font-family}",
+        "lineHeight": "{lineHeights.checkbox-group.line-height}"
+      },
+      "legend": {
+        "fontSize": "{fontSizes.checkbox-group.legend-font-size}",
+        "fontWeight": "{fontWeights.checkbox-group.legend-font-weight}",
+        "color": "{colors.checkbox-group.legend.text.default}",
+        "paddingBottom": "{spacing.checkbox-group.legend-gap}",
+        "display": "block",
+        "width": "100%",
+        "[data-dsdd-checkbox-group][data-disabled] &": {
+          "color": "{colors.checkbox-group.legend.text.disabled}"
+        }
+      },
+      "madre": {
+        "paddingBottom": "{spacing.checkbox-group.text-gap}"
+      },
+      "opciones": {
+        "display": "flex",
+        "flexDirection": "column",
+        "flexWrap": "wrap",
+        "gap": "{spacing.checkbox-group.gap.vertical}"
+      },
+      "ayuda": {
+        "fontSize": "{fontSizes.checkbox-group.helper-font-size}",
+        "fontWeight": "{fontWeights.checkbox-group.helper-font-weight}",
+        "color": "{colors.checkbox-group.helper.text.default}",
+        "paddingTop": "{spacing.checkbox-group.text-gap}",
+        "[data-dsdd-checkbox-group][data-disabled] &": {
+          "color": "{colors.checkbox-group.helper.text.disabled}"
+        }
+      },
+      "error": {
+        "fontSize": "{fontSizes.checkbox-group.helper-font-size}",
+        "fontWeight": "{fontWeights.checkbox-group.helper-font-weight}",
+        "color": "{colors.checkbox-group.error.text.default}",
+        "paddingTop": "{spacing.checkbox-group.text-gap}"
+      }
+    },
+    "variants": {
+      "orientation": {
+        "vertical": {
+          "opciones": {
+            "flexDirection": "column",
+            "gap": "{spacing.checkbox-group.gap.vertical}"
+          }
+        },
+        "horizontal": {
+          "opciones": {
+            "flexDirection": "row",
+            "gap": "{spacing.checkbox-group.gap.horizontal}"
+          }
+        }
+      },
+      "size": {
+        "sm": {},
+        "md": {},
+        "lg": {}
+      }
+    },
+    "defaultVariants": {
+      "size": "md",
+      "orientation": "vertical"
+    }
+  },
+  "checkbox": {
+    "className": "dsdd-checkbox",
+    "slots": [
+      "root",
+      "caja",
+      "control",
+      "indicador",
+      "etiqueta",
+      "ayuda",
+      "error"
+    ],
+    "base": {
+      "root": {
+        "display": "inline-flex",
+        "alignItems": "flex-start",
+        "cursor": "pointer",
+        "userSelect": "none",
+        "gap": "{spacing.checkbox.text-gap}",
+        "fontFamily": "{fonts.checkbox.font-family}",
+        "fontWeight": "{fontWeights.checkbox.font-weight}",
+        "lineHeight": "{lineHeights.checkbox.line-height}",
+        "&[data-disabled]": {
+          "cursor": "not-allowed"
+        }
+      },
+      "caja": {
+        "position": "relative",
+        "flexShrink": 0,
+        "display": "inline-flex",
+        "alignItems": "center",
+        "justifyContent": "center"
+      },
+      "control": {
+        "display": "inline-flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "flexShrink": 0,
+        "borderStyle": "solid",
+        "borderWidth": "{borderWidths.checkbox.border-width}",
+        "borderRadius": "{radii.checkbox.radius}",
+        "transitionProperty": "background-color, border-color",
+        "transitionDuration": "{durations.checkbox.transition-duration}",
+        "transitionTimingFunction": "{easings.checkbox.transition-easing}",
+        "@media (prefers-reduced-motion: reduce)": {
+          "transitionDuration": "0s"
+        },
+        "borderColor": "{colors.checkbox.unchecked.border.default}",
+        "bg": "{colors.checkbox.unchecked.bg.default}",
+        "[data-dsdd-checkbox] label:hover:not([data-disabled]) &, [data-dsdd-checkbox]:hover:not([data-disabled]) &": {
+          "borderColor": "{colors.checkbox.unchecked.border.hover}",
+          "bg": "{colors.checkbox.unchecked.bg.hover}"
+        },
+        "[data-dsdd-checkbox] label:active:not([data-disabled]) &, [data-dsdd-checkbox]:active:not([data-disabled]) &": {
+          "borderColor": "{colors.checkbox.unchecked.border.active}",
+          "bg": "{colors.checkbox.unchecked.bg.active}"
+        },
+        "[data-dsdd-checkbox] label[data-state=checked] &, [data-dsdd-checkbox][data-state=checked] &": {
+          "borderColor": "{colors.checkbox.checked.border.default}",
+          "bg": "{colors.checkbox.checked.bg.default}",
+          "color": "{colors.checkbox.checked.icon.default}"
+        },
+        "[data-dsdd-checkbox] label[data-state=checked]:hover:not([data-disabled]) &, [data-dsdd-checkbox][data-state=checked]:hover:not([data-disabled]) &": {
+          "borderColor": "{colors.checkbox.checked.border.hover}",
+          "bg": "{colors.checkbox.checked.bg.hover}"
+        },
+        "[data-dsdd-checkbox] label[data-state=checked]:active:not([data-disabled]) &, [data-dsdd-checkbox][data-state=checked]:active:not([data-disabled]) &": {
+          "borderColor": "{colors.checkbox.checked.border.active}",
+          "bg": "{colors.checkbox.checked.bg.active}"
+        },
+        "[data-dsdd-checkbox] label[data-state=indeterminate] &, [data-dsdd-checkbox][data-state=indeterminate] &": {
+          "borderColor": "{colors.checkbox.checked.border.default}",
+          "bg": "{colors.checkbox.checked.bg.default}",
+          "color": "{colors.checkbox.checked.icon.default}"
+        },
+        "[data-dsdd-checkbox] label[data-invalid]:not([data-state=checked]):not([data-state=indeterminate]) &, [data-dsdd-checkbox][data-invalid]:not([data-state=checked]):not([data-state=indeterminate]) &": {
+          "borderColor": "{colors.checkbox.unchecked-invalid.border.default}",
+          "bg": "{colors.checkbox.unchecked-invalid.bg.default}"
+        },
+        "[data-dsdd-checkbox] label[data-invalid]:not([data-state=checked]):not([data-state=indeterminate]):hover:not([data-disabled]) &, [data-dsdd-checkbox][data-invalid]:not([data-state=checked]):not([data-state=indeterminate]):hover:not([data-disabled]) &": {
+          "borderColor": "{colors.checkbox.unchecked-invalid.border.hover}",
+          "bg": "{colors.checkbox.unchecked-invalid.bg.hover}"
+        },
+        "[data-dsdd-checkbox] label[data-invalid][data-state=checked] &, [data-dsdd-checkbox][data-invalid][data-state=checked] &": {
+          "borderColor": "{colors.checkbox.checked-invalid.border.default}",
+          "bg": "{colors.checkbox.checked-invalid.bg.default}",
+          "color": "{colors.checkbox.checked-invalid.icon.default}"
+        },
+        "[data-dsdd-checkbox] label[data-disabled] &, [data-dsdd-checkbox][data-disabled] &": {
+          "borderColor": "{colors.checkbox.unchecked.border.disabled}",
+          "bg": "{colors.checkbox.unchecked.bg.disabled}"
+        },
+        "[data-dsdd-checkbox] label[data-disabled][data-state=checked] &, [data-dsdd-checkbox][data-disabled][data-state=checked] &": {
+          "borderColor": "{colors.checkbox.checked.border.disabled}",
+          "bg": "{colors.checkbox.checked.bg.disabled}",
+          "color": "{colors.checkbox.checked.icon.disabled}"
+        },
+        "[data-dsdd-checkbox] label[data-disabled][data-state=indeterminate] &, [data-dsdd-checkbox][data-disabled][data-state=indeterminate] &": {
+          "borderColor": "{colors.checkbox.checked.border.disabled}",
+          "bg": "{colors.checkbox.checked.bg.disabled}",
+          "color": "{colors.checkbox.checked.icon.disabled}"
+        },
+        "[data-dsdd-checkbox] label:focus-visible &, [data-dsdd-checkbox]:focus-visible &": {
+          "outlineStyle": "solid",
+          "outlineWidth": "{spacing.checkbox.focus-ring.width}",
+          "outlineOffset": "{spacing.checkbox.focus-ring.offset}",
+          "outlineColor": "{colors.checkbox.unchecked.focus-ring}"
+        },
+        "[data-dsdd-checkbox] label[data-state=checked]:focus-visible &, [data-dsdd-checkbox][data-state=checked]:focus-visible &": {
+          "outlineColor": "{colors.checkbox.checked.focus-ring}"
+        },
+        "[data-dsdd-checkbox] label[data-state=indeterminate]:focus-visible &, [data-dsdd-checkbox][data-state=indeterminate]:focus-visible &": {
+          "outlineColor": "{colors.checkbox.checked.focus-ring}"
+        },
+        "[data-dsdd-checkbox] label[data-invalid]:focus-visible &, [data-dsdd-checkbox][data-invalid]:focus-visible &": {
+          "outlineColor": "{colors.checkbox.unchecked-invalid.focus-ring}"
+        },
+        "[data-dsdd-checkbox] label[data-invalid][data-state=checked]:focus-visible &, [data-dsdd-checkbox][data-invalid][data-state=checked]:focus-visible &": {
+          "outlineColor": "{colors.checkbox.checked-invalid.focus-ring}"
+        }
+      },
+      "indicador": {
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "& svg": {
+          "width": "100%",
+          "height": "100%",
+          "overflow": "visible"
+        },
+        "& polyline, & line": {
+          "strokeWidth": "{spacing.checkbox.mark-width}"
+        }
+      },
+      "etiqueta": {
+        "color": "{colors.checkbox.label.text.default}",
+        "[data-dsdd-checkbox] label[data-disabled] &, [data-dsdd-checkbox][data-disabled] &": {
+          "color": "{colors.checkbox.label.text.disabled}"
+        }
+      },
+      "ayuda": {
+        "fontFamily": "{fonts.checkbox.font-family}",
+        "fontSize": "{fontSizes.checkbox.helper-font-size}",
+        "fontWeight": "{fontWeights.checkbox.helper-font-weight}",
+        "lineHeight": "{lineHeights.checkbox.line-height}",
+        "color": "{colors.checkbox.helper.text.default}",
+        "&[data-disabled]": {
+          "color": "{colors.checkbox.helper.text.disabled}"
+        }
+      },
+      "error": {
+        "fontFamily": "{fonts.checkbox.font-family}",
+        "fontSize": "{fontSizes.checkbox.helper-font-size}",
+        "fontWeight": "{fontWeights.checkbox.helper-font-weight}",
+        "lineHeight": "{lineHeights.checkbox.line-height}",
+        "color": "{colors.checkbox.error.text.default}"
+      }
+    },
+    "variants": {
+      "size": {
+        "sm": {
+          "caja": {
+            "width": "{spacing.checkbox.size.sm.halo}",
+            "height": "{spacing.checkbox.size.sm.halo}"
+          },
+          "control": {
+            "width": "{spacing.checkbox.size.sm.box}",
+            "height": "{spacing.checkbox.size.sm.box}"
+          },
+          "etiqueta": {
+            "fontSize": "{fontSizes.checkbox.size.sm.font-size}"
+          },
+          "root": {
+            "& [data-dsdd-checkbox-caja]::before": {
+              "content": '""',
+              "position": "absolute",
+              "inset": 0,
+              "borderRadius": "9999px",
+              "bg": "{colors.checkbox.halo.bg.hover}",
+              "opacity": 0,
+              "[data-dsdd-checkbox] label:hover:not([data-disabled]) &": {
+                "opacity": 1
+              },
+              "[data-dsdd-checkbox] label:active:not([data-disabled]) &": {
+                "bg": "{colors.checkbox.halo.bg.active}",
+                "opacity": 1
+              },
+              "@media (prefers-reduced-motion: reduce)": {
+                "transition": "none"
+              }
+            }
+          }
+        },
+        "md": {
+          "caja": {
+            "width": "{spacing.checkbox.size.md.halo}",
+            "height": "{spacing.checkbox.size.md.halo}"
+          },
+          "control": {
+            "width": "{spacing.checkbox.size.md.box}",
+            "height": "{spacing.checkbox.size.md.box}"
+          },
+          "etiqueta": {
+            "fontSize": "{fontSizes.checkbox.size.md.font-size}"
+          },
+          "root": {
+            "& [data-dsdd-checkbox-caja]::before": {
+              "content": '""',
+              "position": "absolute",
+              "inset": 0,
+              "borderRadius": "9999px",
+              "bg": "{colors.checkbox.halo.bg.hover}",
+              "opacity": 0,
+              "[data-dsdd-checkbox] label:hover:not([data-disabled]) &": {
+                "opacity": 1
+              },
+              "[data-dsdd-checkbox] label:active:not([data-disabled]) &": {
+                "bg": "{colors.checkbox.halo.bg.active}",
+                "opacity": 1
+              },
+              "@media (prefers-reduced-motion: reduce)": {
+                "transition": "none"
+              }
+            }
+          }
+        },
+        "lg": {
+          "caja": {
+            "width": "{spacing.checkbox.size.lg.halo}",
+            "height": "{spacing.checkbox.size.lg.halo}"
+          },
+          "control": {
+            "width": "{spacing.checkbox.size.lg.box}",
+            "height": "{spacing.checkbox.size.lg.box}"
+          },
+          "etiqueta": {
+            "fontSize": "{fontSizes.checkbox.size.lg.font-size}"
+          },
+          "root": {
+            "& [data-dsdd-checkbox-caja]::before": {
+              "content": '""',
+              "position": "absolute",
+              "inset": 0,
+              "borderRadius": "9999px",
+              "bg": "{colors.checkbox.halo.bg.hover}",
+              "opacity": 0,
+              "[data-dsdd-checkbox] label:hover:not([data-disabled]) &": {
+                "opacity": 1
+              },
+              "[data-dsdd-checkbox] label:active:not([data-disabled]) &": {
+                "bg": "{colors.checkbox.halo.bg.active}",
+                "opacity": 1
+              },
+              "@media (prefers-reduced-motion: reduce)": {
+                "transition": "none"
+              }
+            }
+          }
+        }
+      }
+    },
+    "defaultVariants": {
       "size": "md"
     }
   },
@@ -1208,6 +1760,308 @@ var recetas = {
       "size": "md"
     }
   },
+  "number-field": {
+    "className": "dsdd-number-field",
+    "slots": [
+      "root",
+      "label",
+      "box",
+      "boton",
+      "input",
+      "flechas",
+      "flecha",
+      "ayuda",
+      "aviso",
+      "error"
+    ],
+    "base": {
+      "root": {
+        "display": "flex",
+        "flexDirection": "column",
+        "alignItems": "stretch",
+        "width": "100%",
+        "fontFamily": "{fonts.number-field.font-family}",
+        "lineHeight": "{lineHeights.number-field.line-height}"
+      },
+      "label": {
+        "display": "inline-flex",
+        "gap": "0.25em",
+        "marginBottom": "{spacing.number-field.label-gap}",
+        "fontSize": "{fontSizes.number-field.label-font-size}",
+        "fontWeight": "{fontWeights.number-field.label-font-weight}",
+        "color": "{colors.number-field.label.text.default}",
+        "[data-dsdd-nf][data-disabled] &": {
+          "color": "{colors.number-field.label.text.disabled}"
+        }
+      },
+      "box": {
+        "display": "flex",
+        "alignItems": "stretch",
+        "cursor": "default",
+        "borderStyle": "solid",
+        "borderRadius": "{radii.number-field.radius}",
+        "borderWidth": "{borderWidths.number-field.box.border-width.default}",
+        "borderColor": "{colors.number-field.box.border.default}",
+        "bg": "{colors.number-field.box.bg.default}",
+        "transitionProperty": "background-color, border-color",
+        "transitionDuration": "{durations.number-field.transition-duration}",
+        "transitionTimingFunction": "{easings.number-field.transition-easing}",
+        "&:hover:not([data-disabled], [data-readonly])": {
+          "borderColor": "{colors.number-field.box.border.hover}",
+          "bg": "{colors.number-field.box.bg.hover}"
+        },
+        "&:focus-within, &[data-focus]": {
+          "borderColor": "{colors.number-field.box.border.focus}",
+          "borderWidth": "{borderWidths.number-field.box.border-width.focus}"
+        },
+        "&[data-warning]": {
+          "borderColor": "{colors.number-field.box.border.warning}"
+        },
+        "&[data-invalid]": {
+          "borderColor": "{colors.number-field.box.border.invalid}"
+        },
+        "&[data-invalid]:focus-within, &[data-invalid][data-focus]": {
+          "borderWidth": "{borderWidths.number-field.box.border-width.focus}"
+        },
+        "&[data-readonly]": {
+          "borderColor": "{colors.number-field.box.border.read-only}",
+          "bg": "{colors.number-field.box.bg.read-only}"
+        },
+        "&[data-disabled]": {
+          "borderColor": "{colors.number-field.box.border.disabled}",
+          "bg": "{colors.number-field.box.bg.disabled}",
+          "cursor": "not-allowed"
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          "transitionProperty": "none"
+        }
+      },
+      "boton": {
+        "display": "inline-flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "flexShrink": 0,
+        "cursor": "pointer",
+        "border": "none",
+        "padding": 0,
+        "margin": 0,
+        "borderRadius": 0,
+        "bg": "transparent",
+        "color": "{colors.number-field.action.icon.default}",
+        "outline": "none",
+        "transitionProperty": "background-color, color",
+        "transitionDuration": "{durations.number-field.transition-duration}",
+        "transitionTimingFunction": "{easings.number-field.transition-easing}",
+        "&:hover:not([disabled], [data-disabled])": {
+          "bg": "{colors.number-field.action.halo.hover}",
+          "color": "{colors.number-field.action.icon.hover}"
+        },
+        "&:active:not([disabled], [data-disabled])": {
+          "bg": "{colors.number-field.action.halo.active}",
+          "color": "{colors.number-field.action.icon.active}"
+        },
+        "&[disabled], &[data-disabled]": {
+          "color": "{colors.number-field.action.icon.disabled}",
+          "cursor": "not-allowed",
+          "pointerEvents": "none"
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          "transitionProperty": "none"
+        }
+      },
+      "input": {
+        "flex": "1",
+        "minWidth": 0,
+        "alignSelf": "stretch",
+        "bg": "transparent",
+        "border": "none",
+        "outline": "none",
+        "padding": 0,
+        "margin": 0,
+        "font": "inherit",
+        "fontFamily": "{fonts.number-field.font-family}",
+        "fontWeight": "{fontWeights.number-field.font-weight}",
+        "color": "{colors.number-field.value_.text.default}",
+        "textAlign": "center",
+        "_disabled": {
+          "color": "{colors.number-field.value_.text.disabled}",
+          "cursor": "not-allowed"
+        }
+      },
+      "flechas": {
+        "display": "flex",
+        "flexDirection": "column",
+        "flexShrink": 0,
+        "width": "{spacing.number-field.arrows.width}",
+        "borderInlineStartStyle": "solid",
+        "borderInlineStartWidth": "{borderWidths.number-field.box.border-width.default}",
+        "borderInlineStartColor": "{colors.number-field.box.border.default}",
+        "[data-invalid] &": {
+          "borderInlineStartColor": "{colors.number-field.box.border.invalid}"
+        },
+        "[data-warning] &": {
+          "borderInlineStartColor": "{colors.number-field.box.border.warning}"
+        },
+        "[data-readonly] &": {
+          "borderInlineStartColor": "{colors.number-field.box.border.read-only}"
+        },
+        "[data-disabled] &": {
+          "borderInlineStartColor": "{colors.number-field.box.border.disabled}"
+        }
+      },
+      "flecha": {
+        "display": "inline-flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "cursor": "pointer",
+        "border": "none",
+        "padding": 0,
+        "margin": 0,
+        "borderRadius": 0,
+        "bg": "transparent",
+        "color": "{colors.number-field.action.icon.default}",
+        "outline": "none",
+        "flex": 1,
+        "transitionProperty": "background-color, color",
+        "transitionDuration": "{durations.number-field.transition-duration}",
+        "transitionTimingFunction": "{easings.number-field.transition-easing}",
+        "&:hover:not([disabled], [data-disabled])": {
+          "bg": "{colors.number-field.action.halo.hover}",
+          "color": "{colors.number-field.action.icon.hover}"
+        },
+        "&:active:not([disabled], [data-disabled])": {
+          "bg": "{colors.number-field.action.halo.active}",
+          "color": "{colors.number-field.action.icon.active}"
+        },
+        "&[disabled], &[data-disabled]": {
+          "color": "{colors.number-field.action.icon.disabled}",
+          "cursor": "not-allowed",
+          "pointerEvents": "none"
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          "transitionProperty": "none"
+        }
+      },
+      "ayuda": {
+        "display": "flex",
+        "alignItems": "flex-start",
+        "gap": "0.25em",
+        "marginTop": "{spacing.number-field.helper-gap}",
+        "fontSize": "{fontSizes.number-field.helper-font-size}",
+        "color": "{colors.number-field.helper.text.default}",
+        "[data-dsdd-nf][data-disabled] &": {
+          "color": "{colors.number-field.helper.text.disabled}"
+        }
+      },
+      "aviso": {
+        "display": "flex",
+        "alignItems": "flex-start",
+        "gap": "0.25em",
+        "marginTop": "{spacing.number-field.helper-gap}",
+        "fontSize": "{fontSizes.number-field.helper-font-size}",
+        "color": "{colors.number-field.warning.text}",
+        "& svg": {
+          "color": "{colors.number-field.warning.icon}",
+          "flexShrink": 0,
+          "width": "{spacing.number-field.helper-icon}",
+          "height": "{spacing.number-field.helper-icon}"
+        }
+      },
+      "error": {
+        "display": "flex",
+        "alignItems": "flex-start",
+        "gap": "0.25em",
+        "marginTop": "{spacing.number-field.helper-gap}",
+        "fontSize": "{fontSizes.number-field.helper-font-size}",
+        "color": "{colors.number-field.error.text}",
+        "& svg": {
+          "color": "{colors.number-field.error.icon}",
+          "flexShrink": 0,
+          "width": "{spacing.number-field.helper-icon}",
+          "height": "{spacing.number-field.helper-icon}"
+        }
+      }
+    },
+    "variants": {
+      "size": {
+        "sm": {
+          "box": {
+            "minHeight": "{spacing.number-field.size.sm.height}",
+            "paddingInline": "{spacing.number-field.size.sm.padding-horizontal}"
+          },
+          "boton": {
+            "width": "{spacing.number-field.size.sm.action}",
+            "height": "{spacing.number-field.size.sm.action}",
+            "& svg": {
+              "width": "{spacing.number-field.size.sm.icon}",
+              "height": "{spacing.number-field.size.sm.icon}"
+            }
+          },
+          "input": {
+            "fontSize": "{fontSizes.number-field.size.sm.font-size}",
+            "minWidth": "{spacing.number-field.size.sm.value-width}"
+          },
+          "flecha": {
+            "& svg": {
+              "width": "{spacing.number-field.arrows.icon}",
+              "height": "{spacing.number-field.arrows.icon}"
+            }
+          }
+        },
+        "md": {
+          "box": {
+            "minHeight": "{spacing.number-field.size.md.height}",
+            "paddingInline": "{spacing.number-field.size.md.padding-horizontal}"
+          },
+          "boton": {
+            "width": "{spacing.number-field.size.md.action}",
+            "height": "{spacing.number-field.size.md.action}",
+            "& svg": {
+              "width": "{spacing.number-field.size.md.icon}",
+              "height": "{spacing.number-field.size.md.icon}"
+            }
+          },
+          "input": {
+            "fontSize": "{fontSizes.number-field.size.md.font-size}",
+            "minWidth": "{spacing.number-field.size.md.value-width}"
+          },
+          "flecha": {
+            "& svg": {
+              "width": "{spacing.number-field.arrows.icon}",
+              "height": "{spacing.number-field.arrows.icon}"
+            }
+          }
+        },
+        "lg": {
+          "box": {
+            "minHeight": "{spacing.number-field.size.lg.height}",
+            "paddingInline": "{spacing.number-field.size.lg.padding-horizontal}"
+          },
+          "boton": {
+            "width": "{spacing.number-field.size.lg.action}",
+            "height": "{spacing.number-field.size.lg.action}",
+            "& svg": {
+              "width": "{spacing.number-field.size.lg.icon}",
+              "height": "{spacing.number-field.size.lg.icon}"
+            }
+          },
+          "input": {
+            "fontSize": "{fontSizes.number-field.size.lg.font-size}",
+            "minWidth": "{spacing.number-field.size.lg.value-width}"
+          },
+          "flecha": {
+            "& svg": {
+              "width": "{spacing.number-field.arrows.icon}",
+              "height": "{spacing.number-field.arrows.icon}"
+            }
+          }
+        }
+      }
+    },
+    "defaultVariants": {
+      "size": "md"
+    }
+  },
   "price": {
     "className": "dsdd-price",
     "slots": [
@@ -1490,6 +2344,519 @@ var recetas = {
     "defaultVariants": {
       "size": "md",
       "indeterminate": "false"
+    }
+  },
+  "radio-group": {
+    "className": "dsdd-radio-group",
+    "slots": [
+      "root",
+      "legend",
+      "options",
+      "item",
+      "control",
+      "dot",
+      "text",
+      "label",
+      "itemHelper",
+      "helper",
+      "error"
+    ],
+    "base": {
+      "root": {
+        "display": "flex",
+        "flexDirection": "column",
+        "alignItems": "flex-start",
+        "fontFamily": "{fonts.radio-group.font-family}",
+        "lineHeight": "{lineHeights.radio-group.line-height}"
+      },
+      "legend": {
+        "display": "block",
+        "fontSize": "{fontSizes.radio-group.legend-font-size}",
+        "fontWeight": "{fontWeights.radio-group.legend-font-weight}",
+        "color": "{colors.radio-group.legend.text.default}",
+        "marginBottom": "{spacing.radio-group.legend-gap}",
+        "[data-disabled] &": {
+          "color": "{colors.radio-group.legend.text.disabled}"
+        }
+      },
+      "options": {
+        "display": "flex",
+        "flexWrap": "wrap"
+      },
+      "item": {
+        "display": "flex",
+        "alignItems": "flex-start",
+        "cursor": "pointer",
+        "userSelect": "none",
+        "&[data-disabled]": {
+          "cursor": "not-allowed"
+        }
+      },
+      "control": {
+        "flexShrink": 0,
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "position": "relative",
+        "borderRadius": "{radii.radio.radius}",
+        "borderStyle": "solid",
+        "borderWidth": "{borderWidths.radio.border-width}",
+        "bg": "{colors.radio.unchecked.bg.default}",
+        "borderColor": "{colors.radio.unchecked.border.default}",
+        "transitionProperty": "background-color, border-color, box-shadow",
+        "transitionDuration": "{durations.radio.transition-duration}",
+        "transitionTimingFunction": "{easings.radio.transition-easing}",
+        "&[data-hover]:not([data-disabled]):not([data-state=checked])": {
+          "bg": "{colors.radio.unchecked.bg.hover}",
+          "borderColor": "{colors.radio.unchecked.border.hover}"
+        },
+        "&[data-active]:not([data-disabled]):not([data-state=checked])": {
+          "bg": "{colors.radio.unchecked.bg.active}",
+          "borderColor": "{colors.radio.unchecked.border.active}"
+        },
+        "&[data-state=checked]": {
+          "bg": "{colors.radio.checked.bg.default}",
+          "borderColor": "{colors.radio.checked.border.default}"
+        },
+        "&[data-state=checked][data-hover]:not([data-disabled])": {
+          "bg": "{colors.radio.checked.bg.hover}",
+          "borderColor": "{colors.radio.checked.border.hover}"
+        },
+        "&[data-state=checked][data-active]:not([data-disabled])": {
+          "bg": "{colors.radio.checked.bg.active}",
+          "borderColor": "{colors.radio.checked.border.active}"
+        },
+        "&[data-invalid]:not([data-disabled]):not([data-state=checked])": {
+          "bg": "{colors.radio.unchecked-invalid.bg.default}",
+          "borderColor": "{colors.radio.unchecked-invalid.border.default}"
+        },
+        "&[data-invalid][data-hover]:not([data-disabled]):not([data-state=checked])": {
+          "bg": "{colors.radio.unchecked-invalid.bg.hover}",
+          "borderColor": "{colors.radio.unchecked-invalid.border.hover}"
+        },
+        "&[data-invalid][data-active]:not([data-disabled]):not([data-state=checked])": {
+          "bg": "{colors.radio.unchecked-invalid.bg.active}",
+          "borderColor": "{colors.radio.unchecked-invalid.border.active}"
+        },
+        "&[data-state=checked][data-invalid]:not([data-disabled])": {
+          "bg": "{colors.radio.checked-invalid.bg.default}",
+          "borderColor": "{colors.radio.checked-invalid.border.default}"
+        },
+        "&[data-state=checked][data-invalid][data-hover]:not([data-disabled])": {
+          "bg": "{colors.radio.checked-invalid.bg.hover}",
+          "borderColor": "{colors.radio.checked-invalid.border.hover}"
+        },
+        "&[data-state=checked][data-invalid][data-active]:not([data-disabled])": {
+          "bg": "{colors.radio.checked-invalid.bg.active}",
+          "borderColor": "{colors.radio.checked-invalid.border.active}"
+        },
+        "&[data-disabled]:not([data-state=checked])": {
+          "bg": "{colors.radio.unchecked.bg.disabled}",
+          "borderColor": "{colors.radio.unchecked.border.disabled}",
+          "cursor": "not-allowed"
+        },
+        "&[data-state=checked][data-disabled]": {
+          "bg": "{colors.radio.checked.bg.disabled}",
+          "borderColor": "{colors.radio.checked.border.disabled}",
+          "cursor": "not-allowed"
+        },
+        "&[data-focus-visible]:not([data-disabled]):not([data-state=checked])": {
+          "outlineStyle": "solid",
+          "outlineWidth": "{spacing.radio.focus-ring.width}",
+          "outlineOffset": "{spacing.radio.focus-ring.offset}",
+          "outlineColor": "{colors.radio.unchecked.focus-ring}"
+        },
+        "&[data-state=checked][data-focus-visible]:not([data-disabled])": {
+          "outlineStyle": "solid",
+          "outlineWidth": "{spacing.radio.focus-ring.width}",
+          "outlineOffset": "{spacing.radio.focus-ring.offset}",
+          "outlineColor": "{colors.radio.checked.focus-ring}"
+        }
+      },
+      "dot": {
+        "borderRadius": "50%",
+        "flexShrink": 0,
+        "transitionProperty": "transform",
+        "transitionDuration": "{durations.radio.transition-duration}",
+        "transitionTimingFunction": "{easings.radio.transition-easing}",
+        "transform": "scale(0)",
+        "@media (prefers-reduced-motion: reduce)": {
+          "transitionDuration": "0ms"
+        },
+        "[data-state=checked] &": {
+          "transform": "scale(1)",
+          "bg": "{colors.radio.checked.dot.default}"
+        },
+        "[data-state=checked][data-hover]:not([data-disabled]) &": {
+          "bg": "{colors.radio.checked.dot.hover}"
+        },
+        "[data-state=checked][data-active]:not([data-disabled]) &": {
+          "bg": "{colors.radio.checked.dot.active}"
+        },
+        "[data-state=checked][data-invalid]:not([data-disabled]) &": {
+          "bg": "{colors.radio.checked-invalid.dot.default}"
+        },
+        "[data-state=checked][data-invalid][data-hover]:not([data-disabled]) &": {
+          "bg": "{colors.radio.checked-invalid.dot.hover}"
+        },
+        "[data-state=checked][data-disabled] &": {
+          "bg": "{colors.radio.checked.dot.disabled}"
+        }
+      },
+      "text": {
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "{spacing.radio.text-gap}"
+      },
+      "label": {
+        "fontWeight": "{fontWeights.radio.font-weight}",
+        "lineHeight": "{lineHeights.radio.line-height}",
+        "color": "{colors.radio.label.text.default}",
+        "[data-disabled] &": {
+          "color": "{colors.radio.label.text.disabled}"
+        }
+      },
+      "itemHelper": {
+        "lineHeight": "{lineHeights.radio.line-height}",
+        "color": "{colors.radio.helper.text.default}",
+        "[data-disabled] &": {
+          "color": "{colors.radio.helper.text.disabled}"
+        }
+      },
+      "helper": {
+        "marginTop": "{spacing.radio-group.text-gap}",
+        "fontSize": "{fontSizes.radio-group.helper-font-size}",
+        "fontWeight": "{fontWeights.radio-group.helper-font-weight}",
+        "lineHeight": "{lineHeights.radio-group.line-height}",
+        "color": "{colors.radio-group.helper.text.default}",
+        "[data-disabled] &": {
+          "color": "{colors.radio-group.helper.text.disabled}"
+        }
+      },
+      "error": {
+        "marginTop": "{spacing.radio-group.text-gap}",
+        "fontSize": "{fontSizes.radio-group.helper-font-size}",
+        "fontWeight": "{fontWeights.radio-group.helper-font-weight}",
+        "lineHeight": "{lineHeights.radio-group.line-height}",
+        "color": "{colors.radio-group.error.text.default}"
+      }
+    },
+    "variants": {
+      "orientation": {
+        "vertical": {
+          "options": {
+            "flexDirection": "column",
+            "gap": "{spacing.radio-group.gap.vertical}"
+          }
+        },
+        "horizontal": {
+          "options": {
+            "flexDirection": "row",
+            "gap": "{spacing.radio-group.gap.horizontal}"
+          }
+        }
+      },
+      "size": {
+        "sm": {
+          "item": {
+            "gap": "{spacing.radio.size.sm.gap}"
+          },
+          "control": {
+            "width": "{spacing.radio.size.sm.box}",
+            "height": "{spacing.radio.size.sm.box}",
+            "&[data-hover]:not([data-disabled])": {
+              "boxShadow": "0 0 0 calc(({spacing.radio.size.sm.halo} - {spacing.radio.size.sm.box}) / 2) {colors.radio.halo.bg.hover}"
+            },
+            "&[data-active]:not([data-disabled])": {
+              "boxShadow": "0 0 0 calc(({spacing.radio.size.sm.halo} - {spacing.radio.size.sm.box}) / 2) {colors.radio.halo.bg.active}"
+            }
+          },
+          "dot": {
+            "width": "{spacing.radio.size.sm.dot}",
+            "height": "{spacing.radio.size.sm.dot}"
+          },
+          "label": {
+            "fontSize": "{fontSizes.radio.size.sm.font-size}"
+          },
+          "itemHelper": {
+            "fontSize": "{fontSizes.radio.helper-font-size}"
+          }
+        },
+        "md": {
+          "item": {
+            "gap": "{spacing.radio.size.md.gap}"
+          },
+          "control": {
+            "width": "{spacing.radio.size.md.box}",
+            "height": "{spacing.radio.size.md.box}",
+            "&[data-hover]:not([data-disabled])": {
+              "boxShadow": "0 0 0 calc(({spacing.radio.size.md.halo} - {spacing.radio.size.md.box}) / 2) {colors.radio.halo.bg.hover}"
+            },
+            "&[data-active]:not([data-disabled])": {
+              "boxShadow": "0 0 0 calc(({spacing.radio.size.md.halo} - {spacing.radio.size.md.box}) / 2) {colors.radio.halo.bg.active}"
+            }
+          },
+          "dot": {
+            "width": "{spacing.radio.size.md.dot}",
+            "height": "{spacing.radio.size.md.dot}"
+          },
+          "label": {
+            "fontSize": "{fontSizes.radio.size.md.font-size}"
+          },
+          "itemHelper": {
+            "fontSize": "{fontSizes.radio.helper-font-size}"
+          }
+        },
+        "lg": {
+          "item": {
+            "gap": "{spacing.radio.size.lg.gap}"
+          },
+          "control": {
+            "width": "{spacing.radio.size.lg.box}",
+            "height": "{spacing.radio.size.lg.box}",
+            "&[data-hover]:not([data-disabled])": {
+              "boxShadow": "0 0 0 calc(({spacing.radio.size.lg.halo} - {spacing.radio.size.lg.box}) / 2) {colors.radio.halo.bg.hover}"
+            },
+            "&[data-active]:not([data-disabled])": {
+              "boxShadow": "0 0 0 calc(({spacing.radio.size.lg.halo} - {spacing.radio.size.lg.box}) / 2) {colors.radio.halo.bg.active}"
+            }
+          },
+          "dot": {
+            "width": "{spacing.radio.size.lg.dot}",
+            "height": "{spacing.radio.size.lg.dot}"
+          },
+          "label": {
+            "fontSize": "{fontSizes.radio.size.lg.font-size}"
+          },
+          "itemHelper": {
+            "fontSize": "{fontSizes.radio.helper-font-size}"
+          }
+        }
+      }
+    },
+    "defaultVariants": {
+      "orientation": "vertical",
+      "size": "md"
+    }
+  },
+  "search-field": {
+    "className": "dsdd-search-field",
+    "slots": [
+      "root",
+      "label",
+      "box",
+      "icono",
+      "input",
+      "accion",
+      "botonBuscar"
+    ],
+    "base": {
+      "root": {
+        "display": "flex",
+        "flexDirection": "row",
+        "alignItems": "center",
+        "width": "100%",
+        "fontFamily": "{fonts.search-field.font-family}",
+        "lineHeight": "{lineHeights.search-field.line-height}",
+        "position": "relative"
+      },
+      "label": {
+        "fontSize": "{fontSizes.search-field.label-font-size}",
+        "fontWeight": "{fontWeights.search-field.label-font-weight}",
+        "color": "{colors.search-field.label.text.default}",
+        "marginBottom": "{spacing.search-field.label-gap}",
+        "[data-dsdd-busqueda][data-disabled] &": {
+          "color": "{colors.search-field.label.text.disabled}"
+        },
+        "&[data-oculto]": {
+          "position": "absolute",
+          "clip": "rect(0 0 0 0)",
+          "clipPath": "inset(50%)",
+          "width": "1px",
+          "height": "1px",
+          "overflow": "hidden",
+          "whiteSpace": "nowrap"
+        }
+      },
+      "box": {
+        "display": "flex",
+        "alignItems": "center",
+        "flex": "1",
+        "cursor": "text",
+        "borderStyle": "solid",
+        "borderRadius": "{radii.search-field.radius}",
+        "borderWidth": "{borderWidths.search-field.box.border-width.default}",
+        "borderColor": "{colors.search-field.box.border.default}",
+        "bg": "{colors.search-field.box.bg.default}",
+        "transitionProperty": "background-color, border-color",
+        "transitionDuration": "{durations.search-field.transition-duration}",
+        "transitionTimingFunction": "{easings.search-field.transition-easing}",
+        "&:hover": {
+          "borderColor": "{colors.search-field.box.border.hover}",
+          "bg": "{colors.search-field.box.bg.hover}"
+        },
+        "&:focus-within": {
+          "borderColor": "{colors.search-field.box.border.focus}",
+          "borderWidth": "{borderWidths.search-field.box.border-width.focus}",
+          "bg": "{colors.search-field.box.bg.focus}"
+        },
+        "[data-dsdd-busqueda][data-disabled] &": {
+          "borderColor": "{colors.search-field.box.border.disabled}",
+          "bg": "{colors.search-field.box.bg.disabled}",
+          "cursor": "not-allowed"
+        },
+        "&[data-con-envio]": {
+          "borderTopRightRadius": 0,
+          "borderBottomRightRadius": 0
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          "transitionProperty": "none"
+        }
+      },
+      "icono": {
+        "display": "inline-flex",
+        "flexShrink": 0,
+        "color": "{colors.search-field.icon.default}",
+        "[data-dsdd-busqueda][data-disabled] &": {
+          "color": "{colors.search-field.icon.disabled}"
+        }
+      },
+      "input": {
+        "flex": "1",
+        "minWidth": 0,
+        "alignSelf": "stretch",
+        "bg": "transparent",
+        "border": "none",
+        "outline": "none",
+        "padding": 0,
+        "margin": 0,
+        "font": "inherit",
+        "fontFamily": "{fonts.search-field.font-family}",
+        "fontWeight": "{fontWeights.search-field.font-weight}",
+        "color": "{colors.search-field.value_.text.default}",
+        "&::placeholder": {
+          "color": "{colors.search-field.value_.text.placeholder}",
+          "opacity": 1
+        },
+        "_disabled": {
+          "color": "{colors.search-field.value_.text.disabled}",
+          "cursor": "not-allowed"
+        },
+        "&::-webkit-search-cancel-button": {
+          "display": "none"
+        }
+      },
+      "accion": {
+        "display": "inline-flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "flexShrink": 0,
+        "padding": 0,
+        "border": "none",
+        "borderRadius": "9999px",
+        "bg": "transparent",
+        "color": "{colors.search-field.action.icon.default}",
+        "cursor": "pointer",
+        "outline": "none",
+        "&:hover": {
+          "bg": "{colors.search-field.action.halo.hover}",
+          "color": "{colors.search-field.action.icon.hover}"
+        },
+        "&:active": {
+          "bg": "{colors.search-field.action.halo.active}",
+          "color": "{colors.search-field.action.icon.active}"
+        },
+        "_focusVisible": {
+          "outlineStyle": "solid",
+          "outlineColor": "{colors.search-field.action.focus-ring}",
+          "outlineWidth": "{spacing.search-field.focus-ring.width}",
+          "outlineOffset": "{spacing.search-field.focus-ring.offset}"
+        }
+      },
+      "botonBuscar": {
+        "borderTopLeftRadius": 0,
+        "borderBottomLeftRadius": 0,
+        "flexShrink": 0
+      }
+    },
+    "variants": {
+      "size": {
+        "sm": {
+          "box": {
+            "minHeight": "{spacing.search-field.size.sm.height}",
+            "paddingInline": "{spacing.search-field.size.sm.padding-horizontal}",
+            "gap": "{spacing.search-field.size.sm.gap}"
+          },
+          "input": {
+            "fontSize": "{fontSizes.search-field.size.sm.font-size}"
+          },
+          "icono": {
+            "& svg": {
+              "width": "{spacing.search-field.size.sm.icon}",
+              "height": "{spacing.search-field.size.sm.icon}"
+            }
+          },
+          "accion": {
+            "width": "{spacing.search-field.size.sm.action}",
+            "height": "{spacing.search-field.size.sm.action}",
+            "& svg": {
+              "width": "{spacing.search-field.size.sm.icon}",
+              "height": "{spacing.search-field.size.sm.icon}"
+            }
+          }
+        },
+        "md": {
+          "box": {
+            "minHeight": "{spacing.search-field.size.md.height}",
+            "paddingInline": "{spacing.search-field.size.md.padding-horizontal}",
+            "gap": "{spacing.search-field.size.md.gap}"
+          },
+          "input": {
+            "fontSize": "{fontSizes.search-field.size.md.font-size}"
+          },
+          "icono": {
+            "& svg": {
+              "width": "{spacing.search-field.size.md.icon}",
+              "height": "{spacing.search-field.size.md.icon}"
+            }
+          },
+          "accion": {
+            "width": "{spacing.search-field.size.md.action}",
+            "height": "{spacing.search-field.size.md.action}",
+            "& svg": {
+              "width": "{spacing.search-field.size.md.icon}",
+              "height": "{spacing.search-field.size.md.icon}"
+            }
+          }
+        },
+        "lg": {
+          "box": {
+            "minHeight": "{spacing.search-field.size.lg.height}",
+            "paddingInline": "{spacing.search-field.size.lg.padding-horizontal}",
+            "gap": "{spacing.search-field.size.lg.gap}"
+          },
+          "input": {
+            "fontSize": "{fontSizes.search-field.size.lg.font-size}"
+          },
+          "icono": {
+            "& svg": {
+              "width": "{spacing.search-field.size.lg.icon}",
+              "height": "{spacing.search-field.size.lg.icon}"
+            }
+          },
+          "accion": {
+            "width": "{spacing.search-field.size.lg.action}",
+            "height": "{spacing.search-field.size.lg.action}",
+            "& svg": {
+              "width": "{spacing.search-field.size.lg.icon}",
+              "height": "{spacing.search-field.size.lg.icon}"
+            }
+          }
+        }
+      }
+    },
+    "defaultVariants": {
+      "size": "md"
     }
   },
   "skeleton": {
@@ -1985,6 +3352,582 @@ var recetas = {
       "status": "pending"
     }
   },
+  "switch": {
+    "className": "dsdd-switch",
+    "slots": [
+      "root",
+      "textos",
+      "label",
+      "helper",
+      "carril",
+      "pulgar"
+    ],
+    "base": {
+      "root": {
+        "display": "inline-flex",
+        "alignItems": "flex-start",
+        "cursor": "pointer",
+        "boxSizing": "border-box",
+        "[data-dsdd-switch][data-disabled] &": {
+          "cursor": "not-allowed"
+        }
+      },
+      "textos": {
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "{spacing.switch.text-gap}"
+      },
+      "label": {
+        "fontWeight": "{fontWeights.switch.font-weight}",
+        "lineHeight": "{lineHeights.switch.line-height}",
+        "color": "{colors.switch.label.text.default}",
+        "[data-dsdd-switch][data-disabled] &": {
+          "color": "{colors.switch.label.text.disabled}"
+        }
+      },
+      "helper": {
+        "lineHeight": "{lineHeights.switch.line-height}",
+        "fontSize": "{fontSizes.switch.helper-font-size}",
+        "fontWeight": "{fontWeights.switch.helper-font-weight}",
+        "color": "{colors.switch.helper.text.default}",
+        "[data-dsdd-switch][data-disabled] &": {
+          "color": "{colors.switch.helper.text.disabled}"
+        }
+      },
+      "carril": {
+        "position": "relative",
+        "flexShrink": 0,
+        "overflow": "hidden",
+        "borderStyle": "solid",
+        "borderWidth": "{borderWidths.switch.border-width}",
+        "borderRadius": "{radii.switch.radius}",
+        "boxSizing": "border-box",
+        "transitionProperty": "background-color, border-color",
+        "transitionDuration": "{durations.switch.transition-duration}",
+        "transitionTimingFunction": "{easings.switch.transition-easing}",
+        "@media (prefers-reduced-motion: reduce)": {
+          "transitionDuration": "0ms"
+        },
+        "bg": "{colors.switch.unchecked.bg.default}",
+        "borderColor": "{colors.switch.unchecked.border.default}",
+        "[data-dsdd-switch]:not([data-disabled])[data-hover] &": {
+          "bg": "{colors.switch.unchecked.bg.hover}",
+          "borderColor": "{colors.switch.unchecked.border.hover}"
+        },
+        "[data-dsdd-switch]:not([data-disabled]):active &": {
+          "bg": "{colors.switch.unchecked.bg.active}",
+          "borderColor": "{colors.switch.unchecked.border.active}"
+        },
+        "[data-dsdd-switch][data-state=checked] &": {
+          "bg": "{colors.switch.checked.bg.default}",
+          "borderColor": "{colors.switch.checked.border.default}"
+        },
+        "[data-dsdd-switch][data-state=checked]:not([data-disabled])[data-hover] &": {
+          "bg": "{colors.switch.checked.bg.hover}",
+          "borderColor": "{colors.switch.checked.border.hover}"
+        },
+        "[data-dsdd-switch][data-state=checked]:not([data-disabled]):active &": {
+          "bg": "{colors.switch.checked.bg.active}",
+          "borderColor": "{colors.switch.checked.border.active}"
+        },
+        "[data-dsdd-switch][data-disabled] &": {
+          "bg": "{colors.switch.unchecked.bg.disabled}",
+          "borderColor": "{colors.switch.unchecked.border.disabled}"
+        },
+        "[data-dsdd-switch][data-state=checked][data-disabled] &": {
+          "bg": "{colors.switch.checked.bg.disabled}",
+          "borderColor": "{colors.switch.checked.border.disabled}"
+        },
+        "[data-dsdd-switch][data-focus-visible] &": {
+          "outlineStyle": "solid",
+          "outlineWidth": "{spacing.switch.focus-ring.width}",
+          "outlineOffset": "{spacing.switch.focus-ring.offset}",
+          "outlineColor": "{colors.switch.unchecked.focus-ring}"
+        },
+        "[data-dsdd-switch][data-state=checked][data-focus-visible] &": {
+          "outlineColor": "{colors.switch.checked.focus-ring}"
+        }
+      },
+      "pulgar": {
+        "position": "absolute",
+        "top": "50%",
+        "left": "calc({spacing.switch.thumb-inset} - {borderWidths.switch.border-width})",
+        "borderRadius": "{radii.switch.radius}",
+        "transform": "translateX(0) translateY(-50%)",
+        "transitionProperty": "transform",
+        "transitionDuration": "{durations.switch.transition-duration}",
+        "transitionTimingFunction": "{easings.switch.transition-easing}",
+        "@media (prefers-reduced-motion: reduce)": {
+          "transitionDuration": "0ms"
+        },
+        "bg": "{colors.switch.unchecked.thumb.default}",
+        "[data-dsdd-switch]:not([data-disabled])[data-hover] &": {
+          "bg": "{colors.switch.unchecked.thumb.hover}"
+        },
+        "[data-dsdd-switch]:not([data-disabled]):active &": {
+          "bg": "{colors.switch.unchecked.thumb.active}"
+        },
+        "[data-dsdd-switch][data-disabled] &": {
+          "bg": "{colors.switch.unchecked.thumb.disabled}"
+        },
+        "[data-dsdd-switch][data-state=checked] &": {
+          "bg": "{colors.switch.checked.thumb.default}"
+        },
+        "[data-dsdd-switch][data-state=checked]:not([data-disabled])[data-hover] &": {
+          "bg": "{colors.switch.checked.thumb.hover}"
+        },
+        "[data-dsdd-switch][data-state=checked]:not([data-disabled]):active &": {
+          "bg": "{colors.switch.checked.thumb.active}"
+        },
+        "[data-dsdd-switch][data-state=checked][data-disabled] &": {
+          "bg": "{colors.switch.checked.thumb.disabled}"
+        }
+      }
+    },
+    "variants": {
+      "size": {
+        "sm": {
+          "root": {
+            "gap": "{spacing.switch.size.sm.gap}"
+          },
+          "label": {
+            "fontSize": "{fontSizes.switch.size.sm.font-size}"
+          },
+          "carril": {
+            "width": "{spacing.switch.size.sm.width}",
+            "height": "{spacing.switch.size.sm.height}"
+          },
+          "pulgar": {
+            "width": "{spacing.switch.size.sm.thumb}",
+            "height": "{spacing.switch.size.sm.thumb}",
+            "[data-dsdd-switch][data-state=checked] &": {
+              "transform": "translateX(calc({spacing.switch.size.sm.width} - {spacing.switch.size.sm.thumb} - 2 * {spacing.switch.thumb-inset})) translateY(-50%)"
+            }
+          }
+        },
+        "md": {
+          "root": {
+            "gap": "{spacing.switch.size.md.gap}"
+          },
+          "label": {
+            "fontSize": "{fontSizes.switch.size.md.font-size}"
+          },
+          "carril": {
+            "width": "{spacing.switch.size.md.width}",
+            "height": "{spacing.switch.size.md.height}"
+          },
+          "pulgar": {
+            "width": "{spacing.switch.size.md.thumb}",
+            "height": "{spacing.switch.size.md.thumb}",
+            "[data-dsdd-switch][data-state=checked] &": {
+              "transform": "translateX(calc({spacing.switch.size.md.width} - {spacing.switch.size.md.thumb} - 2 * {spacing.switch.thumb-inset})) translateY(-50%)"
+            }
+          }
+        },
+        "lg": {
+          "root": {
+            "gap": "{spacing.switch.size.lg.gap}"
+          },
+          "label": {
+            "fontSize": "{fontSizes.switch.size.lg.font-size}"
+          },
+          "carril": {
+            "width": "{spacing.switch.size.lg.width}",
+            "height": "{spacing.switch.size.lg.height}"
+          },
+          "pulgar": {
+            "width": "{spacing.switch.size.lg.thumb}",
+            "height": "{spacing.switch.size.lg.thumb}",
+            "[data-dsdd-switch][data-state=checked] &": {
+              "transform": "translateX(calc({spacing.switch.size.lg.width} - {spacing.switch.size.lg.thumb} - 2 * {spacing.switch.thumb-inset})) translateY(-50%)"
+            }
+          }
+        }
+      },
+      "labelHidden": {
+        "true": {
+          "label": {
+            "position": "absolute",
+            "width": "1px",
+            "height": "1px",
+            "padding": 0,
+            "margin": "-1px",
+            "overflow": "hidden",
+            "clip": "rect(0, 0, 0, 0)",
+            "whiteSpace": "nowrap",
+            "borderWidth": 0
+          }
+        }
+      }
+    },
+    "defaultVariants": {
+      "size": "md",
+      "labelHidden": false
+    }
+  },
+  "tag": {
+    "className": "dsdd-tag",
+    "slots": [
+      "root",
+      "start",
+      "swatch",
+      "label",
+      "end"
+    ],
+    "base": {
+      "root": {
+        "display": "inline-flex",
+        "alignItems": "center",
+        "borderStyle": "solid",
+        "borderWidth": "{borderWidths.tag.border-width}",
+        "borderRadius": "{radii.tag.radius}",
+        "fontWeight": "{fontWeights.tag.font-weight}",
+        "lineHeight": "{lineHeights.tag.line-height}",
+        "cursor": "pointer",
+        "boxSizing": "border-box",
+        "outline": "none",
+        "userSelect": "none",
+        "WebkitTapHighlightColor": "transparent",
+        "bg": "{colors.tag.unselected.bg.default}",
+        "borderColor": "{colors.tag.unselected.border.default}",
+        "color": "{colors.tag.unselected.text.default}",
+        "&:hover:not(:disabled)": {
+          "bg": "{colors.tag.unselected.bg.hover}",
+          "borderColor": "{colors.tag.unselected.border.hover}",
+          "color": "{colors.tag.unselected.text.hover}"
+        },
+        "&:active:not(:disabled)": {
+          "bg": "{colors.tag.unselected.bg.active}",
+          "borderColor": "{colors.tag.unselected.border.active}",
+          "color": "{colors.tag.unselected.text.active}"
+        },
+        "&[data-selected]": {
+          "bg": "{colors.tag.selected.bg.default}",
+          "borderColor": "{colors.tag.selected.border.default}",
+          "color": "{colors.tag.selected.text.default}"
+        },
+        "&[data-selected]:hover:not(:disabled)": {
+          "bg": "{colors.tag.selected.bg.hover}",
+          "borderColor": "{colors.tag.selected.border.hover}",
+          "color": "{colors.tag.selected.text.hover}"
+        },
+        "&[data-selected]:active:not(:disabled)": {
+          "bg": "{colors.tag.selected.bg.active}",
+          "borderColor": "{colors.tag.selected.border.active}",
+          "color": "{colors.tag.selected.text.active}"
+        },
+        "&:disabled": {
+          "bg": "{colors.tag.unselected.bg.disabled}",
+          "borderColor": "{colors.tag.unselected.border.disabled}",
+          "color": "{colors.tag.unselected.text.disabled}",
+          "cursor": "not-allowed"
+        },
+        "&[data-selected]:disabled": {
+          "bg": "{colors.tag.selected.bg.disabled}",
+          "borderColor": "{colors.tag.selected.border.disabled}",
+          "color": "{colors.tag.selected.text.disabled}"
+        },
+        "&:focus-visible": {
+          "outlineStyle": "solid",
+          "outlineWidth": "{spacing.tag.focus-ring.width}",
+          "outlineOffset": "{spacing.tag.focus-ring.offset}",
+          "outlineColor": "{colors.tag.unselected.focus-ring}"
+        },
+        "&[data-selected]:focus-visible": {
+          "outlineColor": "{colors.tag.selected.focus-ring}"
+        }
+      },
+      "start": {
+        "display": "inline-flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "flexShrink": 0,
+        "color": "{colors.tag.unselected.icon.default}",
+        "[data-dsdd-tag][data-selected] &": {
+          "color": "{colors.tag.selected.icon.default}"
+        },
+        "[data-dsdd-tag]:disabled &": {
+          "color": "{colors.tag.unselected.icon.disabled}"
+        },
+        "[data-dsdd-tag][data-selected]:disabled &": {
+          "color": "{colors.tag.selected.icon.disabled}"
+        }
+      },
+      "swatch": {
+        "display": "block",
+        "flexShrink": 0,
+        "borderRadius": "50%",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "{colors.tag.swatch.border}",
+        "backgroundSize": "cover",
+        "backgroundPosition": "center",
+        "backgroundColor": "{colors.tag.swatch.placeholder}",
+        "[data-dsdd-tag]:disabled &": {
+          "opacity": "{opacity.tag.swatch.disabled-opacity}"
+        }
+      },
+      "label": {
+        "flex": "1",
+        "minWidth": 0,
+        "whiteSpace": "nowrap",
+        "overflow": "hidden",
+        "textOverflow": "ellipsis"
+      },
+      "end": {
+        "display": "inline-flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "flexShrink": 0,
+        "color": "{colors.tag.unselected.icon.default}",
+        "[data-dsdd-tag]:disabled &": {
+          "color": "{colors.tag.unselected.icon.disabled}"
+        }
+      }
+    },
+    "variants": {
+      "size": {
+        "sm": {
+          "root": {
+            "minHeight": "{spacing.tag.size.sm.height}",
+            "paddingInline": "{spacing.tag.size.sm.padding-horizontal}",
+            "gap": "{spacing.tag.size.sm.gap}",
+            "fontSize": "{fontSizes.tag.size.sm.font-size}"
+          },
+          "start": {
+            "& svg": {
+              "width": "{spacing.tag.size.sm.icon-size}",
+              "height": "{spacing.tag.size.sm.icon-size}"
+            }
+          },
+          "swatch": {
+            "width": "{spacing.tag.size.sm.icon-size}",
+            "height": "{spacing.tag.size.sm.icon-size}"
+          },
+          "end": {
+            "& svg": {
+              "width": "{spacing.tag.size.sm.icon-size}",
+              "height": "{spacing.tag.size.sm.icon-size}"
+            }
+          }
+        },
+        "md": {
+          "root": {
+            "minHeight": "{spacing.tag.size.md.height}",
+            "paddingInline": "{spacing.tag.size.md.padding-horizontal}",
+            "gap": "{spacing.tag.size.md.gap}",
+            "fontSize": "{fontSizes.tag.size.md.font-size}"
+          },
+          "start": {
+            "& svg": {
+              "width": "{spacing.tag.size.md.icon-size}",
+              "height": "{spacing.tag.size.md.icon-size}"
+            }
+          },
+          "swatch": {
+            "width": "{spacing.tag.size.md.icon-size}",
+            "height": "{spacing.tag.size.md.icon-size}"
+          },
+          "end": {
+            "& svg": {
+              "width": "{spacing.tag.size.md.icon-size}",
+              "height": "{spacing.tag.size.md.icon-size}"
+            }
+          }
+        }
+      }
+    },
+    "defaultVariants": {
+      "size": "md"
+    }
+  },
+  "text-area": {
+    "className": "dsdd-text-area",
+    "slots": [
+      "root",
+      "label",
+      "indicador",
+      "box",
+      "textarea",
+      "ayuda",
+      "error",
+      "contador"
+    ],
+    "base": {
+      "root": {
+        "display": "flex",
+        "flexDirection": "column",
+        "alignItems": "stretch",
+        "width": "100%",
+        "fontFamily": "{fonts.text-area.font-family}",
+        "lineHeight": "{lineHeights.text-area.line-height}"
+      },
+      "label": {
+        "display": "inline-flex",
+        "gap": "0.25em",
+        "marginBottom": "{spacing.text-area.label-gap}",
+        "fontSize": "{fontSizes.text-area.label-font-size}",
+        "fontWeight": "{fontWeights.text-area.label-font-weight}",
+        "color": "{colors.text-area.label.text.default}",
+        "[data-dsdd-area][data-disabled] &": {
+          "color": "{colors.text-area.label.text.disabled}"
+        }
+      },
+      "indicador": {
+        "color": "inherit"
+      },
+      "box": {
+        "display": "flex",
+        "alignItems": "stretch",
+        "cursor": "text",
+        "borderStyle": "solid",
+        "borderRadius": "{radii.text-area.radius}",
+        "borderWidth": "{borderWidths.text-area.box.border-width.default}",
+        "borderColor": "{colors.text-area.box.border.default}",
+        "bg": "{colors.text-area.box.bg.default}",
+        "transitionProperty": "background-color, border-color",
+        "transitionDuration": "{durations.text-area.transition-duration}",
+        "transitionTimingFunction": "{easings.text-area.transition-easing}",
+        "&:hover": {
+          "borderColor": "{colors.text-area.box.border.hover}",
+          "bg": "{colors.text-area.box.bg.hover}"
+        },
+        "&:focus-within": {
+          "borderColor": "{colors.text-area.box.border.focus}",
+          "borderWidth": "{borderWidths.text-area.box.border-width.focus}",
+          "bg": "{colors.text-area.box.bg.focus}"
+        },
+        "[data-dsdd-area][data-invalid] &": {
+          "borderColor": "{colors.text-area.box.border.invalid}"
+        },
+        "[data-dsdd-area][data-invalid] &:focus-within": {
+          "borderWidth": "{borderWidths.text-area.box.border-width.focus}"
+        },
+        "[data-dsdd-area][data-readonly] &": {
+          "borderColor": "{colors.text-area.box.border.read-only}",
+          "bg": "{colors.text-area.box.bg.read-only}"
+        },
+        "[data-dsdd-area][data-disabled] &": {
+          "borderColor": "{colors.text-area.box.border.disabled}",
+          "bg": "{colors.text-area.box.bg.disabled}",
+          "cursor": "not-allowed"
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          "transitionProperty": "none"
+        }
+      },
+      "textarea": {
+        "flex": "1",
+        "minWidth": 0,
+        "bg": "transparent",
+        "border": "none",
+        "outline": "none",
+        "margin": 0,
+        "display": "block",
+        "width": "100%",
+        "resize": "none",
+        "fontFamily": "{fonts.text-area.font-family}",
+        "fontWeight": "{fontWeights.text-area.font-weight}",
+        "lineHeight": "inherit",
+        "color": "{colors.text-area.value_.text.default}",
+        "&::placeholder": {
+          "color": "{colors.text-area.value_.text.placeholder}",
+          "opacity": 1
+        },
+        "_disabled": {
+          "color": "{colors.text-area.value_.text.disabled}",
+          "cursor": "not-allowed"
+        },
+        "minHeight": "calc(var(--ta-rows, 3) * 1lh + 2 * var(--ta-pad-v, 8px))",
+        "maxHeight": "calc(var(--ta-max-rows, 6) * 1lh + 2 * var(--ta-pad-v, 8px))",
+        "overflowY": "hidden",
+        "scrollbarWidth": "thin",
+        "scrollbarColor": "{colors.text-area.scroll.thumb} transparent",
+        "&::-webkit-scrollbar": {
+          "width": "6px"
+        },
+        "&::-webkit-scrollbar-thumb": {
+          "background": "{colors.text-area.scroll.thumb}",
+          "borderRadius": "9999px"
+        }
+      },
+      "ayuda": {
+        "display": "flex",
+        "alignItems": "flex-start",
+        "gap": "0.25em",
+        "marginTop": "{spacing.text-area.helper-gap}",
+        "fontSize": "{fontSizes.text-area.helper-font-size}",
+        "color": "{colors.text-area.helper.text.default}",
+        "[data-dsdd-area][data-disabled] &": {
+          "color": "{colors.text-area.helper.text.disabled}"
+        }
+      },
+      "error": {
+        "display": "flex",
+        "alignItems": "flex-start",
+        "gap": "0.25em",
+        "marginTop": "{spacing.text-area.helper-gap}",
+        "fontSize": "{fontSizes.text-area.helper-font-size}",
+        "color": "{colors.text-area.error.text}",
+        "& svg": {
+          "color": "{colors.text-area.error.icon}",
+          "flexShrink": 0,
+          "width": "{spacing.text-area.helper-icon}",
+          "height": "{spacing.text-area.helper-icon}"
+        }
+      },
+      "contador": {
+        "marginTop": "{spacing.text-area.helper-gap}",
+        "marginInlineStart": "auto",
+        "fontSize": "{fontSizes.text-area.helper-font-size}",
+        "color": "{colors.text-area.helper.text.default}",
+        "fontVariantNumeric": "tabular-nums"
+      }
+    },
+    "variants": {
+      "size": {
+        "sm": {
+          "box": {
+            "paddingInline": "{spacing.text-area.size.sm.padding-horizontal}",
+            "paddingBlock": "{spacing.text-area.size.sm.padding-vertical}"
+          },
+          "textarea": {
+            "fontSize": "{fontSizes.text-area.size.sm.font-size}",
+            "--ta-pad-v": "{spacing.text-area.size.sm.padding-vertical}",
+            "paddingBlock": 0,
+            "paddingInline": 0
+          }
+        },
+        "md": {
+          "box": {
+            "paddingInline": "{spacing.text-area.size.md.padding-horizontal}",
+            "paddingBlock": "{spacing.text-area.size.md.padding-vertical}"
+          },
+          "textarea": {
+            "fontSize": "{fontSizes.text-area.size.md.font-size}",
+            "--ta-pad-v": "{spacing.text-area.size.md.padding-vertical}",
+            "paddingBlock": 0,
+            "paddingInline": 0
+          }
+        },
+        "lg": {
+          "box": {
+            "paddingInline": "{spacing.text-area.size.lg.padding-horizontal}",
+            "paddingBlock": "{spacing.text-area.size.lg.padding-vertical}"
+          },
+          "textarea": {
+            "fontSize": "{fontSizes.text-area.size.lg.font-size}",
+            "--ta-pad-v": "{spacing.text-area.size.lg.padding-vertical}",
+            "paddingBlock": 0,
+            "paddingInline": 0
+          }
+        }
+      }
+    },
+    "defaultVariants": {
+      "size": "md"
+    }
+  },
   "text-field": {
     "className": "dsdd-text-field",
     "slots": [
@@ -2373,22 +4316,30 @@ var TEMA = {
   "slotRecipes": {
     "dsddTooltip": "tooltip",
     "dsddAvatar": "avatar",
+    "dsddCheckboxGroup": "checkbox-group",
+    "dsddCheckbox": "checkbox",
     "dsddCountdown": "countdown",
     "dsddCounterBadge": "counter-badge",
+    "dsddNumberField": "number-field",
     "dsddPrice": "price",
     "dsddProgressBar": "progress-bar",
+    "dsddRadioGroup": "radio-group",
+    "dsddSearchField": "search-field",
     "dsddSpinner": "spinner",
     "dsddStepper": "stepper",
+    "dsddSwitch": "switch",
+    "dsddTag": "tag",
+    "dsddTextArea": "text-area",
     "dsddTextField": "text-field"
   }
 };
 
 // web/DsIconButton.jsx
-import { Fragment as Fragment3, jsx as jsx6, jsxs as jsxs4 } from "react/jsx-runtime";
+import { Fragment as Fragment3, jsx as jsx8, jsxs as jsxs6 } from "react/jsx-runtime";
 var avisar = (msg) => {
   if (typeof console !== "undefined") console.warn(`[DSDD] DsIconButton: ${msg}`);
 };
-var DsIconButton = forwardRef4(function DsIconButton2(props, ref) {
+var DsIconButton = forwardRef6(function DsIconButton2(props, ref) {
   const {
     "aria-label": nombre,
     children,
@@ -2413,7 +4364,7 @@ var DsIconButton = forwardRef4(function DsIconButton2(props, ref) {
     onClick?.(e);
     if (conmuta && !e.defaultPrevented) onSelectedChange?.(!selected);
   };
-  const boton = /* @__PURE__ */ jsx6(
+  const boton = /* @__PURE__ */ jsx8(
     Button2,
     {
       ref,
@@ -2423,7 +4374,7 @@ var DsIconButton = forwardRef4(function DsIconButton2(props, ref) {
       "aria-pressed": conmuta ? !!selected : void 0,
       "aria-busy": loading || void 0,
       loading,
-      spinner: spinner ?? /* @__PURE__ */ jsx6(Cargando, {}),
+      spinner: spinner ?? /* @__PURE__ */ jsx8(Cargando, {}),
       onClick: alPulsar,
       "aria-describedby": describe,
       "data-dsdd-icon-button": "",
@@ -2431,25 +4382,25 @@ var DsIconButton = forwardRef4(function DsIconButton2(props, ref) {
       children: conmuta && selected && selectedIcon ? selectedIcon : children
     }
   );
-  const conTooltip = !tooltip || !nombre ? boton : /* @__PURE__ */ jsx6(ConTooltip, { texto: nombre, children: boton });
-  return pista ? /* @__PURE__ */ jsxs4(Fragment3, { children: [
+  const conTooltip = !tooltip || !nombre ? boton : /* @__PURE__ */ jsx8(ConTooltip, { texto: nombre, children: boton });
+  return pista ? /* @__PURE__ */ jsxs6(Fragment3, { children: [
     conTooltip,
     pista
   ] }) : conTooltip;
 });
 function ConTooltip({ texto, children }) {
-  const estilos = useSlotRecipe2({ key: "dsddTooltip" })();
-  return /* @__PURE__ */ jsxs4(Tooltip.Root, { openDelay: 300, closeDelay: 100, positioning: { placement: "top" }, children: [
-    /* @__PURE__ */ jsx6(Tooltip.Trigger, { asChild: true, children }),
-    /* @__PURE__ */ jsx6(Portal, { children: /* @__PURE__ */ jsx6(Tooltip.Positioner, { children: /* @__PURE__ */ jsxs4(Tooltip.Content, { css: estilos.contenido, children: [
-      /* @__PURE__ */ jsx6(Tooltip.Arrow, { css: estilos.flecha, children: /* @__PURE__ */ jsx6(Tooltip.ArrowTip, {}) }),
+  const estilos = useSlotRecipe4({ key: "dsddTooltip" })();
+  return /* @__PURE__ */ jsxs6(Tooltip.Root, { openDelay: 300, closeDelay: 100, positioning: { placement: "top" }, children: [
+    /* @__PURE__ */ jsx8(Tooltip.Trigger, { asChild: true, children }),
+    /* @__PURE__ */ jsx8(Portal, { children: /* @__PURE__ */ jsx8(Tooltip.Positioner, { children: /* @__PURE__ */ jsxs6(Tooltip.Content, { css: estilos.contenido, children: [
+      /* @__PURE__ */ jsx8(Tooltip.Arrow, { css: estilos.flecha, children: /* @__PURE__ */ jsx8(Tooltip.ArrowTip, {}) }),
       texto
     ] }) }) })
   ] });
 }
 
 // web/DsCountdown.jsx
-import { jsx as jsx7, jsxs as jsxs5 } from "react/jsx-runtime";
+import { jsx as jsx9, jsxs as jsxs7 } from "react/jsx-runtime";
 var ahora = () => Date.now();
 function partesDeTiempo(ms, seconds) {
   const s = Math.max(0, Math.ceil(ms / 1e3));
@@ -2475,13 +4426,13 @@ function enPalabras(unidades) {
 }
 var NOMBRES_CORTOS = { d: "días", h: "h", m: "min", s: "seg" };
 function IconoPausa() {
-  return /* @__PURE__ */ jsx7("svg", { viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": "true", focusable: "false", width: "1em", height: "1em", children: /* @__PURE__ */ jsx7("path", { d: "M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z" }) });
+  return /* @__PURE__ */ jsx9("svg", { viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": "true", focusable: "false", width: "1em", height: "1em", children: /* @__PURE__ */ jsx9("path", { d: "M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z" }) });
 }
 function IconoReanudar() {
-  return /* @__PURE__ */ jsx7("svg", { viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": "true", focusable: "false", width: "1em", height: "1em", children: /* @__PURE__ */ jsx7("path", { d: "M8 5v14l11-7z" }) });
+  return /* @__PURE__ */ jsx9("svg", { viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": "true", focusable: "false", width: "1em", height: "1em", children: /* @__PURE__ */ jsx9("path", { d: "M8 5v14l11-7z" }) });
 }
 var MAX_TIMEOUT = 2147483647;
-var DsCountdown = forwardRef5(function DsCountdown2(props, ref) {
+var DsCountdown = forwardRef7(function DsCountdown2(props, ref) {
   const {
     endsAt,
     label,
@@ -2545,11 +4496,11 @@ var DsCountdown = forwardRef5(function DsCountdown2(props, ref) {
   const unidades = terminada ? [] : partesDeTiempo(Math.max(0, fin - ahora_), seconds);
   const unidadesMostradas = variant === "inline" ? unidades.slice(unidades.findIndex((u) => u.valor > 0 || u === unidades[unidades.length - 1])) : unidades;
   const textoAccesible = terminada ? endedText || "" : `${label}: ${enPalabras(unidades)}`;
-  const estilos = useSlotRecipe3({ key: "dsddCountdown" })({ variant, size });
-  return /* @__PURE__ */ jsxs5(chakra5.div, { ref, "data-dsdd-countdown": "", "data-testid": testId, ...resto, children: [
-    /* @__PURE__ */ jsx7(chakra5.span, { role: "status", "aria-atomic": "true", style: { position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clip: "rect(0,0,0,0)", whiteSpace: "nowrap", border: 0 }, children: terminada && endedText ? endedText : "" }),
-    /* @__PURE__ */ jsxs5(
-      chakra5.div,
+  const estilos = useSlotRecipe5({ key: "dsddCountdown" })({ variant, size });
+  return /* @__PURE__ */ jsxs7(chakra7.div, { ref, "data-dsdd-countdown": "", "data-testid": testId, ...resto, children: [
+    /* @__PURE__ */ jsx9(chakra7.span, { role: "status", "aria-atomic": "true", style: { position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clip: "rect(0,0,0,0)", whiteSpace: "nowrap", border: 0 }, children: terminada && endedText ? endedText : "" }),
+    /* @__PURE__ */ jsxs7(
+      chakra7.div,
       {
         css: estilos.container,
         role: "timer",
@@ -2557,14 +4508,14 @@ var DsCountdown = forwardRef5(function DsCountdown2(props, ref) {
         "data-variant": variant,
         "data-size": size,
         children: [
-          /* @__PURE__ */ jsx7(VisuallyHidden3, { "aria-live": "off", children: textoAccesible }),
-          /* @__PURE__ */ jsx7(chakra5.span, { css: estilos.label, "aria-hidden": "true", "data-dsdd-countdown-label": "", children: label }),
-          /* @__PURE__ */ jsxs5(chakra5.div, { css: estilos.unitsRow, children: [
-            /* @__PURE__ */ jsx7(chakra5.div, { css: estilos.units, "aria-hidden": "true", children: terminada ? null : unidadesMostradas.map((u) => /* @__PURE__ */ jsxs5(chakra5.div, { css: estilos.unit, "data-dsdd-countdown-unit": "", children: [
-              /* @__PURE__ */ jsx7(chakra5.span, { css: estilos.value, "data-dsdd-countdown-value": "", children: variant === "boxed" ? String(u.valor).padStart(2, "0") : u.valor }),
-              /* @__PURE__ */ jsx7(chakra5.span, { css: estilos.unitLabel, "data-dsdd-countdown-unit-label": "", children: NOMBRES_CORTOS[u.unidad] })
+          /* @__PURE__ */ jsx9(VisuallyHidden5, { "aria-live": "off", children: textoAccesible }),
+          /* @__PURE__ */ jsx9(chakra7.span, { css: estilos.label, "aria-hidden": "true", "data-dsdd-countdown-label": "", children: label }),
+          /* @__PURE__ */ jsxs7(chakra7.div, { css: estilos.unitsRow, children: [
+            /* @__PURE__ */ jsx9(chakra7.div, { css: estilos.units, "aria-hidden": "true", children: terminada ? null : unidadesMostradas.map((u) => /* @__PURE__ */ jsxs7(chakra7.div, { css: estilos.unit, "data-dsdd-countdown-unit": "", children: [
+              /* @__PURE__ */ jsx9(chakra7.span, { css: estilos.value, "data-dsdd-countdown-value": "", children: variant === "boxed" ? String(u.valor).padStart(2, "0") : u.valor }),
+              /* @__PURE__ */ jsx9(chakra7.span, { css: estilos.unitLabel, "data-dsdd-countdown-unit-label": "", children: NOMBRES_CORTOS[u.unidad] })
             ] }, u.unidad)) }),
-            pausable && !terminada && /* @__PURE__ */ jsx7(
+            pausable && !terminada && /* @__PURE__ */ jsx9(
               DsIconButton,
               {
                 variant: "tertiary-neutral",
@@ -2572,7 +4523,7 @@ var DsCountdown = forwardRef5(function DsCountdown2(props, ref) {
                 "aria-label": paused ? resumeLabel : pauseLabel,
                 "data-dsdd-countdown-pause": "",
                 onClick: () => onPausedChange?.(!paused),
-                children: paused ? /* @__PURE__ */ jsx7(IconoReanudar, {}) : /* @__PURE__ */ jsx7(IconoPausa, {})
+                children: paused ? /* @__PURE__ */ jsx9(IconoReanudar, {}) : /* @__PURE__ */ jsx9(IconoPausa, {})
               }
             )
           ] })
@@ -2583,10 +4534,10 @@ var DsCountdown = forwardRef5(function DsCountdown2(props, ref) {
 });
 
 // web/DsCounterBadge.jsx
-import React8, { cloneElement, forwardRef as forwardRef6, isValidElement } from "react";
-import { chakra as chakra6, Float as Float2, useSlotRecipe as useSlotRecipe4, useToken, VisuallyHidden as VisuallyHidden4 } from "@chakra-ui/react";
-import { Fragment as Fragment4, jsx as jsx8, jsxs as jsxs6 } from "react/jsx-runtime";
-var DsCounterBadge = forwardRef6(function DsCounterBadge2(props, ref) {
+import React10, { cloneElement, forwardRef as forwardRef8, isValidElement as isValidElement2 } from "react";
+import { chakra as chakra8, Float as Float2, useSlotRecipe as useSlotRecipe6, useToken, VisuallyHidden as VisuallyHidden6 } from "@chakra-ui/react";
+import { Fragment as Fragment4, jsx as jsx10, jsxs as jsxs8 } from "react/jsx-runtime";
+var DsCounterBadge = forwardRef8(function DsCounterBadge2(props, ref) {
   const {
     count = 0,
     variant: variantProp = "number",
@@ -2597,7 +4548,7 @@ var DsCounterBadge = forwardRef6(function DsCounterBadge2(props, ref) {
     ...resto
   } = props;
   const resolvedVariant = placement === "inline" ? "number" : variantProp;
-  const receta = useSlotRecipe4({ key: "dsddCounterBadge" });
+  const receta = useSlotRecipe6({ key: "dsddCounterBadge" });
   const estilos = receta({ variant: resolvedVariant, placement });
   const [numHeight, numOffX, numOffY, dotSize, dotOffX, dotOffY] = useToken("spacing", [
     "counter-badge.number.height",
@@ -2612,55 +4563,213 @@ var DsCounterBadge = forwardRef6(function DsCounterBadge2(props, ref) {
   const floatH = isNumber ? numHeight : dotSize;
   const floatOffsetY = `calc(${floatH} / 2 - ${isNumber ? numOffY : dotOffY})`;
   const cifra = count > max ? `${max}+` : String(count);
-  if (!count || count <= 0) return /* @__PURE__ */ jsx8(Fragment4, { children });
+  if (!count || count <= 0) return /* @__PURE__ */ jsx10(Fragment4, { children });
   if (placement === "inline") {
-    return /* @__PURE__ */ jsxs6(chakra6.span, { ref, "data-dsdd-counter-badge": "", css: estilos.anchor, ...resto, children: [
+    return /* @__PURE__ */ jsxs8(chakra8.span, { ref, "data-dsdd-counter-badge": "", css: estilos.anchor, ...resto, children: [
       children,
-      /* @__PURE__ */ jsx8(chakra6.span, { css: estilos.indicator, "data-placement": "inline", "aria-label": accessibilityLabel || void 0, children: cifra })
+      /* @__PURE__ */ jsx10(chakra8.span, { css: estilos.indicator, "data-placement": "inline", "aria-label": accessibilityLabel || void 0, children: cifra })
     ] });
   }
   let ancla = children;
   if (accessibilityLabel) {
-    if (isValidElement(children) && children.props["aria-label"]) {
+    if (isValidElement2(children) && children.props["aria-label"]) {
       ancla = cloneElement(children, { "aria-label": `${children.props["aria-label"]}, ${accessibilityLabel}` });
     } else {
-      ancla = /* @__PURE__ */ jsxs6(Fragment4, { children: [
+      ancla = /* @__PURE__ */ jsxs8(Fragment4, { children: [
         children,
-        /* @__PURE__ */ jsx8(VisuallyHidden4, { children: accessibilityLabel })
+        /* @__PURE__ */ jsx10(VisuallyHidden6, { children: accessibilityLabel })
       ] });
     }
   }
-  return /* @__PURE__ */ jsxs6(chakra6.span, { ref, "data-dsdd-counter-badge": "", css: estilos.anchor, ...resto, children: [
+  return /* @__PURE__ */ jsxs8(chakra8.span, { ref, "data-dsdd-counter-badge": "", css: estilos.anchor, ...resto, children: [
     ancla,
-    /* @__PURE__ */ jsx8(Float2, { placement: "top-end", offsetX: floatOffsetX, offsetY: floatOffsetY, children: /* @__PURE__ */ jsx8(chakra6.span, { css: estilos.indicator, "data-variant": resolvedVariant, "data-placement": "anchored", "aria-hidden": "true", children: resolvedVariant === "number" && cifra }) })
+    /* @__PURE__ */ jsx10(Float2, { placement: "top-end", offsetX: floatOffsetX, offsetY: floatOffsetY, children: /* @__PURE__ */ jsx10(chakra8.span, { css: estilos.indicator, "data-variant": resolvedVariant, "data-placement": "anchored", "aria-hidden": "true", children: resolvedVariant === "number" && cifra }) })
   ] });
 });
 
 // web/DsDisplay.jsx
-import React9, { forwardRef as forwardRef7 } from "react";
-import { chakra as chakra7, useRecipe as useRecipe2 } from "@chakra-ui/react";
-import { jsx as jsx9 } from "react/jsx-runtime";
-var DsDisplay = forwardRef7(function DsDisplay2({ color, align, as: tagStr = "h1", children, ...resto }, ref) {
+import React11, { forwardRef as forwardRef9 } from "react";
+import { chakra as chakra9, useRecipe as useRecipe2 } from "@chakra-ui/react";
+import { jsx as jsx11 } from "react/jsx-runtime";
+var DsDisplay = forwardRef9(function DsDisplay2({ color, align, as: tagStr = "h1", children, ...resto }, ref) {
   const estilos = useRecipe2({ key: "dsddDisplay" })({ color, align });
-  const EtiquetaChakra = chakra7[tagStr];
-  return /* @__PURE__ */ jsx9(EtiquetaChakra, { ref, css: estilos, "data-dsdd-display": "", ...resto, children });
+  const EtiquetaChakra = chakra9[tagStr];
+  return /* @__PURE__ */ jsx11(EtiquetaChakra, { ref, css: estilos, "data-dsdd-display": "", ...resto, children });
 });
 
 // web/DsHeading.jsx
-import React10, { forwardRef as forwardRef8 } from "react";
-import { chakra as chakra8, useRecipe as useRecipe3 } from "@chakra-ui/react";
-import { jsx as jsx10 } from "react/jsx-runtime";
-var DsHeading = forwardRef8(function DsHeading2({ level, color, align, as, children, ...resto }, ref) {
+import React12, { forwardRef as forwardRef10 } from "react";
+import { chakra as chakra10, useRecipe as useRecipe3 } from "@chakra-ui/react";
+import { jsx as jsx12 } from "react/jsx-runtime";
+var DsHeading = forwardRef10(function DsHeading2({ level, color, align, as, children, ...resto }, ref) {
   const estilos = useRecipe3({ key: "dsddHeading" })({ level, color, align });
   const tagStr = as ?? NIVEL_TAG_HEADING[level ?? "header-2"] ?? "h2";
-  const EtiquetaChakra = chakra8[tagStr];
-  return /* @__PURE__ */ jsx10(EtiquetaChakra, { ref, css: estilos, "data-dsdd-heading": "", ...resto, children });
+  const EtiquetaChakra = chakra10[tagStr];
+  return /* @__PURE__ */ jsx12(EtiquetaChakra, { ref, css: estilos, "data-dsdd-heading": "", ...resto, children });
+});
+
+// web/DsNumberField.jsx
+import React13, { forwardRef as forwardRef11, useId as useId4, useRef as useRef2, useState as useState3 } from "react";
+import { Field, NumberInput, chakra as chakra11, useSlotRecipe as useSlotRecipe7 } from "@chakra-ui/react";
+import { jsx as jsx13, jsxs as jsxs9 } from "react/jsx-runtime";
+var toNum = (v) => {
+  const n = Number(v);
+  return Number.isFinite(n) ? n : NaN;
+};
+var DsNumberField = forwardRef11(function DsNumberField2(props, ref) {
+  const {
+    label,
+    size,
+    buttons = "sides",
+    removable = false,
+    min = 1,
+    max = 50,
+    step = 1,
+    value,
+    defaultValue,
+    onValueChange,
+    onRemove,
+    onBlur,
+    onFocus,
+    helperText,
+    warningText,
+    errorText,
+    warning = false,
+    invalid,
+    readOnly = false,
+    disabled = false,
+    hint,
+    decrementLabel = "Disminuir",
+    incrementLabel = "Aumentar",
+    removeLabel = "Eliminar",
+    name,
+    "data-testid": testId,
+    id: idDado,
+    required = false,
+    ...resto
+  } = props;
+  const idPropio = useId4(), id = idDado || `dsdd-nf-${idPropio.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const estilos = useSlotRecipe7({ key: "dsddNumberField" })({ size });
+  const inputRef = useRef2(null);
+  const minRaw = toNum(min), maxRaw = toNum(max), stepRaw = toNum(step);
+  const minEf = !Number.isNaN(minRaw) ? Math.min(minRaw, !Number.isNaN(maxRaw) ? maxRaw : 50) : 1;
+  const maxEf = !Number.isNaN(maxRaw) ? Math.max(!Number.isNaN(minRaw) ? minRaw : 1, maxRaw) : 50;
+  const pasoEf = !Number.isNaN(stepRaw) && stepRaw > 0 ? stepRaw : 1;
+  const valueNorm = toNum(value);
+  const controlado = value !== void 0 && !Number.isNaN(valueNorm);
+  const [propio, setPropio] = useState3(() => {
+    const d = toNum(defaultValue);
+    return !Number.isNaN(d) ? d : minEf;
+  });
+  const valorNum = controlado ? valueNorm : propio;
+  const valorStr = !Number.isNaN(valorNum) ? String(valorNum) : void 0;
+  const esEliminar = removable && buttons === "sides" && !disabled && !readOnly && !Number.isNaN(valorNum) && valorNum <= minEf;
+  const [tocado, setTocado] = useState3(false);
+  const fueraRango = !Number.isNaN(valorNum) && (valorNum < minEf || valorNum > maxEf);
+  const conError = !disabled && !readOnly && (invalid ?? (tocado && fueraRango));
+  const conAviso = !disabled && !readOnly && !conError && warning;
+  const ids = { error: `${id}-error`, ayuda: `${id}-ayuda`, aviso: `${id}-aviso`, pista: `${id}-pista` };
+  const describe = [
+    conError && errorText ? ids.error : null,
+    conAviso && warningText ? ids.aviso : null,
+    !conError && !conAviso && helperText ? ids.ayuda : null,
+    hint ? ids.pista : null
+  ].filter(Boolean).join(" ") || void 0;
+  return /* @__PURE__ */ jsxs9(
+    Field.Root,
+    {
+      id,
+      ids: { errorText: ids.error, helperText: ids.ayuda },
+      required,
+      invalid: conError,
+      readOnly,
+      disabled,
+      css: estilos.root,
+      "data-dsdd-nf": "",
+      ...resto,
+      children: [
+        /* @__PURE__ */ jsx13(Field.Label, { css: estilos.label, children: label }),
+        /* @__PURE__ */ jsxs9(
+          NumberInput.Root,
+          {
+            css: estilos.box,
+            value: valorStr,
+            min: minEf,
+            max: maxEf,
+            step: pasoEf,
+            clampValueOnBlur: false,
+            invalid: conError,
+            readOnly,
+            disabled,
+            "data-warning": conAviso ? "" : void 0,
+            onValueChange: (detalles) => {
+              const { valueAsNumber } = detalles;
+              if (!Number.isFinite(valueAsNumber)) return;
+              if (!controlado) setPropio(valueAsNumber);
+              onValueChange?.(valueAsNumber);
+            },
+            children: [
+              /* @__PURE__ */ jsx13(
+                NumberInput.Input,
+                {
+                  id,
+                  ref: (n) => {
+                    inputRef.current = n;
+                    if (typeof ref === "function") ref(n);
+                    else if (ref) ref.current = n;
+                  },
+                  css: estilos.input,
+                  inputMode: "numeric",
+                  "aria-describedby": describe,
+                  required,
+                  name,
+                  "data-testid": testId,
+                  style: buttons === "sides" ? { order: 2 } : void 0,
+                  onBlur: (e) => {
+                    setTocado(true);
+                    onBlur?.(e);
+                  },
+                  onFocus: (e) => onFocus?.(e)
+                }
+              ),
+              !readOnly && buttons === "sides" && !esEliminar ? /* @__PURE__ */ jsx13(NumberInput.DecrementTrigger, { css: estilos.boton, style: { order: 1 }, tabIndex: -1, "aria-label": decrementLabel, children: /* @__PURE__ */ jsx13(Icono, { nombre: "menos" }) }) : null,
+              !readOnly && buttons === "sides" && esEliminar ? /* @__PURE__ */ jsx13(
+                chakra11.button,
+                {
+                  css: estilos.boton,
+                  style: { order: 1 },
+                  type: "button",
+                  tabIndex: -1,
+                  "aria-label": removeLabel,
+                  onClick: () => onRemove?.(),
+                  children: /* @__PURE__ */ jsx13(Icono, { nombre: "eliminar" })
+                }
+              ) : null,
+              !readOnly && buttons === "sides" ? /* @__PURE__ */ jsx13(NumberInput.IncrementTrigger, { css: estilos.boton, style: { order: 3 }, tabIndex: -1, "aria-label": incrementLabel, children: /* @__PURE__ */ jsx13(Icono, { nombre: "mas" }) }) : null,
+              !readOnly && buttons === "end" ? /* @__PURE__ */ jsxs9(NumberInput.Control, { css: estilos.flechas, children: [
+                /* @__PURE__ */ jsx13(NumberInput.IncrementTrigger, { css: estilos.flecha, tabIndex: -1, "aria-label": incrementLabel, children: /* @__PURE__ */ jsx13(Icono, { nombre: "subirFlecha" }) }),
+                /* @__PURE__ */ jsx13(NumberInput.DecrementTrigger, { css: estilos.flecha, tabIndex: -1, "aria-label": decrementLabel, children: /* @__PURE__ */ jsx13(Icono, { nombre: "bajarFlecha" }) })
+              ] }) : null
+            ]
+          }
+        ),
+        conAviso && warningText ? /* @__PURE__ */ jsxs9(chakra11.span, { id: ids.aviso, css: estilos.aviso, role: "status", "aria-live": "polite", children: [
+          /* @__PURE__ */ jsx13(Icono, { nombre: "aviso" }),
+          warningText
+        ] }) : conError && errorText ? /* @__PURE__ */ jsxs9(Field.ErrorText, { id: ids.error, css: estilos.error, children: [
+          /* @__PURE__ */ jsx13(Icono, { nombre: "error" }),
+          errorText
+        ] }) : helperText ? /* @__PURE__ */ jsx13(Field.HelperText, { id: ids.ayuda, css: estilos.ayuda, children: helperText }) : null,
+        hint ? /* @__PURE__ */ jsx13(chakra11.span, { id: ids.pista, hidden: true, children: hint }) : null
+      ]
+    }
+  );
 });
 
 // web/DsPrice.jsx
-import React11, { forwardRef as forwardRef9 } from "react";
-import { chakra as chakra9, useSlotRecipe as useSlotRecipe5, VisuallyHidden as VisuallyHidden5 } from "@chakra-ui/react";
-import { Fragment as Fragment5, jsx as jsx11, jsxs as jsxs7 } from "react/jsx-runtime";
+import React14, { forwardRef as forwardRef12 } from "react";
+import { chakra as chakra12, useSlotRecipe as useSlotRecipe8, VisuallyHidden as VisuallyHidden7 } from "@chakra-ui/react";
+import { Fragment as Fragment5, jsx as jsx14, jsxs as jsxs10 } from "react/jsx-runtime";
 var MXN = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", minimumFractionDigits: 0, maximumFractionDigits: 0 });
 var CIFRA = new Intl.NumberFormat("es-MX", { maximumFractionDigits: 0 });
 var entero = (n) => {
@@ -2672,7 +4781,7 @@ var entero = (n) => {
   return n == null ? n : Math.trunc(n);
 };
 var pesos = (n) => `${CIFRA.format(n)} pesos`;
-var DsPrice = forwardRef9(function DsPrice2(props, ref) {
+var DsPrice = forwardRef12(function DsPrice2(props, ref) {
   const {
     variant = "regular",
     size = "md",
@@ -2683,35 +4792,35 @@ var DsPrice = forwardRef9(function DsPrice2(props, ref) {
     discountPercent,
     ...resto
   } = props;
-  const receta = useSlotRecipe5({ key: "dsddPrice" });
+  const receta = useSlotRecipe8({ key: "dsddPrice" });
   const estilos = receta({ variant, size });
   const [value, maxValue, previousValue] = [vRaw, mRaw, pRaw].map(entero);
   const dicho = variant === "pending" ? "Precio por confirmar" : variant === "sale" ? `Antes ${pesos(previousValue)}, ahora ${pesos(value)}${discountPercent ? `, ${discountPercent}% de descuento` : ""}` : variant === "range" ? `Desde ${CIFRA.format(value)} hasta ${pesos(maxValue)}` : (negative ? "menos " : "") + pesos(value);
   const precioVisual = variant === "regular" && negative ? `−${MXN.format(value)}` : value != null ? MXN.format(value) : null;
-  return /* @__PURE__ */ jsxs7(chakra9.span, { ref, css: estilos.container, "data-dsdd-price": "", ...resto, children: [
-    /* @__PURE__ */ jsxs7(chakra9.span, { css: estilos.visual, "aria-hidden": "true", children: [
-      variant === "pending" && /* @__PURE__ */ jsx11(chakra9.span, { css: estilos.price, "data-parte": "price", children: "Precio por confirmar" }),
-      variant !== "pending" && precioVisual != null && /* @__PURE__ */ jsx11(chakra9.span, { css: estilos.price, "data-parte": "price", children: precioVisual }),
-      variant === "range" && maxValue != null && /* @__PURE__ */ jsxs7(Fragment5, { children: [
-        /* @__PURE__ */ jsx11(chakra9.span, { children: "–" }),
-        /* @__PURE__ */ jsx11(chakra9.span, { css: estilos.maxPrice, "data-parte": "maxPrice", children: MXN.format(maxValue) })
+  return /* @__PURE__ */ jsxs10(chakra12.span, { ref, css: estilos.container, "data-dsdd-price": "", ...resto, children: [
+    /* @__PURE__ */ jsxs10(chakra12.span, { css: estilos.visual, "aria-hidden": "true", children: [
+      variant === "pending" && /* @__PURE__ */ jsx14(chakra12.span, { css: estilos.price, "data-parte": "price", children: "Precio por confirmar" }),
+      variant !== "pending" && precioVisual != null && /* @__PURE__ */ jsx14(chakra12.span, { css: estilos.price, "data-parte": "price", children: precioVisual }),
+      variant === "range" && maxValue != null && /* @__PURE__ */ jsxs10(Fragment5, { children: [
+        /* @__PURE__ */ jsx14(chakra12.span, { children: "–" }),
+        /* @__PURE__ */ jsx14(chakra12.span, { css: estilos.maxPrice, "data-parte": "maxPrice", children: MXN.format(maxValue) })
       ] }),
-      variant === "sale" && previousValue != null && /* @__PURE__ */ jsx11(chakra9.span, { css: estilos.previousPrice, "data-parte": "previousPrice", children: MXN.format(previousValue) }),
-      variant === "sale" && discountPercent != null && /* @__PURE__ */ jsxs7(chakra9.span, { css: estilos.discount, "data-parte": "discount", children: [
+      variant === "sale" && previousValue != null && /* @__PURE__ */ jsx14(chakra12.span, { css: estilos.previousPrice, "data-parte": "previousPrice", children: MXN.format(previousValue) }),
+      variant === "sale" && discountPercent != null && /* @__PURE__ */ jsxs10(chakra12.span, { css: estilos.discount, "data-parte": "discount", children: [
         "-",
         discountPercent,
         "%"
       ] })
     ] }),
-    /* @__PURE__ */ jsx11(VisuallyHidden5, { "data-parte": "dicho", children: dicho })
+    /* @__PURE__ */ jsx14(VisuallyHidden7, { "data-parte": "dicho", children: dicho })
   ] });
 });
 
 // web/DsProgressBar.jsx
-import React12, { forwardRef as forwardRef10, useId as useId2 } from "react";
-import { chakra as chakra10, useSlotRecipe as useSlotRecipe6 } from "@chakra-ui/react";
-import { jsx as jsx12, jsxs as jsxs8 } from "react/jsx-runtime";
-var DsProgressBar = forwardRef10(function DsProgressBar2({
+import React15, { forwardRef as forwardRef13, useId as useId5 } from "react";
+import { chakra as chakra13, useSlotRecipe as useSlotRecipe9 } from "@chakra-ui/react";
+import { jsx as jsx15, jsxs as jsxs11 } from "react/jsx-runtime";
+var DsProgressBar = forwardRef13(function DsProgressBar2({
   label,
   valueText,
   value = 0,
@@ -2723,14 +4832,14 @@ var DsProgressBar = forwardRef10(function DsProgressBar2({
   "data-testid": testId,
   ...resto
 }, ref) {
-  const uid = useId2();
+  const uid = useId5();
   const tope = Number(max) > 0 ? Number(max) : 0, n = Number(value);
   const val = tope && Number.isFinite(n) ? Math.min(Math.max(n, 0), tope) : 0;
   const pct = indeterminate || !tope ? 0 : Math.round(val / tope * 100);
-  const estilos = useSlotRecipe6({ key: "dsddProgressBar" })({ size, indeterminate: indeterminate ? "true" : "false" });
+  const estilos = useSlotRecipe9({ key: "dsddProgressBar" })({ size, indeterminate: indeterminate ? "true" : "false" });
   const mostraCab = label || !indeterminate && showValue;
-  return /* @__PURE__ */ jsxs8(
-    chakra10.div,
+  return /* @__PURE__ */ jsxs11(
+    chakra13.div,
     {
       ref,
       role: "progressbar",
@@ -2745,37 +4854,324 @@ var DsProgressBar = forwardRef10(function DsProgressBar2({
       "data-testid": testId,
       ...resto,
       children: [
-        mostraCab && /* @__PURE__ */ jsxs8(chakra10.div, { css: estilos.cab, children: [
-          label && /* @__PURE__ */ jsx12(chakra10.span, { id: uid, css: estilos.label, children: label }),
-          !indeterminate && showValue && /* @__PURE__ */ jsx12(chakra10.span, { css: estilos.value, children: valueText || `${pct}%` })
+        mostraCab && /* @__PURE__ */ jsxs11(chakra13.div, { css: estilos.cab, children: [
+          label && /* @__PURE__ */ jsx15(chakra13.span, { id: uid, css: estilos.label, children: label }),
+          !indeterminate && showValue && /* @__PURE__ */ jsx15(chakra13.span, { css: estilos.value, children: valueText || `${pct}%` })
         ] }),
-        /* @__PURE__ */ jsxs8(chakra10.div, { css: estilos.bar, style: { "--ds-pb-pct": `${pct}%` }, "data-parte": "track", "aria-hidden": "true", children: [
-          (indeterminate || pct > 0) && /* @__PURE__ */ jsx12(chakra10.span, { css: estilos.fill, "data-parte": "fill" }),
-          !indeterminate && pct < 100 && /* @__PURE__ */ jsx12(
-            chakra10.span,
+        /* @__PURE__ */ jsxs11(chakra13.div, { css: estilos.bar, style: { "--ds-pb-pct": `${pct}%` }, "data-parte": "track", "aria-hidden": "true", children: [
+          (indeterminate || pct > 0) && /* @__PURE__ */ jsx15(chakra13.span, { css: estilos.fill, "data-parte": "fill" }),
+          !indeterminate && pct < 100 && /* @__PURE__ */ jsx15(
+            chakra13.span,
             {
               css: estilos.track,
               style: { left: `calc(${pct}% + var(--ds-pb-gap))` },
               "data-parte": "track-bg"
             }
           ),
-          !indeterminate && pct < 100 && /* @__PURE__ */ jsx12(chakra10.span, { css: estilos.stop, "data-parte": "stop-indicator" })
+          !indeterminate && pct < 100 && /* @__PURE__ */ jsx15(chakra13.span, { css: estilos.stop, "data-parte": "stop-indicator" })
         ] })
       ]
     }
   );
 });
 
+// web/DsRadioGroup.jsx
+import React16, { createContext, useContext, forwardRef as forwardRef14, useState as useState4, useId as useId6 } from "react";
+import { chakra as chakra14, useSlotRecipe as useSlotRecipe10, VisuallyHidden as VisuallyHidden8, RadioGroup } from "@chakra-ui/react";
+import { jsx as jsx16, jsxs as jsxs12 } from "react/jsx-runtime";
+var RadioGroupCtx = createContext(null);
+var DsRadioGroup = forwardRef14(function DsRadioGroup2(props, ref) {
+  const {
+    // data
+    label: dataLabel,
+    helperText,
+    errorText,
+    // config
+    size = "md",
+    orientation = "vertical",
+    labelHidden = false,
+    required = false,
+    // state
+    invalid,
+    disabled = false,
+    // bindings
+    value: valueProp,
+    defaultValue,
+    onValueChange,
+    // accessibility
+    "aria-label": ariaLabel,
+    hint,
+    // form
+    name,
+    children,
+    "data-testid": testId,
+    ...resto
+  } = props;
+  const [interno, setInterno] = useState4(defaultValue ?? "");
+  const controlado = valueProp !== void 0;
+  const valor = controlado ? valueProp : interno;
+  const [intentado, setIntentado] = useState4(false);
+  const conError = !disabled && (invalid ?? (intentado && required && !valor));
+  const uid = useId6();
+  const helperId = `rg-helper-${uid}`;
+  const errorId = `rg-error-${uid}`;
+  const hintId = `rg-hint-${uid}`;
+  const describeParts = [
+    !conError && helperText ? helperId : null,
+    conError && errorText ? errorId : null,
+    hint ? hintId : null
+  ].filter(Boolean);
+  const describeIds = describeParts.length ? describeParts.join(" ") : void 0;
+  const handleValueChange = ({ value }) => {
+    if (!controlado) setInterno(value);
+    onValueChange?.(value);
+  };
+  const onItemInvalid = () => setIntentado(true);
+  const estilos = useSlotRecipe10({ key: "dsddRadioGroup" })({ size, orientation });
+  const ctx = { size, orientation, onItemInvalid };
+  return /* @__PURE__ */ jsx16(RadioGroupCtx.Provider, { value: ctx, children: /* @__PURE__ */ jsxs12(
+    RadioGroup.Root,
+    {
+      ref,
+      value: valor,
+      onValueChange: handleValueChange,
+      invalid: conError,
+      disabled,
+      required,
+      orientation,
+      name,
+      "aria-label": ariaLabel,
+      "aria-required": required ? true : void 0,
+      "aria-describedby": describeIds,
+      css: estilos.root,
+      "data-testid": testId,
+      "data-dsdd-radio-group": "",
+      ...resto,
+      children: [
+        dataLabel && !labelHidden && /* @__PURE__ */ jsx16(RadioGroup.Label, { css: estilos.legend, children: dataLabel }),
+        dataLabel && labelHidden && /* @__PURE__ */ jsx16(VisuallyHidden8, { children: /* @__PURE__ */ jsx16(RadioGroup.Label, { children: dataLabel }) }),
+        /* @__PURE__ */ jsx16(chakra14.div, { css: estilos.options, "data-dsdd-radio-options": "", children }),
+        !conError && helperText && /* @__PURE__ */ jsx16(chakra14.span, { id: helperId, css: estilos.helper, children: helperText }),
+        conError && errorText && /* @__PURE__ */ jsx16(chakra14.span, { id: errorId, css: estilos.error, "data-dsdd-radio-error": "", children: errorText }),
+        hint && /* @__PURE__ */ jsx16(chakra14.span, { id: hintId, hidden: true, children: hint })
+      ]
+    }
+  ) });
+});
+var DsRadioGroupRadio = forwardRef14(function DsRadioGroupRadio2(props, ref) {
+  const {
+    value,
+    label,
+    helperText,
+    hint,
+    invalid: itemInvalid = false,
+    disabled: itemDisabled = false,
+    "aria-label": itemAriaLabel,
+    "data-testid": testId,
+    ...resto
+  } = props;
+  const ctx = useContext(RadioGroupCtx);
+  if (!ctx) return null;
+  const { size, orientation, onItemInvalid } = ctx;
+  const uid = useId6();
+  const helperId = helperText ? `radio-helper-${uid}` : void 0;
+  const hintId = hint ? `radio-hint-${uid}` : void 0;
+  const describe = [helperId, hintId].filter(Boolean).join(" ") || void 0;
+  const estilos = useSlotRecipe10({ key: "dsddRadioGroup" })({ size, orientation });
+  return /* @__PURE__ */ jsxs12(
+    RadioGroup.Item,
+    {
+      ref,
+      value,
+      disabled: itemDisabled,
+      invalid: itemInvalid,
+      css: estilos.item,
+      "data-testid": testId,
+      "data-dsdd-radio-item": "",
+      ...resto,
+      children: [
+        /* @__PURE__ */ jsx16(
+          RadioGroup.ItemHiddenInput,
+          {
+            onInvalid: onItemInvalid,
+            "aria-label": itemAriaLabel,
+            "aria-describedby": describe
+          }
+        ),
+        /* @__PURE__ */ jsx16(RadioGroup.ItemContext, { children: (itemState) => /* @__PURE__ */ jsx16(
+          chakra14.span,
+          {
+            "aria-hidden": "true",
+            "data-state": itemState.checked ? "checked" : "unchecked",
+            "data-disabled": itemState.disabled ? "" : void 0,
+            "data-invalid": itemState.invalid ? "" : void 0,
+            "data-hover": itemState.hovered ? "" : void 0,
+            "data-active": itemState.active ? "" : void 0,
+            "data-focus-visible": itemState.focusVisible ? "" : void 0,
+            css: estilos.control,
+            "data-dsdd-radio-control": "",
+            children: /* @__PURE__ */ jsx16(chakra14.span, { css: estilos.dot, "data-dsdd-radio-dot": "" })
+          }
+        ) }),
+        /* @__PURE__ */ jsxs12(chakra14.div, { css: estilos.text, children: [
+          /* @__PURE__ */ jsx16(RadioGroup.ItemText, { css: estilos.label, children: label }),
+          helperText && /* @__PURE__ */ jsx16(
+            chakra14.span,
+            {
+              id: helperId,
+              "aria-hidden": "true",
+              css: estilos.itemHelper,
+              children: helperText
+            }
+          ),
+          hint && /* @__PURE__ */ jsx16(chakra14.span, { id: hintId, hidden: true, children: hint })
+        ] })
+      ]
+    }
+  );
+});
+DsRadioGroup.Radio = DsRadioGroupRadio;
+
+// web/DsSearchField.jsx
+import React17, { forwardRef as forwardRef15, useId as useId7, useRef as useRef3, useState as useState5 } from "react";
+import { chakra as chakra15, useSlotRecipe as useSlotRecipe11 } from "@chakra-ui/react";
+import { jsx as jsx17, jsxs as jsxs13 } from "react/jsx-runtime";
+var DsSearchField = forwardRef15(function DsSearchField2(props, ref) {
+  const {
+    label,
+    size,
+    value,
+    defaultValue = "",
+    onValueChange,
+    onChange,
+    onSubmit,
+    placeholder,
+    submitText = "Buscar",
+    labelHidden = true,
+    showSubmitButton = false,
+    disabled = false,
+    hint,
+    clearLabel = "Borrar búsqueda",
+    "data-testid": testId,
+    id: idDado,
+    name = "q",
+    action,
+    ...resto
+  } = props;
+  const idPropio = useId7();
+  const id = idDado || `dsdd-busqueda-${idPropio.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const estilos = useSlotRecipe11({ key: "dsddSearchField" })({ size });
+  const entrada = useRef3(null);
+  const [propio, setPropio] = useState5(defaultValue);
+  const controlado = value !== void 0;
+  const texto = controlado ? value : propio;
+  const cambiar = (nuevo) => {
+    if (disabled) return;
+    if (!controlado) setPropio(nuevo);
+    onValueChange?.(nuevo);
+  };
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const recortado = texto.trim();
+    if (!recortado) return;
+    onSubmit?.(recortado);
+  };
+  const handleKeyDown = (e) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      if (texto !== "") {
+        cambiar("");
+        entrada.current?.focus();
+      }
+    }
+  };
+  const ids = { pista: `${id}-pista` };
+  const describe = hint ? ids.pista : void 0;
+  return /* @__PURE__ */ jsxs13(
+    chakra15.form,
+    {
+      role: "search",
+      "aria-label": label,
+      onSubmit: handleSubmit,
+      css: estilos.root,
+      "data-dsdd-busqueda": "",
+      "data-disabled": disabled ? "" : void 0,
+      action,
+      ...resto,
+      children: [
+        /* @__PURE__ */ jsx17(chakra15.label, { htmlFor: id, css: estilos.label, "data-oculto": labelHidden ? "" : void 0, children: label }),
+        /* @__PURE__ */ jsxs13(
+          chakra15.div,
+          {
+            css: estilos.box,
+            "data-con-envio": showSubmitButton ? "" : void 0,
+            onMouseDown: (e) => {
+              if (e.target === e.currentTarget) {
+                e.preventDefault();
+                entrada.current?.focus();
+              }
+            },
+            children: [
+              /* @__PURE__ */ jsx17(chakra15.span, { css: estilos.icono, "aria-hidden": "true", children: /* @__PURE__ */ jsx17(Icono, { nombre: "lupa" }) }),
+              /* @__PURE__ */ jsx17(
+                chakra15.input,
+                {
+                  ref: (n) => {
+                    entrada.current = n;
+                    if (typeof ref === "function") ref(n);
+                    else if (ref) ref.current = n;
+                  },
+                  id,
+                  type: "search",
+                  enterKeyHint: "search",
+                  value: texto,
+                  placeholder,
+                  name,
+                  disabled,
+                  "aria-label": labelHidden ? label : void 0,
+                  "aria-describedby": describe,
+                  "data-testid": testId,
+                  css: estilos.input,
+                  onChange: (e) => {
+                    onChange?.(e);
+                    cambiar(e.target.value);
+                  },
+                  onKeyDown: handleKeyDown
+                }
+              ),
+              !disabled && texto ? /* @__PURE__ */ jsx17(
+                chakra15.button,
+                {
+                  type: "button",
+                  css: estilos.accion,
+                  "aria-label": clearLabel,
+                  onClick: () => {
+                    cambiar("");
+                    entrada.current?.focus();
+                  },
+                  children: /* @__PURE__ */ jsx17(Icono, { nombre: "borrar" })
+                }
+              ) : null
+            ]
+          }
+        ),
+        showSubmitButton ? /* @__PURE__ */ jsx17(DsButton, { type: "submit", variant: "primary", size, disabled, css: estilos.botonBuscar, children: submitText }) : null,
+        hint ? /* @__PURE__ */ jsx17(chakra15.span, { id: ids.pista, hidden: true, children: hint }) : null
+      ]
+    }
+  );
+});
+
 // web/DsSkeleton.jsx
-import React13, { forwardRef as forwardRef11 } from "react";
-import { chakra as chakra11, useRecipe as useRecipe4 } from "@chakra-ui/react";
-import { jsx as jsx13 } from "react/jsx-runtime";
+import React18, { forwardRef as forwardRef16 } from "react";
+import { chakra as chakra16, useRecipe as useRecipe4 } from "@chakra-ui/react";
+import { jsx as jsx18 } from "react/jsx-runtime";
 var ULTIMA_LINEA = "60%";
-var DsSkeleton = forwardRef11(function DsSkeleton2({ variant = "text", lines = 3, ...resto }, ref) {
+var DsSkeleton = forwardRef16(function DsSkeleton2({ variant = "text", lines = 3, ...resto }, ref) {
   const estilos = useRecipe4({ key: "dsddSkeleton" })({ variant });
   if (variant === "circle" || variant === "rectangle") {
-    return /* @__PURE__ */ jsx13(
-      chakra11.span,
+    return /* @__PURE__ */ jsx18(
+      chakra16.span,
       {
         ref,
         css: estilos,
@@ -2786,8 +5182,8 @@ var DsSkeleton = forwardRef11(function DsSkeleton2({ variant = "text", lines = 3
     );
   }
   const { width: _w, height: _h, boxSize: _bs, "data-testid": testId, ...wrapperResto } = resto;
-  return /* @__PURE__ */ jsx13("div", { ref, "data-dsdd-skeleton": "", "data-testid": testId, ...wrapperResto, children: Array.from({ length: Math.max(1, lines) }, (_, i) => /* @__PURE__ */ jsx13(
-    chakra11.span,
+  return /* @__PURE__ */ jsx18("div", { ref, "data-dsdd-skeleton": "", "data-testid": testId, ...wrapperResto, children: Array.from({ length: Math.max(1, lines) }, (_, i) => /* @__PURE__ */ jsx18(
+    chakra16.span,
     {
       css: estilos,
       "aria-hidden": "true",
@@ -2802,9 +5198,9 @@ var DsSkeleton = forwardRef11(function DsSkeleton2({ variant = "text", lines = 3
 });
 
 // web/DsSpinner.jsx
-import React14, { forwardRef as forwardRef12 } from "react";
-import { chakra as chakra12, useSlotRecipe as useSlotRecipe7 } from "@chakra-ui/react";
-import { jsx as jsx14, jsxs as jsxs9 } from "react/jsx-runtime";
+import React19, { forwardRef as forwardRef17 } from "react";
+import { chakra as chakra17, useSlotRecipe as useSlotRecipe12 } from "@chakra-ui/react";
+import { jsx as jsx19, jsxs as jsxs14 } from "react/jsx-runtime";
 var PUNTOS = [
   [0.1725, 0.269, 0.1065, 3e-3],
   [0.4915, 0.145, 0.1725, 0.269],
@@ -2825,7 +5221,7 @@ function stiloPunto([x1, d1, x2, d2]) {
     height: c(d1)
   };
 }
-var DsSpinner = forwardRef12(function DsSpinner2({
+var DsSpinner = forwardRef17(function DsSpinner2({
   label,
   size = "md",
   appearance = "default",
@@ -2834,9 +5230,9 @@ var DsSpinner = forwardRef12(function DsSpinner2({
   ...resto
 }, ref) {
   const lh = appearance === "brand" ? "false" : labelHidden ? "true" : "false";
-  const estilos = useSlotRecipe7({ key: "dsddSpinner" })({ size, appearance, labelHidden: lh });
-  return /* @__PURE__ */ jsxs9(
-    chakra12.div,
+  const estilos = useSlotRecipe12({ key: "dsddSpinner" })({ size, appearance, labelHidden: lh });
+  return /* @__PURE__ */ jsxs14(
+    chakra17.div,
     {
       ref,
       role: "status",
@@ -2846,19 +5242,19 @@ var DsSpinner = forwardRef12(function DsSpinner2({
       "data-testid": testId,
       ...resto,
       children: [
-        /* @__PURE__ */ jsx14(chakra12.span, { css: estilos.indicador, "aria-hidden": "true", children: appearance === "brand" || appearance === "brand-navy" ? PUNTOS.map((p, i) => /* @__PURE__ */ jsx14(chakra12.span, { "data-punto": "", style: stiloPunto(p) }, i)) : /* @__PURE__ */ jsx14(Icono, { nombre: "cargando" }) }),
-        /* @__PURE__ */ jsx14(chakra12.span, { css: estilos.label, "data-parte": "label", children: label })
+        /* @__PURE__ */ jsx19(chakra17.span, { css: estilos.indicador, "aria-hidden": "true", children: appearance === "brand" || appearance === "brand-navy" ? PUNTOS.map((p, i) => /* @__PURE__ */ jsx19(chakra17.span, { "data-punto": "", style: stiloPunto(p) }, i)) : /* @__PURE__ */ jsx19(Icono, { nombre: "cargando" }) }),
+        /* @__PURE__ */ jsx19(chakra17.span, { css: estilos.label, "data-parte": "label", children: label })
       ]
     }
   );
 });
 
 // web/DsStepper.jsx
-import React15, { createContext, useContext, forwardRef as forwardRef13 } from "react";
-import { chakra as chakra13, useSlotRecipe as useSlotRecipe8, VisuallyHidden as VisuallyHidden6 } from "@chakra-ui/react";
-import { jsx as jsx15, jsxs as jsxs10 } from "react/jsx-runtime";
-var StepperCtx = createContext(null);
-var DsStepper = forwardRef13(function DsStepper2(props, ref) {
+import React20, { createContext as createContext2, useContext as useContext2, forwardRef as forwardRef18 } from "react";
+import { chakra as chakra18, useSlotRecipe as useSlotRecipe13, VisuallyHidden as VisuallyHidden9 } from "@chakra-ui/react";
+import { jsx as jsx20, jsxs as jsxs15 } from "react/jsx-runtime";
+var StepperCtx = createContext2(null);
+var DsStepper = forwardRef18(function DsStepper2(props, ref) {
   const {
     size = "md",
     orientation = "horizontal",
@@ -2868,12 +5264,12 @@ var DsStepper = forwardRef13(function DsStepper2(props, ref) {
     children,
     ...resto
   } = props;
-  const pasos = React15.Children.toArray(children).filter(React15.isValidElement);
+  const pasos = React20.Children.toArray(children).filter(React20.isValidElement);
   const total = pasos.length;
-  const estilos = useSlotRecipe8({ key: "dsddStepper" })({ orientation, size, status: "pending" });
+  const estilos = useSlotRecipe13({ key: "dsddStepper" })({ orientation, size, status: "pending" });
   const ctx = { orientation, size, currentStep, stepProgress, total };
-  return /* @__PURE__ */ jsx15(StepperCtx.Provider, { value: ctx, children: /* @__PURE__ */ jsx15(
-    chakra13.ol,
+  return /* @__PURE__ */ jsx20(StepperCtx.Provider, { value: ctx, children: /* @__PURE__ */ jsx20(
+    chakra18.ol,
     {
       ref,
       css: estilos.container,
@@ -2882,12 +5278,12 @@ var DsStepper = forwardRef13(function DsStepper2(props, ref) {
       "data-dsdd-stepper": "",
       ...resto,
       children: pasos.map(
-        (child, i) => React15.cloneElement(child, { _dsdd_index: i + 1, _dsdd_total: total })
+        (child, i) => React20.cloneElement(child, { _dsdd_index: i + 1, _dsdd_total: total })
       )
     }
   ) });
 });
-var DsStepperStep = forwardRef13(function DsStepperStep2(props, ref) {
+var DsStepperStep = forwardRef18(function DsStepperStep2(props, ref) {
   const {
     label,
     icon,
@@ -2897,7 +5293,7 @@ var DsStepperStep = forwardRef13(function DsStepperStep2(props, ref) {
     "data-testid": testId,
     ...resto
   } = props;
-  const ctx = useContext(StepperCtx);
+  const ctx = useContext2(StepperCtx);
   if (!ctx) {
     return null;
   }
@@ -2907,13 +5303,13 @@ var DsStepperStep = forwardRef13(function DsStepperStep2(props, ref) {
   const ultimo = index === total;
   const status = index < currentStep ? "complete" : index === currentStep ? "current" : "pending";
   const esCurrent = status === "current";
-  const estilos = useSlotRecipe8({ key: "dsddStepper" })({ orientation, size, status });
+  const estilos = useSlotRecipe13({ key: "dsddStepper" })({ orientation, size, status });
   const textCss = ultimo && orientation === "vertical" ? { ...estilos.text, paddingBottom: 0 } : estilos.text;
   const estadoLector = status === "complete" ? "Completado" : status === "current" ? "Paso actual" : "Pendiente";
   const progresoLector = esCurrent && stepProgress != null ? ` — ${stepProgress}% completado` : "";
   const progresoConector = esCurrent && stepProgress != null ? stepProgress : 0;
-  return /* @__PURE__ */ jsxs10(
-    chakra13.li,
+  return /* @__PURE__ */ jsxs15(
+    chakra18.li,
     {
       ref,
       css: estilos.item,
@@ -2924,27 +5320,27 @@ var DsStepperStep = forwardRef13(function DsStepperStep2(props, ref) {
       "data-size": size,
       ...resto,
       children: [
-        /* @__PURE__ */ jsxs10(chakra13.div, { css: estilos.head, "aria-hidden": "true", children: [
-          /* @__PURE__ */ jsx15(chakra13.div, { css: estilos.indicator, "data-dsdd-step-indicator": "", children: status === "complete" ? /* @__PURE__ */ jsx15(Icono, { nombre: "checkmark" }) : icon ? (
+        /* @__PURE__ */ jsxs15(chakra18.div, { css: estilos.head, "aria-hidden": "true", children: [
+          /* @__PURE__ */ jsx20(chakra18.div, { css: estilos.indicator, "data-dsdd-step-indicator": "", children: status === "complete" ? /* @__PURE__ */ jsx20(Icono, { nombre: "checkmark" }) : icon ? (
             // El icono lo elige quien usa el componente y llega como elemento, como en el Button: la biblioteca entera en código es CDS-T16
             icon
-          ) : /* @__PURE__ */ jsx15(chakra13.span, { css: estilos.number, "data-dsdd-step-number": "", children: index }) }),
-          !ultimo && /* @__PURE__ */ jsx15(chakra13.div, { css: estilos.connector, "data-dsdd-step-connector": "", children: esCurrent && progresoConector > 0 && /* @__PURE__ */ jsx15(
-            chakra13.div,
+          ) : /* @__PURE__ */ jsx20(chakra18.span, { css: estilos.number, "data-dsdd-step-number": "", children: index }) }),
+          !ultimo && /* @__PURE__ */ jsx20(chakra18.div, { css: estilos.connector, "data-dsdd-step-connector": "", children: esCurrent && progresoConector > 0 && /* @__PURE__ */ jsx20(
+            chakra18.div,
             {
               css: estilos.progress,
               "data-dsdd-step-progress": "",
               style: orientation === "horizontal" ? { width: `${progresoConector}%`, height: "100%" } : { width: "100%", height: `${progresoConector}%` },
-              children: /* @__PURE__ */ jsx15(chakra13.span, { css: estilos.progressDot })
+              children: /* @__PURE__ */ jsx20(chakra18.span, { css: estilos.progressDot })
             }
           ) })
         ] }),
-        /* @__PURE__ */ jsxs10(chakra13.div, { css: textCss, children: [
-          /* @__PURE__ */ jsxs10(chakra13.span, { css: estilos.label, "data-dsdd-step-label": "", children: [
+        /* @__PURE__ */ jsxs15(chakra18.div, { css: textCss, children: [
+          /* @__PURE__ */ jsxs15(chakra18.span, { css: estilos.label, "data-dsdd-step-label": "", children: [
             label,
-            /* @__PURE__ */ jsx15(VisuallyHidden6, { children: `, ${estadoLector}${progresoLector}` })
+            /* @__PURE__ */ jsx20(VisuallyHidden9, { children: `, ${estadoLector}${progresoLector}` })
           ] }),
-          description && /* @__PURE__ */ jsx15(chakra13.span, { css: estilos.description, children: description })
+          description && /* @__PURE__ */ jsx20(chakra18.span, { css: estilos.description, children: description })
         ] })
       ]
     }
@@ -2952,11 +5348,159 @@ var DsStepperStep = forwardRef13(function DsStepperStep2(props, ref) {
 });
 DsStepper.Step = DsStepperStep;
 
+// web/DsSwitch.jsx
+import { forwardRef as forwardRef19, useId as useId8 } from "react";
+import { Switch, chakra as chakra19, VisuallyHidden as VisuallyHidden10, useSlotRecipe as useSlotRecipe14 } from "@chakra-ui/react";
+import { Fragment as Fragment6, jsx as jsx21, jsxs as jsxs16 } from "react/jsx-runtime";
+var DsSwitch = forwardRef19(function DsSwitch2({
+  label,
+  helperText,
+  checked,
+  defaultChecked,
+  onCheckedChange,
+  size = "md",
+  labelHidden = false,
+  disabled = false,
+  "aria-label": ariaLabel,
+  hint,
+  name,
+  value,
+  "data-testid": testId,
+  ...resto
+}, ref) {
+  const uid = useId8();
+  const helperId = helperText ? uid + "-helper" : null;
+  const hintId = hint ? uid + "-hint" : null;
+  const describedBy = [helperId, hintId].filter(Boolean).join(" ") || void 0;
+  const receta = useSlotRecipe14({ key: "dsddSwitch" });
+  const estilos = receta({ size, labelHidden });
+  return /* @__PURE__ */ jsxs16(
+    Switch.Root,
+    {
+      ref,
+      checked,
+      defaultChecked,
+      onCheckedChange: onCheckedChange ? (d) => onCheckedChange(d.checked) : void 0,
+      disabled,
+      name,
+      value,
+      "data-dsdd-switch": "",
+      "data-testid": testId,
+      css: estilos.root,
+      ...resto,
+      children: [
+        /* @__PURE__ */ jsx21(Switch.HiddenInput, { role: "switch", "aria-describedby": describedBy }),
+        /* @__PURE__ */ jsxs16(chakra19.div, { css: estilos.textos, children: [
+          /* @__PURE__ */ jsx21(Switch.Label, { css: estilos.label, children: ariaLabel ? /* @__PURE__ */ jsxs16(Fragment6, { children: [
+            /* @__PURE__ */ jsx21(chakra19.span, { "aria-hidden": "true", children: label }),
+            /* @__PURE__ */ jsx21(VisuallyHidden10, { children: ariaLabel })
+          ] }) : label }),
+          helperText && /* @__PURE__ */ jsx21(chakra19.span, { id: helperId, css: estilos.helper, children: helperText })
+        ] }),
+        /* @__PURE__ */ jsx21(Switch.Control, { css: estilos.carril, children: /* @__PURE__ */ jsx21(Switch.Thumb, { css: estilos.pulgar }) }),
+        hint && /* @__PURE__ */ jsx21(chakra19.span, { id: hintId, hidden: true, children: hint })
+      ]
+    }
+  );
+});
+
+// web/DsTag.jsx
+import { forwardRef as forwardRef20, useState as useState6 } from "react";
+import { Tag, chakra as chakra20, useSlotRecipe as useSlotRecipe15 } from "@chakra-ui/react";
+import { jsx as jsx22, jsxs as jsxs17 } from "react/jsx-runtime";
+var DsTag = forwardRef20(function DsTag2({
+  label,
+  icon,
+  swatch,
+  swatchImage,
+  count,
+  selected: selectedProp,
+  defaultSelected = false,
+  onSelectedChange,
+  onRemove,
+  size = "md",
+  removable = false,
+  disabled = false,
+  "aria-label": ariaLabel,
+  removeLabel = "Quitar",
+  "data-testid": testId,
+  ...resto
+}, ref) {
+  const [internalSelected, setInternalSelected] = useState6(defaultSelected);
+  const isControlled = selectedProp !== void 0;
+  const isSelected = isControlled ? selectedProp : internalSelected;
+  const dataSel = !removable && isSelected ? "" : void 0;
+  const nombre = removable ? `${removeLabel} ${label}` : ariaLabel || void 0;
+  const handleClick = () => {
+    if (disabled) return;
+    if (removable) {
+      onRemove?.();
+    } else {
+      const next = !isSelected;
+      if (!isControlled) setInternalSelected(next);
+      onSelectedChange?.(next);
+    }
+  };
+  const handleKeyDown = (e) => {
+    if (disabled) return;
+    if (removable && (e.key === "Delete" || e.key === "Backspace")) {
+      e.preventDefault();
+      onRemove?.();
+    }
+  };
+  const receta = useSlotRecipe15({ key: "dsddTag" });
+  const estilos = receta({ size });
+  const showCheckmark = isSelected && !removable;
+  const showIcon = !isSelected && !swatch && !swatchImage && icon;
+  const showSwatch = !!swatch;
+  const showSwatchImage = !swatch && !!swatchImage;
+  return /* @__PURE__ */ jsx22(
+    Tag.Root,
+    {
+      ref,
+      asChild: true,
+      "data-dsdd-tag": "",
+      "data-selected": dataSel,
+      "data-testid": testId,
+      css: estilos.root,
+      ...resto,
+      children: /* @__PURE__ */ jsxs17(
+        "button",
+        {
+          type: "button",
+          disabled,
+          "aria-pressed": removable ? void 0 : isSelected,
+          "aria-label": nombre,
+          onClick: handleClick,
+          onKeyDown: handleKeyDown,
+          children: [
+            showCheckmark && /* @__PURE__ */ jsx22(Tag.StartElement, { "data-part": "startElement", css: estilos.start, "aria-hidden": true, children: /* @__PURE__ */ jsx22(Icono, { nombre: "checkmark" }) }),
+            showIcon && /* @__PURE__ */ jsx22(Tag.StartElement, { "data-part": "startElement", css: estilos.start, "aria-hidden": true, children: icon }),
+            showSwatch && /* @__PURE__ */ jsx22(Tag.StartElement, { "data-part": "startElement", css: estilos.start, "aria-hidden": true, children: /* @__PURE__ */ jsx22(chakra20.span, { css: estilos.swatch, style: { background: swatch } }) }),
+            showSwatchImage && /* @__PURE__ */ jsx22(Tag.StartElement, { "data-part": "startElement", css: estilos.start, "aria-hidden": true, children: /* @__PURE__ */ jsx22(
+              chakra20.span,
+              {
+                css: estilos.swatch,
+                style: { backgroundImage: `url(${JSON.stringify(swatchImage)})` }
+              }
+            ) }),
+            /* @__PURE__ */ jsxs17(Tag.Label, { "data-part": "label", css: estilos.label, children: [
+              label,
+              count !== void 0 ? ` (${count})` : null
+            ] }),
+            removable && /* @__PURE__ */ jsx22(Tag.EndElement, { "data-part": "endElement", css: estilos.end, "aria-hidden": true, children: /* @__PURE__ */ jsx22(Icono, { nombre: "borrar" }) })
+          ]
+        }
+      )
+    }
+  );
+});
+
 // web/DsText.jsx
-import React16, { forwardRef as forwardRef14, useCallback } from "react";
-import { chakra as chakra14, useRecipe as useRecipe5 } from "@chakra-ui/react";
-import { jsx as jsx16 } from "react/jsx-runtime";
-var DsText = forwardRef14(function DsText2({ textStyle, color, align, maxLines, onLinkPress, children, ...resto }, ref) {
+import React21, { forwardRef as forwardRef21, useCallback } from "react";
+import { chakra as chakra21, useRecipe as useRecipe5 } from "@chakra-ui/react";
+import { jsx as jsx23 } from "react/jsx-runtime";
+var DsText = forwardRef21(function DsText2({ textStyle, color, align, maxLines, onLinkPress, children, ...resto }, ref) {
   const estilos = useRecipe5({ key: "dsddText" })({ textStyle, color, align });
   const onClick = useCallback((e) => {
     if (!onLinkPress) return;
@@ -2965,8 +5509,8 @@ var DsText = forwardRef14(function DsText2({ textStyle, color, align, maxLines, 
     e.preventDefault();
     onLinkPress(a.getAttribute("href"));
   }, [onLinkPress]);
-  return /* @__PURE__ */ jsx16(
-    chakra14.p,
+  return /* @__PURE__ */ jsx23(
+    chakra21.p,
     {
       ref,
       css: estilos,
@@ -2979,10 +5523,143 @@ var DsText = forwardRef14(function DsText2({ textStyle, color, align, maxLines, 
   );
 });
 
+// web/DsTextArea.jsx
+import React22, { forwardRef as forwardRef22, useId as useId9, useRef as useRef4, useState as useState7 } from "react";
+import { Field as Field2, Textarea, chakra as chakra22, useSlotRecipe as useSlotRecipe16 } from "@chakra-ui/react";
+import { jsx as jsx24, jsxs as jsxs18 } from "react/jsx-runtime";
+function validar(valor, { required, minLength }) {
+  if (required && valor.trim() === "") return false;
+  if (valor !== "" && minLength && valor.length < minLength) return false;
+  return true;
+}
+var DsTextArea = forwardRef22(function DsTextArea2(props, ref) {
+  const {
+    label,
+    size,
+    value,
+    defaultValue = "",
+    onValueChange,
+    onChange,
+    onBlur,
+    onFocus,
+    placeholder,
+    helperText,
+    errorText,
+    showCounter = false,
+    required = false,
+    minLength,
+    maxLength,
+    rows = 3,
+    maxRows = 6,
+    invalid,
+    readOnly = false,
+    disabled = false,
+    hint,
+    "data-testid": testId,
+    id: idDado,
+    name,
+    ...resto
+  } = props;
+  const idPropio = useId9();
+  const id = idDado || `dsdd-area-${idPropio.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const estilos = useSlotRecipe16({ key: "dsddTextArea" })({ size });
+  const entrada = useRef4(null);
+  const [propio, setPropio] = useState7(defaultValue);
+  const controlado = value !== void 0;
+  const texto = controlado ? value : propio;
+  const [tocado, setTocado] = useState7(false);
+  const valida = validar(texto, { required, minLength });
+  const conError = !disabled && !readOnly && (invalid ?? (tocado && !valida));
+  const cambiar = (nuevo) => {
+    if (disabled || readOnly) return;
+    if (!controlado) setPropio(nuevo);
+    onValueChange?.(nuevo);
+  };
+  const filas = typeof rows === "number" && rows > 0 ? rows : 3;
+  const filasMax = typeof maxRows === "number" && maxRows >= filas ? maxRows : Math.max(filas, 6);
+  const ids = { ayuda: `${id}-ayuda`, error: `${id}-error`, contador: `${id}-contador`, pista: `${id}-pista` };
+  const contador = showCounter && maxLength;
+  const describe = [
+    conError && errorText ? ids.error : helperText ? ids.ayuda : null,
+    contador ? ids.contador : null,
+    hint ? ids.pista : null
+  ].filter(Boolean).join(" ") || void 0;
+  return /* @__PURE__ */ jsxs18(
+    Field2.Root,
+    {
+      id,
+      required,
+      invalid: conError,
+      readOnly,
+      disabled,
+      css: estilos.root,
+      "data-dsdd-area": "",
+      "data-readonly": readOnly ? "" : void 0,
+      ...resto,
+      children: [
+        /* @__PURE__ */ jsxs18(Field2.Label, { css: estilos.label, children: [
+          label,
+          required ? /* @__PURE__ */ jsx24(Field2.RequiredIndicator, { css: estilos.indicador }) : null
+        ] }),
+        /* @__PURE__ */ jsx24(
+          chakra22.div,
+          {
+            css: estilos.box,
+            onMouseDown: (e) => {
+              if (e.target === e.currentTarget) {
+                e.preventDefault();
+                entrada.current?.focus();
+              }
+            },
+            style: { "--ta-rows": filas, "--ta-max-rows": filasMax },
+            children: /* @__PURE__ */ jsx24(
+              Textarea,
+              {
+                ref: (n) => {
+                  entrada.current = n;
+                  if (typeof ref === "function") ref(n);
+                  else if (ref) ref.current = n;
+                },
+                css: estilos.textarea,
+                autoresize: true,
+                rows: filas,
+                value: texto,
+                placeholder,
+                name,
+                maxLength,
+                minLength,
+                "aria-describedby": describe,
+                "data-testid": testId,
+                onChange: (e) => {
+                  onChange?.(e);
+                  cambiar(e.target.value);
+                },
+                onFocus: (e) => {
+                  onFocus?.(e);
+                },
+                onBlur: (e) => {
+                  setTocado(true);
+                  onBlur?.(e);
+                }
+              }
+            )
+          }
+        ),
+        conError && errorText ? /* @__PURE__ */ jsxs18(Field2.ErrorText, { id: ids.error, css: estilos.error, children: [
+          /* @__PURE__ */ jsx24(Icono, { nombre: "error" }),
+          errorText
+        ] }) : helperText ? /* @__PURE__ */ jsx24(Field2.HelperText, { id: ids.ayuda, css: estilos.ayuda, children: helperText }) : null,
+        contador ? /* @__PURE__ */ jsx24(chakra22.span, { id: ids.contador, css: estilos.contador, children: `${texto.length}/${maxLength}` }) : null,
+        hint ? /* @__PURE__ */ jsx24(chakra22.span, { id: ids.pista, hidden: true, children: hint }) : null
+      ]
+    }
+  );
+});
+
 // web/DsTextField.jsx
-import React17, { forwardRef as forwardRef15, useId as useId3, useRef as useRef2, useState as useState3 } from "react";
-import { Field, Input, chakra as chakra15, useSlotRecipe as useSlotRecipe9 } from "@chakra-ui/react";
-import { jsx as jsx17, jsxs as jsxs11 } from "react/jsx-runtime";
+import React23, { forwardRef as forwardRef23, useId as useId10, useRef as useRef5, useState as useState8 } from "react";
+import { Field as Field3, Input, chakra as chakra23, useSlotRecipe as useSlotRecipe17 } from "@chakra-ui/react";
+import { jsx as jsx25, jsxs as jsxs19 } from "react/jsx-runtime";
 var NATIVO = { text: "text", email: "email", tel: "tel", url: "url", password: "password", currency: "text" };
 var TECLADO = { email: "email", tel: "tel", url: "url", currency: "decimal" };
 var PESOS = new Intl.NumberFormat("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -3000,7 +5677,7 @@ function casaPatron(pattern, valor) {
     return true;
   }
 }
-var DsTextField = forwardRef15(function DsTextField2(props, ref) {
+var DsTextField = forwardRef23(function DsTextField2(props, ref) {
   const {
     label,
     type = "text",
@@ -3036,12 +5713,12 @@ var DsTextField = forwardRef15(function DsTextField2(props, ref) {
     id: idDado,
     ...resto
   } = props;
-  const idPropio = useId3(), id = idDado || `dsdd-campo-${idPropio.replace(/[^a-zA-Z0-9_-]/g, "")}`;
-  const estilos = useSlotRecipe9({ key: "dsddTextField" })({ size });
-  const entrada = useRef2(null);
-  const [propio, setPropio] = useState3(defaultValue);
+  const idPropio = useId10(), id = idDado || `dsdd-campo-${idPropio.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const estilos = useSlotRecipe17({ key: "dsddTextField" })({ size });
+  const entrada = useRef5(null);
+  const [propio, setPropio] = useState8(defaultValue);
   const controlado = value !== void 0, texto = controlado ? value : propio;
-  const [tocado, setTocado] = useState3(false), [enFoco, setEnFoco] = useState3(false), [visible, setVisible] = useState3(false);
+  const [tocado, setTocado] = useState8(false), [enFoco, setEnFoco] = useState8(false), [visible, setVisible] = useState8(false);
   const valida = comprobar(texto, { required, minLength, pattern });
   const conError = !disabled && !readOnly && (invalid ?? (tocado && !valida));
   const cambiar = (nuevo) => {
@@ -3057,8 +5734,8 @@ var DsTextField = forwardRef15(function DsTextField2(props, ref) {
   const conBorrar = clearable && texto !== "" && !disabled && !readOnly && type !== "password";
   const conOjo = type === "password" && !disabled;
   const antes = prefix ?? (moneda ? "$" : null);
-  return /* @__PURE__ */ jsxs11(
-    Field.Root,
+  return /* @__PURE__ */ jsxs19(
+    Field3.Root,
     {
       id,
       required,
@@ -3070,19 +5747,19 @@ var DsTextField = forwardRef15(function DsTextField2(props, ref) {
       "data-readonly": readOnly ? "" : void 0,
       ...resto,
       children: [
-        /* @__PURE__ */ jsxs11(Field.Label, { css: estilos.label, children: [
+        /* @__PURE__ */ jsxs19(Field3.Label, { css: estilos.label, children: [
           label,
-          required ? /* @__PURE__ */ jsx17(Field.RequiredIndicator, { css: estilos.indicador }) : null
+          required ? /* @__PURE__ */ jsx25(Field3.RequiredIndicator, { css: estilos.indicador }) : null
         ] }),
-        /* @__PURE__ */ jsxs11(chakra15.div, { css: estilos.box, onMouseDown: (e) => {
+        /* @__PURE__ */ jsxs19(chakra23.div, { css: estilos.box, onMouseDown: (e) => {
           if (e.target === e.currentTarget) {
             e.preventDefault();
             entrada.current?.focus();
           }
         }, children: [
-          leadingIcon ? /* @__PURE__ */ jsx17(chakra15.span, { css: estilos.icono, "aria-hidden": "true", children: leadingIcon }) : null,
-          antes ? /* @__PURE__ */ jsx17(chakra15.span, { css: estilos.afijo, "aria-hidden": "true", children: antes }) : null,
-          /* @__PURE__ */ jsx17(
+          leadingIcon ? /* @__PURE__ */ jsx25(chakra23.span, { css: estilos.icono, "aria-hidden": "true", children: leadingIcon }) : null,
+          antes ? /* @__PURE__ */ jsx25(chakra23.span, { css: estilos.afijo, "aria-hidden": "true", children: antes }) : null,
+          /* @__PURE__ */ jsx25(
             Input,
             {
               ref: (n) => {
@@ -3119,9 +5796,9 @@ var DsTextField = forwardRef15(function DsTextField2(props, ref) {
               }
             }
           ),
-          suffix ? /* @__PURE__ */ jsx17(chakra15.span, { css: estilos.afijo, "aria-hidden": "true", children: suffix }) : null,
-          conBorrar ? /* @__PURE__ */ jsx17(
-            chakra15.button,
+          suffix ? /* @__PURE__ */ jsx25(chakra23.span, { css: estilos.afijo, "aria-hidden": "true", children: suffix }) : null,
+          conBorrar ? /* @__PURE__ */ jsx25(
+            chakra23.button,
             {
               type: "button",
               css: estilos.accion,
@@ -3130,38 +5807,38 @@ var DsTextField = forwardRef15(function DsTextField2(props, ref) {
                 cambiar("");
                 entrada.current?.focus();
               },
-              children: /* @__PURE__ */ jsx17(Icono, { nombre: "borrar" })
+              children: /* @__PURE__ */ jsx25(Icono, { nombre: "borrar" })
             }
           ) : null,
-          conOjo ? /* @__PURE__ */ jsx17(
-            chakra15.button,
+          conOjo ? /* @__PURE__ */ jsx25(
+            chakra23.button,
             {
               type: "button",
               css: estilos.accion,
               "aria-pressed": visible,
               "aria-label": visible ? "Ocultar contraseña" : showPasswordLabel,
               onClick: () => setVisible((x) => !x),
-              children: /* @__PURE__ */ jsx17(Icono, { nombre: "contrasena" })
+              children: /* @__PURE__ */ jsx25(Icono, { nombre: "contrasena" })
             }
           ) : null,
-          trailingIcon ? /* @__PURE__ */ jsx17(chakra15.span, { css: estilos.icono, "aria-hidden": "true", children: trailingIcon }) : null
+          trailingIcon ? /* @__PURE__ */ jsx25(chakra23.span, { css: estilos.icono, "aria-hidden": "true", children: trailingIcon }) : null
         ] }),
-        conError && errorText ? /* @__PURE__ */ jsxs11(Field.ErrorText, { id: ids.error, css: estilos.error, children: [
-          /* @__PURE__ */ jsx17(Icono, { nombre: "error" }),
+        conError && errorText ? /* @__PURE__ */ jsxs19(Field3.ErrorText, { id: ids.error, css: estilos.error, children: [
+          /* @__PURE__ */ jsx25(Icono, { nombre: "error" }),
           errorText
-        ] }) : helperText ? /* @__PURE__ */ jsx17(Field.HelperText, { id: ids.ayuda, css: estilos.ayuda, children: helperText }) : null,
-        contador ? /* @__PURE__ */ jsx17(chakra15.span, { id: ids.contador, css: estilos.contador, children: `${texto.length}/${maxLength}` }) : null,
-        hint ? /* @__PURE__ */ jsx17(chakra15.span, { id: ids.pista, hidden: true, children: hint }) : null
+        ] }) : helperText ? /* @__PURE__ */ jsx25(Field3.HelperText, { id: ids.ayuda, css: estilos.ayuda, children: helperText }) : null,
+        contador ? /* @__PURE__ */ jsx25(chakra23.span, { id: ids.contador, css: estilos.contador, children: `${texto.length}/${maxLength}` }) : null,
+        hint ? /* @__PURE__ */ jsx25(chakra23.span, { id: ids.pista, hidden: true, children: hint }) : null
       ]
     }
   );
 });
 
 // web/sistema.jsx
-import React18 from "react";
+import React24 from "react";
 import { ChakraProvider, createSystem, defaultBaseConfig, defineConfig } from "@chakra-ui/react";
 import { dsddConfig } from "@coppel/dsdd/tokens/chakra";
-import { jsx as jsx18 } from "react/jsx-runtime";
+import { jsx as jsx26 } from "react/jsx-runtime";
 var registro = (tipo) => Object.fromEntries(Object.entries(TEMA[tipo]).map(([clave, id]) => [clave, recetas[id]]));
 var dsddSystem = createSystem(defaultBaseConfig, dsddConfig, defineConfig({
   preflight: false,
@@ -3195,24 +5872,32 @@ var dsddSystem = createSystem(defaultBaseConfig, dsddConfig, defineConfig({
   }
 }));
 function DsProvider({ children }) {
-  return /* @__PURE__ */ jsx18(ChakraProvider, { value: dsddSystem, children });
+  return /* @__PURE__ */ jsx26(ChakraProvider, { value: dsddSystem, children });
 }
 export {
   DsAvatar,
   DsBadge,
   DsButton,
+  DsCheckbox,
+  DsCheckboxGroup,
   DsCountdown,
   DsCounterBadge,
   DsDisplay,
   DsHeading,
   DsIconButton,
+  DsNumberField,
   DsPrice,
   DsProgressBar,
   DsProvider,
+  DsRadioGroup,
+  DsSearchField,
   DsSkeleton,
   DsSpinner,
   DsStepper,
+  DsSwitch,
+  DsTag,
   DsText,
+  DsTextArea,
   DsTextField,
   dsddSystem
 };
