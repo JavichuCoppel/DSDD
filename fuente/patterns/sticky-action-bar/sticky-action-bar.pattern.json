@@ -4,7 +4,7 @@
   "kind": "composition",
   "id": "sticky-action-bar",
   "name": "StickyActionBar",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "status": "beta",
   "description": "La acción principal de una pantalla larga de la app, fija abajo y a todo el ancho para que siga a mano mientras se lee: un botón y, si hace falta, la casilla con la que la persona confirma algo antes de pulsarlo.",
   "owner": "Equipo DSDD",
@@ -64,6 +64,7 @@
     "never": [
       "Dos acciones, ni una secundaria como «Cancelar»: volver es la flecha del TopBar.",
       "Junto al BottomNav: en un flujo que pide la pantalla entera, el BottomNav se oculta.",
+      "Junto a un FloatingActionButton: los dos son la acción principal fija de la pantalla.",
       "El botón deshabilitado hasta que se marca la casilla: no dice qué falta.",
       "La casilla marcada de antemano, ni el texto legal entero en su etiqueta: el texto completo va en la pantalla, encima de la barra.",
       "Un panel que se pliega o se arrastra: la barra no tiene más estados que los de sus piezas."

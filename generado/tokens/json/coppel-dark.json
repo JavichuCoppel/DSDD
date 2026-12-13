@@ -12477,6 +12477,370 @@
     "alias": "color.grey.400",
     "descripcion": "Texto de ayuda."
   },
+  "floating-action-button.bg.active": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.7922,
+        0.8235,
+        0.9529
+      ],
+      "hex": "#CAD2F3",
+      "alpha": 1
+    },
+    "alias": "color.blue.100",
+    "descripcion": ""
+  },
+  "floating-action-button.bg.default": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.4588,
+        0.5451,
+        0.9255
+      ],
+      "hex": "#758BEC",
+      "alpha": 1
+    },
+    "alias": "color.blue.300",
+    "descripcion": ""
+  },
+  "floating-action-button.bg.hover": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.6314,
+        0.6863,
+        0.9373
+      ],
+      "hex": "#A1AFEF",
+      "alpha": 1
+    },
+    "alias": "color.blue.200",
+    "descripcion": ""
+  },
+  "floating-action-button.border.active": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0,
+        0,
+        0
+      ],
+      "alpha": 0,
+      "hex": "#000000"
+    },
+    "alias": "color.base.transparent",
+    "descripcion": ""
+  },
+  "floating-action-button.border.default": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0,
+        0,
+        0
+      ],
+      "alpha": 0,
+      "hex": "#000000"
+    },
+    "alias": "color.base.transparent",
+    "descripcion": ""
+  },
+  "floating-action-button.border.hover": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0,
+        0,
+        0
+      ],
+      "alpha": 0,
+      "hex": "#000000"
+    },
+    "alias": "color.base.transparent",
+    "descripcion": ""
+  },
+  "floating-action-button.edge-offset": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 16,
+      "unit": "px"
+    },
+    "alias": "space.16",
+    "descripcion": "Separación entre el botón y el borde de la pantalla o la barra que tenga debajo (el BottomNav), la misma que el Toast."
+  },
+  "floating-action-button.focus-ring": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.4588,
+        0.5451,
+        0.9255
+      ],
+      "hex": "#758BEC",
+      "alpha": 1
+    },
+    "alias": "color.blue.300",
+    "descripcion": "Anillo de foco de teclado, por fuera del botón."
+  },
+  "floating-action-button.focus-ring-offset": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 2,
+      "unit": "px"
+    },
+    "alias": "space.2",
+    "descripcion": "Separación entre el botón y su anillo de foco."
+  },
+  "floating-action-button.focus-ring-width": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 2,
+      "unit": "px"
+    },
+    "alias": "stroke.2",
+    "descripcion": "Grosor del anillo de foco."
+  },
+  "floating-action-button.font-family": {
+    "tipo": "fontFamily",
+    "valor": [
+      "Sharp Sans Disp No2",
+      "Poppins",
+      "Arial",
+      "sans-serif"
+    ],
+    "alias": "font.family.sans",
+    "descripcion": "Familia de la etiqueta del extendido."
+  },
+  "floating-action-button.font-size": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 14,
+      "unit": "px"
+    },
+    "alias": "font.size.14",
+    "descripcion": "Tamaño de la etiqueta del extendido: el del Button lg."
+  },
+  "floating-action-button.font-weight": {
+    "tipo": "fontWeight",
+    "valor": 600,
+    "alias": "font.weight.semibold",
+    "descripcion": "Peso de la etiqueta del extendido: el de las etiquetas de los botones."
+  },
+  "floating-action-button.gap": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 12,
+      "unit": "px"
+    },
+    "alias": "space.12",
+    "descripcion": "Del icono a la etiqueta del extendido."
+  },
+  "floating-action-button.height": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 56,
+      "unit": "px"
+    },
+    "alias": "space.56",
+    "descripcion": "Alto del botón, y lado del botón de solo icono."
+  },
+  "floating-action-button.icon-size": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 24,
+      "unit": "px"
+    },
+    "alias": "space.24",
+    "descripcion": "Tamaño del icono."
+  },
+  "floating-action-button.icon.active": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0314,
+        0.0902,
+        0.3294
+      ],
+      "hex": "#081754",
+      "alpha": 1
+    },
+    "alias": "color.navy.600",
+    "descripcion": ""
+  },
+  "floating-action-button.icon.default": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0314,
+        0.0902,
+        0.3294
+      ],
+      "hex": "#081754",
+      "alpha": 1
+    },
+    "alias": "color.navy.600",
+    "descripcion": ""
+  },
+  "floating-action-button.icon.hover": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0314,
+        0.0902,
+        0.3294
+      ],
+      "hex": "#081754",
+      "alpha": 1
+    },
+    "alias": "color.navy.600",
+    "descripcion": ""
+  },
+  "floating-action-button.line-height": {
+    "tipo": "number",
+    "valor": 1.3,
+    "alias": "font.line-height.130",
+    "descripcion": "Interlineado de la etiqueta."
+  },
+  "floating-action-button.padding-end": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 20,
+      "unit": "px"
+    },
+    "alias": "space.20",
+    "descripcion": "De la etiqueta del extendido al borde final."
+  },
+  "floating-action-button.padding-start": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 16,
+      "unit": "px"
+    },
+    "alias": "space.16",
+    "descripcion": "Del borde de inicio del extendido al icono."
+  },
+  "floating-action-button.radius": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 16,
+      "unit": "px"
+    },
+    "alias": "radius.16",
+    "descripcion": "Radio de las esquinas: un cuadrado redondeado, como el FAB de Material 3. El extendido, con el mismo radio."
+  },
+  "floating-action-button.shadow": {
+    "tipo": "shadow",
+    "valor": [
+      {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.3,
+          "hex": "#000000"
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 8,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 16,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        },
+        "inset": false
+      }
+    ],
+    "alias": "shadow.lg",
+    "descripcion": "Sombra de un elemento que flota sobre el contenido (Fundamentos › Elevación), la misma que el Toast."
+  },
+  "floating-action-button.text.active": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0314,
+        0.0902,
+        0.3294
+      ],
+      "hex": "#081754",
+      "alpha": 1
+    },
+    "alias": "color.navy.600",
+    "descripcion": ""
+  },
+  "floating-action-button.text.default": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0314,
+        0.0902,
+        0.3294
+      ],
+      "hex": "#081754",
+      "alpha": 1
+    },
+    "alias": "color.navy.600",
+    "descripcion": ""
+  },
+  "floating-action-button.text.hover": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0314,
+        0.0902,
+        0.3294
+      ],
+      "hex": "#081754",
+      "alpha": 1
+    },
+    "alias": "color.navy.600",
+    "descripcion": ""
+  },
+  "floating-action-button.transition-duration": {
+    "tipo": "duration",
+    "valor": {
+      "value": 200,
+      "unit": "ms"
+    },
+    "alias": "duration.200",
+    "descripcion": "Lo que tardan el cambio de color al pulsar y el pliegue del extendido."
+  },
+  "floating-action-button.transition-easing": {
+    "tipo": "cubicBezier",
+    "valor": [
+      0.25,
+      0.1,
+      0.25,
+      1
+    ],
+    "alias": "easing.ease",
+    "descripcion": "Curva de esos cambios."
+  },
   "focus.color.danger": {
     "tipo": "color",
     "valor": {

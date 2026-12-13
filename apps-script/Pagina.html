@@ -679,6 +679,13 @@ section[data-plataforma^="ios/"] .vp-topbar-titulo { text-align:center }
 .vp-cintillo > .vp-marca { top:50%; left:-30px; transform:translateY(-50%) }
 .vp-cintillo [data-parte="message"] > .vp-marca, .vp-cintillo [data-parte="link"] > .vp-marca { top:-30px; left:50%; transform:translateX(-50%) }
 .vp-cintillo [data-parte="trailing-icon"] > .vp-marca { top:auto; bottom:-30px; left:50%; transform:translateX(-50%) }
+/* FloatingActionButton (12/12/2026, CDS-T97): en la vista previa va en el centro; en la app flota abajo a la derecha, sobre el contenido */
+.vp-fab { position:relative; display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; border-style:solid; cursor:pointer; flex:none; margin:8px }
+.vp-fab .vp-fab-icono { display:inline-flex !important; align-items:center; justify-content:center; flex:none }
+.vp-fab .vp-fab-et { display:block !important; white-space:nowrap }
+.vp-fab > .vp-marca { top:-30px; left:0; transform:none }
+.vp-fab [data-parte="icon"] > .vp-marca { top:auto; bottom:-38px; left:50%; transform:translateX(-50%) }
+.vp-fab [data-parte="label"] > .vp-marca { top:-38px; left:50%; transform:translateX(-50%) }
 /* Stories (08/12/2026): la bandeja se desplaza en horizontal sin barra; el visor va debajo para verlos juntos (en la app cubre la pantalla) */
 .vp-historias { position:relative; display:flex; flex-direction:column; width:100%; max-width:390px; text-align:left }
 .vp-historias[data-vista="desktop"] { max-width:none }

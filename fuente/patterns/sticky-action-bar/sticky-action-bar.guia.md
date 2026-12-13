@@ -21,8 +21,9 @@ se pinta con los suyos. Solo en Android e iOS. Borrador en `beta` hasta revisarl
   (`fuente/patterns/form/form.guia.md:33`). Ver Decisiones.
 - En una pantalla que cabe entera: el botón va al final del contenido, como en el pattern Form.
 - Para dos acciones o más: la barra lleva una. La salida es la flecha de volver del TopBar; las demás acciones van en el contenido.
-- Para la acción principal de toda una sección de la app, que se queda en todas sus pantallas: eso sería un botón flotante (FAB), que
-  no está en el DSDD (CDS-T97).
+- Para una acción que no confirma lo que se ve y que se quiere en cualquier punto de la lista, como abrir el chat o agregar una
+  dirección: eso es un FloatingActionButton, solo en Android (`fuente/componentes/floating-action-button/floating-action-button.guia.md`).
+  Nunca los dos en la misma pantalla.
 - Para un formulario corto o unas opciones que se abren sobre la pantalla: eso es un BottomSheet, con sus acciones dentro.
 - Para enseñar un total o un resumen de lo que se paga: va en la pantalla, con el PaymentSummary, encima de la barra.
 
@@ -103,3 +104,6 @@ composición, con la configuración de cada pieza, sale del JSON.
   lo que la persona está haciendo: escribir en un campo y leer con el texto ampliado. En las dos, la barra cede el sitio.
 - 07/12/2026 · **El texto de ejemplo es inventado.** Producción usa «Los datos son correctos, acepto recibir préstamos» y «Recibir
   préstamo». El texto legal de la casilla depende de cada producto financiero y lo decide Coppel: el ejemplo solo enseña la forma.
+- 12/12/2026 · **El botón flotante ya está en el DSDD** (StickyActionBar 0.1.1, CDS-T97): es el FloatingActionButton, solo en Android, para
+  abrir la ayuda o el chat y para crear algo nuevo. «Cuándo no usarlo» lo nombra en lugar de decir que no existe, y los dos no van en la
+  misma pantalla: los dos son la acción principal fija.

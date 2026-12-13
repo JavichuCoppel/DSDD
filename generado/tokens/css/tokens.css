@@ -1757,6 +1757,57 @@
   --field-text-default: var(--text-body-default);
   --field-text-disabled: var(--color-grey-500);
   --field-text-placeholder: var(--text-placeholder);
+  /* Borde pulsado. */
+  --floating-action-button-bg-active: var(--action-secondary-border-active);
+  /* Borde en reposo. */
+  --floating-action-button-bg-default: var(--action-secondary-border-default);
+  /* Borde con el cursor encima. */
+  --floating-action-button-bg-hover: var(--action-secondary-border-hover);
+  /* Borde pulsado. Transparente: esta variante no lo pinta. */
+  --floating-action-button-border-active: var(--action-tertiary-border-active);
+  /* Borde en reposo. Transparente: esta variante no lo pinta. */
+  --floating-action-button-border-default: var(--action-tertiary-border-default);
+  /* Borde con el cursor encima. Transparente: esta variante no lo pinta. */
+  --floating-action-button-border-hover: var(--action-tertiary-border-hover);
+  /* Separación entre el botón y el borde de la pantalla o la barra que tenga debajo (el BottomNav), la misma que el Toast. */
+  --floating-action-button-edge-offset: var(--spacing-16);
+  --floating-action-button-focus-ring: var(--focus-color-default);
+  /* Separación entre el botón y su anillo de foco. */
+  --floating-action-button-focus-ring-offset: 2px;
+  /* Grosor del anillo de foco. */
+  --floating-action-button-focus-ring-width: var(--focus-width);
+  /* Familia de la etiqueta del extendido. */
+  --floating-action-button-font-family: var(--typeface-label);
+  /* Tamaño de la etiqueta del extendido: el del Button lg. */
+  --floating-action-button-font-size: var(--font-size-label-lg);
+  /* Peso de la etiqueta del extendido: el de las etiquetas de los botones. */
+  --floating-action-button-font-weight: var(--font-weight-label);
+  /* Del icono a la etiqueta del extendido. */
+  --floating-action-button-gap: var(--spacing-12);
+  /* Alto del botón, y lado del botón de solo icono. */
+  --floating-action-button-height: var(--spacing-56);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
+  --floating-action-button-icon-active: var(--icon-inverse);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
+  --floating-action-button-icon-default: var(--icon-inverse);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
+  --floating-action-button-icon-hover: var(--icon-inverse);
+  /* Tamaño del icono. */
+  --floating-action-button-icon-size: var(--size-icon-lg);
+  /* Interlineado de la etiqueta. */
+  --floating-action-button-line-height: var(--line-height-label);
+  /* De la etiqueta del extendido al borde final. */
+  --floating-action-button-padding-end: var(--spacing-20);
+  /* Del borde de inicio del extendido al icono. */
+  --floating-action-button-padding-start: var(--spacing-16);
+  /* Radio de las esquinas: un cuadrado redondeado, como el FAB de Material 3. El extendido, con el mismo radio. */
+  --floating-action-button-radius: var(--rounded-lg);
+  --floating-action-button-shadow: var(--elevation-high);
+  --floating-action-button-text-active: var(--text-body-inverse);
+  --floating-action-button-text-default: var(--text-body-inverse);
+  --floating-action-button-text-hover: var(--text-body-inverse);
+  --floating-action-button-transition-duration: var(--motion-duration-base);
+  --floating-action-button-transition-easing: var(--motion-easing-default);
   --focus-color-danger: var(--color-red-700);
   --focus-color-default: var(--color-blue-500);
   --focus-color-neutral: var(--color-grey-600);
@@ -6190,6 +6241,57 @@
   --field-text-default: var(--text-body-default);
   --field-text-disabled: var(--color-grey-600);
   --field-text-placeholder: var(--text-placeholder);
+  /* Borde pulsado. */
+  --floating-action-button-bg-active: var(--action-secondary-border-active);
+  /* Borde en reposo. */
+  --floating-action-button-bg-default: var(--action-secondary-border-default);
+  /* Borde con el cursor encima. */
+  --floating-action-button-bg-hover: var(--action-secondary-border-hover);
+  /* Borde pulsado. Transparente: esta variante no lo pinta. */
+  --floating-action-button-border-active: var(--action-tertiary-border-active);
+  /* Borde en reposo. Transparente: esta variante no lo pinta. */
+  --floating-action-button-border-default: var(--action-tertiary-border-default);
+  /* Borde con el cursor encima. Transparente: esta variante no lo pinta. */
+  --floating-action-button-border-hover: var(--action-tertiary-border-hover);
+  /* Separación entre el botón y el borde de la pantalla o la barra que tenga debajo (el BottomNav), la misma que el Toast. */
+  --floating-action-button-edge-offset: var(--spacing-16);
+  --floating-action-button-focus-ring: var(--focus-color-default);
+  /* Separación entre el botón y su anillo de foco. */
+  --floating-action-button-focus-ring-offset: 2px;
+  /* Grosor del anillo de foco. */
+  --floating-action-button-focus-ring-width: var(--focus-width);
+  /* Familia de la etiqueta del extendido. */
+  --floating-action-button-font-family: var(--typeface-label);
+  /* Tamaño de la etiqueta del extendido: el del Button lg. */
+  --floating-action-button-font-size: var(--font-size-label-lg);
+  /* Peso de la etiqueta del extendido: el de las etiquetas de los botones. */
+  --floating-action-button-font-weight: var(--font-weight-label);
+  /* Del icono a la etiqueta del extendido. */
+  --floating-action-button-gap: var(--spacing-12);
+  /* Alto del botón, y lado del botón de solo icono. */
+  --floating-action-button-height: var(--spacing-56);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
+  --floating-action-button-icon-active: var(--icon-inverse);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
+  --floating-action-button-icon-default: var(--icon-inverse);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
+  --floating-action-button-icon-hover: var(--icon-inverse);
+  /* Tamaño del icono. */
+  --floating-action-button-icon-size: var(--size-icon-lg);
+  /* Interlineado de la etiqueta. */
+  --floating-action-button-line-height: var(--line-height-label);
+  /* De la etiqueta del extendido al borde final. */
+  --floating-action-button-padding-end: var(--spacing-20);
+  /* Del borde de inicio del extendido al icono. */
+  --floating-action-button-padding-start: var(--spacing-16);
+  /* Radio de las esquinas: un cuadrado redondeado, como el FAB de Material 3. El extendido, con el mismo radio. */
+  --floating-action-button-radius: var(--rounded-lg);
+  --floating-action-button-shadow: var(--elevation-high);
+  --floating-action-button-text-active: var(--text-body-inverse);
+  --floating-action-button-text-default: var(--text-body-inverse);
+  --floating-action-button-text-hover: var(--text-body-inverse);
+  --floating-action-button-transition-duration: var(--motion-duration-base);
+  --floating-action-button-transition-easing: var(--motion-easing-default);
   --focus-color-danger: var(--color-red-400);
   --focus-color-default: var(--color-blue-300);
   --focus-color-neutral: var(--color-grey-300);

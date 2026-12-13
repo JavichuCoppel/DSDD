@@ -1016,6 +1016,7 @@ Cada componente hereda su aspecto de estos tokens. Las variantes de estado se ll
 - **Divider strong:** solo una línea, #8C8C8C.
 - **Drawer:** Muestra los filtros de un listado, lo que se acaba de agregar al carrito o un formulario corto sin salir de la página, en un panel que entra desde el borde derecho, o desde abajo en una pantalla estrecha, y bloquea lo de detrás hasta que se cierra. Su contrato está en `componentes/drawer/drawer.contrato.json` y su guía, en `componentes/drawer/drawer.guia.md`.
 - **EmptyState:** Explica por qué no hay nada que enseñar en una pantalla, una sección o una tarjeta, y ofrece la salida: el carrito vacío, una búsqueda sin resultados, la primera vez sin pedidos o lo que no se pudo cargar. Su contrato está en `componentes/empty-state/empty-state.contrato.json` y su guía, en `componentes/empty-state/empty-state.guia.md`.
+- **FloatingActionButton:** Lleva la acción principal de una pantalla de la app en un botón que flota abajo, por encima del contenido que se desplaza, para que siga a mano en cualquier punto de la lista: abrir la ayuda o el chat, o crear algo nuevo. Su contrato está en `componentes/floating-action-button/floating-action-button.contrato.json` y su guía, en `componentes/floating-action-button/floating-action-button.guia.md`.
 - **Heading:** Pone el titular de una pantalla o de una sección con uno de los cinco estilos de titular. Su contrato está en `componentes/heading/heading.contrato.json` y su guía, en `componentes/heading/heading.guia.md`.
 - **IconButton:** Ejecuta una acción con un solo icono, sin texto visible, cuando el icono basta para entenderla: cerrar, compartir, marcar como favorito o pasar de imagen. Su contrato está en `componentes/icon-button/icon-button.contrato.json` y su guía, en `componentes/icon-button/icon-button.guia.md`.
 - **IconButton secondary:** sin relleno; borde #1C42E8.
@@ -1318,6 +1319,21 @@ Cada componente hereda su aspecto de estos tokens. Las variantes de estado se ll
 - Don't (EmptyState): Dos EmptyState en la misma pantalla para el mismo vacío.
 - Don't (EmptyState): Un título que no dice qué pasó, como «Ocurrió un error»: el texto de la Guía de escritura dice qué falta y qué hacer.
 - Don't (EmptyState): Un spot que no sea de la biblioteca del DSDD, o uno de otra marca: los de BanCoppel y Coppel Max se reservan a sus productos.
+- Do (FloatingActionButton): Para la acción principal de una pantalla de la app que la persona puede querer desde cualquier punto de la lista: abrir la ayuda o el chat con un asesor, o crear algo nuevo (una dirección, una tarjeta, una lista).
+- Do (FloatingActionButton): data.label con lo que hace el botón, aunque no se vea: es su nombre accesible y, en el extendido, su etiqueta.
+- Do (FloatingActionButton): Un icono de la librería del DSDD que diga la acción: add para crear, chat para el chat con un asesor y help para el centro de ayuda.
+- Do (FloatingActionButton): Uno por pantalla, abajo a la derecha, a floating-action-button.edge-offset del borde de la pantalla y, si la pantalla tiene BottomNav, encima de él.
+- Do (FloatingActionButton): config.extended cuando el icono solo no basta para entender la acción, como «Agregar dirección».
+- Do (FloatingActionButton): state.collapsed para plegar el extendido a su icono mientras la persona baja por la lista, y desplegarlo al subir; el nombre no cambia.
+- Do (FloatingActionButton): El contenido que se desplaza deja abajo un margen del alto del botón más dos veces floating-action-button.edge-offset, para que el botón no tape el último elemento ni lo que tiene el foco.
+- Don't (FloatingActionButton): En web ni en iOS: en web la acción principal va en el contenido y en iOS, en la barra superior o en la barra de herramientas.
+- Don't (FloatingActionButton): Dos en la misma pantalla, ni junto a una StickyActionBar: los dos son la acción principal fija de la pantalla.
+- Don't (FloatingActionButton): Para confirmar un formulario o un paso (pagar, solicitar un préstamo, guardar): eso es un Button primary al final del contenido o una StickyActionBar.
+- Don't (FloatingActionButton): Para una acción sobre una imagen o dentro de una tarjeta: eso es un IconButton elevated, dentro de su contenido.
+- Don't (FloatingActionButton): Para una acción de menos peso que la principal de la pantalla, ni para borrar o cerrar: esas van en el contenido o en el TopBar.
+- Don't (FloatingActionButton): El botón de ayuda en una pantalla con HelpCard: la ayuda ya se ve sin pedirla. Y el botón de ayuda no abre una hoja con la HelpCard: abre el chat o el centro de ayuda.
+- Don't (FloatingActionButton): Deshabilitado: si la acción no está disponible en esa pantalla, el botón no se pinta.
+- Don't (FloatingActionButton): Encima de un Toast: el Toast sale por encima del botón.
 - Do (Heading): Para el titular de una pantalla o de una sección.
 - Do (Heading): inverse solo sobre un fondo oscuro.
 - Don't (Heading): Para el titular de una portada o de una campaña: eso es Display.

@@ -144,6 +144,12 @@ export const dsddConfig = {
             "description": "Grosor del borde del panel."
           }
         },
+        "floating-action-button": {
+          "focus-ring-width": {
+            "value": "2px",
+            "description": "Grosor del anillo de foco."
+          }
+        },
         "focus": {
           "width": {
             "value": "2px",
@@ -470,6 +476,12 @@ export const dsddConfig = {
         "description-list": {
           "font-family": {
             "value": "\"Sharp Sans Disp No2\", Poppins, Arial, sans-serif"
+          }
+        },
+        "floating-action-button": {
+          "font-family": {
+            "value": "\"Sharp Sans Disp No2\", Poppins, Arial, sans-serif",
+            "description": "Familia de la etiqueta del extendido."
           }
         },
         "font": {
@@ -800,6 +812,12 @@ export const dsddConfig = {
             "font-weight": {
               "value": 600
             }
+          }
+        },
+        "floating-action-button": {
+          "font-weight": {
+            "value": 600,
+            "description": "Peso de la etiqueta del extendido: el de las etiquetas de los botones."
           }
         },
         "font-weight": {
@@ -2033,6 +2051,36 @@ export const dsddConfig = {
                 "description": "Del título al texto."
               }
             }
+          }
+        },
+        "floating-action-button": {
+          "edge-offset": {
+            "value": "1rem",
+            "description": "Separación entre el botón y el borde de la pantalla o la barra que tenga debajo (el BottomNav), la misma que el Toast."
+          },
+          "focus-ring-offset": {
+            "value": "2px",
+            "description": "Separación entre el botón y su anillo de foco."
+          },
+          "gap": {
+            "value": "0.75rem",
+            "description": "Del icono a la etiqueta del extendido."
+          },
+          "height": {
+            "value": "3.5rem",
+            "description": "Alto del botón, y lado del botón de solo icono."
+          },
+          "icon-size": {
+            "value": "1.5rem",
+            "description": "Tamaño del icono."
+          },
+          "padding-end": {
+            "value": "1.25rem",
+            "description": "De la etiqueta del extendido al borde final."
+          },
+          "padding-start": {
+            "value": "1rem",
+            "description": "Del borde de inicio del extendido al icono."
           }
         },
         "focus": {
@@ -4858,6 +4906,19 @@ export const dsddConfig = {
             }
           }
         },
+        "floating-action-button": {
+          "border": {
+            "active": {
+              "value": "rgba(0, 0, 0, 0)"
+            },
+            "default": {
+              "value": "rgba(0, 0, 0, 0)"
+            },
+            "hover": {
+              "value": "rgba(0, 0, 0, 0)"
+            }
+          }
+        },
         "icon-button": {
           "danger": {
             "bg": {
@@ -5419,6 +5480,12 @@ export const dsddConfig = {
             "description": "Interlineado del título, que suele ir en una línea."
           }
         },
+        "floating-action-button": {
+          "line-height": {
+            "value": 1.3,
+            "description": "Interlineado de la etiqueta."
+          }
+        },
         "font": {
           "line-height": {
             "130": {
@@ -5715,6 +5782,12 @@ export const dsddConfig = {
           "radius": {
             "value": "1rem",
             "description": "Radio de las dos esquinas que no tocan el borde de la pantalla: las de la izquierda en el panel lateral y las de arriba en la hoja inferior. Las otras dos van a escuadra."
+          }
+        },
+        "floating-action-button": {
+          "radius": {
+            "value": "1rem",
+            "description": "Radio de las esquinas: un cuadrado redondeado, como el FAB de Material 3. El extendido, con el mismo radio."
           }
         },
         "icon-button": {
@@ -6130,6 +6203,12 @@ export const dsddConfig = {
             "font-size": {
               "value": "1rem"
             }
+          }
+        },
+        "floating-action-button": {
+          "font-size": {
+            "value": "0.875rem",
+            "description": "Tamaño de la etiqueta del extendido: el del Button lg."
           }
         },
         "font-size": {
@@ -6841,6 +6920,12 @@ export const dsddConfig = {
             "value": "1000ms"
           }
         },
+        "floating-action-button": {
+          "transition-duration": {
+            "value": "200ms",
+            "description": "Lo que tardan el cambio de color al pulsar y el pliegue del extendido."
+          }
+        },
         "icon-button": {
           "transition-duration": {
             "value": "200ms",
@@ -7103,6 +7188,12 @@ export const dsddConfig = {
           },
           "linear": {
             "value": "cubic-bezier(0, 0, 1, 1)"
+          }
+        },
+        "floating-action-button": {
+          "transition-easing": {
+            "value": "cubic-bezier(0.25, 0.1, 0.25, 1)",
+            "description": "Curva de esos cambios."
           }
         },
         "icon-button": {
@@ -7517,6 +7608,12 @@ export const dsddConfig = {
           },
           "overlay": {
             "value": "0px 16px 32px 0px rgba(0, 0, 0, 0.3)"
+          }
+        },
+        "floating-action-button": {
+          "shadow": {
+            "value": "0px 8px 16px 0px rgba(0, 0, 0, 0.3)",
+            "description": "Sombra de un elemento que flota sobre el contenido (Fundamentos › Elevación), la misma que el Toast."
           }
         },
         "icon-button": {
@@ -10304,6 +10401,75 @@ export const dsddConfig = {
                 "_dark": "#A0A0A0"
               },
               "description": "Texto de ayuda."
+            }
+          }
+        },
+        "floating-action-button": {
+          "bg": {
+            "active": {
+              "value": {
+                "base": "#102375",
+                "_dark": "#CAD2F3"
+              }
+            },
+            "default": {
+              "value": {
+                "base": "#1C42E8",
+                "_dark": "#758BEC"
+              }
+            },
+            "hover": {
+              "value": {
+                "base": "#1430A9",
+                "_dark": "#A1AFEF"
+              }
+            }
+          },
+          "focus-ring": {
+            "value": {
+              "base": "#1C42E8",
+              "_dark": "#758BEC"
+            },
+            "description": "Anillo de foco de teclado, por fuera del botón."
+          },
+          "icon": {
+            "active": {
+              "value": {
+                "base": "#FFFFFF",
+                "_dark": "#081754"
+              }
+            },
+            "default": {
+              "value": {
+                "base": "#FFFFFF",
+                "_dark": "#081754"
+              }
+            },
+            "hover": {
+              "value": {
+                "base": "#FFFFFF",
+                "_dark": "#081754"
+              }
+            }
+          },
+          "text": {
+            "active": {
+              "value": {
+                "base": "#E3E3E3",
+                "_dark": "#081754"
+              }
+            },
+            "default": {
+              "value": {
+                "base": "#E3E3E3",
+                "_dark": "#081754"
+              }
+            },
+            "hover": {
+              "value": {
+                "base": "#E3E3E3",
+                "_dark": "#081754"
+              }
             }
           }
         },

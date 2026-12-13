@@ -11,6 +11,7 @@ Lo anterior al 03/11/2026, en el [historial del site anterior](#/empezar/histori
 
 ## 12 de diciembre de 2026
 
+- **v10.8.0** · FloatingActionButton, solo Android (CDS-T97).
 - **v10.7.0** · Los 8 componentes React de la tanda T2 (CDS-T116 F5).
 - **v10.6.0** · Los 12 componentes React de la tanda T1 (CDS-T116 F5).
 

@@ -2908,3 +2908,49 @@ PINTORES['story-item'] = { pintar: pintarGrupoHistoria, leer: function(form) { r
 PINTORES['stories'] = { pintar: pintarHistorias, leer: function(form) { return { variant: form.variant.value, vistos: form.vistos.value, pin: form.pin.checked, countdown: form.countdown.checked, title: form.title.checked, texto: '' }; } };
 // @pintor:stories:fin
 
+// @pintor:floating-action-button
+  // Los iconos chat (5548:378) y help (4851:64) de [DSDD] Icons, Spots & Assets, exportados en SVG el 12/12/2026 (solo lectura).
+  // Viajan con la ficha, no en la carcasa (CDS-T73); add es icono('mas'), que ya tiene el site con el mismo trazado (6470:89)
+  if (typeof ICONOS_ALERT !== 'undefined') {
+    if (!ICONOS_ALERT.chat) ICONOS_ALERT.chat = [0, 0, 'M7.82 21.08C9.09 21.67 10.51 21.99 12 21.99C17.52 21.99 21.99 17.52 21.99 12C21.99 6.48 17.51 2 11.99 2C6.47 2 2 6.47 2 11.99C2 13.91 2.54 15.7 3.47 17.22L2.05 21.02C1.96 21.26 2.01 21.53 2.17 21.73C2.33 21.93 2.59 22.02 2.85 21.98L7.83 21.08H7.82ZM8.99 11.99C8.99 12.82 8.32 13.49 7.49 13.49C6.66 13.49 5.99 12.82 5.99 11.99C5.99 11.16 6.66 10.49 7.49 10.49C8.32 10.49 8.99 11.16 8.99 11.99ZM11.99 13.49C12.82 13.49 13.49 12.82 13.49 11.99C13.49 11.16 12.82 10.49 11.99 10.49C11.16 10.49 10.49 11.16 10.49 11.99C10.49 12.82 11.16 13.49 11.99 13.49ZM16.49 13.49C17.32 13.49 17.99 12.82 17.99 11.99C17.99 11.16 17.32 10.49 16.49 10.49C15.66 10.49 14.99 11.16 14.99 11.99C14.99 12.82 15.66 13.49 16.49 13.49Z'];
+    if (!ICONOS_ALERT.help) ICONOS_ALERT.help = [0, 0, 'M12 22C17.799 22 22 17.799 22 12C22 6.20101 17.799 2 12 2C6.20101 2 2 6.20101 2 12C2 17.799 6.20101 22 12 22ZM12 7.6875C11.1716 7.6875 10.5 8.35908 10.5 9.1875C10.5 9.80882 9.99632 10.3125 9.375 10.3125C8.75368 10.3125 8.25 9.80882 8.25 9.1875C8.25 7.11644 9.92894 5.4375 12 5.4375C14.0711 5.4375 15.75 7.11644 15.75 9.1875C15.75 10.8666 14.6464 12.288 13.125 12.7658V12.9375C13.125 13.5588 12.6213 14.0625 12 14.0625C11.3787 14.0625 10.875 13.5588 10.875 12.9375V11.8125C10.875 11.1912 11.3787 10.6875 12 10.6875C12.8284 10.6875 13.5 10.0159 13.5 9.1875C13.5 8.35908 12.8284 7.6875 12 7.6875ZM12 15.5625C12.8284 15.5625 13.5 16.2341 13.5 17.0625C13.5 17.891 12.8284 18.5625 12 18.5625C11.1716 18.5625 10.5 17.891 10.5 17.0625C10.5 16.2341 11.1716 15.5625 12 15.5625Z'];
+  }
+  // El FloatingActionButton (12/12/2026, CDS-T97): f = { variant (standard o extended, de GRUPOS_VISTA), estado (hover, press o
+  // focus), collapsed, texto }. Un botón de floating-action-button.height de alto, con las esquinas .radius, el relleno .bg, la
+  // sombra .shadow y el icono de la librería que dice el nombre: chat, help o add (icono('mas')). El extendido lleva la etiqueta detrás del icono,
+  // con .padding-start, .gap y .padding-end; plegado (collapsed) es un cuadrado como el de solo icono y conserva su nombre accesible.
+  function pintarBotonFlotante(id, f) {
+    var comp = (D.componentes || {})[id]; if (!comp) return null;
+    var tk = function (n) { return T[n]; }, px = function (n) { var v = num(tk(n)); return v === null ? null : v + 'px'; };
+    var g = comp.grupos[f.variant] || id, est = { hover: 'hover', press: 'active' }[f.estado] || 'default';
+    var c = function (p) { return color(tk(g + '.' + p + '.' + est)) || color(tk(g + '.' + p + '.default')) || ''; };
+    var extendido = f.variant === 'extended', abierto = extendido && !f.collapsed;
+    var nombre = f.texto && f.texto !== f.variant ? f.texto : (extendido ? 'Agregar dirección' : 'Agregar');
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'vp-fab'; b.tabIndex = -1; b.setAttribute('data-parte', 'container');
+    b.setAttribute('aria-label', nombre); if (!abierto) b.title = nombre;
+    b.style.background = c('bg'); b.style.borderColor = c('border') || 'transparent'; b.style.borderWidth = '0';
+    var alto = px(id + '.height'); if (alto) { b.style.height = alto; b.style.minWidth = alto; }
+    var radio = num(tk(id + '.radius')); if (radio !== null) b.style.borderRadius = Math.min(radio, 999) + 'px';
+    var sombra = tk(id + '.shadow'); if (typeof sombra === 'string' && /^[0-9a-z#(),. -]+$/i.test(sombra)) b.style.boxShadow = sombra;
+    if (abierto) { b.style.paddingLeft = px(id + '.padding-start') || '16px'; b.style.paddingRight = px(id + '.padding-end') || '20px'; if (px(id + '.gap')) b.style.gap = px(id + '.gap'); }
+    else { b.style.padding = '0'; if (alto) b.style.width = alto; }
+    if (f.estado === 'focus') { var an = color(tk(id + '.focus-ring')), aw = num(tk(id + '.focus-ring-width')), ao = num(tk(id + '.focus-ring-offset')); if (an && aw !== null) { b.style.outline = aw + 'px solid ' + an; b.style.outlineOffset = (ao || 0) + 'px'; } }
+    if (typeof tk(id + '.font-family') === 'string') b.style.fontFamily = tk(id + '.font-family');
+    var lado = num(tk(id + '.icon-size')) || 24;
+    // El icono sale del nombre: chat con el chat o el asesor, help con la ayuda, y add (icono('mas')) para crear
+    var ia = typeof ICONOS_ALERT !== 'undefined' ? ICONOS_ALERT : {};
+    var tipoIco = /chat|asesor/i.test(nombre) && ia.chat ? 'chat' : /ayuda/i.test(nombre) && ia.help ? 'help' : 'mas';
+    var ic = parte(icono(tipoIco, lado), 'icon'); ic.classList.add('vp-fab-icono'); ic.style.color = c('icon'); b.appendChild(ic);
+    if (abierto) {
+      var et = document.createElement('span'); et.className = 'vp-parte vp-fab-et'; et.setAttribute('data-parte', 'label'); et.setAttribute('aria-hidden', 'true'); et.textContent = nombre;
+      et.style.color = c('text');
+      if (px(id + '.font-size')) et.style.fontSize = px(id + '.font-size');
+      if (num(tk(id + '.font-weight')) !== null) et.style.fontWeight = tk(id + '.font-weight');
+      if (num(tk(id + '.line-height')) !== null) et.style.lineHeight = tk(id + '.line-height');
+      b.appendChild(et);
+    }
+    return b;
+  }
+PINTORES['floating-action-button'] = { pintar: pintarBotonFlotante, leer: function(form) { return { variant: (form.variant||{}).value || 'standard', estado: (form.estado||{}).value || 'default', collapsed: !!(form.collapsed||{}).checked, texto: '' }; } };
+// @pintor:floating-action-button:fin
+

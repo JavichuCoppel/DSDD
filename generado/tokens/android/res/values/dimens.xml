@@ -286,6 +286,16 @@
     <dimen name="empty_state_size_sm_padding_horizontal">16dp</dimen>
     <dimen name="empty_state_size_sm_padding_vertical">24dp</dimen>
     <dimen name="empty_state_size_sm_text_gap">4dp</dimen>
+    <dimen name="floating_action_button_edge_offset">16dp</dimen>
+    <dimen name="floating_action_button_focus_ring_offset">2dp</dimen>
+    <dimen name="floating_action_button_focus_ring_width">2dp</dimen>
+    <dimen name="floating_action_button_font_size">14sp</dimen>
+    <dimen name="floating_action_button_gap">12dp</dimen>
+    <dimen name="floating_action_button_height">56dp</dimen>
+    <dimen name="floating_action_button_icon_size">24dp</dimen>
+    <dimen name="floating_action_button_padding_end">20dp</dimen>
+    <dimen name="floating_action_button_padding_start">16dp</dimen>
+    <dimen name="floating_action_button_radius">16dp</dimen>
     <dimen name="focus_offset">2dp</dimen>
     <dimen name="focus_width">2dp</dimen>
     <dimen name="font_size_body_lg">16sp</dimen>

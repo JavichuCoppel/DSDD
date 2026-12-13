@@ -334,6 +334,16 @@
     <color name="field_text_default">#FFE3E3E3</color> <!-- Valor escrito. -->
     <color name="field_text_disabled">#FF6B6B6B</color> <!-- Valor de un campo deshabilitado. -->
     <color name="field_text_placeholder">#FFA0A0A0</color> <!-- Texto de ayuda. -->
+    <color name="floating_action_button_bg_active">#FFCAD2F3</color>
+    <color name="floating_action_button_bg_default">#FF758BEC</color>
+    <color name="floating_action_button_bg_hover">#FFA1AFEF</color>
+    <color name="floating_action_button_focus_ring">#FF758BEC</color> <!-- Anillo de foco de teclado, por fuera del botón. -->
+    <color name="floating_action_button_icon_active">#FF081754</color>
+    <color name="floating_action_button_icon_default">#FF081754</color>
+    <color name="floating_action_button_icon_hover">#FF081754</color>
+    <color name="floating_action_button_text_active">#FF081754</color>
+    <color name="floating_action_button_text_default">#FF081754</color>
+    <color name="floating_action_button_text_hover">#FF081754</color>
     <color name="focus_color_danger">#FFFF7269</color> <!-- Anillo de foco de las acciones destructivas: 7,61:1 sobre blanco, 5,93:1 sobre el fondo de página y 4,60:1 sobre el fondo primario. -->
     <color name="focus_color_default">#FF758BEC</color> <!-- Anillo de foco de los controles de marca: 7,01:1 sobre blanco, 5,47:1 sobre el fondo de página y 4,24:1 sobre el fondo primario. -->
     <color name="focus_color_neutral">#FFB5B5B5</color> <!-- Anillo de foco de los controles neutros: 5,33:1 sobre blanco, 4,15:1 sobre el fondo de página y 3,22:1 sobre el fondo primario. -->

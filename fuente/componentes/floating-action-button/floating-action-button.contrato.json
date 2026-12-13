@@ -1,0 +1,149 @@
+{
+  "$schema": "../../schemas/contrato.schema.json",
+  "schemaVersion": "1.1.0",
+  "id": "floating-action-button",
+  "name": "FloatingActionButton",
+  "version": "0.1.0",
+  "category": "actions",
+  "description": "Lleva la acción principal de una pantalla de la app en un botón que flota abajo, por encima del contenido que se desplaza, para que siga a mano en cualquier punto de la lista: abrir la ayuda o el chat, o crear algo nuevo.",
+  "owner": "Equipo DSDD",
+  "platforms": {
+    "web": "not-applicable",
+    "android": "beta",
+    "ios": "not-applicable"
+  },
+  "notApplicable": {
+    "web": "En web la acción principal va en el contenido: al final del formulario o de la columna, a su ancho en una pantalla ancha (pattern Form), y un botón fijo en el navegador tapa lo que tiene el foco al recorrer la página con el teclado (WCAG 2.4.11).",
+    "ios": "Las Human Interface Guidelines no tienen botón flotante: en iOS la acción principal de una pantalla va en la barra superior o en la barra de herramientas."
+  },
+  "anatomy": [
+    {
+      "name": "container",
+      "kind": "container",
+      "required": true,
+      "interactive": true,
+      "description": "El botón que se pulsa: un cuadrado de esquinas redondeadas con el relleno de marca y la sombra de lo que flota, que se ensancha en el extendido para llevar la etiqueta. Mide al menos el área táctil de la plataforma."
+    },
+    {
+      "name": "icon",
+      "kind": "icon",
+      "required": true,
+      "description": "El icono de la acción, centrado en el botón de solo icono y delante de la etiqueta en el extendido."
+    },
+    {
+      "name": "label",
+      "kind": "text",
+      "presentWhen": "config.extended",
+      "description": "La etiqueta del extendido, a la derecha del icono: es data.label. Se oculta con state.collapsed."
+    }
+  ],
+  "componentId": {
+    "required": true,
+    "description": "Identificador de la instancia para los tests (por ejemplo, addresses-add)."
+  },
+  "data": [
+    {
+      "name": "icon",
+      "type": "icon",
+      "required": true,
+      "part": "icon",
+      "description": "Icono de la acción: el nombre de un icono de la librería del DSDD (add, chat o help)."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "part": "label",
+      "description": "Lo que hace el botón, en palabras («Agregar dirección», «Chatear con un asesor»). Es siempre su nombre accesible; solo se pinta con config.extended, y sin plegar.",
+      "maxWords": 4
+    }
+  ],
+  "bindings": [],
+  "config": [
+    {
+      "name": "extended",
+      "type": "boolean",
+      "default": false,
+      "part": "container",
+      "description": "Enseña data.label junto al icono, en un botón más ancho. Para una acción que el icono solo no deja clara."
+    }
+  ],
+  "state": [
+    {
+      "name": "collapsed",
+      "type": "boolean",
+      "default": false,
+      "part": "container",
+      "description": "Pliega el extendido a su icono mientras la persona baja por la lista; quien usa el componente lo vuelve a desplegar al subir. El nombre accesible no cambia. Solo con config.extended."
+    }
+  ],
+  "interactions": {
+    "container": [
+      "hover",
+      "press",
+      "keyboard-focus"
+    ]
+  },
+  "accessibility": {
+    "role": "button",
+    "keyboard": [
+      "activate"
+    ],
+    "properties": [
+      {
+        "name": "hint",
+        "type": "string",
+        "description": "Pista adicional sobre lo que pasa al pulsarlo, si data.label no basta («Abre el chat en otra pantalla»)."
+      }
+    ]
+  },
+  "events": [
+    {
+      "name": "onPress",
+      "type": "event",
+      "payload": "none",
+      "description": "Se emite al pulsar el botón: abre la pantalla o la hoja de la acción."
+    }
+  ],
+  "constraints": [
+    {
+      "when": {
+        "config.extended": false
+      },
+      "require": {
+        "absent": "state.collapsed"
+      },
+      "severity": "error",
+      "message": "Solo se pliega el extendido: un botón de solo icono ya es su forma plegada."
+    }
+  ],
+  "content": {
+    "guideline": "contenido/escritura"
+  },
+  "rules": {
+    "always": [
+      "Para la acción principal de una pantalla de la app que la persona puede querer desde cualquier punto de la lista: abrir la ayuda o el chat con un asesor, o crear algo nuevo (una dirección, una tarjeta, una lista).",
+      "data.label con lo que hace el botón, aunque no se vea: es su nombre accesible y, en el extendido, su etiqueta.",
+      "Un icono de la librería del DSDD que diga la acción: add para crear, chat para el chat con un asesor y help para el centro de ayuda.",
+      "Uno por pantalla, abajo a la derecha, a floating-action-button.edge-offset del borde de la pantalla y, si la pantalla tiene BottomNav, encima de él.",
+      "config.extended cuando el icono solo no basta para entender la acción, como «Agregar dirección».",
+      "state.collapsed para plegar el extendido a su icono mientras la persona baja por la lista, y desplegarlo al subir; el nombre no cambia.",
+      "El contenido que se desplaza deja abajo un margen del alto del botón más dos veces floating-action-button.edge-offset, para que el botón no tape el último elemento ni lo que tiene el foco."
+    ],
+    "never": [
+      "En web ni en iOS: en web la acción principal va en el contenido y en iOS, en la barra superior o en la barra de herramientas.",
+      "Dos en la misma pantalla, ni junto a una StickyActionBar: los dos son la acción principal fija de la pantalla.",
+      "Para confirmar un formulario o un paso (pagar, solicitar un préstamo, guardar): eso es un Button primary al final del contenido o una StickyActionBar.",
+      "Para una acción sobre una imagen o dentro de una tarjeta: eso es un IconButton elevated, dentro de su contenido.",
+      "Para una acción de menos peso que la principal de la pantalla, ni para borrar o cerrar: esas van en el contenido o en el TopBar.",
+      "El botón de ayuda en una pantalla con HelpCard: la ayuda ya se ve sin pedirla. Y el botón de ayuda no abre una hoja con la HelpCard: abre el chat o el centro de ayuda.",
+      "Deshabilitado: si la acción no está disponible en esa pantalla, el botón no se pinta.",
+      "Encima de un Toast: el Toast sale por encima del botón."
+    ]
+  },
+  "openQuestions": [
+    "¿En qué pantallas de la app va el botón de ayuda, y abre el chat con un asesor o el centro de ayuda? Hoy ninguna pantalla de producción lo usa, y la propuesta no fija pantallas.",
+    "¿Qué se crea con él en cada pantalla (direcciones, tarjetas, listas) y con qué texto? Los ejemplos de la guía son inventados.",
+    "¿El chat con un asesor tiene horario? Fuera de él, ¿se oculta el botón o abre un aviso con el horario?"
+  ]
+}

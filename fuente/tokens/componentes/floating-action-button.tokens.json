@@ -1,0 +1,150 @@
+{
+  "floating-action-button": {
+    "$description": "Tokens del componente FloatingActionButton, el botón de acción flotante de Android (propuesta de /dsdd, 12/12/2026, CDS-T97). Regla: componente → semántico → primitivo. El relleno es action.secondary.border.*, no action.primary.bg.*: tiene que separarse él solo de cualquier superficie en los dos temas (WCAG 1.4.11), y action.primary.bg.default se queda en 2,82:1 sobre surface.raised en Coppel Dark. Sin tokens disabled: el botón no se deshabilita, se oculta.",
+    "bg": {
+      "default": {
+        "$type": "color",
+        "$value": "{action.secondary.border.default}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{action.secondary.border.hover}"
+      },
+      "active": {
+        "$type": "color",
+        "$value": "{action.secondary.border.active}"
+      },
+      "$description": "Relleno de marca, en reposo, con el cursor encima y pulsado. Es el azul de acción en Coppel Light y aclara en Coppel Dark, para que se vea sobre las superficies oscuras."
+    },
+    "icon": {
+      "default": {
+        "$type": "color",
+        "$value": "{icon.inverse}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{icon.inverse}"
+      },
+      "active": {
+        "$type": "color",
+        "$value": "{icon.inverse}"
+      },
+      "$description": "Color del icono sobre el relleno: blanco en Coppel Light y azul marino en Coppel Dark."
+    },
+    "text": {
+      "default": {
+        "$type": "color",
+        "$value": "{text.body.inverse}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{text.body.inverse}"
+      },
+      "active": {
+        "$type": "color",
+        "$value": "{text.body.inverse}"
+      },
+      "$description": "Color de la etiqueta del extendido sobre el relleno."
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": "{action.tertiary.border.default}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{action.tertiary.border.hover}"
+      },
+      "active": {
+        "$type": "color",
+        "$value": "{action.tertiary.border.active}"
+      },
+      "$description": "Borde transparente en los tres estados: lo separan el relleno y la sombra (R9: fondo, texto y borde en cada estado)."
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{elevation.high}",
+      "$description": "Sombra de un elemento que flota sobre el contenido (Fundamentos › Elevación), la misma que el Toast."
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{focus.color.default}",
+      "$description": "Anillo de foco de teclado, por fuera del botón."
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "{spacing.56}",
+      "$description": "Alto del botón, y lado del botón de solo icono."
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "$value": "{size.icon.lg}",
+      "$description": "Tamaño del icono."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{rounded.lg}",
+      "$description": "Radio de las esquinas: un cuadrado redondeado, como el FAB de Material 3. El extendido, con el mismo radio."
+    },
+    "padding-start": {
+      "$type": "dimension",
+      "$value": "{spacing.16}",
+      "$description": "Del borde de inicio del extendido al icono."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{spacing.12}",
+      "$description": "Del icono a la etiqueta del extendido."
+    },
+    "padding-end": {
+      "$type": "dimension",
+      "$value": "{spacing.20}",
+      "$description": "De la etiqueta del extendido al borde final."
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{typeface.label}",
+      "$description": "Familia de la etiqueta del extendido."
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}",
+      "$description": "Peso de la etiqueta del extendido: el de las etiquetas de los botones."
+    },
+    "font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.label.lg}",
+      "$description": "Tamaño de la etiqueta del extendido: el del Button lg."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.label}",
+      "$description": "Interlineado de la etiqueta."
+    },
+    "edge-offset": {
+      "$type": "dimension",
+      "$value": "{spacing.16}",
+      "$description": "Separación entre el botón y el borde de la pantalla o la barra que tenga debajo (el BottomNav), la misma que el Toast."
+    },
+    "focus-ring-width": {
+      "$type": "dimension",
+      "$value": "{focus.width}",
+      "$description": "Grosor del anillo de foco."
+    },
+    "focus-ring-offset": {
+      "$type": "dimension",
+      "$value": "{focus.offset}",
+      "$description": "Separación entre el botón y su anillo de foco."
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.base}",
+      "$description": "Lo que tardan el cambio de color al pulsar y el pliegue del extendido."
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.default}",
+      "$description": "Curva de esos cambios."
+    }
+  }
+}

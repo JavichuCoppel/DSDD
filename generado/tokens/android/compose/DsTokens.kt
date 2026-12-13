@@ -1922,6 +1922,62 @@ object DsTokens {
     /// Texto de ayuda.
     val FieldTextPlaceholder: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFA0A0A0) else Color(0xFF6B6B6B)
+    val FloatingActionButtonBgActive: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFCAD2F3) else Color(0xFF102375)
+    val FloatingActionButtonBgDefault: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
+    val FloatingActionButtonBgHover: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFA1AFEF) else Color(0xFF1430A9)
+    val FloatingActionButtonBorderActive: Color = Color(0x00000000)
+    val FloatingActionButtonBorderDefault: Color = Color(0x00000000)
+    val FloatingActionButtonBorderHover: Color = Color(0x00000000)
+    /// Separación entre el botón y el borde de la pantalla o la barra que tenga debajo (el BottomNav), la misma que el Toast.
+    val FloatingActionButtonEdgeOffset = 16.dp
+    /// Anillo de foco de teclado, por fuera del botón.
+    val FloatingActionButtonFocusRing: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
+    /// Separación entre el botón y su anillo de foco.
+    val FloatingActionButtonFocusRingOffset = 2.dp
+    /// Grosor del anillo de foco.
+    val FloatingActionButtonFocusRingWidth = 2.dp
+    /// Familia de la etiqueta del extendido.
+    val FloatingActionButtonFontFamily: List<String> = listOf("Sharp Sans Disp No2", "Poppins", "Arial", "sans-serif")
+    /// Tamaño de la etiqueta del extendido: el del Button lg.
+    val FloatingActionButtonFontSize = 14.sp
+    /// Peso de la etiqueta del extendido: el de las etiquetas de los botones.
+    val FloatingActionButtonFontWeight: FontWeight = FontWeight(600)
+    /// Del icono a la etiqueta del extendido.
+    val FloatingActionButtonGap = 12.dp
+    /// Alto del botón, y lado del botón de solo icono.
+    val FloatingActionButtonHeight = 56.dp
+    /// Tamaño del icono.
+    val FloatingActionButtonIconSize = 24.dp
+    val FloatingActionButtonIconActive: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
+    val FloatingActionButtonIconDefault: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
+    val FloatingActionButtonIconHover: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
+    /// Interlineado de la etiqueta.
+    val FloatingActionButtonLineHeight: Float = 1.3f
+    /// De la etiqueta del extendido al borde final.
+    val FloatingActionButtonPaddingEnd = 20.dp
+    /// Del borde de inicio del extendido al icono.
+    val FloatingActionButtonPaddingStart = 16.dp
+    /// Radio de las esquinas: un cuadrado redondeado, como el FAB de Material 3. El extendido, con el mismo radio.
+    val FloatingActionButtonRadius = 16.dp
+    /// Sombra de un elemento que flota sobre el contenido (Fundamentos › Elevación), la misma que el Toast.
+    val FloatingActionButtonShadow: List<DsShadow> = listOf(DsShadow(0.dp, 8.dp, 16.dp, 0.dp, Color(0x4D000000), false))
+    val FloatingActionButtonTextActive: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFE3E3E3)
+    val FloatingActionButtonTextDefault: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFE3E3E3)
+    val FloatingActionButtonTextHover: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFE3E3E3)
+    /// Lo que tardan el cambio de color al pulsar y el pliegue del extendido.
+    val FloatingActionButtonTransitionDurationMs: Int = 200
+    /// Curva de esos cambios.
+    val FloatingActionButtonTransitionEasing: Easing = CubicBezierEasing(0.25f, 0.1f, 0.25f, 1f)
     /// Anillo de foco de las acciones destructivas: 7,61:1 sobre blanco, 5,93:1 sobre el fondo de página y 4,60:1 sobre el fondo primario.
     val FocusColorDanger: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFFF7269) else Color(0xFFA1221A)

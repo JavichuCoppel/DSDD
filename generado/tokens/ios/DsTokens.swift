@@ -1599,6 +1599,52 @@ public enum DsTokens {
     public static var fieldTextDisabled: Color { Color("field.text.disabled") }
     /// Texto de ayuda.
     public static var fieldTextPlaceholder: Color { Color("field.text.placeholder") }
+    public static var floatingActionButtonBgActive: Color { Color("floating-action-button.bg.active") }
+    public static var floatingActionButtonBgDefault: Color { Color("floating-action-button.bg.default") }
+    public static var floatingActionButtonBgHover: Color { Color("floating-action-button.bg.hover") }
+    public static var floatingActionButtonBorderActive: Color { Color("floating-action-button.border.active") }
+    public static var floatingActionButtonBorderDefault: Color { Color("floating-action-button.border.default") }
+    public static var floatingActionButtonBorderHover: Color { Color("floating-action-button.border.hover") }
+    /// Separación entre el botón y el borde de la pantalla o la barra que tenga debajo (el BottomNav), la misma que el Toast.
+    public static let floatingActionButtonEdgeOffset: CGFloat = 16
+    /// Anillo de foco de teclado, por fuera del botón.
+    public static var floatingActionButtonFocusRing: Color { Color("floating-action-button.focus-ring") }
+    /// Separación entre el botón y su anillo de foco.
+    public static let floatingActionButtonFocusRingOffset: CGFloat = 2
+    /// Grosor del anillo de foco.
+    public static let floatingActionButtonFocusRingWidth: CGFloat = 2
+    /// Familia de la etiqueta del extendido.
+    public static let floatingActionButtonFontFamily: [String] = ["Sharp Sans Disp No2", "Poppins", "Arial", "sans-serif"]
+    /// Tamaño de la etiqueta del extendido: el del Button lg.
+    public static let floatingActionButtonFontSize: CGFloat = 14
+    /// Peso de la etiqueta del extendido: el de las etiquetas de los botones.
+    public static let floatingActionButtonFontWeight: Font.Weight = .semibold
+    /// Del icono a la etiqueta del extendido.
+    public static let floatingActionButtonGap: CGFloat = 12
+    /// Alto del botón, y lado del botón de solo icono.
+    public static let floatingActionButtonHeight: CGFloat = 56
+    /// Tamaño del icono.
+    public static let floatingActionButtonIconSize: CGFloat = 24
+    public static var floatingActionButtonIconActive: Color { Color("floating-action-button.icon.active") }
+    public static var floatingActionButtonIconDefault: Color { Color("floating-action-button.icon.default") }
+    public static var floatingActionButtonIconHover: Color { Color("floating-action-button.icon.hover") }
+    /// Interlineado de la etiqueta.
+    public static let floatingActionButtonLineHeight: Double = 1.3
+    /// De la etiqueta del extendido al borde final.
+    public static let floatingActionButtonPaddingEnd: CGFloat = 20
+    /// Del borde de inicio del extendido al icono.
+    public static let floatingActionButtonPaddingStart: CGFloat = 16
+    /// Radio de las esquinas: un cuadrado redondeado, como el FAB de Material 3. El extendido, con el mismo radio.
+    public static let floatingActionButtonRadius: CGFloat = 16
+    /// Sombra de un elemento que flota sobre el contenido (Fundamentos › Elevación), la misma que el Toast.
+    public static var floatingActionButtonShadow: [DsShadow] { [DsShadow(color: Color(dsClaro: 0x000000, alfa: 0.3, oscuro: 0x000000, alfaOscuro: 0.3), x: 0, y: 8, blur: 16, spread: 0, inset: false)] }
+    public static var floatingActionButtonTextActive: Color { Color("floating-action-button.text.active") }
+    public static var floatingActionButtonTextDefault: Color { Color("floating-action-button.text.default") }
+    public static var floatingActionButtonTextHover: Color { Color("floating-action-button.text.hover") }
+    /// Lo que tardan el cambio de color al pulsar y el pliegue del extendido.
+    public static let floatingActionButtonTransitionDuration: TimeInterval = 0.2
+    /// Curva de esos cambios.
+    public static let floatingActionButtonTransitionEasing: DsEasing = DsEasing(0.25, 0.1, 0.25, 1)
     /// Anillo de foco de las acciones destructivas: 7,61:1 sobre blanco, 5,93:1 sobre el fondo de página y 4,60:1 sobre el fondo primario.
     public static var focusColorDanger: Color { Color("focus.color.danger") }
     /// Anillo de foco de los controles de marca: 7,01:1 sobre blanco, 5,47:1 sobre el fondo de página y 4,24:1 sobre el fondo primario.

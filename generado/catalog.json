@@ -500,6 +500,24 @@
       "tokens": "fuente/tokens/componentes/empty-state.tokens.json"
     },
     {
+      "id": "floating-action-button",
+      "nombre": "FloatingActionButton",
+      "version": "0.1.0",
+      "categoria": "actions",
+      "descripcion": "Lleva la acción principal de una pantalla de la app en un botón que flota abajo, por encima del contenido que se desplaza, para que siga a mano en cualquier punto de la lista: abrir la ayuda o el chat, o crear algo nuevo.",
+      "plataformas": {
+        "web": "not-applicable",
+        "android": "beta",
+        "ios": "not-applicable"
+      },
+      "ficheros": [
+        "fuente/componentes/floating-action-button/floating-action-button.android.md",
+        "fuente/componentes/floating-action-button/floating-action-button.contrato.json",
+        "fuente/componentes/floating-action-button/floating-action-button.guia.md"
+      ],
+      "tokens": "fuente/tokens/componentes/floating-action-button.tokens.json"
+    },
+    {
       "id": "heading",
       "nombre": "Heading",
       "version": "0.2.1",
@@ -1665,7 +1683,7 @@
     {
       "id": "sticky-action-bar",
       "nombre": "StickyActionBar",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "categoria": null,
       "tipo": "composition",
       "estado": "beta",
