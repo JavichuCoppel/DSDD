@@ -6,27 +6,27 @@ technologies:
   chakra-ui:
     name: Chakra UI
     status: beta
-    version: 0.1.0
-    updated: 15/11/2026
-    base: RadioCard.Item de Chakra UI v3 (con RadioCard.ItemControl, RadioCard.ItemText, RadioCard.ItemDescription y RadioCard.ItemIndicator), con la receta del DS
+    version: 0.3.0
+    updated: 14/12/2026
+    base: DsSelectionCard.Option de @coppel/dsdd/componentes, sobre RadioCard.Item de Chakra UI v3 (con RadioCard.ItemControl, RadioCard.ItemText, RadioCard.ItemDescription y RadioCard.ItemHiddenInput), con la receta dsddSelectionCard
 ---
 
 # SelectionCardOption · Web
 
 ## Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsSelectionCard.Option` (`@coppel/dsdd/componentes`) |
 |---|---|
-| `componentId` | `data-testid` en `RadioCard.Item` |
+| `componentId` | `data-testid` en `DsSelectionCard.Option` |
 | `data.value` | `value` |
-| `data.icon` | Icono de la librería del DS dentro de `RadioCard.ItemContent`, con `aria-hidden` |
-| `data.label` | `RadioCard.ItemText` |
+| `data.icon` | Prop `icon` (nodo React); se renderiza con `aria-hidden` antes del título |
+| `data.label` | `RadioCard.ItemText`; sirve de nombre accesible |
 | `data.description` | `RadioCard.ItemDescription` |
-| `config.size` | El `size` del `RadioCard.Root` |
-| `config.layout` | El `orientation` del `RadioCard.Root` en cada tarjeta (por confirmar) |
-| `state.selected` | Lo calcula Chakra: el `value` del `RadioCard.Item` es el del `RadioCard.Root` |
-| `state.invalid` | El `invalid` del `RadioCard.Root` (por confirmar) |
-| `state.disabled` | `disabled` en el `RadioCard.Item` |
+| `config.size` | El `size` del `DsSelectionCard` padre, propagado por contexto |
+| `config.layout` | El `layout` del `DsSelectionCard` padre, propagado por contexto; `inline` = icono y texto en fila, `stacked` = icono sobre el texto |
+| `state.selected` | Lo calcula Chakra: el `value` del `RadioCard.Item` coincide con el del `RadioCard.Root` |
+| `state.invalid` | El `invalid` del `DsSelectionCard` padre, propagado por contexto; cambia los tokens de borde y fondo |
+| `state.disabled` | `disabled` en la opción |
 | `accessibility.label` | `aria-label` |
 | `accessibility.hint` | `aria-describedby`, hacia un texto de la pantalla |
 
@@ -67,24 +67,25 @@ technologies:
 ### Básico
 
 ```
-// IconUserProfile: el icono user-profile de la librería del DS, como en el Avatar
-<RadioCard.Item value="nomina" data-testid="credit-type-nomina">
-  <RadioCard.ItemHiddenInput />
-  <RadioCard.ItemControl>
-    <RadioCard.ItemContent>
-      <IconUserProfile aria-hidden />
-      <RadioCard.ItemText>Nómina</RadioCard.ItemText>
-      <RadioCard.ItemDescription>Descripción de la opción</RadioCard.ItemDescription>
-    </RadioCard.ItemContent>
-    <RadioCard.ItemIndicator />
-  </RadioCard.ItemControl>
-</RadioCard.Item>
+import { DsSelectionCard } from '@coppel/dsdd/componentes'
+// IconUserProfile: el icono user-profile de la librería del DS, como en el Avatar (la subruta de iconos llega con CDS-T16)
+
+<DsSelectionCard label="Tipo de crédito">
+  <DsSelectionCard.Option
+    value="nomina"
+    label="Nómina"
+    icon={<IconUserProfile aria-hidden />}
+    description="Crédito de tipo nómina"
+    data-testid="credit-type-nomina"
+  />
+  <DsSelectionCard.Option value="consumo" label="Consumo" />
+</DsSelectionCard>
 ```
 
 ### Deshabilitada
 
 ```
-<RadioCard.Item value="consumo" disabled>…</RadioCard.Item>
+<DsSelectionCard.Option value="consumo" label="Consumo" disabled />
 ```
 
 ## Ciclo de vida
@@ -93,3 +94,4 @@ technologies:
 |---|---|---|---|
 | 0.1.0 | 15/11/2026 | Beta | Propuesta desde el ToggleButton de producción, con la API del contrato |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.3.0 | 14/12/2026 | Beta | Componente implementado como DsSelectionCard.Option; ejemplos actualizados a la API del DS; «por confirmar» resueltos |

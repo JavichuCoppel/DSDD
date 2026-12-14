@@ -1,6 +1,6 @@
 // Comprobaciones en Chrome del componente vivo «number-field» (CDS-T116 F5; tanda T2).
 // cobertura-vivos.mjs llama este módulo con sus utilidades.
-export default async function ({ contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, EVENTOS, PISTA, ESTILO, porBooleano, porBinding, tecla, movimiento }) {
+export default async function ({ contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, EVENTOS, PISTA, ESTILO, porBooleano, porBinding, tecla, movimiento, porAccesible }) {
   const c = contrato('number-field')
   const h = 'componentes-entradas-numberfield-web--principal'
   const size = de(c, 'config', 'size')
@@ -199,4 +199,6 @@ export default async function ({ contrato, de, medir, tras, comprobar, cubre, to
     'state.warning', 'state.invalid', 'state.readOnly', 'state.disabled',
     'bindings.value',
     'events.onValueChange', 'events.onRemove')
+  // accessibility.* y componentId de las partes que solo existen en un estado, o de un hijo (tanda T3): con el centinela, en Chrome
+  await porAccesible('NumberField', h, 'removeLabel', { args: { value: 1, min: 1, removable: true } })
 }

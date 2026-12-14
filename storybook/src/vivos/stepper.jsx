@@ -3,7 +3,7 @@
 import React from 'react'
 import { DsStepper } from '@coppel/dsdd/componentes'
 import contrato from '@fuente/componentes/stepper/stepper.contrato.json'
-import { decoradores, control, de, Icono } from './comun.jsx'
+import { decoradores, accesibles, control, de, Icono } from './comun.jsx'
 
 const size = de(contrato, 'config', 'size')
 const orientation = de(contrato, 'config', 'orientation')
@@ -14,7 +14,8 @@ const PASOS_EJEMPLO = [
   { label: 'Confirmación' },
 ]
 
-function pintar({ size: s, orientation: o, currentStep, stepProgress, iconos }) {
+function pintar(a) {
+  const { size: s, orientation: o, currentStep, stepProgress, iconos, pasoTestId } = a
   return (
     <DsStepper
       size={s}
@@ -22,9 +23,10 @@ function pintar({ size: s, orientation: o, currentStep, stepProgress, iconos }) 
       currentStep={currentStep}
       stepProgress={stepProgress}
       aria-label="Proceso de compra"
+      {...accesibles(a)}
     >
-      {PASOS_EJEMPLO.map((p) => (
-        <DsStepper.Step key={p.label} label={p.label} description={p.description} icon={iconos ? <Icono nombre="info" /> : undefined} />
+      {PASOS_EJEMPLO.map((p, i) => (
+        <DsStepper.Step key={p.label} data-testid={i === 0 ? pasoTestId || undefined : undefined} label={p.label} description={p.description} icon={iconos ? <Icono nombre="info" /> : undefined} />
       ))}
     </DsStepper>
   )
@@ -36,6 +38,7 @@ export const historias = {
     decorators: decoradores,
     render: (a) => pintar(a),
     argTypes: {
+      pasoTestId: { name: 'componentId del primer paso', description: '`stepper-step.componentId` · data-testid del primer paso', control: 'text', table: { category: 'Accesibilidad y tests' } },
       size: control(size, 'Tamaño'),
       orientation: control(orientation, 'Orientación'),
       currentStep: { name: 'Paso actual', description: '`state.currentStep` · paso en curso (1 = primero)', control: { type: 'number', min: 1, max: 3, step: 1 }, table: { type: { summary: 'number' }, defaultValue: { summary: '1' } } },

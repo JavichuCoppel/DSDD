@@ -102,4 +102,6 @@ export const tipos = (valores) => `export interface DsCounterBadgeProps extends 
   /** data.count — cuántos elementos hay; con 0 no se pinta nada */ count?: number
   /** accessibility.label — texto que el lector anuncia en lugar del ancla */ accessibilityLabel?: string
   /** Solo en web — el elemento del ancla (anchored) o el texto previo (inline) */ children?: React.ReactNode
+
+  /** componentId */ 'data-testid'?: string
 }`

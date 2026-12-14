@@ -1,6 +1,6 @@
 // Comprobaciones en Chrome del componente vivo «tag» (CDS-T116 F5, tanda T2). Las llama cobertura-vivos.mjs con sus utilidades;
 // cada campo comprobado se declara con `cubre`, y la guarda de completitud exige todos los del contrato.
-export default async function ({ contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, EVENTOS, ESTILO, porBooleano, porBinding }) {
+export default async function ({ contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, EVENTOS, ESTILO, porBooleano, porBinding, porAccesible }) {
   const c = contrato('tag'), h = 'componentes-entradas-tag-web--principal', size = de(c, 'config', 'size')
 
   const leer = `function(v){
@@ -121,4 +121,6 @@ export default async function ({ contrato, de, medir, tras, comprobar, cubre, to
   cubre('tag', 'config.size', 'config.removable', 'data.label', 'data.icon', 'data.swatch', 'data.swatchImage', 'data.count',
     'bindings.selected', 'state.disabled', 'events.onSelectedChange', 'events.onRemove',
     'accessibility.label', 'accessibility.removeLabel')
+  // accessibility.* y componentId de las partes que solo existen en un estado, o de un hijo (tanda T3): con el centinela, en Chrome
+  await porAccesible('Tag', h, 'removeLabel', { args: { removable: true, label: 'Plateado' } })
 }

@@ -6,32 +6,32 @@ technologies:
   chakra-ui:
     name: Chakra UI
     status: beta
-    version: 0.1.0
-    updated: 15/11/2026
-    base: RadioCard de Chakra UI v3 (RadioCard.Root, RadioCard.Label y RadioCard.Item), con una receta propia del DS
+    version: 0.3.0
+    updated: 14/12/2026
+    base: DsSelectionCard de @coppel/dsdd/componentes, sobre RadioCard de Chakra UI v3 (RadioCard.Root, RadioCard.Label y RadioCard.Item), con la receta dsddSelectionCard
 ---
 
 # SelectionCard · Web
 
 ## Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsSelectionCard` (`@coppel/dsdd/componentes`) |
 |---|---|
-| `componentId` | `data-testid` en `RadioCard.Root` |
-| `data.label` | `RadioCard.Label` |
-| `data.helperText` | Texto debajo de las tarjetas, enlazado con `aria-describedby` (por confirmar) |
-| `data.errorText` | Texto debajo de las tarjetas, enlazado con `aria-describedby` (por confirmar) |
-| `bindings.value` | `value` |
-| `config.size` | `size` (receta del DS), que se aplica a todos los `RadioCard.Item` |
-| `config.orientation` | `orientation`, con las tarjetas en una rejilla de columnas iguales en `horizontal` (por confirmar) |
-| `config.layout` | `orientation` de cada `RadioCard.Item`: `horizontal` para `inline` y `vertical` para `stacked`, con `align` `start` o `center` (por confirmar) |
-| `config.labelHidden` | `RadioCard.Label` con la clase de solo lectores de pantalla |
-| `config.required` | `required` (por confirmar) |
-| `state.invalid` | `invalid` (por confirmar) |
+| `componentId` | `data-testid` en `DsSelectionCard` |
+| `data.label` | Prop `label` de `DsSelectionCard`; `RadioCard.Label` internamente |
+| `data.helperText` | Prop `helperText`; texto debajo de las tarjetas, enlazado con `aria-describedby` |
+| `data.errorText` | Prop `errorText`; texto de error en el lugar de la ayuda, con `aria-describedby` |
+| `bindings.value` | `value` (modo controlado) |
+| `config.size` | `size` (receta del DS), que se propaga a todos los `RadioCard.Item` |
+| `config.orientation` | `orientation`; controla la dirección `flex` del contenedor de tarjetas (`row` o `column`) y `aria-orientation` |
+| `config.layout` | `layout`; controla la disposición interna de cada tarjeta: `inline` = icono y texto en fila, `stacked` = icono sobre el texto |
+| `config.labelHidden` | `labelHidden`; aplica la clase visualmente-oculto a `RadioCard.Label` |
+| `config.required` | `required`; propaga `aria-required` al grupo y `required` a cada `input` |
+| `state.invalid` | `invalid`; propaga `aria-invalid` al grupo y cambia los tokens de borde y fondo del DS |
 | `state.disabled` | `disabled` |
 | `accessibility.label` | `aria-label` |
 | `accessibility.hint` | `aria-describedby`, hacia un texto de la pantalla |
-| `events.onValueChange` | `onValueChange`, que recibe `{ value }` |
+| `events.onValueChange` | `onValueChange(value: string)`; recibe la cadena del `value` elegido (no `{ value }`) |
 
 ## Solo en esta plataforma
 
@@ -78,28 +78,34 @@ technologies:
 ### Básico
 
 ```
-import { RadioCard } from '@chakra-ui/react'
+import { DsSelectionCard } from '@coppel/dsdd/componentes'
 
 const [value, setValue] = useState(null)
 
-<RadioCard.Root value={value} onValueChange={(e) => setValue(e.value)} data-testid="credit-monthly-income">
-  <RadioCard.Label>Ingresos mensuales</RadioCard.Label>
-  <RadioCard.Item value="under-10k">…</RadioCard.Item>
-  <RadioCard.Item value="10k-20k">…</RadioCard.Item>
-</RadioCard.Root>
+<DsSelectionCard
+  label="Ingresos mensuales"
+  value={value}
+  onValueChange={(v) => setValue(v)}
+  data-testid="credit-monthly-income"
+>
+  <DsSelectionCard.Option value="under-10k" label="Menos de $10 000" />
+  <DsSelectionCard.Option value="10k-20k" label="$10 000–$20 000" />
+</DsSelectionCard>
 ```
 
 ### Orientación, colocación y tamaño
 
 ```
-<RadioCard.Root orientation="horizontal" size="sm">…</RadioCard.Root>
+<DsSelectionCard orientation="horizontal" layout="inline" size="sm" label="…">
+  …
+</DsSelectionCard>
 ```
 
 ### Estados
 
 ```
-<RadioCard.Root invalid required>…</RadioCard.Root>
-<RadioCard.Root disabled>…</RadioCard.Root>
+<DsSelectionCard label="…" invalid required errorText="Elige una opción">…</DsSelectionCard>
+<DsSelectionCard label="…" disabled>…</DsSelectionCard>
 ```
 
 ## Ciclo de vida
@@ -108,3 +114,4 @@ const [value, setValue] = useState(null)
 |---|---|---|---|
 | 0.1.0 | 15/11/2026 | Beta | Propuesta desde el ToggleButton de Android e iOS de producción, con la API del contrato |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.3.0 | 14/12/2026 | Beta | Componente implementado (DsSelectionCard + DsSelectionCard.Option con slotRecipe dsddSelectionCard); ejemplos actualizados a la API del DS; «por confirmar» resueltos |

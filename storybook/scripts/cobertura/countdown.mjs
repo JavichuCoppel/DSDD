@@ -16,7 +16,7 @@ const textoEstilo = (id) => {
 // Convierte rem (string "1.125rem") a px enteros (base 16)
 const remPx = (rem) => typeof rem === 'string' && rem.endsWith('rem') ? `${Math.round(parseFloat(rem) * 16)}px` : rem
 
-export default async function ({ contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, EVENTOS, ESTILO, porBooleano, porBinding }) {
+export default async function ({ contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, EVENTOS, ESTILO, porBooleano, porBinding, porAccesible }) {
   const c = contrato('countdown'), h = 'componentes-estado-countdown-web--principal'
   const variant = de(c, 'config', 'variant')
   const size = de(c, 'config', 'size')
@@ -138,4 +138,6 @@ export default async function ({ contrato, de, medir, tras, comprobar, cubre, to
     'config.variant', 'config.size', 'config.seconds', 'config.pausable',
     'data.endsAt', 'data.label', 'data.endedText',
     'bindings.paused', 'events.onPausedChange', 'events.onEnd')
+  // accessibility.* y componentId de las partes que solo existen en un estado, o de un hijo (tanda T3): con el centinela, en Chrome
+  await porAccesible('Countdown', h, 'resumeLabel', { args: { faltan: 7200, paused: true } })
 }

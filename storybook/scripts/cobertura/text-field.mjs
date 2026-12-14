@@ -1,7 +1,7 @@
 // Comprobaciones en Chrome del componente vivo «text-field» (CDS-T116 F5; fichero propio desde la tanda T0). Las llama
 // cobertura-vivos.mjs con sus utilidades; cada campo comprobado se declara con `cubre`, y la guarda de completitud exige todos los del
 // contrato.
-export default async function ({ contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, EVENTOS, PISTA, ESCRIBIR, ESTILO, CONMUTABLES, porBooleano, porBinding }) {
+export default async function ({ contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, EVENTOS, PISTA, ESCRIBIR, ESTILO, CONMUTABLES, porBooleano, porBinding, porAccesible }) {
   const c = contrato('text-field'), h = 'componentes-entradas-textfield-web--principal', size = de(c, 'config', 'size')
   const leer = `function(v){ var i = v.querySelector('input'), caja = i.parentElement, l = v.querySelector('label'), d = (i.getAttribute('aria-describedby') || '').split(' ').filter(Boolean);
     return { caja: (${ESTILO})(caja), letra: getComputedStyle(i).fontSize, para: l && l.getAttribute('for') === i.id, invalido: i.getAttribute('aria-invalid'), requerido: i.required,
@@ -90,4 +90,7 @@ export default async function ({ contrato, de, medir, tras, comprobar, cubre, to
   await porBinding('text-field', h, de(c, 'bindings', 'value'), 'ana correo')
   cubre('text-field', 'config.type', 'config.size', 'config.clearable', 'config.showCounter', 'config.required', 'config.minLength', 'config.maxLength',
     'config.pattern', 'config.autocomplete', 'state.invalid', 'state.readOnly', 'state.disabled', 'events.onValueChange')
+  // accessibility.* y componentId de las partes que solo existen en un estado, o de un hijo (tanda T3): con el centinela, en Chrome
+  await porAccesible('TextField', h, 'clearLabel', { args: { clearable: true }, accion: ESCRIBIR('texto') })
+  await porAccesible('TextField', h, 'showPasswordLabel', { args: { type: 'password', clearable: false } })
 }

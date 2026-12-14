@@ -339,31 +339,31 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 23/11/2026 | Slider de Chakra UI v3 (Slider.Root, Slider.Control, Slider.Track, Slider.Range, Slider.Thumb, Slider.MarkerGroup), con una receta propia del DS |
+| Chakra UI | beta | 0.2.0 | 14/12/2026 | DsSlider de @coppel/dsdd/componentes, sobre Slider de Chakra UI v3 (Slider.Root, Slider.Control, Slider.Track, Slider.Range, Slider.Thumb, Slider.MarkerGroup) con una receta propia del DS |
 
 #### Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsSlider` (`@coppel/dsdd/componentes`) |
 |---|---|
 | `componentId` | `data-testid` en `Slider.Root` |
-| `data.unit` | Opción `unit` del formateador del DS (por confirmar) |
+| `data.unit` | Prop `unit` del formateador del DS (`Intl.NumberFormat('es-MX')`): escribe «12 meses» con `format: number` |
 | `data.label` | `Slider.Label` |
 | `bindings.value` | `value[0]` de `value`, un array |
 | `bindings.endValue` | `value[1]` de `value`, solo en el rango |
 | `config.variant` | Un elemento en `value` (`single`) o dos, con dos `Slider.Thumb` (`range`) |
 | `config.size` | `size` (receta del DS) |
-| `config.format` | Formateador del DS sobre `Intl.NumberFormat('es-MX')`, que escribe `Slider.ValueText`, los límites y `getAriaValueText` (por confirmar) |
-| `config.values` | `min={0}`, `max={n - 1}` y `step={1}` sobre los índices de la lista; `value` guarda el índice y el formateador escribe el valor de la lista (por confirmar) |
+| `config.format` | Formateador del DS sobre `Intl.NumberFormat('es-MX')`; escribe `Slider.ValueText`, los límites y `getAriaValueText`: `number` con coma de miles + `unit`, `currency` con `$`, `percent` con `%` |
+| `config.values` | `min={0}`, `max={n - 1}` y `step={1}` sobre los índices de la lista; `value` guarda el índice y el formateador escribe el valor de la lista |
 | `config.showValue` | `Slider.ValueText` presente u omitido |
 | `config.showMarks` | `Slider.MarkerGroup` con un `Slider.Marker` por paso |
-| `config.showLimits` | Dos textos debajo de `Slider.Control`, fuera del control (por confirmar) |
+| `config.showLimits` | Dos textos con `data-dsdd-slider-min`/`data-dsdd-slider-max` debajo de `Slider.Control`, fuera del control (`aria-hidden="true"`) |
 | `config.min` | `min` |
 | `config.max` | `max` |
 | `config.step` | `step` |
 | `state.disabled` | `disabled` |
 | `accessibility.label` | `aria-label` en `Slider.Root` |
-| `accessibility.startLabel` | `aria-label` del primer `Slider.Thumb` (por confirmar) |
-| `accessibility.endLabel` | `aria-label` del segundo `Slider.Thumb` (por confirmar) |
+| `accessibility.startLabel` | `aria-label` del primer `Slider.Thumb` («Precio, mínimo» si hay `label`; solo en `range`) |
+| `accessibility.endLabel` | `aria-label` del segundo `Slider.Thumb` («Precio, máximo» si hay `label`; solo en `range`) |
 | `events.onValueChange` | `onValueChange`, que recibe `{ value }`: su primer elemento |
 | `events.onEndValueChange` | `onValueChange`, su segundo elemento |
 | `events.onChangeEnd` | `onValueChangeEnd` |
@@ -395,38 +395,47 @@ Estado en Web según el contrato: `beta`.
 
 #### Valor único
 
-```
-import { Slider } from '@chakra-ui/react'
+```tsx
+import { DsSlider } from '@coppel/dsdd/componentes'
 
-const [plazo, setPlazo] = useState([12])
+const [plazo, setPlazo] = useState(12)
 
-<Slider.Root value={plazo} onValueChange={(e) => setPlazo(e.value)} min={6} max={48} step={6}
-  data-testid="credit-term" getAriaValueText={(d) => formatearSlider(d.value, { format: 'number', unit: 'meses' })}>
-  <Slider.Label>Plazo</Slider.Label>
-  <Slider.ValueText />
-  <Slider.Control>
-    <Slider.Track><Slider.Range /></Slider.Track>
-    <Slider.Thumb index={0}><Slider.HiddenInput /></Slider.Thumb>
-  </Slider.Control>
-</Slider.Root>
+<DsSlider
+  label="Plazo"
+  unit="meses"
+  min={6}
+  max={48}
+  step={6}
+  value={plazo}
+  onValueChange={setPlazo}
+  data-testid="credit-term"
+/>
 ```
+
+`onValueChange` recibe el número, no el `{ value: [n] }` de `Slider.Root`: el DS lo desempaqueta y formatea el texto que anuncia el lector de pantalla con `format` y `unit`.
 
 #### Rango con búsqueda al soltar
 
-```
-const [precio, setPrecio] = useState([1299, 5000])
+```tsx
+const [desde, setDesde] = useState(1299)
+const [hasta, setHasta] = useState(5000)
 
-<Slider.Root value={precio} onValueChange={(e) => setPrecio(e.value)} onValueChangeEnd={(e) => buscar(e.value)}
-  min={0} max={20000} step={1} data-testid="filter-price">
-  <Slider.Label>Precio</Slider.Label>
-  <Slider.ValueText />
-  <Slider.Control>
-    <Slider.Track><Slider.Range /></Slider.Track>
-    <Slider.Thumb index={0} aria-label="Precio, mínimo"><Slider.HiddenInput /></Slider.Thumb>
-    <Slider.Thumb index={1} aria-label="Precio, máximo"><Slider.HiddenInput /></Slider.Thumb>
-  </Slider.Control>
-</Slider.Root>
+<DsSlider
+  variant="range"
+  label="Precio"
+  format="currency"
+  min={0}
+  max={20000}
+  value={desde}
+  onValueChange={setDesde}
+  endValue={hasta}
+  onEndValueChange={setHasta}
+  onChangeEnd={() => buscar(desde, hasta)}
+  data-testid="filter-price"
+/>
 ```
+
+Cada pulgar se anuncia con la etiqueta y su `startLabel` o `endLabel` («Mínimo» y «Máximo» si no se pasan), separados por una coma.
 
 ## Traducción a Figma
 
@@ -499,6 +508,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 23/11/2026 | Beta | Primera versión, propuesta desde el inventario de producción de las apps (Web no tenía Slider) |
+| 0.2.0 | 14/12/2026 | Beta | Implementado en web: DsSlider.jsx, receta slider.mjs, historias, cobertura y guía actualizada (CDS-T116 F5, tanda T3) |
 
 ## Contrato completo · JSON
 
@@ -880,5 +890,5 @@ Contenido íntegro de `componentes/slider/slider.contrato.json`, con SHA-1 `1915
 |---|---|
 | `componentes/slider/slider.contrato.json` | `191520e2342eaf651c788892f43b84cb2c14079d` |
 | `componentes/slider/slider.guia.md` | `f867e3398a40c8c7664691b43347083bba537135` |
-| `componentes/slider/slider.web.md` | `f823f8269daca7b710080daf5c8b0f05efbe5616` |
+| `componentes/slider/slider.web.md` | `4aa1e3cfed6dc1fcca3d742da330fb75c5f64599` |
 | `tokens/componentes/slider.tokens.json` | `37adf2badaf7ef9665c5f70a9bccc5583de9688a` |

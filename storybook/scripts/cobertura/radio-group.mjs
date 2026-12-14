@@ -2,7 +2,7 @@
 // con sus utilidades. También cubre los campos de «radio» (partOf: radio-group, sin historia web propia):
 // config.size, state.checked, state.invalid y state.disabled se comprueban aquí en Chrome; su cobertura
 // se declara con cubre('radio', …) al final.
-export default async function ({ contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, EVENTOS, porValor, porBooleano, porBinding, tecla }) {
+export default async function ({ contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, EVENTOS, porValor, porBooleano, porBinding, tecla, porAccesible }) {
   const c = contrato('radio-group'), h = 'componentes-entradas-radiogroup-web--principal'
   const size = de(c, 'config', 'size')
   const orientation = de(c, 'config', 'orientation')
@@ -265,4 +265,8 @@ export default async function ({ contrato, de, medir, tras, comprobar, cubre, to
   cubre('radio',
     'config.size', 'state.checked', 'state.invalid', 'state.disabled'
   )
+  // accessibility.* y componentId de las partes que solo existen en un estado, o de un hijo (tanda T3): con el centinela, en Chrome
+  await porAccesible('Radio', h, 'componentId', { hijo: 'radio', prop: 'radioTestId' })
+  await porAccesible('Radio', h, 'label', { hijo: 'radio', prop: 'radioAriaLabel' })
+  await porAccesible('Radio', h, 'hint', { hijo: 'radio', prop: 'radioHint' })
 }

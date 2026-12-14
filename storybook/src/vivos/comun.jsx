@@ -49,6 +49,10 @@ export function control(campo, etiqueta) {
     table: { type: { summary: 'sí / no' }, defaultValue: { summary: campo.default ? 'sí' : 'no' } } }
   return { name: etiqueta, description: '`' + campo.name + '` · ' + (campo.description || ''), control: campo.type === 'number' ? 'number' : 'text' }
 }
+// Las props de accesibilidad y de tests que la historia recibe por la URL (la cobertura las pinta con un centinela): las que declara
+// generar.mjs en «Accesibilidad y tests». Una historia que elige sus props una a una las pasa con `{...accesibles(a)}`
+const ACCESIBLES = /^(data-testid|aria-label|hint|accessibilityLabel|decorative|[a-z]+Label)$/
+export const accesibles = (a) => Object.fromEntries(Object.entries(a || {}).filter(([k, v]) => ACCESIBLES.test(k) && k !== 'label' && v !== undefined && v !== ''))
 export const de = (contrato, seccion, nombre) => contrato[seccion].find((x) => x.name === nombre)
 
 // Una rejilla con un ejemplar por valor, con el valor debajo

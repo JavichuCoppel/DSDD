@@ -20,7 +20,9 @@ import { fileURLToPath } from 'node:url'
 import { lanzarChrome, abrirPagina } from '../../herramientas/cdp.mjs'
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url)), RAIZ = path.join(AQUI, '..', '..')
-const dir = path.resolve(process.argv[2] || path.join(AQUI, '..', 'storybook-static'))
+// `--solo=a,b` limita la pasada a esos vivos (y sus hijos), para iterar rápido en un componente; la puerta y la publicación la pasan entera
+const SOLO = ((process.argv.find((a) => a.startsWith('--solo=')) || '').slice(7)).split(',').filter(Boolean)
+const dir = path.resolve(process.argv.slice(2).find((a) => !a.startsWith('--')) || path.join(AQUI, '..', 'storybook-static'))
 const datos = JSON.parse(fs.readFileSync(path.join(AQUI, '..', 'generado', 'tokens.json'), 'utf8'))
 const token = (n, tema) => { const t = tema && datos.temas[tema] ? datos.temas[tema].tokens[n] : undefined; return t !== undefined ? t : datos.tokens[n] }
 // Los estilos de texto del paquete (JSON resuelto, con su tamaño en móvil): el tamaño que pinta cada componente se compara con ellos
@@ -35,7 +37,7 @@ const de = (c, s, n) => c[s].find((x) => x.name === n)
 const { CONMUTABLES, recetas: RECETAS } = await import(path.join(RAIZ, 'generado', 'componentes', 'recetas.mjs'))
 // La población: los componentes vivos, que son los que tienen historias en src/vivos/ (como VIVOS en generar.mjs). Cada uno trae sus
 // comprobaciones en scripts/cobertura/<id>.mjs; uno sin ellas hace fallar la cobertura (tanda T0: antes la lista iba escrita aquí)
-const VIVOS = fs.readdirSync(path.join(AQUI, '..', 'src', 'vivos')).filter((f) => f.endsWith('.jsx') && f !== 'comun.jsx').map((f) => f.slice(0, -4)).sort()
+const VIVOS = fs.readdirSync(path.join(AQUI, '..', 'src', 'vivos')).filter((f) => f.endsWith('.jsx') && f !== 'comun.jsx').map((f) => f.slice(0, -4)).filter((id) => !SOLO.length || SOLO.includes(id)).sort()
 // Y sus hijos: los contratos con `partOf` de un vivo (stepper-step, radio…) no tienen historia propia; los pinta y los comprueba el padre,
 // y la guarda de completitud los exige igual (tanda T2: antes, el `cubre` de un hijo no lo pedía nadie)
 const HIJOS = fs.readdirSync(path.join(RAIZ, 'fuente', 'componentes')).filter((id) => fs.existsSync(path.join(RAIZ, 'fuente', 'componentes', id, `${id}.contrato.json`)))
@@ -102,8 +104,10 @@ const comprobar = (que, ok, detalle = '') => {
 // Lo genérico (tanda T1): por cada valor de un enum, en cada tema, pinta la historia con ese valor, lee y compara con lo que dicen los
 // tokens. `esperado(valor, tema)` devuelve { clave: valor }; un color (#…, rgb…, transparent) se compara canal a canal, lo demás tal cual
 const esColor = (x) => typeof x === 'string' && /^(#|rgb|transparent)/.test(x)
+const enumsVistos = new Set()
 async function porValor(nombre, historia, campo, { temas = [''], args = {}, leer, esperado }) {
   for (const tema of temas) for (const v of campo.values) {
+    if (actual) enumsVistos.add(`${actual}:${campo.name}=${v}`)
     const r = await medir(historia, { ...args, [campo.name]: v }, tema, leer), e = esperado(v, tema)
     for (const [k, x] of Object.entries(e)) {
       const ok = !!r && (esColor(x) ? igualColor(r[k], x) : String(r[k]) === String(x))
@@ -163,6 +167,50 @@ async function porBinding(nombre, historia, campo, valor, { args = {}, tema = ''
   bindingsVistos.add(actual + ':' + campo.name)
   cubre(actual, 'bindings.' + campo.name)
 }
+// Lo genérico de la accesibilidad y los tests (tanda T3): la T2 cerró con el hint del Radio en los tipos y no en el componente, y nada
+// lo miraba en Chrome. Pinta la historia con un CENTINELA en la prop y lo busca donde tiene que llegar: el componentId, en un único
+// data-testid; una propiedad de texto (label, hint, clearLabel…), en el nombre o la descripción accesibles de algún nodo, según el
+// árbol de accesibilidad que calcula Chrome (lo que oye un lector de pantalla); un booleano (decorative), ocultando más a la
+// tecnología de apoyo con true que con false (aria-hidden, role presentation). La prop sale de MAPA; para un HIJO, el centinela lo coloca
+// quien llama, en los `args` que monten la opción (`hijo: '<id>'`). `accion` enciende la parte que solo existe en un estado (escribir
+// para que salga el botón de borrar). Tras las comprobaciones de cada vivo, lo que su fichero no probó se prueba con los args por defecto
+const CENTINELA = 'centinela-dsdd'
+const LEER_ACCESIBLE = `function(v){ var c = ${JSON.stringify(CENTINELA)}, todos = [v].concat([].slice.call(v.querySelectorAll('*')));
+  return { ids: todos.filter(function(e){ return e.getAttribute('data-testid') === c }).length,
+    ocultos: todos.filter(function(e){ return e.getAttribute('aria-hidden') === 'true' || /^(presentation|none)$/.test(e.getAttribute('role') || '') }).length } }`
+const accesiblesVistos = new Set()
+async function porAccesible(nombre, historia, campo, { args = {}, accion = null, hijo = null, prop = undefined } = {}) {
+  const id = hijo || actual, clave = campo === 'componentId' ? 'componentId' : 'accessibility.' + campo
+  const def = campo === 'componentId' ? null : (contrato(id).accessibility.properties || []).find((x) => x.name === campo)
+  if (campo !== 'componentId' && !def) throw new Error(`porAccesible(${nombre}): ${id} no tiene accessibility.${campo}`)
+  const p = prop !== undefined ? prop : hijo ? null : (MAPA[actual] || {})[clave]
+  const lee = async (valor) => {
+    const a = { ...args }; if (p) a[p] = valor
+    if (!(await medir(historia, a, '', 'function(){ return true }'))) return null
+    if (accion) await tras(accion, 'function(){ return true }')
+    await quieta()
+    return tras('function(){}', LEER_ACCESIBLE)
+  }
+  if (campo === 'componentId') {
+    const r = await lee(CENTINELA)
+    comprobar(`${nombre} componentId: llega a un único data-testid`, !!r && r.ids === 1, r ? `${r.ids} elementos con él` : 'no se pintó')
+  } else if (def.type === 'boolean') {
+    const si = await lee(true), no = await lee(false)
+    comprobar(`${nombre} accessibility.${campo}: con true se oculta más a la tecnología de apoyo que con false`, !!si && !!no && si.ocultos > no.ocultos, si && no ? `${si.ocultos} y ${no.ocultos}` : 'no se pintó')
+  } else {
+    const r = await lee(CENTINELA), arbol = r ? await pg.accesibilidad() : []
+    const donde = arbol.filter((n) => n.nombre.includes(CENTINELA) || n.descripcion.includes(CENTINELA)).map((n) => n.rol)
+    comprobar(`${nombre} accessibility.${campo}: llega al nombre o la descripción accesibles (árbol de Chrome)`, !!r && donde.length > 0, r ? 'ningún nodo del árbol de accesibilidad lo lleva' : 'no se pintó')
+  }
+  accesiblesVistos.add(id + ':' + clave)
+  cubre(id, clave)
+}
+// La historia Principal de un vivo, por el título que le da generar.mjs (Componentes/<Grupo>/<Nombre>/Web)
+const historiaDe = (id) => {
+  const f = path.join(AQUI, '..', 'src', 'generado', 'componentes', id, 'Web.stories.jsx')
+  const m = fs.existsSync(f) && fs.readFileSync(f, 'utf8').match(/title: "([^"]+)"/)
+  return m ? m[1].toLowerCase().replace(/\//g, '-').replace(/\s+/g, '-') + '--principal' : null
+}
 // Lo que la parte 2 pinta y comprueba, campo a campo. Al final, cada config, estado y evento del contrato tiene que estar aquí: un campo
 // nuevo en el contrato sin su comprobación en Chrome hace fallar la cobertura (el plan pide «config, valores, estados y eventos»)
 const enChrome = new Set(), cubre = (id, ...campos) => campos.forEach((x) => enChrome.add(id + ':' + x))
@@ -171,6 +219,9 @@ const enChrome = new Set(), cubre = (id, ...campos) => campos.forEach((x) => enC
 const SECCIONES = ['config', 'data', 'state', 'events', 'bindings']
 const dts = fs.readFileSync(path.join(RAIZ, 'generado', 'componentes', 'index.d.ts'), 'utf8')
 const informe = []
+// Qué prop del componente lleva su componentId y cada propiedad de accesibilidad del contrato (de los comentarios de los tipos):
+// porAccesible las pinta con un centinela en Chrome (tanda T3)
+const MAPA = {}, ENUMS = {} // ENUMS[id] = [{ campo, prop }]: cada config enum de un vivo con la prop que lo lleva
 for (const id of VIVOS) {
   const c = contrato(id), nombre = 'Ds' + id.split('-').map((x) => x[0].toUpperCase() + x.slice(1)).join('') + 'Props'
   const bloque = (dts.match(new RegExp(`export interface ${nombre}[^{]*\\{([\\s\\S]*?)\\n\\}`)) || [])[1]
@@ -185,6 +236,8 @@ for (const id of VIVOS) {
     const refs = [...p.comentario.matchAll(/\b(config|data|state|events|bindings|accessibility)\.([A-Za-z]+)/g)].map((m) => [m[1], m[2]])
     refs.forEach(([s, n]) => citados.add(s + '.' + n))
     const propia = /^(Solo en web|componentId)\b/.test(p.comentario)
+    if (/^componentId\b/.test(p.comentario)) { citados.add('componentId'); (MAPA[id] = MAPA[id] || {}).componentId = p.prop }
+    for (const [s, n] of refs) if (s === 'accessibility') (MAPA[id] = MAPA[id] || {})['accessibility.' + n] = p.prop
     comprobar(`${id}: la prop ${p.prop} dice de qué campo del contrato sale (o «Solo en web»)`, refs.length > 0 || propia, p.comentario || 'sin comentario')
     for (const [s, n] of refs) comprobar(`${id}: la prop ${p.prop} cita ${s}.${n}, y el contrato lo tiene`, existe(s, n))
     // Un enum: la unión del tipo, igual a los valores del contrato
@@ -193,9 +246,10 @@ for (const id of VIVOS) {
     if (campo && campo.type === 'enum') {
       const union = [...p.tipo.matchAll(/"([^"]+)"/g)].map((m) => m[1])
       comprobar(`${id}: los valores de ${p.prop} son los de config.${campo.name}`, union.join('|') === campo.values.join('|'), union.join(' · '))
+      ;(ENUMS[id] = ENUMS[id] || []).push({ campo, prop: p.prop })
     }
   }
-  const pedidos = [...SECCIONES.flatMap((s) => (c[s] || []).map((x) => s + '.' + x.name)), ...(c.accessibility.properties || []).map((x) => 'accessibility.' + x.name)]
+  const pedidos = ['componentId', ...SECCIONES.flatMap((s) => (c[s] || []).map((x) => s + '.' + x.name)), ...(c.accessibility.properties || []).map((x) => 'accessibility.' + x.name)]
   const faltan = pedidos.filter((x) => !citados.has(x))
   faltan.forEach((x) => comprobar(`${id}: el contrato pide ${x} y el componente no tiene prop para él`, false))
   informe.push(`${id}: ${pedidos.length - faltan.length} de ${pedidos.length} campos del contrato con prop · ${props.filter((p) => /^Solo en web/.test(p.comentario)).length} props solo de web`)
@@ -207,12 +261,24 @@ const ANCHO = 900, MOVIL = 390
 const ventana = (w = ANCHO) => pg.cambiarAncho(w)
 // «Reducir movimiento»: `movimiento('reduce')` y después `movimiento()`; el tema del sistema se queda en claro
 const movimiento = (valor = 'no-preference') => pg.esquema('light', valor)
-const utiles = { contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, EVENTOS, PISTA, ESCRIBIR, ESTILO, CONMUTABLES, porValor, porBooleano, porBinding, tecla: pg.tecla, letra, ventana, MOVIL, movimiento }
+const utiles = { contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, EVENTOS, PISTA, ESCRIBIR, ESTILO, CONMUTABLES, porValor, porBooleano, porBinding, porAccesible, CENTINELA, tecla: pg.tecla, letra, ventana, MOVIL, movimiento }
 for (const id of VIVOS) {
   const f = path.join(AQUI, 'cobertura', `${id}.mjs`)
   if (!fs.existsSync(f)) { comprobar(`${id}: tiene sus comprobaciones en Chrome (scripts/cobertura/${id}.mjs)`, false); continue }
   actual = id
   await (await import(f)).default(utiles)
+  // Lo que su fichero no probó de accesibilidad y componentId, con los args por defecto de su historia
+  for (const clave of Object.keys(MAPA[id] || {})) if (!accesiblesVistos.has(id + ':' + clave)) {
+    const h = historiaDe(id)
+    if (!h) { comprobar(`${id}: encuentro su historia Principal para probar ${clave}`, false); continue }
+    await porAccesible(`${id} (genérico)`, h, clave === 'componentId' ? 'componentId' : clave.slice('accessibility.'.length))
+  }
+  // Cada valor de cada enum de config se PINTA sin error en su historia Principal (los que porValor ya pintó, no se repiten). Observa el
+  // componente, no lo que declara su fichero con `cubre`: así cayó el SegmentedButton con type=icon, que se rompía al pintarse (T3)
+  for (const { campo, prop } of ENUMS[id] || []) for (const v of campo.values) if (!enumsVistos.has(`${id}:${campo.name}=${v}`)) {
+    const h = historiaDe(id), r = h && await medir(h, { [prop]: v }, '', `function(){ return true }`)
+    comprobar(`${id}: config.${campo.name}=${v} se pinta sin error`, r === true, h ? 'no se pintó (¿error al pintar?)' : 'sin historia Principal')
+  }
   actual = null
 }
 
@@ -226,6 +292,9 @@ for (const [id, padre] of [...VIVOS.map((v) => [v, v]), ...HIJOS]) {
   }
   for (const x of (c.config || []).filter((x) => x.type === 'boolean')) {
     comprobar(`${id}: config.${x.name} se prueba con porBooleano (true y false se ven distintos)`, booleanos.has(`${padre}:${x.name}`))
+  }
+  for (const clave of ['componentId', ...(c.accessibility.properties || []).map((x) => 'accessibility.' + x.name)]) {
+    comprobar(`${id}: ${clave} se prueba en Chrome con porAccesible`, accesiblesVistos.has(`${id}:${clave}`))
   }
   for (const x of c.bindings || []) {
     comprobar(`${id}: bindings.${x.name} se prueba controlado con porBinding`, bindingsVistos.has(`${padre}:${x.name}`))
@@ -252,6 +321,7 @@ for (const id of VIVOS) {
 
 cdp.cerrar(); srv.close()
 informe.forEach((l) => console.log('  ' + l))
+if (SOLO.length) console.log(`  (solo ${VIVOS.join(', ')}: la puerta pasa la cobertura entera)`)
 console.log(`cobertura de los componentes vivos (contrato ↔ props, y contrato y tokens contra el componente pintado): ${cuenta.ok} de ${cuenta.total}`)
 fallos.forEach((f) => console.log('  ✗ ' + f))
 process.exit(fallos.length ? 1 : 0)

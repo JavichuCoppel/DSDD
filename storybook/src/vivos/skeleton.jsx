@@ -2,7 +2,7 @@
 import React from 'react'
 import { DsSkeleton } from '@coppel/dsdd/componentes'
 import contrato from '@fuente/componentes/skeleton/skeleton.contrato.json'
-import { decoradores, control, de, Rejilla } from './comun.jsx'
+import { decoradores, accesibles, control, de, Rejilla } from './comun.jsx'
 
 const variant = de(contrato, 'config', 'variant')
 const lines = de(contrato, 'config', 'lines')
@@ -11,6 +11,7 @@ const pintar = (a) => (
     <DsSkeleton
       variant={a.variant}
       lines={a.lines}
+      {...accesibles(a)}
       style={a.variant === 'circle' ? { width: 48, height: 48 } : a.variant === 'rectangle' ? { width: '100%', height: 80 } : {}}
     />
   </div>

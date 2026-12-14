@@ -9,6 +9,10 @@ Cada versión de la fuente de verdad, con lo que cambió. Se genera de las versi
 cada número, en [Estados y versiones](#/empezar/estados-y-versiones); los cambios de un componente, en su ficha, pestaña Historial.
 Lo anterior al 03/11/2026, en el [historial del site anterior](#/empezar/historial-site-anterior).
 
+## 14 de diciembre de 2026
+
+- **v10.11.0** · T3 de F5: entradas complejas en React (Select, PinField, DatePicker, Slider, SelectionCard, VariantSelector y SegmentedButton).
+
 ## 13 de diciembre de 2026
 
 - **v10.10.1** · El Tag también elige sin filtrar (CDS-T129).

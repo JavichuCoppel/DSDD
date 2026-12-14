@@ -6,16 +6,16 @@ technologies:
   chakra-ui:
     name: Chakra UI
     status: beta
-    version: 0.1.0
-    updated: 13/11/2026
-    base: Select de Chakra UI v3 (combobox de solo selección), envuelto en DsSelect con una receta propia del DS
+    version: 0.3.0
+    updated: 14/12/2026
+    base: DsSelect de @coppel/dsdd/componentes, sobre Select de Chakra UI v3 (combobox de solo selección) con receta propia del DS
 ---
 
 # Select · Web
 
 ## Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsSelect` (`@coppel/dsdd/componentes`) |
 |---|---|
 | `componentId` | `data-testid` en `Select.Trigger` |
 | `data.label` | `Select.Label` |
@@ -27,7 +27,7 @@ technologies:
 | `config.size` | `size` (receta del DS) |
 | `config.required` | `required` en `Field.Root`, con `Field.RequiredIndicator` |
 | `state.invalid` | `invalid` en `Field.Root` |
-| `state.readOnly` | `readOnly` en `Select.Root` |
+| `state.readOnly` | `readOnly` en `DsSelect` (Chakra no lo soporta de forma nativa; el DS lo bloquea con guardas en `onValueChange` y `onOpenChange`, y añade `data-readonly` en `Field.Root` para los tokens de color) |
 | `state.disabled` | `disabled` en `Select.Root` |
 | `accessibility.hint` | `aria-describedby`, hacia un texto de la pantalla |
 | `events.onValueChange` | `onValueChange`, que recibe `{ value }`: el DS entrega `value[0]` |
@@ -81,19 +81,21 @@ Los colores salen de los tokens `select.*` y `select-option.*`, que cambian con 
 ### Básico
 
 ```
-import { DsSelect } from '@coppel/dsdd'
+import { DsSelect } from '@coppel/dsdd/componentes'
 
-const estados = [{ value: 'nl', label: 'Nuevo León' }, { value: 'jal', label: 'Jalisco' }]
 const [estado, setEstado] = useState('')
 
 <DsSelect
   label="Estado de entrega"
   placeholder="Elige un estado"
-  options={estados}
   value={estado}
   onValueChange={setEstado}
   data-testid="checkout-delivery-state"
-/>
+>
+  <DsSelect.Option value="nl" label="Nuevo León" />
+  <DsSelect.Option value="jal" label="Jalisco" />
+  <DsSelect.Option value="cdmx" label="Ciudad de México" disabled />
+</DsSelect>
 ```
 
 ## Ciclo de vida
@@ -104,3 +106,4 @@ const [estado, setEstado] = useState('')
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.2.1 | 17/11/2026 | Beta | Sin cambios en esta plataforma: el SelectOption de iOS pasa a not-applicable |
 | 0.2.2 | 13/12/2026 | Beta | El SegmentedButton en la Definición y en la regla del número de opciones de la guía, contrato 0.3.1 (CDS-T126). Sin cambios en esta plataforma |
+| 0.3.0 | 14/12/2026 | Beta | Componente React `DsSelect` implementado (CDS-T116 F5, T3): `DsSelect.Option` como hijo, `createListCollection` del contrato, Portal con herencia de tema, `readOnly` bloqueado con guardas, validación en `focusout` con `relatedTarget` |

@@ -6,16 +6,16 @@ technologies:
   chakra-ui:
     name: Chakra UI
     status: beta
-    version: 0.1.0
-    updated: 23/11/2026
-    base: RadioGroup.Item de Chakra UI v3 sin su control redondo (con RadioGroup.ItemHiddenInput y RadioGroup.ItemText), con la receta del DS y el Price del DS
+    version: 0.2.0
+    updated: 14/12/2026
+    base: DsVariantSelector.Option de @coppel/dsdd/componentes, sobre RadioGroup.Item de Chakra UI v3 sin su control redondo (con RadioGroup.ItemHiddenInput, RadioGroup.ItemText y RadioGroup.ItemContext), con la receta dsddVariantSelector y DsPrice del DS
 ---
 
 # VariantSelectorOption · Web
 
 ## Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsVariantSelector.Option` (`@coppel/dsdd/componentes`) |
 |---|---|
 | `componentId` | `data-testid` en `RadioGroup.Item` |
 | `data.value` | `value` |
@@ -27,7 +27,7 @@ technologies:
 | `config.type` | El `type` del `DsVariantSelector` |
 | `state.selected` | Lo calcula Chakra: el `value` del `RadioGroup.Item` es el del `RadioGroup.Root` |
 | `state.soldOut` | `disabled` en el `RadioGroup.Item`, con «agotada» en un texto oculto dentro de la etiqueta y el tachado con `aria-hidden` |
-| `state.invalid` | El `invalid` del `RadioGroup.Root` (por confirmar) |
+| `state.invalid` | El `invalid` del `DsVariantSelector` padre, propagado por contexto; cambia los tokens de borde y fondo del DS |
 | `state.disabled` | `disabled` en el `RadioGroup.Item` |
 | `accessibility.label` | `aria-label` |
 | `accessibility.hint` | `aria-describedby`, hacia un texto de la pantalla |
@@ -70,22 +70,21 @@ technologies:
 ### Básico
 
 ```
-<RadioGroup.Item value="26" data-testid="product-size-26">
-  <RadioGroup.ItemHiddenInput />
-  <RadioGroup.ItemText>26</RadioGroup.ItemText>
-  <DsPrice size="sm" variant="sale" value={699} previousValue={899} />
-</RadioGroup.Item>
+import { DsVariantSelector } from '@coppel/dsdd/componentes'
+
+<DsVariantSelector type="text" label="Talla" value={size} onValueChange={(v) => setSize(v)}>
+  <DsVariantSelector.Option value="26" label="26" price={699} previousPrice={899} data-testid="product-size-26" />
+  <DsVariantSelector.Option value="27" label="27" price={899} soldOut />
+</DsVariantSelector>
 ```
 
-### Agotada
+### Con muestra de color
 
 ```
-<RadioGroup.Item value="27" disabled>
-  <RadioGroup.ItemHiddenInput />
-  <RadioGroup.ItemText>27<VisuallyHidden>, agotada</VisuallyHidden></RadioGroup.ItemText>
-  <Text aria-hidden>Agotada</Text>
-  <SoldOutLine aria-hidden />
-</RadioGroup.Item>
+<DsVariantSelector type="swatch" label="Color" value={color} onValueChange={(v) => setColor(v)}>
+  <DsVariantSelector.Option value="azul-marino" label="Azul marino" swatch="#1F2A44" />
+  <DsVariantSelector.Option value="negro" label="Negro" swatch="#1A1A1A" soldOut />
+</DsVariantSelector>
 ```
 
 ## Ciclo de vida
@@ -93,3 +92,4 @@ technologies:
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 23/11/2026 | Beta | Propuesta desde el SizeChip y el ColorSelector de producción, con la API del contrato |
+| 0.2.0 | 14/12/2026 | Beta | Componente implementado como DsVariantSelector.Option; ejemplos actualizados a la API del DS; «por confirmar» resueltos |

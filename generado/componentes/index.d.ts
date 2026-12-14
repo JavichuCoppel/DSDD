@@ -1,10 +1,10 @@
 // Generado por herramientas/componentes/compilar.mjs. No editar: se regenera con «npm run componentes».
-import type { ReactNode, ChangeEvent, FocusEvent, MouseEventHandler, ButtonHTMLAttributes, HTMLAttributes, ForwardRefExoticComponent, RefAttributes, ElementType } from 'react'
+import type { ReactNode, ReactElement, ChangeEvent, FocusEvent, MouseEventHandler, ButtonHTMLAttributes, HTMLAttributes, ForwardRefExoticComponent, RefAttributes, ElementType } from 'react'
 import type { SystemContext } from '@chakra-ui/react'
 
 export declare const dsddSystem: SystemContext
 /** El proveedor del DSDD. El tema oscuro (Coppel Dark) se activa con la clase `dark` en un antepasado. */
-export declare function DsProvider(props: { children?: ReactNode }): JSX.Element
+export declare function DsProvider(props: { children?: ReactNode }): ReactElement
 
 type Nativos = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'disabled'>
 
@@ -15,6 +15,8 @@ export interface DsAvatarProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'ch
   /** state.status — disponibilidad; none no pinta el punto */ status?: 'none' | 'available' | 'unavailable' | 'inactive'
   /** accessibility.label — nombre accesible alternativo (si es distinto de data.name) */ label?: string
   /** accessibility.decorative — aria-hidden; el nombre ya está escrito al lado */ decorative?: boolean
+
+  /** componentId */ 'data-testid'?: string
 }
 export interface DsBadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
   /** config.variant */ variant?: "neutral" | "info" | "success" | "warning" | "error" | "promotion"
@@ -106,7 +108,40 @@ export interface DsCounterBadgeProps extends HTMLAttributes<HTMLSpanElement> {
   /** data.count — cuántos elementos hay; con 0 no se pinta nada */ count?: number
   /** accessibility.label — texto que el lector anuncia en lugar del ancla */ accessibilityLabel?: string
   /** Solo en web — el elemento del ancla (anchored) o el texto previo (inline) */ children?: React.ReactNode
+
+  /** componentId */ 'data-testid'?: string
 }
+export interface DsDatePickerProps {
+  /** data.label */ label: string
+  /** data.helperText */ helperText?: string
+  /** data.errorText */ errorText?: string
+  /** config.size */ size?: "sm" | "md" | "lg"
+  /** config.displayFormat */ displayFormat?: "long" | "short"
+  /** config.unavailableDates (AAAA-MM-DD) */ unavailableDates?: string[]
+  /** config.required */ required?: boolean
+  /** config.min (AAAA-MM-DD) */ min?: string
+  /** config.max (AAAA-MM-DD) */ max?: string
+  /** bindings.value (AAAA-MM-DD o '') */ value?: string
+  /** Solo en web: valor inicial sin controlarlo (AAAA-MM-DD o '') */ defaultValue?: string
+  /** bindings.open */ open?: boolean
+  /** Solo en web: estado inicial del calendario sin controlarlo */ defaultOpen?: boolean
+  /** events.onValueChange (AAAA-MM-DD o '') */ onValueChange?: (valor: string) => void
+  /** events.onOpenChange */ onOpenChange?: (abierto: boolean) => void
+  /** state.invalid (sin él, lo decide validation al salir del campo) */ invalid?: boolean
+  /** state.readOnly */ readOnly?: boolean
+  /** state.disabled */ disabled?: boolean
+  /** accessibility.hint */ hint?: string
+  /** accessibility.calendarButtonLabel */ calendarButtonLabel?: string
+  /** accessibility.previousMonthLabel */ previousMonthLabel?: string
+  /** accessibility.nextMonthLabel */ nextMonthLabel?: string
+  /** Solo en web: nombre para el formulario HTML (AAAA-MM-DD) */ name?: string
+  /** Solo en web: id del input (si no, uno propio) */ id?: string
+  /** Solo en web */ onFocus?: (e: FocusEvent<HTMLInputElement>) => void
+  /** Solo en web */ onBlur?: (e: FocusEvent<HTMLInputElement>) => void
+  /** componentId, en el input */ 'data-testid'?: string
+}
+export declare const DsDatePicker: ForwardRefExoticComponent<DsDatePickerProps & RefAttributes<HTMLInputElement>>
+
 export interface DsDisplayProps extends Omit<HTMLAttributes<HTMLHeadingElement>, 'children'> {
   /** config.color */ color?: "default" | "inverse"
   /** config.align */ align?: "start" | "center" | "end"
@@ -176,6 +211,29 @@ export interface DsNumberFieldProps {
 }
 export declare const DsNumberField: ForwardRefExoticComponent<DsNumberFieldProps & RefAttributes<HTMLInputElement>>
 
+export interface DsPinFieldProps {
+  /** data.label */ label: string
+  /** data.helperText */ helperText?: ReactNode
+  /** data.errorText */ errorText?: ReactNode
+  /** config.type */ type?: "numeric" | "alphanumeric"
+  /** config.size */ size?: "sm" | "md" | "lg"
+  /** config.length: de 4 a 8 */ length?: number
+  /** config.mask */ mask?: boolean
+  /** config.autocomplete */ autoComplete?: string
+  /** bindings.value (modo controlado) */ value?: string
+  /** Solo en web: valor inicial sin controlarlo */ defaultValue?: string
+  /** events.onValueChange */ onValueChange?: (valor: string) => void
+  /** events.onComplete */ onComplete?: (valor: string) => void
+  /** state.invalid */ invalid?: boolean
+  /** state.readOnly */ readOnly?: boolean
+  /** state.disabled */ disabled?: boolean
+  /** accessibility.hint */ hint?: string
+  /** accessibility.positionLabel: plantilla con {posición} y {total} */ positionLabel?: string
+  /** Solo en web: nombre en el formulario HTML */ name?: string
+  /** componentId, en el input */ 'data-testid'?: string
+}
+export declare const DsPinField: ForwardRefExoticComponent<DsPinFieldProps & RefAttributes<HTMLInputElement>>
+
 export interface DsPriceProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
   /** config.variant */ variant?: "regular" | "sale" | "range" | "pending"
   /** config.size */ size?: "sm" | "md" | "lg"
@@ -184,6 +242,8 @@ export interface DsPriceProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'chi
   /** data.maxValue — precio máximo (range) */ maxValue?: number
   /** data.previousValue — precio anterior (sale) */ previousValue?: number
   /** data.discountPercent — porcentaje de descuento (sale) */ discountPercent?: number
+
+  /** componentId */ 'data-testid'?: string
 }
 export interface DsProgressBarProps extends HTMLAttributes<HTMLDivElement> {
   /** data.label: qué se está completando; es también el nombre accesible de la barra */ label?: string
@@ -253,6 +313,97 @@ export interface DsSearchFieldProps {
 }
 export declare const DsSearchField: ForwardRefExoticComponent<DsSearchFieldProps & RefAttributes<HTMLInputElement>>
 
+export interface DsSegmentedButtonItemProps extends HTMLAttributes<HTMLElement> {
+  /** data.value: el valor que identifica la opción (required) */ value: string
+  /** data.icon: icono de la librería, como elemento (solo con config.type icon en el padre) */ icon?: ReactNode
+  /** data.label: nombre de la opción (required) */ label: string
+  /** data.detail: texto de detalle debajo de la etiqueta (solo con config.type detail en el padre) */ detail?: string
+  /** state.selected: si esta opción es la elegida (lo gestiona el padre) */ selected?: boolean
+  /** state.disabled: esta opción no se puede elegir */ disabled?: boolean
+  /** accessibility.hint: pista adicional para el lector de pantalla */ hint?: string
+  /** componentId */ 'data-testid'?: string
+}
+export interface DsSegmentedButtonProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
+  /** bindings.value: el valor del segmento elegido (string) */ value?: string
+  /** Solo en web: valor inicial sin controlarlo */ defaultValue?: string
+  /** events.onValueChange: se llama con el valor del segmento elegido */ onValueChange?: (valor: string) => void
+  /** config.type: qué muestran los segmentos */ type?: "text" | "detail" | "icon"
+  /** config.fullWidth: ocupa todo el ancho de su contenedor */ fullWidth?: boolean
+  /** config.emphasized: el segmento elegido va relleno del color de marca */ emphasized?: boolean
+  /** accessibility.label: nombre accesible del grupo (required si no hay título visible) */ 'aria-label'?: string
+  /** componentId */ 'data-testid'?: string
+  /** Solo en web: los DsSegmentedButton.Item que forman las opciones */ children?: React.ReactNode
+}
+export declare const DsSegmentedButton: ForwardRefExoticComponent<DsSegmentedButtonProps & RefAttributes<HTMLElement>> & {
+  Item: ForwardRefExoticComponent<DsSegmentedButtonItemProps & RefAttributes<HTMLElement>>
+}
+export interface DsSelectProps {
+  /** data.label */ label: string
+  /** data.placeholder */ placeholder?: string
+  /** data.helperText */ helperText?: ReactNode
+  /** data.errorText */ errorText?: ReactNode
+  /** config.size */ size?: "sm" | "md" | "lg"
+  /** config.required */ required?: boolean
+  /** bindings.value (modo controlado) */ value?: string
+  /** Solo en web: valor inicial sin controlarlo */ defaultValue?: string
+  /** events.onValueChange */ onValueChange?: (valor: string) => void
+  /** bindings.open (modo controlado) */ open?: boolean
+  /** Solo en web: apertura inicial sin controlarla */ defaultOpen?: boolean
+  /** events.onOpenChange */ onOpenChange?: (abierto: boolean) => void
+  /** state.invalid */ invalid?: boolean
+  /** state.readOnly */ readOnly?: boolean
+  /** state.disabled */ disabled?: boolean
+  /** accessibility.hint */ hint?: string
+  /** Solo en web: nombre en el formulario HTML */ name?: string
+  /** Solo en web: los hijos son DsSelect.Option */ children?: ReactNode
+  /** componentId, en Select.Trigger */ 'data-testid'?: string
+}
+export interface DsSelectOptionProps {
+  /** data.value */ value: string
+  /** data.label */ label: string
+  /** state.disabled */ disabled?: boolean
+  /** accessibility.hint */ hint?: string
+  /** componentId */ 'data-testid'?: string
+}
+export declare const DsSelect: ForwardRefExoticComponent<DsSelectProps & RefAttributes<HTMLButtonElement>> & {
+  /** Una opción de la lista. Solo como hijo directo de DsSelect. */
+  Option: ForwardRefExoticComponent<DsSelectOptionProps & RefAttributes<HTMLDivElement>>
+}
+
+export interface DsSelectionCardProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
+  /** data.label: leyenda del grupo, encima de las tarjetas */ label?: string
+  /** data.helperText: texto de apoyo cuando no hay error */ helperText?: string
+  /** data.errorText: descripción del error */ errorText?: string
+  /** config.size */ size?: "sm" | "md"
+  /** config.orientation */ orientation?: "vertical" | "horizontal"
+  /** config.layout */ layout?: "inline" | "stacked"
+  /** config.labelHidden: oculta la leyenda visualmente (sigue siendo el nombre accesible del grupo) */ labelHidden?: boolean
+  /** config.required: exige que se elija una tarjeta antes de enviar */ required?: boolean
+  /** state.invalid: fuerza el estado de error desde fuera */ invalid?: boolean
+  /** state.disabled: desactiva todo el grupo */ disabled?: boolean
+  /** bindings.value: valor seleccionado (modo controlado) */ value?: string
+  /** Solo en web: valor inicial sin controlarlo */ defaultValue?: string
+  /** events.onValueChange: se llama con el value de la tarjeta elegida */ onValueChange?: (valor: string) => void
+  /** accessibility.label: nombre accesible alternativo (si se omite, usa data.label) */ 'aria-label'?: string
+  /** accessibility.hint: pista adicional enlazada con aria-describedby */ hint?: string
+  /** Solo en web: nombre del grupo en el formulario nativo */ name?: string
+  /** Solo en web: las tarjetas del grupo, como DsSelectionCard.Option */ children: ReactNode
+  /** componentId */ 'data-testid'?: string
+}
+export interface DsSelectionCardOptionProps {
+  /** data.value: el valor que aporta al grupo al elegirse */ value: string
+  /** data.label: título de la tarjeta */ label: string
+  /** data.icon: icono de la librería del DS que ilustra la opción (como nodo de React) */ icon?: ReactNode
+  /** data.description: lo que distingue esta opción de las demás */ description?: string
+  /** state.disabled: desactiva solo esta tarjeta */ disabled?: boolean
+  /** accessibility.label: nombre accesible alternativo para esta tarjeta */ 'aria-label'?: string
+  /** accessibility.hint: pista para el lector de pantalla que no está en la pantalla */ hint?: string
+  /** componentId */ 'data-testid'?: string
+}
+export declare const DsSelectionCard: ForwardRefExoticComponent<DsSelectionCardProps & RefAttributes<HTMLElement>> & {
+  /** Una tarjeta del grupo. Solo como hijo directo de DsSelectionCard. */
+  Option: ForwardRefExoticComponent<DsSelectionCardOptionProps & RefAttributes<HTMLElement>>
+}
 export interface DsSkeletonProps extends HTMLAttributes<HTMLElement> {
   /** config.variant */ variant?: "text" | "circle" | "rectangle"
   /** config.lines: solo en text, el número de líneas */ lines?: number
@@ -261,6 +412,34 @@ export interface DsSkeletonProps extends HTMLAttributes<HTMLElement> {
 }
 export declare const DsSkeleton: ForwardRefExoticComponent<DsSkeletonProps & RefAttributes<HTMLElement>>
 
+export interface DsSliderProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
+  /** data.label: qué se elige, a la izquierda de la fila de arriba; nombre accesible si no hay accessibility.label */ label?: string
+  /** data.unit: unidad que sigue a la cifra cuando el formato es numérico («meses», «quincenas») */ unit?: string
+  /** config.variant */ variant?: "single" | "range"
+  /** config.size */ size?: "md" | "lg"
+  /** config.format */ format?: "number" | "currency" | "percent"
+  /** config.values: lista de los únicos valores posibles, de menor a mayor; sustituye a min/max/step */ values?: number[]
+  /** config.showValue: pinta el valor elegido a la derecha de la etiqueta */ showValue?: boolean
+  /** config.showMarks: pinta un punto por cada paso */ showMarks?: boolean
+  /** config.showLimits: pinta min y max debajo de la pista */ showLimits?: boolean
+  /** config.min */ min?: number
+  /** config.max */ max?: number
+  /** config.step */ step?: number
+  /** state.disabled: no se puede cambiar ni enfocar */ disabled?: boolean
+  /** bindings.value: valor elegido (modo controlado) o extremo inferior del rango */ value?: number
+  /** Solo en web: valor inicial sin controlarlo */ defaultValue?: number
+  /** events.onValueChange: se llama con el nuevo value */ onValueChange?: (valor: number) => void
+  /** bindings.endValue: extremo superior del rango en modo range */ endValue?: number
+  /** Solo en web: valor inicial del extremo superior sin controlarlo */ defaultEndValue?: number
+  /** events.onEndValueChange: se llama con el nuevo endValue; solo en range */ onEndValueChange?: (valor: number) => void
+  /** events.onChangeEnd: se llama al terminar un cambio (soltar el pulgar, tocar la pista o tras una tecla) */ onChangeEnd?: () => void
+  /** accessibility.label: nombre accesible cuando no hay etiqueta visible */ 'aria-label'?: string
+  /** accessibility.startLabel: nombre del pulgar inferior en el rango */ startLabel?: string
+  /** accessibility.endLabel: nombre del pulgar superior en el rango */ endLabel?: string
+  /** Solo en web: name del input oculto para formularios; uno por pulgar */ name?: string
+  /** componentId */ 'data-testid'?: string
+}
+export declare const DsSlider: ForwardRefExoticComponent<DsSliderProps & RefAttributes<HTMLElement>>
 export interface DsSpinnerProps extends HTMLAttributes<HTMLDivElement> {
   /** data.label: qué se está cargando; siempre requerido y anunciado */ label: string
   /** config.size */ size?: "sm" | "md" | "lg"
@@ -399,3 +578,37 @@ export interface DsTextProps extends Omit<HTMLAttributes<HTMLParagraphElement>, 
   /** componentId */ 'data-testid'?: string
 }
 export declare const DsText: ForwardRefExoticComponent<DsTextProps & RefAttributes<HTMLParagraphElement>>
+
+export interface DsVariantSelectorProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
+  /** data.label: leyenda del grupo («Talla», «Color»), sin dos puntos */ label?: string
+  /** data.helperText: texto de apoyo cuando no hay error */ helperText?: string
+  /** data.errorText: descripción del error */ errorText?: string
+  /** config.type */ type?: "text" | "swatch"
+  /** config.required: exige que se elija una opción antes de enviar */ required?: boolean
+  /** state.invalid: fuerza el estado de error desde fuera */ invalid?: boolean
+  /** state.disabled: desactiva todo el grupo */ disabled?: boolean
+  /** bindings.value: valor seleccionado (modo controlado) */ value?: string
+  /** Solo en web: valor inicial sin controlarlo */ defaultValue?: string
+  /** events.onValueChange: se llama con el value de la opción elegida */ onValueChange?: (valor: string) => void
+  /** accessibility.label: nombre accesible alternativo (si se omite, usa data.label) */ 'aria-label'?: string
+  /** accessibility.hint: pista adicional enlazada con aria-describedby */ hint?: string
+  /** Solo en web: nombre del grupo en el formulario nativo */ name?: string
+  /** Solo en web: las opciones del grupo, como DsVariantSelector.Option */ children: ReactNode
+  /** componentId */ 'data-testid'?: string
+}
+export interface DsVariantSelectorOptionProps {
+  /** data.value: el valor que aporta al grupo al elegirse */ value: string
+  /** data.label: nombre de la variante, sin punto final */ label: string
+  /** data.swatch: color de la muestra en hexadecimal (solo con type=swatch) */ swatch?: string
+  /** data.swatchImage: imagen del estampado o acabado (solo con type=swatch, sin swatch) */ swatchImage?: string
+  /** data.price: precio de la variante en pesos enteros (solo con type=text) */ price?: number
+  /** data.previousPrice: precio anterior (solo con price, si está en oferta) */ previousPrice?: number
+  /** state.soldOut: variante agotada o que no existe en la combinación elegida */ soldOut?: boolean
+  /** state.disabled: opción no disponible por un motivo distinto al agotado */ disabled?: boolean
+  /** accessibility.label: nombre accesible alternativo para esta opción */ 'aria-label'?: string
+  /** accessibility.hint: pista para el lector de pantalla que no está en la pantalla */ hint?: string
+  /** componentId */ 'data-testid'?: string
+}
+export declare const DsVariantSelector: ForwardRefExoticComponent<DsVariantSelectorProps & RefAttributes<HTMLElement>> & {
+  Option: ForwardRefExoticComponent<DsVariantSelectorOptionProps & RefAttributes<HTMLElement>>
+}

@@ -5,8 +5,8 @@ technologies:
   chakra-ui:
     name: Chakra UI
     status: beta
-    version: 0.4.0
-    updated: 12/12/2026
+    version: 0.4.1
+    updated: 14/12/2026
     base: NumberInput de Chakra UI v3 (NumberInput.Root, NumberInput.Input, NumberInput.DecrementTrigger, NumberInput.IncrementTrigger y NumberInput.Control) dentro de Field.Root, envuelto en DsNumberField con una receta de slots propia del DS
 ---
 
@@ -91,7 +91,7 @@ Los colores salen de los tokens `number-field.*`, que cambian con el tema (Coppe
 ### Básico
 
 ```
-import { DsNumberField } from '@coppel/dsdd'
+import { DsNumberField } from '@coppel/dsdd/componentes'
 
 const [piezas, setPiezas] = useState(1)
 
@@ -121,3 +121,4 @@ const [piezas, setPiezas] = useState(1)
 | 0.1.0 | 14/11/2026 | Beta | Propuesta de /dsdd. Sustituye a `NumberInput` de producción, que pasa a llamarse NumberField |
 | 0.3.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.4.0 | 12/12/2026 | Beta | Implementación web T2 (CDS-T116 F5): DsNumberField, receta de slots, stories y cobertura. Resueltas todas las secciones «por confirmar» |
+| 0.4.1 | 14/12/2026 | Beta | El ejemplo importa de `@coppel/dsdd/componentes`: el paquete no exporta su raíz |

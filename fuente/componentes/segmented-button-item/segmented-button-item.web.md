@@ -1,30 +1,30 @@
 ---
-# BORRADOR (13/12/2026). Lo propio de web; el contrato común está en segmented-button-item.contrato.json y la guía en segmented-button-item.guia.md.
+# IMPLEMENTADO (14/12/2026). Lo propio de web; el contrato común está en segmented-button-item.contrato.json y la guía en segmented-button-item.guia.md.
 component: segmented-button-item
 platform: web
 technologies:
   chakra-ui:
     name: Chakra UI
     status: beta
-    version: 0.1.0
-    updated: 13/12/2026
-    base: SegmentGroup.Item de Chakra UI v3, con ItemText o el icono del DS y su ItemHiddenInput
+    version: 0.2.0
+    updated: 14/12/2026
+    base: DsSegmentedButton.Item de @coppel/dsdd/componentes, sobre SegmentGroup.Item de Chakra UI v3, con ItemText o el icono del DS y su ItemHiddenInput
 ---
 
 # SegmentedButtonItem · Web
 
 ## Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsSegmentedButton.Item` (`@coppel/dsdd/componentes`) |
 |---|---|
 | `componentId` | `data-testid` en `SegmentGroup.Item` |
 | `data.value` | `value` de `SegmentGroup.Item` |
-| `data.icon` | Un `DsIcon` con `aria-hidden="true"` dentro del segmento, en lugar de `SegmentGroup.ItemText` |
-| `data.label` | El texto de `SegmentGroup.ItemText`; con icono, el `aria-label` del segmento |
-| `data.detail` | Un `span` dentro de `SegmentGroup.ItemText`, debajo de la etiqueta, para que se anuncie con ella (por confirmar) |
+| `data.icon` | Prop `icon`, un elemento (como en el resto de componentes del DS), dentro de un `span` con `aria-hidden="true"` en `SegmentGroup.ItemText`; con icono, `data.label` va en `VisuallyHidden` como nombre accesible |
+| `data.label` | El texto de `SegmentGroup.ItemText`; con icono, envuelto en `VisuallyHidden` para que sea el nombre accesible |
+| `data.detail` | Un `span` con `data-dsdd-sb-detail` dentro de `SegmentGroup.ItemText`, debajo de la etiqueta, con sus propios tokens de fuente |
 | `state.selected` | Lo pone el `SegmentGroup.Root` con su `value`: `data-state="checked"` y `aria-checked` en el elegido |
 | `state.disabled` | `disabled` de `SegmentGroup.Item` |
-| `accessibility.hint` | `aria-describedby` con el id del texto que lo explica |
+| `accessibility.hint` | Prop `hint`: el DS la pinta oculta y la enlaza con `aria-describedby` |
 
 ## Área táctil y texto
 
@@ -45,16 +45,20 @@ technologies:
 
 ## Código
 
-> **Ejemplo de referencia, sin compilar.**
+### Segmento deshabilitado, con su motivo
 
-### Chakra UI · Segmento deshabilitado
+El motivo va en `hint`: el DS lo enlaza al segmento con `aria-describedby` para que el lector de pantalla lo anuncie.
 
 ```tsx
-<SegmentGroup.Item value="24" disabled aria-describedby="plazo-maximo" data-testid="credit-term-24">
-  <SegmentGroup.ItemText>24 meses</SegmentGroup.ItemText>
-  <SegmentGroup.ItemHiddenInput />
-</SegmentGroup.Item>
-<p id="plazo-maximo">El plazo de 24 meses es para compras de más de $5,000.</p>
+import { DsSegmentedButton } from '@coppel/dsdd/componentes'
+
+<DsSegmentedButton.Item
+  value="24"
+  label="24 meses"
+  disabled
+  hint="El plazo de 24 meses es para compras de más de $5,000."
+  data-testid="credit-term-24"
+/>
 ```
 
 ## Ciclo de vida
@@ -62,3 +66,4 @@ technologies:
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 13/12/2026 | Beta | Primera versión (CDS-T126), con el SegmentedButton |
+| 0.2.0 | 14/12/2026 | Beta | Implementado en web como DsSegmentedButton.Item, receta en segmented-button.mjs, guía actualizada (CDS-T116 F5, tanda T3) |

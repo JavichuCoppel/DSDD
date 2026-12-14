@@ -2,7 +2,7 @@
 // utilidades. También cubre los campos de «stepper-step» (partOf: stepper, sin historia web propia):
 // config.size, state.status y state.progress se comprueban aquí en Chrome; su cobertura se declara con
 // cubre('stepper-step', …) al final.
-export default async function ({ contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, ESTILO, EVENTOS }) {
+export default async function ({ contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, ESTILO, EVENTOS, porAccesible }) {
   const c = contrato('stepper'), h = 'componentes-estado-stepper-web--principal'
   const size = de(c, 'config', 'size')
   const orientation = de(c, 'config', 'orientation')
@@ -114,4 +114,6 @@ export default async function ({ contrato, de, medir, tras, comprobar, cubre, to
   const ic = await medir(h, { currentStep: 2, iconos: true }, '', `function(v){ var ps = v.querySelectorAll('[data-dsdd-step-indicator]'); return ps.length ? Array.prototype.map.call(ps, function(p){ return (p.querySelector('svg') ? 'svg' : '') + (p.querySelector('[data-dsdd-step-number]') ? 'num' : '') }).join(',') : null }`)
   comprobar('Stepper data.icon: el icono sustituye al número en el actual y el pendiente', ic === 'svg,svg,svg', ic)
   cubre('stepper-step', 'config.size', 'state.status', 'state.progress')
+  // accessibility.* y componentId de las partes que solo existen en un estado, o de un hijo (tanda T3): con el centinela, en Chrome
+  await porAccesible('StepperStep', h, 'componentId', { hijo: 'stepper-step', prop: 'pasoTestId' })
 }

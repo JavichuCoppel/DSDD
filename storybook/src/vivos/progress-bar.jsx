@@ -2,7 +2,7 @@
 import React from 'react'
 import { DsProgressBar } from '@coppel/dsdd/componentes'
 import contrato from '@fuente/componentes/progress-bar/progress-bar.contrato.json'
-import { decoradores, control, de, Rejilla } from './comun.jsx'
+import { decoradores, accesibles, control, de, Rejilla } from './comun.jsx'
 
 const size = de(contrato, 'config', 'size')
 // ariaLabel sin guión: Storybook serializa el guión mal en URL args; el componente lo recibe como aria-label
@@ -16,6 +16,7 @@ const pintar = (a) => (
     max={a.max}
     indeterminate={a.indeterminate}
     aria-label={a.ariaLabel || undefined}
+    {...accesibles(a)}
     style={{ maxWidth: 400 }}
   />
 )

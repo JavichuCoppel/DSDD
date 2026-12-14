@@ -3,7 +3,7 @@
 import React from 'react'
 import { DsRadioGroup } from '@coppel/dsdd/componentes'
 import contrato from '@fuente/componentes/radio-group/radio-group.contrato.json'
-import { decoradores, control, de, anotar } from './comun.jsx'
+import { decoradores, accesibles, control, de, anotar } from './comun.jsx'
 
 const size = de(contrato, 'config', 'size')
 const orientation = de(contrato, 'config', 'orientation')
@@ -15,7 +15,8 @@ const OPCIONES = [
   { value: 'programado', label: 'Programado (desactivado)', disabled: true },
 ]
 
-function pintar({ size: s, orientation: o, labelHidden, required, invalid, disabled, onValueChange, helperText, errorText, itemDisabled, ariaLabel, value }) {
+function pintar(a) {
+  const { size: s, orientation: o, labelHidden, required, invalid, disabled, onValueChange, helperText, errorText, itemDisabled, ariaLabel, value, radioTestId, radioAriaLabel, radioHint } = a
   return (
     <form onSubmit={(e) => { e.preventDefault() }}>
       <DsRadioGroup
@@ -29,6 +30,7 @@ function pintar({ size: s, orientation: o, labelHidden, required, invalid, disab
         invalid={invalid}
         disabled={disabled}
         aria-label={ariaLabel}
+        {...accesibles(a)}
         value={value}
         onValueChange={(v) => { anotar('onValueChange', v); onValueChange?.(v) }}
       >
@@ -38,7 +40,9 @@ function pintar({ size: s, orientation: o, labelHidden, required, invalid, disab
             value={op.value}
             label={op.label}
             helperText={op.helperText}
-            hint={op.hint}
+            hint={op.value === 'estandar' && radioHint ? radioHint : op.hint}
+            aria-label={op.value === 'estandar' ? radioAriaLabel || undefined : undefined}
+            data-testid={op.value === 'estandar' ? radioTestId || undefined : undefined}
             disabled={op.disabled || (itemDisabled && op.value === 'express')}
           />
         ))}
@@ -54,6 +58,9 @@ export const historias = {
     decorators: decoradores,
     render: (a) => pintar(a),
     argTypes: {
+      radioTestId: { name: 'componentId del primer Radio', description: '`radio.componentId` · data-testid de la opción Estándar', control: 'text', table: { category: 'Accesibilidad y tests' } },
+      radioAriaLabel: { name: 'Nombre accesible del primer Radio', description: '`radio.accessibility.label`', control: 'text', table: { category: 'Accesibilidad y tests' } },
+      radioHint: { name: 'Pista del primer Radio', description: '`radio.accessibility.hint`', control: 'text', table: { category: 'Accesibilidad y tests' } },
       size: control(size, 'Tamaño'),
       orientation: control(orientation, 'Orientación'),
       labelHidden: control(de(contrato, 'config', 'labelHidden'), 'Leyenda oculta'),

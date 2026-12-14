@@ -428,22 +428,22 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 15/11/2026 | RadioCard.Item de Chakra UI v3 (con RadioCard.ItemControl, RadioCard.ItemText, RadioCard.ItemDescription y RadioCard.ItemIndicator), con la receta del DS |
+| Chakra UI | beta | 0.3.0 | 14/12/2026 | DsSelectionCard.Option de @coppel/dsdd/componentes, sobre RadioCard.Item de Chakra UI v3 (con RadioCard.ItemControl, RadioCard.ItemText, RadioCard.ItemDescription y RadioCard.ItemHiddenInput), con la receta dsddSelectionCard |
 
 ##### Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsSelectionCard.Option` (`@coppel/dsdd/componentes`) |
 |---|---|
-| `componentId` | `data-testid` en `RadioCard.Item` |
+| `componentId` | `data-testid` en `DsSelectionCard.Option` |
 | `data.value` | `value` |
-| `data.icon` | Icono de la librería del DS dentro de `RadioCard.ItemContent`, con `aria-hidden` |
-| `data.label` | `RadioCard.ItemText` |
+| `data.icon` | Prop `icon` (nodo React); se renderiza con `aria-hidden` antes del título |
+| `data.label` | `RadioCard.ItemText`; sirve de nombre accesible |
 | `data.description` | `RadioCard.ItemDescription` |
-| `config.size` | El `size` del `RadioCard.Root` |
-| `config.layout` | El `orientation` del `RadioCard.Root` en cada tarjeta (por confirmar) |
-| `state.selected` | Lo calcula Chakra: el `value` del `RadioCard.Item` es el del `RadioCard.Root` |
-| `state.invalid` | El `invalid` del `RadioCard.Root` (por confirmar) |
-| `state.disabled` | `disabled` en el `RadioCard.Item` |
+| `config.size` | El `size` del `DsSelectionCard` padre, propagado por contexto |
+| `config.layout` | El `layout` del `DsSelectionCard` padre, propagado por contexto; `inline` = icono y texto en fila, `stacked` = icono sobre el texto |
+| `state.selected` | Lo calcula Chakra: el `value` del `RadioCard.Item` coincide con el del `RadioCard.Root` |
+| `state.invalid` | El `invalid` del `DsSelectionCard` padre, propagado por contexto; cambia los tokens de borde y fondo |
+| `state.disabled` | `disabled` en la opción |
 | `accessibility.label` | `aria-label` |
 | `accessibility.hint` | `aria-describedby`, hacia un texto de la pantalla |
 
@@ -466,24 +466,25 @@ Estado en Web según el contrato: `beta`.
 ##### Básico
 
 ```
-// IconUserProfile: el icono user-profile de la librería del DS, como en el Avatar
-<RadioCard.Item value="nomina" data-testid="credit-type-nomina">
-  <RadioCard.ItemHiddenInput />
-  <RadioCard.ItemControl>
-    <RadioCard.ItemContent>
-      <IconUserProfile aria-hidden />
-      <RadioCard.ItemText>Nómina</RadioCard.ItemText>
-      <RadioCard.ItemDescription>Descripción de la opción</RadioCard.ItemDescription>
-    </RadioCard.ItemContent>
-    <RadioCard.ItemIndicator />
-  </RadioCard.ItemControl>
-</RadioCard.Item>
+import { DsSelectionCard } from '@coppel/dsdd/componentes'
+// IconUserProfile: el icono user-profile de la librería del DS, como en el Avatar (la subruta de iconos llega con CDS-T16)
+
+<DsSelectionCard label="Tipo de crédito">
+  <DsSelectionCard.Option
+    value="nomina"
+    label="Nómina"
+    icon={<IconUserProfile aria-hidden />}
+    description="Crédito de tipo nómina"
+    data-testid="credit-type-nomina"
+  />
+  <DsSelectionCard.Option value="consumo" label="Consumo" />
+</DsSelectionCard>
 ```
 
 ##### Deshabilitada
 
 ```
-<RadioCard.Item value="consumo" disabled>…</RadioCard.Item>
+<DsSelectionCard.Option value="consumo" label="Consumo" disabled />
 ```
 
 #### Traducción a Figma
@@ -555,6 +556,7 @@ Ninguna.
 |---|---|---|---|
 | 0.1.0 | 15/11/2026 | Beta | Propuesta desde el ToggleButton de producción, con la API del contrato |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.3.0 | 14/12/2026 | Beta | Componente implementado como DsSelectionCard.Option; ejemplos actualizados a la API del DS; «por confirmar» resueltos |
 
 #### Contrato completo · JSON
 
@@ -872,27 +874,27 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 15/11/2026 | RadioCard de Chakra UI v3 (RadioCard.Root, RadioCard.Label y RadioCard.Item), con una receta propia del DS |
+| Chakra UI | beta | 0.3.0 | 14/12/2026 | DsSelectionCard de @coppel/dsdd/componentes, sobre RadioCard de Chakra UI v3 (RadioCard.Root, RadioCard.Label y RadioCard.Item), con la receta dsddSelectionCard |
 
 #### Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsSelectionCard` (`@coppel/dsdd/componentes`) |
 |---|---|
-| `componentId` | `data-testid` en `RadioCard.Root` |
-| `data.label` | `RadioCard.Label` |
-| `data.helperText` | Texto debajo de las tarjetas, enlazado con `aria-describedby` (por confirmar) |
-| `data.errorText` | Texto debajo de las tarjetas, enlazado con `aria-describedby` (por confirmar) |
-| `bindings.value` | `value` |
-| `config.size` | `size` (receta del DS), que se aplica a todos los `RadioCard.Item` |
-| `config.orientation` | `orientation`, con las tarjetas en una rejilla de columnas iguales en `horizontal` (por confirmar) |
-| `config.layout` | `orientation` de cada `RadioCard.Item`: `horizontal` para `inline` y `vertical` para `stacked`, con `align` `start` o `center` (por confirmar) |
-| `config.labelHidden` | `RadioCard.Label` con la clase de solo lectores de pantalla |
-| `config.required` | `required` (por confirmar) |
-| `state.invalid` | `invalid` (por confirmar) |
+| `componentId` | `data-testid` en `DsSelectionCard` |
+| `data.label` | Prop `label` de `DsSelectionCard`; `RadioCard.Label` internamente |
+| `data.helperText` | Prop `helperText`; texto debajo de las tarjetas, enlazado con `aria-describedby` |
+| `data.errorText` | Prop `errorText`; texto de error en el lugar de la ayuda, con `aria-describedby` |
+| `bindings.value` | `value` (modo controlado) |
+| `config.size` | `size` (receta del DS), que se propaga a todos los `RadioCard.Item` |
+| `config.orientation` | `orientation`; controla la dirección `flex` del contenedor de tarjetas (`row` o `column`) y `aria-orientation` |
+| `config.layout` | `layout`; controla la disposición interna de cada tarjeta: `inline` = icono y texto en fila, `stacked` = icono sobre el texto |
+| `config.labelHidden` | `labelHidden`; aplica la clase visualmente-oculto a `RadioCard.Label` |
+| `config.required` | `required`; propaga `aria-required` al grupo y `required` a cada `input` |
+| `state.invalid` | `invalid`; propaga `aria-invalid` al grupo y cambia los tokens de borde y fondo del DS |
 | `state.disabled` | `disabled` |
 | `accessibility.label` | `aria-label` |
 | `accessibility.hint` | `aria-describedby`, hacia un texto de la pantalla |
-| `events.onValueChange` | `onValueChange`, que recibe `{ value }` |
+| `events.onValueChange` | `onValueChange(value: string)`; recibe la cadena del `value` elegido (no `{ value }`) |
 
 #### Solo en esta plataforma
 
@@ -918,28 +920,34 @@ Estado en Web según el contrato: `beta`.
 #### Básico
 
 ```
-import { RadioCard } from '@chakra-ui/react'
+import { DsSelectionCard } from '@coppel/dsdd/componentes'
 
 const [value, setValue] = useState(null)
 
-<RadioCard.Root value={value} onValueChange={(e) => setValue(e.value)} data-testid="credit-monthly-income">
-  <RadioCard.Label>Ingresos mensuales</RadioCard.Label>
-  <RadioCard.Item value="under-10k">…</RadioCard.Item>
-  <RadioCard.Item value="10k-20k">…</RadioCard.Item>
-</RadioCard.Root>
+<DsSelectionCard
+  label="Ingresos mensuales"
+  value={value}
+  onValueChange={(v) => setValue(v)}
+  data-testid="credit-monthly-income"
+>
+  <DsSelectionCard.Option value="under-10k" label="Menos de $10 000" />
+  <DsSelectionCard.Option value="10k-20k" label="$10 000–$20 000" />
+</DsSelectionCard>
 ```
 
 #### Orientación, colocación y tamaño
 
 ```
-<RadioCard.Root orientation="horizontal" size="sm">…</RadioCard.Root>
+<DsSelectionCard orientation="horizontal" layout="inline" size="sm" label="…">
+  …
+</DsSelectionCard>
 ```
 
 #### Estados
 
 ```
-<RadioCard.Root invalid required>…</RadioCard.Root>
-<RadioCard.Root disabled>…</RadioCard.Root>
+<DsSelectionCard label="…" invalid required errorText="Elige una opción">…</DsSelectionCard>
+<DsSelectionCard label="…" disabled>…</DsSelectionCard>
 ```
 
 ## Traducción a Figma
@@ -1013,6 +1021,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 |---|---|---|---|
 | 0.1.0 | 15/11/2026 | Beta | Propuesta desde el ToggleButton de Android e iOS de producción, con la API del contrato |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.3.0 | 14/12/2026 | Beta | Componente implementado (DsSelectionCard + DsSelectionCard.Option con slotRecipe dsddSelectionCard); ejemplos actualizados a la API del DS; «por confirmar» resueltos |
 
 ## Contrato completo · JSON
 
@@ -1269,9 +1278,9 @@ Contenido íntegro de `componentes/selection-card/selection-card.contrato.json`,
 |---|---|
 | `componentes/selection-card/selection-card.contrato.json` | `3dcf7549dc2dc024c19d4d8d01fbb52cfa81be3a` |
 | `componentes/selection-card/selection-card.guia.md` | `f938dce268898cec8b65fbddfe421b53d6893e15` |
-| `componentes/selection-card/selection-card.web.md` | `c11bd20be45ee9f3ecac8d7fa1087a5c5aff2baf` |
+| `componentes/selection-card/selection-card.web.md` | `71296eae39cc242111b4e20bc476bda59ecd8611` |
 | `tokens/componentes/selection-card.tokens.json` | `2d659a61175dc560849040426e3214e4306c3bef` |
 | `componentes/selection-card-option/selection-card-option.contrato.json` | `3cf8a10c8b852d6bcd8b4c71d2b7d40cf9bad830` |
 | `componentes/selection-card-option/selection-card-option.guia.md` | `55a4a0099ec3d2f95289614f968b014ad1b2ea66` |
-| `componentes/selection-card-option/selection-card-option.web.md` | `0eb9262e6fb86789c423f568bbe2ed3b019cc1c3` |
+| `componentes/selection-card-option/selection-card-option.web.md` | `b829fbf22e1d8360c86bb2ce7fe8ba44e0ba5691` |
 | `tokens/componentes/selection-card-option.tokens.json` | `7fee60a02a7c368bef43325c9067fe9030ae976e` |

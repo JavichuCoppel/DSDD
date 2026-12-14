@@ -418,11 +418,11 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 23/11/2026 | RadioGroup.Item de Chakra UI v3 sin su control redondo (con RadioGroup.ItemHiddenInput y RadioGroup.ItemText), con la receta del DS y el Price del DS |
+| Chakra UI | beta | 0.2.0 | 14/12/2026 | DsVariantSelector.Option de @coppel/dsdd/componentes, sobre RadioGroup.Item de Chakra UI v3 sin su control redondo (con RadioGroup.ItemHiddenInput, RadioGroup.ItemText y RadioGroup.ItemContext), con la receta dsddVariantSelector y DsPrice del DS |
 
 ##### Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsVariantSelector.Option` (`@coppel/dsdd/componentes`) |
 |---|---|
 | `componentId` | `data-testid` en `RadioGroup.Item` |
 | `data.value` | `value` |
@@ -434,7 +434,7 @@ Estado en Web según el contrato: `beta`.
 | `config.type` | El `type` del `DsVariantSelector` |
 | `state.selected` | Lo calcula Chakra: el `value` del `RadioGroup.Item` es el del `RadioGroup.Root` |
 | `state.soldOut` | `disabled` en el `RadioGroup.Item`, con «agotada» en un texto oculto dentro de la etiqueta y el tachado con `aria-hidden` |
-| `state.invalid` | El `invalid` del `RadioGroup.Root` (por confirmar) |
+| `state.invalid` | El `invalid` del `DsVariantSelector` padre, propagado por contexto; cambia los tokens de borde y fondo del DS |
 | `state.disabled` | `disabled` en el `RadioGroup.Item` |
 | `accessibility.label` | `aria-label` |
 | `accessibility.hint` | `aria-describedby`, hacia un texto de la pantalla |
@@ -461,22 +461,21 @@ Estado en Web según el contrato: `beta`.
 ##### Básico
 
 ```
-<RadioGroup.Item value="26" data-testid="product-size-26">
-  <RadioGroup.ItemHiddenInput />
-  <RadioGroup.ItemText>26</RadioGroup.ItemText>
-  <DsPrice size="sm" variant="sale" value={699} previousValue={899} />
-</RadioGroup.Item>
+import { DsVariantSelector } from '@coppel/dsdd/componentes'
+
+<DsVariantSelector type="text" label="Talla" value={size} onValueChange={(v) => setSize(v)}>
+  <DsVariantSelector.Option value="26" label="26" price={699} previousPrice={899} data-testid="product-size-26" />
+  <DsVariantSelector.Option value="27" label="27" price={899} soldOut />
+</DsVariantSelector>
 ```
 
-##### Agotada
+##### Con muestra de color
 
 ```
-<RadioGroup.Item value="27" disabled>
-  <RadioGroup.ItemHiddenInput />
-  <RadioGroup.ItemText>27<VisuallyHidden>, agotada</VisuallyHidden></RadioGroup.ItemText>
-  <Text aria-hidden>Agotada</Text>
-  <SoldOutLine aria-hidden />
-</RadioGroup.Item>
+<DsVariantSelector type="swatch" label="Color" value={color} onValueChange={(v) => setColor(v)}>
+  <DsVariantSelector.Option value="azul-marino" label="Azul marino" swatch="#1F2A44" />
+  <DsVariantSelector.Option value="negro" label="Negro" swatch="#1A1A1A" soldOut />
+</DsVariantSelector>
 ```
 
 #### Traducción a Figma
@@ -564,6 +563,7 @@ Ninguna.
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 23/11/2026 | Beta | Propuesta desde el SizeChip y el ColorSelector de producción, con la API del contrato |
+| 0.2.0 | 14/12/2026 | Beta | Componente implementado como DsVariantSelector.Option; ejemplos actualizados a la API del DS; «por confirmar» resueltos |
 
 #### Contrato completo · JSON
 
@@ -975,24 +975,24 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 23/11/2026 | RadioGroup.Root de Chakra UI v3 como grupo de radios propio (role radiogroup), con un DsVariantSelectorOption por opción y la receta del DS |
+| Chakra UI | beta | 0.2.0 | 14/12/2026 | DsVariantSelector de @coppel/dsdd/componentes, sobre RadioGroup.Root de Chakra UI v3 (role radiogroup), con DsVariantSelector.Option por opción y la receta dsddVariantSelector |
 
 #### Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsVariantSelector` (`@coppel/dsdd/componentes`) |
 |---|---|
 | `componentId` | `data-testid` en `RadioGroup.Root` |
 | `data.label` | `RadioGroup.Label`, con `aria-labelledby` del grupo apuntando solo a él |
 | `data.helperText` | Texto de ayuda debajo de las opciones, con `aria-describedby` desde el grupo |
 | `data.errorText` | Texto de error en el lugar de la ayuda, con `aria-describedby` y `aria-invalid` |
 | `bindings.value` | `value` + `onValueChange` del `RadioGroup.Root` (controlado) |
-| `config.type` | Prop `type` del `DsVariantSelector`, que se pasa a cada `DsVariantSelectorOption` |
-| `config.required` | `required` del `RadioGroup.Root` (por confirmar) |
-| `state.invalid` | `invalid` del `RadioGroup.Root` (por confirmar) |
+| `config.type` | Prop `type` del `DsVariantSelector`, que se pasa a cada `DsVariantSelector.Option` |
+| `config.required` | `required` del `RadioGroup.Root`; propaga `aria-required` al grupo y `required` a cada `input` |
+| `state.invalid` | `invalid` del `RadioGroup.Root`; propaga `aria-invalid` y cambia los tokens de borde y fondo del DS |
 | `state.disabled` | `disabled` del `RadioGroup.Root` |
 | `accessibility.label` | `aria-label` en el `RadioGroup.Root` |
 | `accessibility.hint` | `aria-describedby`, hacia un texto de la pantalla |
-| `events.onValueChange` | `onValueChange={(e) => …}`, con `e.value` |
+| `events.onValueChange` | `onValueChange={(v) => …}`, con la cadena del `value` elegido (no `{ value }`) |
 
 #### Área táctil y texto
 
@@ -1019,21 +1019,21 @@ const [size, setSize] = useState<string | null>(null)
   type="text"
   label="Talla"
   value={size}
-  onValueChange={(e) => setSize(e.value)}
+  onValueChange={(v) => setSize(v)}
   data-testid="product-size"
 >
-  <DsVariantSelectorOption value="25" label="25" price={899} />
-  <DsVariantSelectorOption value="26" label="26" price={699} previousPrice={899} />
-  <DsVariantSelectorOption value="27" label="27" price={899} soldOut />
+  <DsVariantSelector.Option value="25" label="25" price={899} />
+  <DsVariantSelector.Option value="26" label="26" price={699} previousPrice={899} />
+  <DsVariantSelector.Option value="27" label="27" price={899} soldOut />
 </DsVariantSelector>
 ```
 
 #### Color
 
 ```
-<DsVariantSelector type="swatch" label="Color" value={color} onValueChange={(e) => setColor(e.value)}>
-  <DsVariantSelectorOption value="azul-marino" label="Azul marino" swatch="#1F2A44" />
-  <DsVariantSelectorOption value="rosa" label="Rosa" swatch="#F4C6CC" />
+<DsVariantSelector type="swatch" label="Color" value={color} onValueChange={(v) => setColor(v)}>
+  <DsVariantSelector.Option value="azul-marino" label="Azul marino" swatch="#1F2A44" />
+  <DsVariantSelector.Option value="rosa" label="Rosa" swatch="#F4C6CC" />
 </DsVariantSelector>
 ```
 
@@ -1100,6 +1100,7 @@ Ninguna.
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 23/11/2026 | Beta | Propuesta desde el SizeChip y el ColorSelector de producción, con la API del contrato |
+| 0.2.0 | 14/12/2026 | Beta | Componente implementado (DsVariantSelector + DsVariantSelector.Option con slotRecipe dsddVariantSelector); «por confirmar» resueltos; firma de onValueChange corregida a string plano |
 
 ## Contrato completo · JSON
 
@@ -1325,9 +1326,9 @@ Contenido íntegro de `componentes/variant-selector/variant-selector.contrato.js
 |---|---|
 | `componentes/variant-selector/variant-selector.contrato.json` | `1561f9a2e6ea50b6bbaf73bb18771640c7002141` |
 | `componentes/variant-selector/variant-selector.guia.md` | `ad859c2de65ea0e40070b1c78f3c5d82d7f7e9fb` |
-| `componentes/variant-selector/variant-selector.web.md` | `191550e124251b0cd3248f0c4d1e85543ac6dd74` |
+| `componentes/variant-selector/variant-selector.web.md` | `6fa0a71fd8bb8983b7e642e9cf9b31f0d7d2764f` |
 | `tokens/componentes/variant-selector.tokens.json` | `cb64045e6694fca2ea08b0a4d6e58c52fd1b24c6` |
 | `componentes/variant-selector-option/variant-selector-option.contrato.json` | `ef7b192a23054f9962c3680d2db69534b6933134` |
 | `componentes/variant-selector-option/variant-selector-option.guia.md` | `25c96a73f4b0d9fb671fce3b57e97da836d1d102` |
-| `componentes/variant-selector-option/variant-selector-option.web.md` | `1a2a85ee91e4d89279b50e32fd8182584e9848fc` |
+| `componentes/variant-selector-option/variant-selector-option.web.md` | `efcb5b1b501e2f3952908d1867c50280f31e9155` |
 | `tokens/componentes/variant-selector-option.tokens.json` | `080bd19681ef8eec9cf3b617427b85805b4f16a2` |

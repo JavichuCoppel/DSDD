@@ -69,7 +69,8 @@ async function recetas() {
 // --- iconos internos (cargando, borrar, contraseña y error): los del site, que los copió de la biblioteca de Figma
 const ICONOS = { cargando: 'loader', borrar: 'close', contrasena: 'visibility', error: 'alert-info', checkmark: 'check-mark', userProfile: 'user-profile',
   lupa: 'loupe-search', // search-field (T2)
-  menos: 'remove', mas: 'add', subirFlecha: 'chevron-up', bajarFlecha: 'chevron-abajo', eliminar: 'delete', aviso: 'alert-warning' } // number-field (T2)
+  menos: 'remove', mas: 'add', subirFlecha: 'chevron-up', bajarFlecha: 'chevron-abajo', eliminar: 'delete', aviso: 'alert-warning', // number-field (T2)
+  desplegar: 'chevron-down', anterior: 'chevron-left', siguiente: 'chevron-right', calendario: 'calendar', marca: 'check' } // select, date-picker y opciones (T3)
 function iconos() {
   const site = iconosDelSite(RAIZ), trazos = {}
   for (const [nombre, clave] of Object.entries(ICONOS)) {
@@ -84,12 +85,12 @@ function iconos() {
 function tipos() {
   const valores = (id) => (nombre) => leerContrato(id).config.find((x) => x.name === nombre).values.map((v) => JSON.stringify(v)).join(' | ')
   return `${CABECERA}
-import type { ReactNode, ChangeEvent, FocusEvent, MouseEventHandler, ButtonHTMLAttributes, HTMLAttributes, ForwardRefExoticComponent, RefAttributes, ElementType } from 'react'
+import type { ReactNode, ReactElement, ChangeEvent, FocusEvent, MouseEventHandler, ButtonHTMLAttributes, HTMLAttributes, ForwardRefExoticComponent, RefAttributes, ElementType } from 'react'
 import type { SystemContext } from '@chakra-ui/react'
 
 export declare const dsddSystem: SystemContext
 /** El proveedor del DSDD. El tema oscuro (Coppel Dark) se activa con la clase \`dark\` en un antepasado. */
-export declare function DsProvider(props: { children?: ReactNode }): JSX.Element
+export declare function DsProvider(props: { children?: ReactNode }): ReactElement
 
 type Nativos = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'disabled'>
 

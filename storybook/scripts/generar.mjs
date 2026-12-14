@@ -95,6 +95,22 @@ const existe = (rel) => fs.existsSync(path.join(FUENTE_DIR, rel))
 // Componentes VIVOS (CDS-T116 F5): los que ya tienen componente React en @coppel/dsdd/componentes. Su carpeta Web importa sus historias
 // de src/vivos/<id>.jsx en vez de dibujarlas con el motor del site; Android e iOS siguen con la vista de referencia.
 const dsNombre = (c) => 'Ds' + c.nombre.replace(/[^A-Za-z]/g, '')
+// Las props de accesibilidad y el componentId de cada vivo, sacadas de sus tipos (generado/componentes/index.d.ts: cada prop dice de qué
+// campo del contrato sale). Se declaran en argTypes de su historia para que lleguen por la URL: Storybook descarta el arg que no declara,
+// y la cobertura las comprueba en Chrome con un centinela (porAccesible, tanda T3). Antes solo existían en los tipos: el hint del Radio
+// faltó en el componente hasta la puerta de la T2
+const DTS = fs.readFileSync(path.join(aqui, '..', '..', 'generado', 'componentes', 'index.d.ts'), 'utf8')
+function accesibles(c) {
+  const bloque = (DTS.match(new RegExp(`export interface ${dsNombre(c)}Props[^{]*\\{([\\s\\S]*?)\\n\\}`)) || [])[1] || ''
+  const r = {}
+  for (const l of bloque.split('\n')) {
+    const m = l.trim().match(/^\/\*\*\s*((?:accessibility\.\w+)|componentId)\b(.*?)\*\/\s*('?[\w-]+'?)\??:\s*(.*)$/)
+    if (!m) continue
+    const prop = m[3].replace(/'/g, '')
+    r[prop] = { name: prop, description: '`' + m[1] + '`' + m[2].replace(/^\s*[—:,]?\s*/, ' · '), control: /^boolean/.test(m[4]) ? 'boolean' : 'text', table: { category: 'Accesibilidad y tests' } }
+  }
+  return r
+}
 const VIVOS = new Set(fs.readdirSync(path.join(SRC, 'vivos')).filter((f) => f.endsWith('.jsx') && f !== 'comun.jsx').map((f) => f.slice(0, -4)))
 // Los iconos de los ejemplos de los vivos: los del site, sin copiarlos a mano
 fs.writeFileSync(path.join(SRC, 'generado', 'iconos.json'), JSON.stringify(iconosDelSite(path.resolve(aqui, '../..'))))
@@ -122,7 +138,8 @@ for (const c of Object.values(componentes).sort((a, b) => a.nombre.localeCompare
     fs.writeFileSync(path.join(dir, p.nombre + '.stories.jsx'), CABJS +
       (vivo ? `import { historias } from '../../../vivos/${c.id}.jsx'\n\nconst h = historias\n\n`
         : "import { historias } from '../../../bloques/Pieza.jsx'\n\n" + `const h = historias(${J(c.id)}, ${J(app)})\n\n`) +
-      `export default { title: ${J(titulo + '/' + p.nombre)}, ...h.meta }\n\n` +
+      (vivo ? `export default { title: ${J(titulo + '/' + p.nombre)}, ...h.meta, argTypes: { ...${J(accesibles(c))}, ...(h.meta.argTypes || {}) } }\n\n`
+        : `export default { title: ${J(titulo + '/' + p.nombre)}, ...h.meta }\n\n`) +
       exp.map((x, i) => `export const ${x} = { ...h.${x}, name: ${J(nombres[i])} }\n`).join(''))
     const doc = 'componentes/' + c.id + '/' + c.id + '.' + p.id + '.md'
     const guiaP = p.doc && existe(doc)

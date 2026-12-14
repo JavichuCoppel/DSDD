@@ -6,24 +6,24 @@ technologies:
   chakra-ui:
     name: Chakra UI
     status: beta
-    version: 0.1.0
-    updated: 13/11/2026
-    base: Select.Item de Chakra UI v3 con Select.ItemText y Select.ItemIndicator
+    version: 0.4.0
+    updated: 14/12/2026
+    base: DsSelect.Option de @coppel/dsdd/componentes, sobre Select.Item de Chakra UI v3 (partOf: select)
 ---
 
 # SelectOption · Web
 
 ## Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsSelect.Option` (`@coppel/dsdd/componentes`) |
 |---|---|
-| `componentId` | `data-testid` en `Select.Item` |
-| `data.value` | `item.value` |
-| `data.label` | `Select.ItemText` |
-| `config.size` | El `size` del `Select.Root` |
-| `state.selected` | Lo calcula Chakra: `data-state="checked"` cuando su valor es el del `Select.Root` |
-| `state.disabled` | `item.disabled` |
-| `accessibility.hint` | `aria-describedby`, hacia un texto de la pantalla |
+| `componentId` | `data-testid` en el `Select.Item` que pinta el DS dentro del Portal |
+| `data.value` | prop `value` de `DsSelect.Option`; el DS lo pasa a la colección de Chakra |
+| `data.label` | prop `label` de `DsSelect.Option`; va dentro de `Select.ItemText` |
+| `config.size` | Hereda el `size` del `DsSelect` padre, vía contexto |
+| `state.selected` | Lo calcula Chakra: `data-state="checked"` cuando el `value` coincide con el del `Select.Root` |
+| `state.disabled` | prop `disabled` de `DsSelect.Option` |
+| `accessibility.hint` | prop `hint` de `DsSelect.Option`; texto oculto enlazado con `aria-describedby` |
 
 ## Área táctil y texto
 
@@ -53,10 +53,13 @@ technologies:
 ### Básico
 
 ```
-<Select.Item item={{ value: 'nl', label: 'Nuevo León' }} data-testid="checkout-delivery-state-nl">
-  <Select.ItemText>Nuevo León</Select.ItemText>
-  <Select.ItemIndicator />
-</Select.Item>
+import { DsSelect } from '@coppel/dsdd/componentes'
+
+<DsSelect label="Estado" value={estado} onValueChange={setEstado}>
+  <DsSelect.Option value="nl" label="Nuevo León" data-testid="select-opt-nl" />
+  <DsSelect.Option value="jal" label="Jalisco" data-testid="select-opt-jal" />
+  <DsSelect.Option value="cdmx" label="Ciudad de México" disabled />
+</DsSelect>
 ```
 
 ## Ciclo de vida
@@ -66,3 +69,4 @@ technologies:
 | 0.1.0 | 13/11/2026 | Beta | Propuesta de /dsdd. Sustituye a `.Item` y `.MenuItem` de producción |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.3.0 | 17/11/2026 | Beta | En iOS, not-applicable: las opciones las pinta el sistema |
+| 0.4.0 | 14/12/2026 | Beta | `DsSelect.Option` implementado como hijo de `DsSelect` (CDS-T116 F5, T3): props `value`, `label`, `disabled`, `hint`, `data-testid`; slots y tipos en pieza `select.mjs` como parte del patrón `partOf` |

@@ -316,19 +316,19 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 13/11/2026 | Select.Item de Chakra UI v3 con Select.ItemText y Select.ItemIndicator |
+| Chakra UI | beta | 0.4.0 | 14/12/2026 | DsSelect.Option de @coppel/dsdd/componentes, sobre Select.Item de Chakra UI v3 (partOf: select) |
 
 ##### Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsSelect.Option` (`@coppel/dsdd/componentes`) |
 |---|---|
-| `componentId` | `data-testid` en `Select.Item` |
-| `data.value` | `item.value` |
-| `data.label` | `Select.ItemText` |
-| `config.size` | El `size` del `Select.Root` |
-| `state.selected` | Lo calcula Chakra: `data-state="checked"` cuando su valor es el del `Select.Root` |
-| `state.disabled` | `item.disabled` |
-| `accessibility.hint` | `aria-describedby`, hacia un texto de la pantalla |
+| `componentId` | `data-testid` en el `Select.Item` que pinta el DS dentro del Portal |
+| `data.value` | prop `value` de `DsSelect.Option`; el DS lo pasa a la colección de Chakra |
+| `data.label` | prop `label` de `DsSelect.Option`; va dentro de `Select.ItemText` |
+| `config.size` | Hereda el `size` del `DsSelect` padre, vía contexto |
+| `state.selected` | Lo calcula Chakra: `data-state="checked"` cuando el `value` coincide con el del `Select.Root` |
+| `state.disabled` | prop `disabled` de `DsSelect.Option` |
+| `accessibility.hint` | prop `hint` de `DsSelect.Option`; texto oculto enlazado con `aria-describedby` |
 
 ##### Área táctil y texto
 
@@ -346,10 +346,13 @@ Estado en Web según el contrato: `beta`.
 ##### Básico
 
 ```
-<Select.Item item={{ value: 'nl', label: 'Nuevo León' }} data-testid="checkout-delivery-state-nl">
-  <Select.ItemText>Nuevo León</Select.ItemText>
-  <Select.ItemIndicator />
-</Select.Item>
+import { DsSelect } from '@coppel/dsdd/componentes'
+
+<DsSelect label="Estado" value={estado} onValueChange={setEstado}>
+  <DsSelect.Option value="nl" label="Nuevo León" data-testid="select-opt-nl" />
+  <DsSelect.Option value="jal" label="Jalisco" data-testid="select-opt-jal" />
+  <DsSelect.Option value="cdmx" label="Ciudad de México" disabled />
+</DsSelect>
 ```
 
 #### Traducción a Figma
@@ -411,6 +414,7 @@ Ninguna.
 | 0.1.0 | 13/11/2026 | Beta | Propuesta de /dsdd. Sustituye a `.Item` y `.MenuItem` de producción |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.3.0 | 17/11/2026 | Beta | En iOS, not-applicable: las opciones las pinta el sistema |
+| 0.4.0 | 14/12/2026 | Beta | `DsSelect.Option` implementado como hijo de `DsSelect` (CDS-T116 F5, T3): props `value`, `label`, `disabled`, `hint`, `data-testid`; slots y tipos en pieza `select.mjs` como parte del patrón `partOf` |
 
 #### Contrato completo · JSON
 
@@ -717,11 +721,11 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 13/11/2026 | Select de Chakra UI v3 (combobox de solo selección), envuelto en DsSelect con una receta propia del DS |
+| Chakra UI | beta | 0.3.0 | 14/12/2026 | DsSelect de @coppel/dsdd/componentes, sobre Select de Chakra UI v3 (combobox de solo selección) con receta propia del DS |
 
 #### Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsSelect` (`@coppel/dsdd/componentes`) |
 |---|---|
 | `componentId` | `data-testid` en `Select.Trigger` |
 | `data.label` | `Select.Label` |
@@ -733,7 +737,7 @@ Estado en Web según el contrato: `beta`.
 | `config.size` | `size` (receta del DS) |
 | `config.required` | `required` en `Field.Root`, con `Field.RequiredIndicator` |
 | `state.invalid` | `invalid` en `Field.Root` |
-| `state.readOnly` | `readOnly` en `Select.Root` |
+| `state.readOnly` | `readOnly` en `DsSelect` (Chakra no lo soporta de forma nativa; el DS lo bloquea con guardas en `onValueChange` y `onOpenChange`, y añade `data-readonly` en `Field.Root` para los tokens de color) |
 | `state.disabled` | `disabled` en `Select.Root` |
 | `accessibility.hint` | `aria-describedby`, hacia un texto de la pantalla |
 | `events.onValueChange` | `onValueChange`, que recibe `{ value }`: el DS entrega `value[0]` |
@@ -769,19 +773,21 @@ Los colores salen de los tokens `select.*` y `select-option.*`, que cambian con 
 #### Básico
 
 ```
-import { DsSelect } from '@coppel/dsdd'
+import { DsSelect } from '@coppel/dsdd/componentes'
 
-const estados = [{ value: 'nl', label: 'Nuevo León' }, { value: 'jal', label: 'Jalisco' }]
 const [estado, setEstado] = useState('')
 
 <DsSelect
   label="Estado de entrega"
   placeholder="Elige un estado"
-  options={estados}
   value={estado}
   onValueChange={setEstado}
   data-testid="checkout-delivery-state"
-/>
+>
+  <DsSelect.Option value="nl" label="Nuevo León" />
+  <DsSelect.Option value="jal" label="Jalisco" />
+  <DsSelect.Option value="cdmx" label="Ciudad de México" disabled />
+</DsSelect>
 ```
 
 ## Traducción a Figma
@@ -853,6 +859,7 @@ Ninguna.
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.2.1 | 17/11/2026 | Beta | Sin cambios en esta plataforma: el SelectOption de iOS pasa a not-applicable |
 | 0.2.2 | 13/12/2026 | Beta | El SegmentedButton en la Definición y en la regla del número de opciones de la guía, contrato 0.3.1 (CDS-T126). Sin cambios en esta plataforma |
+| 0.3.0 | 14/12/2026 | Beta | Componente React `DsSelect` implementado (CDS-T116 F5, T3): `DsSelect.Option` como hijo, `createListCollection` del contrato, Portal con herencia de tema, `readOnly` bloqueado con guardas, validación en `focusout` con `relatedTarget` |
 
 ## Contrato completo · JSON
 
@@ -1131,9 +1138,9 @@ Contenido íntegro de `componentes/select/select.contrato.json`, con SHA-1 `6a0d
 |---|---|
 | `componentes/select/select.contrato.json` | `6a0dcfafccff697f4b056963b89016f3411893cc` |
 | `componentes/select/select.guia.md` | `966a9af9577431508da3211bf608aaeee7609fb4` |
-| `componentes/select/select.web.md` | `c0b604b9ad634a1ee15d0e474c6837b2dadaea3c` |
+| `componentes/select/select.web.md` | `2b48f697caae452da177cb32335f8fff19f4d3de` |
 | `tokens/componentes/select.tokens.json` | `8347e6dcb7030c9ac715a4cd9ee461b8732beed7` |
 | `componentes/select-option/select-option.contrato.json` | `76a3f44f8db3b22d36ab0e2a910f8629aee68c53` |
 | `componentes/select-option/select-option.guia.md` | `a2bb18754cd27b2998158d40df30b252c1c1696e` |
-| `componentes/select-option/select-option.web.md` | `1984d46ee4aaaec31ce0978de8abb8f04ae77bf1` |
+| `componentes/select-option/select-option.web.md` | `a620beb95c87ba22e5e8e7befa4d529ae02d12eb` |
 | `tokens/componentes/select-option.tokens.json` | `68c31e31b585794187b630c6dbd1a697539b98fe` |

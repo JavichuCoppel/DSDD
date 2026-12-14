@@ -97,4 +97,6 @@ export const tipos = (valores) => `export interface DsAvatarProps extends Omit<H
   /** state.status — disponibilidad; none no pinta el punto */ status?: 'none' | 'available' | 'unavailable' | 'inactive'
   /** accessibility.label — nombre accesible alternativo (si es distinto de data.name) */ label?: string
   /** accessibility.decorative — aria-hidden; el nombre ya está escrito al lado */ decorative?: boolean
+
+  /** componentId */ 'data-testid'?: string
 }`

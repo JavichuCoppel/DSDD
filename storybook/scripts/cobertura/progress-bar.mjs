@@ -1,6 +1,6 @@
 // Comprobaciones en Chrome del componente vivo «progress-bar» (CDS-T116 F5, tanda T1). Las llama cobertura-vivos.mjs con sus
 // utilidades; cada campo comprobado se declara con `cubre`, y la guarda de completitud exige todos los del contrato.
-export default async function ({ contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, ESTILO, porValor, movimiento, porBooleano }) {
+export default async function ({ contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, ESTILO, porValor, movimiento, porBooleano , porAccesible }) {
   const c = contrato('progress-bar'), h = 'componentes-estado-progressbar-web--principal'
   const size = de(c, 'config', 'size')
 
@@ -85,4 +85,6 @@ export default async function ({ contrato, de, medir, tras, comprobar, cubre, to
   // Genérico (tanda T2): cada booleano del contrato, pintado en true y en false, tiene que verse distinto
   await porBooleano('progress-bar', h, de(c, 'config', 'showValue'), { args: { value: 40 } })
   cubre('progress-bar', 'config.size', 'config.showValue', 'config.max', 'data.label', 'data.valueText', 'data.value', 'state.indeterminate', 'accessibility.label')
+  // accessibility.label es el nombre cuando NO hay etiqueta visible (contrato): se prueba sin ella (tanda T3)
+  await porAccesible('ProgressBar', h, 'label', { args: { label: '' } })
 }

@@ -317,11 +317,11 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 14/11/2026 | Field de Chakra UI v3 (Field.Root, Field.Label, Field.HelperText y Field.ErrorText) con un solo input del DS que pinta las celdas, envuelto en DsPinField con una receta propia del DS |
+| Chakra UI | beta | 0.3.0 | 14/12/2026 | DsPinField de @coppel/dsdd/componentes, sobre Field de Chakra UI v3 con un solo Input y celdas visuales propias |
 
 #### Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsPinField` (`@coppel/dsdd/componentes`) |
 |---|---|
 | `componentId` | `data-testid` en el `input` |
 | `data.label` | `Field.Label` |
@@ -331,13 +331,13 @@ Estado en Web según el contrato: `beta`.
 | `config.type` | `inputMode="numeric"` y `pattern="[0-9]*"` con `numeric`; `inputMode="text"` y `autoCapitalize="characters"` con `alphanumeric`. El `input` siempre es `type="text"` |
 | `config.size` | `size` (receta del DS) |
 | `config.length` | `maxLength` del `input` y número de celdas que pinta la receta |
-| `config.mask` | `mask`: el DS pinta un punto en cada celda y el `input` pasa a `-webkit-text-security: disc` (por confirmar) |
+| `config.mask` | `mask`: el DS pinta `•` en cada celda visual (aria-hidden) y el `input` pasa a `type="password"` para que el lector de pantalla lo anuncie como campo oculto |
 | `config.autocomplete` | `autoComplete` (`one-time-code` u `off`) |
 | `state.invalid` | `invalid` en `Field.Root` |
 | `state.readOnly` | `readOnly` en `Field.Root` |
 | `state.disabled` | `disabled` en `Field.Root` |
 | `accessibility.hint` | `aria-describedby`, hacia un texto de la pantalla |
-| `accessibility.positionLabel` | Texto del DS fuera de la vista, enlazado con `aria-describedby` y actualizado con cada carácter (por confirmar) |
+| `accessibility.positionLabel` | Texto del DS fuera de la vista (`hidden`), enlazado con `aria-describedby` del `input` y actualizado con `useState` al cambiar el cursor (`selectionStart`); la plantilla interpola `{posición}` y `{total}` |
 | `events.onValueChange` | `onValueChange`, con el código ya limpio (sin espacios ni guiones) |
 | `events.onComplete` | `onComplete`, propio del DS, con el código entero |
 
@@ -361,7 +361,7 @@ Sin variantes: la receta del DS pinta los tres tamaños con `pin-field.size.*` y
 
 - Un `input` por campo, nunca uno por celda: el autocompletado y el gestor de contraseñas rellenan un campo, y pegar el código entero funciona sin repartirlo.
 - Al pegar, el DS quita espacios y guiones y descarta lo que `config.type` no admite antes de emitir `onValueChange`.
-- La API WebOTP (`navigator.credentials.get({ otp })`) es opcional y la usa la pantalla, no el componente: el componente solo recibe el valor (por confirmar).
+- La API WebOTP (`navigator.credentials.get({ otp })`) es opcional y la usa la pantalla, no el componente: el componente solo recibe el valor vía `value` / `onValueChange`.
 - `onComplete` no envía el formulario.
 
 ## Ejemplos de uso
@@ -369,7 +369,7 @@ Sin variantes: la receta del DS pinta los tres tamaños con `pin-field.size.*` y
 #### Código de verificación
 
 ```
-import { DsPinField } from '@coppel/dsdd'
+import { DsPinField } from '@coppel/dsdd/componentes'
 
 const [codigo, setCodigo] = useState('')
 
@@ -461,6 +461,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 |---|---|---|---|
 | 0.1.0 | 14/11/2026 | Beta | Propuesta de /dsdd. Sustituye a `PinInput` y al `.OTP Field` de producción |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.3.0 | 14/12/2026 | Beta | Componente React `DsPinField` implementado (CDS-T116 F5, T3): un solo `input` transparente con celdas visuales `aria-hidden`, `type="password"` con `mask`, `positionLabel` vía `useState` + `hidden span`, API WebOTP confirmada como responsabilidad de la pantalla; resueltos los tres «por confirmar» |
 
 ## Contrato completo · JSON
 
@@ -742,5 +743,5 @@ Contenido íntegro de `componentes/pin-field/pin-field.contrato.json`, con SHA-1
 |---|---|
 | `componentes/pin-field/pin-field.contrato.json` | `f0ad5091b5afbcb743bb0d1c32e619d2b9cc4fd4` |
 | `componentes/pin-field/pin-field.guia.md` | `bcc201e5dfb30cbd173e8a0da82ae3e53359dabc` |
-| `componentes/pin-field/pin-field.web.md` | `b0a41bb3d3b1bd22d37f7c1ed488c4f5f0196538` |
+| `componentes/pin-field/pin-field.web.md` | `93140edd643ad9c028111713b6d8271f9ff4b78b` |
 | `tokens/componentes/pin-field.tokens.json` | `4df85da141c1f5bc04ffe720c2b954ffc8116889` |

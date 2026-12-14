@@ -82,4 +82,6 @@ export const tipos = (valores) => `export interface DsPriceProps extends Omit<HT
   /** data.maxValue — precio máximo (range) */ maxValue?: number
   /** data.previousValue — precio anterior (sale) */ previousValue?: number
   /** data.discountPercent — porcentaje de descuento (sale) */ discountPercent?: number
+
+  /** componentId */ 'data-testid'?: string
 }`

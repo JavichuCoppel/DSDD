@@ -349,7 +349,7 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.4.0 | 12/12/2026 | NumberInput de Chakra UI v3 (NumberInput.Root, NumberInput.Input, NumberInput.DecrementTrigger, NumberInput.IncrementTrigger y NumberInput.Control) dentro de Field.Root, envuelto en DsNumberField con una receta de slots propia del DS |
+| Chakra UI | beta | 0.4.1 | 14/12/2026 | NumberInput de Chakra UI v3 (NumberInput.Root, NumberInput.Input, NumberInput.DecrementTrigger, NumberInput.IncrementTrigger y NumberInput.Control) dentro de Field.Root, envuelto en DsNumberField con una receta de slots propia del DS |
 
 #### Cómo se llama cada parte del contrato
 
@@ -408,7 +408,7 @@ Los colores salen de los tokens `number-field.*`, que cambian con el tema (Coppe
 #### Básico
 
 ```
-import { DsNumberField } from '@coppel/dsdd'
+import { DsNumberField } from '@coppel/dsdd/componentes'
 
 const [piezas, setPiezas] = useState(1)
 
@@ -503,6 +503,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 | 0.1.0 | 14/11/2026 | Beta | Propuesta de /dsdd. Sustituye a `NumberInput` de producción, que pasa a llamarse NumberField |
 | 0.3.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.4.0 | 12/12/2026 | Beta | Implementación web T2 (CDS-T116 F5): DsNumberField, receta de slots, stories y cobertura. Resueltas todas las secciones «por confirmar» |
+| 0.4.1 | 14/12/2026 | Beta | El ejemplo importa de `@coppel/dsdd/componentes`: el paquete no exporta su raíz |
 
 ## Contrato completo · JSON
 
@@ -859,5 +860,5 @@ Contenido íntegro de `componentes/number-field/number-field.contrato.json`, con
 |---|---|
 | `componentes/number-field/number-field.contrato.json` | `b8b92ab6f3fd9622968bf7890aa56999bd9b73d6` |
 | `componentes/number-field/number-field.guia.md` | `363a572e36f472c5873878b29417a14154603bfa` |
-| `componentes/number-field/number-field.web.md` | `16aa1d6dd678e5ccfec236bb708f4a8f75c87a8d` |
+| `componentes/number-field/number-field.web.md` | `ec5794b3d18e903480ac4ad9e29de9145a061b2b` |
 | `tokens/componentes/number-field.tokens.json` | `c91eda0ffecd9ffd978a419671bd3f60d9c20fad` |

@@ -67,6 +67,8 @@ export const DsCheckboxGroup = forwardRef(function DsCheckboxGroup(props, ref) {
       data-disabled={disabled ? '' : undefined}
       data-invalid={conError ? '' : undefined}
       aria-label={ariaLabel}
+      // accessibility.label manda sobre la etiqueta visible: sin quitar el aria-labelledby de Ark, el lector no lo oye (tanda T3)
+      aria-labelledby={ariaLabel ? null : undefined}
       aria-describedby={describe}
       data-testid={testId}
       css={estilos.root}

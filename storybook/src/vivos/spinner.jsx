@@ -2,7 +2,7 @@
 import React from 'react'
 import { DsSpinner } from '@coppel/dsdd/componentes'
 import contrato from '@fuente/componentes/spinner/spinner.contrato.json'
-import { decoradores, control, de, Rejilla } from './comun.jsx'
+import { decoradores, accesibles, control, de, Rejilla } from './comun.jsx'
 
 const size = de(contrato, 'config', 'size'), appearance = de(contrato, 'config', 'appearance')
 const labelHidden = de(contrato, 'config', 'labelHidden')
@@ -12,6 +12,7 @@ const pintar = (a) => (
     size={a.size}
     appearance={a.appearance}
     labelHidden={a.labelHidden}
+    {...accesibles(a)}
   />
 )
 

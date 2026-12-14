@@ -85,6 +85,8 @@ export const DsRadioGroup = forwardRef(function DsRadioGroup(props, ref) {
         orientation={orientation}
         name={name}
         aria-label={ariaLabel}
+        // accessibility.label manda sobre la etiqueta visible: sin quitar el aria-labelledby de Ark, el lector no lo oye (tanda T3)
+        aria-labelledby={ariaLabel ? null : undefined}
         aria-required={required ? true : undefined}
         aria-describedby={describeIds}
         css={estilos.root}
@@ -162,6 +164,7 @@ const DsRadioGroupRadio = forwardRef(function DsRadioGroupRadio(props, ref) {
       <RadioGroup.ItemHiddenInput
         onInvalid={onItemInvalid}
         aria-label={itemAriaLabel}
+        aria-labelledby={itemAriaLabel ? null : undefined}
         aria-describedby={describe}
       />
 

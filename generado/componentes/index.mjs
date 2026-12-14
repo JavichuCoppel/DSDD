@@ -68,6 +68,41 @@ var TRAZOS = {
       2,
       3
     ]
+  },
+  "desplegar": {
+    "d": "M 0.4184022908731168 0.41003572940826416 C -0.13946743029103897 0.9567500352859497 -0.13946743029103897 1.8431785106658936 0.4184022908731168 2.390035629272461 L 8.484844710269925 10.295036315917969 C 9.3215763678219 11.115036308765411 10.678422841507105 11.115036308765411 11.515300286626752 10.295036315917969 L 19.581597344201807 2.390035629272461 C 20.139467065365963 1.8431785106658936 20.139467065365963 0.9567500352859497 19.581597344201807 0.41003572940826416 C 19.02372762303765 -0.1366785764694214 18.119212653227173 -0.1366785764694214 17.561342932063017 0.41003572940826416 L 10 7.820178508758545 L 2.4388030379671943 0.41003572940826416 C 1.8809333168030387 -0.1366785764694214 0.9764177387841009 -0.1366785764694214 0.4184022908731168 0.41003572940826416 Z",
+    "desplazamiento": [
+      2,
+      6.544921875
+    ]
+  },
+  "anterior": {
+    "d": "M 10.714275360107422 0.41841864585876465 C 10.156418204307556 -0.13947290182113647 9.251875460147858 -0.13947290182113647 8.693975448608398 0.41841864585876465 L 0.6276321411132812 8.484771728515625 C -0.20921069383621216 9.321614563465118 -0.20921069383621216 10.678385436534882 0.6276321411132812 11.515228271484375 L 8.693975448608398 19.581571578979492 C 9.251875460147858 20.139428734779358 10.156418204307556 20.139428734779358 10.714275360107422 19.581571578979492 C 11.272132515907288 19.023714423179626 11.272132515907288 18.119142174720764 10.714275360107422 17.5612850189209 L 3.153003692626953 10 L 10.714275360107422 2.4387285709381104 C 11.272132515907288 1.8808285593986511 11.272132515907288 0.9763100743293762 10.714275360107422 0.41841864585876465 Z",
+    "desplazamiento": [
+      6.582,
+      2
+    ]
+  },
+  "siguiente": {
+    "d": "M 0.41003572940826416 0.4184022908731168 C 0.9567500352859497 -0.13946743029103897 1.8431785106658936 -0.13946743029103897 2.390035629272461 0.4184022908731168 L 10.295036315917969 8.484844710269925 C 11.115036308765411 9.3215763678219 11.115036308765411 10.678422841507105 10.295036315917969 11.515300286626752 L 2.390035629272461 19.581597344201807 C 1.8431785106658936 20.139467065365963 0.9567500352859497 20.139467065365963 0.41003572940826416 19.581597344201807 C -0.1366785764694214 19.02372762303765 -0.1366785764694214 18.119212653227173 0.41003572940826416 17.561342932063017 L 7.820178508758545 10 L 0.41003572940826416 2.4388030379671943 C -0.1366785764694214 1.8809333168030387 -0.1366785764694214 0.9764177387841009 0.41003572940826416 0.4184022908731168 Z",
+    "desplazamiento": [
+      6.545,
+      2
+    ]
+  },
+  "calendario": {
+    "d": "M 6 1.5 C 6 0.6715725064277649 5.328419983386993 0 4.5 0 C 3.6715800166130066 0 3 0.6715725064277649 3 1.5 L 3 3 L 2.25 3 C 1.007354974746704 3 0 4.007354974746704 0 5.25 L 0 17.25 C 0 18.492599964141846 1.007354974746704 19.5 2.25 19.5 L 17.25 19.5 C 18.492599964141846 19.5 19.5 18.492599964141846 19.5 17.25 L 19.5 5.25 C 19.5 4.007354974746704 18.492599964141846 3 17.25 3 L 16.5 3 L 16.5 1.5 C 16.5 0.6715725064277649 15.82845002412796 0 15 0 C 14.171564996242523 0 13.5 0.6715725064277649 13.5 1.5 L 13.5 3 L 6 3 L 6 1.5 Z M 4.5 10.125 C 5.328419983386993 10.125 6 9.453419983386993 6 8.625 C 6 7.796580016613007 5.328419983386993 7.125 4.5 7.125 C 3.6715800166130066 7.125 3 7.796580016613007 3 8.625 C 3 9.453419983386993 3.6715800166130066 10.125 4.5 10.125 Z M 9.75 10.125 C 10.578419983386993 10.125 11.25 9.453419983386993 11.25 8.625 C 11.25 7.796580016613007 10.578419983386993 7.125 9.75 7.125 C 8.921580016613007 7.125 8.25 7.796580016613007 8.25 8.625 C 8.25 9.453419983386993 8.921580016613007 10.125 9.75 10.125 Z M 6 14.625 C 6 15.45345002412796 5.328419983386993 16.125 4.5 16.125 C 3.6715800166130066 16.125 3 15.45345002412796 3 14.625 C 3 13.796564996242523 3.6715800166130066 13.125 4.5 13.125 C 5.328419983386993 13.125 6 13.796564996242523 6 14.625 Z M 9.75 16.125 C 10.578419983386993 16.125 11.25 15.45345002412796 11.25 14.625 C 11.25 13.796564996242523 10.578419983386993 13.125 9.75 13.125 C 8.921580016613007 13.125 8.25 13.796564996242523 8.25 14.625 C 8.25 15.45345002412796 8.921580016613007 16.125 9.75 16.125 Z M 16.5 8.625 C 16.5 9.453419983386993 15.82845002412796 10.125 15 10.125 C 14.171564996242523 10.125 13.5 9.453419983386993 13.5 8.625 C 13.5 7.796580016613007 14.171564996242523 7.125 15 7.125 C 15.82845002412796 7.125 16.5 7.796580016613007 16.5 8.625 Z",
+    "desplazamiento": [
+      2.25,
+      2.25
+    ]
+  },
+  "marca": {
+    "d": "M 20.414609882898176 0.3618353509235738 C 21.08960989568465 0.9168353433458875 21.17961079741969 1.9368353270029246 20.639610751427725 2.6118352912063707 L 9.314609235530964 16.786834271257845 C 8.18960918441785 18.196834230258787 6.149609070275064 18.361834604965054 4.814609031078509 17.176834604229608 L 0.5396089798998288 13.351834419646565 C -0.12039104651025256 12.76683445663071 -0.18039108142279497 11.761834815898302 0.3896089373219585 11.086834851694856 C 0.959608956066712 10.42683487278818 1.9496090403853197 10.35183575096701 2.609609066795401 10.936835713982866 L 6.884609296788023 14.76183518331019 L 18.194610468680505 0.5868354880029971 C 18.749610501048867 -0.10316450620070228 19.739609512483817 -0.1931646414987399 20.3996095388939 0.3618353509235738 L 20.414609882898176 0.3618353509235738 Z",
+    "desplazamiento": [
+      1.5153876543045044,
+      3.0131709575653076
+    ]
   }
 };
 
@@ -316,6 +351,7 @@ var DsCheckboxGroup = forwardRef5(function DsCheckboxGroup2(props, ref) {
       "data-disabled": disabled ? "" : void 0,
       "data-invalid": conError ? "" : void 0,
       "aria-label": ariaLabel,
+      "aria-labelledby": ariaLabel ? null : void 0,
       "aria-describedby": describe,
       "data-testid": testId,
       css: estilos.root,
@@ -1425,6 +1461,422 @@ var recetas = {
       "placement": "anchored"
     }
   },
+  "date-picker": {
+    "className": "dsdd-date-picker",
+    "slots": [
+      "root",
+      "label",
+      "indicador",
+      "caja",
+      "input",
+      "accion",
+      "calendario",
+      "cabecera",
+      "mes",
+      "nav",
+      "semana",
+      "celda",
+      "dia",
+      "ayuda",
+      "error"
+    ],
+    "base": {
+      "root": {
+        "display": "flex",
+        "flexDirection": "column",
+        "alignItems": "stretch",
+        "width": "100%",
+        "fontFamily": "{fonts.date-picker.font-family}",
+        "lineHeight": "{lineHeights.date-picker.line-height}"
+      },
+      "label": {
+        "display": "inline-flex",
+        "gap": "0.25em",
+        "marginBottom": "{spacing.date-picker.label-gap}",
+        "fontSize": "{fontSizes.date-picker.label-font-size}",
+        "fontWeight": "{fontWeights.date-picker.label-font-weight}",
+        "color": "{colors.date-picker.label.text.default}",
+        "[data-dsdd-dp][data-disabled] &": {
+          "color": "{colors.date-picker.label.text.disabled}"
+        }
+      },
+      "indicador": {
+        "color": "inherit"
+      },
+      "caja": {
+        "display": "flex",
+        "alignItems": "center",
+        "cursor": "text",
+        "borderStyle": "solid",
+        "borderRadius": "{radii.date-picker.radius}",
+        "borderWidth": "{borderWidths.date-picker.box.border-width.default}",
+        "borderColor": "{colors.date-picker.box.border.default}",
+        "bg": "{colors.date-picker.box.bg.default}",
+        "transitionProperty": "background-color, border-color",
+        "transitionDuration": "{durations.date-picker.transition-duration}",
+        "transitionTimingFunction": "{easings.date-picker.transition-easing}",
+        "&:hover:not([data-disabled], [data-readonly])": {
+          "borderColor": "{colors.date-picker.box.border.hover}",
+          "bg": "{colors.date-picker.box.bg.hover}"
+        },
+        "&[data-focus], &:focus-within": {
+          "borderColor": "{colors.date-picker.box.border.focus}",
+          "borderWidth": "{borderWidths.date-picker.box.border-width.focus}",
+          "bg": "{colors.date-picker.box.bg.focus}"
+        },
+        "[data-dsdd-dp][data-invalid] &": {
+          "borderColor": "{colors.date-picker.box.border.invalid}"
+        },
+        "[data-dsdd-dp][data-invalid] & &[data-focus], [data-dsdd-dp][data-invalid] & &:focus-within": {
+          "borderWidth": "{borderWidths.date-picker.box.border-width.focus}"
+        },
+        "[data-readonly] &": {
+          "borderColor": "{colors.date-picker.box.border.read-only}",
+          "bg": "{colors.date-picker.box.bg.read-only}",
+          "cursor": "default"
+        },
+        "[data-disabled] &": {
+          "borderColor": "{colors.date-picker.box.border.disabled}",
+          "bg": "{colors.date-picker.box.bg.disabled}",
+          "cursor": "not-allowed"
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          "transitionProperty": "none",
+          "transitionDuration": "0ms"
+        }
+      },
+      "input": {
+        "flex": "1",
+        "minWidth": 0,
+        "alignSelf": "stretch",
+        "bg": "transparent",
+        "border": "none",
+        "outline": "none",
+        "padding": 0,
+        "margin": 0,
+        "fontFamily": "{fonts.date-picker.font-family}",
+        "fontWeight": "{fontWeights.date-picker.font-weight}",
+        "color": "{colors.date-picker.value_.text.default}",
+        "&::placeholder": {
+          "color": "{colors.date-picker.value_.text.placeholder}",
+          "opacity": 1
+        },
+        "_disabled": {
+          "color": "{colors.date-picker.value_.text.disabled}",
+          "cursor": "not-allowed"
+        }
+      },
+      "accion": {
+        "display": "inline-flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "flexShrink": 0,
+        "padding": 0,
+        "border": "none",
+        "borderRadius": "9999px",
+        "bg": "transparent",
+        "color": "{colors.date-picker.action.icon.default}",
+        "cursor": "pointer",
+        "outline": "none",
+        "transitionProperty": "background-color, color",
+        "transitionDuration": "{durations.date-picker.transition-duration}",
+        "transitionTimingFunction": "{easings.date-picker.transition-easing}",
+        "&:hover": {
+          "bg": "{colors.date-picker.action.halo.hover}",
+          "color": "{colors.date-picker.action.icon.hover}"
+        },
+        "&:active": {
+          "bg": "{colors.date-picker.action.halo.active}",
+          "color": "{colors.date-picker.action.icon.active}"
+        },
+        "_focusVisible": {
+          "outlineStyle": "solid",
+          "outlineColor": "{colors.date-picker.action.focus-ring}",
+          "outlineWidth": "{spacing.date-picker.focus-ring.width}",
+          "outlineOffset": "{spacing.date-picker.focus-ring.offset}"
+        },
+        "_disabled": {
+          "color": "{colors.date-picker.action.icon.disabled}",
+          "cursor": "not-allowed",
+          "pointerEvents": "none"
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          "transitionProperty": "none",
+          "transitionDuration": "0ms"
+        }
+      },
+      "calendario": {
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "{spacing.date-picker.calendar.gap}",
+        "padding": "{spacing.date-picker.calendar.padding}",
+        "borderRadius": "{radii.date-picker.calendar.radius}",
+        "borderStyle": "solid",
+        "borderWidth": "{borderWidths.date-picker.calendar.border-width}",
+        "borderColor": "{colors.date-picker.calendar.border}",
+        "bg": "{colors.date-picker.calendar.bg}",
+        "boxShadow": "{shadows.date-picker.calendar.shadow}",
+        "zIndex": "{zIndex.date-picker.calendar.layer}",
+        "@media (prefers-reduced-motion: reduce)": {
+          "transition": "none",
+          "animation": "none"
+        }
+      },
+      "cabecera": {
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "space-between"
+      },
+      "mes": {
+        "flex": "1",
+        "textAlign": "center",
+        "fontFamily": "{fonts.date-picker.font-family}",
+        "fontSize": "{fontSizes.date-picker.month-font-size}",
+        "fontWeight": "{fontWeights.date-picker.month-font-weight}",
+        "color": "{colors.date-picker.month.text}"
+      },
+      "nav": {
+        "display": "inline-flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "padding": 0,
+        "border": "none",
+        "borderRadius": "9999px",
+        "bg": "transparent",
+        "color": "{colors.date-picker.nav.icon.default}",
+        "cursor": "pointer",
+        "outline": "none",
+        "transitionProperty": "background-color, color",
+        "transitionDuration": "{durations.date-picker.transition-duration}",
+        "transitionTimingFunction": "{easings.date-picker.transition-easing}",
+        "&:hover": {
+          "bg": "{colors.date-picker.nav.halo.hover}",
+          "color": "{colors.date-picker.nav.icon.hover}"
+        },
+        "&:active": {
+          "bg": "{colors.date-picker.nav.halo.active}",
+          "color": "{colors.date-picker.nav.icon.active}"
+        },
+        "_focusVisible": {
+          "outlineStyle": "solid",
+          "outlineColor": "{colors.date-picker.nav.focus-ring}",
+          "outlineWidth": "{spacing.date-picker.focus-ring.width}",
+          "outlineOffset": "{spacing.date-picker.focus-ring.offset}"
+        },
+        "_disabled": {
+          "color": "{colors.date-picker.nav.icon.disabled}",
+          "cursor": "not-allowed",
+          "pointerEvents": "none"
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          "transitionProperty": "none",
+          "transitionDuration": "0ms"
+        }
+      },
+      "semana": {
+        "fontFamily": "{fonts.date-picker.font-family}",
+        "fontSize": "{fontSizes.date-picker.weekday-font-size}",
+        "fontWeight": "{fontWeights.date-picker.font-weight}",
+        "color": "{colors.date-picker.weekday.text}",
+        "textAlign": "center",
+        "padding": 0
+      },
+      "celda": {
+        "padding": 0,
+        "textAlign": "center"
+      },
+      "dia": {
+        "display": "inline-flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "padding": 0,
+        "margin": 0,
+        "border": "none",
+        "borderRadius": "{radii.date-picker.day-radius}",
+        "bg": "{colors.date-picker.day.bg.default}",
+        "color": "{colors.date-picker.day.text.default}",
+        "fontFamily": "{fonts.date-picker.font-family}",
+        "fontSize": "inherit",
+        "fontWeight": "{fontWeights.date-picker.font-weight}",
+        "cursor": "pointer",
+        "outline": "none",
+        "transitionProperty": "background-color, color",
+        "transitionDuration": "{durations.date-picker.transition-duration}",
+        "transitionTimingFunction": "{easings.date-picker.transition-easing}",
+        "&:hover": {
+          "bg": "{colors.date-picker.day.bg.hover}",
+          "color": "{colors.date-picker.day.text.hover}"
+        },
+        "&:active": {
+          "bg": "{colors.date-picker.day.bg.active}"
+        },
+        "_focusVisible": {
+          "outlineStyle": "solid",
+          "outlineColor": "{colors.date-picker.day.focus-ring}",
+          "outlineWidth": "{spacing.date-picker.focus-ring.width}",
+          "outlineOffset": "{spacing.date-picker.focus-ring.offset}"
+        },
+        "&[data-today]": {
+          "outline": "{borderWidths.date-picker.today-border-width} solid {colors.date-picker.today.border}",
+          "outlineOffset": "-{borderWidths.date-picker.today-border-width}"
+        },
+        "&[data-selected]": {
+          "bg": "{colors.date-picker.selected.bg.default}",
+          "color": "{colors.date-picker.selected.text.default}",
+          "fontWeight": "{fontWeights.date-picker.selected-font-weight}",
+          "outline": "none"
+        },
+        "&[data-selected]:hover": {
+          "bg": "{colors.date-picker.selected.bg.hover}",
+          "color": "{colors.date-picker.selected.text.hover}"
+        },
+        "&[data-selected]:active": {
+          "bg": "{colors.date-picker.selected.bg.active}"
+        },
+        "&[data-unavailable], &[data-disabled]": {
+          "bg": "{colors.date-picker.day.bg.disabled}",
+          "color": "{colors.date-picker.day.text.disabled}",
+          "cursor": "not-allowed",
+          "pointerEvents": "none"
+        },
+        "&[data-unavailable]": {
+          "textDecoration": "line-through"
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          "transitionProperty": "none",
+          "transitionDuration": "0ms"
+        }
+      },
+      "ayuda": {
+        "display": "flex",
+        "alignItems": "flex-start",
+        "gap": "0.25em",
+        "marginTop": "{spacing.date-picker.helper-gap}",
+        "fontSize": "{fontSizes.date-picker.helper-font-size}",
+        "color": "{colors.date-picker.helper.text.default}",
+        "[data-dsdd-dp][data-disabled] &": {
+          "color": "{colors.date-picker.helper.text.disabled}"
+        }
+      },
+      "error": {
+        "display": "flex",
+        "alignItems": "flex-start",
+        "gap": "0.25em",
+        "marginTop": "{spacing.date-picker.helper-gap}",
+        "fontSize": "{fontSizes.date-picker.helper-font-size}",
+        "color": "{colors.date-picker.error.text}",
+        "& svg": {
+          "color": "{colors.date-picker.error.icon}",
+          "flexShrink": 0,
+          "width": "{spacing.date-picker.helper-icon}",
+          "height": "{spacing.date-picker.helper-icon}"
+        }
+      }
+    },
+    "variants": {
+      "size": {
+        "sm": {
+          "caja": {
+            "minHeight": "{spacing.date-picker.size.sm.height}",
+            "paddingInline": "{spacing.date-picker.size.sm.padding-horizontal}",
+            "gap": "{spacing.date-picker.size.sm.gap}"
+          },
+          "input": {
+            "fontSize": "{fontSizes.date-picker.size.sm.font-size}"
+          },
+          "accion": {
+            "width": "{spacing.date-picker.size.sm.action}",
+            "height": "{spacing.date-picker.size.sm.action}",
+            "& svg": {
+              "width": "{spacing.date-picker.size.sm.icon}",
+              "height": "{spacing.date-picker.size.sm.icon}"
+            }
+          },
+          "nav": {
+            "width": "{spacing.date-picker.size.sm.action}",
+            "height": "{spacing.date-picker.size.sm.action}",
+            "& svg": {
+              "width": "{spacing.date-picker.size.sm.icon}",
+              "height": "{spacing.date-picker.size.sm.icon}"
+            }
+          },
+          "dia": {
+            "width": "{spacing.date-picker.size.sm.day}",
+            "height": "{spacing.date-picker.size.sm.day}",
+            "fontSize": "{fontSizes.date-picker.size.sm.day-font-size}"
+          },
+          "semana": {}
+        },
+        "md": {
+          "caja": {
+            "minHeight": "{spacing.date-picker.size.md.height}",
+            "paddingInline": "{spacing.date-picker.size.md.padding-horizontal}",
+            "gap": "{spacing.date-picker.size.md.gap}"
+          },
+          "input": {
+            "fontSize": "{fontSizes.date-picker.size.md.font-size}"
+          },
+          "accion": {
+            "width": "{spacing.date-picker.size.md.action}",
+            "height": "{spacing.date-picker.size.md.action}",
+            "& svg": {
+              "width": "{spacing.date-picker.size.md.icon}",
+              "height": "{spacing.date-picker.size.md.icon}"
+            }
+          },
+          "nav": {
+            "width": "{spacing.date-picker.size.md.action}",
+            "height": "{spacing.date-picker.size.md.action}",
+            "& svg": {
+              "width": "{spacing.date-picker.size.md.icon}",
+              "height": "{spacing.date-picker.size.md.icon}"
+            }
+          },
+          "dia": {
+            "width": "{spacing.date-picker.size.md.day}",
+            "height": "{spacing.date-picker.size.md.day}",
+            "fontSize": "{fontSizes.date-picker.size.md.day-font-size}"
+          },
+          "semana": {}
+        },
+        "lg": {
+          "caja": {
+            "minHeight": "{spacing.date-picker.size.lg.height}",
+            "paddingInline": "{spacing.date-picker.size.lg.padding-horizontal}",
+            "gap": "{spacing.date-picker.size.lg.gap}"
+          },
+          "input": {
+            "fontSize": "{fontSizes.date-picker.size.lg.font-size}"
+          },
+          "accion": {
+            "width": "{spacing.date-picker.size.lg.action}",
+            "height": "{spacing.date-picker.size.lg.action}",
+            "& svg": {
+              "width": "{spacing.date-picker.size.lg.icon}",
+              "height": "{spacing.date-picker.size.lg.icon}"
+            }
+          },
+          "nav": {
+            "width": "{spacing.date-picker.size.lg.action}",
+            "height": "{spacing.date-picker.size.lg.action}",
+            "& svg": {
+              "width": "{spacing.date-picker.size.lg.icon}",
+              "height": "{spacing.date-picker.size.lg.icon}"
+            }
+          },
+          "dia": {
+            "width": "{spacing.date-picker.size.lg.day}",
+            "height": "{spacing.date-picker.size.lg.day}",
+            "fontSize": "{fontSizes.date-picker.size.lg.day-font-size}"
+          },
+          "semana": {}
+        }
+      }
+    },
+    "defaultVariants": {
+      "size": "md"
+    }
+  },
   "display": {
     "className": "dsdd-display",
     "base": {
@@ -2054,6 +2506,191 @@ var recetas = {
               "width": "{spacing.number-field.arrows.icon}",
               "height": "{spacing.number-field.arrows.icon}"
             }
+          }
+        }
+      }
+    },
+    "defaultVariants": {
+      "size": "md"
+    }
+  },
+  "pin-field": {
+    "className": "dsdd-pin-field",
+    "slots": [
+      "root",
+      "label",
+      "celdas",
+      "fila",
+      "celda",
+      "valor",
+      "input",
+      "ayuda",
+      "error"
+    ],
+    "base": {
+      "root": {
+        "display": "flex",
+        "flexDirection": "column",
+        "alignItems": "stretch",
+        "fontFamily": "{fonts.pin-field.font-family}",
+        "lineHeight": "{lineHeights.pin-field.line-height}"
+      },
+      "label": {
+        "display": "inline-flex",
+        "gap": "0.25em",
+        "marginBottom": "{spacing.pin-field.label-gap}",
+        "fontSize": "{fontSizes.pin-field.label-font-size}",
+        "fontWeight": "{fontWeights.pin-field.label-font-weight}",
+        "color": "{colors.pin-field.label.text.default}",
+        "[data-dsdd-pin][data-disabled] &": {
+          "color": "{colors.pin-field.label.text.disabled}"
+        }
+      },
+      "celdas": {
+        "position": "relative"
+      },
+      "fila": {
+        "display": "flex",
+        "pointerEvents": "none"
+      },
+      "celda": {
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "flexShrink": 0,
+        "borderStyle": "solid",
+        "borderWidth": "{borderWidths.pin-field.cell.border-width.default}",
+        "borderColor": "{colors.pin-field.cell.border.default}",
+        "borderRadius": "{radii.pin-field.radius}",
+        "bg": "{colors.pin-field.cell.bg.default}",
+        "transitionProperty": "background-color, border-color, box-shadow",
+        "transitionDuration": "{durations.pin-field.transition-duration}",
+        "transitionTimingFunction": "{easings.pin-field.transition-easing}",
+        "@media (prefers-reduced-motion: reduce)": {
+          "transitionProperty": "none"
+        },
+        "[data-dsdd-pin]:not([data-disabled]):not([data-readonly]) [data-dsdd-pin-cells]:hover &": {
+          "borderColor": "{colors.pin-field.cell.border.hover}",
+          "bg": "{colors.pin-field.cell.bg.hover}"
+        },
+        "&[data-active]": {
+          "borderWidth": "{borderWidths.pin-field.cell.border-width.focus}",
+          "borderColor": "{colors.pin-field.cell.border.focus}",
+          "bg": "{colors.pin-field.cell.bg.focus}"
+        },
+        "[data-dsdd-pin][data-invalid] &": {
+          "borderColor": "{colors.pin-field.cell.border.invalid}"
+        },
+        "[data-dsdd-pin][data-invalid] & &[data-active]": {
+          "borderWidth": "{borderWidths.pin-field.cell.border-width.focus}"
+        },
+        "[data-dsdd-pin][data-readonly] &": {
+          "borderColor": "{colors.pin-field.cell.border.read-only}",
+          "bg": "{colors.pin-field.cell.bg.read-only}"
+        },
+        "[data-dsdd-pin][data-disabled] &": {
+          "borderColor": "{colors.pin-field.cell.border.disabled}",
+          "bg": "{colors.pin-field.cell.bg.disabled}"
+        }
+      },
+      "valor": {
+        "fontFamily": "{fonts.pin-field.font-family}",
+        "fontWeight": "{fontWeights.pin-field.font-weight}",
+        "color": "{colors.pin-field.value_.text.default}",
+        "[data-dsdd-pin][data-disabled] &": {
+          "color": "{colors.pin-field.value_.text.disabled}"
+        },
+        "userSelect": "none"
+      },
+      "input": {
+        "position": "absolute",
+        "inset": 0,
+        "opacity": 0,
+        "cursor": "text",
+        "border": "none",
+        "outline": "none",
+        "background": "transparent",
+        "zIndex": 1,
+        "caretColor": "transparent",
+        "letterSpacing": "9999px",
+        "_disabled": {
+          "cursor": "not-allowed",
+          "pointerEvents": "none"
+        }
+      },
+      "ayuda": {
+        "display": "flex",
+        "alignItems": "flex-start",
+        "gap": "0.25em",
+        "marginTop": "{spacing.pin-field.helper-gap}",
+        "fontSize": "{fontSizes.pin-field.helper-font-size}",
+        "fontWeight": "{fontWeights.pin-field.helper-font-weight}",
+        "color": "{colors.pin-field.helper.text.default}",
+        "[data-dsdd-pin][data-disabled] &": {
+          "color": "{colors.pin-field.helper.text.disabled}"
+        }
+      },
+      "error": {
+        "display": "flex",
+        "alignItems": "flex-start",
+        "gap": "0.25em",
+        "marginTop": "{spacing.pin-field.helper-gap}",
+        "fontSize": "{fontSizes.pin-field.helper-font-size}",
+        "fontWeight": "{fontWeights.pin-field.helper-font-weight}",
+        "color": "{colors.pin-field.error.text}",
+        "& svg": {
+          "color": "{colors.pin-field.error.icon}",
+          "flexShrink": 0,
+          "width": "{spacing.pin-field.helper-icon}",
+          "height": "{spacing.pin-field.helper-icon}"
+        }
+      }
+    },
+    "variants": {
+      "size": {
+        "sm": {
+          "celdas": {
+            "gap": "{spacing.pin-field.size.sm.gap}"
+          },
+          "fila": {
+            "gap": "{spacing.pin-field.size.sm.gap}"
+          },
+          "celda": {
+            "width": "{spacing.pin-field.size.sm.box}",
+            "height": "{spacing.pin-field.size.sm.box}"
+          },
+          "valor": {
+            "fontSize": "{fontSizes.pin-field.size.sm.font-size}"
+          }
+        },
+        "md": {
+          "celdas": {
+            "gap": "{spacing.pin-field.size.md.gap}"
+          },
+          "fila": {
+            "gap": "{spacing.pin-field.size.md.gap}"
+          },
+          "celda": {
+            "width": "{spacing.pin-field.size.md.box}",
+            "height": "{spacing.pin-field.size.md.box}"
+          },
+          "valor": {
+            "fontSize": "{fontSizes.pin-field.size.md.font-size}"
+          }
+        },
+        "lg": {
+          "celdas": {
+            "gap": "{spacing.pin-field.size.lg.gap}"
+          },
+          "fila": {
+            "gap": "{spacing.pin-field.size.lg.gap}"
+          },
+          "celda": {
+            "width": "{spacing.pin-field.size.lg.box}",
+            "height": "{spacing.pin-field.size.lg.box}"
+          },
+          "valor": {
+            "fontSize": "{fontSizes.pin-field.size.lg.font-size}"
           }
         }
       }
@@ -2859,6 +3496,832 @@ var recetas = {
       "size": "md"
     }
   },
+  "segmented-button": {
+    "className": "dsdd-segmented-button",
+    "slots": [
+      "root",
+      "indicator",
+      "item",
+      "itemText",
+      "detail"
+    ],
+    "base": {
+      "root": {
+        "display": "inline-flex",
+        "flexDirection": "row",
+        "alignItems": "stretch",
+        "position": "relative",
+        "height": "{spacing.segmented-button.height}",
+        "padding": "{spacing.segmented-button.padding}",
+        "paddingInlineStart": "{spacing.segmented-button.padding-horizontal}",
+        "paddingInlineEnd": "{spacing.segmented-button.padding-horizontal}",
+        "gap": "{spacing.segmented-button.gap}",
+        "bg": "{colors.segmented-button.bg}",
+        "borderRadius": "{radii.segmented-button.radius}",
+        "borderWidth": "{borderWidths.segmented-button.border-width}",
+        "borderStyle": "solid",
+        "borderColor": "{colors.segmented-button.border}",
+        "fontFamily": "{fonts.segmented-button.font-family}",
+        "lineHeight": "{lineHeights.segmented-button.line-height}",
+        "outline": "none",
+        "flexWrap": "nowrap"
+      },
+      "indicator": {
+        "position": "absolute",
+        "top": "var(--top)",
+        "left": "var(--left)",
+        "width": "var(--width)",
+        "height": "var(--height)",
+        "boxSizing": "border-box",
+        "borderRadius": "{radii.segmented-button-item.radius}",
+        "bg": "{colors.segmented-button-item.selected.bg.default}",
+        "borderWidth": "{borderWidths.segmented-button-item.border-width}",
+        "borderStyle": "solid",
+        "borderColor": "{colors.segmented-button-item.selected.border.default}",
+        "transitionProperty": "background-color, color",
+        "transitionDuration": "{durations.segmented-button.transition-duration}",
+        "transitionTimingFunction": "{easings.segmented-button.transition-easing}",
+        "@media (prefers-reduced-motion: reduce)": {
+          "transitionDuration": "0ms"
+        },
+        "zIndex": 0
+      },
+      "item": {
+        "position": "relative",
+        "display": "flex",
+        "flexDirection": "column",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "paddingInline": "{spacing.segmented-button.padding-horizontal}",
+        "minWidth": 0,
+        "cursor": "pointer",
+        "userSelect": "none",
+        "zIndex": 1,
+        "outline": "none",
+        "borderRadius": "{radii.segmented-button-item.radius}",
+        "color": "{colors.segmented-button-item.unselected.text.default}",
+        "fontSize": "{fontSizes.segmented-button.font-size}",
+        "fontWeight": "{fontWeights.segmented-button.font-weight}",
+        "transitionProperty": "background-color, color",
+        "transitionDuration": "{durations.segmented-button.transition-duration}",
+        "transitionTimingFunction": "{easings.segmented-button.transition-easing}",
+        "@media (prefers-reduced-motion: reduce)": {
+          "transitionDuration": "0ms"
+        },
+        "&[data-state=checked]": {
+          "color": "{colors.segmented-button-item.selected.text.default}"
+        },
+        "&:not([data-state=checked]):not([data-disabled]):hover": {
+          "bg": "{colors.segmented-button-item.unselected.bg.hover}"
+        },
+        "&:not([data-state=checked]):not([data-disabled]):active": {
+          "bg": "{colors.segmented-button-item.unselected.bg.active}"
+        },
+        "&[data-focus-visible]": {
+          "outlineStyle": "solid",
+          "outlineWidth": "{spacing.segmented-button-item.focus-ring.width}",
+          "outlineOffset": "{spacing.segmented-button-item.focus-ring.offset}",
+          "outlineColor": "{colors.segmented-button-item.unselected.focus-ring}"
+        },
+        "&[data-disabled]": {
+          "cursor": "not-allowed",
+          "color": "{colors.segmented-button-item.unselected.text.disabled}",
+          "opacity": 1
+        }
+      },
+      "itemText": {
+        "display": "flex",
+        "flexDirection": "column",
+        "alignItems": "center",
+        "pointerEvents": "none",
+        "whiteSpace": "nowrap",
+        "overflow": "hidden",
+        "textOverflow": "ellipsis"
+      },
+      "detail": {
+        "fontSize": "{fontSizes.segmented-button.detail.font-size}",
+        "fontWeight": "{fontWeights.segmented-button.detail.font-weight}",
+        "paddingTop": "{spacing.segmented-button.detail.padding-vertical}",
+        "lineHeight": "{lineHeights.segmented-button.line-height}"
+      }
+    },
+    "variants": {
+      "fullWidth": {
+        "true": {
+          "root": {
+            "display": "flex",
+            "width": "100%"
+          },
+          "item": {
+            "flex": 1
+          }
+        },
+        "false": {}
+      },
+      "emphasized": {
+        "true": {
+          "indicator": {
+            "bg": "{colors.segmented-button-item.emphasized.bg.default}",
+            "borderColor": "{colors.segmented-button-item.emphasized.border.default}"
+          },
+          "item": {
+            "&[data-state=checked]": {
+              "color": "{colors.segmented-button-item.emphasized.text.default}"
+            }
+          }
+        },
+        "false": {}
+      },
+      "type": {
+        "text": {},
+        "detail": {},
+        "icon": {
+          "item": {
+            "fontSize": "{spacing.segmented-button.icon-size}"
+          }
+        }
+      }
+    },
+    "defaultVariants": {
+      "fullWidth": false,
+      "emphasized": false,
+      "type": "text"
+    }
+  },
+  "select": {
+    "className": "dsdd-select",
+    "slots": [
+      "root",
+      "label",
+      "indicador",
+      "box",
+      "valor",
+      "icono",
+      "lista",
+      "opcion",
+      "opcionTexto",
+      "opcionCheck",
+      "ayuda",
+      "error"
+    ],
+    "base": {
+      "root": {
+        "display": "flex",
+        "flexDirection": "column",
+        "alignItems": "stretch",
+        "width": "100%",
+        "fontFamily": "{fonts.select.font-family}",
+        "lineHeight": "{lineHeights.select.line-height}"
+      },
+      "label": {
+        "display": "inline-flex",
+        "gap": "0.25em",
+        "marginBottom": "{spacing.select.label-gap}",
+        "fontSize": "{fontSizes.select.label-font-size}",
+        "fontWeight": "{fontWeights.select.label-font-weight}",
+        "color": "{colors.select.label.text.default}",
+        "[data-dsdd-select][data-disabled] &": {
+          "color": "{colors.select.label.text.disabled}"
+        }
+      },
+      "indicador": {
+        "color": "inherit"
+      },
+      "box": {
+        "display": "flex",
+        "alignItems": "center",
+        "cursor": "pointer",
+        "borderStyle": "solid",
+        "borderRadius": "{radii.select.radius}",
+        "borderWidth": "{borderWidths.select.box.border-width.default}",
+        "borderColor": "{colors.select.box.border.default}",
+        "bg": "{colors.select.box.bg.default}",
+        "transitionProperty": "background-color, border-color",
+        "transitionDuration": "{durations.select.transition-duration}",
+        "transitionTimingFunction": "{easings.select.transition-easing}",
+        "&:hover": {
+          "borderColor": "{colors.select.box.border.hover}",
+          "bg": "{colors.select.box.bg.hover}"
+        },
+        "&:focus-within": {
+          "borderColor": "{colors.select.box.border.focus}",
+          "borderWidth": "{borderWidths.select.box.border-width.focus}",
+          "bg": "{colors.select.box.bg.focus}"
+        },
+        "[data-dsdd-select][data-invalid] &": {
+          "borderColor": "{colors.select.box.border.invalid}"
+        },
+        "[data-dsdd-select][data-invalid] &:focus-within": {
+          "borderWidth": "{borderWidths.select.box.border-width.focus}"
+        },
+        "[data-dsdd-select][data-readonly] &": {
+          "borderColor": "{colors.select.box.border.read-only}",
+          "bg": "{colors.select.box.bg.read-only}",
+          "cursor": "default",
+          "pointerEvents": "none"
+        },
+        "[data-dsdd-select][data-disabled] &": {
+          "borderColor": "{colors.select.box.border.disabled}",
+          "bg": "{colors.select.box.bg.disabled}",
+          "cursor": "not-allowed"
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          "transitionDuration": "0ms"
+        }
+      },
+      "valor": {
+        "flex": "1",
+        "minWidth": 0,
+        "fontFamily": "{fonts.select.font-family}",
+        "fontWeight": "{fontWeights.select.font-weight}",
+        "color": "{colors.select.value_.text.default}",
+        "&[data-placeholder]": {
+          "color": "{colors.select.value_.text.placeholder}"
+        },
+        "[data-dsdd-select][data-disabled] &": {
+          "color": "{colors.select.value_.text.disabled}"
+        },
+        "whiteSpace": "nowrap",
+        "overflow": "hidden",
+        "textOverflow": "ellipsis"
+      },
+      "icono": {
+        "display": "inline-flex",
+        "flexShrink": 0,
+        "color": "{colors.select.icon.default}",
+        "transitionProperty": "transform",
+        "transitionDuration": "{durations.select.transition-duration}",
+        "transitionTimingFunction": "{easings.select.transition-easing}",
+        "@media (prefers-reduced-motion: reduce)": {
+          "transitionDuration": "0ms"
+        },
+        "[data-state=open] &": {
+          "transform": "rotate(180deg)"
+        },
+        "[data-dsdd-select][data-disabled] &": {
+          "color": "{colors.select.icon.disabled}"
+        }
+      },
+      "lista": {
+        "bg": "{colors.select.list.bg}",
+        "borderStyle": "solid",
+        "borderWidth": "{borderWidths.select.list.border-width}",
+        "borderColor": "{colors.select.list.border}",
+        "borderRadius": "{radii.select.list.radius}",
+        "boxShadow": "{shadows.select.list.shadow}",
+        "paddingBlock": "{spacing.select.list.padding-vertical}",
+        "overflowY": "auto",
+        "zIndex": "{zIndex.select.list.layer}",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "{spacing.select.list.gap}"
+      },
+      "opcion": {
+        "display": "flex",
+        "alignItems": "center",
+        "cursor": "pointer",
+        "userSelect": "none",
+        "fontFamily": "{fonts.select-option.font-family}",
+        "fontWeight": "{fontWeights.select-option.font-weight}",
+        "lineHeight": "{lineHeights.select-option.line-height}",
+        "color": "{colors.select-option.text.default}",
+        "bg": "{colors.select-option.bg.default}",
+        "borderRadius": "{radii.select-option.radius}",
+        "transitionProperty": "background-color, color",
+        "transitionDuration": "{durations.select-option.transition-duration}",
+        "transitionTimingFunction": "{easings.select-option.transition-easing}",
+        "&[data-highlighted], &:hover": {
+          "bg": "{colors.select-option.bg.hover}",
+          "color": "{colors.select-option.text.hover}",
+          "&[data-highlighted]": {
+            "boxShadow": "inset 0 0 0 2px {colors.select-option.focus-ring.color}"
+          }
+        },
+        "&[data-state=checked]": {
+          "fontWeight": "{fontWeights.select-option.selected-font-weight}"
+        },
+        "&[data-active], &:active": {
+          "bg": "{colors.select-option.bg.active}",
+          "color": "{colors.select-option.text.active}"
+        },
+        "&[data-disabled]": {
+          "color": "{colors.select-option.text.disabled}",
+          "bg": "{colors.select-option.bg.disabled}",
+          "cursor": "not-allowed",
+          "pointerEvents": "none"
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          "transitionDuration": "0ms"
+        }
+      },
+      "opcionTexto": {
+        "flex": "1",
+        "minWidth": 0,
+        "whiteSpace": "nowrap",
+        "overflow": "hidden",
+        "textOverflow": "ellipsis"
+      },
+      "opcionCheck": {
+        "display": "inline-flex",
+        "flexShrink": 0,
+        "color": "{colors.select-option.check.icon}",
+        "[data-state!=checked] &": {
+          "visibility": "hidden"
+        }
+      },
+      "ayuda": {
+        "display": "flex",
+        "alignItems": "flex-start",
+        "gap": "0.25em",
+        "marginTop": "{spacing.select.helper-gap}",
+        "fontSize": "{fontSizes.select.helper-font-size}",
+        "color": "{colors.select.helper.text.default}",
+        "[data-dsdd-select][data-disabled] &": {
+          "color": "{colors.select.helper.text.disabled}"
+        }
+      },
+      "error": {
+        "display": "flex",
+        "alignItems": "flex-start",
+        "gap": "0.25em",
+        "marginTop": "{spacing.select.helper-gap}",
+        "fontSize": "{fontSizes.select.helper-font-size}",
+        "color": "{colors.select.error.text}",
+        "& svg": {
+          "color": "{colors.select.error.icon}",
+          "flexShrink": 0,
+          "width": "{spacing.select.helper-icon}",
+          "height": "{spacing.select.helper-icon}"
+        }
+      }
+    },
+    "variants": {
+      "size": {
+        "sm": {
+          "box": {
+            "minHeight": "{spacing.select.size.sm.height}",
+            "paddingInline": "{spacing.select.size.sm.padding-horizontal}",
+            "gap": "{spacing.select.size.sm.gap}"
+          },
+          "valor": {
+            "fontSize": "{fontSizes.select.size.sm.font-size}"
+          },
+          "icono": {
+            "& svg": {
+              "width": "{spacing.select.size.sm.icon}",
+              "height": "{spacing.select.size.sm.icon}"
+            }
+          },
+          "opcion": {
+            "minHeight": "{spacing.select-option.size.sm.height}",
+            "paddingInline": "{spacing.select-option.size.sm.padding-horizontal}",
+            "gap": "{spacing.select-option.size.sm.gap}"
+          },
+          "opcionTexto": {
+            "fontSize": "{fontSizes.select-option.size.sm.font-size}"
+          },
+          "opcionCheck": {
+            "& svg": {
+              "width": "{spacing.select-option.size.sm.icon}",
+              "height": "{spacing.select-option.size.sm.icon}"
+            }
+          }
+        },
+        "md": {
+          "box": {
+            "minHeight": "{spacing.select.size.md.height}",
+            "paddingInline": "{spacing.select.size.md.padding-horizontal}",
+            "gap": "{spacing.select.size.md.gap}"
+          },
+          "valor": {
+            "fontSize": "{fontSizes.select.size.md.font-size}"
+          },
+          "icono": {
+            "& svg": {
+              "width": "{spacing.select.size.md.icon}",
+              "height": "{spacing.select.size.md.icon}"
+            }
+          },
+          "opcion": {
+            "minHeight": "{spacing.select-option.size.md.height}",
+            "paddingInline": "{spacing.select-option.size.md.padding-horizontal}",
+            "gap": "{spacing.select-option.size.md.gap}"
+          },
+          "opcionTexto": {
+            "fontSize": "{fontSizes.select-option.size.md.font-size}"
+          },
+          "opcionCheck": {
+            "& svg": {
+              "width": "{spacing.select-option.size.md.icon}",
+              "height": "{spacing.select-option.size.md.icon}"
+            }
+          }
+        },
+        "lg": {
+          "box": {
+            "minHeight": "{spacing.select.size.lg.height}",
+            "paddingInline": "{spacing.select.size.lg.padding-horizontal}",
+            "gap": "{spacing.select.size.lg.gap}"
+          },
+          "valor": {
+            "fontSize": "{fontSizes.select.size.lg.font-size}"
+          },
+          "icono": {
+            "& svg": {
+              "width": "{spacing.select.size.lg.icon}",
+              "height": "{spacing.select.size.lg.icon}"
+            }
+          },
+          "opcion": {
+            "minHeight": "{spacing.select-option.size.lg.height}",
+            "paddingInline": "{spacing.select-option.size.lg.padding-horizontal}",
+            "gap": "{spacing.select-option.size.lg.gap}"
+          },
+          "opcionTexto": {
+            "fontSize": "{fontSizes.select-option.size.lg.font-size}"
+          },
+          "opcionCheck": {
+            "& svg": {
+              "width": "{spacing.select-option.size.lg.icon}",
+              "height": "{spacing.select-option.size.lg.icon}"
+            }
+          }
+        }
+      }
+    },
+    "defaultVariants": {
+      "size": "md"
+    }
+  },
+  "selection-card": {
+    "className": "dsdd-selection-card",
+    "slots": [
+      "root",
+      "legend",
+      "options",
+      "item",
+      "content",
+      "icon",
+      "texts",
+      "title",
+      "description",
+      "indicator",
+      "dot",
+      "helper",
+      "error"
+    ],
+    "base": {
+      "root": {
+        "display": "flex",
+        "flexDirection": "column",
+        "fontFamily": "{fonts.selection-card.font-family}",
+        "lineHeight": "{lineHeights.selection-card.line-height}"
+      },
+      "legend": {
+        "display": "block",
+        "fontSize": "{fontSizes.selection-card.legend-font-size}",
+        "fontWeight": "{fontWeights.selection-card.legend-font-weight}",
+        "color": "{colors.selection-card.legend.text.default}",
+        "marginBottom": "{spacing.selection-card.legend-gap}",
+        "[data-disabled] &": {
+          "color": "{colors.selection-card.legend.text.disabled}"
+        }
+      },
+      "options": {
+        "display": "flex",
+        "flexWrap": "wrap"
+      },
+      "item": {
+        "position": "relative",
+        "display": "flex",
+        "cursor": "pointer",
+        "userSelect": "none",
+        "borderRadius": "{radii.selection-card-option.radius}",
+        "borderStyle": "solid",
+        "borderWidth": "{borderWidths.selection-card-option.border-width}",
+        "backgroundColor": "{colors.selection-card-option.unselected.bg.default}",
+        "borderColor": "{colors.selection-card-option.unselected.border.default}",
+        "color": "{colors.selection-card-option.unselected.text.default}",
+        "transitionProperty": "background-color, border-color, box-shadow",
+        "transitionDuration": "{durations.selection-card-option.transition-duration}",
+        "transitionTimingFunction": "{easings.selection-card-option.transition-easing}",
+        "&[data-hover]:not([data-disabled]):not([data-state=checked])": {
+          "backgroundColor": "{colors.selection-card-option.unselected.bg.hover}",
+          "borderColor": "{colors.selection-card-option.unselected.border.hover}",
+          "color": "{colors.selection-card-option.unselected.text.hover}"
+        },
+        "&[data-active]:not([data-disabled]):not([data-state=checked])": {
+          "backgroundColor": "{colors.selection-card-option.unselected.bg.active}",
+          "borderColor": "{colors.selection-card-option.unselected.border.active}",
+          "color": "{colors.selection-card-option.unselected.text.active}"
+        },
+        "&[data-state=checked]": {
+          "backgroundColor": "{colors.selection-card-option.selected.bg.default}",
+          "borderColor": "{colors.selection-card-option.selected.border.default}",
+          "boxShadow": "inset 0 0 0 calc({borderWidths.selection-card-option.border-width-selected} - {borderWidths.selection-card-option.border-width}) {colors.selection-card-option.selected.border.default}",
+          "color": "{colors.selection-card-option.selected.text.default}"
+        },
+        "&[data-state=checked][data-hover]:not([data-disabled])": {
+          "backgroundColor": "{colors.selection-card-option.selected.bg.hover}",
+          "borderColor": "{colors.selection-card-option.selected.border.hover}",
+          "boxShadow": "inset 0 0 0 calc({borderWidths.selection-card-option.border-width-selected} - {borderWidths.selection-card-option.border-width}) {colors.selection-card-option.selected.border.hover}",
+          "color": "{colors.selection-card-option.selected.text.hover}"
+        },
+        "&[data-state=checked][data-active]:not([data-disabled])": {
+          "backgroundColor": "{colors.selection-card-option.selected.bg.active}",
+          "borderColor": "{colors.selection-card-option.selected.border.active}",
+          "boxShadow": "inset 0 0 0 calc({borderWidths.selection-card-option.border-width-selected} - {borderWidths.selection-card-option.border-width}) {colors.selection-card-option.selected.border.active}",
+          "color": "{colors.selection-card-option.selected.text.active}"
+        },
+        "&[data-invalid]:not([data-disabled]):not([data-state=checked])": {
+          "backgroundColor": "{colors.selection-card-option.unselected-invalid.bg.default}",
+          "borderColor": "{colors.selection-card-option.unselected-invalid.border.default}",
+          "color": "{colors.selection-card-option.unselected-invalid.text.default}"
+        },
+        "&[data-invalid][data-hover]:not([data-disabled]):not([data-state=checked])": {
+          "backgroundColor": "{colors.selection-card-option.unselected-invalid.bg.hover}",
+          "borderColor": "{colors.selection-card-option.unselected-invalid.border.hover}",
+          "color": "{colors.selection-card-option.unselected-invalid.text.hover}"
+        },
+        "&[data-invalid][data-active]:not([data-disabled]):not([data-state=checked])": {
+          "backgroundColor": "{colors.selection-card-option.unselected-invalid.bg.active}",
+          "borderColor": "{colors.selection-card-option.unselected-invalid.border.active}",
+          "color": "{colors.selection-card-option.unselected-invalid.text.active}"
+        },
+        "&[data-state=checked][data-invalid]:not([data-disabled])": {
+          "backgroundColor": "{colors.selection-card-option.selected-invalid.bg.default}",
+          "borderColor": "{colors.selection-card-option.selected-invalid.border.default}",
+          "boxShadow": "inset 0 0 0 calc({borderWidths.selection-card-option.border-width-selected} - {borderWidths.selection-card-option.border-width}) {colors.selection-card-option.selected-invalid.border.default}",
+          "color": "{colors.selection-card-option.selected-invalid.text.default}"
+        },
+        "&[data-state=checked][data-invalid][data-hover]:not([data-disabled])": {
+          "backgroundColor": "{colors.selection-card-option.selected-invalid.bg.hover}",
+          "borderColor": "{colors.selection-card-option.selected-invalid.border.hover}",
+          "boxShadow": "inset 0 0 0 calc({borderWidths.selection-card-option.border-width-selected} - {borderWidths.selection-card-option.border-width}) {colors.selection-card-option.selected-invalid.border.hover}",
+          "color": "{colors.selection-card-option.selected-invalid.text.hover}"
+        },
+        "&[data-state=checked][data-invalid][data-active]:not([data-disabled])": {
+          "backgroundColor": "{colors.selection-card-option.selected-invalid.bg.active}",
+          "borderColor": "{colors.selection-card-option.selected-invalid.border.active}",
+          "boxShadow": "inset 0 0 0 calc({borderWidths.selection-card-option.border-width-selected} - {borderWidths.selection-card-option.border-width}) {colors.selection-card-option.selected-invalid.border.active}",
+          "color": "{colors.selection-card-option.selected-invalid.text.active}"
+        },
+        "&[data-disabled]:not([data-state=checked])": {
+          "backgroundColor": "{colors.selection-card-option.unselected.bg.disabled}",
+          "borderColor": "{colors.selection-card-option.unselected.border.disabled}",
+          "color": "{colors.selection-card-option.unselected.text.disabled}",
+          "cursor": "not-allowed"
+        },
+        "&[data-state=checked][data-disabled]": {
+          "backgroundColor": "{colors.selection-card-option.selected.bg.disabled}",
+          "borderColor": "{colors.selection-card-option.selected.border.disabled}",
+          "boxShadow": "inset 0 0 0 calc({borderWidths.selection-card-option.border-width-selected} - {borderWidths.selection-card-option.border-width}) {colors.selection-card-option.selected.border.disabled}",
+          "color": "{colors.selection-card-option.selected.text.disabled}",
+          "cursor": "not-allowed"
+        },
+        "&:has(input:focus-visible):not([data-disabled]):not([data-state=checked])": {
+          "outlineStyle": "solid",
+          "outlineWidth": "{borderWidths.selection-card-option.focus-ring-width}",
+          "outlineOffset": "{spacing.selection-card-option.focus-ring-offset}",
+          "outlineColor": "{colors.selection-card-option.unselected.focus-ring}"
+        },
+        "&[data-state=checked]:has(input:focus-visible):not([data-disabled])": {
+          "outlineStyle": "solid",
+          "outlineWidth": "{borderWidths.selection-card-option.focus-ring-width}",
+          "outlineOffset": "{spacing.selection-card-option.focus-ring-offset}",
+          "outlineColor": "{colors.selection-card-option.selected.focus-ring}"
+        }
+      },
+      "content": {
+        "display": "flex",
+        "flex": 1
+      },
+      "icon": {
+        "flexShrink": 0,
+        "display": "flex",
+        "alignItems": "center",
+        "color": "currentColor"
+      },
+      "texts": {
+        "display": "flex",
+        "flexDirection": "column",
+        "flex": 1,
+        "gap": "{spacing.selection-card-option.text-gap}"
+      },
+      "title": {
+        "fontFamily": "{fonts.selection-card-option.font-family}",
+        "fontWeight": "{fontWeights.selection-card-option.font-weight}",
+        "lineHeight": "{lineHeights.selection-card-option.line-height}"
+      },
+      "description": {
+        "fontWeight": "{fontWeights.selection-card-option.description-font-weight}",
+        "lineHeight": "{lineHeights.selection-card-option.line-height}",
+        "color": "{colors.selection-card-option.description.text.default}",
+        "[data-disabled] &": {
+          "color": "{colors.selection-card-option.description.text.disabled}"
+        }
+      },
+      "indicator": {
+        "position": "absolute",
+        "flexShrink": 0,
+        "borderRadius": "50%",
+        "borderStyle": "solid",
+        "borderWidth": "{borderWidths.selection-card-option.indicator-border-width}",
+        "borderColor": "{colors.selection-card-option.unselected.indicator.default}",
+        "backgroundColor": "{colors.selection-card-option.indicator-bg.default}",
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "[data-hover]:not([data-disabled]):not([data-state=checked]) &": {
+          "borderColor": "{colors.selection-card-option.unselected.indicator.hover}"
+        },
+        "[data-active]:not([data-disabled]):not([data-state=checked]) &": {
+          "borderColor": "{colors.selection-card-option.unselected.indicator.active}"
+        },
+        "[data-state=checked] &": {
+          "borderColor": "{colors.selection-card-option.selected.indicator.default}"
+        },
+        "[data-state=checked][data-hover]:not([data-disabled]) &": {
+          "borderColor": "{colors.selection-card-option.selected.indicator.hover}"
+        },
+        "[data-state=checked][data-active]:not([data-disabled]) &": {
+          "borderColor": "{colors.selection-card-option.selected.indicator.active}"
+        },
+        "[data-invalid]:not([data-disabled]):not([data-state=checked]) &": {
+          "borderColor": "{colors.selection-card-option.unselected-invalid.indicator.default}"
+        },
+        "[data-invalid][data-hover]:not([data-disabled]):not([data-state=checked]) &": {
+          "borderColor": "{colors.selection-card-option.unselected-invalid.indicator.hover}"
+        },
+        "[data-state=checked][data-invalid]:not([data-disabled]) &": {
+          "borderColor": "{colors.selection-card-option.selected-invalid.indicator.default}"
+        },
+        "[data-state=checked][data-invalid][data-hover]:not([data-disabled]) &": {
+          "borderColor": "{colors.selection-card-option.selected-invalid.indicator.hover}"
+        },
+        "[data-disabled]:not([data-state=checked]) &": {
+          "borderColor": "{colors.selection-card-option.unselected.indicator.disabled}",
+          "backgroundColor": "{colors.selection-card-option.indicator-bg.disabled}"
+        },
+        "[data-state=checked][data-disabled] &": {
+          "borderColor": "{colors.selection-card-option.selected.indicator.disabled}"
+        }
+      },
+      "dot": {
+        "borderRadius": "50%",
+        "flexShrink": 0,
+        "transitionProperty": "transform",
+        "transitionDuration": "{durations.selection-card-option.transition-duration}",
+        "transitionTimingFunction": "{easings.selection-card-option.transition-easing}",
+        "transform": "scale(0)",
+        "@media (prefers-reduced-motion: reduce)": {
+          "transitionDuration": "0ms"
+        },
+        "[data-state=checked] &": {
+          "transform": "scale(1)",
+          "backgroundColor": "{colors.selection-card-option.selected.dot.default}"
+        },
+        "[data-state=checked][data-hover]:not([data-disabled]) &": {
+          "backgroundColor": "{colors.selection-card-option.selected.dot.hover}"
+        },
+        "[data-state=checked][data-active]:not([data-disabled]) &": {
+          "backgroundColor": "{colors.selection-card-option.selected.dot.active}"
+        },
+        "[data-state=checked][data-invalid]:not([data-disabled]) &": {
+          "backgroundColor": "{colors.selection-card-option.selected-invalid.dot.default}"
+        },
+        "[data-state=checked][data-invalid][data-hover]:not([data-disabled]) &": {
+          "backgroundColor": "{colors.selection-card-option.selected-invalid.dot.hover}"
+        },
+        "[data-state=checked][data-disabled] &": {
+          "backgroundColor": "{colors.selection-card-option.selected.dot.disabled}"
+        }
+      },
+      "helper": {
+        "marginTop": "{spacing.selection-card.text-gap}",
+        "fontSize": "{fontSizes.selection-card.helper-font-size}",
+        "fontWeight": "{fontWeights.selection-card.helper-font-weight}",
+        "lineHeight": "{lineHeights.selection-card.line-height}",
+        "color": "{colors.selection-card.helper.text.default}",
+        "[data-disabled] &": {
+          "color": "{colors.selection-card.helper.text.disabled}"
+        }
+      },
+      "error": {
+        "marginTop": "{spacing.selection-card.text-gap}",
+        "fontSize": "{fontSizes.selection-card.helper-font-size}",
+        "fontWeight": "{fontWeights.selection-card.helper-font-weight}",
+        "lineHeight": "{lineHeights.selection-card.line-height}",
+        "color": "{colors.selection-card.error.text.default}"
+      }
+    },
+    "variants": {
+      "orientation": {
+        "vertical": {
+          "options": {
+            "flexDirection": "column",
+            "gap": "{spacing.selection-card.gap.vertical}"
+          },
+          "item": {
+            "width": "100%"
+          }
+        },
+        "horizontal": {
+          "options": {
+            "flexDirection": "row",
+            "gap": "{spacing.selection-card.gap.horizontal}"
+          },
+          "item": {
+            "flex": "1 1 0",
+            "minWidth": 0
+          }
+        }
+      },
+      "layout": {
+        "inline": {
+          "content": {
+            "flexDirection": "row",
+            "alignItems": "flex-start",
+            "textAlign": "left"
+          }
+        },
+        "stacked": {
+          "content": {
+            "flexDirection": "column",
+            "alignItems": "center",
+            "textAlign": "center"
+          }
+        }
+      },
+      "size": {
+        "sm": {
+          "item": {
+            "padding": "{spacing.selection-card-option.size.sm.padding-vertical} {spacing.selection-card-option.size.sm.padding-horizontal}",
+            "gap": "{spacing.selection-card-option.size.sm.gap}"
+          },
+          "icon": {
+            "width": "{spacing.selection-card-option.size.sm.icon-size}",
+            "height": "{spacing.selection-card-option.size.sm.icon-size}",
+            "& svg": {
+              "width": "100%",
+              "height": "100%"
+            }
+          },
+          "title": {
+            "fontSize": "{fontSizes.selection-card-option.size.sm.font-size}"
+          },
+          "description": {
+            "fontSize": "{fontSizes.selection-card-option.size.sm.description-font-size}"
+          },
+          "indicator": {
+            "width": "{spacing.selection-card-option.size.sm.indicator}",
+            "height": "{spacing.selection-card-option.size.sm.indicator}",
+            "top": "{spacing.selection-card-option.size.sm.padding-vertical}",
+            "right": "{spacing.selection-card-option.size.sm.padding-horizontal}"
+          },
+          "dot": {
+            "width": "{spacing.selection-card-option.size.sm.dot}",
+            "height": "{spacing.selection-card-option.size.sm.dot}"
+          }
+        },
+        "md": {
+          "item": {
+            "padding": "{spacing.selection-card-option.size.md.padding-vertical} {spacing.selection-card-option.size.md.padding-horizontal}",
+            "gap": "{spacing.selection-card-option.size.md.gap}"
+          },
+          "icon": {
+            "width": "{spacing.selection-card-option.size.md.icon-size}",
+            "height": "{spacing.selection-card-option.size.md.icon-size}",
+            "& svg": {
+              "width": "100%",
+              "height": "100%"
+            }
+          },
+          "title": {
+            "fontSize": "{fontSizes.selection-card-option.size.md.font-size}"
+          },
+          "description": {
+            "fontSize": "{fontSizes.selection-card-option.size.md.description-font-size}"
+          },
+          "indicator": {
+            "width": "{spacing.selection-card-option.size.md.indicator}",
+            "height": "{spacing.selection-card-option.size.md.indicator}",
+            "top": "{spacing.selection-card-option.size.md.padding-vertical}",
+            "right": "{spacing.selection-card-option.size.md.padding-horizontal}"
+          },
+          "dot": {
+            "width": "{spacing.selection-card-option.size.md.dot}",
+            "height": "{spacing.selection-card-option.size.md.dot}"
+          }
+        }
+      }
+    },
+    "defaultVariants": {
+      "orientation": "vertical",
+      "layout": "inline",
+      "size": "md"
+    }
+  },
   "skeleton": {
     "className": "dsdd-skeleton",
     "base": {
@@ -2893,6 +4356,239 @@ var recetas = {
     },
     "defaultVariants": {
       "variant": "text"
+    }
+  },
+  "slider": {
+    "className": "dsdd-slider",
+    "slots": [
+      "root",
+      "header",
+      "label",
+      "valueText",
+      "control",
+      "track",
+      "range",
+      "thumb",
+      "stopStart",
+      "stopEnd",
+      "markerGroup",
+      "marker",
+      "limits"
+    ],
+    "base": {
+      "root": {
+        "display": "flex",
+        "flexDirection": "column",
+        "width": "100%",
+        "fontFamily": "{fonts.slider.font-family}",
+        "lineHeight": "{lineHeights.slider.line-height}"
+      },
+      "header": {
+        "display": "flex",
+        "justifyContent": "space-between",
+        "alignItems": "baseline",
+        "gap": "{spacing.slider.value-gap}",
+        "marginBottom": "{spacing.slider.label-gap}"
+      },
+      "label": {
+        "fontWeight": "{fontWeights.slider.font-weight}",
+        "color": "{colors.slider.label.text.default}",
+        "[data-disabled] &": {
+          "color": "{colors.slider.label.text.disabled}"
+        }
+      },
+      "valueText": {
+        "fontWeight": "{fontWeights.slider.font-weight}",
+        "color": "{colors.slider.value_.text.default}",
+        "marginLeft": "auto",
+        "[data-disabled] &": {
+          "color": "{colors.slider.value_.text.disabled}"
+        }
+      },
+      "control": {
+        "display": "flex",
+        "alignItems": "center",
+        "position": "relative",
+        "cursor": "pointer",
+        "[data-disabled] &": {
+          "cursor": "not-allowed"
+        }
+      },
+      "track": {
+        "flex": 1,
+        "position": "relative",
+        "borderRadius": "{radii.slider.radius}",
+        "bg": "{colors.slider.track.bg.default}",
+        "[data-disabled] &": {
+          "bg": "{colors.slider.track.bg.disabled}"
+        }
+      },
+      "range": {
+        "position": "absolute",
+        "top": 0,
+        "bottom": 0,
+        "borderRadius": "{radii.slider.radius}",
+        "bg": "{colors.slider.fill.bg.default}",
+        "[data-disabled] &": {
+          "bg": "{colors.slider.fill.bg.disabled}"
+        }
+      },
+      "thumb": {
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "position": "absolute",
+        "top": "50%",
+        "translate": "0 -50%",
+        "borderRadius": "50%",
+        "bg": "{colors.slider.thumb.bg.default}",
+        "outline": "none",
+        "cursor": "grab",
+        "flexShrink": 0,
+        "transitionProperty": "background-color",
+        "transitionDuration": "{durations.slider.transition-duration}",
+        "transitionTimingFunction": "{easings.slider.transition-easing}",
+        "@media (prefers-reduced-motion: reduce)": {
+          "transitionDuration": "0ms"
+        },
+        "&[data-hover]:not([data-disabled])": {
+          "bg": "{colors.slider.thumb.bg.hover}"
+        },
+        "&[data-active]:not([data-disabled])": {
+          "bg": "{colors.slider.thumb.bg.active}",
+          "cursor": "grabbing"
+        },
+        "&[data-disabled]": {
+          "bg": "{colors.slider.thumb.bg.disabled}",
+          "cursor": "not-allowed"
+        },
+        "&[data-focus-visible]:not([data-disabled])": {
+          "outlineStyle": "solid",
+          "outlineWidth": "{spacing.slider.focus-ring.width}",
+          "outlineOffset": "{spacing.slider.focus-ring.offset}",
+          "outlineColor": "{colors.slider.thumb.focus-ring}"
+        }
+      },
+      "stopStart": {
+        "position": "absolute",
+        "left": 0,
+        "top": "50%",
+        "transform": "translate(-50%, -50%)",
+        "borderRadius": "50%",
+        "bg": "{colors.slider.stop.bg.default}",
+        "[data-disabled] &": {
+          "bg": "{colors.slider.stop.bg.disabled}"
+        }
+      },
+      "stopEnd": {
+        "position": "absolute",
+        "right": 0,
+        "top": "50%",
+        "transform": "translate(50%, -50%)",
+        "borderRadius": "50%",
+        "bg": "{colors.slider.stop.bg.default}",
+        "[data-disabled] &": {
+          "bg": "{colors.slider.stop.bg.disabled}"
+        }
+      },
+      "markerGroup": {
+        "position": "relative"
+      },
+      "marker": {
+        "position": "absolute",
+        "top": "50%",
+        "transform": "translate(-50%, -50%)",
+        "borderRadius": "50%",
+        "pointerEvents": "none",
+        "bg": "{colors.slider.mark.track.default}",
+        "[data-disabled] &": {
+          "bg": "{colors.slider.mark.track.disabled}"
+        },
+        "&[data-in-range]": {
+          "bg": "{colors.slider.mark.fill.default}"
+        },
+        "&[data-disabled][data-in-range]": {
+          "bg": "{colors.slider.mark.fill.disabled}"
+        }
+      },
+      "limits": {
+        "display": "flex",
+        "justifyContent": "space-between",
+        "marginTop": "{spacing.slider.limit-gap}",
+        "fontSize": "{fontSizes.slider.limit-font-size}",
+        "fontWeight": "{fontWeights.slider.limit-font-weight}",
+        "color": "{colors.slider.limit.text.default}",
+        "[data-disabled] &": {
+          "color": "{colors.slider.limit.text.disabled}"
+        }
+      }
+    },
+    "variants": {
+      "size": {
+        "md": {
+          "label": {
+            "fontSize": "{fontSizes.slider.size.md.font-size}"
+          },
+          "valueText": {
+            "fontSize": "{fontSizes.slider.size.md.font-size}"
+          },
+          "track": {
+            "height": "{spacing.slider.size.md.height}",
+            "marginTop": "calc({spacing.slider.size.md.thumb} / 2 - {spacing.slider.size.md.height} / 2)",
+            "marginBottom": "calc({spacing.slider.size.md.thumb} / 2 - {spacing.slider.size.md.height} / 2)"
+          },
+          "thumb": {
+            "width": "{spacing.slider.size.md.thumb}",
+            "height": "{spacing.slider.size.md.thumb}",
+            "marginLeft": "calc(-{spacing.slider.size.md.thumb} / 2)"
+          },
+          "stopStart": {
+            "width": "{spacing.slider.size.md.height}",
+            "height": "{spacing.slider.size.md.height}"
+          },
+          "stopEnd": {
+            "width": "{spacing.slider.size.md.height}",
+            "height": "{spacing.slider.size.md.height}"
+          },
+          "marker": {
+            "width": "{spacing.slider.mark-size}",
+            "height": "{spacing.slider.mark-size}"
+          }
+        },
+        "lg": {
+          "label": {
+            "fontSize": "{fontSizes.slider.size.lg.font-size}"
+          },
+          "valueText": {
+            "fontSize": "{fontSizes.slider.size.lg.font-size}"
+          },
+          "track": {
+            "height": "{spacing.slider.size.lg.height}",
+            "marginTop": "calc({spacing.slider.size.lg.thumb} / 2 - {spacing.slider.size.lg.height} / 2)",
+            "marginBottom": "calc({spacing.slider.size.lg.thumb} / 2 - {spacing.slider.size.lg.height} / 2)"
+          },
+          "thumb": {
+            "width": "{spacing.slider.size.lg.thumb}",
+            "height": "{spacing.slider.size.lg.thumb}",
+            "marginLeft": "calc(-{spacing.slider.size.lg.thumb} / 2)"
+          },
+          "stopStart": {
+            "width": "{spacing.slider.size.lg.height}",
+            "height": "{spacing.slider.size.lg.height}"
+          },
+          "stopEnd": {
+            "width": "{spacing.slider.size.lg.height}",
+            "height": "{spacing.slider.size.lg.height}"
+          },
+          "marker": {
+            "width": "{spacing.slider.mark-size}",
+            "height": "{spacing.slider.mark-size}"
+          }
+        }
+      }
+    },
+    "defaultVariants": {
+      "size": "md"
     }
   },
   "spinner": {
@@ -4272,6 +5968,253 @@ var recetas = {
       "align": "start"
     }
   },
+  "variant-selector": {
+    "className": "dsdd-variant-selector",
+    "slots": [
+      "root",
+      "legendRow",
+      "legend",
+      "value",
+      "options",
+      "item",
+      "itemLabel",
+      "swatch",
+      "swatchCircle",
+      "textBox",
+      "priceWrapper",
+      "soldOutText",
+      "soldOutLine",
+      "helper",
+      "error"
+    ],
+    "base": {
+      "root": {
+        "display": "flex",
+        "flexDirection": "column",
+        "fontFamily": "{fonts.variant-selector.font-family}",
+        "lineHeight": "{lineHeights.variant-selector.line-height}"
+      },
+      "legendRow": {
+        "display": "flex",
+        "flexDirection": "row",
+        "alignItems": "baseline",
+        "marginBottom": "{spacing.variant-selector.legend-gap}"
+      },
+      "legend": {
+        "display": "block",
+        "fontSize": "{fontSizes.variant-selector.legend-font-size}",
+        "fontWeight": "{fontWeights.variant-selector.legend-font-weight}",
+        "color": "{colors.variant-selector.legend.text.default}",
+        "[data-disabled] &": {
+          "color": "{colors.variant-selector.legend.text.disabled}"
+        }
+      },
+      "value": {
+        "fontSize": "{fontSizes.variant-selector.legend-font-size}",
+        "fontWeight": "{fontWeights.variant-selector.value-font-weight}",
+        "color": "{colors.variant-selector.value_.text.default}",
+        "marginLeft": "{spacing.variant-selector.value-gap}",
+        "[data-disabled] &": {
+          "color": "{colors.variant-selector.value_.text.disabled}"
+        }
+      },
+      "options": {
+        "display": "flex",
+        "flexDirection": "row",
+        "flexWrap": "wrap"
+      },
+      "item": {
+        "position": "relative",
+        "display": "flex",
+        "cursor": "pointer",
+        "userSelect": "none",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "&[data-disabled]": {
+          "cursor": "not-allowed"
+        }
+      },
+      "itemLabel": {
+        "fontFamily": "{fonts.variant-selector-option.font-family}",
+        "fontSize": "{fontSizes.variant-selector-option.font-size}",
+        "fontWeight": "{fontWeights.variant-selector-option.font-weight}",
+        "lineHeight": "{lineHeights.variant-selector-option.line-height}"
+      },
+      "swatch": {
+        "position": "relative",
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "width": "{spacing.variant-selector-option.swatch-target}",
+        "height": "{spacing.variant-selector-option.swatch-target}"
+      },
+      "swatchCircle": {
+        "borderRadius": "50%",
+        "width": "{spacing.variant-selector-option.swatch-size}",
+        "height": "{spacing.variant-selector-option.swatch-size}",
+        "border": "{borderWidths.variant-selector-option.swatch-border-width} solid {colors.variant-selector-option.swatch.border}",
+        "backgroundColor": "{colors.variant-selector-option.swatch.placeholder}",
+        "backgroundSize": "cover",
+        "backgroundPosition": "center",
+        "position": "relative",
+        "overflow": "hidden",
+        "[data-state=checked] &": {
+          "boxShadow": "0 0 0 {spacing.variant-selector-option.swatch-ring-offset} {colors.variant-selector-option.swatch-unselected.ring.default}, 0 0 0 calc({spacing.variant-selector-option.swatch-ring-offset} + {borderWidths.variant-selector-option.swatch-ring-width}) {colors.variant-selector-option.swatch-selected.ring.default}"
+        },
+        "[data-state=checked][data-hover]:not([data-disabled]) &": {
+          "boxShadow": "0 0 0 {spacing.variant-selector-option.swatch-ring-offset} {colors.variant-selector-option.swatch-unselected.ring.hover}, 0 0 0 calc({spacing.variant-selector-option.swatch-ring-offset} + {borderWidths.variant-selector-option.swatch-ring-width}) {colors.variant-selector-option.swatch-selected.ring.hover}"
+        },
+        "[data-invalid]:not([data-disabled]):not([data-state=checked]) &": {
+          "boxShadow": "0 0 0 {spacing.variant-selector-option.swatch-ring-offset} {colors.variant-selector-option.swatch-unselected.ring.default}, 0 0 0 calc({spacing.variant-selector-option.swatch-ring-offset} + {borderWidths.variant-selector-option.swatch-ring-width}) {colors.variant-selector-option.swatch-unselected-invalid.ring.default}"
+        },
+        "[data-state=checked][data-invalid]:not([data-disabled]) &": {
+          "boxShadow": "0 0 0 {spacing.variant-selector-option.swatch-ring-offset} {colors.variant-selector-option.swatch-unselected.ring.default}, 0 0 0 calc({spacing.variant-selector-option.swatch-ring-offset} + {borderWidths.variant-selector-option.swatch-ring-width}) {colors.variant-selector-option.swatch-unselected-invalid.ring.default}"
+        }
+      },
+      "textBox": {
+        "display": "flex",
+        "flexDirection": "column",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "minWidth": "{spacing.variant-selector-option.min-width}",
+        "minHeight": "{spacing.variant-selector-option.min-height}",
+        "paddingInline": "{spacing.variant-selector-option.padding-horizontal}",
+        "paddingBlock": "{spacing.variant-selector-option.padding-vertical}",
+        "borderRadius": "{radii.variant-selector-option.radius}",
+        "borderStyle": "solid",
+        "borderWidth": "{borderWidths.variant-selector-option.border-width}",
+        "backgroundColor": "{colors.variant-selector-option.unselected.bg.default}",
+        "borderColor": "{colors.variant-selector-option.unselected.border.default}",
+        "color": "{colors.variant-selector-option.unselected.text.default}",
+        "transitionProperty": "background-color, border-color",
+        "transitionDuration": "150ms",
+        "transitionTimingFunction": "ease",
+        "[data-hover]:not([data-disabled]):not([data-state=checked]) &": {
+          "backgroundColor": "{colors.variant-selector-option.unselected.bg.hover}",
+          "borderColor": "{colors.variant-selector-option.unselected.border.hover}",
+          "color": "{colors.variant-selector-option.unselected.text.hover}"
+        },
+        "[data-active]:not([data-disabled]):not([data-state=checked]) &": {
+          "backgroundColor": "{colors.variant-selector-option.unselected.bg.active}",
+          "borderColor": "{colors.variant-selector-option.unselected.border.active}",
+          "color": "{colors.variant-selector-option.unselected.text.active}"
+        },
+        "[data-state=checked] &": {
+          "backgroundColor": "{colors.variant-selector-option.selected.bg.default}",
+          "borderColor": "{colors.variant-selector-option.selected.border.default}",
+          "boxShadow": "inset 0 0 0 calc({borderWidths.variant-selector-option.border-width-selected} - {borderWidths.variant-selector-option.border-width}) {colors.variant-selector-option.selected.border.default}",
+          "color": "{colors.variant-selector-option.selected.text.default}"
+        },
+        "[data-state=checked][data-hover]:not([data-disabled]) &": {
+          "backgroundColor": "{colors.variant-selector-option.selected.bg.hover}",
+          "borderColor": "{colors.variant-selector-option.selected.border.hover}",
+          "boxShadow": "inset 0 0 0 calc({borderWidths.variant-selector-option.border-width-selected} - {borderWidths.variant-selector-option.border-width}) {colors.variant-selector-option.selected.border.hover}",
+          "color": "{colors.variant-selector-option.selected.text.hover}"
+        },
+        "[data-state=checked][data-active]:not([data-disabled]) &": {
+          "backgroundColor": "{colors.variant-selector-option.selected.bg.active}",
+          "borderColor": "{colors.variant-selector-option.selected.border.active}",
+          "boxShadow": "inset 0 0 0 calc({borderWidths.variant-selector-option.border-width-selected} - {borderWidths.variant-selector-option.border-width}) {colors.variant-selector-option.selected.border.active}",
+          "color": "{colors.variant-selector-option.selected.text.active}"
+        },
+        "[data-invalid]:not([data-disabled]):not([data-state=checked]) &": {
+          "backgroundColor": "{colors.variant-selector-option.unselected-invalid.bg.default}",
+          "borderColor": "{colors.variant-selector-option.unselected-invalid.border.default}",
+          "color": "{colors.variant-selector-option.unselected-invalid.text.default}"
+        },
+        "[data-invalid][data-hover]:not([data-disabled]):not([data-state=checked]) &": {
+          "backgroundColor": "{colors.variant-selector-option.unselected-invalid.bg.hover}",
+          "borderColor": "{colors.variant-selector-option.unselected-invalid.border.hover}",
+          "color": "{colors.variant-selector-option.unselected-invalid.text.hover}"
+        },
+        "[data-state=checked][data-invalid]:not([data-disabled]) &": {
+          "backgroundColor": "{colors.variant-selector-option.selected.bg.default}",
+          "borderColor": "{colors.variant-selector-option.unselected-invalid.border.default}",
+          "boxShadow": "inset 0 0 0 calc({borderWidths.variant-selector-option.border-width-selected} - {borderWidths.variant-selector-option.border-width}) {colors.variant-selector-option.unselected-invalid.border.default}",
+          "color": "{colors.variant-selector-option.selected.text.default}"
+        },
+        "[data-disabled]:not([data-state=checked]) &": {
+          "backgroundColor": "{colors.variant-selector-option.unselected.bg.disabled}",
+          "borderColor": "{colors.variant-selector-option.unselected.border.disabled}",
+          "color": "{colors.variant-selector-option.unselected.text.disabled}",
+          "opacity": "{opacity.variant-selector-option.disabled-opacity}"
+        },
+        "[data-state=checked][data-disabled] &": {
+          "backgroundColor": "{colors.variant-selector-option.selected.bg.disabled}",
+          "borderColor": "{colors.variant-selector-option.selected.border.disabled}",
+          "color": "{colors.variant-selector-option.selected.text.disabled}",
+          "opacity": "{opacity.variant-selector-option.disabled-opacity}"
+        },
+        "[data-focus-visible]:not([data-disabled]):not([data-state=checked]) &": {
+          "outlineStyle": "solid",
+          "outlineWidth": "{borderWidths.variant-selector-option.focus-ring-width}",
+          "outlineOffset": "{spacing.variant-selector-option.focus-ring-offset}",
+          "outlineColor": "{colors.variant-selector-option.unselected.focus-ring}"
+        },
+        "[data-state=checked][data-focus-visible]:not([data-disabled]) &": {
+          "outlineStyle": "solid",
+          "outlineWidth": "{borderWidths.variant-selector-option.focus-ring-width}",
+          "outlineOffset": "{spacing.variant-selector-option.focus-ring-offset}",
+          "outlineColor": "{colors.variant-selector-option.selected.focus-ring}"
+        }
+      },
+      "priceWrapper": {
+        "display": "flex",
+        "justifyContent": "center",
+        "marginTop": "{spacing.variant-selector-option.text-gap}",
+        "[data-disabled] &": {
+          "opacity": "{opacity.variant-selector-option.disabled-opacity}"
+        }
+      },
+      "soldOutText": {
+        "fontSize": "{fontSizes.variant-selector-option.sold-out-font-size}",
+        "color": "{colors.variant-selector-option.sold-out.text}",
+        "marginTop": "{spacing.variant-selector-option.text-gap}",
+        "display": "block"
+      },
+      "soldOutLine": {
+        "position": "absolute",
+        "inset": "-1px",
+        "pointerEvents": "none",
+        "borderRadius": "{radii.variant-selector-option.radius}",
+        "overflow": "hidden"
+      },
+      "helper": {
+        "marginTop": "{spacing.variant-selector.text-gap}",
+        "fontSize": "{fontSizes.variant-selector.helper-font-size}",
+        "fontWeight": "{fontWeights.variant-selector.helper-font-weight}",
+        "lineHeight": "{lineHeights.variant-selector.line-height}",
+        "color": "{colors.variant-selector.helper.text.default}",
+        "[data-disabled] &": {
+          "color": "{colors.variant-selector.helper.text.disabled}"
+        }
+      },
+      "error": {
+        "marginTop": "{spacing.variant-selector.text-gap}",
+        "fontSize": "{fontSizes.variant-selector.helper-font-size}",
+        "fontWeight": "{fontWeights.variant-selector.helper-font-weight}",
+        "lineHeight": "{lineHeights.variant-selector.line-height}",
+        "color": "{colors.variant-selector.error.text.default}"
+      }
+    },
+    "variants": {
+      "type": {
+        "text": {
+          "options": {
+            "gap": "{spacing.variant-selector.gap.text}"
+          }
+        },
+        "swatch": {
+          "options": {
+            "gap": "{spacing.variant-selector.gap.swatch}"
+          }
+        }
+      }
+    },
+    "defaultVariants": {
+      "type": "text"
+    }
+  },
   "tooltip": {
     "className": "dsdd-tooltip",
     "slots": [
@@ -4320,17 +6263,24 @@ var TEMA = {
     "dsddCheckbox": "checkbox",
     "dsddCountdown": "countdown",
     "dsddCounterBadge": "counter-badge",
+    "dsddDatePicker": "date-picker",
     "dsddNumberField": "number-field",
+    "dsddPinField": "pin-field",
     "dsddPrice": "price",
     "dsddProgressBar": "progress-bar",
     "dsddRadioGroup": "radio-group",
     "dsddSearchField": "search-field",
+    "dsddSegmentedButton": "segmented-button",
+    "dsddSelect": "select",
+    "dsddSelectionCard": "selection-card",
+    "dsddSlider": "slider",
     "dsddSpinner": "spinner",
     "dsddStepper": "stepper",
     "dsddSwitch": "switch",
     "dsddTag": "tag",
     "dsddTextArea": "text-area",
-    "dsddTextField": "text-field"
+    "dsddTextField": "text-field",
+    "dsddVariantSelector": "variant-selector"
   }
 };
 
@@ -4587,36 +6537,280 @@ var DsCounterBadge = forwardRef8(function DsCounterBadge2(props, ref) {
   ] });
 });
 
+// web/DsDatePicker.jsx
+import React11, { forwardRef as forwardRef9, useId as useId4, useRef as useRef2, useState as useState3 } from "react";
+import { DatePicker, Field, Portal as Portal2, chakra as chakra9, parseDate, useSlotRecipe as useSlotRecipe7 } from "@chakra-ui/react";
+import { Fragment as Fragment5, jsx as jsx11, jsxs as jsxs9 } from "react/jsx-runtime";
+var isoValido = (iso) => {
+  if (!iso || typeof iso !== "string") return "";
+  try {
+    parseDate(iso);
+    return /^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso : "";
+  } catch {
+    return "";
+  }
+};
+function isoAMascara(iso) {
+  if (!iso) return "";
+  const [y, m, d] = iso.split("-");
+  return `${d}/${m}/${y}`;
+}
+function aplicarMascara(raw) {
+  const digits = raw.replace(/\D/g, "").slice(0, 8);
+  if (digits.length <= 2) return digits;
+  if (digits.length <= 4) return `${digits.slice(0, 2)}/${digits.slice(2)}`;
+  return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+}
+function mascaraAIso(mascara) {
+  const m = mascara.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (!m) return null;
+  const [, dd, mm, aaaa] = m;
+  const d = Number(dd), mo = Number(mm), y = Number(aaaa);
+  if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+  const fecha = new Date(y, mo - 1, d);
+  if (fecha.getFullYear() !== y || fecha.getMonth() !== mo - 1 || fecha.getDate() !== d) return null;
+  return `${aaaa}-${mm.padStart(2, "0")}-${dd.padStart(2, "0")}`;
+}
+var FMT_LARGO = new Intl.DateTimeFormat("es-MX", { year: "numeric", month: "long", day: "numeric" });
+function formatoLargo(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return FMT_LARGO.format(new Date(y, m - 1, d));
+}
+function formatoCorto(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  const fecha = new Date(y, m - 1, d);
+  const pp = new Intl.DateTimeFormat("es-MX", { weekday: "short", month: "short", day: "numeric" }).formatToParts(fecha);
+  const diaSemana = (pp.find((p) => p.type === "weekday")?.value || "").replace(/\./g, "");
+  const dia = pp.find((p) => p.type === "day")?.value || "";
+  const mes = (pp.find((p) => p.type === "month")?.value || "").replace(/\./g, "");
+  return `${diaSemana}, ${dia} de ${mes}`;
+}
+function formatoDisplay(iso, displayFormat) {
+  if (!iso) return "";
+  return displayFormat === "short" ? formatoCorto(iso) : formatoLargo(iso);
+}
+function validarFecha(iso, { required, min, max, unavailableDates }) {
+  if (!iso) return !required;
+  if (min && iso < min) return false;
+  if (max && iso > max) return false;
+  if (unavailableDates && unavailableDates.includes(iso)) return false;
+  return true;
+}
+var DsDatePicker = forwardRef9(function DsDatePicker2(props, ref) {
+  const {
+    label,
+    helperText,
+    errorText,
+    size = "md",
+    displayFormat = "long",
+    unavailableDates = [],
+    required = false,
+    min,
+    max,
+    value: valueProp,
+    defaultValue = "",
+    open: openProp,
+    defaultOpen = false,
+    onValueChange,
+    onOpenChange,
+    invalid: invalidProp,
+    readOnly = false,
+    disabled = false,
+    hint,
+    calendarButtonLabel = "Elegir fecha",
+    previousMonthLabel = "Mes anterior",
+    nextMonthLabel = "Mes siguiente",
+    name,
+    id: idProp,
+    "data-testid": testId,
+    "aria-describedby": describedBy,
+    onFocus,
+    onBlur,
+    ...resto
+  } = props;
+  const idPropio = useId4();
+  const id = idProp ?? `dsdd-dp-${idPropio.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const estilos = useSlotRecipe7({ key: "dsddDatePicker" })({ size });
+  const controlado = valueProp !== void 0;
+  const [valorInterno, setValorInterno] = useState3(defaultValue);
+  const valorISO = isoValido(controlado ? valueProp ?? "" : valorInterno);
+  const controladoOpen = openProp !== void 0;
+  const [abiertoInterno, setAbiertoInterno] = useState3(defaultOpen);
+  const abierto = controladoOpen ? openProp ?? false : abiertoInterno;
+  const [inputMascara, setInputMascara] = useState3(() => isoAMascara(valorISO));
+  const [enFoco, setEnFoco] = useState3(false);
+  const [tocado, setTocado] = useState3(false);
+  const contenedorPortal = useRef2(null);
+  const [describe, pista] = usePista(hint, describedBy);
+  const valida = validarFecha(valorISO, { required, min, max, unavailableDates });
+  const conError = !disabled && !readOnly && (invalidProp ?? (tocado && !valida));
+  const alEnfocar = (e) => {
+    setEnFoco(true);
+    if (valorISO && !inputMascara) setInputMascara(isoAMascara(valorISO));
+    onFocus?.(e);
+  };
+  const alCambiar = (e) => {
+    const valorPrevio = inputMascara.replace(/\D/g, "");
+    const rawNuevo = e.target.value.replace(/\D/g, "");
+    const aplicar = rawNuevo.length < valorPrevio.length ? rawNuevo.length <= 2 ? rawNuevo : rawNuevo.length <= 4 ? `${rawNuevo.slice(0, 2)}/${rawNuevo.slice(2)}` : `${rawNuevo.slice(0, 2)}/${rawNuevo.slice(2, 4)}/${rawNuevo.slice(4)}` : aplicarMascara(e.target.value);
+    setInputMascara(aplicar);
+  };
+  const alSalir = (e) => {
+    setEnFoco(false);
+    setTocado(true);
+    const isoNuevo = mascaraAIso(inputMascara);
+    if (inputMascara === "") {
+      if (!controlado) setValorInterno("");
+      setInputMascara("");
+      onValueChange?.("");
+    } else if (isoNuevo && validarFecha(isoNuevo, { required: false, min, max, unavailableDates })) {
+      if (!controlado) setValorInterno(isoNuevo);
+      onValueChange?.(isoNuevo);
+    }
+    onBlur?.(e);
+  };
+  const alElegirDelCalendario = ({ value }) => {
+    const iso = value.length > 0 ? value[0].toString() : "";
+    if (!controlado) setValorInterno(iso);
+    setInputMascara(isoAMascara(iso));
+    setTocado(true);
+    onValueChange?.(iso);
+  };
+  const alCambiarApertura = ({ open: nuevoOpen }) => {
+    if (!controladoOpen) setAbiertoInterno(nuevoOpen);
+    onOpenChange?.(nuevoOpen);
+  };
+  const valorDP = valorISO ? [parseDate(valorISO)] : [];
+  const minDP = isoValido(min) ? parseDate(min) : void 0;
+  const maxDP = isoValido(max) ? parseDate(max) : void 0;
+  const valorMostrado = enFoco ? inputMascara : valorISO ? formatoDisplay(valorISO, displayFormat) : "";
+  return /* @__PURE__ */ jsxs9(
+    Field.Root,
+    {
+      css: estilos.root,
+      "data-dsdd-dp": "",
+      "data-readonly": readOnly ? "" : void 0,
+      invalid: conError,
+      disabled,
+      readOnly,
+      required,
+      ...resto,
+      children: [
+        /* @__PURE__ */ jsxs9(Field.Label, { css: estilos.label, children: [
+          label,
+          required ? /* @__PURE__ */ jsx11(Field.RequiredIndicator, { css: estilos.indicador }) : null
+        ] }),
+        /* @__PURE__ */ jsxs9(
+          DatePicker.Root,
+          {
+            value: valorDP,
+            open: abierto,
+            onValueChange: alElegirDelCalendario,
+            onOpenChange: alCambiarApertura,
+            locale: "es-MX",
+            startOfWeek: 1,
+            selectionMode: "single",
+            closeOnSelect: true,
+            outsideDaySelectable: false,
+            disabled,
+            readOnly,
+            min: minDP,
+            max: maxDP,
+            isDateUnavailable: (date) => unavailableDates.includes(date.toString()),
+            positioning: { gutter: 0 },
+            children: [
+              /* @__PURE__ */ jsxs9(DatePicker.Control, { css: estilos.caja, children: [
+                /* @__PURE__ */ jsx11(
+                  chakra9.input,
+                  {
+                    ref,
+                    css: estilos.input,
+                    type: "text",
+                    inputMode: "numeric",
+                    placeholder: "DD/MM/AAAA",
+                    value: valorMostrado,
+                    name,
+                    id,
+                    disabled,
+                    readOnly,
+                    "aria-required": required || void 0,
+                    "aria-invalid": conError || void 0,
+                    "aria-describedby": describe || void 0,
+                    "data-testid": testId,
+                    onChange: alCambiar,
+                    onFocus: alEnfocar,
+                    onBlur: alSalir
+                  }
+                ),
+                name && valorISO ? /* @__PURE__ */ jsx11("input", { type: "hidden", name: `${name}-iso`, value: valorISO }) : null,
+                !readOnly ? /* @__PURE__ */ jsx11(
+                  DatePicker.Trigger,
+                  {
+                    css: estilos.accion,
+                    "aria-label": calendarButtonLabel,
+                    tabIndex: disabled ? -1 : void 0,
+                    children: /* @__PURE__ */ jsx11(Icono, { nombre: "calendario" })
+                  }
+                ) : null
+              ] }),
+              /* @__PURE__ */ jsx11(Portal2, { container: contenedorPortal, children: /* @__PURE__ */ jsx11(DatePicker.Positioner, { children: /* @__PURE__ */ jsx11(DatePicker.Content, { css: estilos.calendario, children: /* @__PURE__ */ jsx11(DatePicker.View, { view: "day", children: /* @__PURE__ */ jsx11(DatePicker.Context, { children: (api) => /* @__PURE__ */ jsxs9(Fragment5, { children: [
+                /* @__PURE__ */ jsxs9(DatePicker.ViewControl, { css: estilos.cabecera, children: [
+                  /* @__PURE__ */ jsx11(DatePicker.PrevTrigger, { css: estilos.nav, "aria-label": previousMonthLabel, children: /* @__PURE__ */ jsx11(Icono, { nombre: "anterior" }) }),
+                  /* @__PURE__ */ jsx11(DatePicker.RangeText, { css: estilos.mes }),
+                  /* @__PURE__ */ jsx11(DatePicker.NextTrigger, { css: estilos.nav, "aria-label": nextMonthLabel, children: /* @__PURE__ */ jsx11(Icono, { nombre: "siguiente" }) })
+                ] }),
+                /* @__PURE__ */ jsxs9(DatePicker.Table, { children: [
+                  /* @__PURE__ */ jsx11(DatePicker.TableHead, { children: /* @__PURE__ */ jsx11(DatePicker.TableRow, { children: api.weekDays.map((dia, i) => /* @__PURE__ */ jsx11(DatePicker.TableHeader, { css: estilos.semana, children: dia.short }, i)) }) }),
+                  /* @__PURE__ */ jsx11(DatePicker.TableBody, { children: api.weeks.map((semana, i) => /* @__PURE__ */ jsx11(DatePicker.TableRow, { children: semana.map((dia, j) => {
+                    const { outsideRange } = api.getDayTableCellState({ value: dia });
+                    return /* @__PURE__ */ jsx11(DatePicker.TableCell, { value: dia, css: estilos.celda, children: !outsideRange ? /* @__PURE__ */ jsx11(DatePicker.TableCellTrigger, { css: estilos.dia, children: dia.day }) : null }, j);
+                  }) }, i)) })
+                ] })
+              ] }) }) }) }) }) })
+            ]
+          }
+        ),
+        conError && errorText ? /* @__PURE__ */ jsxs9(Field.ErrorText, { css: estilos.error, children: [
+          /* @__PURE__ */ jsx11(Icono, { nombre: "error" }),
+          errorText
+        ] }) : helperText ? /* @__PURE__ */ jsx11(Field.HelperText, { css: estilos.ayuda, children: helperText }) : null,
+        pista,
+        /* @__PURE__ */ jsx11("div", { ref: contenedorPortal, style: { display: "contents" } })
+      ]
+    }
+  );
+});
+
 // web/DsDisplay.jsx
-import React11, { forwardRef as forwardRef9 } from "react";
-import { chakra as chakra9, useRecipe as useRecipe2 } from "@chakra-ui/react";
-import { jsx as jsx11 } from "react/jsx-runtime";
-var DsDisplay = forwardRef9(function DsDisplay2({ color, align, as: tagStr = "h1", children, ...resto }, ref) {
+import React12, { forwardRef as forwardRef10 } from "react";
+import { chakra as chakra10, useRecipe as useRecipe2 } from "@chakra-ui/react";
+import { jsx as jsx12 } from "react/jsx-runtime";
+var DsDisplay = forwardRef10(function DsDisplay2({ color, align, as: tagStr = "h1", children, ...resto }, ref) {
   const estilos = useRecipe2({ key: "dsddDisplay" })({ color, align });
-  const EtiquetaChakra = chakra9[tagStr];
-  return /* @__PURE__ */ jsx11(EtiquetaChakra, { ref, css: estilos, "data-dsdd-display": "", ...resto, children });
+  const EtiquetaChakra = chakra10[tagStr];
+  return /* @__PURE__ */ jsx12(EtiquetaChakra, { ref, css: estilos, "data-dsdd-display": "", ...resto, children });
 });
 
 // web/DsHeading.jsx
-import React12, { forwardRef as forwardRef10 } from "react";
-import { chakra as chakra10, useRecipe as useRecipe3 } from "@chakra-ui/react";
-import { jsx as jsx12 } from "react/jsx-runtime";
-var DsHeading = forwardRef10(function DsHeading2({ level, color, align, as, children, ...resto }, ref) {
+import React13, { forwardRef as forwardRef11 } from "react";
+import { chakra as chakra11, useRecipe as useRecipe3 } from "@chakra-ui/react";
+import { jsx as jsx13 } from "react/jsx-runtime";
+var DsHeading = forwardRef11(function DsHeading2({ level, color, align, as, children, ...resto }, ref) {
   const estilos = useRecipe3({ key: "dsddHeading" })({ level, color, align });
   const tagStr = as ?? NIVEL_TAG_HEADING[level ?? "header-2"] ?? "h2";
-  const EtiquetaChakra = chakra10[tagStr];
-  return /* @__PURE__ */ jsx12(EtiquetaChakra, { ref, css: estilos, "data-dsdd-heading": "", ...resto, children });
+  const EtiquetaChakra = chakra11[tagStr];
+  return /* @__PURE__ */ jsx13(EtiquetaChakra, { ref, css: estilos, "data-dsdd-heading": "", ...resto, children });
 });
 
 // web/DsNumberField.jsx
-import React13, { forwardRef as forwardRef11, useId as useId4, useRef as useRef2, useState as useState3 } from "react";
-import { Field, NumberInput, chakra as chakra11, useSlotRecipe as useSlotRecipe7 } from "@chakra-ui/react";
-import { jsx as jsx13, jsxs as jsxs9 } from "react/jsx-runtime";
+import React14, { forwardRef as forwardRef12, useId as useId5, useRef as useRef3, useState as useState4 } from "react";
+import { Field as Field2, NumberInput, chakra as chakra12, useSlotRecipe as useSlotRecipe8 } from "@chakra-ui/react";
+import { jsx as jsx14, jsxs as jsxs10 } from "react/jsx-runtime";
 var toNum = (v) => {
   const n = Number(v);
   return Number.isFinite(n) ? n : NaN;
 };
-var DsNumberField = forwardRef11(function DsNumberField2(props, ref) {
+var DsNumberField = forwardRef12(function DsNumberField2(props, ref) {
   const {
     label,
     size,
@@ -4648,23 +6842,23 @@ var DsNumberField = forwardRef11(function DsNumberField2(props, ref) {
     required = false,
     ...resto
   } = props;
-  const idPropio = useId4(), id = idDado || `dsdd-nf-${idPropio.replace(/[^a-zA-Z0-9_-]/g, "")}`;
-  const estilos = useSlotRecipe7({ key: "dsddNumberField" })({ size });
-  const inputRef = useRef2(null);
+  const idPropio = useId5(), id = idDado || `dsdd-nf-${idPropio.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const estilos = useSlotRecipe8({ key: "dsddNumberField" })({ size });
+  const inputRef = useRef3(null);
   const minRaw = toNum(min), maxRaw = toNum(max), stepRaw = toNum(step);
   const minEf = !Number.isNaN(minRaw) ? Math.min(minRaw, !Number.isNaN(maxRaw) ? maxRaw : 50) : 1;
   const maxEf = !Number.isNaN(maxRaw) ? Math.max(!Number.isNaN(minRaw) ? minRaw : 1, maxRaw) : 50;
   const pasoEf = !Number.isNaN(stepRaw) && stepRaw > 0 ? stepRaw : 1;
   const valueNorm = toNum(value);
   const controlado = value !== void 0 && !Number.isNaN(valueNorm);
-  const [propio, setPropio] = useState3(() => {
+  const [propio, setPropio] = useState4(() => {
     const d = toNum(defaultValue);
     return !Number.isNaN(d) ? d : minEf;
   });
   const valorNum = controlado ? valueNorm : propio;
   const valorStr = !Number.isNaN(valorNum) ? String(valorNum) : void 0;
   const esEliminar = removable && buttons === "sides" && !disabled && !readOnly && !Number.isNaN(valorNum) && valorNum <= minEf;
-  const [tocado, setTocado] = useState3(false);
+  const [tocado, setTocado] = useState4(false);
   const fueraRango = !Number.isNaN(valorNum) && (valorNum < minEf || valorNum > maxEf);
   const conError = !disabled && !readOnly && (invalid ?? (tocado && fueraRango));
   const conAviso = !disabled && !readOnly && !conError && warning;
@@ -4675,8 +6869,8 @@ var DsNumberField = forwardRef11(function DsNumberField2(props, ref) {
     !conError && !conAviso && helperText ? ids.ayuda : null,
     hint ? ids.pista : null
   ].filter(Boolean).join(" ") || void 0;
-  return /* @__PURE__ */ jsxs9(
-    Field.Root,
+  return /* @__PURE__ */ jsxs10(
+    Field2.Root,
     {
       id,
       ids: { errorText: ids.error, helperText: ids.ayuda },
@@ -4688,8 +6882,8 @@ var DsNumberField = forwardRef11(function DsNumberField2(props, ref) {
       "data-dsdd-nf": "",
       ...resto,
       children: [
-        /* @__PURE__ */ jsx13(Field.Label, { css: estilos.label, children: label }),
-        /* @__PURE__ */ jsxs9(
+        /* @__PURE__ */ jsx14(Field2.Label, { css: estilos.label, children: label }),
+        /* @__PURE__ */ jsxs10(
           NumberInput.Root,
           {
             css: estilos.box,
@@ -4709,7 +6903,7 @@ var DsNumberField = forwardRef11(function DsNumberField2(props, ref) {
               onValueChange?.(valueAsNumber);
             },
             children: [
-              /* @__PURE__ */ jsx13(
+              /* @__PURE__ */ jsx14(
                 NumberInput.Input,
                 {
                   id,
@@ -4732,9 +6926,9 @@ var DsNumberField = forwardRef11(function DsNumberField2(props, ref) {
                   onFocus: (e) => onFocus?.(e)
                 }
               ),
-              !readOnly && buttons === "sides" && !esEliminar ? /* @__PURE__ */ jsx13(NumberInput.DecrementTrigger, { css: estilos.boton, style: { order: 1 }, tabIndex: -1, "aria-label": decrementLabel, children: /* @__PURE__ */ jsx13(Icono, { nombre: "menos" }) }) : null,
-              !readOnly && buttons === "sides" && esEliminar ? /* @__PURE__ */ jsx13(
-                chakra11.button,
+              !readOnly && buttons === "sides" && !esEliminar ? /* @__PURE__ */ jsx14(NumberInput.DecrementTrigger, { css: estilos.boton, style: { order: 1 }, tabIndex: -1, "aria-label": decrementLabel, children: /* @__PURE__ */ jsx14(Icono, { nombre: "menos" }) }) : null,
+              !readOnly && buttons === "sides" && esEliminar ? /* @__PURE__ */ jsx14(
+                chakra12.button,
                 {
                   css: estilos.boton,
                   style: { order: 1 },
@@ -4742,34 +6936,213 @@ var DsNumberField = forwardRef11(function DsNumberField2(props, ref) {
                   tabIndex: -1,
                   "aria-label": removeLabel,
                   onClick: () => onRemove?.(),
-                  children: /* @__PURE__ */ jsx13(Icono, { nombre: "eliminar" })
+                  children: /* @__PURE__ */ jsx14(Icono, { nombre: "eliminar" })
                 }
               ) : null,
-              !readOnly && buttons === "sides" ? /* @__PURE__ */ jsx13(NumberInput.IncrementTrigger, { css: estilos.boton, style: { order: 3 }, tabIndex: -1, "aria-label": incrementLabel, children: /* @__PURE__ */ jsx13(Icono, { nombre: "mas" }) }) : null,
-              !readOnly && buttons === "end" ? /* @__PURE__ */ jsxs9(NumberInput.Control, { css: estilos.flechas, children: [
-                /* @__PURE__ */ jsx13(NumberInput.IncrementTrigger, { css: estilos.flecha, tabIndex: -1, "aria-label": incrementLabel, children: /* @__PURE__ */ jsx13(Icono, { nombre: "subirFlecha" }) }),
-                /* @__PURE__ */ jsx13(NumberInput.DecrementTrigger, { css: estilos.flecha, tabIndex: -1, "aria-label": decrementLabel, children: /* @__PURE__ */ jsx13(Icono, { nombre: "bajarFlecha" }) })
+              !readOnly && buttons === "sides" ? /* @__PURE__ */ jsx14(NumberInput.IncrementTrigger, { css: estilos.boton, style: { order: 3 }, tabIndex: -1, "aria-label": incrementLabel, children: /* @__PURE__ */ jsx14(Icono, { nombre: "mas" }) }) : null,
+              !readOnly && buttons === "end" ? /* @__PURE__ */ jsxs10(NumberInput.Control, { css: estilos.flechas, children: [
+                /* @__PURE__ */ jsx14(NumberInput.IncrementTrigger, { css: estilos.flecha, tabIndex: -1, "aria-label": incrementLabel, children: /* @__PURE__ */ jsx14(Icono, { nombre: "subirFlecha" }) }),
+                /* @__PURE__ */ jsx14(NumberInput.DecrementTrigger, { css: estilos.flecha, tabIndex: -1, "aria-label": decrementLabel, children: /* @__PURE__ */ jsx14(Icono, { nombre: "bajarFlecha" }) })
               ] }) : null
             ]
           }
         ),
-        conAviso && warningText ? /* @__PURE__ */ jsxs9(chakra11.span, { id: ids.aviso, css: estilos.aviso, role: "status", "aria-live": "polite", children: [
-          /* @__PURE__ */ jsx13(Icono, { nombre: "aviso" }),
+        conAviso && warningText ? /* @__PURE__ */ jsxs10(chakra12.span, { id: ids.aviso, css: estilos.aviso, role: "status", "aria-live": "polite", children: [
+          /* @__PURE__ */ jsx14(Icono, { nombre: "aviso" }),
           warningText
-        ] }) : conError && errorText ? /* @__PURE__ */ jsxs9(Field.ErrorText, { id: ids.error, css: estilos.error, children: [
-          /* @__PURE__ */ jsx13(Icono, { nombre: "error" }),
+        ] }) : conError && errorText ? /* @__PURE__ */ jsxs10(Field2.ErrorText, { id: ids.error, css: estilos.error, children: [
+          /* @__PURE__ */ jsx14(Icono, { nombre: "error" }),
           errorText
-        ] }) : helperText ? /* @__PURE__ */ jsx13(Field.HelperText, { id: ids.ayuda, css: estilos.ayuda, children: helperText }) : null,
-        hint ? /* @__PURE__ */ jsx13(chakra11.span, { id: ids.pista, hidden: true, children: hint }) : null
+        ] }) : helperText ? /* @__PURE__ */ jsx14(Field2.HelperText, { id: ids.ayuda, css: estilos.ayuda, children: helperText }) : null,
+        hint ? /* @__PURE__ */ jsx14(chakra12.span, { id: ids.pista, hidden: true, children: hint }) : null
+      ]
+    }
+  );
+});
+
+// web/DsPinField.jsx
+import React15, { forwardRef as forwardRef13, useId as useId6, useRef as useRef4, useState as useState5, useEffect as useEffect2, useCallback } from "react";
+import { Field as Field3, Input, chakra as chakra13, useSlotRecipe as useSlotRecipe9 } from "@chakra-ui/react";
+import { jsx as jsx15, jsxs as jsxs11 } from "react/jsx-runtime";
+var sanear = (texto, type) => {
+  if (type === "numeric") return texto.replace(/[^0-9]/g, "");
+  return texto.replace(/[^A-Z0-9]/gi, "").toUpperCase();
+};
+var parsearLength = (v) => {
+  const n = Number(v);
+  if (!Number.isFinite(n) || n < 4) return 4;
+  if (n > 8) return 8;
+  return Math.round(n);
+};
+var DsPinField = forwardRef13(function DsPinField2(props, ref) {
+  const {
+    label,
+    helperText,
+    errorText,
+    type = "numeric",
+    size = "md",
+    length = 6,
+    mask = false,
+    autocomplete,
+    autoComplete = autocomplete ?? "one-time-code",
+    value: valueProp,
+    defaultValue = "",
+    onValueChange,
+    onComplete,
+    invalid,
+    readOnly = false,
+    disabled = false,
+    hint,
+    positionLabel = "Posición {posición} de {total}",
+    name,
+    "data-testid": testId,
+    id: idDado,
+    ...resto
+  } = props;
+  const totalCeldas = parsearLength(length);
+  const idPropio = useId6();
+  const id = idDado || `dsdd-pin-${idPropio.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const estilos = useSlotRecipe9({ key: "dsddPinField" })({ size });
+  const inputRef = useRef4(null);
+  const [propio, setPropio] = useState5(() => sanear(String(defaultValue || ""), type).slice(0, totalCeldas));
+  const controlado = valueProp !== void 0;
+  const valor = controlado ? sanear(String(valueProp || ""), type).slice(0, totalCeldas) : propio;
+  const [cursor, setCursor] = useState5(0);
+  const ultimoCompleto = useRef4("");
+  const conError = !disabled && !readOnly && (invalid ?? false);
+  const ids = { ayuda: `${id}-ayuda`, error: `${id}-error`, pista: `${id}-pista`, pos: `${id}-pos` };
+  const describe = [
+    conError && errorText ? ids.error : helperText ? ids.ayuda : null,
+    hint ? ids.pista : null,
+    ids.pos
+  ].filter(Boolean).join(" ") || void 0;
+  const posIdx = Math.min(cursor, totalCeldas - 1);
+  const posTexto = positionLabel.replace("{posición}", String(posIdx + 1)).replace("{total}", String(totalCeldas));
+  const actualizarCursor = useCallback(() => {
+    const inp = inputRef.current;
+    if (!inp) return;
+    const pos = inp.selectionStart ?? 0;
+    setCursor(Math.min(pos, totalCeldas - 1));
+  }, [totalCeldas]);
+  useEffect2(() => {
+    actualizarCursor();
+  }, [valor, actualizarCursor]);
+  const cambiar = useCallback((nuevo) => {
+    const limpio = sanear(nuevo, type).slice(0, totalCeldas);
+    if (!controlado) setPropio(limpio);
+    onValueChange?.(limpio);
+    if (limpio.length === totalCeldas && limpio !== ultimoCompleto.current) {
+      ultimoCompleto.current = limpio;
+      onComplete?.(limpio);
+    } else if (limpio.length < totalCeldas) {
+      ultimoCompleto.current = "";
+    }
+  }, [type, totalCeldas, controlado, onValueChange, onComplete]);
+  const manejarChange = useCallback((e) => {
+    if (disabled || readOnly) return;
+    cambiar(e.target.value);
+    setTimeout(actualizarCursor, 0);
+  }, [disabled, readOnly, cambiar, actualizarCursor]);
+  const manejarPaste = useCallback((e) => {
+    if (disabled || readOnly) return;
+    e.preventDefault();
+    const pegado = (e.clipboardData || window.clipboardData).getData("text") || "";
+    const limpio = sanear(pegado.replace(/[\s-]/g, ""), type).slice(0, totalCeldas);
+    cambiar(limpio);
+    setTimeout(actualizarCursor, 0);
+  }, [disabled, readOnly, type, totalCeldas, cambiar, actualizarCursor]);
+  const manejarKeyUp = useCallback(() => {
+    setTimeout(actualizarCursor, 0);
+  }, [actualizarCursor]);
+  const manejarClick = useCallback(() => {
+    setTimeout(actualizarCursor, 0);
+  }, [actualizarCursor]);
+  const manejarClickCeldas = useCallback((e) => {
+    if (disabled) return;
+    const inp = inputRef.current;
+    if (inp && e.target !== inp) {
+      inp.focus();
+    }
+  }, [disabled]);
+  return /* @__PURE__ */ jsxs11(
+    Field3.Root,
+    {
+      id,
+      invalid: conError,
+      readOnly,
+      disabled,
+      css: estilos.root,
+      "data-dsdd-pin": "",
+      "data-readonly": readOnly ? "" : void 0,
+      ...resto,
+      children: [
+        /* @__PURE__ */ jsx15(Field3.Label, { css: estilos.label, children: label }),
+        /* @__PURE__ */ jsxs11(
+          chakra13.div,
+          {
+            css: estilos.celdas,
+            "data-dsdd-pin-cells": "",
+            onClick: manejarClickCeldas,
+            children: [
+              /* @__PURE__ */ jsx15(chakra13.div, { css: estilos.fila, "aria-hidden": "true", children: Array.from({ length: totalCeldas }).map((_, i) => {
+                const char = valor[i] ?? "";
+                const esCelda = !disabled && !readOnly && i === Math.min(cursor, valor.length);
+                return /* @__PURE__ */ jsx15(
+                  chakra13.div,
+                  {
+                    css: estilos.celda,
+                    "data-active": esCelda ? "" : void 0,
+                    children: /* @__PURE__ */ jsx15(chakra13.span, { css: estilos.valor, children: char ? mask ? "•" : char : "" })
+                  },
+                  i
+                );
+              }) }),
+              /* @__PURE__ */ jsx15(
+                Input,
+                {
+                  ref: (n) => {
+                    inputRef.current = n;
+                    if (typeof ref === "function") ref(n);
+                    else if (ref) ref.current = n;
+                  },
+                  css: estilos.input,
+                  type: mask ? "password" : "text",
+                  inputMode: type === "numeric" ? "numeric" : "text",
+                  pattern: type === "numeric" ? "[0-9]*" : void 0,
+                  autoCapitalize: type === "alphanumeric" ? "characters" : "none",
+                  autoComplete,
+                  value: valor,
+                  maxLength: totalCeldas,
+                  name,
+                  readOnly,
+                  disabled,
+                  "aria-describedby": describe,
+                  "data-testid": testId,
+                  onChange: manejarChange,
+                  onPaste: manejarPaste,
+                  onKeyUp: manejarKeyUp,
+                  onClick: manejarClick,
+                  onSelect: actualizarCursor
+                }
+              )
+            ]
+          }
+        ),
+        /* @__PURE__ */ jsx15(chakra13.span, { id: ids.pos, hidden: true, children: posTexto }),
+        conError && errorText ? /* @__PURE__ */ jsxs11(Field3.ErrorText, { id: ids.error, css: estilos.error, children: [
+          /* @__PURE__ */ jsx15(Icono, { nombre: "error" }),
+          errorText
+        ] }) : helperText ? /* @__PURE__ */ jsx15(Field3.HelperText, { id: ids.ayuda, css: estilos.ayuda, children: helperText }) : null,
+        hint ? /* @__PURE__ */ jsx15(chakra13.span, { id: ids.pista, hidden: true, children: hint }) : null
       ]
     }
   );
 });
 
 // web/DsPrice.jsx
-import React14, { forwardRef as forwardRef12 } from "react";
-import { chakra as chakra12, useSlotRecipe as useSlotRecipe8, VisuallyHidden as VisuallyHidden7 } from "@chakra-ui/react";
-import { Fragment as Fragment5, jsx as jsx14, jsxs as jsxs10 } from "react/jsx-runtime";
+import React16, { forwardRef as forwardRef14 } from "react";
+import { chakra as chakra14, useSlotRecipe as useSlotRecipe10, VisuallyHidden as VisuallyHidden7 } from "@chakra-ui/react";
+import { Fragment as Fragment6, jsx as jsx16, jsxs as jsxs12 } from "react/jsx-runtime";
 var MXN = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", minimumFractionDigits: 0, maximumFractionDigits: 0 });
 var CIFRA = new Intl.NumberFormat("es-MX", { maximumFractionDigits: 0 });
 var entero = (n) => {
@@ -4781,7 +7154,7 @@ var entero = (n) => {
   return n == null ? n : Math.trunc(n);
 };
 var pesos = (n) => `${CIFRA.format(n)} pesos`;
-var DsPrice = forwardRef12(function DsPrice2(props, ref) {
+var DsPrice = forwardRef14(function DsPrice2(props, ref) {
   const {
     variant = "regular",
     size = "md",
@@ -4792,35 +7165,35 @@ var DsPrice = forwardRef12(function DsPrice2(props, ref) {
     discountPercent,
     ...resto
   } = props;
-  const receta = useSlotRecipe8({ key: "dsddPrice" });
+  const receta = useSlotRecipe10({ key: "dsddPrice" });
   const estilos = receta({ variant, size });
   const [value, maxValue, previousValue] = [vRaw, mRaw, pRaw].map(entero);
   const dicho = variant === "pending" ? "Precio por confirmar" : variant === "sale" ? `Antes ${pesos(previousValue)}, ahora ${pesos(value)}${discountPercent ? `, ${discountPercent}% de descuento` : ""}` : variant === "range" ? `Desde ${CIFRA.format(value)} hasta ${pesos(maxValue)}` : (negative ? "menos " : "") + pesos(value);
   const precioVisual = variant === "regular" && negative ? `−${MXN.format(value)}` : value != null ? MXN.format(value) : null;
-  return /* @__PURE__ */ jsxs10(chakra12.span, { ref, css: estilos.container, "data-dsdd-price": "", ...resto, children: [
-    /* @__PURE__ */ jsxs10(chakra12.span, { css: estilos.visual, "aria-hidden": "true", children: [
-      variant === "pending" && /* @__PURE__ */ jsx14(chakra12.span, { css: estilos.price, "data-parte": "price", children: "Precio por confirmar" }),
-      variant !== "pending" && precioVisual != null && /* @__PURE__ */ jsx14(chakra12.span, { css: estilos.price, "data-parte": "price", children: precioVisual }),
-      variant === "range" && maxValue != null && /* @__PURE__ */ jsxs10(Fragment5, { children: [
-        /* @__PURE__ */ jsx14(chakra12.span, { children: "–" }),
-        /* @__PURE__ */ jsx14(chakra12.span, { css: estilos.maxPrice, "data-parte": "maxPrice", children: MXN.format(maxValue) })
+  return /* @__PURE__ */ jsxs12(chakra14.span, { ref, css: estilos.container, "data-dsdd-price": "", ...resto, children: [
+    /* @__PURE__ */ jsxs12(chakra14.span, { css: estilos.visual, "aria-hidden": "true", children: [
+      variant === "pending" && /* @__PURE__ */ jsx16(chakra14.span, { css: estilos.price, "data-parte": "price", children: "Precio por confirmar" }),
+      variant !== "pending" && precioVisual != null && /* @__PURE__ */ jsx16(chakra14.span, { css: estilos.price, "data-parte": "price", children: precioVisual }),
+      variant === "range" && maxValue != null && /* @__PURE__ */ jsxs12(Fragment6, { children: [
+        /* @__PURE__ */ jsx16(chakra14.span, { children: "–" }),
+        /* @__PURE__ */ jsx16(chakra14.span, { css: estilos.maxPrice, "data-parte": "maxPrice", children: MXN.format(maxValue) })
       ] }),
-      variant === "sale" && previousValue != null && /* @__PURE__ */ jsx14(chakra12.span, { css: estilos.previousPrice, "data-parte": "previousPrice", children: MXN.format(previousValue) }),
-      variant === "sale" && discountPercent != null && /* @__PURE__ */ jsxs10(chakra12.span, { css: estilos.discount, "data-parte": "discount", children: [
+      variant === "sale" && previousValue != null && /* @__PURE__ */ jsx16(chakra14.span, { css: estilos.previousPrice, "data-parte": "previousPrice", children: MXN.format(previousValue) }),
+      variant === "sale" && discountPercent != null && /* @__PURE__ */ jsxs12(chakra14.span, { css: estilos.discount, "data-parte": "discount", children: [
         "-",
         discountPercent,
         "%"
       ] })
     ] }),
-    /* @__PURE__ */ jsx14(VisuallyHidden7, { "data-parte": "dicho", children: dicho })
+    /* @__PURE__ */ jsx16(VisuallyHidden7, { "data-parte": "dicho", children: dicho })
   ] });
 });
 
 // web/DsProgressBar.jsx
-import React15, { forwardRef as forwardRef13, useId as useId5 } from "react";
-import { chakra as chakra13, useSlotRecipe as useSlotRecipe9 } from "@chakra-ui/react";
-import { jsx as jsx15, jsxs as jsxs11 } from "react/jsx-runtime";
-var DsProgressBar = forwardRef13(function DsProgressBar2({
+import React17, { forwardRef as forwardRef15, useId as useId7 } from "react";
+import { chakra as chakra15, useSlotRecipe as useSlotRecipe11 } from "@chakra-ui/react";
+import { jsx as jsx17, jsxs as jsxs13 } from "react/jsx-runtime";
+var DsProgressBar = forwardRef15(function DsProgressBar2({
   label,
   valueText,
   value = 0,
@@ -4832,14 +7205,14 @@ var DsProgressBar = forwardRef13(function DsProgressBar2({
   "data-testid": testId,
   ...resto
 }, ref) {
-  const uid = useId5();
+  const uid = useId7();
   const tope = Number(max) > 0 ? Number(max) : 0, n = Number(value);
   const val = tope && Number.isFinite(n) ? Math.min(Math.max(n, 0), tope) : 0;
   const pct = indeterminate || !tope ? 0 : Math.round(val / tope * 100);
-  const estilos = useSlotRecipe9({ key: "dsddProgressBar" })({ size, indeterminate: indeterminate ? "true" : "false" });
+  const estilos = useSlotRecipe11({ key: "dsddProgressBar" })({ size, indeterminate: indeterminate ? "true" : "false" });
   const mostraCab = label || !indeterminate && showValue;
-  return /* @__PURE__ */ jsxs11(
-    chakra13.div,
+  return /* @__PURE__ */ jsxs13(
+    chakra15.div,
     {
       ref,
       role: "progressbar",
@@ -4854,21 +7227,21 @@ var DsProgressBar = forwardRef13(function DsProgressBar2({
       "data-testid": testId,
       ...resto,
       children: [
-        mostraCab && /* @__PURE__ */ jsxs11(chakra13.div, { css: estilos.cab, children: [
-          label && /* @__PURE__ */ jsx15(chakra13.span, { id: uid, css: estilos.label, children: label }),
-          !indeterminate && showValue && /* @__PURE__ */ jsx15(chakra13.span, { css: estilos.value, children: valueText || `${pct}%` })
+        mostraCab && /* @__PURE__ */ jsxs13(chakra15.div, { css: estilos.cab, children: [
+          label && /* @__PURE__ */ jsx17(chakra15.span, { id: uid, css: estilos.label, children: label }),
+          !indeterminate && showValue && /* @__PURE__ */ jsx17(chakra15.span, { css: estilos.value, children: valueText || `${pct}%` })
         ] }),
-        /* @__PURE__ */ jsxs11(chakra13.div, { css: estilos.bar, style: { "--ds-pb-pct": `${pct}%` }, "data-parte": "track", "aria-hidden": "true", children: [
-          (indeterminate || pct > 0) && /* @__PURE__ */ jsx15(chakra13.span, { css: estilos.fill, "data-parte": "fill" }),
-          !indeterminate && pct < 100 && /* @__PURE__ */ jsx15(
-            chakra13.span,
+        /* @__PURE__ */ jsxs13(chakra15.div, { css: estilos.bar, style: { "--ds-pb-pct": `${pct}%` }, "data-parte": "track", "aria-hidden": "true", children: [
+          (indeterminate || pct > 0) && /* @__PURE__ */ jsx17(chakra15.span, { css: estilos.fill, "data-parte": "fill" }),
+          !indeterminate && pct < 100 && /* @__PURE__ */ jsx17(
+            chakra15.span,
             {
               css: estilos.track,
               style: { left: `calc(${pct}% + var(--ds-pb-gap))` },
               "data-parte": "track-bg"
             }
           ),
-          !indeterminate && pct < 100 && /* @__PURE__ */ jsx15(chakra13.span, { css: estilos.stop, "data-parte": "stop-indicator" })
+          !indeterminate && pct < 100 && /* @__PURE__ */ jsx17(chakra15.span, { css: estilos.stop, "data-parte": "stop-indicator" })
         ] })
       ]
     }
@@ -4876,11 +7249,11 @@ var DsProgressBar = forwardRef13(function DsProgressBar2({
 });
 
 // web/DsRadioGroup.jsx
-import React16, { createContext, useContext, forwardRef as forwardRef14, useState as useState4, useId as useId6 } from "react";
-import { chakra as chakra14, useSlotRecipe as useSlotRecipe10, VisuallyHidden as VisuallyHidden8, RadioGroup } from "@chakra-ui/react";
-import { jsx as jsx16, jsxs as jsxs12 } from "react/jsx-runtime";
+import React18, { createContext, useContext, forwardRef as forwardRef16, useState as useState6, useId as useId8 } from "react";
+import { chakra as chakra16, useSlotRecipe as useSlotRecipe12, VisuallyHidden as VisuallyHidden8, RadioGroup } from "@chakra-ui/react";
+import { jsx as jsx18, jsxs as jsxs14 } from "react/jsx-runtime";
 var RadioGroupCtx = createContext(null);
-var DsRadioGroup = forwardRef14(function DsRadioGroup2(props, ref) {
+var DsRadioGroup = forwardRef16(function DsRadioGroup2(props, ref) {
   const {
     // data
     label: dataLabel,
@@ -4907,12 +7280,12 @@ var DsRadioGroup = forwardRef14(function DsRadioGroup2(props, ref) {
     "data-testid": testId,
     ...resto
   } = props;
-  const [interno, setInterno] = useState4(defaultValue ?? "");
+  const [interno, setInterno] = useState6(defaultValue ?? "");
   const controlado = valueProp !== void 0;
   const valor = controlado ? valueProp : interno;
-  const [intentado, setIntentado] = useState4(false);
+  const [intentado, setIntentado] = useState6(false);
   const conError = !disabled && (invalid ?? (intentado && required && !valor));
-  const uid = useId6();
+  const uid = useId8();
   const helperId = `rg-helper-${uid}`;
   const errorId = `rg-error-${uid}`;
   const hintId = `rg-hint-${uid}`;
@@ -4927,9 +7300,9 @@ var DsRadioGroup = forwardRef14(function DsRadioGroup2(props, ref) {
     onValueChange?.(value);
   };
   const onItemInvalid = () => setIntentado(true);
-  const estilos = useSlotRecipe10({ key: "dsddRadioGroup" })({ size, orientation });
+  const estilos = useSlotRecipe12({ key: "dsddRadioGroup" })({ size, orientation });
   const ctx = { size, orientation, onItemInvalid };
-  return /* @__PURE__ */ jsx16(RadioGroupCtx.Provider, { value: ctx, children: /* @__PURE__ */ jsxs12(
+  return /* @__PURE__ */ jsx18(RadioGroupCtx.Provider, { value: ctx, children: /* @__PURE__ */ jsxs14(
     RadioGroup.Root,
     {
       ref,
@@ -4941,6 +7314,7 @@ var DsRadioGroup = forwardRef14(function DsRadioGroup2(props, ref) {
       orientation,
       name,
       "aria-label": ariaLabel,
+      "aria-labelledby": ariaLabel ? null : void 0,
       "aria-required": required ? true : void 0,
       "aria-describedby": describeIds,
       css: estilos.root,
@@ -4948,17 +7322,17 @@ var DsRadioGroup = forwardRef14(function DsRadioGroup2(props, ref) {
       "data-dsdd-radio-group": "",
       ...resto,
       children: [
-        dataLabel && !labelHidden && /* @__PURE__ */ jsx16(RadioGroup.Label, { css: estilos.legend, children: dataLabel }),
-        dataLabel && labelHidden && /* @__PURE__ */ jsx16(VisuallyHidden8, { children: /* @__PURE__ */ jsx16(RadioGroup.Label, { children: dataLabel }) }),
-        /* @__PURE__ */ jsx16(chakra14.div, { css: estilos.options, "data-dsdd-radio-options": "", children }),
-        !conError && helperText && /* @__PURE__ */ jsx16(chakra14.span, { id: helperId, css: estilos.helper, children: helperText }),
-        conError && errorText && /* @__PURE__ */ jsx16(chakra14.span, { id: errorId, css: estilos.error, "data-dsdd-radio-error": "", children: errorText }),
-        hint && /* @__PURE__ */ jsx16(chakra14.span, { id: hintId, hidden: true, children: hint })
+        dataLabel && !labelHidden && /* @__PURE__ */ jsx18(RadioGroup.Label, { css: estilos.legend, children: dataLabel }),
+        dataLabel && labelHidden && /* @__PURE__ */ jsx18(VisuallyHidden8, { children: /* @__PURE__ */ jsx18(RadioGroup.Label, { children: dataLabel }) }),
+        /* @__PURE__ */ jsx18(chakra16.div, { css: estilos.options, "data-dsdd-radio-options": "", children }),
+        !conError && helperText && /* @__PURE__ */ jsx18(chakra16.span, { id: helperId, css: estilos.helper, children: helperText }),
+        conError && errorText && /* @__PURE__ */ jsx18(chakra16.span, { id: errorId, css: estilos.error, "data-dsdd-radio-error": "", children: errorText }),
+        hint && /* @__PURE__ */ jsx18(chakra16.span, { id: hintId, hidden: true, children: hint })
       ]
     }
   ) });
 });
-var DsRadioGroupRadio = forwardRef14(function DsRadioGroupRadio2(props, ref) {
+var DsRadioGroupRadio = forwardRef16(function DsRadioGroupRadio2(props, ref) {
   const {
     value,
     label,
@@ -4973,12 +7347,12 @@ var DsRadioGroupRadio = forwardRef14(function DsRadioGroupRadio2(props, ref) {
   const ctx = useContext(RadioGroupCtx);
   if (!ctx) return null;
   const { size, orientation, onItemInvalid } = ctx;
-  const uid = useId6();
+  const uid = useId8();
   const helperId = helperText ? `radio-helper-${uid}` : void 0;
   const hintId = hint ? `radio-hint-${uid}` : void 0;
   const describe = [helperId, hintId].filter(Boolean).join(" ") || void 0;
-  const estilos = useSlotRecipe10({ key: "dsddRadioGroup" })({ size, orientation });
-  return /* @__PURE__ */ jsxs12(
+  const estilos = useSlotRecipe12({ key: "dsddRadioGroup" })({ size, orientation });
+  return /* @__PURE__ */ jsxs14(
     RadioGroup.Item,
     {
       ref,
@@ -4990,16 +7364,17 @@ var DsRadioGroupRadio = forwardRef14(function DsRadioGroupRadio2(props, ref) {
       "data-dsdd-radio-item": "",
       ...resto,
       children: [
-        /* @__PURE__ */ jsx16(
+        /* @__PURE__ */ jsx18(
           RadioGroup.ItemHiddenInput,
           {
             onInvalid: onItemInvalid,
             "aria-label": itemAriaLabel,
+            "aria-labelledby": itemAriaLabel ? null : void 0,
             "aria-describedby": describe
           }
         ),
-        /* @__PURE__ */ jsx16(RadioGroup.ItemContext, { children: (itemState) => /* @__PURE__ */ jsx16(
-          chakra14.span,
+        /* @__PURE__ */ jsx18(RadioGroup.ItemContext, { children: (itemState) => /* @__PURE__ */ jsx18(
+          chakra16.span,
           {
             "aria-hidden": "true",
             "data-state": itemState.checked ? "checked" : "unchecked",
@@ -5010,13 +7385,13 @@ var DsRadioGroupRadio = forwardRef14(function DsRadioGroupRadio2(props, ref) {
             "data-focus-visible": itemState.focusVisible ? "" : void 0,
             css: estilos.control,
             "data-dsdd-radio-control": "",
-            children: /* @__PURE__ */ jsx16(chakra14.span, { css: estilos.dot, "data-dsdd-radio-dot": "" })
+            children: /* @__PURE__ */ jsx18(chakra16.span, { css: estilos.dot, "data-dsdd-radio-dot": "" })
           }
         ) }),
-        /* @__PURE__ */ jsxs12(chakra14.div, { css: estilos.text, children: [
-          /* @__PURE__ */ jsx16(RadioGroup.ItemText, { css: estilos.label, children: label }),
-          helperText && /* @__PURE__ */ jsx16(
-            chakra14.span,
+        /* @__PURE__ */ jsxs14(chakra16.div, { css: estilos.text, children: [
+          /* @__PURE__ */ jsx18(RadioGroup.ItemText, { css: estilos.label, children: label }),
+          helperText && /* @__PURE__ */ jsx18(
+            chakra16.span,
             {
               id: helperId,
               "aria-hidden": "true",
@@ -5024,7 +7399,7 @@ var DsRadioGroupRadio = forwardRef14(function DsRadioGroupRadio2(props, ref) {
               children: helperText
             }
           ),
-          hint && /* @__PURE__ */ jsx16(chakra14.span, { id: hintId, hidden: true, children: hint })
+          hint && /* @__PURE__ */ jsx18(chakra16.span, { id: hintId, hidden: true, children: hint })
         ] })
       ]
     }
@@ -5033,10 +7408,10 @@ var DsRadioGroupRadio = forwardRef14(function DsRadioGroupRadio2(props, ref) {
 DsRadioGroup.Radio = DsRadioGroupRadio;
 
 // web/DsSearchField.jsx
-import React17, { forwardRef as forwardRef15, useId as useId7, useRef as useRef3, useState as useState5 } from "react";
-import { chakra as chakra15, useSlotRecipe as useSlotRecipe11 } from "@chakra-ui/react";
-import { jsx as jsx17, jsxs as jsxs13 } from "react/jsx-runtime";
-var DsSearchField = forwardRef15(function DsSearchField2(props, ref) {
+import React19, { forwardRef as forwardRef17, useId as useId9, useRef as useRef5, useState as useState7 } from "react";
+import { chakra as chakra17, useSlotRecipe as useSlotRecipe13 } from "@chakra-ui/react";
+import { jsx as jsx19, jsxs as jsxs15 } from "react/jsx-runtime";
+var DsSearchField = forwardRef17(function DsSearchField2(props, ref) {
   const {
     label,
     size,
@@ -5058,11 +7433,11 @@ var DsSearchField = forwardRef15(function DsSearchField2(props, ref) {
     action,
     ...resto
   } = props;
-  const idPropio = useId7();
+  const idPropio = useId9();
   const id = idDado || `dsdd-busqueda-${idPropio.replace(/[^a-zA-Z0-9_-]/g, "")}`;
-  const estilos = useSlotRecipe11({ key: "dsddSearchField" })({ size });
-  const entrada = useRef3(null);
-  const [propio, setPropio] = useState5(defaultValue);
+  const estilos = useSlotRecipe13({ key: "dsddSearchField" })({ size });
+  const entrada = useRef5(null);
+  const [propio, setPropio] = useState7(defaultValue);
   const controlado = value !== void 0;
   const texto = controlado ? value : propio;
   const cambiar = (nuevo) => {
@@ -5087,8 +7462,8 @@ var DsSearchField = forwardRef15(function DsSearchField2(props, ref) {
   };
   const ids = { pista: `${id}-pista` };
   const describe = hint ? ids.pista : void 0;
-  return /* @__PURE__ */ jsxs13(
-    chakra15.form,
+  return /* @__PURE__ */ jsxs15(
+    chakra17.form,
     {
       role: "search",
       "aria-label": label,
@@ -5099,9 +7474,9 @@ var DsSearchField = forwardRef15(function DsSearchField2(props, ref) {
       action,
       ...resto,
       children: [
-        /* @__PURE__ */ jsx17(chakra15.label, { htmlFor: id, css: estilos.label, "data-oculto": labelHidden ? "" : void 0, children: label }),
-        /* @__PURE__ */ jsxs13(
-          chakra15.div,
+        /* @__PURE__ */ jsx19(chakra17.label, { htmlFor: id, css: estilos.label, "data-oculto": labelHidden ? "" : void 0, children: label }),
+        /* @__PURE__ */ jsxs15(
+          chakra17.div,
           {
             css: estilos.box,
             "data-con-envio": showSubmitButton ? "" : void 0,
@@ -5112,9 +7487,9 @@ var DsSearchField = forwardRef15(function DsSearchField2(props, ref) {
               }
             },
             children: [
-              /* @__PURE__ */ jsx17(chakra15.span, { css: estilos.icono, "aria-hidden": "true", children: /* @__PURE__ */ jsx17(Icono, { nombre: "lupa" }) }),
-              /* @__PURE__ */ jsx17(
-                chakra15.input,
+              /* @__PURE__ */ jsx19(chakra17.span, { css: estilos.icono, "aria-hidden": "true", children: /* @__PURE__ */ jsx19(Icono, { nombre: "lupa" }) }),
+              /* @__PURE__ */ jsx19(
+                chakra17.input,
                 {
                   ref: (n) => {
                     entrada.current = n;
@@ -5139,8 +7514,8 @@ var DsSearchField = forwardRef15(function DsSearchField2(props, ref) {
                   onKeyDown: handleKeyDown
                 }
               ),
-              !disabled && texto ? /* @__PURE__ */ jsx17(
-                chakra15.button,
+              !disabled && texto ? /* @__PURE__ */ jsx19(
+                chakra17.button,
                 {
                   type: "button",
                   css: estilos.accion,
@@ -5149,29 +7524,436 @@ var DsSearchField = forwardRef15(function DsSearchField2(props, ref) {
                     cambiar("");
                     entrada.current?.focus();
                   },
-                  children: /* @__PURE__ */ jsx17(Icono, { nombre: "borrar" })
+                  children: /* @__PURE__ */ jsx19(Icono, { nombre: "borrar" })
                 }
               ) : null
             ]
           }
         ),
-        showSubmitButton ? /* @__PURE__ */ jsx17(DsButton, { type: "submit", variant: "primary", size, disabled, css: estilos.botonBuscar, children: submitText }) : null,
-        hint ? /* @__PURE__ */ jsx17(chakra15.span, { id: ids.pista, hidden: true, children: hint }) : null
+        showSubmitButton ? /* @__PURE__ */ jsx19(DsButton, { type: "submit", variant: "primary", size, disabled, css: estilos.botonBuscar, children: submitText }) : null,
+        hint ? /* @__PURE__ */ jsx19(chakra17.span, { id: ids.pista, hidden: true, children: hint }) : null
       ]
     }
   );
 });
 
+// web/DsSegmentedButton.jsx
+import React20, { forwardRef as forwardRef18, createContext as createContext2, useContext as useContext2, useId as useId10 } from "react";
+import { chakra as chakra18, useSlotRecipe as useSlotRecipe14, SegmentGroup, VisuallyHidden as VisuallyHidden9 } from "@chakra-ui/react";
+import { Fragment as Fragment7, jsx as jsx20, jsxs as jsxs16 } from "react/jsx-runtime";
+var SBCtx = createContext2({ type: "text", emphasized: false });
+var DsSegmentedButtonItem = forwardRef18(function DsSegmentedButtonItem2(props, ref) {
+  const {
+    value,
+    icon,
+    label,
+    detail,
+    disabled = false,
+    hint,
+    "data-testid": testId,
+    ...resto
+  } = props;
+  const { type, estilos } = useContext2(SBCtx);
+  const hintId = useId10();
+  return /* @__PURE__ */ jsxs16(
+    SegmentGroup.Item,
+    {
+      ref,
+      value,
+      disabled,
+      "aria-describedby": hint ? hintId : void 0,
+      css: estilos.item,
+      "data-testid": testId,
+      "data-dsdd-segmented-button-item": "",
+      ...resto,
+      children: [
+        /* @__PURE__ */ jsx20(SegmentGroup.ItemText, { css: estilos.itemText, children: type === "icon" && icon ? /* @__PURE__ */ jsxs16(Fragment7, { children: [
+          /* @__PURE__ */ jsx20(chakra18.span, { "aria-hidden": "true", css: { display: "inline-flex", flexShrink: 0, "& svg": { width: "1em", height: "1em" } }, children: icon }),
+          /* @__PURE__ */ jsx20(VisuallyHidden9, { children: label })
+        ] }) : /* @__PURE__ */ jsxs16(Fragment7, { children: [
+          /* @__PURE__ */ jsx20(chakra18.span, { children: label }),
+          type === "detail" && detail && /* @__PURE__ */ jsx20(chakra18.span, { css: estilos.detail, "data-dsdd-sb-detail": "", children: detail })
+        ] }) }),
+        /* @__PURE__ */ jsx20(SegmentGroup.ItemHiddenInput, {}),
+        hint && /* @__PURE__ */ jsx20(chakra18.span, { id: hintId, hidden: true, children: hint })
+      ]
+    }
+  );
+});
+var DsSegmentedButton = forwardRef18(function DsSegmentedButton2(props, ref) {
+  const {
+    value: valueProp,
+    defaultValue,
+    onValueChange,
+    type = "text",
+    fullWidth = false,
+    emphasized = false,
+    "aria-label": ariaLabel,
+    "data-testid": testId,
+    children,
+    ...resto
+  } = props;
+  const estilos = useSlotRecipe14({ key: "dsddSegmentedButton" })({ type, fullWidth, emphasized });
+  const handleValueChange = ({ value }) => {
+    onValueChange?.(value);
+  };
+  return /* @__PURE__ */ jsx20(SBCtx.Provider, { value: { type, emphasized, estilos }, children: /* @__PURE__ */ jsxs16(
+    SegmentGroup.Root,
+    {
+      ref,
+      value: valueProp !== void 0 ? String(valueProp) : void 0,
+      defaultValue: defaultValue !== void 0 ? String(defaultValue) : void 0,
+      onValueChange: handleValueChange,
+      "aria-label": ariaLabel,
+      "aria-labelledby": ariaLabel ? null : void 0,
+      css: estilos.root,
+      "data-testid": testId,
+      "data-dsdd-segmented-button": "",
+      ...resto,
+      children: [
+        /* @__PURE__ */ jsx20(SegmentGroup.Indicator, { css: estilos.indicator, "data-dsdd-sb-indicator": "" }),
+        children
+      ]
+    }
+  ) });
+});
+DsSegmentedButton.Item = DsSegmentedButtonItem;
+
+// web/DsSelect.jsx
+import React21, { createContext as createContext3, useContext as useContext3, forwardRef as forwardRef19, useId as useId11, useState as useState8, useRef as useRef6, useCallback as useCallback2, Children as Children2, isValidElement as isValidElement3 } from "react";
+import { Field as Field4, Select, Portal as Portal3, chakra as chakra19, useSlotRecipe as useSlotRecipe15 } from "@chakra-ui/react";
+import { createListCollection } from "@chakra-ui/react";
+import { jsx as jsx21, jsxs as jsxs17 } from "react/jsx-runtime";
+var SelectCtx = createContext3(null);
+var DsSelect = forwardRef19(function DsSelect2(props, ref) {
+  const {
+    label,
+    placeholder,
+    helperText,
+    errorText,
+    size = "md",
+    required = false,
+    value: valueProp,
+    defaultValue = "",
+    onValueChange,
+    open: openProp,
+    defaultOpen,
+    onOpenChange,
+    invalid,
+    readOnly = false,
+    disabled = false,
+    hint,
+    name,
+    children,
+    "data-testid": testId,
+    id: idDado,
+    ...resto
+  } = props;
+  const idPropio = useId11();
+  const id = idDado || `dsdd-select-${idPropio.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const estilos = useSlotRecipe15({ key: "dsddSelect" })({ size });
+  const [propio, setPropio] = useState8(defaultValue);
+  const controlado = valueProp !== void 0;
+  const valor = controlado ? valueProp : propio;
+  const [abiertoPropio, setAbiertoPropio] = useState8(defaultOpen ?? false);
+  const controladoOpen = openProp !== void 0;
+  const abierto = controladoOpen ? openProp : abiertoPropio;
+  const opciones = [];
+  Children2.forEach(children, (child) => {
+    if (isValidElement3(child) && child.props.value !== void 0) {
+      opciones.push({ value: String(child.props.value), label: String(child.props.label ?? child.props.value), disabled: !!child.props.disabled });
+    }
+  });
+  const coleccion = createListCollection({ items: opciones });
+  const [tocado, setTocado] = useState8(false);
+  const raizRef = useRef6(null);
+  const contenedorPortal = useRef6(null);
+  const conError = !disabled && !readOnly && (invalid ?? (tocado && required && !valor));
+  const ids = { ayuda: `${id}-ayuda`, error: `${id}-error`, pista: `${id}-pista` };
+  const describe = [conError && errorText ? ids.error : helperText ? ids.ayuda : null, hint ? ids.pista : null].filter(Boolean).join(" ") || void 0;
+  const cambiarValor = useCallback2(({ value }) => {
+    if (disabled || readOnly) return;
+    const nuevo = value[0] ?? "";
+    if (!controlado) setPropio(nuevo);
+    if (nuevo !== valor) onValueChange?.(nuevo);
+  }, [disabled, readOnly, controlado, valor, onValueChange]);
+  const cambiarAbierto = useCallback2(({ open: o }) => {
+    if (disabled || readOnly) return;
+    if (!controladoOpen) setAbiertoPropio(o);
+    onOpenChange?.(o);
+  }, [disabled, readOnly, controladoOpen, onOpenChange]);
+  const manejarFocusOut = useCallback2((e) => {
+    const raiz = raizRef.current;
+    if (raiz && !raiz.contains(e.relatedTarget)) {
+      setTocado(true);
+    }
+  }, []);
+  const ctx = { size, estilos };
+  return /* @__PURE__ */ jsx21(SelectCtx.Provider, { value: ctx, children: /* @__PURE__ */ jsxs17(
+    Field4.Root,
+    {
+      ref: raizRef,
+      id,
+      required,
+      invalid: conError,
+      readOnly,
+      disabled,
+      css: estilos.root,
+      "data-dsdd-select": "",
+      "data-readonly": readOnly ? "" : void 0,
+      onBlurCapture: manejarFocusOut,
+      ...resto,
+      children: [
+        /* @__PURE__ */ jsxs17(Field4.Label, { css: estilos.label, children: [
+          label,
+          required ? /* @__PURE__ */ jsx21(Field4.RequiredIndicator, { css: estilos.indicador }) : null
+        ] }),
+        /* @__PURE__ */ jsxs17(
+          Select.Root,
+          {
+            collection: coleccion,
+            value: valor ? [valor] : [],
+            open: readOnly ? false : abierto,
+            onValueChange: cambiarValor,
+            onOpenChange: cambiarAbierto,
+            disabled,
+            readOnly,
+            name,
+            invalid: conError,
+            size,
+            positioning: { sameWidth: true },
+            onInteractOutside: () => {
+              if (!controladoOpen) setAbiertoPropio(false);
+              onOpenChange?.(false);
+            },
+            children: [
+              /* @__PURE__ */ jsxs17(
+                Select.Trigger,
+                {
+                  ref: (n) => {
+                    if (typeof ref === "function") ref(n);
+                    else if (ref) ref.current = n;
+                  },
+                  css: estilos.box,
+                  "aria-describedby": describe,
+                  "data-testid": testId,
+                  onClickCapture: readOnly ? (e) => {
+                    e.preventDefault();
+                    e.nativeEvent.stopImmediatePropagation();
+                  } : void 0,
+                  children: [
+                    /* @__PURE__ */ jsx21(Select.ValueText, { css: estilos.valor, placeholder }),
+                    /* @__PURE__ */ jsx21(chakra19.span, { css: estilos.icono, "aria-hidden": "true", children: /* @__PURE__ */ jsx21(Icono, { nombre: "desplegar" }) })
+                  ]
+                }
+              ),
+              /* @__PURE__ */ jsx21(Portal3, { container: contenedorPortal, children: /* @__PURE__ */ jsx21(Select.Positioner, { children: /* @__PURE__ */ jsx21(Select.Content, { css: estilos.lista, "data-dsdd-select-lista": "", children }) }) })
+            ]
+          }
+        ),
+        conError && errorText ? /* @__PURE__ */ jsxs17(Field4.ErrorText, { id: ids.error, css: estilos.error, children: [
+          /* @__PURE__ */ jsx21(Icono, { nombre: "error" }),
+          errorText
+        ] }) : helperText ? /* @__PURE__ */ jsx21(Field4.HelperText, { id: ids.ayuda, css: estilos.ayuda, children: helperText }) : null,
+        hint ? /* @__PURE__ */ jsx21(chakra19.span, { id: ids.pista, hidden: true, children: hint }) : null,
+        /* @__PURE__ */ jsx21("div", { ref: contenedorPortal, style: { display: "contents" } })
+      ]
+    }
+  ) });
+});
+var DsSelectOption = forwardRef19(function DsSelectOption2(props, ref) {
+  const {
+    value,
+    label,
+    disabled: itemDisabled = false,
+    hint,
+    "data-testid": testId,
+    ...resto
+  } = props;
+  const ctx = useContext3(SelectCtx);
+  if (!ctx) return null;
+  const { estilos } = ctx;
+  const uid = useId11();
+  const hintId = hint ? `select-option-hint-${uid}` : void 0;
+  return /* @__PURE__ */ jsxs17(
+    Select.Item,
+    {
+      ref,
+      item: { value: String(value), label: String(label ?? value), disabled: itemDisabled },
+      css: estilos.opcion,
+      "data-testid": testId,
+      "data-dsdd-select-option": "",
+      "aria-describedby": hintId,
+      ...resto,
+      children: [
+        /* @__PURE__ */ jsx21(Select.ItemText, { css: estilos.opcionTexto, children: label ?? value }),
+        /* @__PURE__ */ jsx21(chakra19.span, { css: estilos.opcionCheck, "aria-hidden": "true", children: /* @__PURE__ */ jsx21(Icono, { nombre: "marca" }) }),
+        hint ? /* @__PURE__ */ jsx21(chakra19.span, { id: hintId, hidden: true, children: hint }) : null
+      ]
+    }
+  );
+});
+DsSelect.Option = DsSelectOption;
+
+// web/DsSelectionCard.jsx
+import React22, { createContext as createContext4, useContext as useContext4, forwardRef as forwardRef20, useState as useState9, useId as useId12 } from "react";
+import { chakra as chakra20, useSlotRecipe as useSlotRecipe16, VisuallyHidden as VisuallyHidden10, RadioCard } from "@chakra-ui/react";
+import { jsx as jsx22, jsxs as jsxs18 } from "react/jsx-runtime";
+var SelectionCardCtx = createContext4(null);
+var DsSelectionCard = forwardRef20(function DsSelectionCard2(props, ref) {
+  const {
+    // data
+    label: dataLabel,
+    helperText,
+    errorText,
+    // config
+    size = "md",
+    orientation = "vertical",
+    layout = "inline",
+    labelHidden = false,
+    required = false,
+    // state
+    invalid,
+    disabled = false,
+    // bindings
+    value: valueProp,
+    defaultValue,
+    onValueChange,
+    // accessibility
+    "aria-label": ariaLabel,
+    hint,
+    // form
+    name,
+    children,
+    "data-testid": testId,
+    ...resto
+  } = props;
+  const [interno, setInterno] = useState9(defaultValue ?? "");
+  const controlado = valueProp !== void 0;
+  const valor = controlado ? valueProp : interno;
+  const [intentado, setIntentado] = useState9(false);
+  const conError = !disabled && (invalid ?? (intentado && required && !valor));
+  const uid = useId12();
+  const helperId = `sc-helper-${uid}`;
+  const errorId = `sc-error-${uid}`;
+  const hintId = `sc-hint-${uid}`;
+  const describeParts = [
+    !conError && helperText ? helperId : null,
+    conError && errorText ? errorId : null,
+    hint ? hintId : null
+  ].filter(Boolean);
+  const describeIds = describeParts.length ? describeParts.join(" ") : void 0;
+  const handleValueChange = ({ value }) => {
+    if (!controlado) setInterno(value);
+    onValueChange?.(value);
+  };
+  const onItemInvalid = () => setIntentado(true);
+  const estilos = useSlotRecipe16({ key: "dsddSelectionCard" })({ size, orientation, layout });
+  const ctx = { size, orientation, layout, onItemInvalid, estilos };
+  return /* @__PURE__ */ jsx22(SelectionCardCtx.Provider, { value: ctx, children: /* @__PURE__ */ jsxs18(
+    RadioCard.Root,
+    {
+      ref,
+      value: valor,
+      onValueChange: handleValueChange,
+      invalid: conError,
+      disabled,
+      required,
+      orientation,
+      name,
+      "aria-label": ariaLabel,
+      "aria-labelledby": ariaLabel ? null : void 0,
+      "aria-required": required ? true : void 0,
+      "aria-describedby": describeIds,
+      css: estilos.root,
+      "data-testid": testId,
+      "data-dsdd-selection-card": "",
+      ...resto,
+      children: [
+        dataLabel && !labelHidden && /* @__PURE__ */ jsx22(RadioCard.Label, { css: estilos.legend, children: dataLabel }),
+        dataLabel && labelHidden && /* @__PURE__ */ jsx22(VisuallyHidden10, { children: /* @__PURE__ */ jsx22(RadioCard.Label, { children: dataLabel }) }),
+        /* @__PURE__ */ jsx22(chakra20.div, { css: estilos.options, "data-dsdd-sc-options": "", children }),
+        !conError && helperText && /* @__PURE__ */ jsx22(chakra20.span, { id: helperId, css: estilos.helper, children: helperText }),
+        conError && errorText && /* @__PURE__ */ jsx22(chakra20.span, { id: errorId, css: estilos.error, "data-dsdd-sc-error": "", children: errorText }),
+        hint && /* @__PURE__ */ jsx22(chakra20.span, { id: hintId, hidden: true, children: hint })
+      ]
+    }
+  ) });
+});
+var DsSelectionCardOption = forwardRef20(function DsSelectionCardOption2(props, ref) {
+  const {
+    value,
+    label,
+    icon,
+    description,
+    disabled: itemDisabled = false,
+    "aria-label": itemAriaLabel,
+    hint,
+    "data-testid": testId,
+    ...resto
+  } = props;
+  const ctx = useContext4(SelectionCardCtx);
+  if (!ctx) return null;
+  const { estilos, onItemInvalid } = ctx;
+  const uid = useId12();
+  const hintId = hint ? `sco-hint-${uid}` : void 0;
+  const descId = description ? `sco-desc-${uid}` : void 0;
+  const describe = [descId, hintId].filter(Boolean).join(" ") || void 0;
+  return /* @__PURE__ */ jsxs18(
+    RadioCard.Item,
+    {
+      ref,
+      value,
+      disabled: itemDisabled,
+      css: estilos.item,
+      "data-testid": testId,
+      "data-dsdd-sc-item": "",
+      ...resto,
+      children: [
+        /* @__PURE__ */ jsx22(
+          RadioCard.ItemHiddenInput,
+          {
+            onInvalid: onItemInvalid,
+            "aria-label": itemAriaLabel,
+            "aria-labelledby": itemAriaLabel ? null : void 0,
+            "aria-describedby": describe
+          }
+        ),
+        /* @__PURE__ */ jsxs18(RadioCard.ItemControl, { css: estilos.content, "data-dsdd-sc-content": "", children: [
+          /* @__PURE__ */ jsxs18(RadioCard.ItemContent, { css: { display: "contents" }, children: [
+            icon && /* @__PURE__ */ jsx22(chakra20.span, { css: estilos.icon, "aria-hidden": "true", "data-dsdd-sc-icon": "", children: icon }),
+            /* @__PURE__ */ jsxs18(chakra20.div, { css: estilos.texts, "data-dsdd-sc-texts": "", children: [
+              /* @__PURE__ */ jsx22(RadioCard.ItemText, { css: estilos.title, "data-dsdd-sc-title": "", children: label }),
+              description && /* @__PURE__ */ jsx22(
+                RadioCard.ItemDescription,
+                {
+                  id: descId,
+                  css: estilos.description,
+                  "data-dsdd-sc-description": "",
+                  children: description
+                }
+              )
+            ] })
+          ] }),
+          /* @__PURE__ */ jsx22(chakra20.span, { css: estilos.indicator, "aria-hidden": "true", "data-dsdd-sc-indicator": "", children: /* @__PURE__ */ jsx22(chakra20.span, { css: estilos.dot, "data-dsdd-sc-dot": "" }) })
+        ] }),
+        hint && /* @__PURE__ */ jsx22(chakra20.span, { id: hintId, hidden: true, children: hint })
+      ]
+    }
+  );
+});
+DsSelectionCard.Option = DsSelectionCardOption;
+
 // web/DsSkeleton.jsx
-import React18, { forwardRef as forwardRef16 } from "react";
-import { chakra as chakra16, useRecipe as useRecipe4 } from "@chakra-ui/react";
-import { jsx as jsx18 } from "react/jsx-runtime";
+import React23, { forwardRef as forwardRef21 } from "react";
+import { chakra as chakra21, useRecipe as useRecipe4 } from "@chakra-ui/react";
+import { jsx as jsx23 } from "react/jsx-runtime";
 var ULTIMA_LINEA = "60%";
-var DsSkeleton = forwardRef16(function DsSkeleton2({ variant = "text", lines = 3, ...resto }, ref) {
+var DsSkeleton = forwardRef21(function DsSkeleton2({ variant = "text", lines = 3, ...resto }, ref) {
   const estilos = useRecipe4({ key: "dsddSkeleton" })({ variant });
   if (variant === "circle" || variant === "rectangle") {
-    return /* @__PURE__ */ jsx18(
-      chakra16.span,
+    return /* @__PURE__ */ jsx23(
+      chakra21.span,
       {
         ref,
         css: estilos,
@@ -5182,8 +7964,8 @@ var DsSkeleton = forwardRef16(function DsSkeleton2({ variant = "text", lines = 3
     );
   }
   const { width: _w, height: _h, boxSize: _bs, "data-testid": testId, ...wrapperResto } = resto;
-  return /* @__PURE__ */ jsx18("div", { ref, "data-dsdd-skeleton": "", "data-testid": testId, ...wrapperResto, children: Array.from({ length: Math.max(1, lines) }, (_, i) => /* @__PURE__ */ jsx18(
-    chakra16.span,
+  return /* @__PURE__ */ jsx23("div", { ref, "data-dsdd-skeleton": "", "data-testid": testId, ...wrapperResto, children: Array.from({ length: Math.max(1, lines) }, (_, i) => /* @__PURE__ */ jsx23(
+    chakra21.span,
     {
       css: estilos,
       "aria-hidden": "true",
@@ -5197,10 +7979,199 @@ var DsSkeleton = forwardRef16(function DsSkeleton2({ variant = "text", lines = 3
   )) });
 });
 
+// web/DsSlider.jsx
+import React24, { forwardRef as forwardRef22, useState as useState10, useCallback as useCallback3, useMemo as useMemo2 } from "react";
+import { chakra as chakra22, useSlotRecipe as useSlotRecipe17, Slider } from "@chakra-ui/react";
+import { jsx as jsx24, jsxs as jsxs19 } from "react/jsx-runtime";
+var FMT_NUM = new Intl.NumberFormat("es-MX", { maximumFractionDigits: 2 });
+var FMT_CUR = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", minimumFractionDigits: 0, maximumFractionDigits: 0 });
+var FMT_PCT = new Intl.NumberFormat("es-MX", { style: "percent", minimumFractionDigits: 0, maximumFractionDigits: 0 });
+var toNum2 = (v) => {
+  const n = Number(v);
+  return Number.isFinite(n) ? n : NaN;
+};
+function formatear(n, format, unit) {
+  if (!Number.isFinite(n)) return "";
+  if (format === "currency") return FMT_CUR.format(n);
+  if (format === "percent") return FMT_PCT.format(n / 100);
+  return unit ? `${FMT_NUM.format(n)} ${unit}` : FMT_NUM.format(n);
+}
+function formatearDeValores(idx, valoresList, format, unit) {
+  const v = valoresList[Math.round(idx)];
+  return v === void 0 ? "" : formatear(toNum2(v), format, unit);
+}
+var DsSlider = forwardRef22(function DsSlider2(props, ref) {
+  const {
+    // data
+    label,
+    unit,
+    // config
+    variant = "single",
+    size = "md",
+    format = "number",
+    values: valoresList = [],
+    showValue = true,
+    showMarks = false,
+    showLimits = true,
+    min = 0,
+    max = 100,
+    step = 1,
+    // state
+    disabled = false,
+    // bindings
+    value: valueProp,
+    defaultValue,
+    onValueChange,
+    endValue: endValueProp,
+    defaultEndValue,
+    onEndValueChange,
+    onChangeEnd,
+    // accessibility
+    "aria-label": ariaLabel,
+    startLabel = "Mínimo",
+    endLabel = "Máximo",
+    // form
+    name,
+    "data-testid": testId,
+    ...resto
+  } = props;
+  const minRaw = toNum2(min), maxRaw = toNum2(max), stepRaw = toNum2(step);
+  const usaLista = Array.isArray(valoresList) && valoresList.length >= 2;
+  const minEf = usaLista ? 0 : !Number.isNaN(minRaw) && !Number.isNaN(maxRaw) ? Math.min(minRaw, maxRaw) : !Number.isNaN(minRaw) ? minRaw : 0;
+  const maxEf = usaLista ? valoresList.length - 1 : !Number.isNaN(maxRaw) && !Number.isNaN(minRaw) ? Math.max(minRaw, maxRaw) : !Number.isNaN(maxRaw) ? maxRaw : 100;
+  const pasoEf = usaLista ? 1 : !Number.isNaN(stepRaw) && stepRaw > 0 ? stepRaw : 1;
+  const valorAIndice = useCallback3((v) => {
+    if (!usaLista) return v;
+    let idx = 0, dist = Infinity;
+    valoresList.forEach((x, i) => {
+      const d = Math.abs(x - v);
+      if (d < dist) {
+        dist = d;
+        idx = i;
+      }
+    });
+    return idx;
+  }, [usaLista, valoresList]);
+  const indiceAValor = useCallback3((idx) => {
+    if (!usaLista) return idx;
+    return valoresList[Math.round(idx)] ?? valoresList[0];
+  }, [usaLista, valoresList]);
+  const valueNumRaw = toNum2(valueProp);
+  const controlado = valueProp !== void 0 && !Number.isNaN(valueNumRaw);
+  const defaultValNum = toNum2(defaultValue);
+  const [propio, setPropio] = useState10(() => {
+    if (controlado) return valorAIndice(valueNumRaw);
+    if (!Number.isNaN(defaultValNum)) return valorAIndice(defaultValNum);
+    return usaLista ? 0 : minEf;
+  });
+  const idx0 = controlado ? valorAIndice(Math.max(minEf, Math.min(maxEf, valueNumRaw))) : propio;
+  const endValueNumRaw = toNum2(endValueProp);
+  const controladoEnd = variant === "range" && endValueProp !== void 0 && !Number.isNaN(endValueNumRaw);
+  const defaultEndNum = toNum2(defaultEndValue);
+  const [propioEnd, setPropioEnd] = useState10(() => {
+    if (controladoEnd) return valorAIndice(endValueNumRaw);
+    if (!Number.isNaN(defaultEndNum)) return valorAIndice(defaultEndNum);
+    return usaLista ? valoresList.length - 1 : maxEf;
+  });
+  const idx1 = controladoEnd ? valorAIndice(Math.max(minEf, Math.min(maxEf, endValueNumRaw))) : propioEnd;
+  const valueArr = variant === "range" ? [idx0, idx1] : [idx0];
+  const estilos = useSlotRecipe17({ key: "dsddSlider" })({ size });
+  const getAriaValueText = useCallback3(({ value }) => {
+    if (usaLista) return formatearDeValores(value, valoresList, format, unit);
+    return formatear(value, format, unit);
+  }, [usaLista, valoresList, format, unit]);
+  const handleValueChange = useCallback3(({ value }) => {
+    if (!Array.isArray(value)) return;
+    const v0 = value[0], v1 = value[1];
+    const valorReal0 = indiceAValor(v0);
+    if (!controlado) setPropio(v0);
+    if (Number.isFinite(valorReal0)) onValueChange?.(valorReal0);
+    if (variant === "range" && v1 !== void 0) {
+      const valorReal1 = indiceAValor(v1);
+      if (!controladoEnd) setPropioEnd(v1);
+      if (Number.isFinite(valorReal1)) onEndValueChange?.(valorReal1);
+    }
+  }, [controlado, controladoEnd, variant, indiceAValor, onValueChange, onEndValueChange]);
+  const handleValueChangeEnd = useCallback3(() => {
+    onChangeEnd?.();
+  }, [onChangeEnd]);
+  const textoValor = useMemo2(() => {
+    const raw0 = usaLista ? valoresList[Math.round(idx0)] ?? "" : idx0;
+    const v0 = usaLista ? toNum2(raw0) : raw0;
+    if (variant === "range") {
+      const raw1 = usaLista ? valoresList[Math.round(idx1)] ?? "" : idx1;
+      const v1 = usaLista ? toNum2(raw1) : raw1;
+      return `${formatear(v0, format, unit)}–${formatear(v1, format, unit)}`;
+    }
+    return formatear(v0, format, unit);
+  }, [idx0, idx1, usaLista, valoresList, variant, format, unit]);
+  const marcas = useMemo2(() => {
+    if (!showMarks) return [];
+    if (usaLista) return valoresList.map((_, i) => i);
+    if (pasoEf <= 0) return [];
+    const pasos = [];
+    for (let v = minEf; v <= maxEf + pasoEf * 1e-3; v += pasoEf) {
+      pasos.push(Math.min(v, maxEf));
+    }
+    return pasos;
+  }, [showMarks, usaLista, valoresList, minEf, maxEf, pasoEf]);
+  return /* @__PURE__ */ jsxs19(
+    Slider.Root,
+    {
+      ref,
+      value: valueArr,
+      min: minEf,
+      max: maxEf,
+      step: pasoEf,
+      minStepsBetweenThumbs: 0,
+      disabled,
+      "aria-label": ariaLabel,
+      "aria-labelledby": ariaLabel ? null : void 0,
+      getAriaValueText,
+      onValueChange: handleValueChange,
+      onValueChangeEnd: handleValueChangeEnd,
+      css: estilos.root,
+      "data-testid": testId,
+      "data-dsdd-slider": "",
+      ...resto,
+      children: [
+        (label || showValue) && /* @__PURE__ */ jsxs19(chakra22.div, { css: estilos.header, children: [
+          label && /* @__PURE__ */ jsx24(Slider.Label, { css: estilos.label, children: label }),
+          showValue && /* @__PURE__ */ jsx24(chakra22.span, { css: estilos.valueText, "aria-hidden": "true", "data-dsdd-slider-value": "", children: textoValor })
+        ] }),
+        /* @__PURE__ */ jsxs19(Slider.Control, { css: estilos.control, children: [
+          /* @__PURE__ */ jsxs19(Slider.Track, { css: estilos.track, "data-dsdd-slider-track": "", children: [
+            /* @__PURE__ */ jsx24(Slider.Range, { css: estilos.range, "data-dsdd-slider-range": "" }),
+            /* @__PURE__ */ jsx24(chakra22.span, { css: estilos.stopStart, "aria-hidden": "true", "data-dsdd-slider-stop-start": "" }),
+            /* @__PURE__ */ jsx24(chakra22.span, { css: estilos.stopEnd, "aria-hidden": "true", "data-dsdd-slider-stop-end": "" })
+          ] }),
+          showMarks && marcas.length > 0 && /* @__PURE__ */ jsx24(Slider.MarkerGroup, { css: estilos.markerGroup, children: marcas.map((v) => /* @__PURE__ */ jsx24(Slider.Marker, { value: v, css: estilos.marker, "data-dsdd-slider-mark": "" }, v)) }),
+          /* @__PURE__ */ jsx24(
+            Slider.Thumb,
+            {
+              index: 0,
+              css: estilos.thumb,
+              "aria-label": variant === "range" ? label ? `${label}, ${startLabel}` : startLabel : ariaLabel || void 0,
+              "aria-labelledby": variant === "range" || ariaLabel ? null : void 0,
+              "data-dsdd-slider-thumb": "",
+              children: /* @__PURE__ */ jsx24(Slider.HiddenInput, { name })
+            }
+          ),
+          variant === "range" && /* @__PURE__ */ jsx24(Slider.Thumb, { index: 1, css: estilos.thumb, "aria-label": label ? `${label}, ${endLabel}` : endLabel, "aria-labelledby": null, "data-dsdd-slider-thumb-end": "", children: /* @__PURE__ */ jsx24(Slider.HiddenInput, { name: name ? name + "-end" : void 0 }) })
+        ] }),
+        showLimits && /* @__PURE__ */ jsxs19(chakra22.div, { css: estilos.limits, "aria-hidden": "true", "data-dsdd-slider-limits": "", children: [
+          /* @__PURE__ */ jsx24(chakra22.span, { "data-dsdd-slider-min": "", children: usaLista ? formatear(toNum2(valoresList[0]), format, unit) : formatear(minEf, format, unit) }),
+          /* @__PURE__ */ jsx24(chakra22.span, { "data-dsdd-slider-max": "", children: usaLista ? formatear(toNum2(valoresList[valoresList.length - 1]), format, unit) : formatear(maxEf, format, unit) })
+        ] })
+      ]
+    }
+  );
+});
+
 // web/DsSpinner.jsx
-import React19, { forwardRef as forwardRef17 } from "react";
-import { chakra as chakra17, useSlotRecipe as useSlotRecipe12 } from "@chakra-ui/react";
-import { jsx as jsx19, jsxs as jsxs14 } from "react/jsx-runtime";
+import React25, { forwardRef as forwardRef23 } from "react";
+import { chakra as chakra23, useSlotRecipe as useSlotRecipe18 } from "@chakra-ui/react";
+import { jsx as jsx25, jsxs as jsxs20 } from "react/jsx-runtime";
 var PUNTOS = [
   [0.1725, 0.269, 0.1065, 3e-3],
   [0.4915, 0.145, 0.1725, 0.269],
@@ -5221,7 +8192,7 @@ function stiloPunto([x1, d1, x2, d2]) {
     height: c(d1)
   };
 }
-var DsSpinner = forwardRef17(function DsSpinner2({
+var DsSpinner = forwardRef23(function DsSpinner2({
   label,
   size = "md",
   appearance = "default",
@@ -5230,9 +8201,9 @@ var DsSpinner = forwardRef17(function DsSpinner2({
   ...resto
 }, ref) {
   const lh = appearance === "brand" ? "false" : labelHidden ? "true" : "false";
-  const estilos = useSlotRecipe12({ key: "dsddSpinner" })({ size, appearance, labelHidden: lh });
-  return /* @__PURE__ */ jsxs14(
-    chakra17.div,
+  const estilos = useSlotRecipe18({ key: "dsddSpinner" })({ size, appearance, labelHidden: lh });
+  return /* @__PURE__ */ jsxs20(
+    chakra23.div,
     {
       ref,
       role: "status",
@@ -5242,19 +8213,19 @@ var DsSpinner = forwardRef17(function DsSpinner2({
       "data-testid": testId,
       ...resto,
       children: [
-        /* @__PURE__ */ jsx19(chakra17.span, { css: estilos.indicador, "aria-hidden": "true", children: appearance === "brand" || appearance === "brand-navy" ? PUNTOS.map((p, i) => /* @__PURE__ */ jsx19(chakra17.span, { "data-punto": "", style: stiloPunto(p) }, i)) : /* @__PURE__ */ jsx19(Icono, { nombre: "cargando" }) }),
-        /* @__PURE__ */ jsx19(chakra17.span, { css: estilos.label, "data-parte": "label", children: label })
+        /* @__PURE__ */ jsx25(chakra23.span, { css: estilos.indicador, "aria-hidden": "true", children: appearance === "brand" || appearance === "brand-navy" ? PUNTOS.map((p, i) => /* @__PURE__ */ jsx25(chakra23.span, { "data-punto": "", style: stiloPunto(p) }, i)) : /* @__PURE__ */ jsx25(Icono, { nombre: "cargando" }) }),
+        /* @__PURE__ */ jsx25(chakra23.span, { css: estilos.label, "data-parte": "label", children: label })
       ]
     }
   );
 });
 
 // web/DsStepper.jsx
-import React20, { createContext as createContext2, useContext as useContext2, forwardRef as forwardRef18 } from "react";
-import { chakra as chakra18, useSlotRecipe as useSlotRecipe13, VisuallyHidden as VisuallyHidden9 } from "@chakra-ui/react";
-import { jsx as jsx20, jsxs as jsxs15 } from "react/jsx-runtime";
-var StepperCtx = createContext2(null);
-var DsStepper = forwardRef18(function DsStepper2(props, ref) {
+import React26, { createContext as createContext5, useContext as useContext5, forwardRef as forwardRef24 } from "react";
+import { chakra as chakra24, useSlotRecipe as useSlotRecipe19, VisuallyHidden as VisuallyHidden11 } from "@chakra-ui/react";
+import { jsx as jsx26, jsxs as jsxs21 } from "react/jsx-runtime";
+var StepperCtx = createContext5(null);
+var DsStepper = forwardRef24(function DsStepper2(props, ref) {
   const {
     size = "md",
     orientation = "horizontal",
@@ -5264,12 +8235,12 @@ var DsStepper = forwardRef18(function DsStepper2(props, ref) {
     children,
     ...resto
   } = props;
-  const pasos = React20.Children.toArray(children).filter(React20.isValidElement);
+  const pasos = React26.Children.toArray(children).filter(React26.isValidElement);
   const total = pasos.length;
-  const estilos = useSlotRecipe13({ key: "dsddStepper" })({ orientation, size, status: "pending" });
+  const estilos = useSlotRecipe19({ key: "dsddStepper" })({ orientation, size, status: "pending" });
   const ctx = { orientation, size, currentStep, stepProgress, total };
-  return /* @__PURE__ */ jsx20(StepperCtx.Provider, { value: ctx, children: /* @__PURE__ */ jsx20(
-    chakra18.ol,
+  return /* @__PURE__ */ jsx26(StepperCtx.Provider, { value: ctx, children: /* @__PURE__ */ jsx26(
+    chakra24.ol,
     {
       ref,
       css: estilos.container,
@@ -5278,12 +8249,12 @@ var DsStepper = forwardRef18(function DsStepper2(props, ref) {
       "data-dsdd-stepper": "",
       ...resto,
       children: pasos.map(
-        (child, i) => React20.cloneElement(child, { _dsdd_index: i + 1, _dsdd_total: total })
+        (child, i) => React26.cloneElement(child, { _dsdd_index: i + 1, _dsdd_total: total })
       )
     }
   ) });
 });
-var DsStepperStep = forwardRef18(function DsStepperStep2(props, ref) {
+var DsStepperStep = forwardRef24(function DsStepperStep2(props, ref) {
   const {
     label,
     icon,
@@ -5293,7 +8264,7 @@ var DsStepperStep = forwardRef18(function DsStepperStep2(props, ref) {
     "data-testid": testId,
     ...resto
   } = props;
-  const ctx = useContext2(StepperCtx);
+  const ctx = useContext5(StepperCtx);
   if (!ctx) {
     return null;
   }
@@ -5303,13 +8274,13 @@ var DsStepperStep = forwardRef18(function DsStepperStep2(props, ref) {
   const ultimo = index === total;
   const status = index < currentStep ? "complete" : index === currentStep ? "current" : "pending";
   const esCurrent = status === "current";
-  const estilos = useSlotRecipe13({ key: "dsddStepper" })({ orientation, size, status });
+  const estilos = useSlotRecipe19({ key: "dsddStepper" })({ orientation, size, status });
   const textCss = ultimo && orientation === "vertical" ? { ...estilos.text, paddingBottom: 0 } : estilos.text;
   const estadoLector = status === "complete" ? "Completado" : status === "current" ? "Paso actual" : "Pendiente";
   const progresoLector = esCurrent && stepProgress != null ? ` — ${stepProgress}% completado` : "";
   const progresoConector = esCurrent && stepProgress != null ? stepProgress : 0;
-  return /* @__PURE__ */ jsxs15(
-    chakra18.li,
+  return /* @__PURE__ */ jsxs21(
+    chakra24.li,
     {
       ref,
       css: estilos.item,
@@ -5320,27 +8291,27 @@ var DsStepperStep = forwardRef18(function DsStepperStep2(props, ref) {
       "data-size": size,
       ...resto,
       children: [
-        /* @__PURE__ */ jsxs15(chakra18.div, { css: estilos.head, "aria-hidden": "true", children: [
-          /* @__PURE__ */ jsx20(chakra18.div, { css: estilos.indicator, "data-dsdd-step-indicator": "", children: status === "complete" ? /* @__PURE__ */ jsx20(Icono, { nombre: "checkmark" }) : icon ? (
+        /* @__PURE__ */ jsxs21(chakra24.div, { css: estilos.head, "aria-hidden": "true", children: [
+          /* @__PURE__ */ jsx26(chakra24.div, { css: estilos.indicator, "data-dsdd-step-indicator": "", children: status === "complete" ? /* @__PURE__ */ jsx26(Icono, { nombre: "checkmark" }) : icon ? (
             // El icono lo elige quien usa el componente y llega como elemento, como en el Button: la biblioteca entera en código es CDS-T16
             icon
-          ) : /* @__PURE__ */ jsx20(chakra18.span, { css: estilos.number, "data-dsdd-step-number": "", children: index }) }),
-          !ultimo && /* @__PURE__ */ jsx20(chakra18.div, { css: estilos.connector, "data-dsdd-step-connector": "", children: esCurrent && progresoConector > 0 && /* @__PURE__ */ jsx20(
-            chakra18.div,
+          ) : /* @__PURE__ */ jsx26(chakra24.span, { css: estilos.number, "data-dsdd-step-number": "", children: index }) }),
+          !ultimo && /* @__PURE__ */ jsx26(chakra24.div, { css: estilos.connector, "data-dsdd-step-connector": "", children: esCurrent && progresoConector > 0 && /* @__PURE__ */ jsx26(
+            chakra24.div,
             {
               css: estilos.progress,
               "data-dsdd-step-progress": "",
               style: orientation === "horizontal" ? { width: `${progresoConector}%`, height: "100%" } : { width: "100%", height: `${progresoConector}%` },
-              children: /* @__PURE__ */ jsx20(chakra18.span, { css: estilos.progressDot })
+              children: /* @__PURE__ */ jsx26(chakra24.span, { css: estilos.progressDot })
             }
           ) })
         ] }),
-        /* @__PURE__ */ jsxs15(chakra18.div, { css: textCss, children: [
-          /* @__PURE__ */ jsxs15(chakra18.span, { css: estilos.label, "data-dsdd-step-label": "", children: [
+        /* @__PURE__ */ jsxs21(chakra24.div, { css: textCss, children: [
+          /* @__PURE__ */ jsxs21(chakra24.span, { css: estilos.label, "data-dsdd-step-label": "", children: [
             label,
-            /* @__PURE__ */ jsx20(VisuallyHidden9, { children: `, ${estadoLector}${progresoLector}` })
+            /* @__PURE__ */ jsx26(VisuallyHidden11, { children: `, ${estadoLector}${progresoLector}` })
           ] }),
-          description && /* @__PURE__ */ jsx20(chakra18.span, { css: estilos.description, children: description })
+          description && /* @__PURE__ */ jsx26(chakra24.span, { css: estilos.description, children: description })
         ] })
       ]
     }
@@ -5349,10 +8320,10 @@ var DsStepperStep = forwardRef18(function DsStepperStep2(props, ref) {
 DsStepper.Step = DsStepperStep;
 
 // web/DsSwitch.jsx
-import { forwardRef as forwardRef19, useId as useId8 } from "react";
-import { Switch, chakra as chakra19, VisuallyHidden as VisuallyHidden10, useSlotRecipe as useSlotRecipe14 } from "@chakra-ui/react";
-import { Fragment as Fragment6, jsx as jsx21, jsxs as jsxs16 } from "react/jsx-runtime";
-var DsSwitch = forwardRef19(function DsSwitch2({
+import { forwardRef as forwardRef25, useId as useId13 } from "react";
+import { Switch, chakra as chakra25, VisuallyHidden as VisuallyHidden12, useSlotRecipe as useSlotRecipe20 } from "@chakra-ui/react";
+import { Fragment as Fragment8, jsx as jsx27, jsxs as jsxs22 } from "react/jsx-runtime";
+var DsSwitch = forwardRef25(function DsSwitch2({
   label,
   helperText,
   checked,
@@ -5368,13 +8339,13 @@ var DsSwitch = forwardRef19(function DsSwitch2({
   "data-testid": testId,
   ...resto
 }, ref) {
-  const uid = useId8();
+  const uid = useId13();
   const helperId = helperText ? uid + "-helper" : null;
   const hintId = hint ? uid + "-hint" : null;
   const describedBy = [helperId, hintId].filter(Boolean).join(" ") || void 0;
-  const receta = useSlotRecipe14({ key: "dsddSwitch" });
+  const receta = useSlotRecipe20({ key: "dsddSwitch" });
   const estilos = receta({ size, labelHidden });
-  return /* @__PURE__ */ jsxs16(
+  return /* @__PURE__ */ jsxs22(
     Switch.Root,
     {
       ref,
@@ -5389,26 +8360,26 @@ var DsSwitch = forwardRef19(function DsSwitch2({
       css: estilos.root,
       ...resto,
       children: [
-        /* @__PURE__ */ jsx21(Switch.HiddenInput, { role: "switch", "aria-describedby": describedBy }),
-        /* @__PURE__ */ jsxs16(chakra19.div, { css: estilos.textos, children: [
-          /* @__PURE__ */ jsx21(Switch.Label, { css: estilos.label, children: ariaLabel ? /* @__PURE__ */ jsxs16(Fragment6, { children: [
-            /* @__PURE__ */ jsx21(chakra19.span, { "aria-hidden": "true", children: label }),
-            /* @__PURE__ */ jsx21(VisuallyHidden10, { children: ariaLabel })
+        /* @__PURE__ */ jsx27(Switch.HiddenInput, { role: "switch", "aria-describedby": describedBy }),
+        /* @__PURE__ */ jsxs22(chakra25.div, { css: estilos.textos, children: [
+          /* @__PURE__ */ jsx27(Switch.Label, { css: estilos.label, children: ariaLabel ? /* @__PURE__ */ jsxs22(Fragment8, { children: [
+            /* @__PURE__ */ jsx27(chakra25.span, { "aria-hidden": "true", children: label }),
+            /* @__PURE__ */ jsx27(VisuallyHidden12, { children: ariaLabel })
           ] }) : label }),
-          helperText && /* @__PURE__ */ jsx21(chakra19.span, { id: helperId, css: estilos.helper, children: helperText })
+          helperText && /* @__PURE__ */ jsx27(chakra25.span, { id: helperId, css: estilos.helper, children: helperText })
         ] }),
-        /* @__PURE__ */ jsx21(Switch.Control, { css: estilos.carril, children: /* @__PURE__ */ jsx21(Switch.Thumb, { css: estilos.pulgar }) }),
-        hint && /* @__PURE__ */ jsx21(chakra19.span, { id: hintId, hidden: true, children: hint })
+        /* @__PURE__ */ jsx27(Switch.Control, { css: estilos.carril, children: /* @__PURE__ */ jsx27(Switch.Thumb, { css: estilos.pulgar }) }),
+        hint && /* @__PURE__ */ jsx27(chakra25.span, { id: hintId, hidden: true, children: hint })
       ]
     }
   );
 });
 
 // web/DsTag.jsx
-import { forwardRef as forwardRef20, useState as useState6 } from "react";
-import { Tag, chakra as chakra20, useSlotRecipe as useSlotRecipe15 } from "@chakra-ui/react";
-import { jsx as jsx22, jsxs as jsxs17 } from "react/jsx-runtime";
-var DsTag = forwardRef20(function DsTag2({
+import { forwardRef as forwardRef26, useState as useState11 } from "react";
+import { Tag, chakra as chakra26, useSlotRecipe as useSlotRecipe21 } from "@chakra-ui/react";
+import { jsx as jsx28, jsxs as jsxs23 } from "react/jsx-runtime";
+var DsTag = forwardRef26(function DsTag2({
   label,
   icon,
   swatch,
@@ -5426,7 +8397,7 @@ var DsTag = forwardRef20(function DsTag2({
   "data-testid": testId,
   ...resto
 }, ref) {
-  const [internalSelected, setInternalSelected] = useState6(defaultSelected);
+  const [internalSelected, setInternalSelected] = useState11(defaultSelected);
   const isControlled = selectedProp !== void 0;
   const isSelected = isControlled ? selectedProp : internalSelected;
   const dataSel = !removable && isSelected ? "" : void 0;
@@ -5448,13 +8419,13 @@ var DsTag = forwardRef20(function DsTag2({
       onRemove?.();
     }
   };
-  const receta = useSlotRecipe15({ key: "dsddTag" });
+  const receta = useSlotRecipe21({ key: "dsddTag" });
   const estilos = receta({ size });
   const showCheckmark = isSelected && !removable;
   const showIcon = !isSelected && !swatch && !swatchImage && icon;
   const showSwatch = !!swatch;
   const showSwatchImage = !swatch && !!swatchImage;
-  return /* @__PURE__ */ jsx22(
+  return /* @__PURE__ */ jsx28(
     Tag.Root,
     {
       ref,
@@ -5464,7 +8435,7 @@ var DsTag = forwardRef20(function DsTag2({
       "data-testid": testId,
       css: estilos.root,
       ...resto,
-      children: /* @__PURE__ */ jsxs17(
+      children: /* @__PURE__ */ jsxs23(
         "button",
         {
           type: "button",
@@ -5474,21 +8445,21 @@ var DsTag = forwardRef20(function DsTag2({
           onClick: handleClick,
           onKeyDown: handleKeyDown,
           children: [
-            showCheckmark && /* @__PURE__ */ jsx22(Tag.StartElement, { "data-part": "startElement", css: estilos.start, "aria-hidden": true, children: /* @__PURE__ */ jsx22(Icono, { nombre: "checkmark" }) }),
-            showIcon && /* @__PURE__ */ jsx22(Tag.StartElement, { "data-part": "startElement", css: estilos.start, "aria-hidden": true, children: icon }),
-            showSwatch && /* @__PURE__ */ jsx22(Tag.StartElement, { "data-part": "startElement", css: estilos.start, "aria-hidden": true, children: /* @__PURE__ */ jsx22(chakra20.span, { css: estilos.swatch, style: { background: swatch } }) }),
-            showSwatchImage && /* @__PURE__ */ jsx22(Tag.StartElement, { "data-part": "startElement", css: estilos.start, "aria-hidden": true, children: /* @__PURE__ */ jsx22(
-              chakra20.span,
+            showCheckmark && /* @__PURE__ */ jsx28(Tag.StartElement, { "data-part": "startElement", css: estilos.start, "aria-hidden": true, children: /* @__PURE__ */ jsx28(Icono, { nombre: "checkmark" }) }),
+            showIcon && /* @__PURE__ */ jsx28(Tag.StartElement, { "data-part": "startElement", css: estilos.start, "aria-hidden": true, children: icon }),
+            showSwatch && /* @__PURE__ */ jsx28(Tag.StartElement, { "data-part": "startElement", css: estilos.start, "aria-hidden": true, children: /* @__PURE__ */ jsx28(chakra26.span, { css: estilos.swatch, style: { background: swatch } }) }),
+            showSwatchImage && /* @__PURE__ */ jsx28(Tag.StartElement, { "data-part": "startElement", css: estilos.start, "aria-hidden": true, children: /* @__PURE__ */ jsx28(
+              chakra26.span,
               {
                 css: estilos.swatch,
                 style: { backgroundImage: `url(${JSON.stringify(swatchImage)})` }
               }
             ) }),
-            /* @__PURE__ */ jsxs17(Tag.Label, { "data-part": "label", css: estilos.label, children: [
+            /* @__PURE__ */ jsxs23(Tag.Label, { "data-part": "label", css: estilos.label, children: [
               label,
               count !== void 0 ? ` (${count})` : null
             ] }),
-            removable && /* @__PURE__ */ jsx22(Tag.EndElement, { "data-part": "endElement", css: estilos.end, "aria-hidden": true, children: /* @__PURE__ */ jsx22(Icono, { nombre: "borrar" }) })
+            removable && /* @__PURE__ */ jsx28(Tag.EndElement, { "data-part": "endElement", css: estilos.end, "aria-hidden": true, children: /* @__PURE__ */ jsx28(Icono, { nombre: "borrar" }) })
           ]
         }
       )
@@ -5497,20 +8468,20 @@ var DsTag = forwardRef20(function DsTag2({
 });
 
 // web/DsText.jsx
-import React21, { forwardRef as forwardRef21, useCallback } from "react";
-import { chakra as chakra21, useRecipe as useRecipe5 } from "@chakra-ui/react";
-import { jsx as jsx23 } from "react/jsx-runtime";
-var DsText = forwardRef21(function DsText2({ textStyle, color, align, maxLines, onLinkPress, children, ...resto }, ref) {
+import React27, { forwardRef as forwardRef27, useCallback as useCallback4 } from "react";
+import { chakra as chakra27, useRecipe as useRecipe5 } from "@chakra-ui/react";
+import { jsx as jsx29 } from "react/jsx-runtime";
+var DsText = forwardRef27(function DsText2({ textStyle, color, align, maxLines, onLinkPress, children, ...resto }, ref) {
   const estilos = useRecipe5({ key: "dsddText" })({ textStyle, color, align });
-  const onClick = useCallback((e) => {
+  const onClick = useCallback4((e) => {
     if (!onLinkPress) return;
     const a = e.target.closest("a[href]");
     if (!a) return;
     e.preventDefault();
     onLinkPress(a.getAttribute("href"));
   }, [onLinkPress]);
-  return /* @__PURE__ */ jsx23(
-    chakra21.p,
+  return /* @__PURE__ */ jsx29(
+    chakra27.p,
     {
       ref,
       css: estilos,
@@ -5524,15 +8495,15 @@ var DsText = forwardRef21(function DsText2({ textStyle, color, align, maxLines, 
 });
 
 // web/DsTextArea.jsx
-import React22, { forwardRef as forwardRef22, useId as useId9, useRef as useRef4, useState as useState7 } from "react";
-import { Field as Field2, Textarea, chakra as chakra22, useSlotRecipe as useSlotRecipe16 } from "@chakra-ui/react";
-import { jsx as jsx24, jsxs as jsxs18 } from "react/jsx-runtime";
+import React28, { forwardRef as forwardRef28, useId as useId14, useRef as useRef7, useState as useState12 } from "react";
+import { Field as Field5, Textarea, chakra as chakra28, useSlotRecipe as useSlotRecipe22 } from "@chakra-ui/react";
+import { jsx as jsx30, jsxs as jsxs24 } from "react/jsx-runtime";
 function validar(valor, { required, minLength }) {
   if (required && valor.trim() === "") return false;
   if (valor !== "" && minLength && valor.length < minLength) return false;
   return true;
 }
-var DsTextArea = forwardRef22(function DsTextArea2(props, ref) {
+var DsTextArea = forwardRef28(function DsTextArea2(props, ref) {
   const {
     label,
     size,
@@ -5560,14 +8531,14 @@ var DsTextArea = forwardRef22(function DsTextArea2(props, ref) {
     name,
     ...resto
   } = props;
-  const idPropio = useId9();
+  const idPropio = useId14();
   const id = idDado || `dsdd-area-${idPropio.replace(/[^a-zA-Z0-9_-]/g, "")}`;
-  const estilos = useSlotRecipe16({ key: "dsddTextArea" })({ size });
-  const entrada = useRef4(null);
-  const [propio, setPropio] = useState7(defaultValue);
+  const estilos = useSlotRecipe22({ key: "dsddTextArea" })({ size });
+  const entrada = useRef7(null);
+  const [propio, setPropio] = useState12(defaultValue);
   const controlado = value !== void 0;
   const texto = controlado ? value : propio;
-  const [tocado, setTocado] = useState7(false);
+  const [tocado, setTocado] = useState12(false);
   const valida = validar(texto, { required, minLength });
   const conError = !disabled && !readOnly && (invalid ?? (tocado && !valida));
   const cambiar = (nuevo) => {
@@ -5584,8 +8555,8 @@ var DsTextArea = forwardRef22(function DsTextArea2(props, ref) {
     contador ? ids.contador : null,
     hint ? ids.pista : null
   ].filter(Boolean).join(" ") || void 0;
-  return /* @__PURE__ */ jsxs18(
-    Field2.Root,
+  return /* @__PURE__ */ jsxs24(
+    Field5.Root,
     {
       id,
       required,
@@ -5597,12 +8568,12 @@ var DsTextArea = forwardRef22(function DsTextArea2(props, ref) {
       "data-readonly": readOnly ? "" : void 0,
       ...resto,
       children: [
-        /* @__PURE__ */ jsxs18(Field2.Label, { css: estilos.label, children: [
+        /* @__PURE__ */ jsxs24(Field5.Label, { css: estilos.label, children: [
           label,
-          required ? /* @__PURE__ */ jsx24(Field2.RequiredIndicator, { css: estilos.indicador }) : null
+          required ? /* @__PURE__ */ jsx30(Field5.RequiredIndicator, { css: estilos.indicador }) : null
         ] }),
-        /* @__PURE__ */ jsx24(
-          chakra22.div,
+        /* @__PURE__ */ jsx30(
+          chakra28.div,
           {
             css: estilos.box,
             onMouseDown: (e) => {
@@ -5612,7 +8583,7 @@ var DsTextArea = forwardRef22(function DsTextArea2(props, ref) {
               }
             },
             style: { "--ta-rows": filas, "--ta-max-rows": filasMax },
-            children: /* @__PURE__ */ jsx24(
+            children: /* @__PURE__ */ jsx30(
               Textarea,
               {
                 ref: (n) => {
@@ -5645,21 +8616,21 @@ var DsTextArea = forwardRef22(function DsTextArea2(props, ref) {
             )
           }
         ),
-        conError && errorText ? /* @__PURE__ */ jsxs18(Field2.ErrorText, { id: ids.error, css: estilos.error, children: [
-          /* @__PURE__ */ jsx24(Icono, { nombre: "error" }),
+        conError && errorText ? /* @__PURE__ */ jsxs24(Field5.ErrorText, { id: ids.error, css: estilos.error, children: [
+          /* @__PURE__ */ jsx30(Icono, { nombre: "error" }),
           errorText
-        ] }) : helperText ? /* @__PURE__ */ jsx24(Field2.HelperText, { id: ids.ayuda, css: estilos.ayuda, children: helperText }) : null,
-        contador ? /* @__PURE__ */ jsx24(chakra22.span, { id: ids.contador, css: estilos.contador, children: `${texto.length}/${maxLength}` }) : null,
-        hint ? /* @__PURE__ */ jsx24(chakra22.span, { id: ids.pista, hidden: true, children: hint }) : null
+        ] }) : helperText ? /* @__PURE__ */ jsx30(Field5.HelperText, { id: ids.ayuda, css: estilos.ayuda, children: helperText }) : null,
+        contador ? /* @__PURE__ */ jsx30(chakra28.span, { id: ids.contador, css: estilos.contador, children: `${texto.length}/${maxLength}` }) : null,
+        hint ? /* @__PURE__ */ jsx30(chakra28.span, { id: ids.pista, hidden: true, children: hint }) : null
       ]
     }
   );
 });
 
 // web/DsTextField.jsx
-import React23, { forwardRef as forwardRef23, useId as useId10, useRef as useRef5, useState as useState8 } from "react";
-import { Field as Field3, Input, chakra as chakra23, useSlotRecipe as useSlotRecipe17 } from "@chakra-ui/react";
-import { jsx as jsx25, jsxs as jsxs19 } from "react/jsx-runtime";
+import React29, { forwardRef as forwardRef29, useId as useId15, useRef as useRef8, useState as useState13 } from "react";
+import { Field as Field6, Input as Input2, chakra as chakra29, useSlotRecipe as useSlotRecipe23 } from "@chakra-ui/react";
+import { jsx as jsx31, jsxs as jsxs25 } from "react/jsx-runtime";
 var NATIVO = { text: "text", email: "email", tel: "tel", url: "url", password: "password", currency: "text" };
 var TECLADO = { email: "email", tel: "tel", url: "url", currency: "decimal" };
 var PESOS = new Intl.NumberFormat("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -5677,7 +8648,7 @@ function casaPatron(pattern, valor) {
     return true;
   }
 }
-var DsTextField = forwardRef23(function DsTextField2(props, ref) {
+var DsTextField = forwardRef29(function DsTextField2(props, ref) {
   const {
     label,
     type = "text",
@@ -5713,12 +8684,12 @@ var DsTextField = forwardRef23(function DsTextField2(props, ref) {
     id: idDado,
     ...resto
   } = props;
-  const idPropio = useId10(), id = idDado || `dsdd-campo-${idPropio.replace(/[^a-zA-Z0-9_-]/g, "")}`;
-  const estilos = useSlotRecipe17({ key: "dsddTextField" })({ size });
-  const entrada = useRef5(null);
-  const [propio, setPropio] = useState8(defaultValue);
+  const idPropio = useId15(), id = idDado || `dsdd-campo-${idPropio.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const estilos = useSlotRecipe23({ key: "dsddTextField" })({ size });
+  const entrada = useRef8(null);
+  const [propio, setPropio] = useState13(defaultValue);
   const controlado = value !== void 0, texto = controlado ? value : propio;
-  const [tocado, setTocado] = useState8(false), [enFoco, setEnFoco] = useState8(false), [visible, setVisible] = useState8(false);
+  const [tocado, setTocado] = useState13(false), [enFoco, setEnFoco] = useState13(false), [visible, setVisible] = useState13(false);
   const valida = comprobar(texto, { required, minLength, pattern });
   const conError = !disabled && !readOnly && (invalid ?? (tocado && !valida));
   const cambiar = (nuevo) => {
@@ -5734,8 +8705,8 @@ var DsTextField = forwardRef23(function DsTextField2(props, ref) {
   const conBorrar = clearable && texto !== "" && !disabled && !readOnly && type !== "password";
   const conOjo = type === "password" && !disabled;
   const antes = prefix ?? (moneda ? "$" : null);
-  return /* @__PURE__ */ jsxs19(
-    Field3.Root,
+  return /* @__PURE__ */ jsxs25(
+    Field6.Root,
     {
       id,
       required,
@@ -5747,20 +8718,20 @@ var DsTextField = forwardRef23(function DsTextField2(props, ref) {
       "data-readonly": readOnly ? "" : void 0,
       ...resto,
       children: [
-        /* @__PURE__ */ jsxs19(Field3.Label, { css: estilos.label, children: [
+        /* @__PURE__ */ jsxs25(Field6.Label, { css: estilos.label, children: [
           label,
-          required ? /* @__PURE__ */ jsx25(Field3.RequiredIndicator, { css: estilos.indicador }) : null
+          required ? /* @__PURE__ */ jsx31(Field6.RequiredIndicator, { css: estilos.indicador }) : null
         ] }),
-        /* @__PURE__ */ jsxs19(chakra23.div, { css: estilos.box, onMouseDown: (e) => {
+        /* @__PURE__ */ jsxs25(chakra29.div, { css: estilos.box, onMouseDown: (e) => {
           if (e.target === e.currentTarget) {
             e.preventDefault();
             entrada.current?.focus();
           }
         }, children: [
-          leadingIcon ? /* @__PURE__ */ jsx25(chakra23.span, { css: estilos.icono, "aria-hidden": "true", children: leadingIcon }) : null,
-          antes ? /* @__PURE__ */ jsx25(chakra23.span, { css: estilos.afijo, "aria-hidden": "true", children: antes }) : null,
-          /* @__PURE__ */ jsx25(
-            Input,
+          leadingIcon ? /* @__PURE__ */ jsx31(chakra29.span, { css: estilos.icono, "aria-hidden": "true", children: leadingIcon }) : null,
+          antes ? /* @__PURE__ */ jsx31(chakra29.span, { css: estilos.afijo, "aria-hidden": "true", children: antes }) : null,
+          /* @__PURE__ */ jsx31(
+            Input2,
             {
               ref: (n) => {
                 entrada.current = n;
@@ -5796,9 +8767,9 @@ var DsTextField = forwardRef23(function DsTextField2(props, ref) {
               }
             }
           ),
-          suffix ? /* @__PURE__ */ jsx25(chakra23.span, { css: estilos.afijo, "aria-hidden": "true", children: suffix }) : null,
-          conBorrar ? /* @__PURE__ */ jsx25(
-            chakra23.button,
+          suffix ? /* @__PURE__ */ jsx31(chakra29.span, { css: estilos.afijo, "aria-hidden": "true", children: suffix }) : null,
+          conBorrar ? /* @__PURE__ */ jsx31(
+            chakra29.button,
             {
               type: "button",
               css: estilos.accion,
@@ -5807,38 +8778,290 @@ var DsTextField = forwardRef23(function DsTextField2(props, ref) {
                 cambiar("");
                 entrada.current?.focus();
               },
-              children: /* @__PURE__ */ jsx25(Icono, { nombre: "borrar" })
+              children: /* @__PURE__ */ jsx31(Icono, { nombre: "borrar" })
             }
           ) : null,
-          conOjo ? /* @__PURE__ */ jsx25(
-            chakra23.button,
+          conOjo ? /* @__PURE__ */ jsx31(
+            chakra29.button,
             {
               type: "button",
               css: estilos.accion,
               "aria-pressed": visible,
               "aria-label": visible ? "Ocultar contraseña" : showPasswordLabel,
               onClick: () => setVisible((x) => !x),
-              children: /* @__PURE__ */ jsx25(Icono, { nombre: "contrasena" })
+              children: /* @__PURE__ */ jsx31(Icono, { nombre: "contrasena" })
             }
           ) : null,
-          trailingIcon ? /* @__PURE__ */ jsx25(chakra23.span, { css: estilos.icono, "aria-hidden": "true", children: trailingIcon }) : null
+          trailingIcon ? /* @__PURE__ */ jsx31(chakra29.span, { css: estilos.icono, "aria-hidden": "true", children: trailingIcon }) : null
         ] }),
-        conError && errorText ? /* @__PURE__ */ jsxs19(Field3.ErrorText, { id: ids.error, css: estilos.error, children: [
-          /* @__PURE__ */ jsx25(Icono, { nombre: "error" }),
+        conError && errorText ? /* @__PURE__ */ jsxs25(Field6.ErrorText, { id: ids.error, css: estilos.error, children: [
+          /* @__PURE__ */ jsx31(Icono, { nombre: "error" }),
           errorText
-        ] }) : helperText ? /* @__PURE__ */ jsx25(Field3.HelperText, { id: ids.ayuda, css: estilos.ayuda, children: helperText }) : null,
-        contador ? /* @__PURE__ */ jsx25(chakra23.span, { id: ids.contador, css: estilos.contador, children: `${texto.length}/${maxLength}` }) : null,
-        hint ? /* @__PURE__ */ jsx25(chakra23.span, { id: ids.pista, hidden: true, children: hint }) : null
+        ] }) : helperText ? /* @__PURE__ */ jsx31(Field6.HelperText, { id: ids.ayuda, css: estilos.ayuda, children: helperText }) : null,
+        contador ? /* @__PURE__ */ jsx31(chakra29.span, { id: ids.contador, css: estilos.contador, children: `${texto.length}/${maxLength}` }) : null,
+        hint ? /* @__PURE__ */ jsx31(chakra29.span, { id: ids.pista, hidden: true, children: hint }) : null
       ]
     }
   );
 });
 
+// web/DsVariantSelector.jsx
+import React30, { createContext as createContext6, useContext as useContext6, forwardRef as forwardRef30, useState as useState14, useId as useId16 } from "react";
+import { chakra as chakra30, useSlotRecipe as useSlotRecipe24, VisuallyHidden as VisuallyHidden13, RadioGroup as RadioGroup2 } from "@chakra-ui/react";
+import { jsx as jsx32, jsxs as jsxs26 } from "react/jsx-runtime";
+var VariantSelectorCtx = createContext6(null);
+var DsVariantSelector = forwardRef30(function DsVariantSelector2(props, ref) {
+  const {
+    // data
+    label: dataLabel,
+    helperText,
+    errorText,
+    // config
+    type = "text",
+    required = false,
+    // state
+    invalid,
+    disabled = false,
+    // bindings
+    value: valueProp,
+    defaultValue,
+    onValueChange,
+    // accessibility
+    "aria-label": ariaLabel,
+    hint,
+    // form
+    name,
+    children,
+    "data-testid": testId,
+    ...resto
+  } = props;
+  const [interno, setInterno] = useState14(defaultValue ?? "");
+  const controlado = valueProp !== void 0;
+  const valor = controlado ? valueProp : interno;
+  const [intentado, setIntentado] = useState14(false);
+  const conError = !disabled && (invalid ?? (intentado && required && !valor));
+  const uid = useId16();
+  const helperId = `vs-helper-${uid}`;
+  const errorId = `vs-error-${uid}`;
+  const hintId = `vs-hint-${uid}`;
+  const describeParts = [
+    !conError && helperText ? helperId : null,
+    conError && errorText ? errorId : null,
+    hint ? hintId : null
+  ].filter(Boolean);
+  const describeIds = describeParts.length ? describeParts.join(" ") : void 0;
+  const handleValueChange = ({ value }) => {
+    if (!controlado) setInterno(value);
+    onValueChange?.(value);
+  };
+  const onItemInvalid = () => setIntentado(true);
+  const estilos = useSlotRecipe24({ key: "dsddVariantSelector" })({ type });
+  const etiquetaElegida = React30.useMemo(() => {
+    let etiqueta = null;
+    React30.Children.forEach(children, (child) => {
+      if (React30.isValidElement(child) && child.props.value === valor && child.props.label) {
+        etiqueta = child.props.label;
+      }
+    });
+    return etiqueta;
+  }, [children, valor]);
+  const ctx = { type, estilos, onItemInvalid, conError };
+  return /* @__PURE__ */ jsx32(VariantSelectorCtx.Provider, { value: ctx, children: /* @__PURE__ */ jsxs26(
+    RadioGroup2.Root,
+    {
+      ref,
+      value: controlado ? valueProp ?? null : void 0,
+      defaultValue: !controlado ? defaultValue ?? void 0 : void 0,
+      onValueChange: handleValueChange,
+      invalid: conError,
+      disabled,
+      required,
+      orientation: "horizontal",
+      name,
+      "aria-label": ariaLabel,
+      "aria-labelledby": ariaLabel ? null : void 0,
+      "aria-required": required ? true : void 0,
+      "aria-describedby": describeIds,
+      css: estilos.root,
+      "data-testid": testId,
+      "data-dsdd-variant-selector": "",
+      ...resto,
+      children: [
+        /* @__PURE__ */ jsxs26(chakra30.div, { css: estilos.legendRow, children: [
+          dataLabel && /* @__PURE__ */ jsx32(RadioGroup2.Label, { css: estilos.legend, "data-dsdd-vs-legend": "", children: dataLabel }),
+          dataLabel && etiquetaElegida && /* @__PURE__ */ jsxs26(chakra30.span, { css: estilos.value, "aria-hidden": "true", "data-dsdd-vs-value": "", children: [
+            ": ",
+            etiquetaElegida
+          ] })
+        ] }),
+        /* @__PURE__ */ jsx32(chakra30.div, { css: estilos.options, "data-dsdd-vs-options": "", children }),
+        !conError && helperText && /* @__PURE__ */ jsx32(chakra30.span, { id: helperId, css: estilos.helper, children: helperText }),
+        conError && errorText && /* @__PURE__ */ jsx32(chakra30.span, { id: errorId, css: estilos.error, "data-dsdd-vs-error": "", children: errorText }),
+        hint && /* @__PURE__ */ jsx32(chakra30.span, { id: hintId, hidden: true, children: hint })
+      ]
+    }
+  ) });
+});
+var DsVariantSelectorOption = forwardRef30(function DsVariantSelectorOption2(props, ref) {
+  const {
+    value,
+    label,
+    swatch,
+    swatchImage,
+    price,
+    previousPrice,
+    soldOut = false,
+    disabled: itemDisabled = false,
+    "aria-label": itemAriaLabel,
+    hint,
+    "data-testid": testId,
+    ...resto
+  } = props;
+  const ctx = useContext6(VariantSelectorCtx);
+  if (!ctx) return null;
+  const { type, estilos, onItemInvalid } = ctx;
+  const uid = useId16();
+  const hintId = hint ? `vso-hint-${uid}` : void 0;
+  const isDisabled = itemDisabled || soldOut;
+  const tienePrecio = type === "text" && price != null;
+  const esSwatch = type === "swatch";
+  return /* @__PURE__ */ jsxs26(
+    RadioGroup2.Item,
+    {
+      ref,
+      value,
+      disabled: isDisabled,
+      css: estilos.item,
+      "data-testid": testId,
+      "data-dsdd-vs-item": "",
+      "data-sold-out": soldOut ? "" : void 0,
+      ...resto,
+      children: [
+        /* @__PURE__ */ jsx32(
+          RadioGroup2.ItemHiddenInput,
+          {
+            onInvalid: onItemInvalid,
+            "aria-label": itemAriaLabel,
+            "aria-labelledby": itemAriaLabel ? null : void 0,
+            "aria-describedby": hintId
+          }
+        ),
+        esSwatch ? (
+          /* Muestra de color o de imagen */
+          /* @__PURE__ */ jsxs26(chakra30.div, { css: estilos.swatch, "data-dsdd-vs-swatch": "", children: [
+            /* @__PURE__ */ jsx32(RadioGroup2.ItemContext, { children: (itemState) => /* @__PURE__ */ jsx32(
+              chakra30.div,
+              {
+                "aria-hidden": "true",
+                "data-state": itemState.checked ? "checked" : "unchecked",
+                "data-disabled": itemState.disabled ? "" : void 0,
+                "data-invalid": itemState.invalid ? "" : void 0,
+                "data-hover": itemState.hovered ? "" : void 0,
+                "data-active": itemState.active ? "" : void 0,
+                "data-focus-visible": itemState.focusVisible ? "" : void 0,
+                css: estilos.swatchCircle,
+                style: {
+                  // swatch gana a swatchImage; type=swatch exige uno de los dos
+                  backgroundColor: swatch || void 0,
+                  backgroundImage: !swatch && swatchImage ? `url(${swatchImage})` : void 0
+                },
+                "data-dsdd-vs-swatch-circle": ""
+              }
+            ) }),
+            /* @__PURE__ */ jsxs26(VisuallyHidden13, { children: [
+              /* @__PURE__ */ jsx32(RadioGroup2.ItemText, { children: label }),
+              soldOut && ", agotada"
+            ] }),
+            soldOut && /* @__PURE__ */ jsx32(
+              chakra30.svg,
+              {
+                css: estilos.soldOutLine,
+                viewBox: "0 0 1 1",
+                preserveAspectRatio: "none",
+                "aria-hidden": "true",
+                "data-dsdd-vs-sold-out-line": "",
+                children: /* @__PURE__ */ jsx32(
+                  "line",
+                  {
+                    x1: "0",
+                    y1: "0",
+                    x2: "1",
+                    y2: "1",
+                    vectorEffect: "non-scaling-stroke",
+                    stroke: "currentColor",
+                    strokeWidth: "1.5"
+                  }
+                )
+              }
+            )
+          ] })
+        ) : (
+          /* Caja de texto */
+          /* @__PURE__ */ jsx32(RadioGroup2.ItemContext, { children: (itemState) => /* @__PURE__ */ jsxs26(
+            chakra30.div,
+            {
+              "aria-hidden": "true",
+              "data-state": itemState.checked ? "checked" : "unchecked",
+              "data-disabled": itemState.disabled ? "" : void 0,
+              "data-invalid": itemState.invalid ? "" : void 0,
+              "data-hover": itemState.hovered ? "" : void 0,
+              "data-active": itemState.active ? "" : void 0,
+              "data-focus-visible": itemState.focusVisible ? "" : void 0,
+              css: estilos.textBox,
+              "data-dsdd-vs-text-box": "",
+              children: [
+                /* @__PURE__ */ jsxs26(RadioGroup2.ItemText, { css: estilos.itemLabel, "data-dsdd-vs-item-label": "", children: [
+                  label,
+                  soldOut && /* @__PURE__ */ jsx32(VisuallyHidden13, { children: ", agotada" })
+                ] }),
+                tienePrecio && !soldOut && /* @__PURE__ */ jsx32(chakra30.div, { css: estilos.priceWrapper, "data-dsdd-vs-price": "", children: /* @__PURE__ */ jsx32(
+                  DsPrice,
+                  {
+                    size: "sm",
+                    variant: previousPrice != null ? "sale" : "regular",
+                    value: price,
+                    previousValue: previousPrice
+                  }
+                ) }),
+                tienePrecio && soldOut && /* @__PURE__ */ jsx32(chakra30.span, { css: estilos.soldOutText, "aria-hidden": "true", "data-dsdd-vs-sold-out-text": "", children: "Agotada" }),
+                soldOut && /* @__PURE__ */ jsx32(
+                  chakra30.svg,
+                  {
+                    css: estilos.soldOutLine,
+                    viewBox: "0 0 1 1",
+                    preserveAspectRatio: "none",
+                    "aria-hidden": "true",
+                    "data-dsdd-vs-sold-out-line": "",
+                    children: /* @__PURE__ */ jsx32(
+                      "line",
+                      {
+                        x1: "0",
+                        y1: "0",
+                        x2: "1",
+                        y2: "1",
+                        vectorEffect: "non-scaling-stroke",
+                        stroke: "currentColor",
+                        strokeWidth: "1.5"
+                      }
+                    )
+                  }
+                )
+              ]
+            }
+          ) })
+        ),
+        hint && /* @__PURE__ */ jsx32(chakra30.span, { id: hintId, hidden: true, children: hint })
+      ]
+    }
+  );
+});
+DsVariantSelector.Option = DsVariantSelectorOption;
+
 // web/sistema.jsx
-import React24 from "react";
+import React31 from "react";
 import { ChakraProvider, createSystem, defaultBaseConfig, defineConfig } from "@chakra-ui/react";
 import { dsddConfig } from "@coppel/dsdd/tokens/chakra";
-import { jsx as jsx26 } from "react/jsx-runtime";
+import { jsx as jsx33 } from "react/jsx-runtime";
 var registro = (tipo) => Object.fromEntries(Object.entries(TEMA[tipo]).map(([clave, id]) => [clave, recetas[id]]));
 var dsddSystem = createSystem(defaultBaseConfig, dsddConfig, defineConfig({
   preflight: false,
@@ -5872,7 +9095,7 @@ var dsddSystem = createSystem(defaultBaseConfig, dsddConfig, defineConfig({
   }
 }));
 function DsProvider({ children }) {
-  return /* @__PURE__ */ jsx26(ChakraProvider, { value: dsddSystem, children });
+  return /* @__PURE__ */ jsx33(ChakraProvider, { value: dsddSystem, children });
 }
 export {
   DsAvatar,
@@ -5882,16 +9105,22 @@ export {
   DsCheckboxGroup,
   DsCountdown,
   DsCounterBadge,
+  DsDatePicker,
   DsDisplay,
   DsHeading,
   DsIconButton,
   DsNumberField,
+  DsPinField,
   DsPrice,
   DsProgressBar,
   DsProvider,
   DsRadioGroup,
   DsSearchField,
+  DsSegmentedButton,
+  DsSelect,
+  DsSelectionCard,
   DsSkeleton,
+  DsSlider,
   DsSpinner,
   DsStepper,
   DsSwitch,
@@ -5899,5 +9128,6 @@ export {
   DsText,
   DsTextArea,
   DsTextField,
+  DsVariantSelector,
   dsddSystem
 };

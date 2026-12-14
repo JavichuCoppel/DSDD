@@ -316,20 +316,20 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 13/12/2026 | SegmentGroup.Item de Chakra UI v3, con ItemText o el icono del DS y su ItemHiddenInput |
+| Chakra UI | beta | 0.2.0 | 14/12/2026 | DsSegmentedButton.Item de @coppel/dsdd/componentes, sobre SegmentGroup.Item de Chakra UI v3, con ItemText o el icono del DS y su ItemHiddenInput |
 
 ##### Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsSegmentedButton.Item` (`@coppel/dsdd/componentes`) |
 |---|---|
 | `componentId` | `data-testid` en `SegmentGroup.Item` |
 | `data.value` | `value` de `SegmentGroup.Item` |
-| `data.icon` | Un `DsIcon` con `aria-hidden="true"` dentro del segmento, en lugar de `SegmentGroup.ItemText` |
-| `data.label` | El texto de `SegmentGroup.ItemText`; con icono, el `aria-label` del segmento |
-| `data.detail` | Un `span` dentro de `SegmentGroup.ItemText`, debajo de la etiqueta, para que se anuncie con ella (por confirmar) |
+| `data.icon` | Prop `icon`, un elemento (como en el resto de componentes del DS), dentro de un `span` con `aria-hidden="true"` en `SegmentGroup.ItemText`; con icono, `data.label` va en `VisuallyHidden` como nombre accesible |
+| `data.label` | El texto de `SegmentGroup.ItemText`; con icono, envuelto en `VisuallyHidden` para que sea el nombre accesible |
+| `data.detail` | Un `span` con `data-dsdd-sb-detail` dentro de `SegmentGroup.ItemText`, debajo de la etiqueta, con sus propios tokens de fuente |
 | `state.selected` | Lo pone el `SegmentGroup.Root` con su `value`: `data-state="checked"` y `aria-checked` en el elegido |
 | `state.disabled` | `disabled` de `SegmentGroup.Item` |
-| `accessibility.hint` | `aria-describedby` con el id del texto que lo explica |
+| `accessibility.hint` | Prop `hint`: el DS la pinta oculta y la enlaza con `aria-describedby` |
 
 ##### Área táctil y texto
 
@@ -344,16 +344,20 @@ Estado en Web según el contrato: `beta`.
 
 #### Ejemplos de uso
 
-> **Ejemplo de referencia, sin compilar.**
+##### Segmento deshabilitado, con su motivo
 
-##### Chakra UI · Segmento deshabilitado
+El motivo va en `hint`: el DS lo enlaza al segmento con `aria-describedby` para que el lector de pantalla lo anuncie.
 
 ```tsx
-<SegmentGroup.Item value="24" disabled aria-describedby="plazo-maximo" data-testid="credit-term-24">
-  <SegmentGroup.ItemText>24 meses</SegmentGroup.ItemText>
-  <SegmentGroup.ItemHiddenInput />
-</SegmentGroup.Item>
-<p id="plazo-maximo">El plazo de 24 meses es para compras de más de $5,000.</p>
+import { DsSegmentedButton } from '@coppel/dsdd/componentes'
+
+<DsSegmentedButton.Item
+  value="24"
+  label="24 meses"
+  disabled
+  hint="El plazo de 24 meses es para compras de más de $5,000."
+  data-testid="credit-term-24"
+/>
 ```
 
 #### Traducción a Figma
@@ -418,6 +422,7 @@ Ninguna.
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 13/12/2026 | Beta | Primera versión (CDS-T126), con el SegmentedButton |
+| 0.2.0 | 14/12/2026 | Beta | Implementado en web como DsSegmentedButton.Item, receta en segmented-button.mjs, guía actualizada (CDS-T116 F5, tanda T3) |
 
 #### Contrato completo · JSON
 
@@ -694,19 +699,19 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 13/12/2026 | SegmentGroup de Chakra UI v3 (Root, Indicator, Item, ItemText e ItemHiddenInput), con la receta del DS en lugar de sus tamaños y colores |
+| Chakra UI | beta | 0.2.0 | 14/12/2026 | DsSegmentedButton de @coppel/dsdd/componentes, sobre SegmentGroup de Chakra UI v3 (Root, Indicator, Item, ItemText e ItemHiddenInput) con la receta del DS en lugar de sus tamaños y colores |
 
 #### Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsSegmentedButton` (`@coppel/dsdd/componentes`) |
 |---|---|
 | `componentId` | `data-testid` en `SegmentGroup.Root` |
 | `bindings.value` | `value` de `SegmentGroup.Root` (controlado) |
-| `config.type` | Variante `type` de la receta del DS (`text`, `detail`, `icon`); el contenido de cada `SegmentGroup.Item` la sigue (por confirmar) |
-| `config.fullWidth` | Ancho completo del `SegmentGroup.Root` y `flex: 1` en cada `SegmentGroup.Item`, por la receta del DS (por confirmar) |
+| `config.type` | Variante `type` de la receta del DS (`text`, `detail`, `icon`); determina qué pinta cada `DsSegmentedButton.Item`: etiqueta, etiqueta + detalle, o icono con `VisuallyHidden` |
+| `config.fullWidth` | Variante `fullWidth` de la receta: `display: flex; width: 100%` en `Root` y `flex: 1` en cada `Item` |
 | `config.emphasized` | Variante `emphasized` de la receta del DS: el `SegmentGroup.Indicator` con el relleno `segmented-button-item.emphasized.*` |
 | `accessibility.label` | `aria-label` de `SegmentGroup.Root`, o `aria-labelledby` con el id del título visible |
-| `events.onValueChange` | `onValueChange` de `SegmentGroup.Root`, que recibe `{ value }`: se pasa `details.value` |
+| `events.onValueChange` | `onValueChange(valor)`, con la cadena del `value` elegido: el DS desempaqueta el `{ value }` de `SegmentGroup.Root` |
 
 #### Área táctil y texto
 
@@ -716,7 +721,7 @@ Estado en Web según el contrato: `beta`.
 
 #### Reglas de la plataforma
 
-- Marcado (lo pone Chakra, sobre el grupo de radios de Ark UI; por confirmar en la versión del paquete): `role="radiogroup"` en `SegmentGroup.Root`, un `input type="radio"` oculto en cada segmento (`SegmentGroup.ItemHiddenInput`) y `aria-checked` en el elegido.
+- Marcado (lo pone Chakra, sobre el grupo de radios de Ark UI): `role="radiogroup"` en `SegmentGroup.Root`, un `input type="radio"` oculto en cada segmento (`SegmentGroup.ItemHiddenInput`) y `data-state="checked"` en el elegido.
 - La caja del elegido es `SegmentGroup.Indicator`, con el fondo y el borde de `segmented-button-item.selected.*` (o el relleno de `segmented-button-item.emphasized.*`), y se desliza al segmento elegido en `segmented-button.transition-duration` con `segmented-button.transition-easing`; sin movimiento con `prefers-reduced-motion`.
 - El carril es el `SegmentGroup.Root`, con el fondo, el borde y las esquinas de `segmented-button.*`.
 - Los colores y las medidas salen de los tokens `segmented-button.*` y `segmented-button-item.*`; nunca el `colorPalette` ni los tamaños de Chakra.
@@ -724,40 +729,29 @@ Estado en Web según el contrato: `beta`.
 
 ## Ejemplos de uso
 
-> **Ejemplos de referencia, sin compilar.** La receta lee los tokens `segmented-button.*` y `segmented-button-item.*` del tema del DS. Los nombres de Chakra UI v3 son los de su documentación; lo marcado «por confirmar», sin comprobar.
-
-#### Chakra UI · Plazo, con texto de detalle
+#### Plazo, con texto de detalle
 
 ```tsx
-import { SegmentGroup } from '@chakra-ui/react'
+import { DsSegmentedButton } from '@coppel/dsdd/componentes'
 
 const plazos = [['6', '6 meses', '$2,400 al mes'], ['12', '12 meses', '$1,250 al mes'], ['18', '18 meses', '$870 al mes'], ['24', '24 meses', '$680 al mes']]
 
-<SegmentGroup.Root value={plazo} onValueChange={(d) => setPlazo(d.value)} aria-label="Plazo" data-testid="credit-term" type="detail">
-  <SegmentGroup.Indicator />
+<DsSegmentedButton type="detail" aria-label="Plazo" value={plazo} onValueChange={setPlazo} data-testid="credit-term">
   {plazos.map(([valor, etiqueta, detalle]) => (
-    <SegmentGroup.Item key={valor} value={valor} data-testid={`credit-term-${valor}`}>
-      <SegmentGroup.ItemText>{etiqueta}<span className="ds-segmented-detail">{detalle}</span></SegmentGroup.ItemText>
-      <SegmentGroup.ItemHiddenInput />
-    </SegmentGroup.Item>
+    <DsSegmentedButton.Item key={valor} value={valor} label={etiqueta} detail={detalle} data-testid={`credit-term-${valor}`} />
   ))}
-</SegmentGroup.Root>
+</DsSegmentedButton>
 ```
 
-#### Chakra UI · Entrega, solo con iconos
+#### Entrega, solo con iconos
+
+El icono llega como elemento, de la biblioteca de iconos del DS (la subruta de iconos llega con CDS-T16); el `label` sigue siendo el nombre accesible de cada segmento.
 
 ```tsx
-<SegmentGroup.Root value={entrega} onValueChange={(d) => setEntrega(d.value)} aria-label="Entrega" data-testid="delivery" type="icon">
-  <SegmentGroup.Indicator />
-  <SegmentGroup.Item value="home" aria-label="A domicilio">
-    <DsIcon name="home" aria-hidden="true" />
-    <SegmentGroup.ItemHiddenInput />
-  </SegmentGroup.Item>
-  <SegmentGroup.Item value="store" aria-label="En tienda">
-    <DsIcon name="store" aria-hidden="true" />
-    <SegmentGroup.ItemHiddenInput />
-  </SegmentGroup.Item>
-</SegmentGroup.Root>
+<DsSegmentedButton type="icon" aria-label="Entrega" value={entrega} onValueChange={setEntrega} data-testid="delivery">
+  <DsSegmentedButton.Item value="home" label="A domicilio" icon={<IconHome />} />
+  <DsSegmentedButton.Item value="store" label="En tienda" icon={<IconStore />} />
+</DsSegmentedButton>
 ```
 
 ## Traducción a Figma
@@ -819,6 +813,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 13/12/2026 | Beta | Primera versión (CDS-T126): elige un valor, como Lyft, con sus cuatro estilos; de marca e igual en las tres plataformas |
+| 0.2.0 | 14/12/2026 | Beta | Implementado en web: DsSegmentedButton.jsx, receta segmented-button.mjs, historias, cobertura y guía actualizada (CDS-T116 F5, tanda T3) |
 
 ## Contrato completo · JSON
 
@@ -971,9 +966,9 @@ Contenido íntegro de `componentes/segmented-button/segmented-button.contrato.js
 |---|---|
 | `componentes/segmented-button/segmented-button.contrato.json` | `ad4e69931bfb86d7d3cf17308f30994db93cb45c` |
 | `componentes/segmented-button/segmented-button.guia.md` | `4b67cf2cf21fe3160cf304e8bac81ffbfe1a2ad4` |
-| `componentes/segmented-button/segmented-button.web.md` | `0eefac6b1605d62610b967d39caa229f81a2fa57` |
+| `componentes/segmented-button/segmented-button.web.md` | `d7557e010abb15ad2bee083f118d632689becfaf` |
 | `tokens/componentes/segmented-button.tokens.json` | `38068c6dd75567431c9c2f92285a9c23d9523580` |
 | `componentes/segmented-button-item/segmented-button-item.contrato.json` | `40b2615183efc27132e1aab7f2ba5d2f7780ae2c` |
 | `componentes/segmented-button-item/segmented-button-item.guia.md` | `02c48cbac8b4167a5ad4609ab3a7d1ec7d9970aa` |
-| `componentes/segmented-button-item/segmented-button-item.web.md` | `4f64fafac19eb263cab48d5e5a529e4ecec39a56` |
+| `componentes/segmented-button-item/segmented-button-item.web.md` | `e4d4f3ff740cd1a6b8abb80da23608ba79dd613c` |
 | `tokens/componentes/segmented-button-item.tokens.json` | `8ad9628a7fb9fdc6ec92b4d9d5945eee8cb53630` |

@@ -1,42 +1,41 @@
 ---
-# BORRADOR (15/11/2026). Lo propio de web; el contrato común está en date-picker.contrato.json y la guía en date-picker.guia.md.
 component: date-picker
 platform: web
 technologies:
   chakra-ui:
     name: Chakra UI
     status: beta
-    version: 0.1.0
-    updated: 15/11/2026
-    base: DatePicker de Ark UI (Zag.js), el que usa Chakra UI v3, envuelto en DsDatePicker con la caja y una receta propias del DS (por confirmar la versión de Chakra que lo trae)
+    version: 0.3.0
+    updated: 14/12/2026
+    base: DsDatePicker de @coppel/dsdd/componentes, sobre DatePicker de Ark UI (Zag.js) que usa Chakra UI v3.38.0 (la 3.38.0 lo trae), con caja y receta propias del DS
 ---
 
 # DatePicker · Web
 
 ## Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsDatePicker` (`@coppel/dsdd/componentes`) |
 |---|---|
-| `componentId` | `data-testid` en `DatePicker.Input` |
-| `data.label` | `DatePicker.Label` |
+| `componentId` | `data-testid` en el `input` propio del DS (no en `DatePicker.Input`; ver «Reglas de la plataforma») |
+| `data.label` | `Field.Label` (dentro de `Field.Root` que envuelve todo el componente) |
 | `data.helperText` | `Field.HelperText` |
 | `data.errorText` | `Field.ErrorText`, con el icono de error delante |
-| `bindings.value` | `value` de `DatePicker.Root`, una lista de un `DateValue`: el DS entrega y recibe AAAA-MM-DD (por confirmar) |
+| `bindings.value` | `value` de `DatePicker.Root`, como lista de un `DateValue` creado con `parseDate(iso)` (re-exportado de `@ark-ui/react/date-picker` vía `@chakra-ui/react`); el DS entrega y recibe AAAA-MM-DD como string |
 | `bindings.open` | `open` de `DatePicker.Root` |
-| `config.size` | `size` (receta del DS) |
-| `config.displayFormat` | `format` de `DatePicker.Root`, con `Intl.DateTimeFormat('es-MX', …)` sin foco; con foco, DD/MM/AAAA (por confirmar) |
-| `config.unavailableDates` | `unavailableDates: string[]`, que el DS pasa a `isDateUnavailable` de `DatePicker.Root` (por confirmar) |
-| `config.required` | `required` en `Field.Root`, con `Field.RequiredIndicator` |
-| `config.min` | `min` de `DatePicker.Root` (un `DateValue`, con `parseDate`) |
-| `config.max` | `max` de `DatePicker.Root` |
-| `state.invalid` | `invalid` en `Field.Root` |
-| `state.readOnly` | `readOnly` en `DatePicker.Root` |
-| `state.disabled` | `disabled` en `DatePicker.Root` |
-| `accessibility.hint` | `aria-describedby`, hacia un texto de la pantalla |
-| `accessibility.calendarButtonLabel` | `aria-label` de `DatePicker.Trigger` (por confirmar: Ark trae el suyo en inglés) |
-| `accessibility.previousMonthLabel` · `accessibility.nextMonthLabel` | `aria-label` de `DatePicker.PrevTrigger` y `DatePicker.NextTrigger` (por confirmar) |
-| `events.onValueChange` | `onValueChange`, que recibe `{ value, valueAsString }`: el DS entrega `value[0].toString()`, o «» |
-| `events.onOpenChange` | `onOpenChange`, que recibe `{ open }` |
+| `config.size` | `size` (receta del DS: `dsddDatePicker`) |
+| `config.displayFormat` | Lógica propia del DS: sin foco, el valor ISO se formatea con `Intl.DateTimeFormat('es-MX')` (long: «17 de agosto de 2026», short: «lun, 17 de ago»); con foco o sin valor, el `input` muestra DD/MM/AAAA como máscara |
+| `config.unavailableDates` | El DS convierte `string[]` (AAAA-MM-DD) en `isDateUnavailable` de `DatePicker.Root`; Ark marca la celda con `data-unavailable` y la receta la tacha |
+| `config.required` | `required` en `Field.Root`, con `Field.RequiredIndicator`; el `input` lleva `aria-required="true"` |
+| `config.min` | `min` de `DatePicker.Root` (un `DateValue`, con `parseDate`); también valida al salir del campo |
+| `config.max` | `max` de `DatePicker.Root` (igual que `min`) |
+| `state.invalid` | `invalid` en `Field.Root`; sin él, la validación (required/min/max) lo activa al perder el foco |
+| `state.readOnly` | `readOnly` en `DatePicker.Root`; oculta el botón de calendario (quien usa el campo no puede cambiar la fecha) |
+| `state.disabled` | `disabled` en `DatePicker.Root` y en el `input` propio |
+| `accessibility.hint` | `usePista` de `web/pista.jsx`: añade un `<span hidden>` al DOM y lo enlaza con `aria-describedby` en el `input` |
+| `accessibility.calendarButtonLabel` | `aria-label` del `DatePicker.Trigger` (Ark trae el suyo en inglés; el DS lo sustituye con el valor de esta prop, cuyo defecto es «Elegir fecha») |
+| `accessibility.previousMonthLabel` · `accessibility.nextMonthLabel` | `aria-label` del `DatePicker.PrevTrigger` y `DatePicker.NextTrigger` (Ark espera funciones en `translations`, no cadenas; los labels se pasan directamente como `aria-label`) |
+| `events.onValueChange` | Callback que recibe AAAA-MM-DD (cadena) o «»; se dispara al elegir en el calendario o al confirmar la escritura manual (blur con fecha válida) |
+| `events.onOpenChange` | `onOpenChange` de `DatePicker.Root`, que recibe `{ open }` |
 
 ## Solo en esta plataforma
 
@@ -73,7 +72,10 @@ Los colores salen de los tokens `date-picker.*`, que cambian con el tema (Coppel
 - `closeOnSelect` en `true` y `selectionMode="single"`. Sin `fixedWeeks` y sin días de otros meses (`outsideDaySelectable` en `false`, y la celda vacía).
 - El `input` lleva `inputMode="numeric"` y una máscara que pone la barra sola. La fecha escrita se interpreta con `parse` en DD/MM/AAAA, nunca en el formato del navegador.
 - Sin vista de años ni de meses: `view` se queda en `day`.
-- **Días no disponibles:** el DS convierte `config.unavailableDates` en la función `isDateUnavailable` de `DatePicker.Root`, que apaga el día y lo marca con `data-unavailable` (por confirmar). La receta lo tacha.
+- **Días no disponibles:** el DS convierte `config.unavailableDates` en la función `isDateUnavailable` de `DatePicker.Root`, que apaga el día y lo marca con `data-unavailable`. La receta lo tacha y lo pone con `text-decoration: line-through`.
+- **Un `value`, `min` o `max` que no es una fecha válida** (AAAA-MM-DD que no existe, como «2026-02-31», o texto suelto) cuenta como vacío: el campo se pinta sin fecha en vez de romperse.
+- **Input propio, no `DatePicker.Input`:** el `input` que muestra DD/MM/AAAA es un `chakra.input` del DS, no el `DatePicker.Input` de Ark. Así el DS controla la máscara, el formato de pantalla y la validación sin depender de las props `format`/`parse` de Ark, que no soportan escritura carácter a carácter.
+- **Portal con contenedor propio:** el `DatePicker.Positioner` va dentro de un `Portal` cuyo `container` apunta a un `div` con `display: contents` dentro de `Field.Root`. Así el calendario queda dentro del árbol del componente y hereda la clase del tema (Coppel Dark) de la pantalla. El Select hace lo mismo con su lista.
 
 ## Accesibilidad
 
@@ -95,7 +97,7 @@ Los colores salen de los tokens `date-picker.*`, que cambian con el tema (Coppel
 ### Básico
 
 ```
-import { DsDatePicker } from '@coppel/dsdd'
+import { DsDatePicker } from '@coppel/dsdd/componentes'
 
 const [entrega, setEntrega] = useState('')
 
@@ -117,3 +119,4 @@ const [entrega, setEntrega] = useState('')
 |---|---|---|---|
 | 0.1.0 | 15/11/2026 | Beta | Propuesta de /dsdd. Web no tenía date picker: el cotizador de PISyS usaba un campo de texto con el icono `calendar-store` |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.3.0 | 14/12/2026 | Beta | Implementación web completa (CDS-T116 F5; tanda T3): DsDatePicker, receta dsddDatePicker, historias y cobertura. Resueltos todos los «por confirmar». Chakra v3.38.0 confirmada. Input propio con máscara DD/MM/AAAA; Portal con contenedor para herencia del tema oscuro |

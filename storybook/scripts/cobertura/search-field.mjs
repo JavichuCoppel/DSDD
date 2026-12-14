@@ -2,7 +2,7 @@
 // tras(accion, leer): dos argumentos obligatorios.
 // medir devuelve cuando leer() es truthy — nunca devolver false puro; usar 'yes'/'no' o prose.
 
-export default async function ({ contrato, de, medir, tras, comprobar, porBooleano, porBinding, cubre, token, px, EVENTOS, PISTA, ESCRIBIR, ESTILO, tecla }) {
+export default async function ({ contrato, de, medir, tras, comprobar, porBooleano, porBinding, cubre, token, px, EVENTOS, PISTA, ESCRIBIR, ESTILO, tecla, porAccesible }) {
   const id = 'search-field', c = contrato(id), h = 'componentes-entradas-searchfield-web--principal'
 
   // --- config.size: cada tamaño cambia el alto mínimo de la caja
@@ -127,4 +127,6 @@ export default async function ({ contrato, de, medir, tras, comprobar, porBoolea
     'events.onValueChange', 'events.onSubmit',
     'accessibility.hint', 'accessibility.clearLabel',
   )
+  // accessibility.* y componentId de las partes que solo existen en un estado, o de un hijo (tanda T3): con el centinela, en Chrome
+  await porAccesible('SearchField', h, 'clearLabel', { accion: ESCRIBIR('texto') })
 }

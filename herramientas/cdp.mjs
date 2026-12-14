@@ -66,8 +66,10 @@ async function abrirPagina(cdp, url, ancho, alto) {
     if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text)
     return r.result.value
   }
+  // Retroceso y Supr llevan su código de tecla de Windows: sin él, Chrome no ejecuta el borrado en un campo nativo (tanda T3, PinField)
+  const VK = { Backspace: 8, Delete: 46 }
   const tecla = async (key, code, text) => {
-    await s('Input.dispatchKeyEvent', { type: 'keyDown', key, code, text })
+    await s('Input.dispatchKeyEvent', { type: 'keyDown', key, code, text, ...(VK[key] ? { windowsVirtualKeyCode: VK[key] } : {}) })
     await s('Input.dispatchKeyEvent', { type: 'keyUp', key, code })
   }
   const captura = async (archivo) => {
@@ -76,7 +78,14 @@ async function abrirPagina(cdp, url, ancho, alto) {
   }
   // Cambia el ancho de la ventana (el alto se queda): las pruebas de móvil miden por debajo del punto de quiebre md
   const cambiarAncho = (w) => s('Emulation.setDeviceMetricsOverride', { width: w, height: alto, deviceScaleFactor: 1, mobile: w < 600 })
-  return { ev, tecla, avisos, captura, esquema, cambiarAncho }
+  // El árbol de accesibilidad que calcula Chrome: rol, nombre y descripción de cada nodo que no ignora. Es lo que oye un lector de
+  // pantalla, con las reglas de nombre accesible ya aplicadas (aria-label, aria-labelledby, texto oculto a la vista, <label>…)
+  const accesibilidad = async () => {
+    await s('Accessibility.enable')
+    const { nodes } = await s('Accessibility.getFullAXTree')
+    return nodes.filter((n) => !n.ignored).map((n) => ({ rol: (n.role && n.role.value) || '', nombre: String((n.name && n.name.value) || ''), descripcion: String((n.description && n.description.value) || '') }))
+  }
+  return { ev, tecla, avisos, captura, esquema, cambiarAncho, accesibilidad }
 }
 
 export { lanzarChrome, abrirPagina }
