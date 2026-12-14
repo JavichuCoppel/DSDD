@@ -11,6 +11,7 @@ Lo anterior al 03/11/2026, en el [historial del site anterior](#/empezar/histori
 
 ## 13 de diciembre de 2026
 
+- **v10.10.1** · El Tag también elige sin filtrar (CDS-T129).
 - **v10.10.0** · SegmentedButton: elegir un valor entre 2 y 5 opciones (CDS-T126).
 - **v10.9.0** · ImageGallery, pattern sobre el Carousel (CDS-T101).
 

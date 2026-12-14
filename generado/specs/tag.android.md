@@ -1,14 +1,14 @@
 # Tag · Android
 
-**Versión del contrato:** 0.3.3 · **Categoría:** inputs · **Responsable:** Equipo DSDD · **Estado en Android:** beta · **Tecnologías:** Jetpack Compose
+**Versión del contrato:** 0.4.0 · **Categoría:** inputs · **Responsable:** Equipo DSDD · **Estado en Android:** beta · **Tecnologías:** Jetpack Compose
 
 ## Propósito y alcance
 
-Marca o quita un valor de un conjunto, como un filtro de búsqueda, con una etiqueta corta en forma de píldora.
+Marca o quita un valor de un conjunto, como un filtro de búsqueda o una opción corta que se elige sin filtrar, con una etiqueta corta en forma de píldora.
 
 > **Borrador.** Propuesta de /dsdd sobre el Tag (Chips) de Web y el Chip de Android e iOS de producción. Los nombres nativos que siguen «por confirmar» los cierra el equipo de desarrollo en el documento de cada plataforma.
 
-El Tag marca o quita un valor de un conjunto: un color, una marca o un periodo con el que se filtra lo que se ve. Es una píldora con una etiqueta corta, que se pulsa entera. Hace una de dos cosas, nunca las dos: o se marca y se desmarca (`bindings.selected`), o se quita (`config.removable`), que es la forma de un filtro ya aplicado.
+El Tag marca o quita un valor de un conjunto: un color, una marca o un periodo con el que se filtra lo que se ve, o una opción corta que se elige sin filtrar, como un interés de un perfil. Es una píldora con una etiqueta corta, que se pulsa entera. Hace una de dos cosas, nunca las dos: o se marca y se desmarca (`bindings.selected`), o se quita (`config.removable`), que es la forma de un filtro ya aplicado.
 
 ```ejemplo
 selected count: Negro
@@ -25,6 +25,7 @@ Esta spec se genera desde `componentes/tag/tag.contrato.json`, `componentes/tag/
 - **Filtros de una lista de resultados**, como el panel «Filtrar por» de Coppel.com: un Tag por color, con su muestra y el número de resultados entre paréntesis, «Negro (35)», «Plateado (28)». Se marcan varios a la vez.
 - **Filtros por estampado o por campaña**: la opción se reconoce por su dibujo y no por un color, como «Floral» o «Rayas» en ropa, o la bandera de una campaña («Buen Fin»). La muestra lleva una imagen pequeña (`data.swatchImage`) en lugar del color.
 - **Filtros aplicados**, encima de los resultados o de los pedidos: «Filtros aplicados (8)», un Tag con `config.removable` por cada filtro («Plateado», «Últimos 30 días») y la acción «Limpiar filtros» para quitarlos todos.
+- **Elegir varias opciones cortas que no filtran**, fuera de un formulario: los intereses de un perfil («Tecnología», «Hogar», «Moda») o las razones de una valoración («Puntual», «Amable», «Bien empacado»). Sin recuento ni muestra, porque no hay resultados que contar.
 - **Etiquetas que la persona añade en un campo**, como las de una búsqueda avanzada: cada valor se convierte en un Tag con `config.removable`.
 - Varios Tags van en una fila que se parte en varias líneas, separados `tag.group-gap` en las dos direcciones. Los que se marcan van siempre en grupo de dos o más; un filtro aplicado puede ir solo.
 
@@ -38,6 +39,7 @@ removable: Últimos 30 días
 ```
 
 - Para elegir uno o varios valores de un conjunto que filtra lo que se ve, como colores, marcas o fechas.
+- Para elegir varias opciones cortas, de una o dos palabras y del mismo tipo, que se ven todas a la vez fuera de un formulario, aunque no filtren: los intereses de un perfil o las razones de una valoración.
 - `config.removable` para enseñar los filtros ya aplicados, cada uno con su X, junto a una acción para quitarlos todos.
 - Varios Tags que se marcan, juntos, en una fila que se parte y separados `tag.group-gap`.
 - `data.swatch` para un valor que se reconoce por su color, y `data.swatchImage` para uno que se reconoce por su dibujo, como un estampado o la bandera de una campaña.
@@ -50,6 +52,7 @@ unselected icon: Filtrar mis pedidos
 ```
 
 - Para ejecutar una acción, como abrir un panel o lanzar una búsqueda: eso es un Button.
+- Dentro de un formulario, o con opciones largas o con descripción: eso es un CheckboxGroup.
 - Para un estado o un aviso que no se pulsa: eso es un Badge.
 - Para elegir una sola opción entre varias: eso es un SegmentedButton, un RadioGroup o un Select, y si es la talla, el color o el modelo del producto que se compra, un VariantSelector.
 - Con más de uno a la vez de `data.icon`, `data.swatch` y `data.swatchImage`.
@@ -285,6 +288,7 @@ Guía de voz: contenido/escritura. Límites: `label`, como mucho 3 palabras.
 ### Siempre
 
 - Para elegir uno o varios valores de un conjunto que filtra lo que se ve, como colores, marcas o fechas.
+- Para elegir varias opciones cortas, de una o dos palabras y del mismo tipo, que se ven todas a la vez fuera de un formulario, aunque no filtren: los intereses de un perfil o las razones de una valoración.
 - config.removable para enseñar los filtros ya aplicados, cada uno con su X, junto a una acción para quitarlos todos.
 - Varios Tags que se marcan, juntos, en una fila que se parte y separados tag.group-gap.
 - data.swatch para un valor que se reconoce por su color, y data.swatchImage para uno que se reconoce por su dibujo, como un estampado o la bandera de una campaña.
@@ -293,6 +297,7 @@ Guía de voz: contenido/escritura. Límites: `label`, como mucho 3 palabras.
 ### Nunca
 
 - Para ejecutar una acción, como abrir un panel o lanzar una búsqueda: eso es un Button.
+- Dentro de un formulario, o con opciones largas o con descripción: eso es un CheckboxGroup.
 - Para un estado o un aviso que no se pulsa: eso es un Badge.
 - Para elegir una sola opción entre varias: eso es un SegmentedButton, un RadioGroup o un Select, y si es la talla, el color o el modelo del producto que se compra, un VariantSelector.
 - Con más de uno a la vez de data.icon, data.swatch y data.swatchImage.
@@ -480,6 +485,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 17/11/2026 · **`bindings.selected`.** Un Tag de filtro lo enciende y lo apaga la persona, así que va en `bindings` con su evento, como el `checked` del Checkbox. En las opciones de un grupo (SelectionCardOption, SelectOption) va en `state`, porque lo guarda el grupo.
 - 23/11/2026 · **Cuándo va el VariantSelector** (CDS-T56, propuesta de /dsdd): la talla, el color o el modelo de un producto antes de comprarlo se eligen con un VariantSelector, no con un Tag. Va en «Cuándo no usarlo» y en `rules.never`. Contrato 0.3.2.
 - 13/12/2026 · **El SegmentedButton, en la frontera de la Definición** (CDS-T126; frontera decidida por el responsable del DSDD el 13/12/2026): elegir un solo valor entre dos y cinco opciones cortas y homogéneas, todas a la vista, es un SegmentedButton. Marcar valores de un conjunto para filtrar sigue siendo del Tag, y el SegmentedButton no filtra. Cambian el párrafo de la frontera y «Cuándo no usarlo», en su sitio. Contrato 0.3.3.
+- 13/12/2026 · **El Tag también elige sin filtrar** (CDS-T129; decisión del responsable del DSDD, 13/12/2026, frente a un ToggleButton propio): varias opciones cortas y del mismo tipo, a la vista y fuera de un formulario, aunque no filtren, como el «Toggle Button» del árbol de Lyft, que su guía anterior llama «Choice Chips». Material 3 presenta sus filter chips como alternativa a los toggle buttons y Carbon usa un mismo Tag para filtrar y para elegir; en web los dos serían el mismo botón con `aria-pressed`, así que un segundo componente repetiría el contrato. Dentro de un formulario, o con opciones largas, es un CheckboxGroup. Contrato 0.4.0.
 
 ## Preguntas abiertas
 
@@ -498,7 +504,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/tag/tag.contrato.json`, con SHA-1 `3d6aa142e24966226f9cefb1acf2c65f7d18e4ea`.
+Contenido íntegro de `componentes/tag/tag.contrato.json`, con SHA-1 `c512a1e9ac7dbfac1c51dce5323583f45e277570`.
 
 ```json
 {
@@ -506,9 +512,9 @@ Contenido íntegro de `componentes/tag/tag.contrato.json`, con SHA-1 `3d6aa142e2
   "schemaVersion": "1.0.0",
   "id": "tag",
   "name": "Tag",
-  "version": "0.3.3",
+  "version": "0.4.0",
   "category": "inputs",
-  "description": "Marca o quita un valor de un conjunto, como un filtro de búsqueda, con una etiqueta corta en forma de píldora.",
+  "description": "Marca o quita un valor de un conjunto, como un filtro de búsqueda o una opción corta que se elige sin filtrar, con una etiqueta corta en forma de píldora.",
   "owner": "Equipo DSDD",
   "platforms": {
     "web": "beta",
@@ -740,6 +746,7 @@ Contenido íntegro de `componentes/tag/tag.contrato.json`, con SHA-1 `3d6aa142e2
   "rules": {
     "always": [
       "Para elegir uno o varios valores de un conjunto que filtra lo que se ve, como colores, marcas o fechas.",
+      "Para elegir varias opciones cortas, de una o dos palabras y del mismo tipo, que se ven todas a la vez fuera de un formulario, aunque no filtren: los intereses de un perfil o las razones de una valoración.",
       "config.removable para enseñar los filtros ya aplicados, cada uno con su X, junto a una acción para quitarlos todos.",
       "Varios Tags que se marcan, juntos, en una fila que se parte y separados tag.group-gap.",
       "data.swatch para un valor que se reconoce por su color, y data.swatchImage para uno que se reconoce por su dibujo, como un estampado o la bandera de una campaña.",
@@ -747,6 +754,7 @@ Contenido íntegro de `componentes/tag/tag.contrato.json`, con SHA-1 `3d6aa142e2
     ],
     "never": [
       "Para ejecutar una acción, como abrir un panel o lanzar una búsqueda: eso es un Button.",
+      "Dentro de un formulario, o con opciones largas o con descripción: eso es un CheckboxGroup.",
       "Para un estado o un aviso que no se pulsa: eso es un Badge.",
       "Para elegir una sola opción entre varias: eso es un SegmentedButton, un RadioGroup o un Select, y si es la talla, el color o el modelo del producto que se compra, un VariantSelector.",
       "Con más de uno a la vez de data.icon, data.swatch y data.swatchImage.",
@@ -767,7 +775,7 @@ Contenido íntegro de `componentes/tag/tag.contrato.json`, con SHA-1 `3d6aa142e2
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/tag/tag.contrato.json` | `3d6aa142e24966226f9cefb1acf2c65f7d18e4ea` |
-| `componentes/tag/tag.guia.md` | `24ab43965602c5032cf3c57efc91e8b6e5ac951a` |
+| `componentes/tag/tag.contrato.json` | `c512a1e9ac7dbfac1c51dce5323583f45e277570` |
+| `componentes/tag/tag.guia.md` | `abe2b441f7dc8f4c7294b8e361ae4333b1edfeb3` |
 | `componentes/tag/tag.android.md` | `82392397b82de58b79bc1207feb1226b35e8448b` |
 | `tokens/componentes/tag.tokens.json` | `cc0e6c70f0ffeacf7bd92a4bbb9be4fd0a920aaa` |

@@ -1,6 +1,6 @@
 # CheckboxGroup · Android
 
-**Versión del contrato:** 0.2.1 · **Categoría:** inputs · **Responsable:** Equipo DSDD · **Estado en Android:** beta · **Tecnologías:** Jetpack Compose
+**Versión del contrato:** 0.2.2 · **Categoría:** inputs · **Responsable:** Equipo DSDD · **Estado en Android:** beta · **Tecnologías:** Jetpack Compose
 
 ## Propósito y alcance
 
@@ -41,6 +41,7 @@ madre: Días de entrega
 ### Cuándo no usarlo
 
 - Para elegir una sola opción: eso es un RadioGroup.
+- Para opciones cortas, de una o dos palabras y del mismo tipo, que se ven todas a la vez fuera de un formulario: eso son Tags.
 - Un grupo con una sola opción: para eso, un Checkbox suelto.
 - La casilla madre en fila, o una madre dentro de otra: un solo nivel.
 - El error en cada casilla: es del grupo, con `data.errorText`.
@@ -240,6 +241,7 @@ Guía de voz: contenido/mensajes-de-error.
 ### Nunca
 
 - Para elegir una sola opción: eso es un RadioGroup.
+- Para opciones cortas, de una o dos palabras y del mismo tipo, que se ven todas a la vez fuera de un formulario: eso son Tags.
 - Un grupo con una sola opción: para eso, un Checkbox suelto.
 - La casilla madre en fila, o una madre dentro de otra: un solo nivel.
 - El error en cada casilla: es del grupo, con data.errorText.
@@ -365,6 +367,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 13/11/2026 · Las separaciones son las del RadioGroup: 8 en columna y 24 en fila (`checkbox-group.gap.*`). En producción, 4. En las apps, en columna, cada opción mide lo que su área táctil y se apilan sin hueco, como en el RadioGroup.
 - 13/11/2026 · Todas estas decisiones son propuesta de /dsdd, a petición del responsable del sistema de diseño. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
 - 17/11/2026 · **El nombre del evento.** `onValueChange` es el nombre común en el contrato, como en React Aria y Radix; cada plataforma lo traduce en su documento (el mismo que el RadioGroup y el TextField).
+- 13/12/2026 · **Opciones cortas fuera de un formulario, Tags** (CDS-T129; decisión del responsable del DSDD, 13/12/2026): varias opciones de una o dos palabras y del mismo tipo, a la vista y fuera de un formulario, se eligen con Tags aunque no filtren. El CheckboxGroup sigue para las opciones largas, con descripción o dentro de un formulario. Contrato 0.2.2.
 
 ## Preguntas abiertas
 
@@ -379,7 +382,7 @@ Ninguna.
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/checkbox-group/checkbox-group.contrato.json`, con SHA-1 `cf05fab3ce59853805e2725f80ef57838bdb2c3e`.
+Contenido íntegro de `componentes/checkbox-group/checkbox-group.contrato.json`, con SHA-1 `862d66dbcbb39ba776f4757c39d0ace83492d011`.
 
 ```json
 {
@@ -387,7 +390,7 @@ Contenido íntegro de `componentes/checkbox-group/checkbox-group.contrato.json`,
   "schemaVersion": "1.0.0",
   "id": "checkbox-group",
   "name": "CheckboxGroup",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "category": "inputs",
   "description": "Permite marcar varias opciones de una lista, con su leyenda, su texto de ayuda y su error, y si hace falta una casilla madre que las marca todas. Cada opción es un Checkbox.",
   "owner": "Equipo DSDD",
@@ -627,6 +630,7 @@ Contenido íntegro de `componentes/checkbox-group/checkbox-group.contrato.json`,
     ],
     "never": [
       "Para elegir una sola opción: eso es un RadioGroup.",
+      "Para opciones cortas, de una o dos palabras y del mismo tipo, que se ven todas a la vez fuera de un formulario: eso son Tags.",
       "Un grupo con una sola opción: para eso, un Checkbox suelto.",
       "La casilla madre en fila, o una madre dentro de otra: un solo nivel.",
       "El error en cada casilla: es del grupo, con data.errorText.",
@@ -640,7 +644,7 @@ Contenido íntegro de `componentes/checkbox-group/checkbox-group.contrato.json`,
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/checkbox-group/checkbox-group.contrato.json` | `cf05fab3ce59853805e2725f80ef57838bdb2c3e` |
-| `componentes/checkbox-group/checkbox-group.guia.md` | `93005e0c0689b1bd2241062e7b2c51be765fd2c3` |
+| `componentes/checkbox-group/checkbox-group.contrato.json` | `862d66dbcbb39ba776f4757c39d0ace83492d011` |
+| `componentes/checkbox-group/checkbox-group.guia.md` | `cc8ef08c10155c60da17a866497c6941904df3fa` |
 | `componentes/checkbox-group/checkbox-group.android.md` | `aa74ab032a5a4f51a1f1b79f2c860f13714f9220` |
 | `tokens/componentes/checkbox-group.tokens.json` | `b07933f30e7d3d44eef72b287db6b40c2a99e565` |

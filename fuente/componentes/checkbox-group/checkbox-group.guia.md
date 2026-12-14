@@ -35,6 +35,7 @@ madre: Días de entrega
 ## Cuándo no usarlo
 
 - Para elegir una sola opción: eso es un RadioGroup.
+- Para opciones cortas, de una o dos palabras y del mismo tipo, que se ven todas a la vez fuera de un formulario: eso son Tags.
 - Un grupo con una sola opción: para eso, un Checkbox suelto.
 - La casilla madre en fila, o una madre dentro de otra: un solo nivel.
 - El error en cada casilla: es del grupo, con `data.errorText`.
@@ -118,3 +119,4 @@ vertical disabled: Deshabilitado
 - 13/11/2026 · Las separaciones son las del RadioGroup: 8 en columna y 24 en fila (`checkbox-group.gap.*`). En producción, 4. En las apps, en columna, cada opción mide lo que su área táctil y se apilan sin hueco, como en el RadioGroup.
 - 13/11/2026 · Todas estas decisiones son propuesta de /dsdd, a petición del responsable del sistema de diseño. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
 - 17/11/2026 · **El nombre del evento.** `onValueChange` es el nombre común en el contrato, como en React Aria y Radix; cada plataforma lo traduce en su documento (el mismo que el RadioGroup y el TextField).
+- 13/12/2026 · **Opciones cortas fuera de un formulario, Tags** (CDS-T129; decisión del responsable del DSDD, 13/12/2026): varias opciones de una o dos palabras y del mismo tipo, a la vista y fuera de un formulario, se eligen con Tags aunque no filtren. El CheckboxGroup sigue para las opciones largas, con descripción o dentro de un formulario. Contrato 0.2.2.

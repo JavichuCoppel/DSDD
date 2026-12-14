@@ -3,9 +3,9 @@
   "schemaVersion": "1.0.0",
   "id": "tag",
   "name": "Tag",
-  "version": "0.3.3",
+  "version": "0.4.0",
   "category": "inputs",
-  "description": "Marca o quita un valor de un conjunto, como un filtro de búsqueda, con una etiqueta corta en forma de píldora.",
+  "description": "Marca o quita un valor de un conjunto, como un filtro de búsqueda o una opción corta que se elige sin filtrar, con una etiqueta corta en forma de píldora.",
   "owner": "Equipo DSDD",
   "platforms": {
     "web": "beta",
@@ -237,6 +237,7 @@
   "rules": {
     "always": [
       "Para elegir uno o varios valores de un conjunto que filtra lo que se ve, como colores, marcas o fechas.",
+      "Para elegir varias opciones cortas, de una o dos palabras y del mismo tipo, que se ven todas a la vez fuera de un formulario, aunque no filtren: los intereses de un perfil o las razones de una valoración.",
       "config.removable para enseñar los filtros ya aplicados, cada uno con su X, junto a una acción para quitarlos todos.",
       "Varios Tags que se marcan, juntos, en una fila que se parte y separados tag.group-gap.",
       "data.swatch para un valor que se reconoce por su color, y data.swatchImage para uno que se reconoce por su dibujo, como un estampado o la bandera de una campaña.",
@@ -244,6 +245,7 @@
     ],
     "never": [
       "Para ejecutar una acción, como abrir un panel o lanzar una búsqueda: eso es un Button.",
+      "Dentro de un formulario, o con opciones largas o con descripción: eso es un CheckboxGroup.",
       "Para un estado o un aviso que no se pulsa: eso es un Badge.",
       "Para elegir una sola opción entre varias: eso es un SegmentedButton, un RadioGroup o un Select, y si es la talla, el color o el modelo del producto que se compra, un VariantSelector.",
       "Con más de uno a la vez de data.icon, data.swatch y data.swatchImage.",

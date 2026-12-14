@@ -1054,7 +1054,7 @@ Cada componente hereda su aspecto de estos tokens. Las variantes de estado se ll
   - **TableRow**, parte de Table. Muestra un registro de la Table en una fila, con un dato por columna. Nunca se usa suelta: vive en el cuerpo de la Table. Su contrato está en `componentes/table-row/table-row.contrato.json`.
 - **Tabs:** Cambia entre vistas del mismo contenido dentro de una pantalla, como la descripción, las especificaciones y las opiniones de un producto, sin salir de ella: enseña una sola vista a la vez y dice cuál es. Su contrato está en `componentes/tabs/tabs.contrato.json` y su guía, en `componentes/tabs/tabs.guia.md`.
   - **Tab**, parte de Tabs. Lleva a una de las vistas de un Tabs, con su nombre y, si hace falta, cuántos elementos tiene. Nunca se usa suelta: vive dentro del Tabs, que es quien guarda la vista que se ve. Su contrato está en `componentes/tab/tab.contrato.json`.
-- **Tag:** Marca o quita un valor de un conjunto, como un filtro de búsqueda, con una etiqueta corta en forma de píldora. Su contrato está en `componentes/tag/tag.contrato.json` y su guía, en `componentes/tag/tag.guia.md`.
+- **Tag:** Marca o quita un valor de un conjunto, como un filtro de búsqueda o una opción corta que se elige sin filtrar, con una etiqueta corta en forma de píldora. Su contrato está en `componentes/tag/tag.contrato.json` y su guía, en `componentes/tag/tag.guia.md`.
 - **TextArea:** Campo de varias líneas para escribir un texto libre, como un comentario o unas indicaciones de entrega, con su etiqueta encima, su texto de ayuda, su error y su contador. Su contrato está en `componentes/text-area/text-area.contrato.json` y su guía, en `componentes/text-area/text-area.guia.md`.
 - **TextField:** Campo de una línea para escribir un dato: texto, correo, teléfono, URL, contraseña o importe, con su etiqueta encima, su texto de ayuda y su error. Su contrato está en `componentes/text-field/text-field.contrato.json` y su guía, en `componentes/text-field/text-field.guia.md`.
 - **Text:** Pone en pantalla texto corrido con uno de los tres estilos de cuerpo y un rol de color. Su contrato está en `componentes/text/text.contrato.json` y su guía, en `componentes/text/text.guia.md`.
@@ -1203,6 +1203,7 @@ Cada componente hereda su aspecto de estos tokens. Las variantes de estado se ll
 - Do (CheckboxGroup): La casilla madre, solo en columna y con las opciones sangradas bajo su etiqueta.
 - Do (CheckboxGroup): config.required con su data.errorText cuando hay que marcar al menos una para continuar.
 - Don't (CheckboxGroup): Para elegir una sola opción: eso es un RadioGroup.
+- Don't (CheckboxGroup): Para opciones cortas, de una o dos palabras y del mismo tipo, que se ven todas a la vez fuera de un formulario: eso son Tags.
 - Don't (CheckboxGroup): Un grupo con una sola opción: para eso, un Checkbox suelto.
 - Don't (CheckboxGroup): La casilla madre en fila, o una madre dentro de otra: un solo nivel.
 - Don't (CheckboxGroup): El error en cada casilla: es del grupo, con data.errorText.
@@ -1692,11 +1693,13 @@ Cada componente hereda su aspecto de estos tokens. Las variantes de estado se ll
 - Don't (Tabs): Una pestaña deshabilitada, o que aparece y desaparece según lo que haya dentro.
 - Don't (Tabs): Para filtrar una lista: los filtros cambian lo que se ve dentro de la misma vista y van en Tag.
 - Do (Tag): Para elegir uno o varios valores de un conjunto que filtra lo que se ve, como colores, marcas o fechas.
+- Do (Tag): Para elegir varias opciones cortas, de una o dos palabras y del mismo tipo, que se ven todas a la vez fuera de un formulario, aunque no filtren: los intereses de un perfil o las razones de una valoración.
 - Do (Tag): config.removable para enseñar los filtros ya aplicados, cada uno con su X, junto a una acción para quitarlos todos.
 - Do (Tag): Varios Tags que se marcan, juntos, en una fila que se parte y separados tag.group-gap.
 - Do (Tag): data.swatch para un valor que se reconoce por su color, y data.swatchImage para uno que se reconoce por su dibujo, como un estampado o la bandera de una campaña.
 - Do (Tag): La etiqueta nombra el valor; data.count, si la pantalla sabe cuántos resultados hay con él.
 - Don't (Tag): Para ejecutar una acción, como abrir un panel o lanzar una búsqueda: eso es un Button.
+- Don't (Tag): Dentro de un formulario, o con opciones largas o con descripción: eso es un CheckboxGroup.
 - Don't (Tag): Para un estado o un aviso que no se pulsa: eso es un Badge.
 - Don't (Tag): Para elegir una sola opción entre varias: eso es un SegmentedButton, un RadioGroup o un Select, y si es la talla, el color o el modelo del producto que se compra, un VariantSelector.
 - Don't (Tag): Con más de uno a la vez de data.icon, data.swatch y data.swatchImage.
