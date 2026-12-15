@@ -339,7 +339,7 @@ Guía de voz: contenido/escritura. Límites: `label`, como mucho 4 palabras.
 - El nombre es `aria-label`, que sale de `data.label`. Sin él, el botón se anuncia vacío.
 - Con `config.toggleable`, `aria-pressed` dice si está activado. El `aria-label` no cambia al activarlo.
 - `loading` pone `aria-busy` y deshabilita el botón; el cambio se anuncia en una región viva de la pantalla, no en el botón.
-- El `Tooltip` repite el nombre para quien ve el icono y no sabe qué hace; no sustituye a `aria-label`.
+- El `DsTooltip` repite el nombre para quien ve el icono y no sabe qué hace; no sustituye a `aria-label`.
 
 **Atributos ARIA**
 
@@ -378,14 +378,14 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.3.0 | 09/12/2026 | DsIconButton de @coppel/dsdd/componentes, sobre el Button de Chakra UI v3 con una receta propia del DS |
+| Chakra UI | beta | 0.3.1 | 15/12/2026 | DsIconButton de @coppel/dsdd/componentes, sobre el Button de Chakra UI v3 con una receta propia del DS, y el DsTooltip del paquete para su tooltip |
 
 #### Cómo se llama cada parte del contrato
 
 | Contrato | `DsIconButton` (`@coppel/dsdd/componentes`) |
 |---|---|
 | `componentId` | `data-testid` |
-| `data.label` | `aria-label` (obligatorio), y el texto del `Tooltip` que lo envuelve |
+| `data.label` | `aria-label` (obligatorio), y el texto del `DsTooltip` que lo envuelve |
 | `data.icon` | Hijo del botón: el icono de la librería del DSDD |
 | `data.selectedIcon` | `selectedIcon`: lo pinta en lugar del hijo mientras `aria-pressed` es `true` |
 | `bindings.selected` | Prop `selected` de `DsIconButton`, que pinta `aria-pressed` |
@@ -401,7 +401,7 @@ Estado en Web según el contrato: `beta`.
 | Propiedad | Tipo | Por defecto | Por qué solo aquí |
 |---|---|---|---|
 | `asChild` | `boolean` | `false` | Aplica el estilo a un hijo en vez de pintar un `<button>`. No existe en Compose ni en SwiftUI. |
-| `tooltip` | `boolean` | `true` | Enseña `data.label` en un `Tooltip` al pasar el cursor y al llegar con el teclado. En las apps no hay cursor: el nombre lo lee el lector de pantalla. |
+| `tooltip` | `boolean` | `true` | Enseña `data.label` en un `DsTooltip` al pasar el cursor y al llegar con el teclado; Escape lo cierra sin mover el foco. En las apps no hay cursor: el nombre lo lee el lector de pantalla. |
 
 #### Área táctil y texto
 
@@ -443,7 +443,7 @@ import { IconClose, IconHeart, IconHeartFilled, IconArrowRight } from './iconos'
 </DsIconButton>
 ```
 
-`toggleable` solo actúa en `tertiary-neutral` y `elevated`; en otra variante el componente lo ignora y avisa en la consola, igual que si falta `aria-label`. El `Tooltip` sale por defecto; `tooltip={false}` lo quita.
+`toggleable` solo actúa en `tertiary-neutral` y `elevated`; en otra variante el componente lo ignora y avisa en la consola, igual que si falta `aria-label`. El `DsTooltip` sale por defecto; `tooltip={false}` lo quita.
 
 ## Traducción a Figma
 
@@ -528,6 +528,7 @@ Ninguna.
 | 0.1.0 | 14/11/2026 | Beta | Primera versión, desde el IconButton de Web y el IconButton y el ToggleIcon de las apps |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.3.0 | 09/12/2026 | Beta | El componente React del paquete, `DsIconButton` de `@coppel/dsdd/componentes` (CDS-T116 F5): el icono va como hijo, `onPress` es `onClick` y `accessibility.hint` es `hint`. Sale el código del componente de ejemplo |
+| 0.3.1 | 15/12/2026 | Beta | El tooltip es el `DsTooltip` del paquete (regla 31): se queda al pasar el cursor por encima y se cierra con Escape (WCAG 1.4.13). Antes era una copia propia |
 
 ## Contrato completo · JSON
 
@@ -802,5 +803,5 @@ Contenido íntegro de `componentes/icon-button/icon-button.contrato.json`, con S
 |---|---|
 | `componentes/icon-button/icon-button.contrato.json` | `6e11eb527d5f1a034b306daaf98396e78629da16` |
 | `componentes/icon-button/icon-button.guia.md` | `45792fa59733e0c8b61dd5451c3db6240ec66f00` |
-| `componentes/icon-button/icon-button.web.md` | `2075d72db4ca4bdf8b341a8152a0f25eb0de7620` |
+| `componentes/icon-button/icon-button.web.md` | `66a7b7ff17505ae2a0059c85ac9ec48b32e2ad77` |
 | `tokens/componentes/icon-button.tokens.json` | `b3710a599e872a78d23822da121ae4dc8e6271db` |

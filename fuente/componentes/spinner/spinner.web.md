@@ -6,8 +6,8 @@ technologies:
   chakra-ui:
     name: Chakra UI
     status: beta
-    version: 0.3.0
-    updated: 10/12/2026
+    version: 0.3.1
+    updated: 15/12/2026
     base: DsSpinner de @coppel/dsdd/componentes, un chakra.div con rol status y una slotRecipe propia del DS
 ---
 
@@ -54,8 +54,6 @@ technologies:
 
 ## Código
 
-> **Ejemplos de referencia, sin compilar.**
-
 ### Uso básico
 
 ```jsx
@@ -100,3 +98,4 @@ import { DsSpinner } from '@coppel/dsdd/componentes'
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.2.1 | 16/11/2026 | Beta | La talla `lg` en la escala de iconos: `size.icon.2xl` (48), en lugar de `size.control.lg` |
 | 0.3.0 | 10/12/2026 | Beta | Componente implementado (`DsSpinner`): slot recipe `dsddSpinner`, animación `dsddOla` para puntos de brand/brand-navy, `labelHidden` vía CSS visually-hidden con reversión en `prefers-reduced-motion`, `brand` fuerza `labelHidden=false` |
+| 0.3.1 | 15/12/2026 | Beta | Los ejemplos de «Código» son los del componente del paquete: ya no llevan el aviso de que eran solo de referencia |

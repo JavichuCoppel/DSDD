@@ -231,24 +231,24 @@ Comprobado: el contraste de cada pareja, con `validar.mjs` y con la fórmula de 
 
 ### En Web
 
-- **Nivel WCAG:** AA · **Rol:** `status`, con `aria-live="polite"`. En la variante `error`, `role="alert"` y `aria-live="assertive"` sobre `Toast.Root` (por confirmar cómo lo deja cambiar Chakra).
+- **Nivel WCAG:** AA · **Rol:** `status`, con `aria-live="polite"`. En la variante `error`, `role="alert"` y `aria-live="assertive"` sobre `Toast.Root`. La región es un `role="region"` con `aria-live="polite"`, que existe antes de que llegue el aviso.
 
 **Interacción con teclado**
 
 - El foco no se mueve al aparecer.
-- Tab llega a la acción y a cerrar en su orden en la página: la región va al final del documento, y una tecla de acceso a la región (como F6) queda por confirmar.
+- Tab llega al aviso (`Toast.Root`, con `tabIndex` 0 de Chakra), a la acción y a cerrar, en su orden en la página. Alt+T lleva el foco a la región.
 - Enter activa la acción. Enter o Espacio activan cerrar. Escape cierra el toast con el foco dentro.
 
 **Lector de pantalla**
 
 - El mensaje se lee al aparecer, con el título delante si lo hay, sin interrumpir lo que esté leyendo; `error`, con prioridad.
 - Cerrar se anuncia con `accessibility.closeLabel`.
-- El icono del tipo es decorativo: el mensaje ya lo dice.
+- El icono del tipo es decorativo (`aria-hidden`): el mensaje ya lo dice.
 
 **Atributos ARIA**
 
-- `role="status"` y `aria-live="polite"`, o `role="alert"` en `error`.
-- `aria-label` en `Toast.CloseTrigger`.
+- `role="status"` y `aria-live="polite"`, o `role="alert"` y `aria-live="assertive"` en `error`.
+- `aria-label` en cerrar, con `closeLabel`.
 
 ## Reglas: siempre y nunca
 
@@ -275,95 +275,80 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 14/11/2026 | Toaster y Toast de Chakra UI v3, con una región propia del DS y DsToast con los colores y las medidas del DS |
+| Chakra UI | beta | 0.4.0 | 15/12/2026 | DsToast y DsToastRegion de @coppel/dsdd/componentes, sobre Toaster, Toast y createToaster de Chakra UI v3 con receta propia del DS |
 
 #### Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsToast` (`@coppel/dsdd/componentes`) |
 |---|---|
-| `componentId` | `data-testid` de `Toast.Root` |
-| `data.title` | `title` de `toaster.create`, que pinta `Toast.Title` |
-| `data.message` | `description` de `toaster.create`, que pinta `Toast.Description` |
-| `data.actionLabel` | `action.label` de `toaster.create`, que pinta `Toast.ActionTrigger` |
-| `bindings.open` | La vida del toast en `toaster`: `toaster.create` lo abre y `toaster.dismiss(id)` lo cierra |
-| `config.variant` | `type` de `toaster.create`: `info`, `success`, `error` o `warning` |
-| `config.persistent` | `duration: Infinity` en `toaster.create` (por confirmar el nombre en la versión que se use) |
-| `config.showIcon` | Prop `showIcon` de `DsToast`, que pinta `Toast.Indicator` |
-| `config.dismissible` | `closable` de `toaster.create`, que pinta `Toast.CloseTrigger` |
-| `accessibility.closeLabel` | `aria-label` de `Toast.CloseTrigger` |
-| `events.onClose` | `onStatusChange` de `toaster.create`, con `status` en `unmounted` (por confirmar) |
-| `events.onActionPress` | `action.onClick` de `toaster.create` |
+| `componentId` | `data-testid`, en `Toast.Root` |
+| `data.title` | `title`, que pinta `Toast.Title` |
+| `data.message` | `message`, que pinta `Toast.Description` |
+| `data.actionLabel` | `actionLabel`: pinta la acción, un `DsButton` `secondary` `sm` |
+| `bindings.open` | `open`, controlado; sin él, `defaultOpen` (solo en web, `true` por defecto) y el componente lo guarda |
+| `config.variant` | `variant`: `info`, `success`, `error` o `warning` (receta del DS) |
+| `config.persistent` | `persistent`: el aviso se crea con `duration: Infinity` |
+| `config.showIcon` | `showIcon` |
+| `config.dismissible` | `dismissible`: pinta cerrar, un `DsIconButton` `tertiary-neutral` `sm` |
+| `accessibility.closeLabel` | `closeLabel`, el `aria-label` de cerrar (por defecto «Cerrar») |
+| `events.onClose` | `onClose`: lo emite el componente al cerrarse por sí mismo (cerrar, la acción, su tiempo o Escape), no cuando `open` pasa a `false` desde fuera |
+| `events.onActionPress` | `onActionPress`: se emite al pulsar la acción, antes de cerrarse y de `onClose` |
+| Solo en web | `duration`: milisegundos en pantalla sin `persistent`. Sin ella, la duración por defecto del toaster |
 
 #### Solo en esta plataforma
 
-- La región de avisos es una por página: `createToaster` con `placement: 'top-end'`, bajo la cabecera, y `max: 1`, para que haya uno a la vez y los demás esperen en cola (por confirmar que `max` encola y no descarta).
-- En una pantalla estrecha, la región ocupa el ancho de la pantalla menos `toast.edge-offset` a cada lado.
+- **`DsToast` es declarativo** (el contrato tiene `open`): se escribe donde está la lógica que lo abre y se pinta en la región de avisos, `DsToastRegion`. Por dentro crea y cierra avisos en el toaster de Chakra (`createToaster`): la cola, el tiempo, la pausa y Escape son suyos.
+- **La región de avisos es una por página**: `<DsToastRegion />`, dentro del elemento que lleva el tema (la clase `dark` llega así al aviso) y al final de la página, para que el orden de Tab llegue a ella después del contenido. Sin región, `DsToast` avisa en la consola y no se ve. No va dentro de `DsProvider`: por encima del elemento del tema, el aviso no recibiría Coppel Dark.
+- **Arriba a la derecha** (`placement: 'top-end'`, que sigue el sentido de lectura), a `toast.edge-offset` de los bordes, y **uno a la vez** (`max: 1`): los demás esperan en cola, por orden de llegada, y entran al cerrarse el anterior. La separación bajo una cabecera fija la pone el producto.
+- En una pantalla estrecha (por debajo del punto `sm` del tema), la región ocupa el ancho de la pantalla menos `toast.edge-offset` a cada lado.
+- Alt+T lleva el foco a la región (la tecla del toaster de Chakra).
+- **Con `open` controlado**, al acabar su tiempo o al cerrarse (cerrar, la acción o Escape) el aviso se va y emite `onClose`, y quien lo usa pone `open` a `false`. Si lo deja en `true`, el aviso no reaparece: vive en el toaster, que no lo vuelve a pintar, y crearlo otra vez lo haría reaparecer sin fin si `onClose` no se atiende. Para mostrarlo de nuevo, `open` pasa a `false` y otra vez a `true`.
+- **El tiempo en pantalla** no tiene token (`toast.guia.md`, Decisiones del 14/11/2026): sin `persistent`, es la duración por defecto del toaster de Chakra, que la toma de `@zag-js/toast` (`defaultTimeouts`). En la versión que usa el paquete (Chakra UI 3.38.0, `@zag-js/toast` 1.47.0) es de **5 segundos**, la de `info`, `error` y `warning` y la de por defecto. `DsToast` crea todos los avisos con el tipo por defecto de zag y lleva la variante del DS aparte: así los cuatro tipos duran esos 5 segundos y `success` no se queda en los 2 que le da zag, que no es el tiempo largo que pide la guía. El tiempo se detiene con el cursor encima de la región o con el foco dentro, y con la pestaña oculta (`pauseOnPageIdle`). La prop `duration` (solo en web) lo cambia para un caso concreto.
 
 #### Área táctil y texto
 
 - La acción es un Button secondary `sm`: su área de pulsación es el propio botón, de `button.size.sm.height` de alto, por encima de 24 × 24 px.
-- Cerrar es un IconButton tertiary-neutral `sm`: su área de pulsación es el propio botón, 32 × 32 px, y su icono mide el del IconButton `sm`, `icon-button.size.sm.icon-size`.
-- El mensaje crece hacia abajo si aumenta el tamaño de letra del navegador. Si la acción no cabe al lado del mensaje, baja a su propia línea.
+- Cerrar es un IconButton tertiary-neutral `sm`: su área de pulsación es el propio botón, de `icon-button.size.sm.height` de lado, y su icono mide el del IconButton `sm`, `icon-button.size.sm.icon-size`.
+- El mensaje crece hacia abajo si aumenta el tamaño de letra del navegador.
 - El bloque de textos baja `toast.content-offset` para alinear su primera línea con el icono.
 
 #### Reglas de la plataforma
 
-- Los colores y las medidas salen de los tokens `toast.*`: nunca un color suelto en el componente.
-- Un toast con `action` lleva siempre `duration: Infinity`; sin acción, el tiempo largo del DS (pendiente de su token, ver el informe) y `pauseOnPageIdle`. Chakra pausa el tiempo con el cursor encima y con el foco dentro.
-- `zIndex` de la región, `toast.layer`, y su separación del borde, `toast.edge-offset`.
-- El icono de cada variante sale de la biblioteca del DSDD, no de Chakra. Cómo llega al código: PENDIENTE.
+- Los colores y las medidas salen de los tokens `toast.*` (receta `dsddToast`): nunca un color suelto en el componente. La acción y cerrar llevan los de su componente, sin tokens propios (regla 31).
+- **Las dos restricciones del contrato se avisan en la consola y se aplican**: con `actionLabel`, el aviso es persistente aunque `persistent` sea `false` (WCAG 2.2.1); persistente sin acción y sin `dismissible`, se pinta cerrar.
+- `zIndex` de la región, `toast.layer`: Chakra la fija en línea con el máximo posible, y `DsToastRegion` lo sustituye.
+- Entra y sale con un fundido de opacidad de `toast.transition-duration` y `toast.transition-easing`. Con «reducir movimiento» (`prefers-reduced-motion: reduce`), sin transición.
+- El icono de cada variante sale de la biblioteca del DSDD (`info`, `check-mark`, `alert-info` y `alert-warning`, que en el paquete son `<Icono>` `info`, `checkmark`, `error` y `aviso`), no de Chakra.
 
 ## Ejemplos de uso
 
-> **Ejemplos de referencia, sin compilar.**
+#### La región, una vez por página
+
+```
+import { DsProvider, DsToastRegion } from '@coppel/dsdd/componentes'
+
+<DsProvider>
+  <div className={tema}>        {/* el elemento que lleva la clase light o dark */}
+    <App />
+    <DsToastRegion />
+  </div>
+</DsProvider>
+```
 
 #### Uso
 
 ```
-toaster.create({ type: 'success', description: 'Agregaste el producto a tu carrito' })
+import { DsToast, DsButton } from '@coppel/dsdd/componentes'
 
-toaster.create({
-  type: 'success',
-  description: 'Eliminaste el producto de tu carrito',
-  action: { label: 'Deshacer', onClick: deshacer },
-  duration: Infinity,
-})
-```
+const [agregado, setAgregado] = useState(false)
 
-#### Componente
+<DsButton onClick={() => { agregar(); setAgregado(true) }}>Agregar al carrito</DsButton>
+<DsToast open={agregado} onClose={() => setAgregado(false)} variant="success"
+  message="Agregaste el producto a tu carrito" />
 
-```
-import { createToaster, Toaster, Toast, Portal, Stack } from '@chakra-ui/react'
-// Iconos info, check-mark, alert-info y alert-warning de la biblioteca del DSDD. Cómo llegan al código: PENDIENTE
-import { iconosToast } from './iconos'
-
-export const toaster = createToaster({ placement: 'top-end', max: 1, pauseOnPageIdle: true })
-
-export function DsToaster({ closeLabel = 'Cerrar', showIcon = true }) {
-  return (
-    <Portal>
-      <Toaster toaster={toaster} zIndex="var(--toast-layer)" insetInline="var(--toast-edge-offset)">
-        {(toast) => {
-          const Icono = iconosToast[toast.type]
-          return (
-            <Toast.Root bg={`var(--toast-${toast.type}-bg-default)`} borderColor={`var(--toast-${toast.type}-border-default)`}
-              borderWidth="var(--toast-border-width)" rounded="var(--toast-radius)" boxShadow="var(--toast-shadow)"
-              minW="var(--toast-min-width)" maxW="var(--toast-max-width)" gap="var(--toast-gap)"
-              role={toast.type === 'error' ? 'alert' : 'status'} aria-live={toast.type === 'error' ? 'assertive' : 'polite'}>
-              {showIcon && <Toast.Indicator><Icono /></Toast.Indicator>}
-              <Stack pt="var(--toast-content-offset)" gap="var(--toast-content-gap)" flex="1">
-                {toast.title && <Toast.Title>{toast.title}</Toast.Title>}
-                <Toast.Description>{toast.description}</Toast.Description>
-              </Stack>
-              {toast.action && <Toast.ActionTrigger asChild><Button variant="secondary" size="sm">{toast.action.label}</Button></Toast.ActionTrigger>}
-              {toast.closable !== false && <Toast.CloseTrigger aria-label={closeLabel} />}
-            </Toast.Root>
-          )
-        }}
-      </Toaster>
-    </Portal>
-  )
-}
+// Con acción: es persistente
+<DsToast open={eliminado} onClose={() => setEliminado(false)} variant="success" persistent
+  message="Eliminaste el producto de tu carrito" actionLabel="Deshacer" onActionPress={deshacer} />
 ```
 
 ## Traducción a Figma
@@ -426,6 +411,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 | 0.1.0 | 14/11/2026 | Beta | Primera versión, desde el inventario del Toast v2.0.0 de Figma |
 | 0.2.0 | 16/11/2026 | Beta | Cerrar es un IconButton y la acción un Button secondary (regla 31) |
 | 0.3.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.4.0 | 15/12/2026 | Beta | El componente React del paquete, `DsToast` con su región `DsToastRegion` (CDS-T116 F5, T4): declarativo sobre el toaster de Chakra, uno a la vez, la duración por defecto de la plataforma igual en los cuatro tipos, `error` anunciado con prioridad, la acción y cerrar con `DsButton` y `DsIconButton`, y las restricciones del contrato aplicadas |
 
 ## Contrato completo · JSON
 
@@ -666,5 +652,5 @@ Contenido íntegro de `componentes/toast/toast.contrato.json`, con SHA-1 `82fd55
 |---|---|
 | `componentes/toast/toast.contrato.json` | `82fd55e6dc0f52e15aa396e54c7f6c5e180bb8c9` |
 | `componentes/toast/toast.guia.md` | `c765b9b8f8b38f0d7f106295300f109f32681dc7` |
-| `componentes/toast/toast.web.md` | `7ad72af2bf4c829dc2d731bfb72bd9d9ee36af58` |
+| `componentes/toast/toast.web.md` | `a784263fa7fde7cf62a79edf57249884c06501c7` |
 | `tokens/componentes/toast.tokens.json` | `1be61f24a6229ada5c2e40e5d0d471ce6b9ee81c` |

@@ -3,7 +3,8 @@
 // activado; bindings.selected es `selected` (pinta aria-pressed) y events.onSelectedChange se llama con el valor contrario al pulsar;
 // events.onPress es onClick y accessibility.hint, hint.
 import React, { forwardRef } from 'react'
-import { Button, Portal, Tooltip, useSlotRecipe } from '@chakra-ui/react'
+import { Button } from '@chakra-ui/react'
+import { DsTooltip } from './DsTooltip.jsx'
 import { Cargando } from './iconos.jsx'
 import { usePista } from './pista.jsx'
 import { CONMUTABLES, recetas } from '../generado/componentes/recetas.mjs'
@@ -31,24 +32,8 @@ export const DsIconButton = forwardRef(function DsIconButton(props, ref) {
       {conmuta && selected && selectedIcon ? selectedIcon : children}
     </Button>
   )
-  const conTooltip = !tooltip || !nombre ? boton : <ConTooltip texto={nombre}>{boton}</ConTooltip>
+  // El tooltip ES el DsTooltip (regla 31): repite el nombre al pasar el cursor y al llegar con el teclado, sin sustituirlo
+  const conTooltip = !tooltip || !nombre ? boton : <DsTooltip text={nombre}>{boton}</DsTooltip>
   return pista ? <>{conTooltip}{pista}</> : conTooltip
 })
 
-// El Tooltip del DSDD alrededor del botón: aparece al pasar el cursor y al llegar con el teclado, y repite el nombre; no lo sustituye
-function ConTooltip({ texto, children }) {
-  const estilos = useSlotRecipe({ key: 'dsddTooltip' })()
-  return (
-    <Tooltip.Root openDelay={300} closeDelay={100} positioning={{ placement: 'top' }}>
-      <Tooltip.Trigger asChild>{children}</Tooltip.Trigger>
-      <Portal>
-        <Tooltip.Positioner>
-          <Tooltip.Content css={estilos.contenido}>
-            <Tooltip.Arrow css={estilos.flecha}><Tooltip.ArrowTip /></Tooltip.Arrow>
-            {texto}
-          </Tooltip.Content>
-        </Tooltip.Positioner>
-      </Portal>
-    </Tooltip.Root>
-  )
-}

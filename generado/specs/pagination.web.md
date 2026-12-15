@@ -245,7 +245,7 @@ Ninguna.
 
 ##### En Web
 
-- **Nivel WCAG:** AA · **Rol:** `link`, el nativo de `<a href>`; `button` si es un botón.
+- **Nivel WCAG:** AA · **Rol:** `link`, el nativo de `<a href>`, con `getHref`; `button` si es un botón (sin `getHref`).
 
 **Lector de pantalla**
 
@@ -307,18 +307,18 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 18/11/2026 | Pagination.Item de Chakra UI v3, dentro del Pagination del DS |
+| Chakra UI | beta | 0.2.0 | 15/12/2026 | DsPagination.Item de @coppel/dsdd/componentes, sobre Pagination.Item de Chakra UI v3, dentro del DsPagination |
 
 ##### Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsPagination.Item` (`@coppel/dsdd/componentes`) |
 |---|---|
-| `componentId` | `data-testid` en `Pagination.Item` |
-| `data.page` | `value` de `Pagination.Item`, y su texto |
-| `config.size` | El `size` del Pagination |
-| `state.selected` | Lo calcula el Pagination desde `page`; Chakra lo expone como `data-selected` (por confirmar) y el DS añade `aria-current="page"` |
-| `state.disabled` | `disabled` (botón) o `aria-disabled="true"` sin `href` (enlace) |
-| `accessibility.label` | `aria-label` de `Pagination.Item`, «Página 3» por defecto |
+| `componentId` | `data-testid`, que llega con `getItemProps(página)` del `DsPagination` |
+| `data.page` | `page`, que pone el `DsPagination`; es el `value` de `Pagination.Item` y su texto, sin separador de miles |
+| `config.size` | El `size` del `DsPagination`, igual en todos sus números |
+| `state.selected` | Lo calcula el Pagination desde `page`: `aria-current="page"` y `data-selected` (los pone Chakra) |
+| `state.disabled` | `disabled` en `getItemProps(página)`: `disabled` en un botón, o `aria-disabled="true"` sin `href` en un enlace |
+| `accessibility.label` | `aria-label`, en `getItemProps(página)`; por defecto «Página 3» |
 
 ##### Área táctil y texto
 
@@ -329,21 +329,22 @@ Estado en Web según el contrato: `beta`.
 
 ##### Reglas de la plataforma
 
-- Es un `<a href>` si la página tiene dirección y un `<button type="button">` si no: lo decide el `type` del Pagination.
+- Es un `<a href>` si el `DsPagination` tiene `getHref` y un `<button type="button">` si no.
+- Lo pinta el `DsPagination`: fuera de él no se pinta y avisa en la consola.
 - La página actual lleva `aria-current="page"`, y el texto en seminegrita sale de `pagination-item.selected-font-weight`.
+- Deshabilitado no responde al cursor ni avisa: un enlace deshabilitado no lleva a ninguna parte aunque se pulse.
 - El color pasa de un estado a otro en `pagination-item.transition-duration`, con `pagination-item.transition-easing`; con `prefers-reduced-motion: reduce`, sin transición.
 - El anillo de foco, con `:focus-visible`: solo al llegar con el teclado.
 
 #### Ejemplos de uso
 
-> **Ejemplo de referencia, sin compilar.**
-
-##### Chakra UI · Un número
+##### Lo que llega a un número
 
 ```tsx
-<Pagination.Item type="page" value={3} aria-label="Página 3" aria-current={page === 3 ? 'page' : undefined} data-testid="search-results-page-3">
-  3
-</Pagination.Item>
+import { DsPagination } from '@coppel/dsdd/componentes'
+
+<DsPagination totalPages={10} page={page} onPageChange={setPage}
+  getItemProps={(p) => ({ 'data-testid': `search-results-page-${p}`, disabled: p === cargando })} />
 ```
 
 #### Traducción a Figma
@@ -401,6 +402,7 @@ Ninguna.
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 18/11/2026 | Beta | Propuesta de /dsdd. Sustituye a la celda `.IconButton` del Pagination de producción |
+| 0.2.0 | 15/12/2026 | Beta | El componente React del paquete: `DsPagination.Item`, sobre el `Pagination.Item` de Chakra, que pinta el `DsPagination` (CDS-T116 F5, tanda T4). Sus props llegan con `getItemProps` del Pagination. Resuelto el «por confirmar» de `state.selected`: Chakra pone `data-selected` y `aria-current="page"` en la actual |
 
 #### Contrato completo · JSON
 
@@ -636,85 +638,70 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 18/11/2026 | Pagination de Chakra UI v3 (Root, PrevTrigger, Items, Item, Ellipsis, PageText y NextTrigger), con el IconButton del DS en las flechas |
+| Chakra UI | beta | 0.2.0 | 15/12/2026 | DsPagination de @coppel/dsdd/componentes, sobre Pagination de Chakra UI v3 (Root, Item y su contexto) con la receta del DS, y el DsIconButton del paquete en las flechas |
 
 #### Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsPagination` (`@coppel/dsdd/componentes`) |
 |---|---|
-| `componentId` | `data-testid` en `Pagination.Root` |
-| `data.totalPages` | `count` de `Pagination.Root`, con `pageSize={1}`: Chakra cuenta elementos, y con una página por elemento el total es el de páginas |
-| `bindings.page` | `page` de `Pagination.Root` (controlado) |
-| `config.variant` | `numbered`: `Pagination.Items` con su `Pagination.Item` y su `Pagination.Ellipsis`; `compact`: `Pagination.PageText`, con el texto «Página 3 de 10» (el formato, por confirmar) |
-| `config.size` | `size` de la receta del DS, que pasa el mismo `size` al IconButton de las flechas y a cada número |
-| `config.siblingCount` | `siblingCount` de `Pagination.Root` |
-| `config.fullWidth` | Prop propia `fullWidth` de la receta: `width="full"` y `justify="space-between"` en la fila |
-| `accessibility.label` | `aria-label` del `<nav>` que pinta `Pagination.Root` (por confirmar que lo admite; si no, un `<nav>` alrededor) |
-| `events.onPageChange` | `onPageChange` de `Pagination.Root`, que recibe `{ page }`: se pasa `details.page` |
+| `componentId` | `data-testid` (en el `<nav>`) |
+| `data.totalPages` | `totalPages`: es el `count` de `Pagination.Root`, con `pageSize={1}` (Chakra cuenta elementos, y con una página por elemento el total es el de páginas). Si no es un entero de 2 en adelante, no se pinta nada |
+| `bindings.page` | `page` (controlado) o `defaultPage` (sin controlar). Fuera de rango se lleva a la página más cercana (0 o un negativo, a la 1; más que el total, a la última), y lo que no es un número, a la 1 |
+| `config.variant` | `variant`: `numbered`, los números con su elipsis; `compact`, el texto «Página 3 de 10» entre las flechas |
+| `config.size` | `size`, de la receta del DS; pasa el mismo `size` al `DsIconButton` de las flechas y a cada número |
+| `config.siblingCount` | `siblingCount`, el de `Pagination.Root`. Un negativo cuenta como 0 |
+| `config.fullWidth` | `fullWidth`, de la receta: la fila ocupa el ancho, las flechas a los extremos y los números centrados entre las dos |
+| `accessibility.label` | `aria-label` del `<nav>` que pinta `Pagination.Root`; por defecto «Paginación» |
+| `events.onPageChange` | `onPageChange`, que recibe el número de la página nueva (no el objeto de Chakra). No se llama al pulsar la página actual ni una flecha deshabilitada |
+| `anatomy.previous` · `anatomy.next` | El `DsIconButton` del paquete, `variant="tertiary-neutral"` y del `size` del Pagination, con los iconos `chevron-left` y `chevron-right` y los nombres «Página anterior» y «Página siguiente» |
 
 #### Solo en esta plataforma
 
 | Propiedad | Tipo | Por defecto | Por qué solo aquí |
 |---|---|---|---|
-| Enlaces o botones | `type`: `link` o `button` (por confirmar) | `link` si hay dirección | Si cada página tiene su dirección (`?page=3`), cada número y cada flecha es un `<a href>`: se puede abrir en otra pestaña, compartir y lo rastrean los buscadores, como en GOV.UK y USWDS. Si la página es un estado de la pantalla, `<button>`. El evento es el mismo. |
-| Dirección de cada página | `getHref(page)` (por confirmar) | — | Con `type="link"`, la función que da la dirección de cada página. |
-| Variante por ancho | Media query | `compact` por debajo del punto de corte `sm` de la rejilla | En web cambia el ancho de la ventana; en las apps no hay Pagination. |
+| Dirección de cada página | `getHref(página)`, que devuelve la dirección | — | Si cada página tiene su dirección (`?page=3`), cada número y cada flecha es un `<a href>`: se puede abrir en otra pestaña, compartir y lo rastrean los buscadores, como en GOV.UK y USWDS. Sin `getHref`, botones. `onPageChange` se llama igual. |
+| Props de un número | `getItemProps(página)`, que devuelve `data-testid`, `aria-label` o `disabled` | — | Los números los pinta el Pagination: así llega a cada uno su `componentId`, su nombre accesible o su `state.disabled` (ver PaginationItem). |
+| Variante por ancho | Media query | `compact` por debajo del punto de corte `sm` de la rejilla | La pone quien usa el componente, con el ancho de la ventana; en las apps no hay Pagination. |
 
 #### Área táctil y texto
 
 - Cada flecha es un IconButton: su área es la del IconButton de su tamaño (ver el IconButton).
-- Cada número en `sm`: su área táctil, 32 × 32 px, la de la píldora.
-- Cada número en `md`: su área táctil, 40 × 40 px.
+- Cada número en `sm`: su área táctil, 32 × 32 px como mínimo, la de la píldora.
+- Cada número en `md`: su área táctil, 40 × 40 px como mínimo.
 - Las áreas no se pisan: entre dos piezas de la fila queda `pagination.gap`.
 - El texto crece si aumenta el tamaño de letra del navegador; la píldora crece con él y la fila pasa a la línea siguiente si no cabe.
 
 #### Reglas de la plataforma
 
-- Marcado: `<nav aria-label="Paginación">` con una lista; cada número y cada flecha en su elemento de la lista, y la elipsis en un elemento con `aria-hidden="true"`.
-- La página actual lleva `aria-current="page"`. Es un enlace como los demás (GOV.UK y USWDS), y pulsarlo no emite `onPageChange`.
-- Las flechas en el límite se deshabilitan con `disabled` (botón) o `aria-disabled="true"` sin `href` (enlace): no desaparecen.
-- Los colores y las medidas salen de los tokens `pagination.*` y `pagination-item.*`, y los de las flechas, de `icon-button.*`; nunca un color suelto.
+- Marcado: `<nav aria-label="Paginación">` con una lista (`<ul>`); cada número y cada flecha en su `<li>`, y la elipsis en un `<li>` con `aria-hidden="true"`.
+- La página actual lleva `aria-current="page"`. Es un enlace o un botón como los demás (GOV.UK y USWDS), y pulsarlo no emite `onPageChange`.
+- Las flechas en el límite se deshabilitan con `disabled` (botón) o `aria-disabled="true"` sin `href` (enlace): no desaparecen ni se mueven.
+- Los colores y las medidas salen de los tokens `pagination.*` y `pagination-item.*`; los de las flechas, de la receta del `DsIconButton` (`icon-button.*`): el Pagination no lleva tokens propios para ellas.
 - Con `data.totalPages` en 1, no se pinta nada.
+- Con `compact` y un `siblingCount`, avisa en la consola: compact no enseña números (el aviso del contrato).
 
 ## Ejemplos de uso
 
-> **Ejemplos de referencia, sin compilar.** La receta lee los tokens `pagination.*`, `pagination-item.*` e `icon-button.*` del tema del DS. Los nombres de Chakra UI v3 son los de su documentación; lo marcado «por confirmar», sin comprobar.
-
-#### Chakra UI · Con dirección por página
+#### Con dirección por página
 
 ```tsx
-import { Pagination, ButtonGroup } from '@chakra-ui/react'
-import { IconButton } from '@coppel/dsdd' // el IconButton del DS
-// Iconos chevron-left y chevron-right de la biblioteca del DSDD. Cómo llegan al código: PENDIENTE
-import { IconChevronLeft, IconChevronRight } from './iconos'
+import { DsPagination } from '@coppel/dsdd/componentes'
 
-<Pagination.Root count={totalPages} pageSize={1} page={page} siblingCount={1} type="link"
-  getHref={(p) => `?page=${p}`} onPageChange={(d) => setPage(d.page)} aria-label="Paginación" data-testid="search-results-pagination">
-  <ButtonGroup size="md">
-    <Pagination.PrevTrigger asChild>
-      <IconButton variant="tertiary-neutral" size="md" aria-label="Página anterior"><IconChevronLeft aria-hidden /></IconButton>
-    </Pagination.PrevTrigger>
-    <Pagination.Items render={(p) => <Pagination.Item {...p} aria-label={`Página ${p.value}`}>{p.value}</Pagination.Item>} />
-    <Pagination.NextTrigger asChild>
-      <IconButton variant="tertiary-neutral" size="md" aria-label="Página siguiente"><IconChevronRight aria-hidden /></IconButton>
-    </Pagination.NextTrigger>
-  </ButtonGroup>
-</Pagination.Root>
+<DsPagination totalPages={totalPages} page={page} onPageChange={setPage} getHref={(p) => `?page=${p}`}
+  aria-label="Paginación de los resultados" data-testid="search-results-pagination" />
 ```
 
-#### Chakra UI · Compact
+#### Compact, por debajo del punto de corte sm
 
 ```tsx
-// Por debajo del punto de corte sm: las flechas con «Página 3 de 10»
-<Pagination.Root count={totalPages} pageSize={1} page={page} onPageChange={(d) => setPage(d.page)} aria-label="Paginación">
-  <Pagination.PrevTrigger asChild>
-    <IconButton variant="tertiary-neutral" size="md" aria-label="Página anterior"><IconChevronLeft aria-hidden /></IconButton>
-  </Pagination.PrevTrigger>
-  <Text>Página {page} de {totalPages}</Text>
-  <Pagination.NextTrigger asChild>
-    <IconButton variant="tertiary-neutral" size="md" aria-label="Página siguiente"><IconChevronRight aria-hidden /></IconButton>
-  </Pagination.NextTrigger>
-</Pagination.Root>
+<DsPagination variant="compact" size="sm" totalPages={totalPages} page={page} onPageChange={setPage} />
+```
+
+#### Sin controlar, con la página pedida deshabilitada mientras carga
+
+```tsx
+<DsPagination totalPages={24} defaultPage={1} onPageChange={cargar}
+  getItemProps={(p) => (p === cargando ? { disabled: true } : { 'data-testid': `search-results-page-${p}` })} />
 ```
 
 ## Traducción a Figma
@@ -774,6 +761,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 18/11/2026 | Beta | Primera versión, desde el Pagination de producción como inventario de casos: las flechas son IconButton tertiary-neutral y cada número, un PaginationItem |
+| 0.2.0 | 15/12/2026 | Beta | El componente React del paquete: `DsPagination`, sobre el Pagination de Chakra con la receta del DS y el `DsIconButton` en las flechas (CDS-T116 F5, tanda T4). Resueltos los «por confirmar»: `aria-label` va en el `<nav>` que pinta Chakra; enlace o botón lo decide `getHref`, sin prop `type`; el texto de `compact` es «Página 3 de 10». Saneadas las entradas límite (total, página y `siblingCount`) |
 
 ## Contrato completo · JSON
 
@@ -981,9 +969,9 @@ Contenido íntegro de `componentes/pagination/pagination.contrato.json`, con SHA
 |---|---|
 | `componentes/pagination/pagination.contrato.json` | `9673dfbcb76162749ad1c696b638b4c753748e28` |
 | `componentes/pagination/pagination.guia.md` | `531f2daca628fd305fe4b9c13761a961303d7423` |
-| `componentes/pagination/pagination.web.md` | `f14b4e43c909cce61b7090de0d4420c622f5afde` |
+| `componentes/pagination/pagination.web.md` | `771678b8dcb7143559cf3f54f2a1d80326d78370` |
 | `tokens/componentes/pagination.tokens.json` | `d8691e6d04e0ab0b42b8d11c0a6f3ca69e0c5dbd` |
 | `componentes/pagination-item/pagination-item.contrato.json` | `f3121eacfd8c76ec3649a3e905d4c0e3ed9cdcd7` |
 | `componentes/pagination-item/pagination-item.guia.md` | `e8952218187c3d652557652a755bb7d3db0b48ac` |
-| `componentes/pagination-item/pagination-item.web.md` | `9c217b3739c52e5c8f2adf25c51aecabe2c8790a` |
+| `componentes/pagination-item/pagination-item.web.md` | `d7a944e487b2c4ea4827dd5fbbbe5e7f8a61adef` |
 | `tokens/componentes/pagination-item.tokens.json` | `28d2e3f4eb83dfc90deaf7ed504966437ece763d` |

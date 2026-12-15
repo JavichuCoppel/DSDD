@@ -83,7 +83,9 @@ async function abrirPagina(cdp, url, ancho, alto) {
   const accesibilidad = async () => {
     await s('Accessibility.enable')
     const { nodes } = await s('Accessibility.getFullAXTree')
-    return nodes.filter((n) => !n.ignored).map((n) => ({ rol: (n.role && n.role.value) || '', nombre: String((n.name && n.name.value) || ''), descripcion: String((n.description && n.description.value) || '') }))
+    // nivel: el `level` de un encabezado (o de un elemento de árbol), el que anuncia el lector; null si el nodo no lo tiene (tanda T4)
+    const nivel = (n) => { const p = (n.properties || []).find((x) => x.name === 'level'); return p && p.value ? Number(p.value.value) : null }
+    return nodes.filter((n) => !n.ignored).map((n) => ({ rol: (n.role && n.role.value) || '', nombre: String((n.name && n.name.value) || ''), descripcion: String((n.description && n.description.value) || ''), nivel: nivel(n) }))
   }
   return { ev, tecla, avisos, captura, esquema, cambiarAncho, accesibilidad }
 }

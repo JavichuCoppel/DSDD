@@ -1,28 +1,28 @@
 ---
-# BORRADOR (18/11/2026). Lo propio de web; el contrato común está en pagination-item.contrato.json y la guía en pagination-item.guia.md.
+# IMPLEMENTADO (15/12/2026). Lo propio de web; el contrato común está en pagination-item.contrato.json y la guía en pagination-item.guia.md.
 component: pagination-item
 platform: web
 technologies:
   chakra-ui:
     name: Chakra UI
     status: beta
-    version: 0.1.0
-    updated: 18/11/2026
-    base: Pagination.Item de Chakra UI v3, dentro del Pagination del DS
+    version: 0.2.0
+    updated: 15/12/2026
+    base: DsPagination.Item de @coppel/dsdd/componentes, sobre Pagination.Item de Chakra UI v3, dentro del DsPagination
 ---
 
 # PaginationItem · Web
 
 ## Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsPagination.Item` (`@coppel/dsdd/componentes`) |
 |---|---|
-| `componentId` | `data-testid` en `Pagination.Item` |
-| `data.page` | `value` de `Pagination.Item`, y su texto |
-| `config.size` | El `size` del Pagination |
-| `state.selected` | Lo calcula el Pagination desde `page`; Chakra lo expone como `data-selected` (por confirmar) y el DS añade `aria-current="page"` |
-| `state.disabled` | `disabled` (botón) o `aria-disabled="true"` sin `href` (enlace) |
-| `accessibility.label` | `aria-label` de `Pagination.Item`, «Página 3» por defecto |
+| `componentId` | `data-testid`, que llega con `getItemProps(página)` del `DsPagination` |
+| `data.page` | `page`, que pone el `DsPagination`; es el `value` de `Pagination.Item` y su texto, sin separador de miles |
+| `config.size` | El `size` del `DsPagination`, igual en todos sus números |
+| `state.selected` | Lo calcula el Pagination desde `page`: `aria-current="page"` y `data-selected` (los pone Chakra) |
+| `state.disabled` | `disabled` en `getItemProps(página)`: `disabled` en un botón, o `aria-disabled="true"` sin `href` en un enlace |
+| `accessibility.label` | `aria-label`, en `getItemProps(página)`; por defecto «Página 3» |
 
 ## Área táctil y texto
 
@@ -33,14 +33,16 @@ technologies:
 
 ## Reglas de la plataforma
 
-- Es un `<a href>` si la página tiene dirección y un `<button type="button">` si no: lo decide el `type` del Pagination.
+- Es un `<a href>` si el `DsPagination` tiene `getHref` y un `<button type="button">` si no.
+- Lo pinta el `DsPagination`: fuera de él no se pinta y avisa en la consola.
 - La página actual lleva `aria-current="page"`, y el texto en seminegrita sale de `pagination-item.selected-font-weight`.
+- Deshabilitado no responde al cursor ni avisa: un enlace deshabilitado no lleva a ninguna parte aunque se pulse.
 - El color pasa de un estado a otro en `pagination-item.transition-duration`, con `pagination-item.transition-easing`; con `prefers-reduced-motion: reduce`, sin transición.
 - El anillo de foco, con `:focus-visible`: solo al llegar con el teclado.
 
 ## Accesibilidad
 
-- **Nivel WCAG:** AA · **Rol:** `link`, el nativo de `<a href>`; `button` si es un botón.
+- **Nivel WCAG:** AA · **Rol:** `link`, el nativo de `<a href>`, con `getHref`; `button` si es un botón (sin `getHref`).
 
 **Lector de pantalla**
 
@@ -49,14 +51,13 @@ technologies:
 
 ## Código
 
-> **Ejemplo de referencia, sin compilar.**
-
-### Chakra UI · Un número
+### Lo que llega a un número
 
 ```tsx
-<Pagination.Item type="page" value={3} aria-label="Página 3" aria-current={page === 3 ? 'page' : undefined} data-testid="search-results-page-3">
-  3
-</Pagination.Item>
+import { DsPagination } from '@coppel/dsdd/componentes'
+
+<DsPagination totalPages={10} page={page} onPageChange={setPage}
+  getItemProps={(p) => ({ 'data-testid': `search-results-page-${p}`, disabled: p === cargando })} />
 ```
 
 ## Ciclo de vida
@@ -64,3 +65,4 @@ technologies:
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 18/11/2026 | Beta | Propuesta de /dsdd. Sustituye a la celda `.IconButton` del Pagination de producción |
+| 0.2.0 | 15/12/2026 | Beta | El componente React del paquete: `DsPagination.Item`, sobre el `Pagination.Item` de Chakra, que pinta el `DsPagination` (CDS-T116 F5, tanda T4). Sus props llegan con `getItemProps` del Pagination. Resuelto el «por confirmar» de `state.selected`: Chakra pone `data-selected` y `aria-current="page"` en la actual |

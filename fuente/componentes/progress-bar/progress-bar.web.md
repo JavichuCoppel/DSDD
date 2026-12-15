@@ -6,8 +6,8 @@ technologies:
   chakra-ui:
     name: Chakra UI
     status: beta
-    version: 0.3.0
-    updated: 10/12/2026
+    version: 0.3.1
+    updated: 15/12/2026
     base: DsProgressBar de @coppel/dsdd/componentes, un chakra.div con rol progressbar y una slotRecipe propia del DS
 ---
 
@@ -67,8 +67,6 @@ technologies:
 
 ## Código
 
-> **Ejemplos de referencia, sin compilar.**
-
 ### Determinada
 
 ```jsx
@@ -106,3 +104,4 @@ import { DsProgressBar } from '@coppel/dsdd/componentes'
 | 0.1.0 | 14/11/2026 | Beta | Primera versión, desde el inventario de los Figma de producción |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.3.0 | 10/12/2026 | Beta | Componente implementado (`DsProgressBar`): slot recipe `dsddProgressBar`, JSX con `useId` para aria-labelledby, inline style `--ds-pb-pct`, track y stop solo cuando `pct < 100`; historia `Variantes` con uso sin etiqueta visible |
+| 0.3.1 | 15/12/2026 | Beta | Los ejemplos de «Código» son los del componente del paquete: ya no llevan el aviso de que eran solo de referencia |

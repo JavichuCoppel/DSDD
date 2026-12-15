@@ -231,17 +231,17 @@ Comprobado: el contraste de cada pareja, con `validar.mjs` y con la fórmula de 
 
 - El foco no se mueve al aparecer.
 - Tab llega a la acción principal y después a la secundaria. Enter o Espacio las activan.
-- Si la persona quitó lo último que había (el último producto del carrito), el foco va al título, con `tabIndex={-1}`, o a la acción principal.
+- Si la persona quitó lo último que había (el último producto del carrito), el foco va al título o a la acción principal. El título ya lleva `tabIndex={-1}`: se enfoca con `ref.current.querySelector('[data-dsdd-empty-state-title]').focus()`, con la `ref` de `DsEmptyState`, que es la del bloque.
 
 **Lector de pantalla**
 
 - El título se lee como encabezado del nivel de `headingLevel`.
-- La ilustración no se lee: `aria-hidden="true"` en el SVG.
+- La ilustración no se lee: `EmptyState.Indicator` lleva `aria-hidden="true"`, así que el SVG queda oculto aunque llegue sin él.
 
 **Atributos ARIA**
 
 - `role="status"` en `EmptyState.Root`.
-- `aria-hidden="true"` en el SVG de la ilustración.
+- `aria-hidden="true"` en `EmptyState.Indicator`, el que envuelve la ilustración.
 
 ## Reglas: siempre y nunca
 
@@ -272,27 +272,28 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 20/11/2026 | EmptyState de Chakra UI v3, con DsEmptyState y los colores y las medidas del DS |
+| Chakra UI | beta | 0.2.0 | 15/12/2026 | DsEmptyState de @coppel/dsdd/componentes, sobre el EmptyState de Chakra UI v3 con una receta propia del DS y acciones DsButton |
 
 #### Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsEmptyState` (`@coppel/dsdd/componentes`) |
 |---|---|
-| `componentId` | `data-testid` de `EmptyState.Root` |
-| `data.illustration` | Prop `illustration` de `DsEmptyState`: el spot o el icono, dentro de `EmptyState.Indicator` |
-| `data.title` | Prop `title`, que pinta `EmptyState.Title` |
-| `data.description` | Prop `description`, que pinta `EmptyState.Description` |
-| `data.primaryActionLabel` | Prop `primaryActionLabel`: el texto de un `Button` primary |
-| `data.secondaryActionLabel` | Prop `secondaryActionLabel`: el texto de un `Button` secondary |
-| `config.size` | Prop `size` de `DsEmptyState`: `sm` o `lg` |
-| `accessibility.headingLevel` | Prop `headingLevel`, que elige la etiqueta de `EmptyState.Title` (`h2` a `h6`) |
-| `events.onPrimaryActionPress` | Prop `onPrimaryActionPress`, al `onClick` del Button primary |
-| `events.onSecondaryActionPress` | Prop `onSecondaryActionPress`, al `onClick` del Button secondary |
+| `componentId` | `data-testid`, en el bloque (`EmptyState.Root`) |
+| `data.illustration` | `illustration`: el spot o el icono como elemento, dentro de `EmptyState.Indicator`, que lo oculta al lector |
+| `data.title` | `title`: el texto de `EmptyState.Title`. Sin él no se pinta el encabezado y se avisa en la consola |
+| `data.description` | `description`: el texto de `EmptyState.Description` |
+| `data.primaryActionLabel` | `primaryActionLabel`: el texto de un `DsButton` primary |
+| `data.secondaryActionLabel` | `secondaryActionLabel`: el texto de un `DsButton` secondary. Sin `primaryActionLabel` no se pinta y se avisa en la consola |
+| `config.size` | `size`: `sm` o `lg` (receta del DS). Las acciones van en `md` con `lg` y en `sm` con `sm` |
+| `accessibility.headingLevel` | `headingLevel`: la etiqueta del título, de `h2` a `h6`. Fuera de 2 a 6 se queda en `h2` y se avisa en la consola |
+| `events.onPrimaryActionPress` | `onPrimaryActionPress`, al pulsar el `DsButton` primary, sin argumentos |
+| `events.onSecondaryActionPress` | `onSecondaryActionPress`, al pulsar el `DsButton` secondary, sin argumentos |
 
 #### Solo en esta plataforma
 
 - En una página, el `lg` ocupa el sitio del listado o del contenido, bajo el título de la página, y el pie de la página sigue en su sitio.
-- En una pantalla estrecha, si las dos acciones no caben en una fila, se apilan a todo el ancho del bloque, con la principal arriba.
+- En una pantalla estrecha, si las dos acciones no caben en una fila, se apilan a todo el ancho del bloque, con la principal arriba. `DsEmptyState` lo hace solo: el grupo de acciones mide lo que sus botones mientras caben, y si no, el ancho del bloque, y cada botón se estira a su fila.
+- Un `lg` sin `illustration` avisa en la consola (la restricción del contrato es un aviso, no un error), y se pinta empezando por el título.
 
 #### Área táctil y texto
 
@@ -302,17 +303,19 @@ Estado en Web según el contrato: `beta`.
 
 #### Reglas de la plataforma
 
-- Los colores y las medidas salen de los tokens `empty-state.*`, y los de las acciones, de los del Button: nunca un color suelto en el componente.
-- El spot y el icono salen de la biblioteca del DSDD como SVG, no de Chakra. Cómo llegan al código: PENDIENTE, como los iconos de los demás componentes.
+- Los colores y las medidas salen de los tokens `empty-state.*`, y los de las acciones, de los del Button, porque son `DsButton`: nunca un color suelto en el componente.
+- El spot y el icono salen de la biblioteca del DSDD como SVG, no de Chakra. Cómo llegan al código: PENDIENTE, como los iconos de los demás componentes. Mientras, llegan como elemento: su línea va con `currentColor` (`empty-state.illustration.icon.default`) y el círculo de color de un spot, con `var(--spot-accent)` (`empty-state.illustration.accent`), que el componente pone en el indicador.
 - `EmptyState.Root` lleva `role="status"`. Al sustituir una lista por el EmptyState (una búsqueda sin resultados), la región ya tiene que estar en la página o aparecer en el mismo cambio, para que el lector la anuncie.
 
 ## Ejemplos de uso
 
-> **Ejemplos de referencia, sin compilar.**
-
 #### Uso
 
 ```
+import { DsEmptyState } from '@coppel/dsdd/componentes'
+// Spots e iconos de la biblioteca del DSDD. Cómo llegan al código: PENDIENTE (CDS-T16)
+import { SpotCarrito, SpotError, IconoNotificaciones } from './ilustraciones'
+
 <DsEmptyState
   data-testid="cart-empty-state"
   size="lg"
@@ -323,50 +326,22 @@ Estado en Web según el contrato: `beta`.
   onPrimaryActionPress={irAProductos}
 />
 
+// Dentro de una sección con su propio encabezado h2: el título es un h3, y sin acciones porque no hay nada que hacer
 <DsEmptyState size="sm" illustration={<IconoNotificaciones />} title="Aún no tienes notificaciones" headingLevel={3} />
 ```
 
-#### Componente
+#### Lo que no se pudo cargar
 
 ```
-import { EmptyState, HStack } from '@chakra-ui/react'
-import { Button } from './button'
-
-export function DsEmptyState({ size = 'lg', illustration, title, description, primaryActionLabel, secondaryActionLabel,
-  onPrimaryActionPress, onSecondaryActionPress, headingLevel = 2, ...props }) {
-  const t = (n) => `var(--empty-state-size-${size}-${n})`
-  const talla = size === 'lg' ? 'md' : 'sm'
-  return (
-    <EmptyState.Root role="status" {...props} maxW={t('max-width')} mx="auto"
-      py={t('padding-vertical')} px={t('padding-horizontal')} textAlign="center">
-      <EmptyState.Content gap="0" alignItems="center">
-        {illustration && (
-          <EmptyState.Indicator aria-hidden="true" boxSize={t('illustration-size')} mb={t('illustration-gap')}
-            color="var(--empty-state-illustration-icon-default)" css={{ '--spot-accent': 'var(--empty-state-illustration-accent)' }}>
-            {illustration}
-          </EmptyState.Indicator>
-        )}
-        <EmptyState.Title as={`h${headingLevel}`} textStyle={t('title-typography')} color="var(--empty-state-title-text-default)">
-          {title}
-        </EmptyState.Title>
-        {description && (
-          <EmptyState.Description mt={t('text-gap')} textStyle={t('description-typography')}
-            color="var(--empty-state-description-text-default)">
-            {description}
-          </EmptyState.Description>
-        )}
-        {primaryActionLabel && (
-          <HStack mt={t('actions-gap')} gap={t('action-gap')} flexWrap="wrap" justify="center">
-            <Button variant="primary" size={talla} onClick={onPrimaryActionPress}>{primaryActionLabel}</Button>
-            {secondaryActionLabel && (
-              <Button variant="secondary" size={talla} onClick={onSecondaryActionPress}>{secondaryActionLabel}</Button>
-            )}
-          </HStack>
-        )}
-      </EmptyState.Content>
-    </EmptyState.Root>
-  )
-}
+<DsEmptyState
+  illustration={<SpotError />}
+  title="No pudimos cargar tus pedidos"
+  description="Revisa tu conexión e inténtalo de nuevo"
+  primaryActionLabel="Reintentar"
+  onPrimaryActionPress={recargar}
+  secondaryActionLabel="Ir al inicio"
+  onSecondaryActionPress={irAlInicio}
+/>
 ```
 
 ## Traducción a Figma
@@ -421,6 +396,7 @@ Ninguna.
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 20/11/2026 | Beta | Primera versión, desde el inventario del Empty State de Web de producción |
+| 0.2.0 | 15/12/2026 | Beta | El componente React del paquete, `DsEmptyState` de `@coppel/dsdd/componentes` (CDS-T116 F5), sobre el `EmptyState` de Chakra UI v3: los ejemplos lo usan; las acciones son `DsButton`; la ilustración se oculta en el indicador; título vacío, nivel fuera de 2 a 6, secundaria sin principal y `lg` sin ilustración avisan en la consola |
 
 ## Contrato completo · JSON
 
@@ -620,5 +596,5 @@ Contenido íntegro de `componentes/empty-state/empty-state.contrato.json`, con S
 |---|---|
 | `componentes/empty-state/empty-state.contrato.json` | `d83b664aed2748ddd52d54ede72ba5c37f3926b1` |
 | `componentes/empty-state/empty-state.guia.md` | `772c2b65e688580ec613b11af3114c1746bfc711` |
-| `componentes/empty-state/empty-state.web.md` | `d4db9acffa35f1400f60303cab010a1d13d3cbaa` |
+| `componentes/empty-state/empty-state.web.md` | `64aafe2f8a222729f412ad5afba4b546c09a81e7` |
 | `tokens/componentes/empty-state.tokens.json` | `da45d6917a4bdf535707efcc4226a273640ebf13` |

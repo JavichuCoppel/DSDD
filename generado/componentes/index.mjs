@@ -1,12 +1,136 @@
 // Generado por herramientas/componentes/compilar.mjs. No editar: se regenera con «npm run componentes».
 
-// web/DsAvatar.jsx
-import React2, { forwardRef, useState } from "react";
-import { chakra as chakra2, Float, useSlotRecipe, VisuallyHidden } from "@chakra-ui/react";
+// web/DsAlert.jsx
+import React6, { forwardRef as forwardRef4, useState as useState2 } from "react";
+import { Alert, chakra as chakra5, useSlotRecipe as useSlotRecipe2 } from "@chakra-ui/react";
+
+// web/DsIconButton.jsx
+import React4, { forwardRef as forwardRef2 } from "react";
+import { Button } from "@chakra-ui/react";
+
+// web/DsTooltip.jsx
+import React, { forwardRef, useCallback, useEffect, useRef, useState, isValidElement } from "react";
+import { Tooltip, chakra, useLocaleContext, useSlotRecipe } from "@chakra-ui/react";
+import { jsx, jsxs } from "react/jsx-runtime";
+var DsTooltip = forwardRef(function DsTooltip2(props, ref) {
+  const {
+    text,
+    children,
+    placement = "top",
+    align = "center",
+    showArrow = true,
+    open: openProp,
+    defaultOpen = false,
+    onOpenChange,
+    "data-testid": testId,
+    ...resto
+  } = props;
+  const estilos = useSlotRecipe({ key: "dsddTooltip" })();
+  const { dir } = useLocaleContext();
+  const lado = { top: "top", bottom: "bottom", start: dir === "rtl" ? "right" : "left", end: dir === "rtl" ? "left" : "right" }[placement] || "top";
+  const colocacion = align === "start" || align === "end" ? `${lado}-${align}` : lado;
+  const [propio, setPropio] = useState(defaultOpen);
+  const controlado = openProp !== void 0;
+  const abierto = controlado ? !!openProp : propio;
+  const abiertoRef = useRef(abierto);
+  abiertoRef.current = abierto;
+  const foco = useRef(false), sobreControl = useRef(false), sobreCapa = useRef(false), descartado = useRef(false);
+  const avisar10 = useRef(onOpenChange);
+  avisar10.current = onOpenChange;
+  const cambiar = useCallback((o) => {
+    if (o === abiertoRef.current) return;
+    if (!controlado) setPropio(o);
+    abiertoRef.current = o;
+    avisar10.current?.(o);
+  }, [controlado]);
+  const alCambiar = useCallback(({ open: o }) => {
+    if (o) {
+      descartado.current = false;
+      cambiar(true);
+      return;
+    }
+    const quedarse = !descartado.current && (foco.current || sobreControl.current || sobreCapa.current);
+    if (quedarse) return;
+    cambiar(false);
+  }, [cambiar]);
+  useEffect(() => {
+    if (!abierto) return void 0;
+    const alTeclear = (e) => {
+      if (e.key !== "Escape" || e.isComposing) return;
+      e.stopPropagation();
+      descartado.current = true;
+      cambiar(false);
+    };
+    document.addEventListener("keydown", alTeclear, true);
+    return () => document.removeEventListener("keydown", alTeclear, true);
+  }, [abierto, cambiar]);
+  const nombre = isValidElement(children) ? children.props["aria-label"] : void 0;
+  const repite = typeof nombre === "string" && typeof text === "string" && nombre.trim() === text.trim();
+  return /* @__PURE__ */ jsxs(
+    Tooltip.Root,
+    {
+      open: abierto,
+      onOpenChange: alCambiar,
+      interactive: true,
+      closeOnEscape: false,
+      positioning: { placement: colocacion, strategy: "fixed", gutter: 0 },
+      unmountOnExit: false,
+      children: [
+        /* @__PURE__ */ jsx(
+          Tooltip.Trigger,
+          {
+            asChild: true,
+            "aria-describedby": repite ? null : void 0,
+            onFocusCapture: (e) => {
+              foco.current = e.currentTarget.matches(":focus-visible");
+            },
+            onBlurCapture: () => {
+              foco.current = false;
+            },
+            onPointerEnter: (e) => {
+              if (e.pointerType !== "touch") sobreControl.current = true;
+            },
+            onPointerLeave: () => {
+              sobreControl.current = false;
+            },
+            onPointerDownCapture: () => {
+              descartado.current = true;
+            },
+            onClickCapture: () => {
+              descartado.current = true;
+            },
+            children
+          }
+        ),
+        /* @__PURE__ */ jsx(chakra.span, { display: "contents", "data-dsdd-tooltip-capa": "", children: /* @__PURE__ */ jsx(Tooltip.Positioner, { css: estilos.capa, children: /* @__PURE__ */ jsxs(
+          Tooltip.Content,
+          {
+            ref,
+            css: estilos.burbuja,
+            "data-testid": testId,
+            "data-dsdd-tooltip": "",
+            "data-con-pico": showArrow ? "" : void 0,
+            onPointerEnter: () => {
+              sobreCapa.current = true;
+            },
+            onPointerLeave: () => {
+              sobreCapa.current = false;
+            },
+            ...resto,
+            children: [
+              showArrow ? /* @__PURE__ */ jsx(chakra.span, { css: estilos.pico, "aria-hidden": "true", "data-dsdd-tooltip-pico": "" }) : null,
+              text
+            ]
+          }
+        ) }) })
+      ]
+    }
+  );
+});
 
 // web/iconos.jsx
-import React from "react";
-import { chakra } from "@chakra-ui/react";
+import React2 from "react";
+import { chakra as chakra2 } from "@chakra-ui/react";
 
 // generado/componentes/iconos.mjs
 var TRAZOS = {
@@ -103,16 +227,23 @@ var TRAZOS = {
       1.5153876543045044,
       3.0131709575653076
     ]
+  },
+  "info": {
+    "d": "M 10 20 C 15.8 20 20 15.8 20 10 C 20 4.2 15.8 0 10 0 C 4.2 0 0 4.2 0 10 C 0 15.8 4.2 20 10 20 Z M 7.75 13.56 C 7.23 13.56 6.81 13.98 6.81 14.5 C 6.81 15.02 7.23 15.44 7.75 15.44 L 12.25 15.44 C 12.77 15.44 13.19 15.02 13.19 14.5 C 13.19 13.98 12.77 13.56 12.25 13.56 L 10.94 13.56 L 10.94 9.25 C 10.94 8.73 10.52 8.31 10 8.31 L 8.5 8.31 C 7.98 8.31 7.56 8.73 7.56 9.25 C 7.56 9.77 7.98 10.19 8.5 10.19 L 9.06 10.19 L 9.06 13.56 L 7.75 13.56 Z M 11.5 5.5 C 11.5 6.33 10.83 7 10 7 C 9.17 7 8.5 6.33 8.5 5.5 C 8.5 4.67 9.17 4 10 4 C 10.83 4 11.5 4.67 11.5 5.5 Z",
+    "desplazamiento": [
+      2,
+      2
+    ]
   }
 };
 
 // web/iconos.jsx
-import { jsx } from "react/jsx-runtime";
+import { jsx as jsx2 } from "react/jsx-runtime";
 function Icono({ nombre, ...resto }) {
   const t = TRAZOS[nombre];
-  return /* @__PURE__ */ jsx("svg", { viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": "true", focusable: "false", ...resto, children: /* @__PURE__ */ jsx("path", { d: t.d, fillRule: "evenodd", transform: t.desplazamiento ? `translate(${t.desplazamiento[0]} ${t.desplazamiento[1]})` : void 0 }) });
+  return /* @__PURE__ */ jsx2("svg", { viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": "true", focusable: "false", ...resto, children: /* @__PURE__ */ jsx2("path", { d: t.d, fillRule: "evenodd", transform: t.desplazamiento ? `translate(${t.desplazamiento[0]} ${t.desplazamiento[1]})` : void 0 }) });
 }
-var Gira = chakra("span", {
+var Gira = chakra2("span", {
   base: {
     display: "inline-flex",
     "& svg": { width: "1.2em", height: "1.2em" },
@@ -121,284 +252,238 @@ var Gira = chakra("span", {
   }
 });
 function Cargando() {
-  return /* @__PURE__ */ jsx(Gira, { children: /* @__PURE__ */ jsx(Icono, { nombre: "cargando" }) });
+  return /* @__PURE__ */ jsx2(Gira, { children: /* @__PURE__ */ jsx2(Icono, { nombre: "cargando" }) });
 }
-
-// web/DsAvatar.jsx
-import { jsx as jsx2, jsxs } from "react/jsx-runtime";
-var ESTADO = { available: "disponible", unavailable: "no disponible", inactive: "sin actividad" };
-function iniciales(nombre) {
-  if (!nombre) return null;
-  const partes = nombre.trim().split(/\s+/);
-  const letras = partes.length === 1 ? nombre.trim().slice(0, 2) : partes.map((p) => p[0]).join("").slice(0, 2);
-  return letras.toUpperCase();
-}
-var DsAvatar = forwardRef(function DsAvatar2(props, ref) {
-  const { size = "md", src, name, status = "none", label, decorative = false, ...resto } = props;
-  const [imgError, setImgError] = useState(false);
-  const receta = useSlotRecipe({ key: "dsddAvatar" });
-  const estilos = receta({ size });
-  const nombreAccesible = [label || name, ESTADO[status]].filter(Boolean).join(", ");
-  const ins = iniciales(name);
-  const mostrarImagen = src && !imgError;
-  return /* @__PURE__ */ jsxs(
-    chakra2.span,
-    {
-      ref,
-      "data-dsdd-avatar": "",
-      css: estilos.container,
-      role: "img",
-      "aria-label": decorative ? void 0 : nombreAccesible || void 0,
-      "aria-hidden": decorative ? "true" : void 0,
-      ...resto,
-      children: [
-        mostrarImagen && /* @__PURE__ */ jsx2(
-          chakra2.img,
-          {
-            css: estilos.image,
-            src,
-            alt: "",
-            onError: () => setImgError(true)
-          }
-        ),
-        !mostrarImagen && (ins ? /* @__PURE__ */ jsx2(chakra2.span, { css: estilos.initials, "aria-hidden": "true", children: ins }) : /* @__PURE__ */ jsx2(chakra2.span, { css: estilos.icon, "aria-hidden": "true", children: /* @__PURE__ */ jsx2(Icono, { nombre: "userProfile" }) })),
-        status !== "none" && /* @__PURE__ */ jsx2(Float, { placement: "bottom-end", children: /* @__PURE__ */ jsx2(
-          chakra2.span,
-          {
-            css: estilos.statusIndicator,
-            "data-status": status,
-            "data-dsdd-status": ""
-          }
-        ) })
-      ]
-    }
-  );
-});
-
-// web/DsBadge.jsx
-import React3, { forwardRef as forwardRef2 } from "react";
-import { chakra as chakra3, useRecipe, VisuallyHidden as VisuallyHidden2 } from "@chakra-ui/react";
-import { Fragment, jsx as jsx3, jsxs as jsxs2 } from "react/jsx-runtime";
-var DsBadge = forwardRef2(function DsBadge2({ variant, appearance, accessibilityLabel, children, ...resto }, ref) {
-  const estilos = useRecipe({ key: "dsddBadge" })({ variant, appearance: variant === "promotion" ? "subtle" : appearance });
-  return /* @__PURE__ */ jsx3(chakra3.span, { ref, css: estilos, "data-dsdd-badge": "", ...resto, children: accessibilityLabel ? /* @__PURE__ */ jsxs2(Fragment, { children: [
-    /* @__PURE__ */ jsx3(chakra3.span, { display: "contents", "aria-hidden": "true", children }),
-    /* @__PURE__ */ jsx3(VisuallyHidden2, { children: accessibilityLabel })
-  ] }) : children });
-});
-
-// web/DsButton.jsx
-import React5, { forwardRef as forwardRef3 } from "react";
-import { Button } from "@chakra-ui/react";
 
 // web/pista.jsx
-import React4, { useId } from "react";
-import { chakra as chakra4 } from "@chakra-ui/react";
-import { jsx as jsx4 } from "react/jsx-runtime";
+import React3, { useId } from "react";
+import { chakra as chakra3 } from "@chakra-ui/react";
+import { jsx as jsx3 } from "react/jsx-runtime";
 function usePista(hint, describedBy) {
   const id = "dsdd-pista-" + useId().replace(/[^A-Za-z0-9_-]/g, "");
   if (!hint) return [describedBy, null];
-  return [[describedBy, id].filter(Boolean).join(" "), /* @__PURE__ */ jsx4(chakra4.span, { id, hidden: true, children: hint }, "pista")];
+  return [[describedBy, id].filter(Boolean).join(" "), /* @__PURE__ */ jsx3(chakra3.span, { id, hidden: true, children: hint }, "pista")];
 }
-
-// web/DsButton.jsx
-import { Fragment as Fragment2, jsx as jsx5, jsxs as jsxs3 } from "react/jsx-runtime";
-var DsButton = forwardRef3(function DsButton2({ loading = false, spinner, hint, "aria-describedby": describedBy, ...resto }, ref) {
-  const [describe, pista] = usePista(hint, describedBy);
-  const boton = /* @__PURE__ */ jsx5(Button, { ref, loading, "aria-busy": loading || void 0, spinner: spinner ?? /* @__PURE__ */ jsx5(Cargando, {}), "aria-describedby": describe, ...resto });
-  return pista ? /* @__PURE__ */ jsxs3(Fragment2, { children: [
-    boton,
-    pista
-  ] }) : boton;
-});
-
-// web/DsCheckbox.jsx
-import React6, { forwardRef as forwardRef4, useId as useId2 } from "react";
-import { Checkbox, VisuallyHidden as VisuallyHidden3, chakra as chakra5, useSlotRecipe as useSlotRecipe2 } from "@chakra-ui/react";
-import { jsx as jsx6, jsxs as jsxs4 } from "react/jsx-runtime";
-var MarcaCheck = () => /* @__PURE__ */ jsx6("svg", { viewBox: "0 0 12 12", fill: "none", "aria-hidden": "true", focusable: "false", children: /* @__PURE__ */ jsx6("polyline", { points: "1.5,6 4.5,9.5 10.5,2.5", stroke: "currentColor", strokeLinecap: "round", strokeLinejoin: "round" }) });
-var MarcaParcial = () => /* @__PURE__ */ jsx6("svg", { viewBox: "0 0 12 12", fill: "none", "aria-hidden": "true", focusable: "false", children: /* @__PURE__ */ jsx6("line", { x1: "2", y1: "6", x2: "10", y2: "6", stroke: "currentColor", strokeLinecap: "round" }) });
-var DsCheckbox = forwardRef4(function DsCheckbox2(props, ref) {
-  const {
-    label,
-    value,
-    helperText,
-    errorText,
-    checked,
-    defaultChecked,
-    onCheckedChange,
-    size,
-    labelHidden = false,
-    required = false,
-    indeterminate = false,
-    invalid = false,
-    disabled = false,
-    "aria-label": ariaLabel,
-    hint,
-    name,
-    "data-testid": testId,
-    ...resto
-  } = props;
-  const idPropio = useId2(), base = `dsdd-chk-${idPropio.replace(/[^a-zA-Z0-9_-]/g, "")}`;
-  const ids = { ayuda: `${base}-ayuda`, error: `${base}-error`, pista: `${base}-pista` };
-  const estilos = useSlotRecipe2({ key: "dsddCheckbox" })({ size });
-  const estadoChecked = indeterminate ? "indeterminate" : checked;
-  const conError = invalid && !disabled;
-  const describe = [conError && errorText ? ids.error : helperText ? ids.ayuda : null, hint ? ids.pista : null].filter(Boolean).join(" ") || void 0;
-  return /* @__PURE__ */ jsxs4(chakra5.div, { "data-dsdd-checkbox": "", ...resto, children: [
-    /* @__PURE__ */ jsxs4(
-      Checkbox.Root,
-      {
-        ref,
-        checked: estadoChecked,
-        defaultChecked,
-        ...conError ? { invalid: true } : {},
-        disabled,
-        required,
-        name,
-        value,
-        onCheckedChange: (e) => {
-          if (!disabled) onCheckedChange?.(e.checked === true);
-        },
-        "aria-label": ariaLabel,
-        "data-testid": testId,
-        css: estilos.root,
-        children: [
-          /* @__PURE__ */ jsx6(Checkbox.HiddenInput, { "aria-describedby": describe }),
-          /* @__PURE__ */ jsx6(chakra5.div, { "data-dsdd-checkbox-caja": "", css: estilos.caja, children: /* @__PURE__ */ jsx6(Checkbox.Control, { unstyled: true, css: estilos.control, children: /* @__PURE__ */ jsx6(
-            Checkbox.Indicator,
-            {
-              checked: /* @__PURE__ */ jsx6(MarcaCheck, {}),
-              indeterminate: /* @__PURE__ */ jsx6(MarcaParcial, {}),
-              css: estilos.indicador
-            }
-          ) }) }),
-          /* @__PURE__ */ jsx6(Checkbox.Label, { css: estilos.etiqueta, children: labelHidden ? /* @__PURE__ */ jsx6(VisuallyHidden3, { children: label }) : label })
-        ]
-      }
-    ),
-    conError && errorText ? /* @__PURE__ */ jsx6(chakra5.span, { id: ids.error, css: estilos.error, "data-disabled": disabled ? "" : void 0, children: errorText }) : helperText ? /* @__PURE__ */ jsx6(chakra5.span, { id: ids.ayuda, css: estilos.ayuda, "data-disabled": disabled ? "" : void 0, children: helperText }) : null,
-    hint ? /* @__PURE__ */ jsx6(chakra5.span, { id: ids.pista, hidden: true, children: hint }) : null
-  ] });
-});
-
-// web/DsCheckboxGroup.jsx
-import React7, { forwardRef as forwardRef5, useId as useId3, Children, isValidElement } from "react";
-import { Fieldset, Checkbox as Checkbox2, VisuallyHidden as VisuallyHidden4, chakra as chakra6, useSlotRecipe as useSlotRecipe3 } from "@chakra-ui/react";
-import { jsx as jsx7, jsxs as jsxs5 } from "react/jsx-runtime";
-var DsCheckboxGroup = forwardRef5(function DsCheckboxGroup2(props, ref) {
-  const {
-    label,
-    selectAllLabel,
-    helperText,
-    errorText,
-    value: valueProp,
-    defaultValue,
-    onValueChange,
-    size,
-    orientation = "vertical",
-    labelHidden = false,
-    selectAll = false,
-    required = false,
-    invalid = false,
-    disabled = false,
-    "aria-label": ariaLabel,
-    hint,
-    children,
-    "data-testid": testId,
-    ...resto
-  } = props;
-  const idPropio = useId3(), base = `dsdd-chkgrp-${idPropio.replace(/[^a-zA-Z0-9_-]/g, "")}`;
-  const ids = { error: `${base}-error`, ayuda: `${base}-ayuda`, pista: `${base}-pista` };
-  const estilos = useSlotRecipe3({ key: "dsddCheckboxGroup" })({ size, orientation });
-  const conError = invalid && !disabled;
-  const normalizar = (v) => {
-    if (v === void 0 || v === null) return void 0;
-    if (Array.isArray(v)) return v;
-    if (v === "") return [];
-    return [String(v)];
-  };
-  const valuePropNorm = normalizar(valueProp);
-  const defaultValueNorm = normalizar(defaultValue) ?? [];
-  const valoresPosibles = React7.useMemo(() => {
-    const vals = [];
-    Children.forEach(children, (child) => {
-      if (isValidElement(child) && child.props.value) vals.push(String(child.props.value));
-    });
-    return vals;
-  }, [children]);
-  const describe = [conError && errorText ? ids.error : helperText ? ids.ayuda : null, hint ? ids.pista : null].filter(Boolean).join(" ") || void 0;
-  const [valorLocal, setValorLocal] = React7.useState(valuePropNorm ?? defaultValueNorm);
-  const valorActivo = valuePropNorm !== void 0 ? valuePropNorm : valorLocal;
-  const manejarCambio = (vals) => {
-    if (valuePropNorm === void 0) setValorLocal(vals);
-    onValueChange?.(vals);
-  };
-  const todasMarcadas = valoresPosibles.length > 0 && valoresPosibles.every((v) => valorActivo.includes(v));
-  const algunasMarcadas = !todasMarcadas && valoresPosibles.some((v) => valorActivo.includes(v));
-  const estadoMadre = todasMarcadas ? true : algunasMarcadas ? "indeterminate" : false;
-  const handleSelectAll = (checked) => {
-    if (disabled) return;
-    manejarCambio(checked ? [...valoresPosibles] : []);
-  };
-  return /* @__PURE__ */ jsxs5(
-    Fieldset.Root,
-    {
-      ref,
-      disabled,
-      invalid: conError,
-      "data-dsdd-checkbox-group": "",
-      "data-disabled": disabled ? "" : void 0,
-      "data-invalid": conError ? "" : void 0,
-      "aria-label": ariaLabel,
-      "aria-labelledby": ariaLabel ? null : void 0,
-      "aria-describedby": describe,
-      "data-testid": testId,
-      css: estilos.root,
-      ...resto,
-      children: [
-        /* @__PURE__ */ jsx7(Fieldset.Legend, { css: estilos.legend, children: labelHidden ? /* @__PURE__ */ jsx7(VisuallyHidden4, { children: label }) : label }),
-        selectAll && selectAllLabel && /* @__PURE__ */ jsx7(chakra6.div, { css: estilos.madre, children: /* @__PURE__ */ jsx7(
-          DsCheckbox,
-          {
-            label: selectAllLabel,
-            checked: estadoMadre,
-            indeterminate: estadoMadre === "indeterminate",
-            onCheckedChange: handleSelectAll,
-            disabled,
-            size
-          }
-        ) }),
-        /* @__PURE__ */ jsx7(
-          Checkbox2.Group,
-          {
-            value: valorActivo,
-            onValueChange: manejarCambio,
-            disabled,
-            invalid: conError,
-            required,
-            name: base,
-            css: estilos.opciones,
-            children
-          }
-        ),
-        conError && errorText ? /* @__PURE__ */ jsx7(chakra6.span, { id: ids.error, css: estilos.error, children: errorText }) : helperText ? /* @__PURE__ */ jsx7(chakra6.span, { id: ids.ayuda, css: estilos.ayuda, children: helperText }) : null,
-        hint ? /* @__PURE__ */ jsx7(chakra6.span, { id: ids.pista, hidden: true, children: hint }) : null
-      ]
-    }
-  );
-});
-
-// web/DsCountdown.jsx
-import React9, { forwardRef as forwardRef7, useEffect, useMemo, useRef, useState as useState2 } from "react";
-import { chakra as chakra7, useSlotRecipe as useSlotRecipe5, VisuallyHidden as VisuallyHidden5 } from "@chakra-ui/react";
-
-// web/DsIconButton.jsx
-import React8, { forwardRef as forwardRef6 } from "react";
-import { Button as Button2, Portal, Tooltip, useSlotRecipe as useSlotRecipe4 } from "@chakra-ui/react";
 
 // generado/componentes/recetas.mjs
 var recetas = {
+  "alert": {
+    "className": "dsdd-alert",
+    "slots": [
+      "root",
+      "indicator",
+      "content",
+      "title",
+      "description",
+      "close"
+    ],
+    "base": {
+      "root": {
+        "display": "flex",
+        "alignItems": "flex-start",
+        "gap": "{spacing.alert.gap}",
+        "width": "100%",
+        "minWidth": "{spacing.alert.min-width}",
+        "maxWidth": "{spacing.alert.max-width}",
+        "paddingBlock": "{spacing.alert.padding-vertical}",
+        "paddingInline": "{spacing.alert.padding-horizontal}",
+        "borderRadius": "{radii.alert.radius}",
+        "borderWidth": "{borderWidths.alert.border-width}",
+        "borderStyle": "solid",
+        "fontFamily": "{fonts.alert.font-family}",
+        "fontSize": "{fontSizes.alert.font-size}",
+        "fontWeight": "{fontWeights.alert.font-weight}",
+        "lineHeight": "{lineHeights.alert.line-height}"
+      },
+      "indicator": {
+        "display": "inline-flex",
+        "flexShrink": 0,
+        "width": "{spacing.alert.icon-size}",
+        "height": "{spacing.alert.icon-size}",
+        "& svg": {
+          "width": "{spacing.alert.icon-size}",
+          "height": "{spacing.alert.icon-size}"
+        }
+      },
+      "content": {
+        "display": "flex",
+        "flexDirection": "column",
+        "alignItems": "flex-start",
+        "gap": "{spacing.alert.content-gap}",
+        "flex": "1 1 auto",
+        "minWidth": 0,
+        "paddingTop": "{spacing.alert.content-offset}"
+      },
+      "title": {
+        "fontFamily": "{fonts.alert.title.font-family}",
+        "fontSize": "{fontSizes.alert.title.font-size}",
+        "fontWeight": "{fontWeights.alert.title.font-weight}",
+        "lineHeight": "{lineHeights.alert.title.line-height}",
+        "color": "{colors.alert.title.text.default}"
+      },
+      "description": {
+        "overflowWrap": "anywhere"
+      },
+      "close": {
+        "display": "inline-flex",
+        "flexShrink": 0,
+        "marginBlock": "calc(({spacing.alert.icon-size} - {spacing.icon-button.size.sm.height}) / 2)"
+      }
+    },
+    "variants": {
+      "variant": {
+        "info": {
+          "root": {
+            "bg": "{colors.alert.info.bg.default}",
+            "borderColor": "{colors.alert.info.border.default}",
+            "color": "{colors.alert.info.text.default}"
+          },
+          "indicator": {
+            "color": "{colors.alert.info.icon.default}"
+          }
+        },
+        "success": {
+          "root": {
+            "bg": "{colors.alert.success.bg.default}",
+            "borderColor": "{colors.alert.success.border.default}",
+            "color": "{colors.alert.success.text.default}"
+          },
+          "indicator": {
+            "color": "{colors.alert.success.icon.default}"
+          }
+        },
+        "error": {
+          "root": {
+            "bg": "{colors.alert.error.bg.default}",
+            "borderColor": "{colors.alert.error.border.default}",
+            "color": "{colors.alert.error.text.default}"
+          },
+          "indicator": {
+            "color": "{colors.alert.error.icon.default}"
+          }
+        },
+        "warning": {
+          "root": {
+            "bg": "{colors.alert.warning.bg.default}",
+            "borderColor": "{colors.alert.warning.border.default}",
+            "color": "{colors.alert.warning.text.default}"
+          },
+          "indicator": {
+            "color": "{colors.alert.warning.icon.default}"
+          }
+        }
+      }
+    },
+    "defaultVariants": {
+      "variant": "info"
+    }
+  },
+  "announcement-bar": {
+    "className": "dsdd-announcement-bar",
+    "slots": [
+      "root",
+      "overlay",
+      "message",
+      "link"
+    ],
+    "base": {
+      "root": {
+        "position": "relative",
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "width": "100%",
+        "boxSizing": "border-box",
+        "minHeight": "{spacing.announcement-bar.min-height}",
+        "paddingBlock": "{spacing.announcement-bar.padding-vertical}",
+        "paddingInline": "{spacing.announcement-bar.padding-horizontal}",
+        "fontFamily": "{fonts.announcement-bar.font-family}",
+        "fontSize": "{fontSizes.announcement-bar.font-size}",
+        "fontWeight": "{fontWeights.announcement-bar.font-weight}",
+        "lineHeight": "{lineHeights.announcement-bar.line-height}",
+        "textAlign": "center",
+        "outline": "none",
+        "transitionProperty": "background-color, color",
+        "transitionDuration": "{durations.announcement-bar.transition-duration}",
+        "transitionTimingFunction": "{easings.announcement-bar.transition-easing}",
+        "@media (prefers-reduced-motion: reduce)": {
+          "transitionProperty": "none"
+        },
+        "&:has([data-dsdd-announcement-bar-enlace])": {
+          "cursor": "pointer"
+        },
+        "&:has([data-dsdd-announcement-bar-enlace]):has(:focus-visible)": {
+          "outlineStyle": "solid",
+          "outlineWidth": "{borderWidths.announcement-bar.focus-ring-width}",
+          "outlineOffset": "calc(-1 * {spacing.announcement-bar.focus-ring-offset})"
+        }
+      },
+      "overlay": {
+        "display": "inline-flex",
+        "flexWrap": "wrap",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "columnGap": "{spacing.announcement-bar.gap}",
+        "color": "inherit",
+        "textDecoration": "none",
+        "outline": "none"
+      },
+      "message": {
+        "overflowWrap": "anywhere"
+      },
+      "link": {
+        "display": "inline-flex",
+        "alignItems": "center",
+        "gap": "{spacing.announcement-bar.link-gap}",
+        "fontWeight": "{fontWeights.announcement-bar.link.font-weight}",
+        "textDecorationLine": "underline",
+        "textDecorationColor": "currentColor",
+        "whiteSpace": "nowrap",
+        "& svg": {
+          "width": "{spacing.announcement-bar.icon-size}",
+          "height": "{spacing.announcement-bar.icon-size}",
+          "flexShrink": 0
+        }
+      }
+    },
+    "variants": {
+      "variant": {
+        "brand": {
+          "root": {
+            "bg": "{colors.announcement-bar.brand.bg.default}",
+            "color": "{colors.announcement-bar.brand.text.default}",
+            "outlineColor": "{colors.announcement-bar.brand.focus-ring-inset}",
+            "&:has([data-dsdd-announcement-bar-enlace]):is(:hover, [data-hover])": {
+              "bg": "{colors.announcement-bar.brand.bg.hover}",
+              "color": "{colors.announcement-bar.brand.text.hover}"
+            },
+            "&:has([data-dsdd-announcement-bar-enlace]):is(:active, [data-active])": {
+              "bg": "{colors.announcement-bar.brand.bg.active}",
+              "color": "{colors.announcement-bar.brand.text.active}"
+            }
+          }
+        },
+        "promotion": {
+          "root": {
+            "bg": "{colors.announcement-bar.promotion.bg.default}",
+            "color": "{colors.announcement-bar.promotion.text.default}",
+            "outlineColor": "{colors.announcement-bar.promotion.focus-ring-inset}",
+            "&:has([data-dsdd-announcement-bar-enlace]):is(:hover, [data-hover])": {
+              "bg": "{colors.announcement-bar.promotion.bg.hover}",
+              "color": "{colors.announcement-bar.promotion.text.hover}"
+            },
+            "&:has([data-dsdd-announcement-bar-enlace]):is(:active, [data-active])": {
+              "bg": "{colors.announcement-bar.promotion.bg.active}",
+              "color": "{colors.announcement-bar.promotion.text.active}"
+            }
+          }
+        }
+      }
+    },
+    "defaultVariants": {
+      "variant": "brand"
+    }
+  },
   "avatar": {
     "className": "dsdd-avatar",
     "slots": [
@@ -646,6 +731,92 @@ var recetas = {
     "defaultVariants": {
       "variant": "neutral",
       "appearance": "subtle"
+    }
+  },
+  "breadcrumb": {
+    "className": "dsdd-breadcrumb",
+    "slots": [
+      "root",
+      "list",
+      "item",
+      "separator",
+      "current"
+    ],
+    "base": {
+      "root": {
+        "display": "block",
+        "fontFamily": "{fonts.breadcrumb.font-family}",
+        "lineHeight": "{lineHeights.breadcrumb.line-height}"
+      },
+      "list": {
+        "display": "flex",
+        "flexWrap": "wrap",
+        "alignItems": "center",
+        "gap": "{spacing.breadcrumb.gap}",
+        "listStyle": "none",
+        "margin": "{spacing.spacing.none}",
+        "padding": "{spacing.spacing.none}"
+      },
+      "item": {
+        "display": "inline-flex",
+        "alignItems": "center",
+        "whiteSpace": "nowrap"
+      },
+      "separator": {
+        "display": "inline-flex",
+        "alignItems": "center",
+        "color": "{colors.breadcrumb.separator.icon.default}",
+        "& svg": {
+          "flexShrink": 0
+        }
+      },
+      "current": {
+        "color": "{colors.breadcrumb.current.text.default}",
+        "fontFamily": "{fonts.breadcrumb.font-family}",
+        "fontWeight": "{fontWeights.breadcrumb.font-weight}",
+        "lineHeight": "{lineHeights.breadcrumb.line-height}",
+        "textDecoration": "none"
+      }
+    },
+    "variants": {
+      "size": {
+        "sm": {
+          "separator": {
+            "& svg": {
+              "width": "{spacing.breadcrumb.size.sm.separator-size}",
+              "height": "{spacing.breadcrumb.size.sm.separator-size}"
+            }
+          },
+          "current": {
+            "fontSize": "{fontSizes.breadcrumb.size.sm.font-size}"
+          }
+        },
+        "md": {
+          "separator": {
+            "& svg": {
+              "width": "{spacing.breadcrumb.size.md.separator-size}",
+              "height": "{spacing.breadcrumb.size.md.separator-size}"
+            }
+          },
+          "current": {
+            "fontSize": "{fontSizes.breadcrumb.size.md.font-size}"
+          }
+        },
+        "lg": {
+          "separator": {
+            "& svg": {
+              "width": "{spacing.breadcrumb.size.lg.separator-size}",
+              "height": "{spacing.breadcrumb.size.lg.separator-size}"
+            }
+          },
+          "current": {
+            "fontSize": "{fontSizes.breadcrumb.size.lg.font-size}"
+          }
+        }
+      }
+    },
+    "defaultVariants": {
+      "size": "md"
     }
   },
   "button": {
@@ -1909,6 +2080,119 @@ var recetas = {
       "align": "start"
     }
   },
+  "empty-state": {
+    "className": "dsdd-empty-state",
+    "slots": [
+      "root",
+      "content",
+      "indicator",
+      "title",
+      "description",
+      "actions"
+    ],
+    "base": {
+      "root": {
+        "boxSizing": "border-box",
+        "width": "100%",
+        "marginInline": "auto",
+        "textAlign": "center"
+      },
+      "content": {
+        "display": "flex",
+        "flexDirection": "column",
+        "alignItems": "center"
+      },
+      "indicator": {
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "flexShrink": 0,
+        "color": "{colors.empty-state.illustration.icon.default}",
+        "--spot-accent": "{colors.empty-state.illustration.accent}",
+        "& svg": {
+          "flexShrink": 0
+        }
+      },
+      "title": {
+        "margin": 0,
+        "color": "{colors.empty-state.title.text.default}"
+      },
+      "description": {
+        "marginBottom": 0,
+        "marginInline": 0,
+        "color": "{colors.empty-state.description.text.default}"
+      },
+      "actions": {
+        "display": "flex",
+        "flexWrap": "wrap",
+        "justifyContent": "center",
+        "& > *": {
+          "flexGrow": 1
+        }
+      }
+    },
+    "variants": {
+      "size": {
+        "sm": {
+          "root": {
+            "maxWidth": "{spacing.empty-state.size.sm.max-width}",
+            "paddingBlock": "{spacing.empty-state.size.sm.padding-vertical}",
+            "paddingInline": "{spacing.empty-state.size.sm.padding-horizontal}"
+          },
+          "indicator": {
+            "width": "{spacing.empty-state.size.sm.illustration-size}",
+            "height": "{spacing.empty-state.size.sm.illustration-size}",
+            "marginBottom": "{spacing.empty-state.size.sm.illustration-gap}",
+            "& svg": {
+              "width": "{spacing.empty-state.size.sm.illustration-size}",
+              "height": "{spacing.empty-state.size.sm.illustration-size}"
+            }
+          },
+          "title": {
+            "textStyle": "empty-state.size.sm.title-typography"
+          },
+          "description": {
+            "textStyle": "empty-state.size.sm.description-typography",
+            "marginTop": "{spacing.empty-state.size.sm.text-gap}"
+          },
+          "actions": {
+            "gap": "{spacing.empty-state.size.sm.action-gap}",
+            "marginTop": "{spacing.empty-state.size.sm.actions-gap}"
+          }
+        },
+        "lg": {
+          "root": {
+            "maxWidth": "{spacing.empty-state.size.lg.max-width}",
+            "paddingBlock": "{spacing.empty-state.size.lg.padding-vertical}",
+            "paddingInline": "{spacing.empty-state.size.lg.padding-horizontal}"
+          },
+          "indicator": {
+            "width": "{spacing.empty-state.size.lg.illustration-size}",
+            "height": "{spacing.empty-state.size.lg.illustration-size}",
+            "marginBottom": "{spacing.empty-state.size.lg.illustration-gap}",
+            "& svg": {
+              "width": "{spacing.empty-state.size.lg.illustration-size}",
+              "height": "{spacing.empty-state.size.lg.illustration-size}"
+            }
+          },
+          "title": {
+            "textStyle": "empty-state.size.lg.title-typography"
+          },
+          "description": {
+            "textStyle": "empty-state.size.lg.description-typography",
+            "marginTop": "{spacing.empty-state.size.lg.text-gap}"
+          },
+          "actions": {
+            "gap": "{spacing.empty-state.size.lg.action-gap}",
+            "marginTop": "{spacing.empty-state.size.lg.actions-gap}"
+          }
+        }
+      }
+    },
+    "defaultVariants": {
+      "size": "lg"
+    }
+  },
   "heading": {
     "className": "dsdd-heading",
     "base": {
@@ -2212,6 +2496,100 @@ var recetas = {
       "size": "md"
     }
   },
+  "link": {
+    "className": "dsdd-link",
+    "base": {
+      "display": "inline-flex",
+      "alignItems": "flex-start",
+      "gap": "{spacing.link.gap}",
+      "position": "relative",
+      "verticalAlign": "top",
+      "fontFamily": "{fonts.link.font-family}",
+      "fontWeight": "{fontWeights.link.font-weight}",
+      "lineHeight": "{lineHeights.link.line-height}",
+      "color": "{colors.link.text.default}",
+      "textDecoration": "none",
+      "borderRadius": "{radii.link.radius}",
+      "cursor": "pointer",
+      "outline": "none",
+      "transitionProperty": "color",
+      "transitionDuration": "{durations.link.transition-duration}",
+      "transitionTimingFunction": "{easings.link.transition-easing}",
+      "@media (prefers-reduced-motion: reduce)": {
+        "transitionProperty": "none"
+      },
+      "& [data-dsdd-link-texto]": {
+        "textDecorationLine": "underline",
+        "textDecorationColor": "currentColor",
+        "textDecorationThickness": "{spacing.link.underline.width}",
+        "textUnderlineOffset": "{spacing.link.underline.offset}"
+      },
+      "& [data-dsdd-link-icono]": {
+        "display": "inline-flex",
+        "alignItems": "center",
+        "height": "1lh",
+        "flexShrink": 0
+      },
+      "& svg": {
+        "flexShrink": 0
+      },
+      "&::after": {
+        "content": '""',
+        "position": "absolute",
+        "left": "50%",
+        "top": "50%",
+        "transform": "translate(-50%, -50%)",
+        "width": "100%",
+        "height": "100%",
+        "minWidth": "{spacing.spacing.24}",
+        "minHeight": "{spacing.spacing.24}"
+      },
+      "_focusVisible": {
+        "outlineStyle": "solid",
+        "outlineWidth": "{borderWidths.link.focus-ring-width}",
+        "outlineOffset": "{spacing.link.focus-ring-offset}",
+        "outlineColor": "{colors.link.focus-ring}"
+      },
+      "&:is(:hover, [data-hover]):not([aria-disabled=true])": {
+        "color": "{colors.link.text.hover}"
+      },
+      "&:is(:active, [data-active]):not([aria-disabled=true])": {
+        "color": "{colors.link.text.active}"
+      },
+      "&[aria-disabled=true]": {
+        "color": "{colors.link.text.disabled}",
+        "cursor": "not-allowed"
+      }
+    },
+    "variants": {
+      "size": {
+        "sm": {
+          "fontSize": "{fontSizes.link.size.sm.font-size}",
+          "& svg": {
+            "width": "{spacing.link.size.sm.icon-size}",
+            "height": "{spacing.link.size.sm.icon-size}"
+          }
+        },
+        "md": {
+          "fontSize": "{fontSizes.link.size.md.font-size}",
+          "& svg": {
+            "width": "{spacing.link.size.md.icon-size}",
+            "height": "{spacing.link.size.md.icon-size}"
+          }
+        },
+        "lg": {
+          "fontSize": "{fontSizes.link.size.lg.font-size}",
+          "& svg": {
+            "width": "{spacing.link.size.lg.icon-size}",
+            "height": "{spacing.link.size.lg.icon-size}"
+          }
+        }
+      }
+    },
+    "defaultVariants": {
+      "size": "md"
+    }
+  },
   "number-field": {
     "className": "dsdd-number-field",
     "slots": [
@@ -2512,6 +2890,197 @@ var recetas = {
     },
     "defaultVariants": {
       "size": "md"
+    }
+  },
+  "pagination": {
+    "className": "dsdd-pagination",
+    "slots": [
+      "root",
+      "list",
+      "cell",
+      "item",
+      "ellipsis",
+      "pageText"
+    ],
+    "base": {
+      "root": {
+        "display": "block",
+        "maxWidth": "100%"
+      },
+      "list": {
+        "display": "flex",
+        "alignItems": "center",
+        "flexWrap": "wrap",
+        "gap": "{spacing.pagination.gap}",
+        "listStyle": "none",
+        "margin": 0,
+        "padding": 0,
+        "fontFamily": "{fonts.pagination.font-family}",
+        "fontWeight": "{fontWeights.pagination.font-weight}",
+        "lineHeight": "{lineHeights.pagination.line-height}"
+      },
+      "cell": {
+        "display": "flex",
+        "alignItems": "center",
+        "margin": 0,
+        "padding": 0
+      },
+      "item": {
+        "display": "inline-flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "boxSizing": "border-box",
+        "margin": 0,
+        "fontFamily": "{fonts.pagination-item.font-family}",
+        "fontWeight": "{fontWeights.pagination-item.font-weight}",
+        "lineHeight": "{lineHeights.pagination-item.line-height}",
+        "borderRadius": "{radii.pagination-item.radius}",
+        "borderWidth": "{borderWidths.pagination-item.border-width}",
+        "borderStyle": "solid",
+        "cursor": "pointer",
+        "appearance": "none",
+        "userSelect": "none",
+        "textDecoration": "none",
+        "whiteSpace": "nowrap",
+        "outline": "none",
+        "fontVariantNumeric": "tabular-nums",
+        "transitionProperty": "background-color, color, border-color",
+        "transitionDuration": "{durations.pagination-item.transition-duration}",
+        "transitionTimingFunction": "{easings.pagination-item.transition-easing}",
+        "@media (prefers-reduced-motion: reduce)": {
+          "transitionProperty": "none"
+        },
+        "bg": "{colors.pagination-item.unselected.bg.default}",
+        "color": "{colors.pagination-item.unselected.text.default}",
+        "borderColor": "{colors.pagination-item.unselected.border.default}",
+        "&:is(:hover, [data-hover]):not(:disabled, [aria-disabled=true], [data-disabled])": {
+          "bg": "{colors.pagination-item.unselected.bg.hover}",
+          "color": "{colors.pagination-item.unselected.text.hover}",
+          "borderColor": "{colors.pagination-item.unselected.border.hover}"
+        },
+        "&:is(:active, [data-active]):not(:disabled, [aria-disabled=true], [data-disabled])": {
+          "bg": "{colors.pagination-item.unselected.bg.active}",
+          "color": "{colors.pagination-item.unselected.text.active}",
+          "borderColor": "{colors.pagination-item.unselected.border.active}"
+        },
+        "&:is(:disabled, [aria-disabled=true], [data-disabled])": {
+          "bg": "{colors.pagination-item.unselected.bg.disabled}",
+          "color": "{colors.pagination-item.unselected.text.disabled}",
+          "borderColor": "{colors.pagination-item.unselected.border.disabled}",
+          "cursor": "not-allowed"
+        },
+        "&[aria-current=page]": {
+          "bg": "{colors.pagination-item.selected.bg.default}",
+          "color": "{colors.pagination-item.selected.text.default}",
+          "borderColor": "{colors.pagination-item.selected.border.default}",
+          "fontWeight": "{fontWeights.pagination-item.selected-font-weight}"
+        },
+        "&[aria-current=page]:is(:hover, [data-hover]):not(:disabled, [aria-disabled=true], [data-disabled])": {
+          "bg": "{colors.pagination-item.selected.bg.hover}",
+          "color": "{colors.pagination-item.selected.text.hover}",
+          "borderColor": "{colors.pagination-item.selected.border.hover}"
+        },
+        "&[aria-current=page]:is(:active, [data-active]):not(:disabled, [aria-disabled=true], [data-disabled])": {
+          "bg": "{colors.pagination-item.selected.bg.active}",
+          "color": "{colors.pagination-item.selected.text.active}",
+          "borderColor": "{colors.pagination-item.selected.border.active}"
+        },
+        "&[aria-current=page]:is(:disabled, [aria-disabled=true], [data-disabled])": {
+          "bg": "{colors.pagination-item.selected.bg.disabled}",
+          "color": "{colors.pagination-item.selected.text.disabled}",
+          "borderColor": "{colors.pagination-item.selected.border.disabled}"
+        },
+        "_focusVisible": {
+          "outlineStyle": "solid",
+          "outlineWidth": "{spacing.pagination-item.focus-ring.width}",
+          "outlineOffset": "{spacing.pagination-item.focus-ring.offset}",
+          "outlineColor": "{colors.pagination-item.unselected.focus-ring}"
+        },
+        "&[aria-current=page]:focus-visible": {
+          "outlineColor": "{colors.pagination-item.selected.focus-ring}"
+        }
+      },
+      "ellipsis": {
+        "display": "inline-flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "color": "{colors.pagination.ellipsis.text.default}",
+        "userSelect": "none"
+      },
+      "pageText": {
+        "color": "{colors.pagination.current-page.text.default}",
+        "whiteSpace": "nowrap"
+      }
+    },
+    "variants": {
+      "variant": {
+        "numbered": {},
+        "compact": {}
+      },
+      "size": {
+        "sm": {
+          "list": {
+            "fontSize": "{fontSizes.pagination.size.sm.font-size}"
+          },
+          "item": {
+            "minWidth": "{spacing.pagination-item.size.sm.min-width}",
+            "height": "{spacing.pagination-item.size.sm.height}",
+            "paddingInline": "{spacing.pagination-item.size.sm.padding-horizontal}",
+            "fontSize": "{fontSizes.pagination-item.size.sm.font-size}"
+          },
+          "ellipsis": {
+            "minWidth": "{spacing.pagination-item.size.sm.min-width}",
+            "height": "{spacing.pagination-item.size.sm.height}"
+          },
+          "pageText": {
+            "fontSize": "{fontSizes.pagination.size.sm.font-size}"
+          }
+        },
+        "md": {
+          "list": {
+            "fontSize": "{fontSizes.pagination.size.md.font-size}"
+          },
+          "item": {
+            "minWidth": "{spacing.pagination-item.size.md.min-width}",
+            "height": "{spacing.pagination-item.size.md.height}",
+            "paddingInline": "{spacing.pagination-item.size.md.padding-horizontal}",
+            "fontSize": "{fontSizes.pagination-item.size.md.font-size}"
+          },
+          "ellipsis": {
+            "minWidth": "{spacing.pagination-item.size.md.min-width}",
+            "height": "{spacing.pagination-item.size.md.height}"
+          },
+          "pageText": {
+            "fontSize": "{fontSizes.pagination.size.md.font-size}"
+          }
+        }
+      },
+      "fullWidth": {
+        "true": {
+          "root": {
+            "width": "100%"
+          },
+          "list": {
+            "width": "100%",
+            "& > [data-dsdd-pagination-prev]": {
+              "marginInlineEnd": "auto"
+            },
+            "& > [data-dsdd-pagination-next]": {
+              "marginInlineStart": "auto"
+            }
+          }
+        },
+        "false": {
+          "root": {
+            "width": "fit-content"
+          }
+        }
+      }
+    },
+    "defaultVariants": {
+      "variant": "numbered",
+      "size": "md",
+      "fullWidth": false
     }
   },
   "pin-field": {
@@ -5328,6 +5897,149 @@ var recetas = {
       "labelHidden": false
     }
   },
+  "tabs": {
+    "className": "dsdd-tabs",
+    "slots": [
+      "root",
+      "list",
+      "trigger",
+      "label",
+      "indicator",
+      "panel"
+    ],
+    "base": {
+      "root": {
+        "display": "block",
+        "minWidth": 0,
+        "maxWidth": "100%"
+      },
+      "list": {
+        "display": "flex",
+        "position": "relative",
+        "gap": "{spacing.tabs.gap}",
+        "overflowX": "auto",
+        "overflowY": "hidden",
+        "scrollbarWidth": "none",
+        "&::-webkit-scrollbar": {
+          "display": "none"
+        },
+        "boxShadow": "inset 0 calc(0px - {borderWidths.tabs.border-width}) 0 0 {colors.tabs.border}",
+        "--dsdd-tabs-scroll-duration": "{durations.tabs.scroll-duration}",
+        "--dsdd-tabs-scroll-easing": "{easings.tabs.scroll-easing}",
+        "&:has([role=tab][aria-selected=true]:hover) > [data-scope=tabs][data-part=indicator]": {
+          "bg": "{colors.tab.selected.indicator.hover}"
+        },
+        "&:has([role=tab][aria-selected=true]:active) > [data-scope=tabs][data-part=indicator]": {
+          "bg": "{colors.tab.selected.indicator.active}"
+        }
+      },
+      "trigger": {
+        "display": "inline-flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "gap": "{spacing.tab.gap}",
+        "flexShrink": 0,
+        "minHeight": "{spacing.tab.height}",
+        "paddingInline": "{spacing.tab.padding-horizontal}",
+        "paddingBlock": 0,
+        "margin": 0,
+        "borderWidth": 0,
+        "fontFamily": "{fonts.tab.font-family}",
+        "fontSize": "{fontSizes.tab.font-size}",
+        "fontWeight": "{fontWeights.tab.font-weight}",
+        "lineHeight": "{lineHeights.tab.line-height}",
+        "whiteSpace": "nowrap",
+        "cursor": "pointer",
+        "appearance": "none",
+        "userSelect": "none",
+        "position": "relative",
+        "outline": "none",
+        "textDecoration": "none",
+        "transitionProperty": "background-color, color",
+        "transitionDuration": "{durations.tab.transition-duration}",
+        "transitionTimingFunction": "{easings.tab.transition-easing}",
+        "@media (prefers-reduced-motion: reduce)": {
+          "transitionProperty": "none"
+        },
+        "bg": "{colors.tab.unselected.bg.default}",
+        "color": "{colors.tab.unselected.text.default}",
+        "&:is(:hover, [data-hover])": {
+          "bg": "{colors.tab.unselected.bg.hover}",
+          "color": "{colors.tab.unselected.text.hover}"
+        },
+        "&:is(:active, [data-active])": {
+          "bg": "{colors.tab.unselected.bg.active}",
+          "color": "{colors.tab.unselected.text.active}"
+        },
+        "&[aria-selected=true]": {
+          "bg": "{colors.tab.selected.bg.default}",
+          "color": "{colors.tab.selected.text.default}"
+        },
+        "&[aria-selected=true]:is(:hover, [data-hover])": {
+          "bg": "{colors.tab.selected.bg.hover}",
+          "color": "{colors.tab.selected.text.hover}"
+        },
+        "&[aria-selected=true]:is(:active, [data-active])": {
+          "bg": "{colors.tab.selected.bg.active}",
+          "color": "{colors.tab.selected.text.active}"
+        },
+        "_focusVisible": {
+          "outlineStyle": "solid",
+          "outlineWidth": "{spacing.tab.focus-ring.width}",
+          "outlineOffset": "calc(0px - {spacing.tab.focus-ring.offset})",
+          "outlineColor": "{colors.tab.unselected.focus-ring}"
+        },
+        "&[aria-selected=true]:focus-visible": {
+          "outlineColor": "{colors.tab.selected.focus-ring}"
+        }
+      },
+      "label": {
+        "display": "inline-block"
+      },
+      "indicator": {
+        "bottom": 0,
+        "width": "var(--width)",
+        "height": "{spacing.tab.indicator-height}",
+        "bg": "{colors.tab.selected.indicator.default}",
+        "pointerEvents": "none",
+        "--transition-duration": "{durations.tab.transition-duration}",
+        "--transition-timing-function": "{easings.tab.transition-easing}",
+        "@media (prefers-reduced-motion: reduce)": {
+          "--transition-duration": "0ms"
+        }
+      },
+      "panel": {
+        "outline": "none",
+        "_focusVisible": {
+          "outlineStyle": "solid",
+          "outlineWidth": "{spacing.tab.focus-ring.width}",
+          "outlineOffset": "{spacing.tab.focus-ring.offset}",
+          "outlineColor": "{colors.tab.unselected.focus-ring}"
+        }
+      }
+    },
+    "variants": {
+      "fullWidth": {
+        "true": {
+          "trigger": {
+            "flex": "1 1 0",
+            "minWidth": "max-content",
+            "[data-dsdd-midiendo] > &, [data-dsdd-sin-reparto] > &": {
+              "flex": "0 0 auto"
+            }
+          }
+        },
+        "false": {
+          "trigger": {
+            "flex": "0 0 auto"
+          }
+        }
+      }
+    },
+    "defaultVariants": {
+      "fullWidth": false
+    }
+  },
   "tag": {
     "className": "dsdd-tag",
     "slots": [
@@ -6035,6 +6747,271 @@ var recetas = {
       "align": "start"
     }
   },
+  "toast": {
+    "className": "dsdd-toast",
+    "slots": [
+      "region",
+      "raiz",
+      "icono",
+      "textos",
+      "titulo",
+      "mensaje"
+    ],
+    "base": {
+      "region": {
+        "--ds-toast-borde": "{spacing.toast.edge-offset}",
+        "--ds-toast-capa": "{zIndex.toast.layer}",
+        "insetInlineStart": {
+          "base": "var(--ds-toast-borde)",
+          "sm": "auto"
+        }
+      },
+      "raiz": {
+        "display": "flex",
+        "alignItems": "flex-start",
+        "gap": "{spacing.toast.gap}",
+        "boxSizing": "border-box",
+        "width": {
+          "base": "100%",
+          "sm": "auto"
+        },
+        "minWidth": {
+          "sm": "{spacing.toast.min-width}"
+        },
+        "maxWidth": {
+          "sm": "{spacing.toast.max-width}"
+        },
+        "paddingInline": "{spacing.toast.padding-horizontal}",
+        "paddingBlock": "{spacing.toast.padding-vertical}",
+        "borderStyle": "solid",
+        "borderWidth": "{borderWidths.toast.border-width}",
+        "borderRadius": "{radii.toast.radius}",
+        "boxShadow": "{shadows.toast.shadow}",
+        "fontFamily": "{fonts.toast.font-family}",
+        "fontSize": "{fontSizes.toast.font-size}",
+        "fontWeight": "{fontWeights.toast.font-weight}",
+        "lineHeight": "{lineHeights.toast.line-height}",
+        "outline": "none",
+        "opacity": 0,
+        "transitionProperty": "opacity",
+        "transitionDuration": "{durations.toast.transition-duration}",
+        "transitionTimingFunction": "{easings.toast.transition-easing}",
+        "&[data-mounted][data-state=open]": {
+          "opacity": 1
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          "transitionProperty": "none"
+        }
+      },
+      "icono": {
+        "display": "inline-flex",
+        "flexShrink": 0,
+        "& svg": {
+          "width": "{spacing.toast.icon-size}",
+          "height": "{spacing.toast.icon-size}"
+        }
+      },
+      "textos": {
+        "display": "flex",
+        "flexDirection": "column",
+        "flex": "1 1 auto",
+        "minWidth": 0,
+        "gap": "{spacing.toast.content-gap}",
+        "paddingTop": "{spacing.toast.content-offset}"
+      },
+      "titulo": {
+        "fontFamily": "{fonts.toast.title.font-family}",
+        "fontSize": "{fontSizes.toast.title.font-size}",
+        "fontWeight": "{fontWeights.toast.title.font-weight}",
+        "lineHeight": "{lineHeights.toast.title.line-height}",
+        "color": "{colors.toast.title.text.default}"
+      },
+      "mensaje": {
+        "overflowWrap": "break-word"
+      }
+    },
+    "variants": {
+      "variant": {
+        "info": {
+          "raiz": {
+            "bg": "{colors.toast.info.bg.default}",
+            "borderColor": "{colors.toast.info.border.default}"
+          },
+          "icono": {
+            "color": "{colors.toast.info.icon.default}"
+          },
+          "mensaje": {
+            "color": "{colors.toast.info.text.default}"
+          }
+        },
+        "success": {
+          "raiz": {
+            "bg": "{colors.toast.success.bg.default}",
+            "borderColor": "{colors.toast.success.border.default}"
+          },
+          "icono": {
+            "color": "{colors.toast.success.icon.default}"
+          },
+          "mensaje": {
+            "color": "{colors.toast.success.text.default}"
+          }
+        },
+        "error": {
+          "raiz": {
+            "bg": "{colors.toast.error.bg.default}",
+            "borderColor": "{colors.toast.error.border.default}"
+          },
+          "icono": {
+            "color": "{colors.toast.error.icon.default}"
+          },
+          "mensaje": {
+            "color": "{colors.toast.error.text.default}"
+          }
+        },
+        "warning": {
+          "raiz": {
+            "bg": "{colors.toast.warning.bg.default}",
+            "borderColor": "{colors.toast.warning.border.default}"
+          },
+          "icono": {
+            "color": "{colors.toast.warning.icon.default}"
+          },
+          "mensaje": {
+            "color": "{colors.toast.warning.text.default}"
+          }
+        }
+      }
+    },
+    "defaultVariants": {
+      "variant": "info"
+    }
+  },
+  "tooltip": {
+    "className": "dsdd-tooltip",
+    "slots": [
+      "capa",
+      "burbuja",
+      "pico"
+    ],
+    "base": {
+      "capa": {
+        "display": "flex",
+        "zIndex": "{zIndex.tooltip.layer}"
+      },
+      "burbuja": {
+        "bg": "{colors.tooltip.bg.default}",
+        "color": "{colors.tooltip.text.default}",
+        "fontFamily": "{fonts.tooltip.font-family}",
+        "fontSize": "{fontSizes.tooltip.font-size}",
+        "fontWeight": "{fontWeights.tooltip.font-weight}",
+        "lineHeight": "{lineHeights.tooltip.line-height}",
+        "borderRadius": "{radii.tooltip.radius}",
+        "maxWidth": "{spacing.tooltip.max-width}",
+        "paddingInline": "{spacing.tooltip.padding-horizontal}",
+        "paddingBlock": "{spacing.tooltip.padding-vertical}",
+        "--ds-tooltip-hueco": "{spacing.tooltip.offset}",
+        "&[data-con-pico]": {
+          "--ds-tooltip-hueco": "calc({spacing.tooltip.offset} + {spacing.tooltip.arrow-size})"
+        },
+        "&[data-side=top]": {
+          "marginBottom": "var(--ds-tooltip-hueco)"
+        },
+        "&[data-side=bottom]": {
+          "marginTop": "var(--ds-tooltip-hueco)"
+        },
+        "&[data-side=left]": {
+          "marginRight": "var(--ds-tooltip-hueco)"
+        },
+        "&[data-side=right]": {
+          "marginLeft": "var(--ds-tooltip-hueco)"
+        },
+        "position": "relative",
+        "overflowWrap": "break-word",
+        "opacity": 1,
+        "transitionProperty": "opacity, display",
+        "transitionBehavior": "allow-discrete",
+        "transitionDuration": "{durations.tooltip.transition-duration}",
+        "transitionTimingFunction": "{easings.tooltip.transition-easing}",
+        "&[hidden], &[data-state=closed]": {
+          "opacity": 0
+        },
+        "@starting-style": {
+          "opacity": 0
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          "transitionProperty": "none"
+        }
+      },
+      "pico": {
+        "position": "absolute",
+        "bg": "{colors.tooltip.bg.default}",
+        "[data-side=top] > &": {
+          "top": "100%",
+          "width": "calc({spacing.tooltip.arrow-size} * 2)",
+          "height": "{spacing.tooltip.arrow-size}",
+          "clipPath": "polygon(0 0, 100% 0, 50% 100%)"
+        },
+        "[data-placement=top] > &": {
+          "left": "50%",
+          "translate": "-50% 0"
+        },
+        "[data-placement=top-start] > &": {
+          "insetInlineStart": "{radii.tooltip.radius}"
+        },
+        "[data-placement=top-end] > &": {
+          "insetInlineEnd": "{radii.tooltip.radius}"
+        },
+        "[data-side=bottom] > &": {
+          "bottom": "100%",
+          "width": "calc({spacing.tooltip.arrow-size} * 2)",
+          "height": "{spacing.tooltip.arrow-size}",
+          "clipPath": "polygon(50% 0, 100% 100%, 0 100%)"
+        },
+        "[data-placement=bottom] > &": {
+          "left": "50%",
+          "translate": "-50% 0"
+        },
+        "[data-placement=bottom-start] > &": {
+          "insetInlineStart": "{radii.tooltip.radius}"
+        },
+        "[data-placement=bottom-end] > &": {
+          "insetInlineEnd": "{radii.tooltip.radius}"
+        },
+        "[data-side=left] > &": {
+          "left": "100%",
+          "width": "{spacing.tooltip.arrow-size}",
+          "height": "calc({spacing.tooltip.arrow-size} * 2)",
+          "clipPath": "polygon(0 0, 100% 50%, 0 100%)"
+        },
+        "[data-placement=left] > &": {
+          "top": "50%",
+          "translate": "0 -50%"
+        },
+        "[data-placement=left-start] > &": {
+          "top": "{radii.tooltip.radius}"
+        },
+        "[data-placement=left-end] > &": {
+          "bottom": "{radii.tooltip.radius}"
+        },
+        "[data-side=right] > &": {
+          "right": "100%",
+          "width": "{spacing.tooltip.arrow-size}",
+          "height": "calc({spacing.tooltip.arrow-size} * 2)",
+          "clipPath": "polygon(100% 0, 100% 100%, 0 50%)"
+        },
+        "[data-placement=right] > &": {
+          "top": "50%",
+          "translate": "0 -50%"
+        },
+        "[data-placement=right-start] > &": {
+          "top": "{radii.tooltip.radius}"
+        },
+        "[data-placement=right-end] > &": {
+          "bottom": "{radii.tooltip.radius}"
+        }
+      }
+    }
+  },
   "variant-selector": {
     "className": "dsdd-variant-selector",
     "slots": [
@@ -6281,34 +7258,6 @@ var recetas = {
     "defaultVariants": {
       "type": "text"
     }
-  },
-  "tooltip": {
-    "className": "dsdd-tooltip",
-    "slots": [
-      "contenido",
-      "flecha"
-    ],
-    "base": {
-      "contenido": {
-        "bg": "{colors.tooltip.bg.default}",
-        "color": "{colors.tooltip.text.default}",
-        "fontFamily": "{fonts.tooltip.font-family}",
-        "fontSize": "{fontSizes.tooltip.font-size}",
-        "fontWeight": "{fontWeights.tooltip.font-weight}",
-        "lineHeight": "{lineHeights.tooltip.line-height}",
-        "borderRadius": "{radii.tooltip.radius}",
-        "maxWidth": "{spacing.tooltip.max-width}",
-        "paddingInline": "{spacing.tooltip.padding-horizontal}",
-        "paddingBlock": "{spacing.tooltip.padding-vertical}",
-        "zIndex": "{zIndex.tooltip.layer}",
-        "--arrow-size": "{spacing.tooltip.arrow-size}",
-        "--arrow-background": "{colors.tooltip.bg.default}"
-      },
-      "flecha": {
-        "--arrow-size": "{spacing.tooltip.arrow-size}",
-        "--arrow-background": "{colors.tooltip.bg.default}"
-      }
-    }
   }
 };
 var NIVEL_TAG_HEADING = { "header-1": "h1", "header-2": "h2", "header-3": "h3", "subheader-1": "h4", "subheader-2": "h5" };
@@ -6320,18 +7269,23 @@ var TEMA = {
     "dsddDisplay": "display",
     "dsddHeading": "heading",
     "dsddIconButton": "icon-button",
+    "dsddLink": "link",
     "dsddSkeleton": "skeleton",
     "dsddText": "text"
   },
   "slotRecipes": {
-    "dsddTooltip": "tooltip",
+    "dsddAlert": "alert",
+    "dsddAnnouncementBar": "announcement-bar",
     "dsddAvatar": "avatar",
+    "dsddBreadcrumb": "breadcrumb",
     "dsddCheckboxGroup": "checkbox-group",
     "dsddCheckbox": "checkbox",
     "dsddCountdown": "countdown",
     "dsddCounterBadge": "counter-badge",
     "dsddDatePicker": "date-picker",
+    "dsddEmptyState": "empty-state",
     "dsddNumberField": "number-field",
+    "dsddPagination": "pagination",
     "dsddPinField": "pin-field",
     "dsddPrice": "price",
     "dsddProgressBar": "progress-bar",
@@ -6344,19 +7298,22 @@ var TEMA = {
     "dsddSpinner": "spinner",
     "dsddStepper": "stepper",
     "dsddSwitch": "switch",
+    "dsddTabs": "tabs",
     "dsddTag": "tag",
     "dsddTextArea": "text-area",
     "dsddTextField": "text-field",
+    "dsddToast": "toast",
+    "dsddTooltip": "tooltip",
     "dsddVariantSelector": "variant-selector"
   }
 };
 
 // web/DsIconButton.jsx
-import { Fragment as Fragment3, jsx as jsx8, jsxs as jsxs6 } from "react/jsx-runtime";
+import { Fragment, jsx as jsx4, jsxs as jsxs2 } from "react/jsx-runtime";
 var avisar = (msg) => {
   if (typeof console !== "undefined") console.warn(`[DSDD] DsIconButton: ${msg}`);
 };
-var DsIconButton = forwardRef6(function DsIconButton2(props, ref) {
+var DsIconButton = forwardRef2(function DsIconButton2(props, ref) {
   const {
     "aria-label": nombre,
     children,
@@ -6381,8 +7338,8 @@ var DsIconButton = forwardRef6(function DsIconButton2(props, ref) {
     onClick?.(e);
     if (conmuta && !e.defaultPrevented) onSelectedChange?.(!selected);
   };
-  const boton = /* @__PURE__ */ jsx8(
-    Button2,
+  const boton = /* @__PURE__ */ jsx4(
+    Button,
     {
       ref,
       recipe: recetas["icon-button"],
@@ -6391,7 +7348,7 @@ var DsIconButton = forwardRef6(function DsIconButton2(props, ref) {
       "aria-pressed": conmuta ? !!selected : void 0,
       "aria-busy": loading || void 0,
       loading,
-      spinner: spinner ?? /* @__PURE__ */ jsx8(Cargando, {}),
+      spinner: spinner ?? /* @__PURE__ */ jsx4(Cargando, {}),
       onClick: alPulsar,
       "aria-describedby": describe,
       "data-dsdd-icon-button": "",
@@ -6399,25 +7356,435 @@ var DsIconButton = forwardRef6(function DsIconButton2(props, ref) {
       children: conmuta && selected && selectedIcon ? selectedIcon : children
     }
   );
-  const conTooltip = !tooltip || !nombre ? boton : /* @__PURE__ */ jsx8(ConTooltip, { texto: nombre, children: boton });
-  return pista ? /* @__PURE__ */ jsxs6(Fragment3, { children: [
+  const conTooltip = !tooltip || !nombre ? boton : /* @__PURE__ */ jsx4(DsTooltip, { text: nombre, children: boton });
+  return pista ? /* @__PURE__ */ jsxs2(Fragment, { children: [
     conTooltip,
     pista
   ] }) : conTooltip;
 });
-function ConTooltip({ texto, children }) {
-  const estilos = useSlotRecipe4({ key: "dsddTooltip" })();
-  return /* @__PURE__ */ jsxs6(Tooltip.Root, { openDelay: 300, closeDelay: 100, positioning: { placement: "top" }, children: [
-    /* @__PURE__ */ jsx8(Tooltip.Trigger, { asChild: true, children }),
-    /* @__PURE__ */ jsx8(Portal, { children: /* @__PURE__ */ jsx8(Tooltip.Positioner, { children: /* @__PURE__ */ jsxs6(Tooltip.Content, { css: estilos.contenido, children: [
-      /* @__PURE__ */ jsx8(Tooltip.Arrow, { css: estilos.flecha, children: /* @__PURE__ */ jsx8(Tooltip.ArrowTip, {}) }),
-      texto
-    ] }) }) })
+
+// web/DsLink.jsx
+import React5, { forwardRef as forwardRef3, isValidElement as isValidElement2, cloneElement } from "react";
+import { chakra as chakra4, Link, useRecipe } from "@chakra-ui/react";
+import { Fragment as Fragment2, jsx as jsx5, jsxs as jsxs3 } from "react/jsx-runtime";
+var avisar2 = (msg) => {
+  if (typeof console !== "undefined") console.warn(`[DSDD] DsLink: ${msg}`);
+};
+var DsLink = forwardRef3(function DsLink2(props, ref) {
+  const { href, size, disabled = false, startIcon, endIcon, children, onPress, onClick, target, rel, asChild = false, ...resto } = props;
+  const estilos = useRecipe({ key: "dsddLink" })({ size });
+  const hijo = asChild && !disabled && isValidElement2(children) ? children : null;
+  const etiqueta = hijo ? hijo.props.children : children;
+  const destino = hijo ? hijo.props.href : href;
+  if (etiqueta === void 0 || etiqueta === null || etiqueta === "") avisar2("falta el texto (data.label): el enlace se anuncia vacío.");
+  if (!disabled && !destino) avisar2("falta href (data.href): sin destino, el navegador no lo trata como enlace.");
+  const alPulsar = (e) => {
+    if (disabled) {
+      e.preventDefault();
+      return;
+    }
+    onClick?.(e);
+    onPress?.(typeof destino === "string" ? destino : String(destino ?? ""), e);
+  };
+  const contenido = /* @__PURE__ */ jsxs3(Fragment2, { children: [
+    startIcon ? /* @__PURE__ */ jsx5(chakra4.span, { "data-dsdd-link-icono": "", "aria-hidden": "true", children: startIcon }) : null,
+    /* @__PURE__ */ jsx5(chakra4.span, { "data-dsdd-link-texto": "", children: etiqueta }),
+    endIcon ? /* @__PURE__ */ jsx5(chakra4.span, { "data-dsdd-link-icono": "", "aria-hidden": "true", children: endIcon }) : null
   ] });
+  const relacion = target === "_blank" ? rel ?? "noopener noreferrer" : rel;
+  const comunes = { ref, unstyled: true, css: estilos, "data-dsdd-link": "", onClick: alPulsar, ...resto };
+  if (disabled) return /* @__PURE__ */ jsx5(Link, { ...comunes, role: "link", "aria-disabled": "true", children: contenido });
+  if (hijo) return /* @__PURE__ */ jsx5(Link, { ...comunes, asChild: true, target, rel: relacion, children: cloneElement(hijo, void 0, contenido) });
+  return /* @__PURE__ */ jsx5(Link, { ...comunes, href, target, rel: relacion, children: contenido });
+});
+
+// web/DsAlert.jsx
+import { jsx as jsx6, jsxs as jsxs4 } from "react/jsx-runtime";
+var avisar3 = (msg) => {
+  if (typeof console !== "undefined") console.warn(`[DSDD] DsAlert: ${msg}`);
+};
+var ICONO = { info: "info", success: "checkmark", error: "error", warning: "aviso" };
+var palabras = (t) => typeof t === "string" ? t.trim().split(/\s+/).filter(Boolean).length : 0;
+var DsAlert = forwardRef4(function DsAlert2(props, ref) {
+  const {
+    variant = "info",
+    title,
+    message,
+    linkLabel,
+    linkHref,
+    open,
+    defaultOpen = true,
+    onClose,
+    onLinkPress,
+    showIcon = true,
+    dismissible = true,
+    closeLabel = "Cerrar",
+    role = "status",
+    ...resto
+  } = props;
+  const estilos = useSlotRecipe2({ key: "dsddAlert" })({ variant });
+  const [abiertaPropia, setAbiertaPropia] = useState2(defaultOpen);
+  const abierta = open === void 0 ? abiertaPropia : open;
+  if (!abierta) return null;
+  if (message === void 0 || message === null || message === "") avisar3("falta el mensaje (data.message).");
+  if (palabras(title) > 6) avisar3("el título pasa de seis palabras (data.title, maxWords): el detalle va en el mensaje.");
+  const cerrar = () => {
+    if (open === void 0) setAbiertaPropia(false);
+    onClose?.();
+  };
+  const alEnlace = (destino, e) => {
+    if (!linkHref) e.preventDefault();
+    onLinkPress?.();
+  };
+  return /* @__PURE__ */ jsxs4(Alert.Root, { ref, unstyled: true, css: estilos.root, status: variant, role, "data-dsdd-alert": "", ...resto, children: [
+    showIcon ? /* @__PURE__ */ jsx6(Alert.Indicator, { unstyled: true, css: estilos.indicator, "aria-hidden": "true", children: /* @__PURE__ */ jsx6(Icono, { nombre: ICONO[variant] || ICONO.info }) }) : null,
+    /* @__PURE__ */ jsxs4(Alert.Content, { unstyled: true, css: estilos.content, children: [
+      title ? /* @__PURE__ */ jsx6(Alert.Title, { unstyled: true, css: estilos.title, children: title }) : null,
+      /* @__PURE__ */ jsx6(Alert.Description, { unstyled: true, css: estilos.description, children: message }),
+      linkLabel ? /* @__PURE__ */ jsx6(DsLink, { size: "md", href: linkHref || "#", onPress: alEnlace, children: linkLabel }) : null
+    ] }),
+    dismissible ? /* @__PURE__ */ jsx6(chakra5.span, { css: estilos.close, children: /* @__PURE__ */ jsx6(DsIconButton, { variant: "tertiary-neutral", size: "sm", "aria-label": closeLabel, onClick: cerrar, children: /* @__PURE__ */ jsx6(Icono, { nombre: "borrar" }) }) }) : null
+  ] });
+});
+
+// web/DsAnnouncementBar.jsx
+import React7, { forwardRef as forwardRef5 } from "react";
+import { chakra as chakra6, LinkBox, LinkOverlay, useSlotRecipe as useSlotRecipe3 } from "@chakra-ui/react";
+import { jsx as jsx7, jsxs as jsxs5 } from "react/jsx-runtime";
+var avisar4 = (msg) => {
+  if (typeof console !== "undefined") console.warn(`[DSDD] DsAnnouncementBar: ${msg}`);
+};
+var EMOJI = /\s*(?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:\uFE0F|\p{Emoji_Modifier})*(?:\u200D(?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:\uFE0F|\p{Emoji_Modifier})*)*/gu;
+var palabras2 = (t) => typeof t === "string" ? t.replace(EMOJI, " ").trim().split(/\s+/).filter(Boolean).length : 0;
+function sinEmoji(texto) {
+  if (typeof texto !== "string") return texto;
+  const partes = [], re = new RegExp(EMOJI.source, "gu");
+  let ultimo = 0, m;
+  while (m = re.exec(texto)) {
+    if (m.index > ultimo) partes.push(texto.slice(ultimo, m.index));
+    partes.push(/* @__PURE__ */ jsx7(chakra6.span, { "aria-hidden": "true", "data-dsdd-emoji": "", children: m[0] }, m.index));
+    ultimo = m.index + m[0].length;
+  }
+  if (ultimo < texto.length) partes.push(texto.slice(ultimo));
+  return partes;
 }
+var DsAnnouncementBar = forwardRef5(function DsAnnouncementBar2(props, ref) {
+  const { variant = "brand", message, linkLabel, href, onPress, "aria-label": nombre = "Anuncio", ...resto } = props;
+  const estilos = useSlotRecipe3({ key: "dsddAnnouncementBar" })({ variant });
+  if (!message) avisar4("falta el mensaje (data.message).");
+  if (palabras2(message) > 8) avisar4("el mensaje pasa de ocho palabras (data.message, maxWords).");
+  if (palabras2(linkLabel) > 3) avisar4("la etiqueta pasa de tres palabras (data.linkLabel, maxWords).");
+  if (typeof message === "string" && (message.match(new RegExp(EMOJI.source, "gu")) || []).length > 1) avisar4("más de un emoji en el mensaje: como mucho uno, al final.");
+  const alPulsar = (e) => {
+    if (!href) e.preventDefault();
+    onPress?.(e);
+  };
+  const mensaje = /* @__PURE__ */ jsx7(chakra6.span, { css: estilos.message, children: sinEmoji(message) });
+  const limpio = typeof message === "string" ? message.replace(new RegExp(EMOJI.source, "gu"), "").trim() : "";
+  return /* @__PURE__ */ jsx7(LinkBox, { as: "section", ref, css: estilos.root, "aria-label": nombre, "data-dsdd-announcement-bar": "", ...resto, children: linkLabel ? /* @__PURE__ */ jsxs5(LinkOverlay, { href: href || "#", onClick: alPulsar, css: estilos.overlay, "aria-label": `${limpio}. ${linkLabel}`, "data-dsdd-announcement-bar-enlace": "", children: [
+    mensaje,
+    /* @__PURE__ */ jsxs5(chakra6.span, { css: estilos.link, children: [
+      linkLabel,
+      /* @__PURE__ */ jsx7(Icono, { nombre: "siguiente" })
+    ] })
+  ] }) : mensaje });
+});
+
+// web/DsAvatar.jsx
+import React8, { forwardRef as forwardRef6, useState as useState3 } from "react";
+import { chakra as chakra7, Float, useSlotRecipe as useSlotRecipe4, VisuallyHidden } from "@chakra-ui/react";
+import { jsx as jsx8, jsxs as jsxs6 } from "react/jsx-runtime";
+var ESTADO = { available: "disponible", unavailable: "no disponible", inactive: "sin actividad" };
+function iniciales(nombre) {
+  if (!nombre) return null;
+  const partes = nombre.trim().split(/\s+/);
+  const letras = partes.length === 1 ? nombre.trim().slice(0, 2) : partes.map((p) => p[0]).join("").slice(0, 2);
+  return letras.toUpperCase();
+}
+var DsAvatar = forwardRef6(function DsAvatar2(props, ref) {
+  const { size = "md", src, name, status = "none", label, decorative = false, ...resto } = props;
+  const [imgError, setImgError] = useState3(false);
+  const receta = useSlotRecipe4({ key: "dsddAvatar" });
+  const estilos = receta({ size });
+  const nombreAccesible = [label || name, ESTADO[status]].filter(Boolean).join(", ");
+  const ins = iniciales(name);
+  const mostrarImagen = src && !imgError;
+  return /* @__PURE__ */ jsxs6(
+    chakra7.span,
+    {
+      ref,
+      "data-dsdd-avatar": "",
+      css: estilos.container,
+      role: "img",
+      "aria-label": decorative ? void 0 : nombreAccesible || void 0,
+      "aria-hidden": decorative ? "true" : void 0,
+      ...resto,
+      children: [
+        mostrarImagen && /* @__PURE__ */ jsx8(
+          chakra7.img,
+          {
+            css: estilos.image,
+            src,
+            alt: "",
+            onError: () => setImgError(true)
+          }
+        ),
+        !mostrarImagen && (ins ? /* @__PURE__ */ jsx8(chakra7.span, { css: estilos.initials, "aria-hidden": "true", children: ins }) : /* @__PURE__ */ jsx8(chakra7.span, { css: estilos.icon, "aria-hidden": "true", children: /* @__PURE__ */ jsx8(Icono, { nombre: "userProfile" }) })),
+        status !== "none" && /* @__PURE__ */ jsx8(Float, { placement: "bottom-end", children: /* @__PURE__ */ jsx8(
+          chakra7.span,
+          {
+            css: estilos.statusIndicator,
+            "data-status": status,
+            "data-dsdd-status": ""
+          }
+        ) })
+      ]
+    }
+  );
+});
+
+// web/DsBadge.jsx
+import React9, { forwardRef as forwardRef7 } from "react";
+import { chakra as chakra8, useRecipe as useRecipe2, VisuallyHidden as VisuallyHidden2 } from "@chakra-ui/react";
+import { Fragment as Fragment3, jsx as jsx9, jsxs as jsxs7 } from "react/jsx-runtime";
+var DsBadge = forwardRef7(function DsBadge2({ variant, appearance, accessibilityLabel, children, ...resto }, ref) {
+  const estilos = useRecipe2({ key: "dsddBadge" })({ variant, appearance: variant === "promotion" ? "subtle" : appearance });
+  return /* @__PURE__ */ jsx9(chakra8.span, { ref, css: estilos, "data-dsdd-badge": "", ...resto, children: accessibilityLabel ? /* @__PURE__ */ jsxs7(Fragment3, { children: [
+    /* @__PURE__ */ jsx9(chakra8.span, { display: "contents", "aria-hidden": "true", children }),
+    /* @__PURE__ */ jsx9(VisuallyHidden2, { children: accessibilityLabel })
+  ] }) : children });
+});
+
+// web/DsBreadcrumb.jsx
+import React10, { forwardRef as forwardRef8, Fragment as Fragment4, useCallback as useCallback2, useSyncExternalStore } from "react";
+import { Breadcrumb, chakra as chakra9, useChakraContext, useSlotRecipe as useSlotRecipe5 } from "@chakra-ui/react";
+import { jsx as jsx10, jsxs as jsxs8 } from "react/jsx-runtime";
+var avisar5 = (msg) => {
+  if (typeof console !== "undefined") console.warn(`[DSDD] DsBreadcrumb: ${msg}`);
+};
+function useEstrecho() {
+  const sm = useChakraContext().breakpoints.values.find((b) => b.name === "sm");
+  const consulta = `(min-width: ${sm.min})`;
+  const suscribir = useCallback2((avisa) => {
+    const m = window.matchMedia(consulta);
+    m.addEventListener("change", avisa);
+    return () => m.removeEventListener("change", avisa);
+  }, [consulta]);
+  return !useSyncExternalStore(suscribir, () => window.matchMedia(consulta).matches, () => false);
+}
+var DsBreadcrumb = forwardRef8(function DsBreadcrumb2(props, ref) {
+  const { items, currentLabel, size, "aria-label": nombre = "Ruta de navegación", onLinkPress, ...resto } = props;
+  const estilos = useSlotRecipe5({ key: "dsddBreadcrumb" })({ size });
+  const niveles = Array.isArray(items) ? items : [];
+  const actual = typeof currentLabel === "string" ? currentLabel.trim() : "";
+  if (!niveles.length) avisar5("sin niveles superiores (items): no hay nada encima de esta página y el Breadcrumb no lleva a ningún sitio.");
+  if (!actual) avisar5("falta la página actual (data.currentLabel): se pinta sin ella.");
+  const estrecho = useEstrecho();
+  const madre = niveles[niveles.length - 1];
+  const enlace = (n, extra) => /* @__PURE__ */ jsx10(DsLink, { size, href: n.href, onPress: onLinkPress, ...extra, children: n.label });
+  return /* @__PURE__ */ jsx10(Breadcrumb.Root, { ref, unstyled: true, css: estilos.root, "aria-label": nombre, "data-dsdd-breadcrumb": "", ...resto, children: estrecho && madre ? enlace(madre, { startIcon: /* @__PURE__ */ jsx10(Icono, { nombre: "anterior" }) }) : /* @__PURE__ */ jsxs8(Breadcrumb.List, { unstyled: true, css: estilos.list, children: [
+    niveles.map((n, i) => /* @__PURE__ */ jsxs8(Fragment4, { children: [
+      /* @__PURE__ */ jsx10(Breadcrumb.Item, { unstyled: true, css: estilos.item, children: enlace(n) }),
+      i < niveles.length - 1 || actual ? /* @__PURE__ */ jsx10(Breadcrumb.Separator, { unstyled: true, css: estilos.separator, children: /* @__PURE__ */ jsx10(Icono, { nombre: "siguiente" }) }) : null
+    ] }, i)),
+    actual ? /* @__PURE__ */ jsx10(Breadcrumb.Item, { unstyled: true, css: estilos.item, children: /* @__PURE__ */ jsx10(chakra9.span, { css: estilos.current, "aria-current": "page", children: actual }) }) : null
+  ] }) });
+});
+
+// web/DsButton.jsx
+import React11, { forwardRef as forwardRef9 } from "react";
+import { Button as Button2 } from "@chakra-ui/react";
+import { Fragment as Fragment5, jsx as jsx11, jsxs as jsxs9 } from "react/jsx-runtime";
+var DsButton = forwardRef9(function DsButton2({ loading = false, spinner, hint, "aria-describedby": describedBy, ...resto }, ref) {
+  const [describe, pista] = usePista(hint, describedBy);
+  const boton = /* @__PURE__ */ jsx11(Button2, { ref, loading, "aria-busy": loading || void 0, spinner: spinner ?? /* @__PURE__ */ jsx11(Cargando, {}), "aria-describedby": describe, ...resto });
+  return pista ? /* @__PURE__ */ jsxs9(Fragment5, { children: [
+    boton,
+    pista
+  ] }) : boton;
+});
+
+// web/DsCheckbox.jsx
+import React12, { forwardRef as forwardRef10, useId as useId2 } from "react";
+import { Checkbox, VisuallyHidden as VisuallyHidden3, chakra as chakra10, useSlotRecipe as useSlotRecipe6 } from "@chakra-ui/react";
+import { jsx as jsx12, jsxs as jsxs10 } from "react/jsx-runtime";
+var MarcaCheck = () => /* @__PURE__ */ jsx12("svg", { viewBox: "0 0 12 12", fill: "none", "aria-hidden": "true", focusable: "false", children: /* @__PURE__ */ jsx12("polyline", { points: "1.5,6 4.5,9.5 10.5,2.5", stroke: "currentColor", strokeLinecap: "round", strokeLinejoin: "round" }) });
+var MarcaParcial = () => /* @__PURE__ */ jsx12("svg", { viewBox: "0 0 12 12", fill: "none", "aria-hidden": "true", focusable: "false", children: /* @__PURE__ */ jsx12("line", { x1: "2", y1: "6", x2: "10", y2: "6", stroke: "currentColor", strokeLinecap: "round" }) });
+var DsCheckbox = forwardRef10(function DsCheckbox2(props, ref) {
+  const {
+    label,
+    value,
+    helperText,
+    errorText,
+    checked,
+    defaultChecked,
+    onCheckedChange,
+    size,
+    labelHidden = false,
+    required = false,
+    indeterminate = false,
+    invalid = false,
+    disabled = false,
+    "aria-label": ariaLabel,
+    hint,
+    name,
+    "data-testid": testId,
+    ...resto
+  } = props;
+  const idPropio = useId2(), base = `dsdd-chk-${idPropio.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const ids = { ayuda: `${base}-ayuda`, error: `${base}-error`, pista: `${base}-pista` };
+  const estilos = useSlotRecipe6({ key: "dsddCheckbox" })({ size });
+  const estadoChecked = indeterminate ? "indeterminate" : checked;
+  const conError = invalid && !disabled;
+  const describe = [conError && errorText ? ids.error : helperText ? ids.ayuda : null, hint ? ids.pista : null].filter(Boolean).join(" ") || void 0;
+  return /* @__PURE__ */ jsxs10(chakra10.div, { "data-dsdd-checkbox": "", ...resto, children: [
+    /* @__PURE__ */ jsxs10(
+      Checkbox.Root,
+      {
+        ref,
+        checked: estadoChecked,
+        defaultChecked,
+        ...conError ? { invalid: true } : {},
+        disabled,
+        required,
+        name,
+        value,
+        onCheckedChange: (e) => {
+          if (!disabled) onCheckedChange?.(e.checked === true);
+        },
+        "aria-label": ariaLabel,
+        "data-testid": testId,
+        css: estilos.root,
+        children: [
+          /* @__PURE__ */ jsx12(Checkbox.HiddenInput, { "aria-describedby": describe }),
+          /* @__PURE__ */ jsx12(chakra10.div, { "data-dsdd-checkbox-caja": "", css: estilos.caja, children: /* @__PURE__ */ jsx12(Checkbox.Control, { unstyled: true, css: estilos.control, children: /* @__PURE__ */ jsx12(
+            Checkbox.Indicator,
+            {
+              checked: /* @__PURE__ */ jsx12(MarcaCheck, {}),
+              indeterminate: /* @__PURE__ */ jsx12(MarcaParcial, {}),
+              css: estilos.indicador
+            }
+          ) }) }),
+          /* @__PURE__ */ jsx12(Checkbox.Label, { css: estilos.etiqueta, children: labelHidden ? /* @__PURE__ */ jsx12(VisuallyHidden3, { children: label }) : label })
+        ]
+      }
+    ),
+    conError && errorText ? /* @__PURE__ */ jsx12(chakra10.span, { id: ids.error, css: estilos.error, "data-disabled": disabled ? "" : void 0, children: errorText }) : helperText ? /* @__PURE__ */ jsx12(chakra10.span, { id: ids.ayuda, css: estilos.ayuda, "data-disabled": disabled ? "" : void 0, children: helperText }) : null,
+    hint ? /* @__PURE__ */ jsx12(chakra10.span, { id: ids.pista, hidden: true, children: hint }) : null
+  ] });
+});
+
+// web/DsCheckboxGroup.jsx
+import React13, { forwardRef as forwardRef11, useId as useId3, Children, isValidElement as isValidElement3 } from "react";
+import { Fieldset, Checkbox as Checkbox2, VisuallyHidden as VisuallyHidden4, chakra as chakra11, useSlotRecipe as useSlotRecipe7 } from "@chakra-ui/react";
+import { jsx as jsx13, jsxs as jsxs11 } from "react/jsx-runtime";
+var DsCheckboxGroup = forwardRef11(function DsCheckboxGroup2(props, ref) {
+  const {
+    label,
+    selectAllLabel,
+    helperText,
+    errorText,
+    value: valueProp,
+    defaultValue,
+    onValueChange,
+    size,
+    orientation = "vertical",
+    labelHidden = false,
+    selectAll = false,
+    required = false,
+    invalid = false,
+    disabled = false,
+    "aria-label": ariaLabel,
+    hint,
+    children,
+    "data-testid": testId,
+    ...resto
+  } = props;
+  const idPropio = useId3(), base = `dsdd-chkgrp-${idPropio.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const ids = { error: `${base}-error`, ayuda: `${base}-ayuda`, pista: `${base}-pista` };
+  const estilos = useSlotRecipe7({ key: "dsddCheckboxGroup" })({ size, orientation });
+  const conError = invalid && !disabled;
+  const normalizar = (v) => {
+    if (v === void 0 || v === null) return void 0;
+    if (Array.isArray(v)) return v;
+    if (v === "") return [];
+    return [String(v)];
+  };
+  const valuePropNorm = normalizar(valueProp);
+  const defaultValueNorm = normalizar(defaultValue) ?? [];
+  const valoresPosibles = React13.useMemo(() => {
+    const vals = [];
+    Children.forEach(children, (child) => {
+      if (isValidElement3(child) && child.props.value) vals.push(String(child.props.value));
+    });
+    return vals;
+  }, [children]);
+  const describe = [conError && errorText ? ids.error : helperText ? ids.ayuda : null, hint ? ids.pista : null].filter(Boolean).join(" ") || void 0;
+  const [valorLocal, setValorLocal] = React13.useState(valuePropNorm ?? defaultValueNorm);
+  const valorActivo = valuePropNorm !== void 0 ? valuePropNorm : valorLocal;
+  const manejarCambio = (vals) => {
+    if (valuePropNorm === void 0) setValorLocal(vals);
+    onValueChange?.(vals);
+  };
+  const todasMarcadas = valoresPosibles.length > 0 && valoresPosibles.every((v) => valorActivo.includes(v));
+  const algunasMarcadas = !todasMarcadas && valoresPosibles.some((v) => valorActivo.includes(v));
+  const estadoMadre = todasMarcadas ? true : algunasMarcadas ? "indeterminate" : false;
+  const handleSelectAll = (checked) => {
+    if (disabled) return;
+    manejarCambio(checked ? [...valoresPosibles] : []);
+  };
+  return /* @__PURE__ */ jsxs11(
+    Fieldset.Root,
+    {
+      ref,
+      disabled,
+      invalid: conError,
+      "data-dsdd-checkbox-group": "",
+      "data-disabled": disabled ? "" : void 0,
+      "data-invalid": conError ? "" : void 0,
+      "aria-label": ariaLabel,
+      "aria-labelledby": ariaLabel ? null : void 0,
+      "aria-describedby": describe,
+      "data-testid": testId,
+      css: estilos.root,
+      ...resto,
+      children: [
+        /* @__PURE__ */ jsx13(Fieldset.Legend, { css: estilos.legend, children: labelHidden ? /* @__PURE__ */ jsx13(VisuallyHidden4, { children: label }) : label }),
+        selectAll && selectAllLabel && /* @__PURE__ */ jsx13(chakra11.div, { css: estilos.madre, children: /* @__PURE__ */ jsx13(
+          DsCheckbox,
+          {
+            label: selectAllLabel,
+            checked: estadoMadre,
+            indeterminate: estadoMadre === "indeterminate",
+            onCheckedChange: handleSelectAll,
+            disabled,
+            size
+          }
+        ) }),
+        /* @__PURE__ */ jsx13(
+          Checkbox2.Group,
+          {
+            value: valorActivo,
+            onValueChange: manejarCambio,
+            disabled,
+            invalid: conError,
+            required,
+            name: base,
+            css: estilos.opciones,
+            children
+          }
+        ),
+        conError && errorText ? /* @__PURE__ */ jsx13(chakra11.span, { id: ids.error, css: estilos.error, children: errorText }) : helperText ? /* @__PURE__ */ jsx13(chakra11.span, { id: ids.ayuda, css: estilos.ayuda, children: helperText }) : null,
+        hint ? /* @__PURE__ */ jsx13(chakra11.span, { id: ids.pista, hidden: true, children: hint }) : null
+      ]
+    }
+  );
+});
 
 // web/DsCountdown.jsx
-import { jsx as jsx9, jsxs as jsxs7 } from "react/jsx-runtime";
+import React14, { forwardRef as forwardRef12, useEffect as useEffect2, useMemo, useRef as useRef2, useState as useState4 } from "react";
+import { chakra as chakra12, useSlotRecipe as useSlotRecipe8, VisuallyHidden as VisuallyHidden5 } from "@chakra-ui/react";
+import { jsx as jsx14, jsxs as jsxs12 } from "react/jsx-runtime";
 var ahora = () => Date.now();
 function partesDeTiempo(ms, seconds) {
   const s = Math.max(0, Math.ceil(ms / 1e3));
@@ -6443,13 +7810,13 @@ function enPalabras(unidades) {
 }
 var NOMBRES_CORTOS = { d: "días", h: "h", m: "min", s: "seg" };
 function IconoPausa() {
-  return /* @__PURE__ */ jsx9("svg", { viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": "true", focusable: "false", width: "1em", height: "1em", children: /* @__PURE__ */ jsx9("path", { d: "M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z" }) });
+  return /* @__PURE__ */ jsx14("svg", { viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": "true", focusable: "false", width: "1em", height: "1em", children: /* @__PURE__ */ jsx14("path", { d: "M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z" }) });
 }
 function IconoReanudar() {
-  return /* @__PURE__ */ jsx9("svg", { viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": "true", focusable: "false", width: "1em", height: "1em", children: /* @__PURE__ */ jsx9("path", { d: "M8 5v14l11-7z" }) });
+  return /* @__PURE__ */ jsx14("svg", { viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": "true", focusable: "false", width: "1em", height: "1em", children: /* @__PURE__ */ jsx14("path", { d: "M8 5v14l11-7z" }) });
 }
 var MAX_TIMEOUT = 2147483647;
-var DsCountdown = forwardRef7(function DsCountdown2(props, ref) {
+var DsCountdown = forwardRef12(function DsCountdown2(props, ref) {
   const {
     endsAt,
     label,
@@ -6467,13 +7834,13 @@ var DsCountdown = forwardRef7(function DsCountdown2(props, ref) {
     ...resto
   } = props;
   const fin = useMemo(() => new Date(endsAt).getTime(), [endsAt]);
-  const [ahora_, setAhora] = useState2(() => ahora());
-  const onEndLlamado = useRef(false);
+  const [ahora_, setAhora] = useState4(() => ahora());
+  const onEndLlamado = useRef2(false);
   const terminada = ahora_ >= fin;
-  useEffect(() => {
+  useEffect2(() => {
     if (!paused) setAhora(ahora());
   }, [paused]);
-  useEffect(() => {
+  useEffect2(() => {
     if (paused || terminada) return;
     const faltaMs = fin - ahora();
     const unidades2 = partesDeTiempo(Math.max(0, faltaMs), seconds);
@@ -6482,14 +7849,14 @@ var DsCountdown = forwardRef7(function DsCountdown2(props, ref) {
     const t = setTimeout(() => setAhora(ahora()), Math.max(10, delay));
     return () => clearTimeout(t);
   }, [ahora_, paused, terminada, fin, seconds]);
-  useEffect(() => {
+  useEffect2(() => {
     const sincronizar = () => {
       if (!paused) setAhora(ahora());
     };
     document.addEventListener("visibilitychange", sincronizar);
     return () => document.removeEventListener("visibilitychange", sincronizar);
   }, [paused]);
-  useEffect(() => {
+  useEffect2(() => {
     onEndLlamado.current = false;
     let t;
     const programar = () => {
@@ -6513,11 +7880,11 @@ var DsCountdown = forwardRef7(function DsCountdown2(props, ref) {
   const unidades = terminada ? [] : partesDeTiempo(Math.max(0, fin - ahora_), seconds);
   const unidadesMostradas = variant === "inline" ? unidades.slice(unidades.findIndex((u) => u.valor > 0 || u === unidades[unidades.length - 1])) : unidades;
   const textoAccesible = terminada ? endedText || "" : `${label}: ${enPalabras(unidades)}`;
-  const estilos = useSlotRecipe5({ key: "dsddCountdown" })({ variant, size });
-  return /* @__PURE__ */ jsxs7(chakra7.div, { ref, "data-dsdd-countdown": "", "data-testid": testId, ...resto, children: [
-    /* @__PURE__ */ jsx9(chakra7.span, { role: "status", "aria-atomic": "true", style: { position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clip: "rect(0,0,0,0)", whiteSpace: "nowrap", border: 0 }, children: terminada && endedText ? endedText : "" }),
-    /* @__PURE__ */ jsxs7(
-      chakra7.div,
+  const estilos = useSlotRecipe8({ key: "dsddCountdown" })({ variant, size });
+  return /* @__PURE__ */ jsxs12(chakra12.div, { ref, "data-dsdd-countdown": "", "data-testid": testId, ...resto, children: [
+    /* @__PURE__ */ jsx14(chakra12.span, { role: "status", "aria-atomic": "true", style: { position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clip: "rect(0,0,0,0)", whiteSpace: "nowrap", border: 0 }, children: terminada && endedText ? endedText : "" }),
+    /* @__PURE__ */ jsxs12(
+      chakra12.div,
       {
         css: estilos.container,
         role: "timer",
@@ -6525,14 +7892,14 @@ var DsCountdown = forwardRef7(function DsCountdown2(props, ref) {
         "data-variant": variant,
         "data-size": size,
         children: [
-          /* @__PURE__ */ jsx9(VisuallyHidden5, { "aria-live": "off", children: textoAccesible }),
-          /* @__PURE__ */ jsx9(chakra7.span, { css: estilos.label, "aria-hidden": "true", "data-dsdd-countdown-label": "", children: label }),
-          /* @__PURE__ */ jsxs7(chakra7.div, { css: estilos.unitsRow, children: [
-            /* @__PURE__ */ jsx9(chakra7.div, { css: estilos.units, "aria-hidden": "true", children: terminada ? null : unidadesMostradas.map((u) => /* @__PURE__ */ jsxs7(chakra7.div, { css: estilos.unit, "data-dsdd-countdown-unit": "", children: [
-              /* @__PURE__ */ jsx9(chakra7.span, { css: estilos.value, "data-dsdd-countdown-value": "", children: variant === "boxed" ? String(u.valor).padStart(2, "0") : u.valor }),
-              /* @__PURE__ */ jsx9(chakra7.span, { css: estilos.unitLabel, "data-dsdd-countdown-unit-label": "", children: NOMBRES_CORTOS[u.unidad] })
+          /* @__PURE__ */ jsx14(VisuallyHidden5, { "aria-live": "off", children: textoAccesible }),
+          /* @__PURE__ */ jsx14(chakra12.span, { css: estilos.label, "aria-hidden": "true", "data-dsdd-countdown-label": "", children: label }),
+          /* @__PURE__ */ jsxs12(chakra12.div, { css: estilos.unitsRow, children: [
+            /* @__PURE__ */ jsx14(chakra12.div, { css: estilos.units, "aria-hidden": "true", children: terminada ? null : unidadesMostradas.map((u) => /* @__PURE__ */ jsxs12(chakra12.div, { css: estilos.unit, "data-dsdd-countdown-unit": "", children: [
+              /* @__PURE__ */ jsx14(chakra12.span, { css: estilos.value, "data-dsdd-countdown-value": "", children: variant === "boxed" ? String(u.valor).padStart(2, "0") : u.valor }),
+              /* @__PURE__ */ jsx14(chakra12.span, { css: estilos.unitLabel, "data-dsdd-countdown-unit-label": "", children: NOMBRES_CORTOS[u.unidad] })
             ] }, u.unidad)) }),
-            pausable && !terminada && /* @__PURE__ */ jsx9(
+            pausable && !terminada && /* @__PURE__ */ jsx14(
               DsIconButton,
               {
                 variant: "tertiary-neutral",
@@ -6540,7 +7907,7 @@ var DsCountdown = forwardRef7(function DsCountdown2(props, ref) {
                 "aria-label": paused ? resumeLabel : pauseLabel,
                 "data-dsdd-countdown-pause": "",
                 onClick: () => onPausedChange?.(!paused),
-                children: paused ? /* @__PURE__ */ jsx9(IconoReanudar, {}) : /* @__PURE__ */ jsx9(IconoPausa, {})
+                children: paused ? /* @__PURE__ */ jsx14(IconoReanudar, {}) : /* @__PURE__ */ jsx14(IconoPausa, {})
               }
             )
           ] })
@@ -6551,10 +7918,10 @@ var DsCountdown = forwardRef7(function DsCountdown2(props, ref) {
 });
 
 // web/DsCounterBadge.jsx
-import React10, { cloneElement, forwardRef as forwardRef8, isValidElement as isValidElement2 } from "react";
-import { chakra as chakra8, Float as Float2, useSlotRecipe as useSlotRecipe6, useToken, VisuallyHidden as VisuallyHidden6 } from "@chakra-ui/react";
-import { Fragment as Fragment4, jsx as jsx10, jsxs as jsxs8 } from "react/jsx-runtime";
-var DsCounterBadge = forwardRef8(function DsCounterBadge2(props, ref) {
+import React15, { cloneElement as cloneElement2, forwardRef as forwardRef13, isValidElement as isValidElement4 } from "react";
+import { chakra as chakra13, Float as Float2, useSlotRecipe as useSlotRecipe9, useToken, VisuallyHidden as VisuallyHidden6 } from "@chakra-ui/react";
+import { Fragment as Fragment6, jsx as jsx15, jsxs as jsxs13 } from "react/jsx-runtime";
+var DsCounterBadge = forwardRef13(function DsCounterBadge2(props, ref) {
   const {
     count = 0,
     variant: variantProp = "number",
@@ -6565,7 +7932,7 @@ var DsCounterBadge = forwardRef8(function DsCounterBadge2(props, ref) {
     ...resto
   } = props;
   const resolvedVariant = placement === "inline" ? "number" : variantProp;
-  const receta = useSlotRecipe6({ key: "dsddCounterBadge" });
+  const receta = useSlotRecipe9({ key: "dsddCounterBadge" });
   const estilos = receta({ variant: resolvedVariant, placement });
   const [numHeight, numOffX, numOffY, dotSize, dotOffX, dotOffY] = useToken("spacing", [
     "counter-badge.number.height",
@@ -6580,34 +7947,34 @@ var DsCounterBadge = forwardRef8(function DsCounterBadge2(props, ref) {
   const floatH = isNumber ? numHeight : dotSize;
   const floatOffsetY = `calc(${floatH} / 2 - ${isNumber ? numOffY : dotOffY})`;
   const cifra = count > max ? `${max}+` : String(count);
-  if (!count || count <= 0) return /* @__PURE__ */ jsx10(Fragment4, { children });
+  if (!count || count <= 0) return /* @__PURE__ */ jsx15(Fragment6, { children });
   if (placement === "inline") {
-    return /* @__PURE__ */ jsxs8(chakra8.span, { ref, "data-dsdd-counter-badge": "", css: estilos.anchor, ...resto, children: [
+    return /* @__PURE__ */ jsxs13(chakra13.span, { ref, "data-dsdd-counter-badge": "", css: estilos.anchor, ...resto, children: [
       children,
-      /* @__PURE__ */ jsx10(chakra8.span, { css: estilos.indicator, "data-placement": "inline", "aria-label": accessibilityLabel || void 0, children: cifra })
+      /* @__PURE__ */ jsx15(chakra13.span, { css: estilos.indicator, "data-placement": "inline", "aria-label": accessibilityLabel || void 0, children: cifra })
     ] });
   }
   let ancla = children;
   if (accessibilityLabel) {
-    if (isValidElement2(children) && children.props["aria-label"]) {
-      ancla = cloneElement(children, { "aria-label": `${children.props["aria-label"]}, ${accessibilityLabel}` });
+    if (isValidElement4(children) && children.props["aria-label"]) {
+      ancla = cloneElement2(children, { "aria-label": `${children.props["aria-label"]}, ${accessibilityLabel}` });
     } else {
-      ancla = /* @__PURE__ */ jsxs8(Fragment4, { children: [
+      ancla = /* @__PURE__ */ jsxs13(Fragment6, { children: [
         children,
-        /* @__PURE__ */ jsx10(VisuallyHidden6, { children: accessibilityLabel })
+        /* @__PURE__ */ jsx15(VisuallyHidden6, { children: accessibilityLabel })
       ] });
     }
   }
-  return /* @__PURE__ */ jsxs8(chakra8.span, { ref, "data-dsdd-counter-badge": "", css: estilos.anchor, ...resto, children: [
+  return /* @__PURE__ */ jsxs13(chakra13.span, { ref, "data-dsdd-counter-badge": "", css: estilos.anchor, ...resto, children: [
     ancla,
-    /* @__PURE__ */ jsx10(Float2, { placement: "top-end", offsetX: floatOffsetX, offsetY: floatOffsetY, children: /* @__PURE__ */ jsx10(chakra8.span, { css: estilos.indicator, "data-variant": resolvedVariant, "data-placement": "anchored", "aria-hidden": "true", children: resolvedVariant === "number" && cifra }) })
+    /* @__PURE__ */ jsx15(Float2, { placement: "top-end", offsetX: floatOffsetX, offsetY: floatOffsetY, children: /* @__PURE__ */ jsx15(chakra13.span, { css: estilos.indicator, "data-variant": resolvedVariant, "data-placement": "anchored", "aria-hidden": "true", children: resolvedVariant === "number" && cifra }) })
   ] });
 });
 
 // web/DsDatePicker.jsx
-import React11, { forwardRef as forwardRef9, useId as useId4, useRef as useRef2, useState as useState3 } from "react";
-import { DatePicker, Field, Portal as Portal2, chakra as chakra9, parseDate, useSlotRecipe as useSlotRecipe7 } from "@chakra-ui/react";
-import { Fragment as Fragment5, jsx as jsx11, jsxs as jsxs9 } from "react/jsx-runtime";
+import React16, { forwardRef as forwardRef14, useId as useId4, useRef as useRef3, useState as useState5 } from "react";
+import { DatePicker, Field, Portal, chakra as chakra14, parseDate, useSlotRecipe as useSlotRecipe10 } from "@chakra-ui/react";
+import { Fragment as Fragment7, jsx as jsx16, jsxs as jsxs14 } from "react/jsx-runtime";
 var isoValido = (iso) => {
   if (!iso || typeof iso !== "string") return "";
   try {
@@ -6663,7 +8030,7 @@ function validarFecha(iso, { required, min, max, unavailableDates }) {
   if (unavailableDates && unavailableDates.includes(iso)) return false;
   return true;
 }
-var DsDatePicker = forwardRef9(function DsDatePicker2(props, ref) {
+var DsDatePicker = forwardRef14(function DsDatePicker2(props, ref) {
   const {
     label,
     helperText,
@@ -6697,17 +8064,17 @@ var DsDatePicker = forwardRef9(function DsDatePicker2(props, ref) {
   } = props;
   const idPropio = useId4();
   const id = idProp ?? `dsdd-dp-${idPropio.replace(/[^a-zA-Z0-9_-]/g, "")}`;
-  const estilos = useSlotRecipe7({ key: "dsddDatePicker" })({ size });
+  const estilos = useSlotRecipe10({ key: "dsddDatePicker" })({ size });
   const controlado = valueProp !== void 0;
-  const [valorInterno, setValorInterno] = useState3(defaultValue);
+  const [valorInterno, setValorInterno] = useState5(defaultValue);
   const valorISO = isoValido(controlado ? valueProp ?? "" : valorInterno);
   const controladoOpen = openProp !== void 0;
-  const [abiertoInterno, setAbiertoInterno] = useState3(defaultOpen);
+  const [abiertoInterno, setAbiertoInterno] = useState5(defaultOpen);
   const abierto = controladoOpen ? openProp ?? false : abiertoInterno;
-  const [inputMascara, setInputMascara] = useState3(() => isoAMascara(valorISO));
-  const [enFoco, setEnFoco] = useState3(false);
-  const [tocado, setTocado] = useState3(false);
-  const contenedorPortal = useRef2(null);
+  const [inputMascara, setInputMascara] = useState5(() => isoAMascara(valorISO));
+  const [enFoco, setEnFoco] = useState5(false);
+  const [tocado, setTocado] = useState5(false);
+  const contenedorPortal = useRef3(null);
   const [describe, pista] = usePista(hint, describedBy);
   const valida = validarFecha(valorISO, { required, min, max, unavailableDates });
   const conError = !disabled && !readOnly && (invalidProp ?? (tocado && !valida));
@@ -6751,7 +8118,7 @@ var DsDatePicker = forwardRef9(function DsDatePicker2(props, ref) {
   const minDP = isoValido(min) ? parseDate(min) : void 0;
   const maxDP = isoValido(max) ? parseDate(max) : void 0;
   const valorMostrado = enFoco ? inputMascara : valorISO ? formatoDisplay(valorISO, displayFormat) : "";
-  return /* @__PURE__ */ jsxs9(
+  return /* @__PURE__ */ jsxs14(
     Field.Root,
     {
       css: estilos.root,
@@ -6763,11 +8130,11 @@ var DsDatePicker = forwardRef9(function DsDatePicker2(props, ref) {
       required,
       ...resto,
       children: [
-        /* @__PURE__ */ jsxs9(Field.Label, { css: estilos.label, children: [
+        /* @__PURE__ */ jsxs14(Field.Label, { css: estilos.label, children: [
           label,
-          required ? /* @__PURE__ */ jsx11(Field.RequiredIndicator, { css: estilos.indicador }) : null
+          required ? /* @__PURE__ */ jsx16(Field.RequiredIndicator, { css: estilos.indicador }) : null
         ] }),
-        /* @__PURE__ */ jsxs9(
+        /* @__PURE__ */ jsxs14(
           DatePicker.Root,
           {
             value: valorDP,
@@ -6786,9 +8153,9 @@ var DsDatePicker = forwardRef9(function DsDatePicker2(props, ref) {
             isDateUnavailable: (date) => unavailableDates.includes(date.toString()),
             positioning: { gutter: 0 },
             children: [
-              /* @__PURE__ */ jsxs9(DatePicker.Control, { css: estilos.caja, children: [
-                /* @__PURE__ */ jsx11(
-                  chakra9.input,
+              /* @__PURE__ */ jsxs14(DatePicker.Control, { css: estilos.caja, children: [
+                /* @__PURE__ */ jsx16(
+                  chakra14.input,
                   {
                     ref,
                     css: estilos.input,
@@ -6809,75 +8176,125 @@ var DsDatePicker = forwardRef9(function DsDatePicker2(props, ref) {
                     onBlur: alSalir
                   }
                 ),
-                name && valorISO ? /* @__PURE__ */ jsx11("input", { type: "hidden", name: `${name}-iso`, value: valorISO }) : null,
-                !readOnly ? /* @__PURE__ */ jsx11(
+                name && valorISO ? /* @__PURE__ */ jsx16("input", { type: "hidden", name: `${name}-iso`, value: valorISO }) : null,
+                !readOnly ? /* @__PURE__ */ jsx16(
                   DatePicker.Trigger,
                   {
                     css: estilos.accion,
                     "aria-label": calendarButtonLabel,
                     tabIndex: disabled ? -1 : void 0,
-                    children: /* @__PURE__ */ jsx11(Icono, { nombre: "calendario" })
+                    children: /* @__PURE__ */ jsx16(Icono, { nombre: "calendario" })
                   }
                 ) : null
               ] }),
-              /* @__PURE__ */ jsx11(Portal2, { container: contenedorPortal, children: /* @__PURE__ */ jsx11(DatePicker.Positioner, { children: /* @__PURE__ */ jsx11(DatePicker.Content, { css: estilos.calendario, children: /* @__PURE__ */ jsx11(DatePicker.View, { view: "day", children: /* @__PURE__ */ jsx11(DatePicker.Context, { children: (api) => /* @__PURE__ */ jsxs9(Fragment5, { children: [
-                /* @__PURE__ */ jsxs9(DatePicker.ViewControl, { css: estilos.cabecera, children: [
-                  /* @__PURE__ */ jsx11(DatePicker.PrevTrigger, { css: estilos.nav, "aria-label": previousMonthLabel, children: /* @__PURE__ */ jsx11(Icono, { nombre: "anterior" }) }),
-                  /* @__PURE__ */ jsx11(DatePicker.RangeText, { css: estilos.mes }),
-                  /* @__PURE__ */ jsx11(DatePicker.NextTrigger, { css: estilos.nav, "aria-label": nextMonthLabel, children: /* @__PURE__ */ jsx11(Icono, { nombre: "siguiente" }) })
+              /* @__PURE__ */ jsx16(Portal, { container: contenedorPortal, children: /* @__PURE__ */ jsx16(DatePicker.Positioner, { children: /* @__PURE__ */ jsx16(DatePicker.Content, { css: estilos.calendario, children: /* @__PURE__ */ jsx16(DatePicker.View, { view: "day", children: /* @__PURE__ */ jsx16(DatePicker.Context, { children: (api) => /* @__PURE__ */ jsxs14(Fragment7, { children: [
+                /* @__PURE__ */ jsxs14(DatePicker.ViewControl, { css: estilos.cabecera, children: [
+                  /* @__PURE__ */ jsx16(DatePicker.PrevTrigger, { css: estilos.nav, "aria-label": previousMonthLabel, children: /* @__PURE__ */ jsx16(Icono, { nombre: "anterior" }) }),
+                  /* @__PURE__ */ jsx16(DatePicker.RangeText, { css: estilos.mes }),
+                  /* @__PURE__ */ jsx16(DatePicker.NextTrigger, { css: estilos.nav, "aria-label": nextMonthLabel, children: /* @__PURE__ */ jsx16(Icono, { nombre: "siguiente" }) })
                 ] }),
-                /* @__PURE__ */ jsxs9(DatePicker.Table, { children: [
-                  /* @__PURE__ */ jsx11(DatePicker.TableHead, { children: /* @__PURE__ */ jsx11(DatePicker.TableRow, { children: api.weekDays.map((dia, i) => /* @__PURE__ */ jsx11(DatePicker.TableHeader, { css: estilos.semana, children: dia.short }, i)) }) }),
-                  /* @__PURE__ */ jsx11(DatePicker.TableBody, { children: api.weeks.map((semana, i) => /* @__PURE__ */ jsx11(DatePicker.TableRow, { children: semana.map((dia, j) => {
+                /* @__PURE__ */ jsxs14(DatePicker.Table, { children: [
+                  /* @__PURE__ */ jsx16(DatePicker.TableHead, { children: /* @__PURE__ */ jsx16(DatePicker.TableRow, { children: api.weekDays.map((dia, i) => /* @__PURE__ */ jsx16(DatePicker.TableHeader, { css: estilos.semana, children: dia.short }, i)) }) }),
+                  /* @__PURE__ */ jsx16(DatePicker.TableBody, { children: api.weeks.map((semana, i) => /* @__PURE__ */ jsx16(DatePicker.TableRow, { children: semana.map((dia, j) => {
                     const { outsideRange } = api.getDayTableCellState({ value: dia });
-                    return /* @__PURE__ */ jsx11(DatePicker.TableCell, { value: dia, css: estilos.celda, children: !outsideRange ? /* @__PURE__ */ jsx11(DatePicker.TableCellTrigger, { css: estilos.dia, children: dia.day }) : null }, j);
+                    return /* @__PURE__ */ jsx16(DatePicker.TableCell, { value: dia, css: estilos.celda, children: !outsideRange ? /* @__PURE__ */ jsx16(DatePicker.TableCellTrigger, { css: estilos.dia, children: dia.day }) : null }, j);
                   }) }, i)) })
                 ] })
               ] }) }) }) }) }) })
             ]
           }
         ),
-        conError && errorText ? /* @__PURE__ */ jsxs9(Field.ErrorText, { css: estilos.error, children: [
-          /* @__PURE__ */ jsx11(Icono, { nombre: "error" }),
+        conError && errorText ? /* @__PURE__ */ jsxs14(Field.ErrorText, { css: estilos.error, children: [
+          /* @__PURE__ */ jsx16(Icono, { nombre: "error" }),
           errorText
-        ] }) : helperText ? /* @__PURE__ */ jsx11(Field.HelperText, { css: estilos.ayuda, children: helperText }) : null,
+        ] }) : helperText ? /* @__PURE__ */ jsx16(Field.HelperText, { css: estilos.ayuda, children: helperText }) : null,
         pista,
-        /* @__PURE__ */ jsx11("div", { ref: contenedorPortal, style: { display: "contents" } })
+        /* @__PURE__ */ jsx16("div", { ref: contenedorPortal, style: { display: "contents" } })
       ]
     }
   );
 });
 
 // web/DsDisplay.jsx
-import React12, { forwardRef as forwardRef10 } from "react";
-import { chakra as chakra10, useRecipe as useRecipe2 } from "@chakra-ui/react";
-import { jsx as jsx12 } from "react/jsx-runtime";
-var DsDisplay = forwardRef10(function DsDisplay2({ color, align, as: tagStr = "h1", children, ...resto }, ref) {
-  const estilos = useRecipe2({ key: "dsddDisplay" })({ color, align });
-  const EtiquetaChakra = chakra10[tagStr];
-  return /* @__PURE__ */ jsx12(EtiquetaChakra, { ref, css: estilos, "data-dsdd-display": "", ...resto, children });
+import React17, { forwardRef as forwardRef15 } from "react";
+import { chakra as chakra15, useRecipe as useRecipe3 } from "@chakra-ui/react";
+import { jsx as jsx17 } from "react/jsx-runtime";
+var DsDisplay = forwardRef15(function DsDisplay2({ color, align, as: tagStr = "h1", children, ...resto }, ref) {
+  const estilos = useRecipe3({ key: "dsddDisplay" })({ color, align });
+  const EtiquetaChakra = chakra15[tagStr];
+  return /* @__PURE__ */ jsx17(EtiquetaChakra, { ref, css: estilos, "data-dsdd-display": "", ...resto, children });
+});
+
+// web/DsEmptyState.jsx
+import React18, { forwardRef as forwardRef16, useEffect as useEffect3 } from "react";
+import { EmptyState, chakra as chakra16, useSlotRecipe as useSlotRecipe11 } from "@chakra-ui/react";
+import { jsx as jsx18, jsxs as jsxs15 } from "react/jsx-runtime";
+var avisar6 = (msg) => {
+  if (typeof console !== "undefined") console.warn(`[DSDD] DsEmptyState: ${msg}`);
+};
+var TALLA_BOTON = { lg: "md", sm: "sm" };
+var NIVELES = [2, 3, 4, 5, 6];
+var conTexto = (x) => x != null && String(x).trim() !== "";
+var DsEmptyState = forwardRef16(function DsEmptyState2(props, ref) {
+  const {
+    size = "lg",
+    illustration,
+    title,
+    description,
+    primaryActionLabel,
+    secondaryActionLabel,
+    onPrimaryActionPress,
+    onSecondaryActionPress,
+    headingLevel = 2,
+    ...resto
+  } = props;
+  const estilos = useSlotRecipe11({ key: "dsddEmptyState" })({ size });
+  const pedido = Number(headingLevel), nivel = NIVELES.includes(pedido) ? pedido : 2;
+  const hayTitulo = conTexto(title), hayPrincipal = conTexto(primaryActionLabel), haySecundaria = conTexto(secondaryActionLabel);
+  useEffect3(() => {
+    if (!hayTitulo) avisar6("falta title (data.title): sin él no hay encabezado y el bloque no dice qué falta.");
+  }, [hayTitulo]);
+  useEffect3(() => {
+    if (pedido !== nivel) avisar6(`headingLevel ${headingLevel} no está entre 2 y 6: se pinta un h2.`);
+  }, [pedido, nivel, headingLevel]);
+  useEffect3(() => {
+    if (haySecundaria && !hayPrincipal) avisar6("secondaryActionLabel sin primaryActionLabel: la acción secundaria solo sale con la principal.");
+  }, [haySecundaria, hayPrincipal]);
+  useEffect3(() => {
+    if (size === "lg" && !illustration) avisar6("size lg sin illustration: un EmptyState de pantalla completa lleva su spot.");
+  }, [size, illustration]);
+  const talla = TALLA_BOTON[size] || TALLA_BOTON.lg;
+  return /* @__PURE__ */ jsx18(EmptyState.Root, { ref, css: estilos.root, "data-dsdd-empty-state": "", ...resto, role: "status", children: /* @__PURE__ */ jsxs15(EmptyState.Content, { css: estilos.content, children: [
+    illustration ? /* @__PURE__ */ jsx18(EmptyState.Indicator, { "aria-hidden": "true", css: estilos.indicator, "data-dsdd-empty-state-illustration": "", children: illustration }) : null,
+    hayTitulo ? /* @__PURE__ */ jsx18(EmptyState.Title, { as: `h${nivel}`, tabIndex: -1, css: estilos.title, "data-dsdd-empty-state-title": "", children: title }) : null,
+    conTexto(description) ? /* @__PURE__ */ jsx18(EmptyState.Description, { css: estilos.description, "data-dsdd-empty-state-description": "", children: description }) : null,
+    hayPrincipal ? /* @__PURE__ */ jsxs15(chakra16.div, { css: estilos.actions, "data-dsdd-empty-state-actions": "", children: [
+      /* @__PURE__ */ jsx18(DsButton, { type: "button", variant: "primary", size: talla, onClick: () => onPrimaryActionPress?.(), "data-dsdd-empty-state-primary": "", children: primaryActionLabel }),
+      haySecundaria ? /* @__PURE__ */ jsx18(DsButton, { type: "button", variant: "secondary", size: talla, onClick: () => onSecondaryActionPress?.(), "data-dsdd-empty-state-secondary": "", children: secondaryActionLabel }) : null
+    ] }) : null
+  ] }) });
 });
 
 // web/DsHeading.jsx
-import React13, { forwardRef as forwardRef11 } from "react";
-import { chakra as chakra11, useRecipe as useRecipe3 } from "@chakra-ui/react";
-import { jsx as jsx13 } from "react/jsx-runtime";
-var DsHeading = forwardRef11(function DsHeading2({ level, color, align, as, children, ...resto }, ref) {
-  const estilos = useRecipe3({ key: "dsddHeading" })({ level, color, align });
+import React19, { forwardRef as forwardRef17 } from "react";
+import { chakra as chakra17, useRecipe as useRecipe4 } from "@chakra-ui/react";
+import { jsx as jsx19 } from "react/jsx-runtime";
+var DsHeading = forwardRef17(function DsHeading2({ level, color, align, as, children, ...resto }, ref) {
+  const estilos = useRecipe4({ key: "dsddHeading" })({ level, color, align });
   const tagStr = as ?? NIVEL_TAG_HEADING[level ?? "header-2"] ?? "h2";
-  const EtiquetaChakra = chakra11[tagStr];
-  return /* @__PURE__ */ jsx13(EtiquetaChakra, { ref, css: estilos, "data-dsdd-heading": "", ...resto, children });
+  const EtiquetaChakra = chakra17[tagStr];
+  return /* @__PURE__ */ jsx19(EtiquetaChakra, { ref, css: estilos, "data-dsdd-heading": "", ...resto, children });
 });
 
 // web/DsNumberField.jsx
-import React14, { forwardRef as forwardRef12, useId as useId5, useRef as useRef3, useState as useState4 } from "react";
-import { Field as Field2, NumberInput, chakra as chakra12, useSlotRecipe as useSlotRecipe8 } from "@chakra-ui/react";
-import { jsx as jsx14, jsxs as jsxs10 } from "react/jsx-runtime";
+import React20, { forwardRef as forwardRef18, useId as useId5, useRef as useRef4, useState as useState6 } from "react";
+import { Field as Field2, NumberInput, chakra as chakra18, useSlotRecipe as useSlotRecipe12 } from "@chakra-ui/react";
+import { jsx as jsx20, jsxs as jsxs16 } from "react/jsx-runtime";
 var toNum = (v) => {
   const n = Number(v);
   return Number.isFinite(n) ? n : NaN;
 };
-var DsNumberField = forwardRef12(function DsNumberField2(props, ref) {
+var DsNumberField = forwardRef18(function DsNumberField2(props, ref) {
   const {
     label,
     size,
@@ -6910,22 +8327,22 @@ var DsNumberField = forwardRef12(function DsNumberField2(props, ref) {
     ...resto
   } = props;
   const idPropio = useId5(), id = idDado || `dsdd-nf-${idPropio.replace(/[^a-zA-Z0-9_-]/g, "")}`;
-  const estilos = useSlotRecipe8({ key: "dsddNumberField" })({ size });
-  const inputRef = useRef3(null);
+  const estilos = useSlotRecipe12({ key: "dsddNumberField" })({ size });
+  const inputRef = useRef4(null);
   const minRaw = toNum(min), maxRaw = toNum(max), stepRaw = toNum(step);
   const minEf = !Number.isNaN(minRaw) ? Math.min(minRaw, !Number.isNaN(maxRaw) ? maxRaw : 50) : 1;
   const maxEf = !Number.isNaN(maxRaw) ? Math.max(!Number.isNaN(minRaw) ? minRaw : 1, maxRaw) : 50;
   const pasoEf = !Number.isNaN(stepRaw) && stepRaw > 0 ? stepRaw : 1;
   const valueNorm = toNum(value);
   const controlado = value !== void 0 && !Number.isNaN(valueNorm);
-  const [propio, setPropio] = useState4(() => {
+  const [propio, setPropio] = useState6(() => {
     const d = toNum(defaultValue);
     return !Number.isNaN(d) ? d : minEf;
   });
   const valorNum = controlado ? valueNorm : propio;
   const valorStr = !Number.isNaN(valorNum) ? String(valorNum) : void 0;
   const esEliminar = removable && buttons === "sides" && !disabled && !readOnly && !Number.isNaN(valorNum) && valorNum <= minEf;
-  const [tocado, setTocado] = useState4(false);
+  const [tocado, setTocado] = useState6(false);
   const fueraRango = !Number.isNaN(valorNum) && (valorNum < minEf || valorNum > maxEf);
   const conError = !disabled && !readOnly && (invalid ?? (tocado && fueraRango));
   const conAviso = !disabled && !readOnly && !conError && warning;
@@ -6936,7 +8353,7 @@ var DsNumberField = forwardRef12(function DsNumberField2(props, ref) {
     !conError && !conAviso && helperText ? ids.ayuda : null,
     hint ? ids.pista : null
   ].filter(Boolean).join(" ") || void 0;
-  return /* @__PURE__ */ jsxs10(
+  return /* @__PURE__ */ jsxs16(
     Field2.Root,
     {
       id,
@@ -6949,8 +8366,8 @@ var DsNumberField = forwardRef12(function DsNumberField2(props, ref) {
       "data-dsdd-nf": "",
       ...resto,
       children: [
-        /* @__PURE__ */ jsx14(Field2.Label, { css: estilos.label, children: label }),
-        /* @__PURE__ */ jsxs10(
+        /* @__PURE__ */ jsx20(Field2.Label, { css: estilos.label, children: label }),
+        /* @__PURE__ */ jsxs16(
           NumberInput.Root,
           {
             css: estilos.box,
@@ -6970,7 +8387,7 @@ var DsNumberField = forwardRef12(function DsNumberField2(props, ref) {
               onValueChange?.(valueAsNumber);
             },
             children: [
-              /* @__PURE__ */ jsx14(
+              /* @__PURE__ */ jsx20(
                 NumberInput.Input,
                 {
                   id,
@@ -6993,9 +8410,9 @@ var DsNumberField = forwardRef12(function DsNumberField2(props, ref) {
                   onFocus: (e) => onFocus?.(e)
                 }
               ),
-              !readOnly && buttons === "sides" && !esEliminar ? /* @__PURE__ */ jsx14(NumberInput.DecrementTrigger, { css: estilos.boton, style: { order: 1 }, tabIndex: -1, "aria-label": decrementLabel, children: /* @__PURE__ */ jsx14(Icono, { nombre: "menos" }) }) : null,
-              !readOnly && buttons === "sides" && esEliminar ? /* @__PURE__ */ jsx14(
-                chakra12.button,
+              !readOnly && buttons === "sides" && !esEliminar ? /* @__PURE__ */ jsx20(NumberInput.DecrementTrigger, { css: estilos.boton, style: { order: 1 }, tabIndex: -1, "aria-label": decrementLabel, children: /* @__PURE__ */ jsx20(Icono, { nombre: "menos" }) }) : null,
+              !readOnly && buttons === "sides" && esEliminar ? /* @__PURE__ */ jsx20(
+                chakra18.button,
                 {
                   css: estilos.boton,
                   style: { order: 1 },
@@ -7003,34 +8420,148 @@ var DsNumberField = forwardRef12(function DsNumberField2(props, ref) {
                   tabIndex: -1,
                   "aria-label": removeLabel,
                   onClick: () => onRemove?.(),
-                  children: /* @__PURE__ */ jsx14(Icono, { nombre: "eliminar" })
+                  children: /* @__PURE__ */ jsx20(Icono, { nombre: "eliminar" })
                 }
               ) : null,
-              !readOnly && buttons === "sides" ? /* @__PURE__ */ jsx14(NumberInput.IncrementTrigger, { css: estilos.boton, style: { order: 3 }, tabIndex: -1, "aria-label": incrementLabel, children: /* @__PURE__ */ jsx14(Icono, { nombre: "mas" }) }) : null,
-              !readOnly && buttons === "end" ? /* @__PURE__ */ jsxs10(NumberInput.Control, { css: estilos.flechas, children: [
-                /* @__PURE__ */ jsx14(NumberInput.IncrementTrigger, { css: estilos.flecha, tabIndex: -1, "aria-label": incrementLabel, children: /* @__PURE__ */ jsx14(Icono, { nombre: "subirFlecha" }) }),
-                /* @__PURE__ */ jsx14(NumberInput.DecrementTrigger, { css: estilos.flecha, tabIndex: -1, "aria-label": decrementLabel, children: /* @__PURE__ */ jsx14(Icono, { nombre: "bajarFlecha" }) })
+              !readOnly && buttons === "sides" ? /* @__PURE__ */ jsx20(NumberInput.IncrementTrigger, { css: estilos.boton, style: { order: 3 }, tabIndex: -1, "aria-label": incrementLabel, children: /* @__PURE__ */ jsx20(Icono, { nombre: "mas" }) }) : null,
+              !readOnly && buttons === "end" ? /* @__PURE__ */ jsxs16(NumberInput.Control, { css: estilos.flechas, children: [
+                /* @__PURE__ */ jsx20(NumberInput.IncrementTrigger, { css: estilos.flecha, tabIndex: -1, "aria-label": incrementLabel, children: /* @__PURE__ */ jsx20(Icono, { nombre: "subirFlecha" }) }),
+                /* @__PURE__ */ jsx20(NumberInput.DecrementTrigger, { css: estilos.flecha, tabIndex: -1, "aria-label": decrementLabel, children: /* @__PURE__ */ jsx20(Icono, { nombre: "bajarFlecha" }) })
               ] }) : null
             ]
           }
         ),
-        conAviso && warningText ? /* @__PURE__ */ jsxs10(chakra12.span, { id: ids.aviso, css: estilos.aviso, role: "status", "aria-live": "polite", children: [
-          /* @__PURE__ */ jsx14(Icono, { nombre: "aviso" }),
+        conAviso && warningText ? /* @__PURE__ */ jsxs16(chakra18.span, { id: ids.aviso, css: estilos.aviso, role: "status", "aria-live": "polite", children: [
+          /* @__PURE__ */ jsx20(Icono, { nombre: "aviso" }),
           warningText
-        ] }) : conError && errorText ? /* @__PURE__ */ jsxs10(Field2.ErrorText, { id: ids.error, css: estilos.error, children: [
-          /* @__PURE__ */ jsx14(Icono, { nombre: "error" }),
+        ] }) : conError && errorText ? /* @__PURE__ */ jsxs16(Field2.ErrorText, { id: ids.error, css: estilos.error, children: [
+          /* @__PURE__ */ jsx20(Icono, { nombre: "error" }),
           errorText
-        ] }) : helperText ? /* @__PURE__ */ jsx14(Field2.HelperText, { id: ids.ayuda, css: estilos.ayuda, children: helperText }) : null,
-        hint ? /* @__PURE__ */ jsx14(chakra12.span, { id: ids.pista, hidden: true, children: hint }) : null
+        ] }) : helperText ? /* @__PURE__ */ jsx20(Field2.HelperText, { id: ids.ayuda, css: estilos.ayuda, children: helperText }) : null,
+        hint ? /* @__PURE__ */ jsx20(chakra18.span, { id: ids.pista, hidden: true, children: hint }) : null
       ]
     }
   );
 });
 
+// web/DsPagination.jsx
+import React21, { createContext, forwardRef as forwardRef19, useContext, useEffect as useEffect4, useState as useState7 } from "react";
+import { chakra as chakra19, Pagination, usePaginationContext, useSlotRecipe as useSlotRecipe13 } from "@chakra-ui/react";
+import { jsx as jsx21, jsxs as jsxs17 } from "react/jsx-runtime";
+var avisar7 = (msg) => {
+  if (typeof console !== "undefined") console.warn(`[DSDD] DsPagination: ${msg}`);
+};
+var PagCtx = createContext(null);
+var entero = (x, si) => {
+  const n = Number(x);
+  return x === null || x === "" || !Number.isFinite(n) ? si : Math.trunc(n);
+};
+var DsPaginationItem = forwardRef19(function DsPaginationItem2({ page, disabled = false, "aria-label": ariaLabel, ...resto }, ref) {
+  const ctx = useContext(PagCtx);
+  if (!ctx) {
+    avisar7("DsPagination.Item solo vive dentro de un DsPagination.");
+    return null;
+  }
+  const enlace = ctx.enlace;
+  return /* @__PURE__ */ jsx21(
+    Pagination.Item,
+    {
+      ref,
+      type: "page",
+      value: page,
+      css: ctx.estilos.item,
+      "aria-label": ariaLabel || `Página ${page}`,
+      ...disabled ? enlace ? { href: null, "aria-disabled": true, "data-disabled": "" } : { disabled: true } : {},
+      "data-dsdd-pagination-item": "",
+      ...resto,
+      children: String(page)
+    }
+  );
+});
+function Contenido({ variant, size, getItemProps, getHref, alPedir }) {
+  const api = usePaginationContext();
+  const { estilos } = useContext(PagCtx);
+  const { page, totalPages } = api;
+  const flecha = (cual) => {
+    const anterior = cual === "anterior", destino = anterior ? page - 1 : page + 1;
+    const apagada = anterior ? page <= 1 : page >= totalPages;
+    const comun = {
+      variant: "tertiary-neutral",
+      size,
+      "aria-label": anterior ? "Página anterior" : "Página siguiente",
+      [anterior ? "data-dsdd-pagination-prev-button" : "data-dsdd-pagination-next-button"]: "",
+      onClick: () => alPedir(destino)
+    };
+    const enlace = getHref ? apagada ? { as: "a", "aria-disabled": true, "data-disabled": "" } : { as: "a", href: getHref(destino) } : { disabled: apagada };
+    return /* @__PURE__ */ jsx21(chakra19.li, { css: estilos.cell, ...{ [anterior ? "data-dsdd-pagination-prev" : "data-dsdd-pagination-next"]: "" }, children: /* @__PURE__ */ jsx21(DsIconButton, { ...comun, ...enlace, children: /* @__PURE__ */ jsx21(Icono, { nombre: anterior ? "anterior" : "siguiente" }) }) });
+  };
+  return /* @__PURE__ */ jsxs17(chakra19.ul, { css: estilos.list, "data-dsdd-pagination-list": "", children: [
+    flecha("anterior"),
+    variant === "compact" ? /* @__PURE__ */ jsx21(chakra19.li, { css: estilos.cell, children: /* @__PURE__ */ jsx21(chakra19.span, { css: estilos.pageText, "data-dsdd-pagination-page-text": "", children: `Página ${page} de ${totalPages}` }) }) : api.pages.map((p, i) => p.type === "ellipsis" ? /* @__PURE__ */ jsx21(chakra19.li, { css: estilos.cell, "aria-hidden": "true", children: /* @__PURE__ */ jsx21(chakra19.span, { css: estilos.ellipsis, "data-dsdd-pagination-ellipsis": "", children: "…" }) }, `e${i}`) : /* @__PURE__ */ jsx21(chakra19.li, { css: estilos.cell, children: /* @__PURE__ */ jsx21(DsPaginationItem, { page: p.value, ...getItemProps?.(p.value) || {} }) }, p.value)),
+    flecha("siguiente")
+  ] });
+}
+var DsPagination = forwardRef19(function DsPagination2(props, ref) {
+  const {
+    totalPages,
+    page: pageProp,
+    defaultPage,
+    onPageChange,
+    variant = "numbered",
+    size = "md",
+    siblingCount = 1,
+    fullWidth = false,
+    "aria-label": ariaLabel,
+    getHref,
+    getItemProps,
+    "data-testid": testId,
+    ...resto
+  } = props;
+  const total = entero(totalPages, 0);
+  const vecinas = Math.max(0, entero(siblingCount, 1));
+  const [interno, setInterno] = useState7(() => entero(defaultPage, 1));
+  const controlado = pageProp !== void 0 && pageProp !== null;
+  const actual = Math.min(Math.max(entero(controlado ? pageProp : interno, 1), 1), Math.max(total, 1));
+  const estilos = useSlotRecipe13({ key: "dsddPagination" })({ variant, size, fullWidth: !!fullWidth });
+  useEffect4(() => {
+    if (variant === "compact" && props.siblingCount !== void 0) avisar7("compact no enseña números: siblingCount no hace nada en ella.");
+  }, [variant, props.siblingCount]);
+  if (total < 2) return null;
+  const alPedir = (p) => {
+    if (!Number.isInteger(p) || p < 1 || p > total || p === actual) return;
+    if (!controlado) setInterno(p);
+    onPageChange?.(p);
+  };
+  const alPulsarNumero = (p) => {
+    if (!getItemProps?.(p)?.disabled) alPedir(p);
+  };
+  return /* @__PURE__ */ jsx21(PagCtx.Provider, { value: { estilos, enlace: !!getHref }, children: /* @__PURE__ */ jsx21(
+    Pagination.Root,
+    {
+      ref,
+      count: total,
+      pageSize: 1,
+      page: actual,
+      siblingCount: vecinas,
+      type: getHref ? "link" : "button",
+      getPageUrl: getHref ? ({ page: p }) => getHref(p) : void 0,
+      onPageChange: ({ page: p }) => alPulsarNumero(p),
+      translations: { rootLabel: ariaLabel || "Paginación", itemLabel: ({ page: p }) => `Página ${p}`, prevTriggerLabel: "Página anterior", nextTriggerLabel: "Página siguiente" },
+      "aria-label": ariaLabel || "Paginación",
+      css: estilos.root,
+      "data-testid": testId,
+      "data-dsdd-pagination": "",
+      ...resto,
+      children: /* @__PURE__ */ jsx21(Contenido, { variant, size, getItemProps, getHref, alPedir })
+    }
+  ) });
+});
+DsPagination.Item = DsPaginationItem;
+
 // web/DsPinField.jsx
-import React15, { forwardRef as forwardRef13, useId as useId6, useRef as useRef4, useState as useState5, useEffect as useEffect2, useCallback } from "react";
-import { Field as Field3, Input, chakra as chakra13, useSlotRecipe as useSlotRecipe9 } from "@chakra-ui/react";
-import { jsx as jsx15, jsxs as jsxs11 } from "react/jsx-runtime";
+import React22, { forwardRef as forwardRef20, useId as useId6, useRef as useRef5, useState as useState8, useEffect as useEffect5, useCallback as useCallback3 } from "react";
+import { Field as Field3, Input, chakra as chakra20, useSlotRecipe as useSlotRecipe14 } from "@chakra-ui/react";
+import { jsx as jsx22, jsxs as jsxs18 } from "react/jsx-runtime";
 var sanear = (texto, type) => {
   if (type === "numeric") return texto.replace(/[^0-9]/g, "");
   return texto.replace(/[^A-Z0-9]/gi, "").toUpperCase();
@@ -7041,7 +8572,7 @@ var parsearLength = (v) => {
   if (n > 8) return 8;
   return Math.round(n);
 };
-var DsPinField = forwardRef13(function DsPinField2(props, ref) {
+var DsPinField = forwardRef20(function DsPinField2(props, ref) {
   const {
     label,
     helperText,
@@ -7069,13 +8600,13 @@ var DsPinField = forwardRef13(function DsPinField2(props, ref) {
   const totalCeldas = parsearLength(length);
   const idPropio = useId6();
   const id = idDado || `dsdd-pin-${idPropio.replace(/[^a-zA-Z0-9_-]/g, "")}`;
-  const estilos = useSlotRecipe9({ key: "dsddPinField" })({ size });
-  const inputRef = useRef4(null);
-  const [propio, setPropio] = useState5(() => sanear(String(defaultValue || ""), type).slice(0, totalCeldas));
+  const estilos = useSlotRecipe14({ key: "dsddPinField" })({ size });
+  const inputRef = useRef5(null);
+  const [propio, setPropio] = useState8(() => sanear(String(defaultValue || ""), type).slice(0, totalCeldas));
   const controlado = valueProp !== void 0;
   const valor = controlado ? sanear(String(valueProp || ""), type).slice(0, totalCeldas) : propio;
-  const [cursor, setCursor] = useState5(0);
-  const ultimoCompleto = useRef4("");
+  const [cursor, setCursor] = useState8(0);
+  const ultimoCompleto = useRef5("");
   const conError = !disabled && !readOnly && (invalid ?? false);
   const ids = { ayuda: `${id}-ayuda`, error: `${id}-error`, pista: `${id}-pista`, pos: `${id}-pos` };
   const describe = [
@@ -7085,16 +8616,16 @@ var DsPinField = forwardRef13(function DsPinField2(props, ref) {
   ].filter(Boolean).join(" ") || void 0;
   const posIdx = Math.min(cursor, totalCeldas - 1);
   const posTexto = positionLabel.replace("{posición}", String(posIdx + 1)).replace("{total}", String(totalCeldas));
-  const actualizarCursor = useCallback(() => {
+  const actualizarCursor = useCallback3(() => {
     const inp = inputRef.current;
     if (!inp) return;
     const pos = inp.selectionStart ?? 0;
     setCursor(Math.min(pos, totalCeldas - 1));
   }, [totalCeldas]);
-  useEffect2(() => {
+  useEffect5(() => {
     actualizarCursor();
   }, [valor, actualizarCursor]);
-  const cambiar = useCallback((nuevo) => {
+  const cambiar = useCallback3((nuevo) => {
     const limpio = sanear(nuevo, type).slice(0, totalCeldas);
     if (!controlado) setPropio(limpio);
     onValueChange?.(limpio);
@@ -7105,12 +8636,12 @@ var DsPinField = forwardRef13(function DsPinField2(props, ref) {
       ultimoCompleto.current = "";
     }
   }, [type, totalCeldas, controlado, onValueChange, onComplete]);
-  const manejarChange = useCallback((e) => {
+  const manejarChange = useCallback3((e) => {
     if (disabled || readOnly) return;
     cambiar(e.target.value);
     setTimeout(actualizarCursor, 0);
   }, [disabled, readOnly, cambiar, actualizarCursor]);
-  const manejarPaste = useCallback((e) => {
+  const manejarPaste = useCallback3((e) => {
     if (disabled || readOnly) return;
     e.preventDefault();
     const pegado = (e.clipboardData || window.clipboardData).getData("text") || "";
@@ -7118,20 +8649,20 @@ var DsPinField = forwardRef13(function DsPinField2(props, ref) {
     cambiar(limpio);
     setTimeout(actualizarCursor, 0);
   }, [disabled, readOnly, type, totalCeldas, cambiar, actualizarCursor]);
-  const manejarKeyUp = useCallback(() => {
+  const manejarKeyUp = useCallback3(() => {
     setTimeout(actualizarCursor, 0);
   }, [actualizarCursor]);
-  const manejarClick = useCallback(() => {
+  const manejarClick = useCallback3(() => {
     setTimeout(actualizarCursor, 0);
   }, [actualizarCursor]);
-  const manejarClickCeldas = useCallback((e) => {
+  const manejarClickCeldas = useCallback3((e) => {
     if (disabled) return;
     const inp = inputRef.current;
     if (inp && e.target !== inp) {
       inp.focus();
     }
   }, [disabled]);
-  return /* @__PURE__ */ jsxs11(
+  return /* @__PURE__ */ jsxs18(
     Field3.Root,
     {
       id,
@@ -7143,28 +8674,28 @@ var DsPinField = forwardRef13(function DsPinField2(props, ref) {
       "data-readonly": readOnly ? "" : void 0,
       ...resto,
       children: [
-        /* @__PURE__ */ jsx15(Field3.Label, { css: estilos.label, children: label }),
-        /* @__PURE__ */ jsxs11(
-          chakra13.div,
+        /* @__PURE__ */ jsx22(Field3.Label, { css: estilos.label, children: label }),
+        /* @__PURE__ */ jsxs18(
+          chakra20.div,
           {
             css: estilos.celdas,
             "data-dsdd-pin-cells": "",
             onClick: manejarClickCeldas,
             children: [
-              /* @__PURE__ */ jsx15(chakra13.div, { css: estilos.fila, "aria-hidden": "true", children: Array.from({ length: totalCeldas }).map((_, i) => {
+              /* @__PURE__ */ jsx22(chakra20.div, { css: estilos.fila, "aria-hidden": "true", children: Array.from({ length: totalCeldas }).map((_, i) => {
                 const char = valor[i] ?? "";
                 const esCelda = !disabled && !readOnly && i === Math.min(cursor, valor.length);
-                return /* @__PURE__ */ jsx15(
-                  chakra13.div,
+                return /* @__PURE__ */ jsx22(
+                  chakra20.div,
                   {
                     css: estilos.celda,
                     "data-active": esCelda ? "" : void 0,
-                    children: /* @__PURE__ */ jsx15(chakra13.span, { css: estilos.valor, children: char ? mask ? "•" : char : "" })
+                    children: /* @__PURE__ */ jsx22(chakra20.span, { css: estilos.valor, children: char ? mask ? "•" : char : "" })
                   },
                   i
                 );
               }) }),
-              /* @__PURE__ */ jsx15(
+              /* @__PURE__ */ jsx22(
                 Input,
                 {
                   ref: (n) => {
@@ -7195,24 +8726,24 @@ var DsPinField = forwardRef13(function DsPinField2(props, ref) {
             ]
           }
         ),
-        /* @__PURE__ */ jsx15(chakra13.span, { id: ids.pos, hidden: true, children: posTexto }),
-        conError && errorText ? /* @__PURE__ */ jsxs11(Field3.ErrorText, { id: ids.error, css: estilos.error, children: [
-          /* @__PURE__ */ jsx15(Icono, { nombre: "error" }),
+        /* @__PURE__ */ jsx22(chakra20.span, { id: ids.pos, hidden: true, children: posTexto }),
+        conError && errorText ? /* @__PURE__ */ jsxs18(Field3.ErrorText, { id: ids.error, css: estilos.error, children: [
+          /* @__PURE__ */ jsx22(Icono, { nombre: "error" }),
           errorText
-        ] }) : helperText ? /* @__PURE__ */ jsx15(Field3.HelperText, { id: ids.ayuda, css: estilos.ayuda, children: helperText }) : null,
-        hint ? /* @__PURE__ */ jsx15(chakra13.span, { id: ids.pista, hidden: true, children: hint }) : null
+        ] }) : helperText ? /* @__PURE__ */ jsx22(Field3.HelperText, { id: ids.ayuda, css: estilos.ayuda, children: helperText }) : null,
+        hint ? /* @__PURE__ */ jsx22(chakra20.span, { id: ids.pista, hidden: true, children: hint }) : null
       ]
     }
   );
 });
 
 // web/DsPrice.jsx
-import React16, { forwardRef as forwardRef14 } from "react";
-import { chakra as chakra14, useSlotRecipe as useSlotRecipe10, VisuallyHidden as VisuallyHidden7 } from "@chakra-ui/react";
-import { Fragment as Fragment6, jsx as jsx16, jsxs as jsxs12 } from "react/jsx-runtime";
+import React23, { forwardRef as forwardRef21 } from "react";
+import { chakra as chakra21, useSlotRecipe as useSlotRecipe15, VisuallyHidden as VisuallyHidden7 } from "@chakra-ui/react";
+import { Fragment as Fragment8, jsx as jsx23, jsxs as jsxs19 } from "react/jsx-runtime";
 var MXN = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", minimumFractionDigits: 0, maximumFractionDigits: 0 });
 var CIFRA = new Intl.NumberFormat("es-MX", { maximumFractionDigits: 0 });
-var entero = (n) => {
+var entero2 = (n) => {
   if (n != null && !Number.isInteger(n)) {
     if (typeof process !== "undefined" && process.env.NODE_ENV !== "production") {
       console.error(`[DSDD] DsPrice: valor no entero (${n}); se trunca con Math.trunc`);
@@ -7221,7 +8752,7 @@ var entero = (n) => {
   return n == null ? n : Math.trunc(n);
 };
 var pesos = (n) => `${CIFRA.format(n)} pesos`;
-var DsPrice = forwardRef14(function DsPrice2(props, ref) {
+var DsPrice = forwardRef21(function DsPrice2(props, ref) {
   const {
     variant = "regular",
     size = "md",
@@ -7232,35 +8763,35 @@ var DsPrice = forwardRef14(function DsPrice2(props, ref) {
     discountPercent,
     ...resto
   } = props;
-  const receta = useSlotRecipe10({ key: "dsddPrice" });
+  const receta = useSlotRecipe15({ key: "dsddPrice" });
   const estilos = receta({ variant, size });
-  const [value, maxValue, previousValue] = [vRaw, mRaw, pRaw].map(entero);
+  const [value, maxValue, previousValue] = [vRaw, mRaw, pRaw].map(entero2);
   const dicho = variant === "pending" ? "Precio por confirmar" : variant === "sale" ? `Antes ${pesos(previousValue)}, ahora ${pesos(value)}${discountPercent ? `, ${discountPercent}% de descuento` : ""}` : variant === "range" ? `Desde ${CIFRA.format(value)} hasta ${pesos(maxValue)}` : (negative ? "menos " : "") + pesos(value);
   const precioVisual = variant === "regular" && negative ? `−${MXN.format(value)}` : value != null ? MXN.format(value) : null;
-  return /* @__PURE__ */ jsxs12(chakra14.span, { ref, css: estilos.container, "data-dsdd-price": "", ...resto, children: [
-    /* @__PURE__ */ jsxs12(chakra14.span, { css: estilos.visual, "aria-hidden": "true", children: [
-      variant === "pending" && /* @__PURE__ */ jsx16(chakra14.span, { css: estilos.price, "data-parte": "price", children: "Precio por confirmar" }),
-      variant !== "pending" && precioVisual != null && /* @__PURE__ */ jsx16(chakra14.span, { css: estilos.price, "data-parte": "price", children: precioVisual }),
-      variant === "range" && maxValue != null && /* @__PURE__ */ jsxs12(Fragment6, { children: [
-        /* @__PURE__ */ jsx16(chakra14.span, { children: "–" }),
-        /* @__PURE__ */ jsx16(chakra14.span, { css: estilos.maxPrice, "data-parte": "maxPrice", children: MXN.format(maxValue) })
+  return /* @__PURE__ */ jsxs19(chakra21.span, { ref, css: estilos.container, "data-dsdd-price": "", ...resto, children: [
+    /* @__PURE__ */ jsxs19(chakra21.span, { css: estilos.visual, "aria-hidden": "true", children: [
+      variant === "pending" && /* @__PURE__ */ jsx23(chakra21.span, { css: estilos.price, "data-parte": "price", children: "Precio por confirmar" }),
+      variant !== "pending" && precioVisual != null && /* @__PURE__ */ jsx23(chakra21.span, { css: estilos.price, "data-parte": "price", children: precioVisual }),
+      variant === "range" && maxValue != null && /* @__PURE__ */ jsxs19(Fragment8, { children: [
+        /* @__PURE__ */ jsx23(chakra21.span, { children: "–" }),
+        /* @__PURE__ */ jsx23(chakra21.span, { css: estilos.maxPrice, "data-parte": "maxPrice", children: MXN.format(maxValue) })
       ] }),
-      variant === "sale" && previousValue != null && /* @__PURE__ */ jsx16(chakra14.span, { css: estilos.previousPrice, "data-parte": "previousPrice", children: MXN.format(previousValue) }),
-      variant === "sale" && discountPercent != null && /* @__PURE__ */ jsxs12(chakra14.span, { css: estilos.discount, "data-parte": "discount", children: [
+      variant === "sale" && previousValue != null && /* @__PURE__ */ jsx23(chakra21.span, { css: estilos.previousPrice, "data-parte": "previousPrice", children: MXN.format(previousValue) }),
+      variant === "sale" && discountPercent != null && /* @__PURE__ */ jsxs19(chakra21.span, { css: estilos.discount, "data-parte": "discount", children: [
         "-",
         discountPercent,
         "%"
       ] })
     ] }),
-    /* @__PURE__ */ jsx16(VisuallyHidden7, { "data-parte": "dicho", children: dicho })
+    /* @__PURE__ */ jsx23(VisuallyHidden7, { "data-parte": "dicho", children: dicho })
   ] });
 });
 
 // web/DsProgressBar.jsx
-import React17, { forwardRef as forwardRef15, useId as useId7 } from "react";
-import { chakra as chakra15, useSlotRecipe as useSlotRecipe11 } from "@chakra-ui/react";
-import { jsx as jsx17, jsxs as jsxs13 } from "react/jsx-runtime";
-var DsProgressBar = forwardRef15(function DsProgressBar2({
+import React24, { forwardRef as forwardRef22, useId as useId7 } from "react";
+import { chakra as chakra22, useSlotRecipe as useSlotRecipe16 } from "@chakra-ui/react";
+import { jsx as jsx24, jsxs as jsxs20 } from "react/jsx-runtime";
+var DsProgressBar = forwardRef22(function DsProgressBar2({
   label,
   valueText,
   value = 0,
@@ -7276,10 +8807,10 @@ var DsProgressBar = forwardRef15(function DsProgressBar2({
   const tope = Number(max) > 0 ? Number(max) : 0, n = Number(value);
   const val = tope && Number.isFinite(n) ? Math.min(Math.max(n, 0), tope) : 0;
   const pct = indeterminate || !tope ? 0 : Math.round(val / tope * 100);
-  const estilos = useSlotRecipe11({ key: "dsddProgressBar" })({ size, indeterminate: indeterminate ? "true" : "false" });
+  const estilos = useSlotRecipe16({ key: "dsddProgressBar" })({ size, indeterminate: indeterminate ? "true" : "false" });
   const mostraCab = label || !indeterminate && showValue;
-  return /* @__PURE__ */ jsxs13(
-    chakra15.div,
+  return /* @__PURE__ */ jsxs20(
+    chakra22.div,
     {
       ref,
       role: "progressbar",
@@ -7294,21 +8825,21 @@ var DsProgressBar = forwardRef15(function DsProgressBar2({
       "data-testid": testId,
       ...resto,
       children: [
-        mostraCab && /* @__PURE__ */ jsxs13(chakra15.div, { css: estilos.cab, children: [
-          label && /* @__PURE__ */ jsx17(chakra15.span, { id: uid, css: estilos.label, children: label }),
-          !indeterminate && showValue && /* @__PURE__ */ jsx17(chakra15.span, { css: estilos.value, children: valueText || `${pct}%` })
+        mostraCab && /* @__PURE__ */ jsxs20(chakra22.div, { css: estilos.cab, children: [
+          label && /* @__PURE__ */ jsx24(chakra22.span, { id: uid, css: estilos.label, children: label }),
+          !indeterminate && showValue && /* @__PURE__ */ jsx24(chakra22.span, { css: estilos.value, children: valueText || `${pct}%` })
         ] }),
-        /* @__PURE__ */ jsxs13(chakra15.div, { css: estilos.bar, style: { "--ds-pb-pct": `${pct}%` }, "data-parte": "track", "aria-hidden": "true", children: [
-          (indeterminate || pct > 0) && /* @__PURE__ */ jsx17(chakra15.span, { css: estilos.fill, "data-parte": "fill" }),
-          !indeterminate && pct < 100 && /* @__PURE__ */ jsx17(
-            chakra15.span,
+        /* @__PURE__ */ jsxs20(chakra22.div, { css: estilos.bar, style: { "--ds-pb-pct": `${pct}%` }, "data-parte": "track", "aria-hidden": "true", children: [
+          (indeterminate || pct > 0) && /* @__PURE__ */ jsx24(chakra22.span, { css: estilos.fill, "data-parte": "fill" }),
+          !indeterminate && pct < 100 && /* @__PURE__ */ jsx24(
+            chakra22.span,
             {
               css: estilos.track,
               style: { left: `calc(${pct}% + var(--ds-pb-gap))` },
               "data-parte": "track-bg"
             }
           ),
-          !indeterminate && pct < 100 && /* @__PURE__ */ jsx17(chakra15.span, { css: estilos.stop, "data-parte": "stop-indicator" })
+          !indeterminate && pct < 100 && /* @__PURE__ */ jsx24(chakra22.span, { css: estilos.stop, "data-parte": "stop-indicator" })
         ] })
       ]
     }
@@ -7316,11 +8847,11 @@ var DsProgressBar = forwardRef15(function DsProgressBar2({
 });
 
 // web/DsRadioGroup.jsx
-import React18, { createContext, useContext, forwardRef as forwardRef16, useState as useState6, useId as useId8 } from "react";
-import { chakra as chakra16, useSlotRecipe as useSlotRecipe12, VisuallyHidden as VisuallyHidden8, RadioGroup } from "@chakra-ui/react";
-import { jsx as jsx18, jsxs as jsxs14 } from "react/jsx-runtime";
-var RadioGroupCtx = createContext(null);
-var DsRadioGroup = forwardRef16(function DsRadioGroup2(props, ref) {
+import React25, { createContext as createContext2, useContext as useContext2, forwardRef as forwardRef23, useState as useState9, useId as useId8 } from "react";
+import { chakra as chakra23, useSlotRecipe as useSlotRecipe17, VisuallyHidden as VisuallyHidden8, RadioGroup } from "@chakra-ui/react";
+import { jsx as jsx25, jsxs as jsxs21 } from "react/jsx-runtime";
+var RadioGroupCtx = createContext2(null);
+var DsRadioGroup = forwardRef23(function DsRadioGroup2(props, ref) {
   const {
     // data
     label: dataLabel,
@@ -7347,10 +8878,10 @@ var DsRadioGroup = forwardRef16(function DsRadioGroup2(props, ref) {
     "data-testid": testId,
     ...resto
   } = props;
-  const [interno, setInterno] = useState6(defaultValue ?? "");
+  const [interno, setInterno] = useState9(defaultValue ?? "");
   const controlado = valueProp !== void 0;
   const valor = controlado ? valueProp : interno;
-  const [intentado, setIntentado] = useState6(false);
+  const [intentado, setIntentado] = useState9(false);
   const conError = !disabled && (invalid ?? (intentado && required && !valor));
   const uid = useId8();
   const helperId = `rg-helper-${uid}`;
@@ -7367,9 +8898,9 @@ var DsRadioGroup = forwardRef16(function DsRadioGroup2(props, ref) {
     onValueChange?.(value);
   };
   const onItemInvalid = () => setIntentado(true);
-  const estilos = useSlotRecipe12({ key: "dsddRadioGroup" })({ size, orientation });
+  const estilos = useSlotRecipe17({ key: "dsddRadioGroup" })({ size, orientation });
   const ctx = { size, orientation, onItemInvalid };
-  return /* @__PURE__ */ jsx18(RadioGroupCtx.Provider, { value: ctx, children: /* @__PURE__ */ jsxs14(
+  return /* @__PURE__ */ jsx25(RadioGroupCtx.Provider, { value: ctx, children: /* @__PURE__ */ jsxs21(
     RadioGroup.Root,
     {
       ref,
@@ -7389,17 +8920,17 @@ var DsRadioGroup = forwardRef16(function DsRadioGroup2(props, ref) {
       "data-dsdd-radio-group": "",
       ...resto,
       children: [
-        dataLabel && !labelHidden && /* @__PURE__ */ jsx18(RadioGroup.Label, { css: estilos.legend, children: dataLabel }),
-        dataLabel && labelHidden && /* @__PURE__ */ jsx18(VisuallyHidden8, { children: /* @__PURE__ */ jsx18(RadioGroup.Label, { children: dataLabel }) }),
-        /* @__PURE__ */ jsx18(chakra16.div, { css: estilos.options, "data-dsdd-radio-options": "", children }),
-        !conError && helperText && /* @__PURE__ */ jsx18(chakra16.span, { id: helperId, css: estilos.helper, children: helperText }),
-        conError && errorText && /* @__PURE__ */ jsx18(chakra16.span, { id: errorId, css: estilos.error, "data-dsdd-radio-error": "", children: errorText }),
-        hint && /* @__PURE__ */ jsx18(chakra16.span, { id: hintId, hidden: true, children: hint })
+        dataLabel && !labelHidden && /* @__PURE__ */ jsx25(RadioGroup.Label, { css: estilos.legend, children: dataLabel }),
+        dataLabel && labelHidden && /* @__PURE__ */ jsx25(VisuallyHidden8, { children: /* @__PURE__ */ jsx25(RadioGroup.Label, { children: dataLabel }) }),
+        /* @__PURE__ */ jsx25(chakra23.div, { css: estilos.options, "data-dsdd-radio-options": "", children }),
+        !conError && helperText && /* @__PURE__ */ jsx25(chakra23.span, { id: helperId, css: estilos.helper, children: helperText }),
+        conError && errorText && /* @__PURE__ */ jsx25(chakra23.span, { id: errorId, css: estilos.error, "data-dsdd-radio-error": "", children: errorText }),
+        hint && /* @__PURE__ */ jsx25(chakra23.span, { id: hintId, hidden: true, children: hint })
       ]
     }
   ) });
 });
-var DsRadioGroupRadio = forwardRef16(function DsRadioGroupRadio2(props, ref) {
+var DsRadioGroupRadio = forwardRef23(function DsRadioGroupRadio2(props, ref) {
   const {
     value,
     label,
@@ -7411,15 +8942,15 @@ var DsRadioGroupRadio = forwardRef16(function DsRadioGroupRadio2(props, ref) {
     "data-testid": testId,
     ...resto
   } = props;
-  const ctx = useContext(RadioGroupCtx);
+  const ctx = useContext2(RadioGroupCtx);
   if (!ctx) return null;
   const { size, orientation, onItemInvalid } = ctx;
   const uid = useId8();
   const helperId = helperText ? `radio-helper-${uid}` : void 0;
   const hintId = hint ? `radio-hint-${uid}` : void 0;
   const describe = [helperId, hintId].filter(Boolean).join(" ") || void 0;
-  const estilos = useSlotRecipe12({ key: "dsddRadioGroup" })({ size, orientation });
-  return /* @__PURE__ */ jsxs14(
+  const estilos = useSlotRecipe17({ key: "dsddRadioGroup" })({ size, orientation });
+  return /* @__PURE__ */ jsxs21(
     RadioGroup.Item,
     {
       ref,
@@ -7431,7 +8962,7 @@ var DsRadioGroupRadio = forwardRef16(function DsRadioGroupRadio2(props, ref) {
       "data-dsdd-radio-item": "",
       ...resto,
       children: [
-        /* @__PURE__ */ jsx18(
+        /* @__PURE__ */ jsx25(
           RadioGroup.ItemHiddenInput,
           {
             onInvalid: onItemInvalid,
@@ -7440,8 +8971,8 @@ var DsRadioGroupRadio = forwardRef16(function DsRadioGroupRadio2(props, ref) {
             "aria-describedby": describe
           }
         ),
-        /* @__PURE__ */ jsx18(RadioGroup.ItemContext, { children: (itemState) => /* @__PURE__ */ jsx18(
-          chakra16.span,
+        /* @__PURE__ */ jsx25(RadioGroup.ItemContext, { children: (itemState) => /* @__PURE__ */ jsx25(
+          chakra23.span,
           {
             "aria-hidden": "true",
             "data-state": itemState.checked ? "checked" : "unchecked",
@@ -7452,13 +8983,13 @@ var DsRadioGroupRadio = forwardRef16(function DsRadioGroupRadio2(props, ref) {
             "data-focus-visible": itemState.focusVisible ? "" : void 0,
             css: estilos.control,
             "data-dsdd-radio-control": "",
-            children: /* @__PURE__ */ jsx18(chakra16.span, { css: estilos.dot, "data-dsdd-radio-dot": "" })
+            children: /* @__PURE__ */ jsx25(chakra23.span, { css: estilos.dot, "data-dsdd-radio-dot": "" })
           }
         ) }),
-        /* @__PURE__ */ jsxs14(chakra16.div, { css: estilos.text, children: [
-          /* @__PURE__ */ jsx18(RadioGroup.ItemText, { css: estilos.label, children: label }),
-          helperText && /* @__PURE__ */ jsx18(
-            chakra16.span,
+        /* @__PURE__ */ jsxs21(chakra23.div, { css: estilos.text, children: [
+          /* @__PURE__ */ jsx25(RadioGroup.ItemText, { css: estilos.label, children: label }),
+          helperText && /* @__PURE__ */ jsx25(
+            chakra23.span,
             {
               id: helperId,
               "aria-hidden": "true",
@@ -7466,7 +8997,7 @@ var DsRadioGroupRadio = forwardRef16(function DsRadioGroupRadio2(props, ref) {
               children: helperText
             }
           ),
-          hint && /* @__PURE__ */ jsx18(chakra16.span, { id: hintId, hidden: true, children: hint })
+          hint && /* @__PURE__ */ jsx25(chakra23.span, { id: hintId, hidden: true, children: hint })
         ] })
       ]
     }
@@ -7475,10 +9006,10 @@ var DsRadioGroupRadio = forwardRef16(function DsRadioGroupRadio2(props, ref) {
 DsRadioGroup.Radio = DsRadioGroupRadio;
 
 // web/DsSearchField.jsx
-import React19, { forwardRef as forwardRef17, useId as useId9, useRef as useRef5, useState as useState7 } from "react";
-import { chakra as chakra17, useSlotRecipe as useSlotRecipe13 } from "@chakra-ui/react";
-import { jsx as jsx19, jsxs as jsxs15 } from "react/jsx-runtime";
-var DsSearchField = forwardRef17(function DsSearchField2(props, ref) {
+import React26, { forwardRef as forwardRef24, useId as useId9, useRef as useRef6, useState as useState10 } from "react";
+import { chakra as chakra24, useSlotRecipe as useSlotRecipe18 } from "@chakra-ui/react";
+import { jsx as jsx26, jsxs as jsxs22 } from "react/jsx-runtime";
+var DsSearchField = forwardRef24(function DsSearchField2(props, ref) {
   const {
     label,
     size,
@@ -7502,9 +9033,9 @@ var DsSearchField = forwardRef17(function DsSearchField2(props, ref) {
   } = props;
   const idPropio = useId9();
   const id = idDado || `dsdd-busqueda-${idPropio.replace(/[^a-zA-Z0-9_-]/g, "")}`;
-  const estilos = useSlotRecipe13({ key: "dsddSearchField" })({ size });
-  const entrada = useRef5(null);
-  const [propio, setPropio] = useState7(defaultValue);
+  const estilos = useSlotRecipe18({ key: "dsddSearchField" })({ size });
+  const entrada = useRef6(null);
+  const [propio, setPropio] = useState10(defaultValue);
   const controlado = value !== void 0;
   const texto = controlado ? value : propio;
   const cambiar = (nuevo) => {
@@ -7529,8 +9060,8 @@ var DsSearchField = forwardRef17(function DsSearchField2(props, ref) {
   };
   const ids = { pista: `${id}-pista` };
   const describe = hint ? ids.pista : void 0;
-  return /* @__PURE__ */ jsxs15(
-    chakra17.form,
+  return /* @__PURE__ */ jsxs22(
+    chakra24.form,
     {
       role: "search",
       "aria-label": label,
@@ -7541,9 +9072,9 @@ var DsSearchField = forwardRef17(function DsSearchField2(props, ref) {
       action,
       ...resto,
       children: [
-        /* @__PURE__ */ jsx19(chakra17.label, { htmlFor: id, css: estilos.label, "data-oculto": labelHidden ? "" : void 0, children: label }),
-        /* @__PURE__ */ jsxs15(
-          chakra17.div,
+        /* @__PURE__ */ jsx26(chakra24.label, { htmlFor: id, css: estilos.label, "data-oculto": labelHidden ? "" : void 0, children: label }),
+        /* @__PURE__ */ jsxs22(
+          chakra24.div,
           {
             css: estilos.box,
             "data-con-envio": showSubmitButton ? "" : void 0,
@@ -7554,9 +9085,9 @@ var DsSearchField = forwardRef17(function DsSearchField2(props, ref) {
               }
             },
             children: [
-              /* @__PURE__ */ jsx19(chakra17.span, { css: estilos.icono, "aria-hidden": "true", children: /* @__PURE__ */ jsx19(Icono, { nombre: "lupa" }) }),
-              /* @__PURE__ */ jsx19(
-                chakra17.input,
+              /* @__PURE__ */ jsx26(chakra24.span, { css: estilos.icono, "aria-hidden": "true", children: /* @__PURE__ */ jsx26(Icono, { nombre: "lupa" }) }),
+              /* @__PURE__ */ jsx26(
+                chakra24.input,
                 {
                   ref: (n) => {
                     entrada.current = n;
@@ -7581,8 +9112,8 @@ var DsSearchField = forwardRef17(function DsSearchField2(props, ref) {
                   onKeyDown: handleKeyDown
                 }
               ),
-              !disabled && texto ? /* @__PURE__ */ jsx19(
-                chakra17.button,
+              !disabled && texto ? /* @__PURE__ */ jsx26(
+                chakra24.button,
                 {
                   type: "button",
                   css: estilos.accion,
@@ -7591,26 +9122,26 @@ var DsSearchField = forwardRef17(function DsSearchField2(props, ref) {
                     cambiar("");
                     entrada.current?.focus();
                   },
-                  children: /* @__PURE__ */ jsx19(Icono, { nombre: "borrar" })
+                  children: /* @__PURE__ */ jsx26(Icono, { nombre: "borrar" })
                 }
               ) : null
             ]
           }
         ),
-        showSubmitButton ? /* @__PURE__ */ jsx19(DsButton, { type: "submit", variant: "primary", size, disabled, css: estilos.botonBuscar, children: submitText }) : null,
-        hint ? /* @__PURE__ */ jsx19(chakra17.span, { id: ids.pista, hidden: true, children: hint }) : null
+        showSubmitButton ? /* @__PURE__ */ jsx26(DsButton, { type: "submit", variant: "primary", size, disabled, css: estilos.botonBuscar, children: submitText }) : null,
+        hint ? /* @__PURE__ */ jsx26(chakra24.span, { id: ids.pista, hidden: true, children: hint }) : null
       ]
     }
   );
 });
 
 // web/DsSegmentedButton.jsx
-import React20, { forwardRef as forwardRef18, createContext as createContext2, useContext as useContext2, useId as useId10, useRef as useRef6, useCallback as useCallback2, useEffect as useEffect3, useLayoutEffect } from "react";
-import { chakra as chakra18, useSlotRecipe as useSlotRecipe14, SegmentGroup, VisuallyHidden as VisuallyHidden9 } from "@chakra-ui/react";
-import { Fragment as Fragment7, jsx as jsx20, jsxs as jsxs16 } from "react/jsx-runtime";
-var useEfectoDeMaquetacion = typeof window !== "undefined" ? useLayoutEffect : useEffect3;
-var SBCtx = createContext2({ type: "text", emphasized: false });
-var DsSegmentedButtonItem = forwardRef18(function DsSegmentedButtonItem2(props, ref) {
+import React27, { forwardRef as forwardRef25, createContext as createContext3, useContext as useContext3, useId as useId10, useRef as useRef7, useCallback as useCallback4, useEffect as useEffect6, useLayoutEffect } from "react";
+import { chakra as chakra25, useSlotRecipe as useSlotRecipe19, SegmentGroup, VisuallyHidden as VisuallyHidden9 } from "@chakra-ui/react";
+import { Fragment as Fragment9, jsx as jsx27, jsxs as jsxs23 } from "react/jsx-runtime";
+var useEfectoDeMaquetacion = typeof window !== "undefined" ? useLayoutEffect : useEffect6;
+var SBCtx = createContext3({ type: "text", emphasized: false });
+var DsSegmentedButtonItem = forwardRef25(function DsSegmentedButtonItem2(props, ref) {
   const {
     value,
     icon,
@@ -7623,11 +9154,11 @@ var DsSegmentedButtonItem = forwardRef18(function DsSegmentedButtonItem2(props, 
     "data-testid": testId,
     ...resto
   } = props;
-  const { type, estilos } = useContext2(SBCtx);
+  const { type, estilos } = useContext3(SBCtx);
   const hintId = useId10();
   const soloImagen = type === "image" && Boolean(image);
-  const delante = type !== "icon" && type !== "image" && icon ? /* @__PURE__ */ jsx20(chakra18.span, { "aria-hidden": "true", css: estilos.leading, "data-dsdd-sb-leading": "", children: icon }) : null;
-  return /* @__PURE__ */ jsxs16(
+  const delante = type !== "icon" && type !== "image" && icon ? /* @__PURE__ */ jsx27(chakra25.span, { "aria-hidden": "true", css: estilos.leading, "data-dsdd-sb-leading": "", children: icon }) : null;
+  return /* @__PURE__ */ jsxs23(
     SegmentGroup.Item,
     {
       ref,
@@ -7643,27 +9174,27 @@ var DsSegmentedButtonItem = forwardRef18(function DsSegmentedButtonItem2(props, 
         e.currentTarget.scrollIntoView?.({ block: "nearest", inline: "nearest" });
       },
       children: [
-        /* @__PURE__ */ jsx20(SegmentGroup.ItemText, { css: estilos.itemText, children: soloImagen ? /* @__PURE__ */ jsxs16(Fragment7, { children: [
-          /* @__PURE__ */ jsx20(chakra18.span, { "aria-hidden": "true", css: estilos.image, "data-dsdd-sb-image": imageOnDark ? "light" : "unica", children: image }),
-          imageOnDark && /* @__PURE__ */ jsx20(chakra18.span, { "aria-hidden": "true", css: estilos.image, "data-dsdd-sb-image": "dark", children: imageOnDark }),
-          /* @__PURE__ */ jsx20(VisuallyHidden9, { children: label })
-        ] }) : type === "icon" && icon ? /* @__PURE__ */ jsxs16(Fragment7, { children: [
-          /* @__PURE__ */ jsx20(chakra18.span, { "aria-hidden": "true", css: { display: "inline-flex", flexShrink: 0, "& svg": { width: "1em", height: "1em" } }, children: icon }),
-          /* @__PURE__ */ jsx20(VisuallyHidden9, { children: label })
-        ] }) : /* @__PURE__ */ jsxs16(Fragment7, { children: [
-          delante ? /* @__PURE__ */ jsxs16(chakra18.span, { css: estilos.row, "data-dsdd-sb-row": "", children: [
+        /* @__PURE__ */ jsx27(SegmentGroup.ItemText, { css: estilos.itemText, children: soloImagen ? /* @__PURE__ */ jsxs23(Fragment9, { children: [
+          /* @__PURE__ */ jsx27(chakra25.span, { "aria-hidden": "true", css: estilos.image, "data-dsdd-sb-image": imageOnDark ? "light" : "unica", children: image }),
+          imageOnDark && /* @__PURE__ */ jsx27(chakra25.span, { "aria-hidden": "true", css: estilos.image, "data-dsdd-sb-image": "dark", children: imageOnDark }),
+          /* @__PURE__ */ jsx27(VisuallyHidden9, { children: label })
+        ] }) : type === "icon" && icon ? /* @__PURE__ */ jsxs23(Fragment9, { children: [
+          /* @__PURE__ */ jsx27(chakra25.span, { "aria-hidden": "true", css: { display: "inline-flex", flexShrink: 0, "& svg": { width: "1em", height: "1em" } }, children: icon }),
+          /* @__PURE__ */ jsx27(VisuallyHidden9, { children: label })
+        ] }) : /* @__PURE__ */ jsxs23(Fragment9, { children: [
+          delante ? /* @__PURE__ */ jsxs23(chakra25.span, { css: estilos.row, "data-dsdd-sb-row": "", children: [
             delante,
-            /* @__PURE__ */ jsx20(chakra18.span, { children: label })
-          ] }) : /* @__PURE__ */ jsx20(chakra18.span, { children: label }),
-          type === "detail" && detail && /* @__PURE__ */ jsx20(chakra18.span, { css: estilos.detail, "data-dsdd-sb-detail": "", children: detail })
+            /* @__PURE__ */ jsx27(chakra25.span, { children: label })
+          ] }) : /* @__PURE__ */ jsx27(chakra25.span, { children: label }),
+          type === "detail" && detail && /* @__PURE__ */ jsx27(chakra25.span, { css: estilos.detail, "data-dsdd-sb-detail": "", children: detail })
         ] }) }),
-        /* @__PURE__ */ jsx20(SegmentGroup.ItemHiddenInput, { "aria-label": soloImagen ? label : void 0 }),
-        hint && /* @__PURE__ */ jsx20(chakra18.span, { id: hintId, hidden: true, children: hint })
+        /* @__PURE__ */ jsx27(SegmentGroup.ItemHiddenInput, { "aria-label": soloImagen ? label : void 0 }),
+        hint && /* @__PURE__ */ jsx27(chakra25.span, { id: hintId, hidden: true, children: hint })
       ]
     }
   );
 });
-var DsSegmentedButton = forwardRef18(function DsSegmentedButton2(props, ref) {
+var DsSegmentedButton = forwardRef25(function DsSegmentedButton2(props, ref) {
   const {
     value: valueProp,
     defaultValue,
@@ -7677,17 +9208,17 @@ var DsSegmentedButton = forwardRef18(function DsSegmentedButton2(props, ref) {
     ...resto
   } = props;
   const enfasis = emphasized && type !== "image";
-  useEffect3(() => {
+  useEffect6(() => {
     if (emphasized && type === "image" && typeof console !== "undefined") {
       console.warn("[DSDD] DsSegmentedButton: type image no admite emphasized (constraint del contrato); se pinta sin énfasis.");
     }
   }, [emphasized, type]);
-  const estilos = useSlotRecipe14({ key: "dsddSegmentedButton" })({ type, fullWidth, emphasized: enfasis });
+  const estilos = useSlotRecipe19({ key: "dsddSegmentedButton" })({ type, fullWidth, emphasized: enfasis });
   const handleValueChange = ({ value }) => {
     onValueChange?.(value);
   };
-  const raizRef = useRef6(null);
-  const refRaiz = useCallback2((nodo) => {
+  const raizRef = useRef7(null);
+  const refRaiz = useCallback4((nodo) => {
     raizRef.current = nodo;
     if (typeof ref === "function") ref(nodo);
     else if (ref) ref.current = nodo;
@@ -7726,7 +9257,7 @@ var DsSegmentedButton = forwardRef18(function DsSegmentedButton2(props, ref) {
       raiz.style.removeProperty("--dsdd-sb-col-min");
     };
   }, [type, children]);
-  return /* @__PURE__ */ jsx20(SBCtx.Provider, { value: { type, emphasized: enfasis, estilos }, children: /* @__PURE__ */ jsx20(chakra18.div, { css: estilos.scroller, "data-dsdd-sb-desplaza": "", children: /* @__PURE__ */ jsxs16(
+  return /* @__PURE__ */ jsx27(SBCtx.Provider, { value: { type, emphasized: enfasis, estilos }, children: /* @__PURE__ */ jsx27(chakra25.div, { css: estilos.scroller, "data-dsdd-sb-desplaza": "", children: /* @__PURE__ */ jsxs23(
     SegmentGroup.Root,
     {
       ref: refRaiz,
@@ -7740,7 +9271,7 @@ var DsSegmentedButton = forwardRef18(function DsSegmentedButton2(props, ref) {
       "data-dsdd-segmented-button": "",
       ...resto,
       children: [
-        /* @__PURE__ */ jsx20(SegmentGroup.Indicator, { css: estilos.indicator, "data-dsdd-sb-indicator": "" }),
+        /* @__PURE__ */ jsx27(SegmentGroup.Indicator, { css: estilos.indicator, "data-dsdd-sb-indicator": "" }),
         children
       ]
     }
@@ -7749,12 +9280,12 @@ var DsSegmentedButton = forwardRef18(function DsSegmentedButton2(props, ref) {
 DsSegmentedButton.Item = DsSegmentedButtonItem;
 
 // web/DsSelect.jsx
-import React21, { createContext as createContext3, useContext as useContext3, forwardRef as forwardRef19, useId as useId11, useState as useState8, useRef as useRef7, useCallback as useCallback3, Children as Children2, isValidElement as isValidElement3 } from "react";
-import { Field as Field4, Select, Portal as Portal3, chakra as chakra19, useSlotRecipe as useSlotRecipe15 } from "@chakra-ui/react";
+import React28, { createContext as createContext4, useContext as useContext4, forwardRef as forwardRef26, useId as useId11, useState as useState11, useRef as useRef8, useCallback as useCallback5, Children as Children2, isValidElement as isValidElement5 } from "react";
+import { Field as Field4, Select, Portal as Portal2, chakra as chakra26, useSlotRecipe as useSlotRecipe20 } from "@chakra-ui/react";
 import { createListCollection } from "@chakra-ui/react";
-import { jsx as jsx21, jsxs as jsxs17 } from "react/jsx-runtime";
-var SelectCtx = createContext3(null);
-var DsSelect = forwardRef19(function DsSelect2(props, ref) {
+import { jsx as jsx28, jsxs as jsxs24 } from "react/jsx-runtime";
+var SelectCtx = createContext4(null);
+var DsSelect = forwardRef26(function DsSelect2(props, ref) {
   const {
     label,
     placeholder,
@@ -7780,45 +9311,45 @@ var DsSelect = forwardRef19(function DsSelect2(props, ref) {
   } = props;
   const idPropio = useId11();
   const id = idDado || `dsdd-select-${idPropio.replace(/[^a-zA-Z0-9_-]/g, "")}`;
-  const estilos = useSlotRecipe15({ key: "dsddSelect" })({ size });
-  const [propio, setPropio] = useState8(defaultValue);
+  const estilos = useSlotRecipe20({ key: "dsddSelect" })({ size });
+  const [propio, setPropio] = useState11(defaultValue);
   const controlado = valueProp !== void 0;
   const valor = controlado ? valueProp : propio;
-  const [abiertoPropio, setAbiertoPropio] = useState8(defaultOpen ?? false);
+  const [abiertoPropio, setAbiertoPropio] = useState11(defaultOpen ?? false);
   const controladoOpen = openProp !== void 0;
   const abierto = controladoOpen ? openProp : abiertoPropio;
   const opciones = [];
   Children2.forEach(children, (child) => {
-    if (isValidElement3(child) && child.props.value !== void 0) {
+    if (isValidElement5(child) && child.props.value !== void 0) {
       opciones.push({ value: String(child.props.value), label: String(child.props.label ?? child.props.value), disabled: !!child.props.disabled });
     }
   });
   const coleccion = createListCollection({ items: opciones });
-  const [tocado, setTocado] = useState8(false);
-  const raizRef = useRef7(null);
-  const contenedorPortal = useRef7(null);
+  const [tocado, setTocado] = useState11(false);
+  const raizRef = useRef8(null);
+  const contenedorPortal = useRef8(null);
   const conError = !disabled && !readOnly && (invalid ?? (tocado && required && !valor));
   const ids = { ayuda: `${id}-ayuda`, error: `${id}-error`, pista: `${id}-pista` };
   const describe = [conError && errorText ? ids.error : helperText ? ids.ayuda : null, hint ? ids.pista : null].filter(Boolean).join(" ") || void 0;
-  const cambiarValor = useCallback3(({ value }) => {
+  const cambiarValor = useCallback5(({ value }) => {
     if (disabled || readOnly) return;
     const nuevo = value[0] ?? "";
     if (!controlado) setPropio(nuevo);
     if (nuevo !== valor) onValueChange?.(nuevo);
   }, [disabled, readOnly, controlado, valor, onValueChange]);
-  const cambiarAbierto = useCallback3(({ open: o }) => {
+  const cambiarAbierto = useCallback5(({ open: o }) => {
     if (disabled || readOnly) return;
     if (!controladoOpen) setAbiertoPropio(o);
     onOpenChange?.(o);
   }, [disabled, readOnly, controladoOpen, onOpenChange]);
-  const manejarFocusOut = useCallback3((e) => {
+  const manejarFocusOut = useCallback5((e) => {
     const raiz = raizRef.current;
     if (raiz && !raiz.contains(e.relatedTarget)) {
       setTocado(true);
     }
   }, []);
   const ctx = { size, estilos };
-  return /* @__PURE__ */ jsx21(SelectCtx.Provider, { value: ctx, children: /* @__PURE__ */ jsxs17(
+  return /* @__PURE__ */ jsx28(SelectCtx.Provider, { value: ctx, children: /* @__PURE__ */ jsxs24(
     Field4.Root,
     {
       ref: raizRef,
@@ -7833,11 +9364,11 @@ var DsSelect = forwardRef19(function DsSelect2(props, ref) {
       onBlurCapture: manejarFocusOut,
       ...resto,
       children: [
-        /* @__PURE__ */ jsxs17(Field4.Label, { css: estilos.label, children: [
+        /* @__PURE__ */ jsxs24(Field4.Label, { css: estilos.label, children: [
           label,
-          required ? /* @__PURE__ */ jsx21(Field4.RequiredIndicator, { css: estilos.indicador }) : null
+          required ? /* @__PURE__ */ jsx28(Field4.RequiredIndicator, { css: estilos.indicador }) : null
         ] }),
-        /* @__PURE__ */ jsxs17(
+        /* @__PURE__ */ jsxs24(
           Select.Root,
           {
             collection: coleccion,
@@ -7856,7 +9387,7 @@ var DsSelect = forwardRef19(function DsSelect2(props, ref) {
               onOpenChange?.(false);
             },
             children: [
-              /* @__PURE__ */ jsxs17(
+              /* @__PURE__ */ jsxs24(
                 Select.Trigger,
                 {
                   ref: (n) => {
@@ -7871,26 +9402,26 @@ var DsSelect = forwardRef19(function DsSelect2(props, ref) {
                     e.nativeEvent.stopImmediatePropagation();
                   } : void 0,
                   children: [
-                    /* @__PURE__ */ jsx21(Select.ValueText, { css: estilos.valor, placeholder }),
-                    /* @__PURE__ */ jsx21(chakra19.span, { css: estilos.icono, "aria-hidden": "true", children: /* @__PURE__ */ jsx21(Icono, { nombre: "desplegar" }) })
+                    /* @__PURE__ */ jsx28(Select.ValueText, { css: estilos.valor, placeholder }),
+                    /* @__PURE__ */ jsx28(chakra26.span, { css: estilos.icono, "aria-hidden": "true", children: /* @__PURE__ */ jsx28(Icono, { nombre: "desplegar" }) })
                   ]
                 }
               ),
-              /* @__PURE__ */ jsx21(Portal3, { container: contenedorPortal, children: /* @__PURE__ */ jsx21(Select.Positioner, { children: /* @__PURE__ */ jsx21(Select.Content, { css: estilos.lista, "data-dsdd-select-lista": "", children }) }) })
+              /* @__PURE__ */ jsx28(Portal2, { container: contenedorPortal, children: /* @__PURE__ */ jsx28(Select.Positioner, { children: /* @__PURE__ */ jsx28(Select.Content, { css: estilos.lista, "data-dsdd-select-lista": "", children }) }) })
             ]
           }
         ),
-        conError && errorText ? /* @__PURE__ */ jsxs17(Field4.ErrorText, { id: ids.error, css: estilos.error, children: [
-          /* @__PURE__ */ jsx21(Icono, { nombre: "error" }),
+        conError && errorText ? /* @__PURE__ */ jsxs24(Field4.ErrorText, { id: ids.error, css: estilos.error, children: [
+          /* @__PURE__ */ jsx28(Icono, { nombre: "error" }),
           errorText
-        ] }) : helperText ? /* @__PURE__ */ jsx21(Field4.HelperText, { id: ids.ayuda, css: estilos.ayuda, children: helperText }) : null,
-        hint ? /* @__PURE__ */ jsx21(chakra19.span, { id: ids.pista, hidden: true, children: hint }) : null,
-        /* @__PURE__ */ jsx21("div", { ref: contenedorPortal, style: { display: "contents" } })
+        ] }) : helperText ? /* @__PURE__ */ jsx28(Field4.HelperText, { id: ids.ayuda, css: estilos.ayuda, children: helperText }) : null,
+        hint ? /* @__PURE__ */ jsx28(chakra26.span, { id: ids.pista, hidden: true, children: hint }) : null,
+        /* @__PURE__ */ jsx28("div", { ref: contenedorPortal, style: { display: "contents" } })
       ]
     }
   ) });
 });
-var DsSelectOption = forwardRef19(function DsSelectOption2(props, ref) {
+var DsSelectOption = forwardRef26(function DsSelectOption2(props, ref) {
   const {
     value,
     label,
@@ -7899,12 +9430,12 @@ var DsSelectOption = forwardRef19(function DsSelectOption2(props, ref) {
     "data-testid": testId,
     ...resto
   } = props;
-  const ctx = useContext3(SelectCtx);
+  const ctx = useContext4(SelectCtx);
   if (!ctx) return null;
   const { estilos } = ctx;
   const uid = useId11();
   const hintId = hint ? `select-option-hint-${uid}` : void 0;
-  return /* @__PURE__ */ jsxs17(
+  return /* @__PURE__ */ jsxs24(
     Select.Item,
     {
       ref,
@@ -7915,9 +9446,9 @@ var DsSelectOption = forwardRef19(function DsSelectOption2(props, ref) {
       "aria-describedby": hintId,
       ...resto,
       children: [
-        /* @__PURE__ */ jsx21(Select.ItemText, { css: estilos.opcionTexto, children: label ?? value }),
-        /* @__PURE__ */ jsx21(chakra19.span, { css: estilos.opcionCheck, "aria-hidden": "true", children: /* @__PURE__ */ jsx21(Icono, { nombre: "marca" }) }),
-        hint ? /* @__PURE__ */ jsx21(chakra19.span, { id: hintId, hidden: true, children: hint }) : null
+        /* @__PURE__ */ jsx28(Select.ItemText, { css: estilos.opcionTexto, children: label ?? value }),
+        /* @__PURE__ */ jsx28(chakra26.span, { css: estilos.opcionCheck, "aria-hidden": "true", children: /* @__PURE__ */ jsx28(Icono, { nombre: "marca" }) }),
+        hint ? /* @__PURE__ */ jsx28(chakra26.span, { id: hintId, hidden: true, children: hint }) : null
       ]
     }
   );
@@ -7925,11 +9456,11 @@ var DsSelectOption = forwardRef19(function DsSelectOption2(props, ref) {
 DsSelect.Option = DsSelectOption;
 
 // web/DsSelectionCard.jsx
-import React22, { createContext as createContext4, useContext as useContext4, forwardRef as forwardRef20, useState as useState9, useId as useId12 } from "react";
-import { chakra as chakra20, useSlotRecipe as useSlotRecipe16, VisuallyHidden as VisuallyHidden10, RadioCard } from "@chakra-ui/react";
-import { jsx as jsx22, jsxs as jsxs18 } from "react/jsx-runtime";
-var SelectionCardCtx = createContext4(null);
-var DsSelectionCard = forwardRef20(function DsSelectionCard2(props, ref) {
+import React29, { createContext as createContext5, useContext as useContext5, forwardRef as forwardRef27, useState as useState12, useId as useId12 } from "react";
+import { chakra as chakra27, useSlotRecipe as useSlotRecipe21, VisuallyHidden as VisuallyHidden10, RadioCard } from "@chakra-ui/react";
+import { jsx as jsx29, jsxs as jsxs25 } from "react/jsx-runtime";
+var SelectionCardCtx = createContext5(null);
+var DsSelectionCard = forwardRef27(function DsSelectionCard2(props, ref) {
   const {
     // data
     label: dataLabel,
@@ -7957,10 +9488,10 @@ var DsSelectionCard = forwardRef20(function DsSelectionCard2(props, ref) {
     "data-testid": testId,
     ...resto
   } = props;
-  const [interno, setInterno] = useState9(defaultValue ?? "");
+  const [interno, setInterno] = useState12(defaultValue ?? "");
   const controlado = valueProp !== void 0;
   const valor = controlado ? valueProp : interno;
-  const [intentado, setIntentado] = useState9(false);
+  const [intentado, setIntentado] = useState12(false);
   const conError = !disabled && (invalid ?? (intentado && required && !valor));
   const uid = useId12();
   const helperId = `sc-helper-${uid}`;
@@ -7977,9 +9508,9 @@ var DsSelectionCard = forwardRef20(function DsSelectionCard2(props, ref) {
     onValueChange?.(value);
   };
   const onItemInvalid = () => setIntentado(true);
-  const estilos = useSlotRecipe16({ key: "dsddSelectionCard" })({ size, orientation, layout });
+  const estilos = useSlotRecipe21({ key: "dsddSelectionCard" })({ size, orientation, layout });
   const ctx = { size, orientation, layout, onItemInvalid, estilos };
-  return /* @__PURE__ */ jsx22(SelectionCardCtx.Provider, { value: ctx, children: /* @__PURE__ */ jsxs18(
+  return /* @__PURE__ */ jsx29(SelectionCardCtx.Provider, { value: ctx, children: /* @__PURE__ */ jsxs25(
     RadioCard.Root,
     {
       ref,
@@ -7999,17 +9530,17 @@ var DsSelectionCard = forwardRef20(function DsSelectionCard2(props, ref) {
       "data-dsdd-selection-card": "",
       ...resto,
       children: [
-        dataLabel && !labelHidden && /* @__PURE__ */ jsx22(RadioCard.Label, { css: estilos.legend, children: dataLabel }),
-        dataLabel && labelHidden && /* @__PURE__ */ jsx22(VisuallyHidden10, { children: /* @__PURE__ */ jsx22(RadioCard.Label, { children: dataLabel }) }),
-        /* @__PURE__ */ jsx22(chakra20.div, { css: estilos.options, "data-dsdd-sc-options": "", children }),
-        !conError && helperText && /* @__PURE__ */ jsx22(chakra20.span, { id: helperId, css: estilos.helper, children: helperText }),
-        conError && errorText && /* @__PURE__ */ jsx22(chakra20.span, { id: errorId, css: estilos.error, "data-dsdd-sc-error": "", children: errorText }),
-        hint && /* @__PURE__ */ jsx22(chakra20.span, { id: hintId, hidden: true, children: hint })
+        dataLabel && !labelHidden && /* @__PURE__ */ jsx29(RadioCard.Label, { css: estilos.legend, children: dataLabel }),
+        dataLabel && labelHidden && /* @__PURE__ */ jsx29(VisuallyHidden10, { children: /* @__PURE__ */ jsx29(RadioCard.Label, { children: dataLabel }) }),
+        /* @__PURE__ */ jsx29(chakra27.div, { css: estilos.options, "data-dsdd-sc-options": "", children }),
+        !conError && helperText && /* @__PURE__ */ jsx29(chakra27.span, { id: helperId, css: estilos.helper, children: helperText }),
+        conError && errorText && /* @__PURE__ */ jsx29(chakra27.span, { id: errorId, css: estilos.error, "data-dsdd-sc-error": "", children: errorText }),
+        hint && /* @__PURE__ */ jsx29(chakra27.span, { id: hintId, hidden: true, children: hint })
       ]
     }
   ) });
 });
-var DsSelectionCardOption = forwardRef20(function DsSelectionCardOption2(props, ref) {
+var DsSelectionCardOption = forwardRef27(function DsSelectionCardOption2(props, ref) {
   const {
     value,
     label,
@@ -8021,14 +9552,14 @@ var DsSelectionCardOption = forwardRef20(function DsSelectionCardOption2(props, 
     "data-testid": testId,
     ...resto
   } = props;
-  const ctx = useContext4(SelectionCardCtx);
+  const ctx = useContext5(SelectionCardCtx);
   if (!ctx) return null;
   const { estilos, onItemInvalid } = ctx;
   const uid = useId12();
   const hintId = hint ? `sco-hint-${uid}` : void 0;
   const descId = description ? `sco-desc-${uid}` : void 0;
   const describe = [descId, hintId].filter(Boolean).join(" ") || void 0;
-  return /* @__PURE__ */ jsxs18(
+  return /* @__PURE__ */ jsxs25(
     RadioCard.Item,
     {
       ref,
@@ -8039,7 +9570,7 @@ var DsSelectionCardOption = forwardRef20(function DsSelectionCardOption2(props, 
       "data-dsdd-sc-item": "",
       ...resto,
       children: [
-        /* @__PURE__ */ jsx22(
+        /* @__PURE__ */ jsx29(
           RadioCard.ItemHiddenInput,
           {
             onInvalid: onItemInvalid,
@@ -8048,12 +9579,12 @@ var DsSelectionCardOption = forwardRef20(function DsSelectionCardOption2(props, 
             "aria-describedby": describe
           }
         ),
-        /* @__PURE__ */ jsxs18(RadioCard.ItemControl, { css: estilos.content, "data-dsdd-sc-content": "", children: [
-          /* @__PURE__ */ jsxs18(RadioCard.ItemContent, { css: { display: "contents" }, children: [
-            icon && /* @__PURE__ */ jsx22(chakra20.span, { css: estilos.icon, "aria-hidden": "true", "data-dsdd-sc-icon": "", children: icon }),
-            /* @__PURE__ */ jsxs18(chakra20.div, { css: estilos.texts, "data-dsdd-sc-texts": "", children: [
-              /* @__PURE__ */ jsx22(RadioCard.ItemText, { css: estilos.title, "data-dsdd-sc-title": "", children: label }),
-              description && /* @__PURE__ */ jsx22(
+        /* @__PURE__ */ jsxs25(RadioCard.ItemControl, { css: estilos.content, "data-dsdd-sc-content": "", children: [
+          /* @__PURE__ */ jsxs25(RadioCard.ItemContent, { css: { display: "contents" }, children: [
+            icon && /* @__PURE__ */ jsx29(chakra27.span, { css: estilos.icon, "aria-hidden": "true", "data-dsdd-sc-icon": "", children: icon }),
+            /* @__PURE__ */ jsxs25(chakra27.div, { css: estilos.texts, "data-dsdd-sc-texts": "", children: [
+              /* @__PURE__ */ jsx29(RadioCard.ItemText, { css: estilos.title, "data-dsdd-sc-title": "", children: label }),
+              description && /* @__PURE__ */ jsx29(
                 RadioCard.ItemDescription,
                 {
                   id: descId,
@@ -8064,9 +9595,9 @@ var DsSelectionCardOption = forwardRef20(function DsSelectionCardOption2(props, 
               )
             ] })
           ] }),
-          /* @__PURE__ */ jsx22(chakra20.span, { css: estilos.indicator, "aria-hidden": "true", "data-dsdd-sc-indicator": "", children: /* @__PURE__ */ jsx22(chakra20.span, { css: estilos.dot, "data-dsdd-sc-dot": "" }) })
+          /* @__PURE__ */ jsx29(chakra27.span, { css: estilos.indicator, "aria-hidden": "true", "data-dsdd-sc-indicator": "", children: /* @__PURE__ */ jsx29(chakra27.span, { css: estilos.dot, "data-dsdd-sc-dot": "" }) })
         ] }),
-        hint && /* @__PURE__ */ jsx22(chakra20.span, { id: hintId, hidden: true, children: hint })
+        hint && /* @__PURE__ */ jsx29(chakra27.span, { id: hintId, hidden: true, children: hint })
       ]
     }
   );
@@ -8074,15 +9605,15 @@ var DsSelectionCardOption = forwardRef20(function DsSelectionCardOption2(props, 
 DsSelectionCard.Option = DsSelectionCardOption;
 
 // web/DsSkeleton.jsx
-import React23, { forwardRef as forwardRef21 } from "react";
-import { chakra as chakra21, useRecipe as useRecipe4 } from "@chakra-ui/react";
-import { jsx as jsx23 } from "react/jsx-runtime";
+import React30, { forwardRef as forwardRef28 } from "react";
+import { chakra as chakra28, useRecipe as useRecipe5 } from "@chakra-ui/react";
+import { jsx as jsx30 } from "react/jsx-runtime";
 var ULTIMA_LINEA = "60%";
-var DsSkeleton = forwardRef21(function DsSkeleton2({ variant = "text", lines = 3, ...resto }, ref) {
-  const estilos = useRecipe4({ key: "dsddSkeleton" })({ variant });
+var DsSkeleton = forwardRef28(function DsSkeleton2({ variant = "text", lines = 3, ...resto }, ref) {
+  const estilos = useRecipe5({ key: "dsddSkeleton" })({ variant });
   if (variant === "circle" || variant === "rectangle") {
-    return /* @__PURE__ */ jsx23(
-      chakra21.span,
+    return /* @__PURE__ */ jsx30(
+      chakra28.span,
       {
         ref,
         css: estilos,
@@ -8093,8 +9624,8 @@ var DsSkeleton = forwardRef21(function DsSkeleton2({ variant = "text", lines = 3
     );
   }
   const { width: _w, height: _h, boxSize: _bs, "data-testid": testId, ...wrapperResto } = resto;
-  return /* @__PURE__ */ jsx23("div", { ref, "data-dsdd-skeleton": "", "data-testid": testId, ...wrapperResto, children: Array.from({ length: Math.max(1, lines) }, (_, i) => /* @__PURE__ */ jsx23(
-    chakra21.span,
+  return /* @__PURE__ */ jsx30("div", { ref, "data-dsdd-skeleton": "", "data-testid": testId, ...wrapperResto, children: Array.from({ length: Math.max(1, lines) }, (_, i) => /* @__PURE__ */ jsx30(
+    chakra28.span,
     {
       css: estilos,
       "aria-hidden": "true",
@@ -8109,9 +9640,9 @@ var DsSkeleton = forwardRef21(function DsSkeleton2({ variant = "text", lines = 3
 });
 
 // web/DsSlider.jsx
-import React24, { forwardRef as forwardRef22, useState as useState10, useCallback as useCallback4, useMemo as useMemo2 } from "react";
-import { chakra as chakra22, useSlotRecipe as useSlotRecipe17, Slider } from "@chakra-ui/react";
-import { jsx as jsx24, jsxs as jsxs19 } from "react/jsx-runtime";
+import React31, { forwardRef as forwardRef29, useState as useState13, useCallback as useCallback6, useMemo as useMemo2 } from "react";
+import { chakra as chakra29, useSlotRecipe as useSlotRecipe22, Slider } from "@chakra-ui/react";
+import { jsx as jsx31, jsxs as jsxs26 } from "react/jsx-runtime";
 var FMT_NUM = new Intl.NumberFormat("es-MX", { maximumFractionDigits: 2 });
 var FMT_CUR = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", minimumFractionDigits: 0, maximumFractionDigits: 0 });
 var FMT_PCT = new Intl.NumberFormat("es-MX", { style: "percent", minimumFractionDigits: 0, maximumFractionDigits: 0 });
@@ -8129,7 +9660,7 @@ function formatearDeValores(idx, valoresList, format, unit) {
   const v = valoresList[Math.round(idx)];
   return v === void 0 ? "" : formatear(toNum2(v), format, unit);
 }
-var DsSlider = forwardRef22(function DsSlider2(props, ref) {
+var DsSlider = forwardRef29(function DsSlider2(props, ref) {
   const {
     // data
     label,
@@ -8169,7 +9700,7 @@ var DsSlider = forwardRef22(function DsSlider2(props, ref) {
   const minEf = usaLista ? 0 : !Number.isNaN(minRaw) && !Number.isNaN(maxRaw) ? Math.min(minRaw, maxRaw) : !Number.isNaN(minRaw) ? minRaw : 0;
   const maxEf = usaLista ? valoresList.length - 1 : !Number.isNaN(maxRaw) && !Number.isNaN(minRaw) ? Math.max(minRaw, maxRaw) : !Number.isNaN(maxRaw) ? maxRaw : 100;
   const pasoEf = usaLista ? 1 : !Number.isNaN(stepRaw) && stepRaw > 0 ? stepRaw : 1;
-  const valorAIndice = useCallback4((v) => {
+  const valorAIndice = useCallback6((v) => {
     if (!usaLista) return v;
     let idx = 0, dist = Infinity;
     valoresList.forEach((x, i) => {
@@ -8181,14 +9712,14 @@ var DsSlider = forwardRef22(function DsSlider2(props, ref) {
     });
     return idx;
   }, [usaLista, valoresList]);
-  const indiceAValor = useCallback4((idx) => {
+  const indiceAValor = useCallback6((idx) => {
     if (!usaLista) return idx;
     return valoresList[Math.round(idx)] ?? valoresList[0];
   }, [usaLista, valoresList]);
   const valueNumRaw = toNum2(valueProp);
   const controlado = valueProp !== void 0 && !Number.isNaN(valueNumRaw);
   const defaultValNum = toNum2(defaultValue);
-  const [propio, setPropio] = useState10(() => {
+  const [propio, setPropio] = useState13(() => {
     if (controlado) return valorAIndice(valueNumRaw);
     if (!Number.isNaN(defaultValNum)) return valorAIndice(defaultValNum);
     return usaLista ? 0 : minEf;
@@ -8197,19 +9728,19 @@ var DsSlider = forwardRef22(function DsSlider2(props, ref) {
   const endValueNumRaw = toNum2(endValueProp);
   const controladoEnd = variant === "range" && endValueProp !== void 0 && !Number.isNaN(endValueNumRaw);
   const defaultEndNum = toNum2(defaultEndValue);
-  const [propioEnd, setPropioEnd] = useState10(() => {
+  const [propioEnd, setPropioEnd] = useState13(() => {
     if (controladoEnd) return valorAIndice(endValueNumRaw);
     if (!Number.isNaN(defaultEndNum)) return valorAIndice(defaultEndNum);
     return usaLista ? valoresList.length - 1 : maxEf;
   });
   const idx1 = controladoEnd ? valorAIndice(Math.max(minEf, Math.min(maxEf, endValueNumRaw))) : propioEnd;
   const valueArr = variant === "range" ? [idx0, idx1] : [idx0];
-  const estilos = useSlotRecipe17({ key: "dsddSlider" })({ size });
-  const getAriaValueText = useCallback4(({ value }) => {
+  const estilos = useSlotRecipe22({ key: "dsddSlider" })({ size });
+  const getAriaValueText = useCallback6(({ value }) => {
     if (usaLista) return formatearDeValores(value, valoresList, format, unit);
     return formatear(value, format, unit);
   }, [usaLista, valoresList, format, unit]);
-  const handleValueChange = useCallback4(({ value }) => {
+  const handleValueChange = useCallback6(({ value }) => {
     if (!Array.isArray(value)) return;
     const v0 = value[0], v1 = value[1];
     const valorReal0 = indiceAValor(v0);
@@ -8221,7 +9752,7 @@ var DsSlider = forwardRef22(function DsSlider2(props, ref) {
       if (Number.isFinite(valorReal1)) onEndValueChange?.(valorReal1);
     }
   }, [controlado, controladoEnd, variant, indiceAValor, onValueChange, onEndValueChange]);
-  const handleValueChangeEnd = useCallback4(() => {
+  const handleValueChangeEnd = useCallback6(() => {
     onChangeEnd?.();
   }, [onChangeEnd]);
   const textoValor = useMemo2(() => {
@@ -8244,7 +9775,7 @@ var DsSlider = forwardRef22(function DsSlider2(props, ref) {
     }
     return pasos;
   }, [showMarks, usaLista, valoresList, minEf, maxEf, pasoEf]);
-  return /* @__PURE__ */ jsxs19(
+  return /* @__PURE__ */ jsxs26(
     Slider.Root,
     {
       ref,
@@ -8264,18 +9795,18 @@ var DsSlider = forwardRef22(function DsSlider2(props, ref) {
       "data-dsdd-slider": "",
       ...resto,
       children: [
-        (label || showValue) && /* @__PURE__ */ jsxs19(chakra22.div, { css: estilos.header, children: [
-          label && /* @__PURE__ */ jsx24(Slider.Label, { css: estilos.label, children: label }),
-          showValue && /* @__PURE__ */ jsx24(chakra22.span, { css: estilos.valueText, "aria-hidden": "true", "data-dsdd-slider-value": "", children: textoValor })
+        (label || showValue) && /* @__PURE__ */ jsxs26(chakra29.div, { css: estilos.header, children: [
+          label && /* @__PURE__ */ jsx31(Slider.Label, { css: estilos.label, children: label }),
+          showValue && /* @__PURE__ */ jsx31(chakra29.span, { css: estilos.valueText, "aria-hidden": "true", "data-dsdd-slider-value": "", children: textoValor })
         ] }),
-        /* @__PURE__ */ jsxs19(Slider.Control, { css: estilos.control, children: [
-          /* @__PURE__ */ jsxs19(Slider.Track, { css: estilos.track, "data-dsdd-slider-track": "", children: [
-            /* @__PURE__ */ jsx24(Slider.Range, { css: estilos.range, "data-dsdd-slider-range": "" }),
-            /* @__PURE__ */ jsx24(chakra22.span, { css: estilos.stopStart, "aria-hidden": "true", "data-dsdd-slider-stop-start": "" }),
-            /* @__PURE__ */ jsx24(chakra22.span, { css: estilos.stopEnd, "aria-hidden": "true", "data-dsdd-slider-stop-end": "" })
+        /* @__PURE__ */ jsxs26(Slider.Control, { css: estilos.control, children: [
+          /* @__PURE__ */ jsxs26(Slider.Track, { css: estilos.track, "data-dsdd-slider-track": "", children: [
+            /* @__PURE__ */ jsx31(Slider.Range, { css: estilos.range, "data-dsdd-slider-range": "" }),
+            /* @__PURE__ */ jsx31(chakra29.span, { css: estilos.stopStart, "aria-hidden": "true", "data-dsdd-slider-stop-start": "" }),
+            /* @__PURE__ */ jsx31(chakra29.span, { css: estilos.stopEnd, "aria-hidden": "true", "data-dsdd-slider-stop-end": "" })
           ] }),
-          showMarks && marcas.length > 0 && /* @__PURE__ */ jsx24(Slider.MarkerGroup, { css: estilos.markerGroup, children: marcas.map((v) => /* @__PURE__ */ jsx24(Slider.Marker, { value: v, css: estilos.marker, "data-dsdd-slider-mark": "" }, v)) }),
-          /* @__PURE__ */ jsx24(
+          showMarks && marcas.length > 0 && /* @__PURE__ */ jsx31(Slider.MarkerGroup, { css: estilos.markerGroup, children: marcas.map((v) => /* @__PURE__ */ jsx31(Slider.Marker, { value: v, css: estilos.marker, "data-dsdd-slider-mark": "" }, v)) }),
+          /* @__PURE__ */ jsx31(
             Slider.Thumb,
             {
               index: 0,
@@ -8283,14 +9814,14 @@ var DsSlider = forwardRef22(function DsSlider2(props, ref) {
               "aria-label": variant === "range" ? label ? `${label}, ${startLabel}` : startLabel : ariaLabel || void 0,
               "aria-labelledby": variant === "range" || ariaLabel ? null : void 0,
               "data-dsdd-slider-thumb": "",
-              children: /* @__PURE__ */ jsx24(Slider.HiddenInput, { name })
+              children: /* @__PURE__ */ jsx31(Slider.HiddenInput, { name })
             }
           ),
-          variant === "range" && /* @__PURE__ */ jsx24(Slider.Thumb, { index: 1, css: estilos.thumb, "aria-label": label ? `${label}, ${endLabel}` : endLabel, "aria-labelledby": null, "data-dsdd-slider-thumb-end": "", children: /* @__PURE__ */ jsx24(Slider.HiddenInput, { name: name ? name + "-end" : void 0 }) })
+          variant === "range" && /* @__PURE__ */ jsx31(Slider.Thumb, { index: 1, css: estilos.thumb, "aria-label": label ? `${label}, ${endLabel}` : endLabel, "aria-labelledby": null, "data-dsdd-slider-thumb-end": "", children: /* @__PURE__ */ jsx31(Slider.HiddenInput, { name: name ? name + "-end" : void 0 }) })
         ] }),
-        showLimits && /* @__PURE__ */ jsxs19(chakra22.div, { css: estilos.limits, "aria-hidden": "true", "data-dsdd-slider-limits": "", children: [
-          /* @__PURE__ */ jsx24(chakra22.span, { "data-dsdd-slider-min": "", children: usaLista ? formatear(toNum2(valoresList[0]), format, unit) : formatear(minEf, format, unit) }),
-          /* @__PURE__ */ jsx24(chakra22.span, { "data-dsdd-slider-max": "", children: usaLista ? formatear(toNum2(valoresList[valoresList.length - 1]), format, unit) : formatear(maxEf, format, unit) })
+        showLimits && /* @__PURE__ */ jsxs26(chakra29.div, { css: estilos.limits, "aria-hidden": "true", "data-dsdd-slider-limits": "", children: [
+          /* @__PURE__ */ jsx31(chakra29.span, { "data-dsdd-slider-min": "", children: usaLista ? formatear(toNum2(valoresList[0]), format, unit) : formatear(minEf, format, unit) }),
+          /* @__PURE__ */ jsx31(chakra29.span, { "data-dsdd-slider-max": "", children: usaLista ? formatear(toNum2(valoresList[valoresList.length - 1]), format, unit) : formatear(maxEf, format, unit) })
         ] })
       ]
     }
@@ -8298,9 +9829,9 @@ var DsSlider = forwardRef22(function DsSlider2(props, ref) {
 });
 
 // web/DsSpinner.jsx
-import React25, { forwardRef as forwardRef23 } from "react";
-import { chakra as chakra23, useSlotRecipe as useSlotRecipe18 } from "@chakra-ui/react";
-import { jsx as jsx25, jsxs as jsxs20 } from "react/jsx-runtime";
+import React32, { forwardRef as forwardRef30 } from "react";
+import { chakra as chakra30, useSlotRecipe as useSlotRecipe23 } from "@chakra-ui/react";
+import { jsx as jsx32, jsxs as jsxs27 } from "react/jsx-runtime";
 var PUNTOS = [
   [0.1725, 0.269, 0.1065, 3e-3],
   [0.4915, 0.145, 0.1725, 0.269],
@@ -8321,7 +9852,7 @@ function stiloPunto([x1, d1, x2, d2]) {
     height: c(d1)
   };
 }
-var DsSpinner = forwardRef23(function DsSpinner2({
+var DsSpinner = forwardRef30(function DsSpinner2({
   label,
   size = "md",
   appearance = "default",
@@ -8330,9 +9861,9 @@ var DsSpinner = forwardRef23(function DsSpinner2({
   ...resto
 }, ref) {
   const lh = appearance === "brand" ? "false" : labelHidden ? "true" : "false";
-  const estilos = useSlotRecipe18({ key: "dsddSpinner" })({ size, appearance, labelHidden: lh });
-  return /* @__PURE__ */ jsxs20(
-    chakra23.div,
+  const estilos = useSlotRecipe23({ key: "dsddSpinner" })({ size, appearance, labelHidden: lh });
+  return /* @__PURE__ */ jsxs27(
+    chakra30.div,
     {
       ref,
       role: "status",
@@ -8342,19 +9873,19 @@ var DsSpinner = forwardRef23(function DsSpinner2({
       "data-testid": testId,
       ...resto,
       children: [
-        /* @__PURE__ */ jsx25(chakra23.span, { css: estilos.indicador, "aria-hidden": "true", children: appearance === "brand" || appearance === "brand-navy" ? PUNTOS.map((p, i) => /* @__PURE__ */ jsx25(chakra23.span, { "data-punto": "", style: stiloPunto(p) }, i)) : /* @__PURE__ */ jsx25(Icono, { nombre: "cargando" }) }),
-        /* @__PURE__ */ jsx25(chakra23.span, { css: estilos.label, "data-parte": "label", children: label })
+        /* @__PURE__ */ jsx32(chakra30.span, { css: estilos.indicador, "aria-hidden": "true", children: appearance === "brand" || appearance === "brand-navy" ? PUNTOS.map((p, i) => /* @__PURE__ */ jsx32(chakra30.span, { "data-punto": "", style: stiloPunto(p) }, i)) : /* @__PURE__ */ jsx32(Icono, { nombre: "cargando" }) }),
+        /* @__PURE__ */ jsx32(chakra30.span, { css: estilos.label, "data-parte": "label", children: label })
       ]
     }
   );
 });
 
 // web/DsStepper.jsx
-import React26, { createContext as createContext5, useContext as useContext5, forwardRef as forwardRef24 } from "react";
-import { chakra as chakra24, useSlotRecipe as useSlotRecipe19, VisuallyHidden as VisuallyHidden11 } from "@chakra-ui/react";
-import { jsx as jsx26, jsxs as jsxs21 } from "react/jsx-runtime";
-var StepperCtx = createContext5(null);
-var DsStepper = forwardRef24(function DsStepper2(props, ref) {
+import React33, { createContext as createContext6, useContext as useContext6, forwardRef as forwardRef31 } from "react";
+import { chakra as chakra31, useSlotRecipe as useSlotRecipe24, VisuallyHidden as VisuallyHidden11 } from "@chakra-ui/react";
+import { jsx as jsx33, jsxs as jsxs28 } from "react/jsx-runtime";
+var StepperCtx = createContext6(null);
+var DsStepper = forwardRef31(function DsStepper2(props, ref) {
   const {
     size = "md",
     orientation = "horizontal",
@@ -8364,12 +9895,12 @@ var DsStepper = forwardRef24(function DsStepper2(props, ref) {
     children,
     ...resto
   } = props;
-  const pasos = React26.Children.toArray(children).filter(React26.isValidElement);
+  const pasos = React33.Children.toArray(children).filter(React33.isValidElement);
   const total = pasos.length;
-  const estilos = useSlotRecipe19({ key: "dsddStepper" })({ orientation, size, status: "pending" });
+  const estilos = useSlotRecipe24({ key: "dsddStepper" })({ orientation, size, status: "pending" });
   const ctx = { orientation, size, currentStep, stepProgress, total };
-  return /* @__PURE__ */ jsx26(StepperCtx.Provider, { value: ctx, children: /* @__PURE__ */ jsx26(
-    chakra24.ol,
+  return /* @__PURE__ */ jsx33(StepperCtx.Provider, { value: ctx, children: /* @__PURE__ */ jsx33(
+    chakra31.ol,
     {
       ref,
       css: estilos.container,
@@ -8378,12 +9909,12 @@ var DsStepper = forwardRef24(function DsStepper2(props, ref) {
       "data-dsdd-stepper": "",
       ...resto,
       children: pasos.map(
-        (child, i) => React26.cloneElement(child, { _dsdd_index: i + 1, _dsdd_total: total })
+        (child, i) => React33.cloneElement(child, { _dsdd_index: i + 1, _dsdd_total: total })
       )
     }
   ) });
 });
-var DsStepperStep = forwardRef24(function DsStepperStep2(props, ref) {
+var DsStepperStep = forwardRef31(function DsStepperStep2(props, ref) {
   const {
     label,
     icon,
@@ -8393,7 +9924,7 @@ var DsStepperStep = forwardRef24(function DsStepperStep2(props, ref) {
     "data-testid": testId,
     ...resto
   } = props;
-  const ctx = useContext5(StepperCtx);
+  const ctx = useContext6(StepperCtx);
   if (!ctx) {
     return null;
   }
@@ -8403,13 +9934,13 @@ var DsStepperStep = forwardRef24(function DsStepperStep2(props, ref) {
   const ultimo = index === total;
   const status = index < currentStep ? "complete" : index === currentStep ? "current" : "pending";
   const esCurrent = status === "current";
-  const estilos = useSlotRecipe19({ key: "dsddStepper" })({ orientation, size, status });
+  const estilos = useSlotRecipe24({ key: "dsddStepper" })({ orientation, size, status });
   const textCss = ultimo && orientation === "vertical" ? { ...estilos.text, paddingBottom: 0 } : estilos.text;
   const estadoLector = status === "complete" ? "Completado" : status === "current" ? "Paso actual" : "Pendiente";
   const progresoLector = esCurrent && stepProgress != null ? ` — ${stepProgress}% completado` : "";
   const progresoConector = esCurrent && stepProgress != null ? stepProgress : 0;
-  return /* @__PURE__ */ jsxs21(
-    chakra24.li,
+  return /* @__PURE__ */ jsxs28(
+    chakra31.li,
     {
       ref,
       css: estilos.item,
@@ -8420,27 +9951,27 @@ var DsStepperStep = forwardRef24(function DsStepperStep2(props, ref) {
       "data-size": size,
       ...resto,
       children: [
-        /* @__PURE__ */ jsxs21(chakra24.div, { css: estilos.head, "aria-hidden": "true", children: [
-          /* @__PURE__ */ jsx26(chakra24.div, { css: estilos.indicator, "data-dsdd-step-indicator": "", children: status === "complete" ? /* @__PURE__ */ jsx26(Icono, { nombre: "checkmark" }) : icon ? (
+        /* @__PURE__ */ jsxs28(chakra31.div, { css: estilos.head, "aria-hidden": "true", children: [
+          /* @__PURE__ */ jsx33(chakra31.div, { css: estilos.indicator, "data-dsdd-step-indicator": "", children: status === "complete" ? /* @__PURE__ */ jsx33(Icono, { nombre: "checkmark" }) : icon ? (
             // El icono lo elige quien usa el componente y llega como elemento, como en el Button: la biblioteca entera en código es CDS-T16
             icon
-          ) : /* @__PURE__ */ jsx26(chakra24.span, { css: estilos.number, "data-dsdd-step-number": "", children: index }) }),
-          !ultimo && /* @__PURE__ */ jsx26(chakra24.div, { css: estilos.connector, "data-dsdd-step-connector": "", children: esCurrent && progresoConector > 0 && /* @__PURE__ */ jsx26(
-            chakra24.div,
+          ) : /* @__PURE__ */ jsx33(chakra31.span, { css: estilos.number, "data-dsdd-step-number": "", children: index }) }),
+          !ultimo && /* @__PURE__ */ jsx33(chakra31.div, { css: estilos.connector, "data-dsdd-step-connector": "", children: esCurrent && progresoConector > 0 && /* @__PURE__ */ jsx33(
+            chakra31.div,
             {
               css: estilos.progress,
               "data-dsdd-step-progress": "",
               style: orientation === "horizontal" ? { width: `${progresoConector}%`, height: "100%" } : { width: "100%", height: `${progresoConector}%` },
-              children: /* @__PURE__ */ jsx26(chakra24.span, { css: estilos.progressDot })
+              children: /* @__PURE__ */ jsx33(chakra31.span, { css: estilos.progressDot })
             }
           ) })
         ] }),
-        /* @__PURE__ */ jsxs21(chakra24.div, { css: textCss, children: [
-          /* @__PURE__ */ jsxs21(chakra24.span, { css: estilos.label, "data-dsdd-step-label": "", children: [
+        /* @__PURE__ */ jsxs28(chakra31.div, { css: textCss, children: [
+          /* @__PURE__ */ jsxs28(chakra31.span, { css: estilos.label, "data-dsdd-step-label": "", children: [
             label,
-            /* @__PURE__ */ jsx26(VisuallyHidden11, { children: `, ${estadoLector}${progresoLector}` })
+            /* @__PURE__ */ jsx33(VisuallyHidden11, { children: `, ${estadoLector}${progresoLector}` })
           ] }),
-          description && /* @__PURE__ */ jsx26(chakra24.span, { css: estilos.description, children: description })
+          description && /* @__PURE__ */ jsx33(chakra31.span, { css: estilos.description, children: description })
         ] })
       ]
     }
@@ -8449,10 +9980,10 @@ var DsStepperStep = forwardRef24(function DsStepperStep2(props, ref) {
 DsStepper.Step = DsStepperStep;
 
 // web/DsSwitch.jsx
-import { forwardRef as forwardRef25, useId as useId13 } from "react";
-import { Switch, chakra as chakra25, VisuallyHidden as VisuallyHidden12, useSlotRecipe as useSlotRecipe20 } from "@chakra-ui/react";
-import { Fragment as Fragment8, jsx as jsx27, jsxs as jsxs22 } from "react/jsx-runtime";
-var DsSwitch = forwardRef25(function DsSwitch2({
+import { forwardRef as forwardRef32, useId as useId13 } from "react";
+import { Switch, chakra as chakra32, VisuallyHidden as VisuallyHidden12, useSlotRecipe as useSlotRecipe25 } from "@chakra-ui/react";
+import { Fragment as Fragment10, jsx as jsx34, jsxs as jsxs29 } from "react/jsx-runtime";
+var DsSwitch = forwardRef32(function DsSwitch2({
   label,
   helperText,
   checked,
@@ -8472,9 +10003,9 @@ var DsSwitch = forwardRef25(function DsSwitch2({
   const helperId = helperText ? uid + "-helper" : null;
   const hintId = hint ? uid + "-hint" : null;
   const describedBy = [helperId, hintId].filter(Boolean).join(" ") || void 0;
-  const receta = useSlotRecipe20({ key: "dsddSwitch" });
+  const receta = useSlotRecipe25({ key: "dsddSwitch" });
   const estilos = receta({ size, labelHidden });
-  return /* @__PURE__ */ jsxs22(
+  return /* @__PURE__ */ jsxs29(
     Switch.Root,
     {
       ref,
@@ -8489,26 +10020,197 @@ var DsSwitch = forwardRef25(function DsSwitch2({
       css: estilos.root,
       ...resto,
       children: [
-        /* @__PURE__ */ jsx27(Switch.HiddenInput, { role: "switch", "aria-describedby": describedBy }),
-        /* @__PURE__ */ jsxs22(chakra25.div, { css: estilos.textos, children: [
-          /* @__PURE__ */ jsx27(Switch.Label, { css: estilos.label, children: ariaLabel ? /* @__PURE__ */ jsxs22(Fragment8, { children: [
-            /* @__PURE__ */ jsx27(chakra25.span, { "aria-hidden": "true", children: label }),
-            /* @__PURE__ */ jsx27(VisuallyHidden12, { children: ariaLabel })
+        /* @__PURE__ */ jsx34(Switch.HiddenInput, { role: "switch", "aria-describedby": describedBy }),
+        /* @__PURE__ */ jsxs29(chakra32.div, { css: estilos.textos, children: [
+          /* @__PURE__ */ jsx34(Switch.Label, { css: estilos.label, children: ariaLabel ? /* @__PURE__ */ jsxs29(Fragment10, { children: [
+            /* @__PURE__ */ jsx34(chakra32.span, { "aria-hidden": "true", children: label }),
+            /* @__PURE__ */ jsx34(VisuallyHidden12, { children: ariaLabel })
           ] }) : label }),
-          helperText && /* @__PURE__ */ jsx27(chakra25.span, { id: helperId, css: estilos.helper, children: helperText })
+          helperText && /* @__PURE__ */ jsx34(chakra32.span, { id: helperId, css: estilos.helper, children: helperText })
         ] }),
-        /* @__PURE__ */ jsx27(Switch.Control, { css: estilos.carril, children: /* @__PURE__ */ jsx27(Switch.Thumb, { css: estilos.pulgar }) }),
-        hint && /* @__PURE__ */ jsx27(chakra25.span, { id: hintId, hidden: true, children: hint })
+        /* @__PURE__ */ jsx34(Switch.Control, { css: estilos.carril, children: /* @__PURE__ */ jsx34(Switch.Thumb, { css: estilos.pulgar }) }),
+        hint && /* @__PURE__ */ jsx34(chakra32.span, { id: hintId, hidden: true, children: hint })
       ]
     }
   );
 });
 
+// web/DsTabs.jsx
+import React34, { Children as Children3, createContext as createContext7, forwardRef as forwardRef33, isValidElement as isValidElement6, useContext as useContext7, useEffect as useEffect7, useLayoutEffect as useLayoutEffect2, useRef as useRef9, useState as useState14 } from "react";
+import { chakra as chakra33, Tabs, useSlotRecipe as useSlotRecipe26 } from "@chakra-ui/react";
+import { jsx as jsx35, jsxs as jsxs30 } from "react/jsx-runtime";
+var avisar8 = (msg) => {
+  if (typeof console !== "undefined") console.warn(`[DSDD] DsTabs: ${msg}`);
+};
+function curva(x1, y1, x2, y2) {
+  const b = (a1, a2, s) => 3 * a1 * s * (1 - s) ** 2 + 3 * a2 * s * s * (1 - s) + s ** 3;
+  return (t) => {
+    let lo = 0, hi = 1, s = t;
+    for (let i = 0; i < 30; i++) {
+      const x = b(x1, x2, s);
+      if (Math.abs(x - t) < 1e-5) break;
+      if (x < t) lo = s;
+      else hi = s;
+      s = (lo + hi) / 2;
+    }
+    return b(y1, y2, s);
+  };
+}
+function desplazar(lista, desde, hasta) {
+  const quieto = typeof window === "undefined" || !window.requestAnimationFrame || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const s = getComputedStyle(lista), dur = parseFloat(s.getPropertyValue("--dsdd-tabs-scroll-duration")) * (/ms\s*$/.test(s.getPropertyValue("--dsdd-tabs-scroll-duration")) ? 1 : 1e3);
+  const c = ((s.getPropertyValue("--dsdd-tabs-scroll-easing").match(/\(([^)]*)\)/) || [])[1] || "").split(",").map(Number);
+  if (quieto || !(dur > 0) || c.length !== 4 || c.some((x) => !Number.isFinite(x))) {
+    lista.scrollLeft = hasta;
+    return void 0;
+  }
+  const f = curva(...c), t0 = performance.now();
+  let marco = requestAnimationFrame(function paso(ahora2) {
+    const t = Math.min(1, (ahora2 - t0) / dur);
+    lista.scrollLeft = desde + (hasta - desde) * f(t);
+    if (t < 1) marco = requestAnimationFrame(paso);
+  });
+  return () => cancelAnimationFrame(marco);
+}
+var TabsCtx = createContext7(null);
+var useEfectoDeMaquetacion2 = typeof window !== "undefined" ? useLayoutEffect2 : useEffect7;
+var DsTabsTab = forwardRef33(function DsTabsTab2(props, ref) {
+  const { value, label, count, countLabel, "aria-label": ariaLabel, "data-testid": testId, ...resto } = props;
+  const ctx = useContext7(TabsCtx);
+  if (!ctx) {
+    avisar8("DsTabs.Tab solo vive dentro de un DsTabs.");
+    return null;
+  }
+  const n = Number(count);
+  const conContador = Number.isFinite(n) && n > 0;
+  const nombre = ariaLabel ? conContador && countLabel ? `${ariaLabel}, ${countLabel}` : ariaLabel : void 0;
+  const v = String(value);
+  return /* @__PURE__ */ jsxs30(
+    Tabs.Trigger,
+    {
+      ref,
+      value: v,
+      css: ctx.estilos.trigger,
+      "aria-label": nombre,
+      "aria-controls": ctx.paneles.has(v) ? void 0 : null,
+      "data-testid": testId,
+      "data-dsdd-tab": "",
+      ...resto,
+      children: [
+        /* @__PURE__ */ jsx35(chakra33.span, { css: ctx.estilos.label, "data-dsdd-tab-label": "", children: label }),
+        conContador && /* @__PURE__ */ jsx35(DsCounterBadge, { placement: "inline", count: n, max: 999, accessibilityLabel: countLabel })
+      ]
+    }
+  );
+});
+var DsTabsPanel = forwardRef33(function DsTabsPanel2({ value, children, ...resto }, ref) {
+  const ctx = useContext7(TabsCtx);
+  if (!ctx) return null;
+  return /* @__PURE__ */ jsx35(Tabs.Content, { ref, value: String(value), css: ctx.estilos.panel, "data-dsdd-tabs-panel": "", ...resto, children });
+});
+var DsTabs = forwardRef33(function DsTabs2(props, ref) {
+  const {
+    value: valueProp,
+    defaultValue,
+    onValueChange,
+    fullWidth = false,
+    activationMode = "automatic",
+    "aria-label": ariaLabel,
+    "aria-labelledby": labelledBy,
+    "data-testid": testId,
+    children,
+    ...resto
+  } = props;
+  const hijos = Children3.toArray(children).filter(isValidElement6);
+  const pestanas = hijos.filter((h) => h.type === DsTabsTab);
+  const paneles = hijos.filter((h) => h.type === DsTabsPanel);
+  const valores = pestanas.map((h) => String(h.props.value));
+  const [interno, setInterno] = useState14(defaultValue !== void 0 ? String(defaultValue) : void 0);
+  const controlado = valueProp !== void 0;
+  const pedido = controlado ? valueProp === null ? void 0 : String(valueProp) : interno;
+  const elegido = valores.includes(pedido) ? pedido : valores[0];
+  const estilos = useSlotRecipe26({ key: "dsddTabs" })({ fullWidth: !!fullWidth });
+  const listaRef = useRef9(null);
+  useEfectoDeMaquetacion2(() => {
+    const lista = listaRef.current;
+    if (!lista || !fullWidth) return void 0;
+    const decidir = () => {
+      lista.setAttribute("data-dsdd-midiendo", "");
+      const anchos = [...lista.querySelectorAll("[role=tab]")].map((t) => t.getBoundingClientRect().width);
+      lista.removeAttribute("data-dsdd-midiendo");
+      const cabe = anchos.length > 0 && Math.max(...anchos) * anchos.length <= lista.clientWidth + 0.5;
+      if (cabe) lista.removeAttribute("data-dsdd-sin-reparto");
+      else lista.setAttribute("data-dsdd-sin-reparto", "");
+    };
+    decidir();
+    if (typeof ResizeObserver === "undefined") return () => lista.removeAttribute("data-dsdd-sin-reparto");
+    let fotograma = 0;
+    const observador = new ResizeObserver(() => {
+      cancelAnimationFrame(fotograma);
+      fotograma = requestAnimationFrame(decidir);
+    });
+    observador.observe(lista);
+    lista.querySelectorAll("[data-dsdd-tab-label]").forEach((x) => observador.observe(x));
+    document.fonts?.ready?.then(decidir);
+    return () => {
+      cancelAnimationFrame(fotograma);
+      observador.disconnect();
+      lista.removeAttribute("data-dsdd-sin-reparto");
+    };
+  }, [fullWidth, valores.join("|")]);
+  useEffect7(() => {
+    if (pedido !== void 0 && valores.length && !valores.includes(pedido)) avisar8(`el value «${pedido}» no es de ninguna pestaña: se elige la primera.`);
+    if (pestanas.length && pestanas.every((h) => !String(h.props.label ?? "").trim() && !h.props["aria-label"])) avisar8("ninguna pestaña tiene etiqueta: el lector de pantalla no sabe qué vista abre cada una.");
+  }, [pedido, valores.join("|")]);
+  useEffect7(() => {
+    if (!pestanas.length) avisar8("sin pestañas no se pinta nada (el contrato pide de dos a cinco).");
+  }, [pestanas.length]);
+  useEffect7(() => {
+    const lista = listaRef.current;
+    if (!lista || elegido === void 0) return void 0;
+    const tab = [...lista.querySelectorAll("[role=tab]")].find((x) => x.getAttribute("data-value") === elegido);
+    if (!tab) return void 0;
+    const izq = tab.offsetLeft, der = izq + tab.offsetWidth, desde = lista.scrollLeft, fin = desde + lista.clientWidth;
+    const destino = izq < desde ? izq : der > fin ? der - lista.clientWidth : null;
+    if (destino === null) return void 0;
+    return desplazar(lista, desde, destino);
+  }, [elegido]);
+  if (!pestanas.length) return null;
+  const alCambiar = ({ value }) => {
+    if (value == null || value === elegido) return;
+    if (!controlado) setInterno(value);
+    onValueChange?.(value);
+  };
+  return /* @__PURE__ */ jsx35(TabsCtx.Provider, { value: { estilos, paneles: new Set(paneles.map((h) => String(h.props.value))) }, children: /* @__PURE__ */ jsxs30(
+    Tabs.Root,
+    {
+      ref,
+      value: elegido,
+      onValueChange: alCambiar,
+      activationMode,
+      orientation: "horizontal",
+      css: estilos.root,
+      "data-testid": testId,
+      "data-dsdd-tabs": "",
+      ...resto,
+      children: [
+        /* @__PURE__ */ jsxs30(Tabs.List, { ref: listaRef, "aria-label": ariaLabel, "aria-labelledby": labelledBy, css: estilos.list, "data-dsdd-tabs-list": "", children: [
+          pestanas,
+          /* @__PURE__ */ jsx35(Tabs.Indicator, { css: estilos.indicator, "data-dsdd-tabs-indicator": "" })
+        ] }),
+        paneles
+      ]
+    }
+  ) });
+});
+DsTabs.Tab = DsTabsTab;
+DsTabs.Panel = DsTabsPanel;
+
 // web/DsTag.jsx
-import { forwardRef as forwardRef26, useState as useState11 } from "react";
-import { Tag, chakra as chakra26, useSlotRecipe as useSlotRecipe21 } from "@chakra-ui/react";
-import { jsx as jsx28, jsxs as jsxs23 } from "react/jsx-runtime";
-var DsTag = forwardRef26(function DsTag2({
+import { forwardRef as forwardRef34, useState as useState15 } from "react";
+import { Tag, chakra as chakra34, useSlotRecipe as useSlotRecipe27 } from "@chakra-ui/react";
+import { jsx as jsx36, jsxs as jsxs31 } from "react/jsx-runtime";
+var DsTag = forwardRef34(function DsTag2({
   label,
   icon,
   swatch,
@@ -8526,7 +10228,7 @@ var DsTag = forwardRef26(function DsTag2({
   "data-testid": testId,
   ...resto
 }, ref) {
-  const [internalSelected, setInternalSelected] = useState11(defaultSelected);
+  const [internalSelected, setInternalSelected] = useState15(defaultSelected);
   const isControlled = selectedProp !== void 0;
   const isSelected = isControlled ? selectedProp : internalSelected;
   const dataSel = !removable && isSelected ? "" : void 0;
@@ -8548,13 +10250,13 @@ var DsTag = forwardRef26(function DsTag2({
       onRemove?.();
     }
   };
-  const receta = useSlotRecipe21({ key: "dsddTag" });
+  const receta = useSlotRecipe27({ key: "dsddTag" });
   const estilos = receta({ size });
   const showCheckmark = isSelected && !removable;
   const showIcon = !isSelected && !swatch && !swatchImage && icon;
   const showSwatch = !!swatch;
   const showSwatchImage = !swatch && !!swatchImage;
-  return /* @__PURE__ */ jsx28(
+  return /* @__PURE__ */ jsx36(
     Tag.Root,
     {
       ref,
@@ -8564,7 +10266,7 @@ var DsTag = forwardRef26(function DsTag2({
       "data-testid": testId,
       css: estilos.root,
       ...resto,
-      children: /* @__PURE__ */ jsxs23(
+      children: /* @__PURE__ */ jsxs31(
         "button",
         {
           type: "button",
@@ -8574,21 +10276,21 @@ var DsTag = forwardRef26(function DsTag2({
           onClick: handleClick,
           onKeyDown: handleKeyDown,
           children: [
-            showCheckmark && /* @__PURE__ */ jsx28(Tag.StartElement, { "data-part": "startElement", css: estilos.start, "aria-hidden": true, children: /* @__PURE__ */ jsx28(Icono, { nombre: "checkmark" }) }),
-            showIcon && /* @__PURE__ */ jsx28(Tag.StartElement, { "data-part": "startElement", css: estilos.start, "aria-hidden": true, children: icon }),
-            showSwatch && /* @__PURE__ */ jsx28(Tag.StartElement, { "data-part": "startElement", css: estilos.start, "aria-hidden": true, children: /* @__PURE__ */ jsx28(chakra26.span, { css: estilos.swatch, style: { background: swatch } }) }),
-            showSwatchImage && /* @__PURE__ */ jsx28(Tag.StartElement, { "data-part": "startElement", css: estilos.start, "aria-hidden": true, children: /* @__PURE__ */ jsx28(
-              chakra26.span,
+            showCheckmark && /* @__PURE__ */ jsx36(Tag.StartElement, { "data-part": "startElement", css: estilos.start, "aria-hidden": true, children: /* @__PURE__ */ jsx36(Icono, { nombre: "checkmark" }) }),
+            showIcon && /* @__PURE__ */ jsx36(Tag.StartElement, { "data-part": "startElement", css: estilos.start, "aria-hidden": true, children: icon }),
+            showSwatch && /* @__PURE__ */ jsx36(Tag.StartElement, { "data-part": "startElement", css: estilos.start, "aria-hidden": true, children: /* @__PURE__ */ jsx36(chakra34.span, { css: estilos.swatch, style: { background: swatch } }) }),
+            showSwatchImage && /* @__PURE__ */ jsx36(Tag.StartElement, { "data-part": "startElement", css: estilos.start, "aria-hidden": true, children: /* @__PURE__ */ jsx36(
+              chakra34.span,
               {
                 css: estilos.swatch,
                 style: { backgroundImage: `url(${JSON.stringify(swatchImage)})` }
               }
             ) }),
-            /* @__PURE__ */ jsxs23(Tag.Label, { "data-part": "label", css: estilos.label, children: [
+            /* @__PURE__ */ jsxs31(Tag.Label, { "data-part": "label", css: estilos.label, children: [
               label,
               count !== void 0 ? ` (${count})` : null
             ] }),
-            removable && /* @__PURE__ */ jsx28(Tag.EndElement, { "data-part": "endElement", css: estilos.end, "aria-hidden": true, children: /* @__PURE__ */ jsx28(Icono, { nombre: "borrar" }) })
+            removable && /* @__PURE__ */ jsx36(Tag.EndElement, { "data-part": "endElement", css: estilos.end, "aria-hidden": true, children: /* @__PURE__ */ jsx36(Icono, { nombre: "borrar" }) })
           ]
         }
       )
@@ -8597,20 +10299,20 @@ var DsTag = forwardRef26(function DsTag2({
 });
 
 // web/DsText.jsx
-import React27, { forwardRef as forwardRef27, useCallback as useCallback5 } from "react";
-import { chakra as chakra27, useRecipe as useRecipe5 } from "@chakra-ui/react";
-import { jsx as jsx29 } from "react/jsx-runtime";
-var DsText = forwardRef27(function DsText2({ textStyle, color, align, maxLines, onLinkPress, children, ...resto }, ref) {
-  const estilos = useRecipe5({ key: "dsddText" })({ textStyle, color, align });
-  const onClick = useCallback5((e) => {
+import React35, { forwardRef as forwardRef35, useCallback as useCallback7 } from "react";
+import { chakra as chakra35, useRecipe as useRecipe6 } from "@chakra-ui/react";
+import { jsx as jsx37 } from "react/jsx-runtime";
+var DsText = forwardRef35(function DsText2({ textStyle, color, align, maxLines, onLinkPress, children, ...resto }, ref) {
+  const estilos = useRecipe6({ key: "dsddText" })({ textStyle, color, align });
+  const onClick = useCallback7((e) => {
     if (!onLinkPress) return;
     const a = e.target.closest("a[href]");
     if (!a) return;
     e.preventDefault();
     onLinkPress(a.getAttribute("href"));
   }, [onLinkPress]);
-  return /* @__PURE__ */ jsx29(
-    chakra27.p,
+  return /* @__PURE__ */ jsx37(
+    chakra35.p,
     {
       ref,
       css: estilos,
@@ -8624,15 +10326,15 @@ var DsText = forwardRef27(function DsText2({ textStyle, color, align, maxLines, 
 });
 
 // web/DsTextArea.jsx
-import React28, { forwardRef as forwardRef28, useId as useId14, useRef as useRef8, useState as useState12 } from "react";
-import { Field as Field5, Textarea, chakra as chakra28, useSlotRecipe as useSlotRecipe22 } from "@chakra-ui/react";
-import { jsx as jsx30, jsxs as jsxs24 } from "react/jsx-runtime";
+import React36, { forwardRef as forwardRef36, useId as useId14, useRef as useRef10, useState as useState16 } from "react";
+import { Field as Field5, Textarea, chakra as chakra36, useSlotRecipe as useSlotRecipe28 } from "@chakra-ui/react";
+import { jsx as jsx38, jsxs as jsxs32 } from "react/jsx-runtime";
 function validar(valor, { required, minLength }) {
   if (required && valor.trim() === "") return false;
   if (valor !== "" && minLength && valor.length < minLength) return false;
   return true;
 }
-var DsTextArea = forwardRef28(function DsTextArea2(props, ref) {
+var DsTextArea = forwardRef36(function DsTextArea2(props, ref) {
   const {
     label,
     size,
@@ -8662,12 +10364,12 @@ var DsTextArea = forwardRef28(function DsTextArea2(props, ref) {
   } = props;
   const idPropio = useId14();
   const id = idDado || `dsdd-area-${idPropio.replace(/[^a-zA-Z0-9_-]/g, "")}`;
-  const estilos = useSlotRecipe22({ key: "dsddTextArea" })({ size });
-  const entrada = useRef8(null);
-  const [propio, setPropio] = useState12(defaultValue);
+  const estilos = useSlotRecipe28({ key: "dsddTextArea" })({ size });
+  const entrada = useRef10(null);
+  const [propio, setPropio] = useState16(defaultValue);
   const controlado = value !== void 0;
   const texto = controlado ? value : propio;
-  const [tocado, setTocado] = useState12(false);
+  const [tocado, setTocado] = useState16(false);
   const valida = validar(texto, { required, minLength });
   const conError = !disabled && !readOnly && (invalid ?? (tocado && !valida));
   const cambiar = (nuevo) => {
@@ -8684,7 +10386,7 @@ var DsTextArea = forwardRef28(function DsTextArea2(props, ref) {
     contador ? ids.contador : null,
     hint ? ids.pista : null
   ].filter(Boolean).join(" ") || void 0;
-  return /* @__PURE__ */ jsxs24(
+  return /* @__PURE__ */ jsxs32(
     Field5.Root,
     {
       id,
@@ -8697,12 +10399,12 @@ var DsTextArea = forwardRef28(function DsTextArea2(props, ref) {
       "data-readonly": readOnly ? "" : void 0,
       ...resto,
       children: [
-        /* @__PURE__ */ jsxs24(Field5.Label, { css: estilos.label, children: [
+        /* @__PURE__ */ jsxs32(Field5.Label, { css: estilos.label, children: [
           label,
-          required ? /* @__PURE__ */ jsx30(Field5.RequiredIndicator, { css: estilos.indicador }) : null
+          required ? /* @__PURE__ */ jsx38(Field5.RequiredIndicator, { css: estilos.indicador }) : null
         ] }),
-        /* @__PURE__ */ jsx30(
-          chakra28.div,
+        /* @__PURE__ */ jsx38(
+          chakra36.div,
           {
             css: estilos.box,
             onMouseDown: (e) => {
@@ -8712,7 +10414,7 @@ var DsTextArea = forwardRef28(function DsTextArea2(props, ref) {
               }
             },
             style: { "--ta-rows": filas, "--ta-max-rows": filasMax },
-            children: /* @__PURE__ */ jsx30(
+            children: /* @__PURE__ */ jsx38(
               Textarea,
               {
                 ref: (n) => {
@@ -8745,21 +10447,21 @@ var DsTextArea = forwardRef28(function DsTextArea2(props, ref) {
             )
           }
         ),
-        conError && errorText ? /* @__PURE__ */ jsxs24(Field5.ErrorText, { id: ids.error, css: estilos.error, children: [
-          /* @__PURE__ */ jsx30(Icono, { nombre: "error" }),
+        conError && errorText ? /* @__PURE__ */ jsxs32(Field5.ErrorText, { id: ids.error, css: estilos.error, children: [
+          /* @__PURE__ */ jsx38(Icono, { nombre: "error" }),
           errorText
-        ] }) : helperText ? /* @__PURE__ */ jsx30(Field5.HelperText, { id: ids.ayuda, css: estilos.ayuda, children: helperText }) : null,
-        contador ? /* @__PURE__ */ jsx30(chakra28.span, { id: ids.contador, css: estilos.contador, children: `${texto.length}/${maxLength}` }) : null,
-        hint ? /* @__PURE__ */ jsx30(chakra28.span, { id: ids.pista, hidden: true, children: hint }) : null
+        ] }) : helperText ? /* @__PURE__ */ jsx38(Field5.HelperText, { id: ids.ayuda, css: estilos.ayuda, children: helperText }) : null,
+        contador ? /* @__PURE__ */ jsx38(chakra36.span, { id: ids.contador, css: estilos.contador, children: `${texto.length}/${maxLength}` }) : null,
+        hint ? /* @__PURE__ */ jsx38(chakra36.span, { id: ids.pista, hidden: true, children: hint }) : null
       ]
     }
   );
 });
 
 // web/DsTextField.jsx
-import React29, { forwardRef as forwardRef29, useId as useId15, useRef as useRef9, useState as useState13 } from "react";
-import { Field as Field6, Input as Input2, chakra as chakra29, useSlotRecipe as useSlotRecipe23 } from "@chakra-ui/react";
-import { jsx as jsx31, jsxs as jsxs25 } from "react/jsx-runtime";
+import React37, { forwardRef as forwardRef37, useId as useId15, useRef as useRef11, useState as useState17 } from "react";
+import { Field as Field6, Input as Input2, chakra as chakra37, useSlotRecipe as useSlotRecipe29 } from "@chakra-ui/react";
+import { jsx as jsx39, jsxs as jsxs33 } from "react/jsx-runtime";
 var NATIVO = { text: "text", email: "email", tel: "tel", url: "url", password: "password", currency: "text" };
 var TECLADO = { email: "email", tel: "tel", url: "url", currency: "decimal" };
 var PESOS = new Intl.NumberFormat("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -8777,7 +10479,7 @@ function casaPatron(pattern, valor) {
     return true;
   }
 }
-var DsTextField = forwardRef29(function DsTextField2(props, ref) {
+var DsTextField = forwardRef37(function DsTextField2(props, ref) {
   const {
     label,
     type = "text",
@@ -8814,11 +10516,11 @@ var DsTextField = forwardRef29(function DsTextField2(props, ref) {
     ...resto
   } = props;
   const idPropio = useId15(), id = idDado || `dsdd-campo-${idPropio.replace(/[^a-zA-Z0-9_-]/g, "")}`;
-  const estilos = useSlotRecipe23({ key: "dsddTextField" })({ size });
-  const entrada = useRef9(null);
-  const [propio, setPropio] = useState13(defaultValue);
+  const estilos = useSlotRecipe29({ key: "dsddTextField" })({ size });
+  const entrada = useRef11(null);
+  const [propio, setPropio] = useState17(defaultValue);
   const controlado = value !== void 0, texto = controlado ? value : propio;
-  const [tocado, setTocado] = useState13(false), [enFoco, setEnFoco] = useState13(false), [visible, setVisible] = useState13(false);
+  const [tocado, setTocado] = useState17(false), [enFoco, setEnFoco] = useState17(false), [visible, setVisible] = useState17(false);
   const valida = comprobar(texto, { required, minLength, pattern });
   const conError = !disabled && !readOnly && (invalid ?? (tocado && !valida));
   const cambiar = (nuevo) => {
@@ -8834,7 +10536,7 @@ var DsTextField = forwardRef29(function DsTextField2(props, ref) {
   const conBorrar = clearable && texto !== "" && !disabled && !readOnly && type !== "password";
   const conOjo = type === "password" && !disabled;
   const antes = prefix ?? (moneda ? "$" : null);
-  return /* @__PURE__ */ jsxs25(
+  return /* @__PURE__ */ jsxs33(
     Field6.Root,
     {
       id,
@@ -8847,19 +10549,19 @@ var DsTextField = forwardRef29(function DsTextField2(props, ref) {
       "data-readonly": readOnly ? "" : void 0,
       ...resto,
       children: [
-        /* @__PURE__ */ jsxs25(Field6.Label, { css: estilos.label, children: [
+        /* @__PURE__ */ jsxs33(Field6.Label, { css: estilos.label, children: [
           label,
-          required ? /* @__PURE__ */ jsx31(Field6.RequiredIndicator, { css: estilos.indicador }) : null
+          required ? /* @__PURE__ */ jsx39(Field6.RequiredIndicator, { css: estilos.indicador }) : null
         ] }),
-        /* @__PURE__ */ jsxs25(chakra29.div, { css: estilos.box, onMouseDown: (e) => {
+        /* @__PURE__ */ jsxs33(chakra37.div, { css: estilos.box, onMouseDown: (e) => {
           if (e.target === e.currentTarget) {
             e.preventDefault();
             entrada.current?.focus();
           }
         }, children: [
-          leadingIcon ? /* @__PURE__ */ jsx31(chakra29.span, { css: estilos.icono, "aria-hidden": "true", children: leadingIcon }) : null,
-          antes ? /* @__PURE__ */ jsx31(chakra29.span, { css: estilos.afijo, "aria-hidden": "true", children: antes }) : null,
-          /* @__PURE__ */ jsx31(
+          leadingIcon ? /* @__PURE__ */ jsx39(chakra37.span, { css: estilos.icono, "aria-hidden": "true", children: leadingIcon }) : null,
+          antes ? /* @__PURE__ */ jsx39(chakra37.span, { css: estilos.afijo, "aria-hidden": "true", children: antes }) : null,
+          /* @__PURE__ */ jsx39(
             Input2,
             {
               ref: (n) => {
@@ -8896,9 +10598,9 @@ var DsTextField = forwardRef29(function DsTextField2(props, ref) {
               }
             }
           ),
-          suffix ? /* @__PURE__ */ jsx31(chakra29.span, { css: estilos.afijo, "aria-hidden": "true", children: suffix }) : null,
-          conBorrar ? /* @__PURE__ */ jsx31(
-            chakra29.button,
+          suffix ? /* @__PURE__ */ jsx39(chakra37.span, { css: estilos.afijo, "aria-hidden": "true", children: suffix }) : null,
+          conBorrar ? /* @__PURE__ */ jsx39(
+            chakra37.button,
             {
               type: "button",
               css: estilos.accion,
@@ -8907,39 +10609,180 @@ var DsTextField = forwardRef29(function DsTextField2(props, ref) {
                 cambiar("");
                 entrada.current?.focus();
               },
-              children: /* @__PURE__ */ jsx31(Icono, { nombre: "borrar" })
+              children: /* @__PURE__ */ jsx39(Icono, { nombre: "borrar" })
             }
           ) : null,
-          conOjo ? /* @__PURE__ */ jsx31(
-            chakra29.button,
+          conOjo ? /* @__PURE__ */ jsx39(
+            chakra37.button,
             {
               type: "button",
               css: estilos.accion,
               "aria-pressed": visible,
               "aria-label": visible ? "Ocultar contraseña" : showPasswordLabel,
               onClick: () => setVisible((x) => !x),
-              children: /* @__PURE__ */ jsx31(Icono, { nombre: "contrasena" })
+              children: /* @__PURE__ */ jsx39(Icono, { nombre: "contrasena" })
             }
           ) : null,
-          trailingIcon ? /* @__PURE__ */ jsx31(chakra29.span, { css: estilos.icono, "aria-hidden": "true", children: trailingIcon }) : null
+          trailingIcon ? /* @__PURE__ */ jsx39(chakra37.span, { css: estilos.icono, "aria-hidden": "true", children: trailingIcon }) : null
         ] }),
-        conError && errorText ? /* @__PURE__ */ jsxs25(Field6.ErrorText, { id: ids.error, css: estilos.error, children: [
-          /* @__PURE__ */ jsx31(Icono, { nombre: "error" }),
+        conError && errorText ? /* @__PURE__ */ jsxs33(Field6.ErrorText, { id: ids.error, css: estilos.error, children: [
+          /* @__PURE__ */ jsx39(Icono, { nombre: "error" }),
           errorText
-        ] }) : helperText ? /* @__PURE__ */ jsx31(Field6.HelperText, { id: ids.ayuda, css: estilos.ayuda, children: helperText }) : null,
-        contador ? /* @__PURE__ */ jsx31(chakra29.span, { id: ids.contador, css: estilos.contador, children: `${texto.length}/${maxLength}` }) : null,
-        hint ? /* @__PURE__ */ jsx31(chakra29.span, { id: ids.pista, hidden: true, children: hint }) : null
+        ] }) : helperText ? /* @__PURE__ */ jsx39(Field6.HelperText, { id: ids.ayuda, css: estilos.ayuda, children: helperText }) : null,
+        contador ? /* @__PURE__ */ jsx39(chakra37.span, { id: ids.contador, css: estilos.contador, children: `${texto.length}/${maxLength}` }) : null,
+        hint ? /* @__PURE__ */ jsx39(chakra37.span, { id: ids.pista, hidden: true, children: hint }) : null
       ]
     }
   );
 });
 
+// web/DsToast.jsx
+import React38, { forwardRef as forwardRef38, useEffect as useEffect8, useId as useId16, useRef as useRef12, useState as useState18 } from "react";
+import { Toast, Toaster, chakra as chakra38, createToaster, useSlotRecipe as useSlotRecipe30 } from "@chakra-ui/react";
+import { jsx as jsx40, jsxs as jsxs34 } from "react/jsx-runtime";
+var avisar9 = (msg) => {
+  if (typeof console !== "undefined") console.warn(`[DSDD] DsToast: ${msg}`);
+};
+var avisos = createToaster({ placement: "top-end", max: 1, pauseOnPageIdle: true, offsets: "var(--ds-toast-borde)" });
+var regiones = 0;
+var ICONOS = { info: "info", success: "checkmark", error: "error", warning: "aviso" };
+var DsToast = forwardRef38(function DsToast2(props, ref) {
+  const {
+    message,
+    title,
+    actionLabel,
+    variant = "info",
+    persistent = false,
+    showIcon = true,
+    dismissible = true,
+    open: openProp,
+    defaultOpen = true,
+    onClose,
+    onActionPress,
+    closeLabel = "Cerrar",
+    duration,
+    "data-testid": testId,
+    ...resto
+  } = props;
+  const [propio, setPropio] = useState18(defaultOpen);
+  const controlado = openProp !== void 0;
+  const abierto = controlado ? !!openProp : propio;
+  const conAccion = typeof actionLabel === "string" && actionLabel !== "";
+  const fijo = persistent || conAccion;
+  const cerrable = dismissible || fijo && !conAccion;
+  const base = useId16().replace(/[^a-zA-Z0-9_-]/g, "");
+  const veces = useRef12(0), idRef = useRef12(null), cerrandoYo = useRef12(null);
+  const ultimos = useRef12({});
+  ultimos.current = { onClose, onActionPress, controlado };
+  const alCambiarEstado = (id) => ({ status }) => {
+    if (status !== "dismissing") return;
+    if (cerrandoYo.current === id) {
+      cerrandoYo.current = null;
+      return;
+    }
+    if (idRef.current !== id) return;
+    idRef.current = null;
+    if (!ultimos.current.controlado) setPropio(false);
+    ultimos.current.onClose?.();
+  };
+  useEffect8(() => {
+    if (!abierto) {
+      if (idRef.current) {
+        cerrandoYo.current = idRef.current;
+        avisos.dismiss(idRef.current);
+        idRef.current = null;
+      }
+      return;
+    }
+    if (conAccion && !persistent) avisar9("con actionLabel tiene que ser persistent (WCAG 2.2.1): se queda hasta que se cierra o se pulsa la acción.");
+    if (persistent && !dismissible && !conAccion) avisar9("persistent sin dismissible ni actionLabel no se podría cerrar: se pinta el botón de cerrar.");
+    if (!idRef.current) idRef.current = `dsdd-toast-${base}-${++veces.current}`;
+    const id = idRef.current;
+    const datos = {
+      id,
+      title,
+      description: message,
+      duration: fijo ? Infinity : duration,
+      onStatusChange: alCambiarEstado(id),
+      meta: {
+        variant,
+        showIcon,
+        cerrable,
+        actionLabel: conAccion ? actionLabel : null,
+        closeLabel,
+        testId,
+        resto,
+        ref,
+        alAccion: () => {
+          ultimos.current.onActionPress?.();
+          avisos.dismiss(id);
+        },
+        alCerrar: () => avisos.dismiss(id)
+      }
+    };
+    const t = setTimeout(() => {
+      avisos.create(datos);
+      if (!regiones) avisar9("no hay ninguna DsToastRegion en la página: el aviso no se ve.");
+    }, 0);
+    return () => clearTimeout(t);
+  }, [abierto, message, title, actionLabel, variant, persistent, showIcon, dismissible, closeLabel, duration, testId]);
+  useEffect8(() => () => {
+    if (idRef.current) {
+      cerrandoYo.current = idRef.current;
+      avisos.dismiss(idRef.current);
+      idRef.current = null;
+    }
+  }, []);
+  return null;
+});
+function Aviso({ aviso }) {
+  const m = aviso.meta;
+  const estilos = useSlotRecipe30({ key: "dsddToast" })({ variant: m.variant });
+  const error = m.variant === "error";
+  return /* @__PURE__ */ jsxs34(
+    Toast.Root,
+    {
+      ref: m.ref,
+      css: estilos.raiz,
+      "data-testid": m.testId,
+      "data-dsdd-toast": "",
+      "data-variant": m.variant,
+      role: error ? "alert" : "status",
+      "aria-live": error ? "assertive" : "polite",
+      style: { position: "relative", top: "auto", bottom: "auto" },
+      ...m.resto,
+      children: [
+        m.showIcon ? /* @__PURE__ */ jsx40(chakra38.span, { css: estilos.icono, "aria-hidden": "true", "data-dsdd-toast-icono": "", children: /* @__PURE__ */ jsx40(Icono, { nombre: ICONOS[m.variant] || ICONOS.info }) }) : null,
+        /* @__PURE__ */ jsxs34(chakra38.div, { css: estilos.textos, children: [
+          aviso.title ? /* @__PURE__ */ jsx40(Toast.Title, { css: estilos.titulo, children: aviso.title }) : null,
+          /* @__PURE__ */ jsx40(Toast.Description, { css: estilos.mensaje, children: aviso.description })
+        ] }),
+        m.actionLabel ? /* @__PURE__ */ jsx40(DsButton, { variant: "secondary", size: "sm", onClick: m.alAccion, "data-dsdd-toast-accion": "", children: m.actionLabel }) : null,
+        m.cerrable ? /* @__PURE__ */ jsx40(DsIconButton, { variant: "tertiary-neutral", size: "sm", "aria-label": m.closeLabel, onClick: m.alCerrar, "data-dsdd-toast-cerrar": "", children: /* @__PURE__ */ jsx40(Icono, { nombre: "borrar" }) }) : null
+      ]
+    }
+  );
+}
+function DsToastRegion({ label = "Avisos" }) {
+  const estilos = useSlotRecipe30({ key: "dsddToast" })();
+  useEffect8(() => {
+    regiones++;
+    return () => {
+      regiones--;
+    };
+  }, []);
+  return (
+    // zag fija la capa en línea con el máximo posible: se sustituye por toast.layer
+    /* @__PURE__ */ jsx40(Toaster, { toaster: avisos, css: estilos.region, "aria-label": label, style: { zIndex: "var(--ds-toast-capa)" }, "data-dsdd-toast-region": "", children: (aviso) => /* @__PURE__ */ jsx40(Aviso, { aviso }) })
+  );
+}
+
 // web/DsVariantSelector.jsx
-import React30, { createContext as createContext6, useContext as useContext6, forwardRef as forwardRef30, useState as useState14, useId as useId16 } from "react";
-import { chakra as chakra30, useSlotRecipe as useSlotRecipe24, VisuallyHidden as VisuallyHidden13, RadioGroup as RadioGroup2 } from "@chakra-ui/react";
-import { jsx as jsx32, jsxs as jsxs26 } from "react/jsx-runtime";
-var VariantSelectorCtx = createContext6(null);
-var DsVariantSelector = forwardRef30(function DsVariantSelector2(props, ref) {
+import React39, { createContext as createContext8, useContext as useContext8, forwardRef as forwardRef39, useState as useState19, useId as useId17 } from "react";
+import { chakra as chakra39, useSlotRecipe as useSlotRecipe31, VisuallyHidden as VisuallyHidden13, RadioGroup as RadioGroup2 } from "@chakra-ui/react";
+import { jsx as jsx41, jsxs as jsxs35 } from "react/jsx-runtime";
+var VariantSelectorCtx = createContext8(null);
+var DsVariantSelector = forwardRef39(function DsVariantSelector2(props, ref) {
   const {
     // data
     label: dataLabel,
@@ -8964,12 +10807,12 @@ var DsVariantSelector = forwardRef30(function DsVariantSelector2(props, ref) {
     "data-testid": testId,
     ...resto
   } = props;
-  const [interno, setInterno] = useState14(defaultValue ?? "");
+  const [interno, setInterno] = useState19(defaultValue ?? "");
   const controlado = valueProp !== void 0;
   const valor = controlado ? valueProp : interno;
-  const [intentado, setIntentado] = useState14(false);
+  const [intentado, setIntentado] = useState19(false);
   const conError = !disabled && (invalid ?? (intentado && required && !valor));
-  const uid = useId16();
+  const uid = useId17();
   const helperId = `vs-helper-${uid}`;
   const errorId = `vs-error-${uid}`;
   const hintId = `vs-hint-${uid}`;
@@ -8984,18 +10827,18 @@ var DsVariantSelector = forwardRef30(function DsVariantSelector2(props, ref) {
     onValueChange?.(value);
   };
   const onItemInvalid = () => setIntentado(true);
-  const estilos = useSlotRecipe24({ key: "dsddVariantSelector" })({ type });
-  const etiquetaElegida = React30.useMemo(() => {
+  const estilos = useSlotRecipe31({ key: "dsddVariantSelector" })({ type });
+  const etiquetaElegida = React39.useMemo(() => {
     let etiqueta = null;
-    React30.Children.forEach(children, (child) => {
-      if (React30.isValidElement(child) && child.props.value === valor && child.props.label) {
+    React39.Children.forEach(children, (child) => {
+      if (React39.isValidElement(child) && child.props.value === valor && child.props.label) {
         etiqueta = child.props.label;
       }
     });
     return etiqueta;
   }, [children, valor]);
   const ctx = { type, estilos, onItemInvalid, conError };
-  return /* @__PURE__ */ jsx32(VariantSelectorCtx.Provider, { value: ctx, children: /* @__PURE__ */ jsxs26(
+  return /* @__PURE__ */ jsx41(VariantSelectorCtx.Provider, { value: ctx, children: /* @__PURE__ */ jsxs35(
     RadioGroup2.Root,
     {
       ref,
@@ -9016,22 +10859,22 @@ var DsVariantSelector = forwardRef30(function DsVariantSelector2(props, ref) {
       "data-dsdd-variant-selector": "",
       ...resto,
       children: [
-        /* @__PURE__ */ jsxs26(chakra30.div, { css: estilos.legendRow, children: [
-          dataLabel && /* @__PURE__ */ jsx32(RadioGroup2.Label, { css: estilos.legend, "data-dsdd-vs-legend": "", children: dataLabel }),
-          dataLabel && etiquetaElegida && /* @__PURE__ */ jsxs26(chakra30.span, { css: estilos.value, "aria-hidden": "true", "data-dsdd-vs-value": "", children: [
+        /* @__PURE__ */ jsxs35(chakra39.div, { css: estilos.legendRow, children: [
+          dataLabel && /* @__PURE__ */ jsx41(RadioGroup2.Label, { css: estilos.legend, "data-dsdd-vs-legend": "", children: dataLabel }),
+          dataLabel && etiquetaElegida && /* @__PURE__ */ jsxs35(chakra39.span, { css: estilos.value, "aria-hidden": "true", "data-dsdd-vs-value": "", children: [
             ": ",
             etiquetaElegida
           ] })
         ] }),
-        /* @__PURE__ */ jsx32(chakra30.div, { css: estilos.options, "data-dsdd-vs-options": "", children }),
-        !conError && helperText && /* @__PURE__ */ jsx32(chakra30.span, { id: helperId, css: estilos.helper, children: helperText }),
-        conError && errorText && /* @__PURE__ */ jsx32(chakra30.span, { id: errorId, css: estilos.error, "data-dsdd-vs-error": "", children: errorText }),
-        hint && /* @__PURE__ */ jsx32(chakra30.span, { id: hintId, hidden: true, children: hint })
+        /* @__PURE__ */ jsx41(chakra39.div, { css: estilos.options, "data-dsdd-vs-options": "", children }),
+        !conError && helperText && /* @__PURE__ */ jsx41(chakra39.span, { id: helperId, css: estilos.helper, children: helperText }),
+        conError && errorText && /* @__PURE__ */ jsx41(chakra39.span, { id: errorId, css: estilos.error, "data-dsdd-vs-error": "", children: errorText }),
+        hint && /* @__PURE__ */ jsx41(chakra39.span, { id: hintId, hidden: true, children: hint })
       ]
     }
   ) });
 });
-var DsVariantSelectorOption = forwardRef30(function DsVariantSelectorOption2(props, ref) {
+var DsVariantSelectorOption = forwardRef39(function DsVariantSelectorOption2(props, ref) {
   const {
     value,
     label,
@@ -9046,15 +10889,15 @@ var DsVariantSelectorOption = forwardRef30(function DsVariantSelectorOption2(pro
     "data-testid": testId,
     ...resto
   } = props;
-  const ctx = useContext6(VariantSelectorCtx);
+  const ctx = useContext8(VariantSelectorCtx);
   if (!ctx) return null;
   const { type, estilos, onItemInvalid } = ctx;
-  const uid = useId16();
+  const uid = useId17();
   const hintId = hint ? `vso-hint-${uid}` : void 0;
   const isDisabled = itemDisabled || soldOut;
   const tienePrecio = type === "text" && price != null;
   const esSwatch = type === "swatch";
-  return /* @__PURE__ */ jsxs26(
+  return /* @__PURE__ */ jsxs35(
     RadioGroup2.Item,
     {
       ref,
@@ -9066,7 +10909,7 @@ var DsVariantSelectorOption = forwardRef30(function DsVariantSelectorOption2(pro
       "data-sold-out": soldOut ? "" : void 0,
       ...resto,
       children: [
-        /* @__PURE__ */ jsx32(
+        /* @__PURE__ */ jsx41(
           RadioGroup2.ItemHiddenInput,
           {
             onInvalid: onItemInvalid,
@@ -9077,9 +10920,9 @@ var DsVariantSelectorOption = forwardRef30(function DsVariantSelectorOption2(pro
         ),
         esSwatch ? (
           /* Muestra de color o de imagen */
-          /* @__PURE__ */ jsxs26(chakra30.div, { css: estilos.swatch, "data-dsdd-vs-swatch": "", children: [
-            /* @__PURE__ */ jsx32(RadioGroup2.ItemContext, { children: (itemState) => /* @__PURE__ */ jsx32(
-              chakra30.div,
+          /* @__PURE__ */ jsxs35(chakra39.div, { css: estilos.swatch, "data-dsdd-vs-swatch": "", children: [
+            /* @__PURE__ */ jsx41(RadioGroup2.ItemContext, { children: (itemState) => /* @__PURE__ */ jsx41(
+              chakra39.div,
               {
                 "aria-hidden": "true",
                 "data-state": itemState.checked ? "checked" : "unchecked",
@@ -9097,19 +10940,19 @@ var DsVariantSelectorOption = forwardRef30(function DsVariantSelectorOption2(pro
                 "data-dsdd-vs-swatch-circle": ""
               }
             ) }),
-            /* @__PURE__ */ jsxs26(VisuallyHidden13, { children: [
-              /* @__PURE__ */ jsx32(RadioGroup2.ItemText, { children: label }),
+            /* @__PURE__ */ jsxs35(VisuallyHidden13, { children: [
+              /* @__PURE__ */ jsx41(RadioGroup2.ItemText, { children: label }),
               soldOut && ", agotada"
             ] }),
-            soldOut && /* @__PURE__ */ jsx32(
-              chakra30.svg,
+            soldOut && /* @__PURE__ */ jsx41(
+              chakra39.svg,
               {
                 css: estilos.soldOutLine,
                 viewBox: "0 0 1 1",
                 preserveAspectRatio: "none",
                 "aria-hidden": "true",
                 "data-dsdd-vs-sold-out-line": "",
-                children: /* @__PURE__ */ jsx32(
+                children: /* @__PURE__ */ jsx41(
                   "line",
                   {
                     x1: "0",
@@ -9126,8 +10969,8 @@ var DsVariantSelectorOption = forwardRef30(function DsVariantSelectorOption2(pro
           ] })
         ) : (
           /* Caja de texto */
-          /* @__PURE__ */ jsx32(RadioGroup2.ItemContext, { children: (itemState) => /* @__PURE__ */ jsxs26(
-            chakra30.div,
+          /* @__PURE__ */ jsx41(RadioGroup2.ItemContext, { children: (itemState) => /* @__PURE__ */ jsxs35(
+            chakra39.div,
             {
               "aria-hidden": "true",
               "data-state": itemState.checked ? "checked" : "unchecked",
@@ -9139,11 +10982,11 @@ var DsVariantSelectorOption = forwardRef30(function DsVariantSelectorOption2(pro
               css: estilos.textBox,
               "data-dsdd-vs-text-box": "",
               children: [
-                /* @__PURE__ */ jsxs26(RadioGroup2.ItemText, { css: estilos.itemLabel, "data-dsdd-vs-item-label": "", children: [
+                /* @__PURE__ */ jsxs35(RadioGroup2.ItemText, { css: estilos.itemLabel, "data-dsdd-vs-item-label": "", children: [
                   label,
-                  soldOut && /* @__PURE__ */ jsx32(VisuallyHidden13, { children: ", agotada" })
+                  soldOut && /* @__PURE__ */ jsx41(VisuallyHidden13, { children: ", agotada" })
                 ] }),
-                tienePrecio && !soldOut && /* @__PURE__ */ jsx32(chakra30.div, { css: estilos.priceWrapper, "data-dsdd-vs-price": "", children: /* @__PURE__ */ jsx32(
+                tienePrecio && !soldOut && /* @__PURE__ */ jsx41(chakra39.div, { css: estilos.priceWrapper, "data-dsdd-vs-price": "", children: /* @__PURE__ */ jsx41(
                   DsPrice,
                   {
                     size: "sm",
@@ -9152,16 +10995,16 @@ var DsVariantSelectorOption = forwardRef30(function DsVariantSelectorOption2(pro
                     previousValue: previousPrice
                   }
                 ) }),
-                tienePrecio && soldOut && /* @__PURE__ */ jsx32(chakra30.span, { css: estilos.soldOutText, "aria-hidden": "true", "data-dsdd-vs-sold-out-text": "", children: "Agotada" }),
-                soldOut && /* @__PURE__ */ jsx32(
-                  chakra30.svg,
+                tienePrecio && soldOut && /* @__PURE__ */ jsx41(chakra39.span, { css: estilos.soldOutText, "aria-hidden": "true", "data-dsdd-vs-sold-out-text": "", children: "Agotada" }),
+                soldOut && /* @__PURE__ */ jsx41(
+                  chakra39.svg,
                   {
                     css: estilos.soldOutLine,
                     viewBox: "0 0 1 1",
                     preserveAspectRatio: "none",
                     "aria-hidden": "true",
                     "data-dsdd-vs-sold-out-line": "",
-                    children: /* @__PURE__ */ jsx32(
+                    children: /* @__PURE__ */ jsx41(
                       "line",
                       {
                         x1: "0",
@@ -9179,7 +11022,7 @@ var DsVariantSelectorOption = forwardRef30(function DsVariantSelectorOption2(pro
             }
           ) })
         ),
-        hint && /* @__PURE__ */ jsx32(chakra30.span, { id: hintId, hidden: true, children: hint })
+        hint && /* @__PURE__ */ jsx41(chakra39.span, { id: hintId, hidden: true, children: hint })
       ]
     }
   );
@@ -9187,10 +11030,10 @@ var DsVariantSelectorOption = forwardRef30(function DsVariantSelectorOption2(pro
 DsVariantSelector.Option = DsVariantSelectorOption;
 
 // web/sistema.jsx
-import React31 from "react";
+import React40 from "react";
 import { ChakraProvider, createSystem, defaultBaseConfig, defineConfig } from "@chakra-ui/react";
 import { dsddConfig } from "@coppel/dsdd/tokens/chakra";
-import { jsx as jsx33 } from "react/jsx-runtime";
+import { jsx as jsx42 } from "react/jsx-runtime";
 var registro = (tipo) => Object.fromEntries(Object.entries(TEMA[tipo]).map(([clave, id]) => [clave, recetas[id]]));
 var dsddSystem = createSystem(defaultBaseConfig, dsddConfig, defineConfig({
   preflight: false,
@@ -9224,11 +11067,14 @@ var dsddSystem = createSystem(defaultBaseConfig, dsddConfig, defineConfig({
   }
 }));
 function DsProvider({ children }) {
-  return /* @__PURE__ */ jsx33(ChakraProvider, { value: dsddSystem, children });
+  return /* @__PURE__ */ jsx42(ChakraProvider, { value: dsddSystem, children });
 }
 export {
+  DsAlert,
+  DsAnnouncementBar,
   DsAvatar,
   DsBadge,
+  DsBreadcrumb,
   DsButton,
   DsCheckbox,
   DsCheckboxGroup,
@@ -9236,9 +11082,12 @@ export {
   DsCounterBadge,
   DsDatePicker,
   DsDisplay,
+  DsEmptyState,
   DsHeading,
   DsIconButton,
+  DsLink,
   DsNumberField,
+  DsPagination,
   DsPinField,
   DsPrice,
   DsProgressBar,
@@ -9253,10 +11102,14 @@ export {
   DsSpinner,
   DsStepper,
   DsSwitch,
+  DsTabs,
   DsTag,
   DsText,
   DsTextArea,
   DsTextField,
+  DsToast,
+  DsToastRegion,
+  DsTooltip,
   DsVariantSelector,
   dsddSystem
 };

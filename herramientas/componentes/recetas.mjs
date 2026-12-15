@@ -74,20 +74,60 @@ export function botonComun(ref, id, conTexto = true) {
   }
 }
 
-// El tooltip del IconButton (icon-button.web.md, «Solo en esta plataforma»: `tooltip`) es el Tooltip del DSDD: una parte que es otro
-// componente se pinta con los tokens de ese componente (regla 31 de /dsdd). Por eso es una receta con partes propia.
+// El Tooltip del DSDD (fuente/componentes/tooltip). Es la receta de DsTooltip (piezas/tooltip.mjs la devuelve tal cual) y la del
+// tooltip del IconButton (icon-button.web.md, «Solo en esta plataforma»: `tooltip`): una parte que es otro componente se pinta con los
+// tokens de ese componente (regla 31 de /dsdd). Vive aquí porque compilar.mjs la registra con la clave dsddTooltip. Desde la T4 el
+// IconButton usa el propio DsTooltip, así que solo quedan sus partes.
+//   · capa, burbuja y pico: las de DsTooltip. La capa es el Positioner, en la capa tooltip.layer y en flex, para que el margen de la
+//     burbuja cuente en su caja: floating-ui la pega al control (gutter nulo) y el hueco lo pone ese margen, tooltip.offset más el alto
+//     de la flecha si la hay. Así la punta queda a tooltip.offset del control, como dice la guía, sin pasar por un número en JavaScript.
+//   · El pico es un triángulo de alto tooltip.arrow-size y base el doble, en el lado que mira al control (data-side, el lado real tras
+//     dar la vuelta si no cabe) y al inicio, en el centro o al final de ese lado (la alineación de data-placement), separado del borde
+//     el radio del contenedor.
+//   · El fundido sale de tooltip.transition-* con una transición de opacidad que también lleva `display` (allow-discrete) y arranca de
+//     @starting-style: así hay fundido al aparecer y al irse sin un keyframe propio. Con «reducir movimiento», sin transición.
 export function recetaTooltip(ref) {
   const id = 'tooltip'
+  const superficie = {
+    bg: ref(`${id}.bg.default`), color: ref(`${id}.text.default`), fontFamily: ref(`${id}.font-family`), fontSize: ref(`${id}.font-size`),
+    fontWeight: ref(`${id}.font-weight`), lineHeight: ref(`${id}.line-height`), borderRadius: ref(`${id}.radius`), maxWidth: ref(`${id}.max-width`),
+    paddingInline: ref(`${id}.padding-horizontal`), paddingBlock: ref(`${id}.padding-vertical`),
+  }
+  const radio = ref(`${id}.radius`), alto = ref(`${id}.arrow-size`)
+  const base2 = `calc(${alto} * 2)`
+  // El pico en cada lado: dónde va (fuera del borde que mira al control), su caja y su forma
+  const lado = {
+    top: { top: '100%', width: base2, height: alto, clipPath: 'polygon(0 0, 100% 0, 50% 100%)' },
+    bottom: { bottom: '100%', width: base2, height: alto, clipPath: 'polygon(50% 0, 100% 100%, 0 100%)' },
+    left: { left: '100%', width: alto, height: base2, clipPath: 'polygon(0 0, 100% 50%, 0 100%)' },
+    right: { right: '100%', width: alto, height: base2, clipPath: 'polygon(100% 0, 100% 100%, 0 50%)' },
+  }
+  const pico = { position: 'absolute', bg: ref(`${id}.bg.default`) }
+  for (const [s, estilo] of Object.entries(lado)) {
+    const vertical = s === 'top' || s === 'bottom'
+    pico[`[data-side=${s}] > &`] = estilo
+    // Centro: sin sufijo en data-placement; inicio y fin: -start y -end, en el sentido de lectura (arriba y abajo en los lados)
+    pico[`[data-placement=${s}] > &`] = vertical ? { left: '50%', translate: '-50% 0' } : { top: '50%', translate: '0 -50%' }
+    pico[`[data-placement=${s}-start] > &`] = vertical ? { insetInlineStart: radio } : { top: radio }
+    pico[`[data-placement=${s}-end] > &`] = vertical ? { insetInlineEnd: radio } : { bottom: radio }
+  }
+  // El hueco con el control: margen de la burbuja en el lado que lo mira
+  const hueco = { '--ds-tooltip-hueco': ref(`${id}.offset`), '&[data-con-pico]': { '--ds-tooltip-hueco': `calc(${ref(`${id}.offset`)} + ${alto})` } }
+  const margen = { top: 'marginBottom', bottom: 'marginTop', left: 'marginRight', right: 'marginLeft' }
+  for (const [s, m] of Object.entries(margen)) hueco[`&[data-side=${s}]`] = { [m]: 'var(--ds-tooltip-hueco)' }
   return {
-    className: 'dsdd-tooltip', slots: ['contenido', 'flecha'],
+    className: 'dsdd-tooltip', slots: ['capa', 'burbuja', 'pico'],
     base: {
-      contenido: {
-        bg: ref(`${id}.bg.default`), color: ref(`${id}.text.default`), fontFamily: ref(`${id}.font-family`), fontSize: ref(`${id}.font-size`),
-        fontWeight: ref(`${id}.font-weight`), lineHeight: ref(`${id}.line-height`), borderRadius: ref(`${id}.radius`), maxWidth: ref(`${id}.max-width`),
-        paddingInline: ref(`${id}.padding-horizontal`), paddingBlock: ref(`${id}.padding-vertical`), zIndex: ref(`${id}.layer`),
-        '--arrow-size': ref(`${id}.arrow-size`), '--arrow-background': ref(`${id}.bg.default`),
+      capa: { display: 'flex', zIndex: ref(`${id}.layer`) },
+      burbuja: {
+        ...superficie, ...hueco, position: 'relative', overflowWrap: 'break-word',
+        opacity: 1, transitionProperty: 'opacity, display', transitionBehavior: 'allow-discrete',
+        transitionDuration: ref(`${id}.transition-duration`), transitionTimingFunction: ref(`${id}.transition-easing`),
+        '&[hidden], &[data-state=closed]': { opacity: 0 },
+        '@starting-style': { opacity: 0 },
+        '@media (prefers-reduced-motion: reduce)': { transitionProperty: 'none' },
       },
-      flecha: { '--arrow-size': ref(`${id}.arrow-size`), '--arrow-background': ref(`${id}.bg.default`) },
+      pico,
     },
   }
 }

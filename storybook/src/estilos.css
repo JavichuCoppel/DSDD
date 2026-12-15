@@ -53,7 +53,8 @@
 /* Estética del site de consulta (apps-script/Pagina.html, tema claro): papel, tinta, acento, resalte, tarjetas y banner. */
 .sbdocs, .sbdocs-content { font-family: 'Poppins', 'Century Gothic', system-ui, -apple-system, sans-serif; }
 .sbdocs-content h1, .sbdocs-content h2, .sbdocs-content h3 { color: #0B1751; }
-.sbdocs-content a { color: #2641DF; }
+/* Los enlaces del texto de los docs, no los de un componente pintado en su lienzo: esta regla no va en capa y ganaría a sus estilos. */
+.sbdocs-content a:where(:not(.docs-story *)) { color: #2641DF; }
 .dsdd-ceja { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #646980; margin: 0 0 4px; }
 .dsdd-intro { font-size: 16px; color: #3B4053; }
 .dsdd-banner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 360px); align-items: center; gap: 24px; background: #0B1751; color: #fff; border-radius: 18px; padding: 34px 40px; margin: 4px 0 26px; overflow: hidden; }

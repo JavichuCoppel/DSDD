@@ -6,16 +6,16 @@ technologies:
   chakra-ui:
     name: Chakra UI
     status: beta
-    version: 0.4.0
-    updated: 12/12/2026
-    base: RadioGroup.Item de Chakra UI v3 (RadioGroup.Item, RadioGroup.ItemHiddenInput, RadioGroup.ItemContext, RadioGroup.ItemText), con la receta del DS y sin RadioGroup.ItemIndicator ni RadioGroup.ItemControl
+    version: 0.4.1
+    updated: 15/12/2026
+    base: DsRadioGroup.Radio de @coppel/dsdd/componentes, sobre RadioGroup.Item de Chakra UI v3 (RadioGroup.Item, RadioGroup.ItemHiddenInput, RadioGroup.ItemContext, RadioGroup.ItemText), con la receta del DS y sin RadioGroup.ItemIndicator ni RadioGroup.ItemControl
 ---
 
 # Radio · Web
 
 ## Cómo se llama cada parte del contrato
 
-| Contrato | Implementación web |
+| Contrato | `DsRadioGroup.Radio` (`@coppel/dsdd/componentes`) |
 |---|---|
 | `componentId` | `data-testid` en `RadioGroup.Item` |
 | `data.value` | `value` en `RadioGroup.Item` |
@@ -66,6 +66,8 @@ No hay propiedades solo-web adicionales.
 ## Código
 
 ```jsx
+import { DsRadioGroup } from '@coppel/dsdd/componentes'
+
 <DsRadioGroup.Radio
   value="express"
   label="Express"
@@ -87,3 +89,4 @@ No hay propiedades solo-web adicionales.
 | 0.2.0 | 13/11/2026 | Beta | Parte del RadioGroup (`partOf`): sin página ni spec propias, su API va en las del grupo |
 | 0.3.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.4.0 | 12/12/2026 | Beta | Componente implementado como DsRadioGroup.Radio; descripción real de control visual, halo, dot y atributos ARIA |
+| 0.4.1 | 15/12/2026 | Beta | La tabla y los ejemplos nombran el componente del paquete (`DsRadioGroup.Radio` de `@coppel/dsdd/componentes`) |

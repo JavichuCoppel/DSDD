@@ -8,6 +8,35 @@ export declare function DsProvider(props: { children?: ReactNode }): ReactElemen
 
 type Nativos = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'disabled'>
 
+export interface DsAlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'title'> {
+  /** config.variant: el icono y los colores */ variant?: "info" | "success" | "error" | "warning"
+  /** data.title: encima del mensaje; es texto, no un encabezado */ title?: ReactNode
+  /** data.message */ message: ReactNode
+  /** data.linkLabel: el texto del enlace, un DsLink md */ linkLabel?: string
+  /** Solo en web: el destino del enlace; sin él, el enlace no navega y solo emite onLinkPress */ linkHref?: string
+  /** bindings.open: controlado; con false no se pinta */ open?: boolean
+  /** bindings.open sin controlar: el valor inicial */ defaultOpen?: boolean
+  /** events.onClose: al pulsar cerrar (el aviso de cambio de bindings.open, que pasa a false) */ onClose?: () => void
+  /** events.onLinkPress: al pulsar el enlace */ onLinkPress?: () => void
+  /** config.showIcon */ showIcon?: boolean
+  /** config.dismissible: pinta cerrar, un DsIconButton tertiary-neutral sm */ dismissible?: boolean
+  /** accessibility.closeLabel: el nombre accesible de cerrar */ closeLabel?: string
+  /** Solo en web: el rol de la raíz, status por defecto, que no interrumpe. Pasa "alert" cuando el aviso aparece tras una acción de la persona (enviar un formulario con error): se anuncia en cuanto aparece */ role?: 'status' | 'alert'
+  /** componentId */ 'data-testid'?: string
+}
+export declare const DsAlert: ForwardRefExoticComponent<DsAlertProps & RefAttributes<HTMLDivElement>>
+
+export interface DsAnnouncementBarProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
+  /** config.variant */ variant?: "brand" | "promotion"
+  /** data.message: el anuncio; un emoji al final no entra en el nombre accesible */ message: string
+  /** data.linkLabel: lo que pasa al pulsar; con ella, la franja entera se pulsa */ linkLabel?: string
+  /** data.href: adónde lleva la franja; sin él, solo emite onPress */ href?: string
+  /** events.onPress: al pulsar la franja, solo con linkLabel */ onPress?: (evento: Parameters<MouseEventHandler<HTMLAnchorElement>>[0]) => void
+  /** accessibility.label: el nombre de la región */ 'aria-label'?: string
+  /** componentId */ 'data-testid'?: string
+}
+export declare const DsAnnouncementBar: ForwardRefExoticComponent<DsAnnouncementBarProps & RefAttributes<HTMLElement>>
+
 export interface DsAvatarProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
   /** config.size */ size?: "sm" | "md" | "lg"
   /** data.src — URL de la foto; si falta o falla, cae a las iniciales o al icono */ src?: string
@@ -26,6 +55,20 @@ export interface DsBadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'chi
   /** componentId */ 'data-testid'?: string
 }
 export declare const DsBadge: ForwardRefExoticComponent<DsBadgeProps & RefAttributes<HTMLSpanElement>>
+
+export interface DsBreadcrumbLevel {
+  /** El nombre del nivel: el mismo que el título de la página a la que lleva */ label: string
+  /** Su destino */ href: string
+}
+export interface DsBreadcrumbProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
+  /** Solo en web: los niveles superiores (la parte links), de la portada a la página madre; cada uno se pinta con DsLink */ items: DsBreadcrumbLevel[]
+  /** data.currentLabel: la página actual, al final, sin enlace y con aria-current */ currentLabel: string
+  /** config.size: también el de cada DsLink */ size?: "sm" | "md" | "lg"
+  /** accessibility.label: el nombre de la región de navegación */ 'aria-label'?: string
+  /** Solo en web: al pulsar un nivel, con su destino y el evento, para navegar con un enrutador */ onLinkPress?: (href: string, evento: Parameters<MouseEventHandler<HTMLAnchorElement>>[0]) => void
+  /** componentId */ 'data-testid'?: string
+}
+export declare const DsBreadcrumb: ForwardRefExoticComponent<DsBreadcrumbProps & RefAttributes<HTMLElement>>
 
 export interface DsButtonProps extends Nativos {
   /** config.variant */ variant?: "primary" | "secondary" | "secondary-neutral" | "tertiary" | "danger"
@@ -151,6 +194,20 @@ export interface DsDisplayProps extends Omit<HTMLAttributes<HTMLHeadingElement>,
 }
 export declare const DsDisplay: ForwardRefExoticComponent<DsDisplayProps & RefAttributes<HTMLHeadingElement>>
 
+export interface DsEmptyStateProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title' | 'children'> {
+  /** config.size: lg en una pantalla entera; sm dentro de una sección o una tarjeta, con acciones sm */ size?: "sm" | "lg"
+  /** data.illustration: el spot o el icono, como elemento; es decorativo y se oculta al lector de pantalla */ illustration?: ReactNode
+  /** data.title: el encabezado; sin él no se pinta y se avisa en la consola */ title: string
+  /** data.description */ description?: string
+  /** data.primaryActionLabel: sin él no hay acciones */ primaryActionLabel?: string
+  /** data.secondaryActionLabel: solo se pinta si hay data.primaryActionLabel */ secondaryActionLabel?: string
+  /** events.onPrimaryActionPress */ onPrimaryActionPress?: () => void
+  /** events.onSecondaryActionPress */ onSecondaryActionPress?: () => void
+  /** accessibility.headingLevel: el nivel del título; fuera de 2 a 6 se queda en 2 y se avisa */ headingLevel?: 2 | 3 | 4 | 5 | 6
+  /** componentId */ 'data-testid'?: string
+}
+export declare const DsEmptyState: ForwardRefExoticComponent<DsEmptyStateProps & RefAttributes<HTMLDivElement>>
+
 export interface DsHeadingProps extends Omit<HTMLAttributes<HTMLHeadingElement>, 'children'> {
   /** config.level · el estilo tipográfico y la etiqueta semántica por defecto */ level?: "header-1" | "header-2" | "header-3" | "subheader-1" | "subheader-2"
   /** config.color */ color?: "default" | "inverse"
@@ -178,6 +235,24 @@ export interface DsIconButtonProps extends Omit<Nativos, 'aria-label'> {
   /** componentId */ 'data-testid'?: string
 }
 export declare const DsIconButton: ForwardRefExoticComponent<DsIconButtonProps & RefAttributes<HTMLButtonElement>>
+
+export interface DsLinkProps extends Omit<HTMLAttributes<HTMLAnchorElement>, 'children' | 'onClick'> {
+  /** data.href: el destino. Obligatorio, salvo con asChild (lo lleva el enlace hijo); con disabled no se pinta */ href?: string
+  /** data.label: el texto del enlace, como hijo */ children?: ReactNode
+  /** data.startIcon: un icono de la biblioteca del DSDD, como elemento, antes del texto */ startIcon?: ReactNode
+  /** data.endIcon: un icono de la biblioteca del DSDD, como elemento, después del texto */ endIcon?: ReactNode
+  /** config.size */ size?: "sm" | "md" | "lg"
+  /** state.disabled: sin href, con aria-disabled, fuera del orden de tabulación y sin onPress */ disabled?: boolean
+  /** events.onPress: recibe el destino (data.href) y el evento del clic; preventDefault() deja la navegación a quien lo usa */ onPress?: (href: string, evento: Parameters<MouseEventHandler<HTMLAnchorElement>>[0]) => void
+  /** Solo en web: el clic nativo, antes de onPress; con disabled no se llama */ onClick?: MouseEventHandler<HTMLAnchorElement>
+  /** accessibility.label: el nombre accesible cuando el texto no basta fuera de contexto; empieza por el texto visible */ 'aria-label'?: string
+  /** Solo en web: abrir en otra pestaña; con _blank, rel lleva noopener y noreferrer */ target?: '_self' | '_blank'
+  /** Solo en web: la relación con el destino */ rel?: string
+  /** Solo en web: descarga el archivo en vez de abrirlo */ download?: boolean | string
+  /** Solo en web: aplica el enlace al hijo, el enlace de un enrutador (Next.js, React Router) */ asChild?: boolean
+  /** componentId */ 'data-testid'?: string
+}
+export declare const DsLink: ForwardRefExoticComponent<DsLinkProps & RefAttributes<HTMLAnchorElement>>
 
 export interface DsNumberFieldProps {
   /** data.label */ label: string
@@ -211,6 +286,30 @@ export interface DsNumberFieldProps {
 }
 export declare const DsNumberField: ForwardRefExoticComponent<DsNumberFieldProps & RefAttributes<HTMLInputElement>>
 
+export interface DsPaginationProps extends Omit<HTMLAttributes<HTMLElement>, 'children' | 'onChange'> {
+  /** data.totalPages: cuántas páginas hay, un entero; con 1 o menos no se pinta nada */ totalPages: number
+  /** bindings.page: la página que se ve (modo controlado), de 1 a la última; fuera de ese rango se lleva al más cercano */ page?: number
+  /** Solo en web: la página del principio sin controlarla; sin ella, la 1 */ defaultPage?: number
+  /** events.onPageChange: se llama con la página nueva; no al pulsar la actual ni una flecha deshabilitada */ onPageChange?: (pagina: number) => void
+  /** config.variant */ variant?: "numbered" | "compact"
+  /** config.size: el alto de los números y de las flechas */ size?: "sm" | "md"
+  /** config.siblingCount: páginas a cada lado de la actual en numbered; un entero de 0 en adelante */ siblingCount?: number
+  /** config.fullWidth: ocupa el ancho de su contenedor */ fullWidth?: boolean
+  /** accessibility.label: nombre accesible de la región de navegación; por defecto «Paginación» */ 'aria-label'?: string
+  /** Solo en web: la dirección de cada página; con ella, cada número y cada flecha es un enlace */ getHref?: (pagina: number) => string
+  /** Solo en web: lo que quien lo usa pone en el número de una página (su componentId, su nombre accesible, deshabilitarlo) */ getItemProps?: (pagina: number) => DsPaginationItemProps | undefined
+  /** componentId */ 'data-testid'?: string
+}
+export interface DsPaginationItemProps {
+  /** componentId */ 'data-testid'?: string
+  /** accessibility.label: nombre accesible del número; por defecto «Página» y el número */ 'aria-label'?: string
+  /** state.disabled: no se puede pulsar, por ejemplo mientras carga la página pedida */ disabled?: boolean
+}
+export declare const DsPagination: ForwardRefExoticComponent<DsPaginationProps & RefAttributes<HTMLElement>> & {
+  /** Un número de página (pagination-item, partOf: pagination). Lo pinta el Pagination, con su data.page, su config.size y su
+   * state.selected; quien lo usa le pasa sus props con getItemProps. */
+  Item: ForwardRefExoticComponent<DsPaginationItemProps & { page: number } & RefAttributes<HTMLElement>>
+}
 export interface DsPinFieldProps {
   /** data.label */ label: string
   /** data.helperText */ helperText?: ReactNode
@@ -487,6 +586,35 @@ export interface DsSwitchProps {
 }
 export declare const DsSwitch: ForwardRefExoticComponent<DsSwitchProps & RefAttributes<HTMLElement>>
 
+export interface DsTabsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'defaultValue' | 'onChange'> {
+  /** bindings.value: el value de la pestaña elegida (modo controlado); si no es de ninguna, se elige la primera */ value?: string
+  /** Solo en web: la pestaña elegida al empezar, sin controlarla; sin ella, la primera */ defaultValue?: string
+  /** events.onValueChange: se llama con el value de la pestaña nueva; no al pulsar la que ya está elegida */ onValueChange?: (valor: string) => void
+  /** config.fullWidth: las pestañas se reparten el ancho a partes iguales */ fullWidth?: boolean
+  /** accessibility.label: nombre accesible de la fila de pestañas */ 'aria-label'?: string
+  /** Solo en web: el id de un título visible que nombra la fila, en lugar del aria-label */ 'aria-labelledby'?: string
+  /** Solo en web: automatic (las flechas eligen) o manual (las flechas mueven el foco; eligen Intro y Espacio) */ activationMode?: 'automatic' | 'manual'
+  /** Solo en web: las pestañas (DsTabs.Tab) y, detrás, sus vistas (DsTabs.Panel) */ children: ReactNode
+  /** componentId */ 'data-testid'?: string
+}
+export interface DsTabsTabProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'value'> {
+  /** data.value: el valor de la vista; es lo que recibe onValueChange del Tabs */ value: string
+  /** data.label: el nombre de la vista, entero y en una línea */ label: string
+  /** data.count: cuántos elementos hay en la vista; con 0 o sin valor no se enseña */ count?: number
+  /** accessibility.label: nombre accesible cuando tiene que ser distinto de la etiqueta */ 'aria-label'?: string
+  /** accessibility.countLabel: lo que cuenta el contador, con su plural («128 opiniones») */ countLabel?: string
+  /** componentId */ 'data-testid'?: string
+}
+export interface DsTabsPanelProps extends HTMLAttributes<HTMLDivElement> {
+  /** Solo en web: el value de la pestaña cuya vista es */ value: string
+  /** Solo en web: la vista */ children?: ReactNode
+}
+export declare const DsTabs: ForwardRefExoticComponent<DsTabsProps & RefAttributes<HTMLDivElement>> & {
+  /** Una pestaña (tab, partOf: tabs). Solo como hijo directo de DsTabs. Lo elegido (state.selected) lo pone el Tabs. */
+  Tab: ForwardRefExoticComponent<DsTabsTabProps & RefAttributes<HTMLButtonElement>>
+  /** Solo en web: la vista de una pestaña, con role tabpanel. Hijo directo de DsTabs, detrás de las pestañas. */
+  Panel: ForwardRefExoticComponent<DsTabsPanelProps & RefAttributes<HTMLDivElement>>
+}
 export interface DsTagProps {
   /** data.label */ label: string
   /** data.icon */ icon?: ReactNode
@@ -580,6 +708,42 @@ export interface DsTextProps extends Omit<HTMLAttributes<HTMLParagraphElement>, 
   /** componentId */ 'data-testid'?: string
 }
 export declare const DsText: ForwardRefExoticComponent<DsTextProps & RefAttributes<HTMLParagraphElement>>
+
+export interface DsToastProps {
+  /** data.message */ message: ReactNode
+  /** data.title */ title?: ReactNode
+  /** data.actionLabel: con ella, el toast es persistente */ actionLabel?: string
+  /** config.variant */ variant?: "info" | "success" | "error" | "warning"
+  /** config.persistent */ persistent?: boolean
+  /** config.showIcon */ showIcon?: boolean
+  /** config.dismissible */ dismissible?: boolean
+  /** bindings.open (modo controlado) */ open?: boolean
+  /** Solo en web: apertura inicial sin controlarla (por defecto, abierto) */ defaultOpen?: boolean
+  /** events.onClose */ onClose?: () => void
+  /** events.onActionPress */ onActionPress?: () => void
+  /** accessibility.closeLabel */ closeLabel?: string
+  /** Solo en web: milisegundos en pantalla sin persistent; sin ella, la duración por defecto del toaster de Ark */ duration?: number
+  /** componentId, en Toast.Root */ 'data-testid'?: string
+}
+export declare const DsToast: ForwardRefExoticComponent<DsToastProps & RefAttributes<HTMLDivElement>>
+export interface DsToastRegionProps {
+  /** Solo en web: nombre accesible de la región de avisos */ label?: string
+}
+/** La región de avisos: una por página, dentro del elemento que lleva el tema. Los DsToast se pintan aquí, uno a la vez. */
+export declare function DsToastRegion(props: DsToastRegionProps): ReactElement
+
+export interface DsTooltipProps {
+  /** data.text */ text: ReactNode
+  /** bindings.open (modo controlado) */ open?: boolean
+  /** Solo en web: apertura inicial sin controlarla */ defaultOpen?: boolean
+  /** events.onOpenChange: el valor nuevo */ onOpenChange?: (abierto: boolean) => void
+  /** config.placement */ placement?: "top" | "bottom" | "start" | "end"
+  /** config.align */ align?: "start" | "center" | "end"
+  /** config.showArrow */ showArrow?: boolean
+  /** Solo en web: el control que lo abre, un único elemento que recibe el foco (DsButton, DsIconButton con tooltip={false}, DsLink) */ children: ReactElement
+  /** componentId, en Tooltip.Content */ 'data-testid'?: string
+}
+export declare const DsTooltip: ForwardRefExoticComponent<DsTooltipProps & RefAttributes<HTMLDivElement>>
 
 export interface DsVariantSelectorProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
   /** data.label: leyenda del grupo («Talla», «Color»), sin dos puntos */ label?: string

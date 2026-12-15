@@ -6,14 +6,14 @@ technologies:
   uikit:
     name: UIKit
     status: beta
-    version: 0.1.0
-    updated: 07/12/2026
+    version: 0.1.1
+    updated: 15/12/2026
     base: UIView propia a todo el ancho con un UIStackView centrado; con enlace, UIControl
   swiftui:
     name: SwiftUI
     status: beta
-    version: 0.1.0
-    updated: 07/12/2026
+    version: 0.1.1
+    updated: 15/12/2026
     base: HStack centrado con el fondo del tono a todo el ancho; con enlace, dentro de un Button con un ButtonStyle propio
 ---
 
@@ -55,7 +55,7 @@ technologies:
 
 ## Código
 
-### SwiftUI · con enlace
+### SwiftUI · Con enlace
 
 ```swift
 AnnouncementBar(
@@ -66,7 +66,7 @@ AnnouncementBar(
 .accessibilityIdentifier("cintillo-bebe")
 ```
 
-### UIKit · con enlace
+### UIKit · Con enlace
 
 ```swift
 let bar = AnnouncementBarView(message: "Quiero todo para mi bebé 👶", linkLabel: "Ver artículos", variant: .brand)
@@ -79,3 +79,4 @@ bar.addTarget(self, action: #selector(abrirBebes), for: .touchUpInside)
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 07/12/2026 | Beta | Primera versión, desde el inventario del Cintillo de Android e iOS (CDS-T103) |
+| 0.1.1 | 15/12/2026 | Beta | Subtítulos de «Código» con mayúscula, como los de las demás guías: el site juntaba «Con enlace» de web y «con enlace» de las apps en dos secciones con el mismo id |

@@ -237,7 +237,7 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.3.0 | 10/12/2026 | DsSpinner de @coppel/dsdd/componentes, un chakra.div con rol status y una slotRecipe propia del DS |
+| Chakra UI | beta | 0.3.1 | 15/12/2026 | DsSpinner de @coppel/dsdd/componentes, un chakra.div con rol status y una slotRecipe propia del DS |
 
 #### Cómo se llama cada parte del contrato
 
@@ -263,8 +263,6 @@ Estado en Web según el contrato: `beta`.
 - El elemento raíz tiene `role="status"` (`aria-live="polite"` implícito): al aparecer el lector anuncia `data.label` sin interrumpir.
 
 ## Ejemplos de uso
-
-> **Ejemplos de referencia, sin compilar.**
 
 #### Uso básico
 
@@ -356,6 +354,7 @@ Ninguna.
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.2.1 | 16/11/2026 | Beta | La talla `lg` en la escala de iconos: `size.icon.2xl` (48), en lugar de `size.control.lg` |
 | 0.3.0 | 10/12/2026 | Beta | Componente implementado (`DsSpinner`): slot recipe `dsddSpinner`, animación `dsddOla` para puntos de brand/brand-navy, `labelHidden` vía CSS visually-hidden con reversión en `prefers-reduced-motion`, `brand` fuerza `labelHidden=false` |
+| 0.3.1 | 15/12/2026 | Beta | Los ejemplos de «Código» son los del componente del paquete: ya no llevan el aviso de que eran solo de referencia |
 
 ## Contrato completo · JSON
 
@@ -487,5 +486,5 @@ Contenido íntegro de `componentes/spinner/spinner.contrato.json`, con SHA-1 `1f
 |---|---|
 | `componentes/spinner/spinner.contrato.json` | `1f7f90ad9d6d478affd03f6b2871f17f4a385ffc` |
 | `componentes/spinner/spinner.guia.md` | `effb56d51bcb300e060d59545b88b0aac546344c` |
-| `componentes/spinner/spinner.web.md` | `a14c5cbdcae1b35f53b05f17896dbde855617f8d` |
+| `componentes/spinner/spinner.web.md` | `9564b993a943d7b56c8b6765d5fc96b69240683f` |
 | `tokens/componentes/spinner.tokens.json` | `bba4da816b7b7b113f0ae901d81b345063ab6fe5` |

@@ -241,7 +241,7 @@ Estado en Android según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Jetpack Compose | beta | 0.1.0 | 07/12/2026 | Surface propia del DS a todo el ancho, con un Row centrado; con enlace, la sobrecarga de Surface con onClick |
+| Jetpack Compose | beta | 0.1.1 | 15/12/2026 | Surface propia del DS a todo el ancho, con un Row centrado; con enlace, la sobrecarga de Surface con onClick |
 
 #### Cómo se llama cada parte del contrato
 
@@ -275,7 +275,7 @@ Estado en Android según el contrato: `beta`.
 
 ## Ejemplos de uso
 
-#### Jetpack Compose · con enlace
+#### Jetpack Compose · Con enlace
 
 ```kotlin
 AnnouncementBar(
@@ -287,7 +287,7 @@ AnnouncementBar(
 )
 ```
 
-#### Jetpack Compose · nombre accesible sin emoji
+#### Jetpack Compose · Nombre accesible sin emoji
 
 ```kotlin
 val nombre = listOfNotNull(message.sinEmoji(), linkLabel).joinToString(". ")
@@ -377,6 +377,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 07/12/2026 | Beta | Primera versión, desde el inventario del Cintillo de Android e iOS (CDS-T103) |
+| 0.1.1 | 15/12/2026 | Beta | Subtítulos de «Código» con mayúscula, como los de las demás guías: el site juntaba «Con enlace» de web y «con enlace» de las apps en dos secciones con el mismo id |
 
 ## Contrato completo · JSON
 
@@ -537,5 +538,5 @@ Contenido íntegro de `componentes/announcement-bar/announcement-bar.contrato.js
 |---|---|
 | `componentes/announcement-bar/announcement-bar.contrato.json` | `caba4323a1aca659a450b0857633939e13b98cec` |
 | `componentes/announcement-bar/announcement-bar.guia.md` | `e5eb64a9c4efdba0a493748b22349577b275a195` |
-| `componentes/announcement-bar/announcement-bar.android.md` | `a0522954e88521f55faa442e18216498725ae381` |
+| `componentes/announcement-bar/announcement-bar.android.md` | `0563c202243e5683d18facce86f3dcc8b17c3f0b` |
 | `tokens/componentes/announcement-bar.tokens.json` | `3ae2b71f98e94d2cd8fd91320f0b92b01cf8d7ce` |

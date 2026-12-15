@@ -6,16 +6,16 @@ technologies:
   chakra-ui:
     name: Chakra UI
     status: beta
-    version: 0.3.0
-    updated: 12/12/2026
-    base: RadioGroup de Chakra UI v3 (RadioGroup.Root, RadioGroup.Label, RadioGroup.Item, RadioGroup.ItemHiddenInput, RadioGroup.ItemContext, RadioGroup.ItemText), con la receta del DS y DsRadioGroup.Radio como parte hijo
+    version: 0.3.2
+    updated: 15/12/2026
+    base: DsRadioGroup de @coppel/dsdd/componentes, sobre RadioGroup de Chakra UI v3 (RadioGroup.Root, RadioGroup.Label, RadioGroup.Item, RadioGroup.ItemHiddenInput, RadioGroup.ItemContext, RadioGroup.ItemText), con la receta del DS y DsRadioGroup.Radio como parte hijo
 ---
 
 # RadioGroup · Web
 
 ## Cómo se llama cada parte del contrato
 
-| Contrato | Implementación web |
+| Contrato | `DsRadioGroup` (`@coppel/dsdd/componentes`) |
 |---|---|
 | `componentId` | `data-testid` en `RadioGroup.Root` |
 | `data.label` | `RadioGroup.Label` (leyenda del grupo; con `config.labelHidden`, en `VisuallyHidden`) |
@@ -82,6 +82,8 @@ technologies:
 ### Básico
 
 ```jsx
+import { DsRadioGroup } from '@coppel/dsdd/componentes'
+
 <DsRadioGroup
   label="Método de envío"
   defaultValue="estandar"
@@ -129,3 +131,4 @@ const [envio, setEnvio] = useState('')
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.3.0 | 12/12/2026 | Beta | Componente implementado (DsRadioGroup + DsRadioGroup.Radio); receta, historias y cobertura completas |
 | 0.3.1 | 13/12/2026 | Beta | La frontera con el SegmentedButton en «Cuándo no usarlo» y el contrato 0.2.4 (CDS-T126). Sin cambios en esta plataforma |
+| 0.3.2 | 15/12/2026 | Beta | La tabla y los ejemplos nombran el componente del paquete (`DsRadioGroup` de `@coppel/dsdd/componentes`) |

@@ -179,7 +179,7 @@ const LEER_ACCESIBLE = `function(v){ var c = ${JSON.stringify(CENTINELA)}, todos
   return { ids: todos.filter(function(e){ return e.getAttribute('data-testid') === c }).length,
     ocultos: todos.filter(function(e){ return e.getAttribute('aria-hidden') === 'true' || /^(presentation|none)$/.test(e.getAttribute('role') || '') }).length } }`
 const accesiblesVistos = new Set()
-async function porAccesible(nombre, historia, campo, { args = {}, accion = null, hijo = null, prop = undefined } = {}) {
+async function porAccesible(nombre, historia, campo, { args = {}, accion = null, hijo = null, prop = undefined, valores = null, rol = null, texto = null } = {}) {
   const id = hijo || actual, clave = campo === 'componentId' ? 'componentId' : 'accessibility.' + campo
   const def = campo === 'componentId' ? null : (contrato(id).accessibility.properties || []).find((x) => x.name === campo)
   if (campo !== 'componentId' && !def) throw new Error(`porAccesible(${nombre}): ${id} no tiene accessibility.${campo}`)
@@ -197,6 +197,15 @@ async function porAccesible(nombre, historia, campo, { args = {}, accion = null,
   } else if (def.type === 'boolean') {
     const si = await lee(true), no = await lee(false)
     comprobar(`${nombre} accessibility.${campo}: con true se oculta más a la tecnología de apoyo que con false`, !!si && !!no && si.ocultos > no.ocultos, si && no ? `${si.ocultos} y ${no.ocultos}` : 'no se pintó')
+  } else if (def.type === 'number') {
+    // Un número (headingLevel, tanda T4): un centinela de texto no vale. Se pinta con cada valor de `valores` (sin ellos, el default) y
+    // el árbol de Chrome tiene que tener un nodo con ese nivel (`level`), del rol `rol` y con `texto` en su nombre, si se dan
+    for (const valor of valores || [def.default]) {
+      const r = await lee(valor), arbol = r ? await pg.accesibilidad() : []
+      const nodos = arbol.filter((n) => (!rol || n.rol === rol) && (!texto || n.nombre.includes(texto)))
+      comprobar(`${nombre} accessibility.${campo}=${valor}: llega al árbol de Chrome como su nivel`, !!r && nodos.some((n) => n.nivel === Number(valor)),
+        r ? `niveles en el árbol: ${nodos.map((n) => n.rol + ' ' + n.nivel).join(', ') || 'ningún nodo'}` : 'no se pintó')
+    }
   } else {
     const r = await lee(CENTINELA), arbol = r ? await pg.accesibilidad() : []
     const donde = arbol.filter((n) => n.nombre.includes(CENTINELA) || n.descripcion.includes(CENTINELA)).map((n) => n.rol)

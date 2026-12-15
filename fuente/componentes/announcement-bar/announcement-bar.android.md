@@ -6,8 +6,8 @@ technologies:
   jetpack-compose:
     name: Jetpack Compose
     status: beta
-    version: 0.1.0
-    updated: 07/12/2026
+    version: 0.1.1
+    updated: 15/12/2026
     base: Surface propia del DS a todo el ancho, con un Row centrado; con enlace, la sobrecarga de Surface con onClick
 ---
 
@@ -52,7 +52,7 @@ technologies:
 
 ## Código
 
-### Jetpack Compose · con enlace
+### Jetpack Compose · Con enlace
 
 ```kotlin
 AnnouncementBar(
@@ -64,7 +64,7 @@ AnnouncementBar(
 )
 ```
 
-### Jetpack Compose · nombre accesible sin emoji
+### Jetpack Compose · Nombre accesible sin emoji
 
 ```kotlin
 val nombre = listOfNotNull(message.sinEmoji(), linkLabel).joinToString(". ")
@@ -79,3 +79,4 @@ Surface(
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 07/12/2026 | Beta | Primera versión, desde el inventario del Cintillo de Android e iOS (CDS-T103) |
+| 0.1.1 | 15/12/2026 | Beta | Subtítulos de «Código» con mayúscula, como los de las demás guías: el site juntaba «Con enlace» de web y «con enlace» de las apps en dos secciones con el mismo id |

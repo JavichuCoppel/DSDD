@@ -16,7 +16,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { build } from 'esbuild'
-import { recetaTooltip, referencias } from './recetas.mjs'
+import { referencias } from './recetas.mjs'
 import { iconosDelSite } from './iconos-site.mjs'
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
@@ -48,7 +48,32 @@ function completas() {
     if (!fs.existsSync(path.join(RAIZ, 'storybook', 'scripts', 'cobertura', `${id}.mjs`))) faltas.push(`faltan sus comprobaciones: storybook/scripts/cobertura/${id}.mjs`)
   }
   for (const id of vivos) if (!piezas.some((p) => p.id === id)) faltas.push(`storybook/src/vivos/${id}.jsx no tiene pieza (herramientas/componentes/piezas/${id}.mjs)`)
+  // Lo que exporta un web/Ds*.jsx (DsToastRegion, además de DsToast) tiene que salir en web/index.js: si no, no llega al paquete
+  for (const f of fs.readdirSync(path.join(RAIZ, 'web')).filter((x) => /^Ds\w+\.jsx$/.test(x))) {
+    const nombres = [...fs.readFileSync(path.join(RAIZ, 'web', f), 'utf8').matchAll(/^export (?:const|function) (Ds\w+)/gm)].map((m) => m[1])
+    for (const n of nombres) if (!new RegExp(`export \\{ ${n} \\} from './${f.replace('.', '\\.')}'`).test(indice)) faltas.push(`web/index.js no exporta ${n} (de web/${f})`)
+  }
+  faltas.push(...guiasWeb())
   if (faltas.length) { console.error('✗ piezas incompletas:\n  ' + faltas.join('\n  ')); process.exit(1) }
+}
+// La guía web de un componente vivo, y la de cada hijo suyo (`partOf`), describe el componente del paquete: sus ejemplos importan de
+// `@coppel/dsdd/componentes`, nunca de la raíz del paquete, y ya no dice que son de referencia «sin compilar» (T3: dos guías vivas se
+// quedaron con Chakra a pelo y solo se vio a mano, antes de la tag).
+function guiasWeb() {
+  const COMP = path.join(RAIZ, 'fuente', 'componentes'), faltas = []
+  const ids = fs.readdirSync(COMP).filter((d) => fs.existsSync(path.join(COMP, d, `${d}.contrato.json`)))
+  const vivos = new Set(piezas.map((p) => p.id))
+  for (const id of ids) {
+    const padre = leerContrato(id).partOf
+    if (!vivos.has(id) && !vivos.has(padre)) continue
+    const ruta = path.join(COMP, id, `${id}.web.md`)
+    if (!fs.existsSync(ruta)) continue
+    const t = fs.readFileSync(ruta, 'utf8'), r = `fuente/componentes/${id}/${id}.web.md`
+    if (!t.includes('@coppel/dsdd/componentes')) faltas.push(`${r}: componente vivo y su guía web no importa de @coppel/dsdd/componentes`)
+    if (/sin compilar/i.test(t)) faltas.push(`${r}: componente vivo y su guía web dice «sin compilar»`)
+    if (/from ['"]@coppel\/dsdd['"]/.test(t)) faltas.push(`${r}: componente vivo y su guía web importa de la raíz de @coppel/dsdd`)
+  }
+  return faltas
 }
 completas()
 
@@ -57,9 +82,8 @@ async function recetas() {
   const { dsddConfig } = await import(pathToFileURL(path.join(RAIZ, 'generado', 'tokens', 'chakra', 'dsdd-chakra.mjs')).href)
   const { ref } = referencias(dsddConfig)
   const r = {}
-  const tema = { recipes: {}, slotRecipes: { dsddTooltip: 'tooltip' } }
+  const tema = { recipes: {}, slotRecipes: {} }
   for (const p of piezas) { r[p.id] = p.receta(leerContrato(p.id), ref); tema[p.tema.tipo][p.tema.clave] = p.id }
-  r.tooltip = recetaTooltip(ref)
   return [CABECERA, `export const recetas = ${JSON.stringify(r, null, 2)}`, '',
     ...piezas.flatMap((p) => (p.exportar ? p.exportar() : [])), '',
     '// Cómo se registra cada receta en el sistema de Chakra (web/sistema.jsx): clave del tema → id de la receta',
@@ -70,7 +94,8 @@ async function recetas() {
 const ICONOS = { cargando: 'loader', borrar: 'close', contrasena: 'visibility', error: 'alert-info', checkmark: 'check-mark', userProfile: 'user-profile',
   lupa: 'loupe-search', // search-field (T2)
   menos: 'remove', mas: 'add', subirFlecha: 'chevron-up', bajarFlecha: 'chevron-abajo', eliminar: 'delete', aviso: 'alert-warning', // number-field (T2)
-  desplegar: 'chevron-down', anterior: 'chevron-left', siguiente: 'chevron-right', calendario: 'calendar', marca: 'check' } // select, date-picker y opciones (T3)
+  desplegar: 'chevron-down', anterior: 'chevron-left', siguiente: 'chevron-right', calendario: 'calendar', marca: 'check', // select, date-picker y opciones (T3)
+  info: 'info' } // el tono informativo de alert y toast (T4); los demás tonos ya están: checkmark, error y aviso
 function iconos() {
   const site = iconosDelSite(RAIZ), trazos = {}
   for (const [nombre, clave] of Object.entries(ICONOS)) {

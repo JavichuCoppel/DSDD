@@ -391,11 +391,11 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.4.0 | 12/12/2026 | RadioGroup.Item de Chakra UI v3 (RadioGroup.Item, RadioGroup.ItemHiddenInput, RadioGroup.ItemContext, RadioGroup.ItemText), con la receta del DS y sin RadioGroup.ItemIndicator ni RadioGroup.ItemControl |
+| Chakra UI | beta | 0.4.1 | 15/12/2026 | DsRadioGroup.Radio de @coppel/dsdd/componentes, sobre RadioGroup.Item de Chakra UI v3 (RadioGroup.Item, RadioGroup.ItemHiddenInput, RadioGroup.ItemContext, RadioGroup.ItemText), con la receta del DS y sin RadioGroup.ItemIndicator ni RadioGroup.ItemControl |
 
 ##### Cómo se llama cada parte del contrato
 
-| Contrato | Implementación web |
+| Contrato | `DsRadioGroup.Radio` (`@coppel/dsdd/componentes`) |
 |---|---|
 | `componentId` | `data-testid` en `RadioGroup.Item` |
 | `data.value` | `value` en `RadioGroup.Item` |
@@ -430,6 +430,8 @@ No hay propiedades solo-web adicionales.
 #### Ejemplos de uso
 
 ```jsx
+import { DsRadioGroup } from '@coppel/dsdd/componentes'
+
 <DsRadioGroup.Radio
   value="express"
   label="Express"
@@ -513,6 +515,7 @@ Ninguna.
 | 0.2.0 | 13/11/2026 | Beta | Parte del RadioGroup (`partOf`): sin página ni spec propias, su API va en las del grupo |
 | 0.3.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.4.0 | 12/12/2026 | Beta | Componente implementado como DsRadioGroup.Radio; descripción real de control visual, halo, dot y atributos ARIA |
+| 0.4.1 | 15/12/2026 | Beta | La tabla y los ejemplos nombran el componente del paquete (`DsRadioGroup.Radio` de `@coppel/dsdd/componentes`) |
 
 #### Contrato completo · JSON
 
@@ -805,11 +808,11 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.3.0 | 12/12/2026 | RadioGroup de Chakra UI v3 (RadioGroup.Root, RadioGroup.Label, RadioGroup.Item, RadioGroup.ItemHiddenInput, RadioGroup.ItemContext, RadioGroup.ItemText), con la receta del DS y DsRadioGroup.Radio como parte hijo |
+| Chakra UI | beta | 0.3.2 | 15/12/2026 | DsRadioGroup de @coppel/dsdd/componentes, sobre RadioGroup de Chakra UI v3 (RadioGroup.Root, RadioGroup.Label, RadioGroup.Item, RadioGroup.ItemHiddenInput, RadioGroup.ItemContext, RadioGroup.ItemText), con la receta del DS y DsRadioGroup.Radio como parte hijo |
 
 #### Cómo se llama cada parte del contrato
 
-| Contrato | Implementación web |
+| Contrato | `DsRadioGroup` (`@coppel/dsdd/componentes`) |
 |---|---|
 | `componentId` | `data-testid` en `RadioGroup.Root` |
 | `data.label` | `RadioGroup.Label` (leyenda del grupo; con `config.labelHidden`, en `VisuallyHidden`) |
@@ -853,6 +856,8 @@ Estado en Web según el contrato: `beta`.
 #### Básico
 
 ```jsx
+import { DsRadioGroup } from '@coppel/dsdd/componentes'
+
 <DsRadioGroup
   label="Método de envío"
   defaultValue="estandar"
@@ -955,6 +960,7 @@ Ninguna.
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.3.0 | 12/12/2026 | Beta | Componente implementado (DsRadioGroup + DsRadioGroup.Radio); receta, historias y cobertura completas |
 | 0.3.1 | 13/12/2026 | Beta | La frontera con el SegmentedButton en «Cuándo no usarlo» y el contrato 0.2.4 (CDS-T126). Sin cambios en esta plataforma |
+| 0.3.2 | 15/12/2026 | Beta | La tabla y los ejemplos nombran el componente del paquete (`DsRadioGroup` de `@coppel/dsdd/componentes`) |
 
 ## Contrato completo · JSON
 
@@ -1194,9 +1200,9 @@ Contenido íntegro de `componentes/radio-group/radio-group.contrato.json`, con S
 |---|---|
 | `componentes/radio-group/radio-group.contrato.json` | `0d2732df6cb62f3df1a9ac17c01b68c6a1aa3589` |
 | `componentes/radio-group/radio-group.guia.md` | `f92210351d919e9f4a03a645e7412a6aedb0e171` |
-| `componentes/radio-group/radio-group.web.md` | `961809f6b9bae52163215fd51fac0cc674c1fd80` |
+| `componentes/radio-group/radio-group.web.md` | `8d2fb6956b720da243c33c5bbe0c3a4e64b25a1e` |
 | `tokens/componentes/radio-group.tokens.json` | `c02fdbac07ac9e0ef54103b0b3ada5c22c420990` |
 | `componentes/radio/radio.contrato.json` | `88a65aa888f38786fdd89639f49778f1817a482f` |
 | `componentes/radio/radio.guia.md` | `b68d6726c55a33e9faa9b0f67e999def66003bb4` |
-| `componentes/radio/radio.web.md` | `f0ce81e3da60ff2df168d5d5e7169020c8004d46` |
+| `componentes/radio/radio.web.md` | `068d863fca8d18a16162bd10e0fc3434307f2510` |
 | `tokens/componentes/radio.tokens.json` | `d34a0614f92fc067cf82944e645b0866931968e7` |

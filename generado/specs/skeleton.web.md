@@ -228,7 +228,7 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.3.0 | 10/12/2026 | DsSkeleton de @coppel/dsdd/componentes, chakra.span con una receta propia del DS |
+| Chakra UI | beta | 0.3.1 | 15/12/2026 | DsSkeleton de @coppel/dsdd/componentes, chakra.span con una receta propia del DS |
 
 #### Cómo se llama cada parte del contrato
 
@@ -255,8 +255,6 @@ Estado en Web según el contrato: `beta`.
 - La región que carga es responsabilidad de quien lo usa: su contenedor lleva `aria-busy="true"` mientras dura, y lo quita al pintar el contenido real.
 
 ## Ejemplos de uso
-
-> **Ejemplos de referencia, sin compilar.**
 
 #### Texto (varias líneas)
 
@@ -343,6 +341,7 @@ Ninguna.
 | 0.1.0 | 14/11/2026 | Beta | Primera versión, desde el inventario de los Figma de producción |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.3.0 | 10/12/2026 | Beta | Componente implementado (`DsSkeleton`): recipe `dsddSkeleton`, variante `text` con div contenedor y N spans internos; último tramo al 60 % (`ULTIMA_LINEA`), animación `dsddPulso` global |
+| 0.3.1 | 15/12/2026 | Beta | Los ejemplos de «Código» son los del componente del paquete: ya no llevan el aviso de que eran solo de referencia |
 
 ## Contrato completo · JSON
 
@@ -447,5 +446,5 @@ Contenido íntegro de `componentes/skeleton/skeleton.contrato.json`, con SHA-1 `
 |---|---|
 | `componentes/skeleton/skeleton.contrato.json` | `6247435175a9ceffc64170a32c722c0627759adf` |
 | `componentes/skeleton/skeleton.guia.md` | `493034e55083e6ae520553cab6706338db7e985c` |
-| `componentes/skeleton/skeleton.web.md` | `f60a71d746b0acbc1570024a40c034a643de3c40` |
+| `componentes/skeleton/skeleton.web.md` | `25ede57d4fddd40fe5016ff1d3a202a239cf9283` |
 | `tokens/componentes/skeleton.tokens.json` | `4d58408de1787daef0649290081da3fed6e1b361` |
