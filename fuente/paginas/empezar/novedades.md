@@ -9,6 +9,10 @@ Cada versión de la fuente de verdad, con lo que cambió. Se genera de las versi
 cada número, en [Estados y versiones](#/empezar/estados-y-versiones); los cambios de un componente, en su ficha, pestaña Historial.
 Lo anterior al 03/11/2026, en el [historial del site anterior](#/empezar/historial-site-anterior).
 
+## 15 de diciembre de 2026
+
+- **v11.0.0** · SegmentedButton: type image (la imagen sola, sin énfasis), fuera el logotipo junto a la etiqueta, ninguna palabra se parte y texto grande.
+
 ## 14 de diciembre de 2026
 
 - **v10.12.0** · SegmentedButton: icono o logotipo delante del texto y etiqueta en dos líneas.

@@ -11,7 +11,7 @@ import { contrato } from '../recetas.mjs'
 
 export const tema = { tipo: 'slotRecipes', clave: 'dsddSegmentedButton' }
 
-export const PARTES_SEGMENTED_BUTTON = ['root', 'indicator', 'item', 'itemText', 'row', 'leading', 'logo', 'detail']
+export const PARTES_SEGMENTED_BUTTON = ['scroller', 'root', 'indicator', 'item', 'itemText', 'row', 'leading', 'image', 'detail']
 
 export function receta(c, ref) {
   const id = 'segmented-button', idItem = 'segmented-button-item'
@@ -24,17 +24,32 @@ export function receta(c, ref) {
   }
 
   const base = {
+    // El contenedor propio del carril (texto grande, 14/12/2026): si el carril no cabe, se desplaza en horizontal aquí dentro, y nunca la
+    // página ni el contenido de al lado. overflow-y hidden: con overflow-x auto, el visible de y pasaría a auto
+    scroller: {
+      display: 'inline-block',
+      verticalAlign: 'top',
+      maxWidth: '100%',
+      overflowX: 'auto',
+      overflowY: 'hidden',
+    },
     // SegmentGroup.Root — el carril del grupo
     root: {
       // Una rejilla de columnas iguales: sin fullWidth, cada segmento mide lo que el más ancho (contrato, config.fullWidth); con flex
-      // cada uno medía lo suyo
+      // cada uno medía lo suyo. Cuando no caben (letra grande), las pistas 1fr se quedan cada una en su mínimo: el suelo
+      // --dsdd-sb-col-min, el mínimo del segmento más ancho, lo mide DsSegmentedButton. Sin él, minmax(auto, 1fr) es 1fr
       display: 'inline-grid',
       gridAutoFlow: 'column',
-      gridAutoColumns: '1fr',
+      gridAutoColumns: 'minmax(var(--dsdd-sb-col-min, auto), 1fr)',
       alignItems: 'stretch',
       position: 'relative',
-      // Alto mínimo, no fijo: con la etiqueta en dos líneas el carril crece (contrato 0.2.0, 14/12/2026)
-      minHeight: ref(`${id}.height`),
+      // border-box: con fullWidth (width 100 %), el relleno y el borde van dentro del contenedor; con content-box el carril se salía
+      // 2 × padding-horizontal + 2 × border-width (34 px a 328, 14/12/2026). El alto mínimo suma relleno y borde para que el carril
+      // mida lo mismo que antes. Alto mínimo, no fijo: con la etiqueta en dos líneas el carril crece (contrato 0.2.0)
+      boxSizing: 'border-box',
+      // Ninguna palabra se sale de su segmento: el carril mide como mínimo lo que piden sus segmentos (y si no cabe, se desplaza)
+      minWidth: 'min-content',
+      minHeight: `calc(${ref(`${id}.height`)} + 2 * ${ref(`${id}.padding`)} + 2 * ${ref(`${id}.border-width`)})`,
       padding: ref(`${id}.padding`),
       paddingInlineStart: ref(`${id}.padding-horizontal`),
       paddingInlineEnd: ref(`${id}.padding-horizontal`),
@@ -71,7 +86,7 @@ export function receta(c, ref) {
       justifyContent: 'center',
       paddingInline: ref(`${id}.padding-horizontal`),
       paddingBlock: ref(`${id}.padding-vertical`),
-      minWidth: 0,
+      // min-width auto (el de la rejilla): el segmento crece como mínimo hasta su palabra más larga, también con la letra ampliada
       cursor: 'pointer',
       userSelect: 'none',
       zIndex: 1,
@@ -105,8 +120,8 @@ export function receta(c, ref) {
         cursor: 'not-allowed',
         color: ref(`${idItem}.unselected.text.disabled`),
         opacity: 1,
-        // El logotipo no se tiñe: deshabilitado, baja de opacidad
-        '& [data-dsdd-sb-logo]': { opacity: ref(`${idItem}.logo.disabled-opacity`) },
+        // La imagen no se tiñe: deshabilitada, baja de opacidad (config.type image, contrato 0.3.0)
+        '& [data-dsdd-sb-image]': { opacity: ref(`${idItem}.image.disabled-opacity`) },
       },
     },
     // SegmentGroup.ItemText — el label y el contenedor de label+detail
@@ -115,14 +130,16 @@ export function receta(c, ref) {
       flexDirection: 'column',
       alignItems: 'center',
       pointerEvents: 'none',
-      // La etiqueta nunca se recorta: si no cabe se parte en dos líneas entre palabras, centrada; overflow-wrap anywhere es la red de
-      // seguridad si una palabra sola no cabe (texto ampliado, WCAG 1.4.4)
+      // La etiqueta nunca se recorta: si no cabe se parte en dos líneas, solo entre palabras, centrada. Nunca dentro de una palabra
+      // (responsable del DSDD, 14/12/2026: «Nunca partir una palabra»): si una no cabe en su segmento, el contrato manda menos segmentos o etiquetas
+      // más cortas. Antes, overflow-wrap anywhere la partía como red de seguridad
       whiteSpace: 'normal',
       textAlign: 'center',
-      overflowWrap: 'anywhere',
+      overflowWrap: 'normal',
+      wordBreak: 'normal',
       hyphens: 'manual',
     },
-    // La línea de la etiqueta, con el icono o el logotipo delante, centrados en el alto de la etiqueta
+    // La línea de la etiqueta, con el icono delante, centrado en el alto de la etiqueta
     row: {
       display: 'inline-flex',
       alignItems: 'center',
@@ -137,15 +154,19 @@ export function receta(c, ref) {
       fontSize: ref(`${id}.leading.icon-size`),
       '& svg': { width: '1em', height: '1em' },
     },
-    // data.logo: no se tiñe; versión clara u oscura según el fondo (onLight / onDark)
-    logo: {
+    // data.image (config.type image): sola, sin teñir, de image.height de alto y como mucho el ancho del segmento sin su relleno; si es
+    // más ancha se reduce entera (el svg conserva su proporción; un img, object-fit contain). Versión clara u oscura según el fondo
+    image: {
       display: 'inline-flex',
-      flexShrink: 0,
-      height: ref(`${id}.logo.height`),
-      '& svg, & img': { height: '100%', width: 'auto' },
-      '&[data-dsdd-sb-logo=dark]': { display: 'none' },
-      '.dark &[data-dsdd-sb-logo=dark]': { display: 'inline-flex' },
-      '.dark &[data-dsdd-sb-logo=light]': { display: 'none' },
+      alignItems: 'center',
+      justifyContent: 'center',
+      height: ref(`${id}.image.height`),
+      maxWidth: '100%',
+      minWidth: 0,
+      '& svg, & img': { height: '100%', width: 'auto', maxWidth: '100%', objectFit: 'contain' },
+      '&[data-dsdd-sb-image=dark]': { display: 'none' },
+      '.dark &[data-dsdd-sb-image=dark]': { display: 'inline-flex' },
+      '.dark &[data-dsdd-sb-image=light]': { display: 'none' },
     },
     // Slot extra para el texto de detalle (config.type detail)
     // El color lo hereda del item (ya cambia con data-state=checked y data-disabled)
@@ -161,6 +182,7 @@ export function receta(c, ref) {
     // config.fullWidth: los ítems se reparten el ancho
     fullWidth: {
       true: {
+        scroller: { display: 'block', width: '100%' },
         root: { display: 'grid', width: '100%' },
       },
       false: {},
@@ -176,14 +198,11 @@ export function receta(c, ref) {
           '&[data-state=checked]': {
             color: ref(`${idItem}.emphasized.text.default`),
           },
-          // Sobre el relleno de marca, la versión del logotipo para fondo oscuro
-          '&[data-state=checked] [data-dsdd-sb-logo=dark]': { display: 'inline-flex' },
-          '&[data-state=checked] [data-dsdd-sb-logo=light]': { display: 'none' },
         },
       },
       false: {},
     },
-    // config.type: solo afecta a la visibilidad del icono (el item en sí es el mismo)
+    // config.type: el tamaño del icono solo y el ancho de la imagen sola (el item en sí es el mismo)
     type: {
       text: {},
       detail: {},
@@ -191,6 +210,11 @@ export function receta(c, ref) {
         item: {
           fontSize: ref(`${id}.icon-size`),
         },
+      },
+      // La imagen no pasa del segmento: el texto del item ocupa su ancho y la imagen, como mucho, ese
+      image: {
+        item: { minWidth: 0 },
+        itemText: { width: '100%', minWidth: 0 },
       },
     },
   }
@@ -212,7 +236,8 @@ export function tipos(valores) {
   return `export interface DsSegmentedButtonItemProps extends HTMLAttributes<HTMLElement> {
   /** data.value: el valor que identifica la opción (required) */ value: string
   /** data.icon: icono de la librería, como elemento. Con config.type icon, solo; con text o detail, delante de la etiqueta */ icon?: ReactNode
-  /** data.logo: logotipo de la librería delante de la etiqueta, en sus dos versiones (no con icon ni con config.type icon) */ logo?: { onLight: ReactNode; onDark: ReactNode }
+  /** data.image: la imagen sola de la opción (logotipo de la librería u otra), como elemento; solo con config.type image, sin icon ni detail */ image?: ReactNode
+  /** data.imageOnDark: la versión de image para fondo oscuro (en Coppel Dark, en todos los segmentos); obligatoria con un logotipo */ imageOnDark?: ReactNode
   /** data.label: nombre de la opción (required) */ label: string
   /** data.detail: texto de detalle debajo de la etiqueta (solo con config.type detail en el padre) */ detail?: string
   /** state.selected: si esta opción es la elegida (lo gestiona el padre) */ selected?: boolean
@@ -226,7 +251,7 @@ export interface DsSegmentedButtonProps extends Omit<HTMLAttributes<HTMLElement>
   /** events.onValueChange: se llama con el valor del segmento elegido */ onValueChange?: (valor: string) => void
   /** config.type: qué muestran los segmentos */ type?: ${valores('type')}
   /** config.fullWidth: ocupa todo el ancho de su contenedor */ fullWidth?: boolean
-  /** config.emphasized: el segmento elegido va relleno del color de marca */ emphasized?: boolean
+  /** config.emphasized: el segmento elegido va relleno del color de marca. No con type image: se ignora y se avisa en la consola */ emphasized?: boolean
   /** accessibility.label: nombre accesible del grupo (required si no hay título visible) */ 'aria-label'?: string
   /** componentId */ 'data-testid'?: string
   /** Solo en web: los DsSegmentedButton.Item que forman las opciones */ children?: React.ReactNode

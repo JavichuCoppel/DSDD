@@ -241,6 +241,8 @@ const roturas = [
   ['maxWords en algo que no es texto', 'C-PROP', () => conJson(C, (d) => { prop(d, 'config', 'size').maxWords = 3 })],
   ['accessibility en el formato anterior', 'C-CAMPO', () => conJson(C, (d) => { d.accessibility = d.accessibility.properties })],
   ['constraint hacia una propiedad que no existe', 'C-REF', () => conJson(C, (d) => { d.constraints.push({ when: { 'state.loading': true }, require: { anyOf: ['data.startIcon', 'data.endIcon'] }, severity: 'error', message: 'Restricción de prueba.' }); d.constraints[0].require.anyOf = ['data.startIcon', 'data.icono'] })],
+  ['constraint con un valor que su propiedad no admite', 'C-VALOR', () => conJson('componentes/segmented-button/segmented-button.contrato.json', (d) => { d.constraints[0].when['config.type'] = 'imagen' })],
+  ['constraint que compara un boolean con un texto', 'C-VALOR', () => conJson('componentes/segmented-button/segmented-button.contrato.json', (d) => { d.constraints[0].when = { 'config.fullWidth': 'true' } })],
   ['constraint sin severity', 'C-RESTRICCION', () => conJson(C, (d) => { d.constraints.push({ when: { 'state.loading': true }, require: { anyOf: ['data.startIcon', 'data.endIcon'] }, severity: 'error', message: 'Restricción de prueba.' }); delete d.constraints[0].severity })],
   ['validation en algo que no es un campo', 'C-CAMPO', () => conJson(C, (d) => { d.validation = { checks: ['required'], showOn: 'blur', sets: 'state.disabled', message: 'data.label' } })],
   ['parte de anatomy que no está en la guía', 'C-ANATOMIA', () => conJson(C, (d) => { d.anatomy.push({ name: 'sombra', kind: 'container', description: 'Prueba' }) })],

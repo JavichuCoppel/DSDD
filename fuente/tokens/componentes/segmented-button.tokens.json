@@ -1,6 +1,6 @@
 {
   "segmented-button": {
-    "$description": "Tokens del SegmentedButton. Regla: componente → semántico → primitivo. Propuesta de /dsdd (13/12/2026, CDS-T126; frontera «como Lyft, solo elegir»): el contenedor, un carril con aspecto de campo, y las medidas de los segmentos; cada segmento se pinta con los tokens segmented-button-item.*. Son los mismos en Web, Android e iOS. Desde el 14/12/2026, también el icono o el logotipo delante de la etiqueta (leading.* y logo.*).",
+    "$description": "Tokens del SegmentedButton. Regla: componente → semántico → primitivo. Propuesta de /dsdd (13/12/2026, CDS-T126; frontera «como Lyft, solo elegir»): el contenedor, un carril con aspecto de campo, y las medidas de los segmentos; cada segmento se pinta con los tokens segmented-button-item.*. Son los mismos en Web, Android e iOS. Desde el 14/12/2026, también el icono delante de la etiqueta (leading.*) y la imagen sola de config.type image (image.*).",
     "bg": {
       "$type": "color",
       "$value": "{surface.background.subtle}",
@@ -49,14 +49,14 @@
     "icon-size": {
       "$type": "dimension",
       "$value": "{size.icon.md}",
-      "$description": "Tamaño del icono con config.type icon, el icono solo en el segmento. El de delante de la etiqueta es leading.icon-size."
+      "$description": "Tamaño del icono con config.type icon, el icono solo en el segmento. El de delante de la etiqueta es leading.icon-size; la imagen de config.type image mide de alto lo mismo (image.height)."
     },
     "leading": {
-      "$description": "Lo de delante de la etiqueta con config.type text o detail: un icono (data.icon) o un logotipo (data.logo) del SegmentedButtonItem, en la línea de la etiqueta. Son los valores del Button md, que lleva su icono delante del texto con la misma letra.",
+      "$description": "Lo de delante de la etiqueta con config.type text o detail: el icono (data.icon) del SegmentedButtonItem, en la línea de la etiqueta. Son los valores del Button md, que lleva su icono delante del texto con la misma letra.",
       "gap": {
         "$type": "dimension",
         "$value": "{spacing.8}",
-        "$description": "Hueco entre el icono o el logotipo y la etiqueta, el del Button md (button.size.md.gap). No es segmented-button.gap, que separa dos segmentos."
+        "$description": "Hueco entre el icono y la etiqueta, el del Button md (button.size.md.gap). No es segmented-button.gap, que separa dos segmentos."
       },
       "icon-size": {
         "$type": "dimension",
@@ -64,12 +64,12 @@
         "$description": "Tamaño del icono delante de la etiqueta, el del Button md (button.size.md.icon-size) con la etiqueta de 14. No es segmented-button.icon-size, el del icono solo de config.type icon."
       }
     },
-    "logo": {
-      "$description": "El logotipo delante de la etiqueta (data.logo del SegmentedButtonItem), una instancia de [DSDD] Icons, Spots & Assets › Logos.",
+    "image": {
+      "$description": "La imagen sola de config.type image (data.image del SegmentedButtonItem): un logotipo de [DSDD] Icons, Spots & Assets › Logos u otra imagen, en lugar del icono y la etiqueta.",
       "height": {
         "$type": "dimension",
-        "$value": "{size.icon.sm}",
-        "$description": "Alto del logotipo: el del icono de delante (leading.icon-size), para que un segmento con icono y otro con logotipo tengan la etiqueta a la misma altura. El ancho sale de sus proporciones, como top-bar.logo.height."
+        "$value": "{size.icon.md}",
+        "$description": "Alto de la imagen, el del icono solo (icon-size): el contenido del segmento mide 28 con el carril de 40, y deja 4 de aire arriba y abajo. El ancho sale de sus proporciones, como top-bar.logo.height, y como mucho es el del segmento sin su relleno (padding-horizontal a cada lado): si es más ancha, se reduce entera."
       }
     },
     "font-family": {

@@ -3,9 +3,9 @@
   "schemaVersion": "1.3.0",
   "id": "segmented-button-item",
   "name": "SegmentedButtonItem",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "category": "inputs",
-  "description": "Ofrece una de las opciones de un SegmentedButton, con su etiqueta, su etiqueta y un texto de detalle, o solo su icono, y dice si es la elegida. Delante de la etiqueta puede llevar un icono o un logotipo. Nunca se usa suelto: vive dentro del SegmentedButton, que es quien guarda la opción elegida.",
+  "description": "Ofrece una de las opciones de un SegmentedButton, con su etiqueta, su etiqueta y un texto de detalle, solo su icono o solo una imagen, y dice si es la elegida. Delante de la etiqueta puede llevar un icono. Nunca se usa suelto: vive dentro del SegmentedButton, que es quien guarda la opción elegida.",
   "partOf": "segmented-button",
   "owner": "Equipo DSDD",
   "platforms": {
@@ -28,22 +28,22 @@
       "description": "El icono de la opción, de la librería. Con config.type icon del SegmentedButton, solo y en lugar del texto: data.label no se ve y es el nombre accesible. Con config.type text o detail, delante de la etiqueta y centrado en su alto, de segmented-button.leading.icon-size: es decorativo, porque la etiqueta se ve y es el nombre accesible."
     },
     {
-      "name": "logo",
-      "kind": "icon",
-      "presentWhen": "data.logo",
-      "description": "El logotipo de una marca, delante de la etiqueta y centrado en su alto, en el sitio del icono (config.type text o detail del SegmentedButton): una instancia de [DSDD] Icons, Spots & Assets › Logos en su versión compacta, nunca dibujada ni teñida, del alto segmented-button.logo.height. Es decorativo: la etiqueta se ve y es el nombre accesible."
+      "name": "image",
+      "kind": "indicator",
+      "presentWhen": "data.image",
+      "description": "La imagen de la opción, sola y en lugar del texto (config.type image del SegmentedButton): un logotipo de [DSDD] Icons, Spots & Assets › Logos, en cualquiera de sus versiones, u otra imagen, como el sello de un medio de pago. Centrada, de segmented-button.image.height de alto y el ancho de sus proporciones, como mucho el del segmento sin su relleno: si es más ancha, se reduce entera; nunca se recorta, se deforma ni se tiñe. En Coppel Dark y sobre el relleno de marca va su versión para fondo oscuro (data.imageOnDark). data.label no se ve y es el nombre accesible del segmento: la imagen no tiene nombre propio."
     },
     {
       "name": "label",
       "kind": "text",
       "required": true,
-      "description": "El nombre de la opción, nunca recortado: si no cabe en una línea, se parte en dos entre palabras, nunca dentro de una, centrado, y el segmento crece. Con el icono o el logotipo delante si los hay. Con config.type icon no se ve: es el nombre accesible del segmento."
+      "description": "El nombre de la opción, nunca recortado: si no cabe en una línea, se parte en dos entre palabras, nunca dentro de una, centrado, y el segmento crece. Con el icono delante si lo hay. Con config.type icon o image no se ve: es el nombre accesible del segmento."
     },
     {
       "name": "detail",
       "kind": "text",
       "presentWhen": "data.detail",
-      "description": "El texto de detalle, debajo de la etiqueta y más pequeño (config.type detail del SegmentedButton): el dato que ayuda a decidir, como el importe de cada plazo. En una línea y nunca recortado, debajo de la etiqueta aunque esta se parta en dos. Con un icono o un logotipo delante, va centrado debajo de la etiqueta, sin icono propio."
+      "description": "El texto de detalle, debajo de la etiqueta y más pequeño (config.type detail del SegmentedButton): el dato que ayuda a decidir, como el importe de cada plazo. En una línea y nunca recortado, debajo de la etiqueta aunque esta se parta en dos. Con un icono delante, va centrado debajo de la etiqueta, sin icono propio."
     }
   ],
   "componentId": {
@@ -61,13 +61,19 @@
       "name": "icon",
       "type": "icon",
       "part": "icon",
-      "description": "Un icono de la librería del DSDD. Con config.type icon del SegmentedButton, solo y en lugar del texto, en todos los segmentos (home y store para la entrega a domicilio o en tienda). Con config.type text o detail, opcional, delante de la etiqueta; nunca con data.logo."
+      "description": "Un icono de la librería del DSDD. Con config.type icon del SegmentedButton, solo y en lugar del texto, en todos los segmentos (home y store para la entrega a domicilio o en tienda). Con config.type text o detail, opcional, delante de la etiqueta. Nunca con data.image."
     },
     {
-      "name": "logo",
-      "type": "icon",
-      "part": "logo",
-      "description": "Un logotipo de [DSDD] Icons, Spots & Assets › Logos delante de la etiqueta, en el sitio del icono y en su versión compacta, como el logo de Coppel apilado (logo / coppel, version=secondary) o el símbolo (logo / coppel-symbol). Solo con config.type text o detail del SegmentedButton, y nunca con data.icon."
+      "name": "image",
+      "type": "string",
+      "part": "image",
+      "description": "La imagen de la opción con config.type image del SegmentedButton, y entonces en todos los segmentos: un logotipo de [DSDD] Icons, Spots & Assets › Logos, también en su versión horizontal (logo / coppel), u otra imagen, como el sello de un medio de pago. Va sola: sin icono, sin detalle y con data.label como nombre accesible."
+    },
+    {
+      "name": "imageOnDark",
+      "type": "string",
+      "part": "image",
+      "description": "La versión de data.image para fondo oscuro, que se pinta en Coppel Dark, en todos los segmentos (con config.type image no hay énfasis primario). Con un logotipo, siempre: la de la librería (color=white, o color=positive en los que no la tienen). Con otra imagen que se vea bien en los dos fondos, como una foto, se puede omitir."
     },
     {
       "name": "label",
@@ -75,7 +81,7 @@
       "required": true,
       "part": "label",
       "maxWords": 2,
-      "description": "El nombre de la opción, de una o dos palabras y sin punto final («12 meses», «$500»). Se pinta entero, también con un icono o un logotipo delante: si no cabe en una línea, en dos, partido entre palabras; con config.type icon no se ve y es el nombre accesible («A domicilio»)."
+      "description": "El nombre de la opción, de una o dos palabras y sin punto final («12 meses», «$500»). Se pinta entero, también con un icono delante: si no cabe en una línea, en dos, partido entre palabras; con config.type icon o image no se ve y es el nombre accesible («A domicilio», «Coppel»)."
     },
     {
       "name": "detail",
@@ -143,13 +149,33 @@
     },
     {
       "when": {
-        "data.logo": true
+        "data.image": true
       },
       "require": {
         "absent": "data.icon"
       },
       "severity": "error",
-      "message": "Delante de la etiqueta va un icono o un logotipo, no los dos: ocupan el mismo sitio."
+      "message": "Con imagen, el segmento no lleva icono: la imagen va sola, en lugar del icono y la etiqueta."
+    },
+    {
+      "when": {
+        "data.image": true
+      },
+      "require": {
+        "absent": "data.detail"
+      },
+      "severity": "error",
+      "message": "Con imagen, el segmento no lleva detalle: la imagen va sola, y el dato que ayuda a decidir pide config.type detail."
+    },
+    {
+      "when": {
+        "data.imageOnDark": true
+      },
+      "require": {
+        "present": "data.image"
+      },
+      "severity": "error",
+      "message": "La versión para fondo oscuro es de una imagen: sin data.image no hay nada que cambiar."
     }
   ],
   "content": {
@@ -158,15 +184,16 @@
   "rules": {
     "always": [
       "Dentro de un SegmentedButton, siempre: él guarda la opción elegida y avisa del cambio.",
-      "Con data.label siempre, también con icono: es su nombre accesible.",
+      "Con data.label siempre, también con icono o con imagen: es su nombre accesible.",
       "Con el mismo ancho que los demás segmentos del grupo.",
-      "Con un icono o un logotipo delante de la etiqueta solo si todos los segmentos del grupo llevan uno; uno con icono y otro con logotipo sí valen juntos."
+      "Con un icono delante de la etiqueta solo si todos los segmentos del grupo llevan uno.",
+      "Con data.imageOnDark si la imagen es un logotipo: en Coppel Dark, en todos los segmentos, va su versión para fondo oscuro."
     ],
     "never": [
       "Un segmento suelto, fuera de un SegmentedButton.",
-      "Con data.icon y data.logo a la vez: ocupan el mismo sitio.",
-      "Con data.logo o data.detail en config.type icon del SegmentedButton: el segmento de icono no lleva texto visible, y un logotipo no es un nombre accesible.",
-      "Con el logotipo teñido con el color de la situación, dibujado o en su versión horizontal, que no cabe.",
+      "Con data.image fuera de config.type image del SegmentedButton: un logotipo delante de la etiqueta no vale, la imagen va sola.",
+      "Con data.image y data.icon o data.detail a la vez: la imagen va sola.",
+      "Con la imagen teñida con el color de la situación, dibujada, recortada o deformada: si no cabe, se reduce entera.",
       "El segmento elegido marcado solo con el color del texto.",
       "Deshabilitado sin explicar en la pantalla por qué, o siendo el elegido."
     ]

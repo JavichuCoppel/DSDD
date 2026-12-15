@@ -3100,23 +3100,33 @@ export const recetas = {
   "segmented-button": {
     "className": "dsdd-segmented-button",
     "slots": [
+      "scroller",
       "root",
       "indicator",
       "item",
       "itemText",
       "row",
       "leading",
-      "logo",
+      "image",
       "detail"
     ],
     "base": {
+      "scroller": {
+        "display": "inline-block",
+        "verticalAlign": "top",
+        "maxWidth": "100%",
+        "overflowX": "auto",
+        "overflowY": "hidden"
+      },
       "root": {
         "display": "inline-grid",
         "gridAutoFlow": "column",
-        "gridAutoColumns": "1fr",
+        "gridAutoColumns": "minmax(var(--dsdd-sb-col-min, auto), 1fr)",
         "alignItems": "stretch",
         "position": "relative",
-        "minHeight": "{spacing.segmented-button.height}",
+        "boxSizing": "border-box",
+        "minWidth": "min-content",
+        "minHeight": "calc({spacing.segmented-button.height} + 2 * {spacing.segmented-button.padding} + 2 * {borderWidths.segmented-button.border-width})",
         "padding": "{spacing.segmented-button.padding}",
         "paddingInlineStart": "{spacing.segmented-button.padding-horizontal}",
         "paddingInlineEnd": "{spacing.segmented-button.padding-horizontal}",
@@ -3158,7 +3168,6 @@ export const recetas = {
         "justifyContent": "center",
         "paddingInline": "{spacing.segmented-button.padding-horizontal}",
         "paddingBlock": "{spacing.segmented-button.padding-vertical}",
-        "minWidth": 0,
         "cursor": "pointer",
         "userSelect": "none",
         "zIndex": 1,
@@ -3192,8 +3201,8 @@ export const recetas = {
           "cursor": "not-allowed",
           "color": "{colors.segmented-button-item.unselected.text.disabled}",
           "opacity": 1,
-          "& [data-dsdd-sb-logo]": {
-            "opacity": "{opacity.segmented-button-item.logo.disabled-opacity}"
+          "& [data-dsdd-sb-image]": {
+            "opacity": "{opacity.segmented-button-item.image.disabled-opacity}"
           }
         }
       },
@@ -3204,7 +3213,8 @@ export const recetas = {
         "pointerEvents": "none",
         "whiteSpace": "normal",
         "textAlign": "center",
-        "overflowWrap": "anywhere",
+        "overflowWrap": "normal",
+        "wordBreak": "normal",
         "hyphens": "manual"
       },
       "row": {
@@ -3223,21 +3233,26 @@ export const recetas = {
           "height": "1em"
         }
       },
-      "logo": {
+      "image": {
         "display": "inline-flex",
-        "flexShrink": 0,
-        "height": "{spacing.segmented-button.logo.height}",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "height": "{spacing.segmented-button.image.height}",
+        "maxWidth": "100%",
+        "minWidth": 0,
         "& svg, & img": {
           "height": "100%",
-          "width": "auto"
+          "width": "auto",
+          "maxWidth": "100%",
+          "objectFit": "contain"
         },
-        "&[data-dsdd-sb-logo=dark]": {
+        "&[data-dsdd-sb-image=dark]": {
           "display": "none"
         },
-        ".dark &[data-dsdd-sb-logo=dark]": {
+        ".dark &[data-dsdd-sb-image=dark]": {
           "display": "inline-flex"
         },
-        ".dark &[data-dsdd-sb-logo=light]": {
+        ".dark &[data-dsdd-sb-image=light]": {
           "display": "none"
         }
       },
@@ -3251,6 +3266,10 @@ export const recetas = {
     "variants": {
       "fullWidth": {
         "true": {
+          "scroller": {
+            "display": "block",
+            "width": "100%"
+          },
           "root": {
             "display": "grid",
             "width": "100%"
@@ -3267,12 +3286,6 @@ export const recetas = {
           "item": {
             "&[data-state=checked]": {
               "color": "{colors.segmented-button-item.emphasized.text.default}"
-            },
-            "&[data-state=checked] [data-dsdd-sb-logo=dark]": {
-              "display": "inline-flex"
-            },
-            "&[data-state=checked] [data-dsdd-sb-logo=light]": {
-              "display": "none"
             }
           }
         },
@@ -3284,6 +3297,15 @@ export const recetas = {
         "icon": {
           "item": {
             "fontSize": "{spacing.segmented-button.icon-size}"
+          }
+        },
+        "image": {
+          "item": {
+            "minWidth": 0
+          },
+          "itemText": {
+            "width": "100%",
+            "minWidth": 0
           }
         }
       }

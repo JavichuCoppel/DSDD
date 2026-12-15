@@ -284,12 +284,12 @@
         "$description": "Separación del anillo por fuera del segmento: el anillo cae en el aire del carril (segmented-button.padding) y sobre el relleno lateral del vecino, sin tapar su contenido."
       }
     },
-    "logo": {
-      "$description": "El logotipo de delante de la etiqueta (data.logo): conserva sus colores de marca y no se tiñe con el cursor, al pulsar ni al elegirse. Sobre el relleno de marca del énfasis primario y en Coppel Dark va su versión para fondo oscuro de la librería, como el logo del TopBar: se cambia de versión, no de color.",
+    "image": {
+      "$description": "La imagen de config.type image (data.image): conserva sus colores y no se tiñe con el cursor, al pulsar ni al elegirse. Sobre el relleno de marca del énfasis primario y en Coppel Dark va su versión para fondo oscuro (data.imageOnDark), como el logo del TopBar: se cambia de versión, no de color.",
       "disabled-opacity": {
         "$type": "number",
         "$value": "{opacity.disabled}",
-        "$description": "Opacidad del logotipo en un segmento deshabilitado: un logotipo no tiene color de deshabilitado, como la muestra del Tag (tag.swatch.disabled-opacity)."
+        "$description": "Opacidad de la imagen en un segmento deshabilitado: una imagen no tiene color de deshabilitado, como la muestra del Tag (tag.swatch.disabled-opacity)."
       }
     }
   }

@@ -551,9 +551,9 @@
     <dimen name="segmented_button_gap">0dp</dimen>
     <dimen name="segmented_button_height">40dp</dimen>
     <dimen name="segmented_button_icon_size">20dp</dimen>
+    <dimen name="segmented_button_image_height">20dp</dimen>
     <dimen name="segmented_button_leading_gap">8dp</dimen>
     <dimen name="segmented_button_leading_icon_size">16dp</dimen>
-    <dimen name="segmented_button_logo_height">16dp</dimen>
     <dimen name="segmented_button_padding">4dp</dimen>
     <dimen name="segmented_button_padding_horizontal">16dp</dimen>
     <dimen name="segmented_button_padding_vertical">4dp</dimen>

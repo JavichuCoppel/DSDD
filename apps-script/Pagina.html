@@ -693,7 +693,7 @@ section[data-plataforma^="ios/"] .vp-topbar-titulo { text-align:center }
 .vp-segmento { position:relative; display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; white-space:nowrap; cursor:pointer }
 .vp-segmento[aria-disabled="true"] { cursor:default }
 .vp-segmento .vp-segmento-icono { display:inline-flex !important; align-items:center; justify-content:center; flex:none }
-.vp-segmento .vp-segmento-et { display:block !important; white-space:normal; text-align:center; overflow-wrap:anywhere }
+.vp-segmento .vp-segmento-et { display:block !important; white-space:normal; text-align:center; overflow-wrap:normal; word-break:normal }   /* nunca se parte una palabra (responsable del DSDD, 14/12/2026) */
 .vp-segmento-detalle { flex-direction:column; white-space:normal; text-align:center }
 .vp-segmento .vp-segmento-det { display:block !important }
 /* Stories (08/12/2026): la bandeja se desplaza en horizontal sin barra; el visor va debajo para verlos juntos (en la app cubre la pantalla) */

@@ -3,7 +3,7 @@
   "schemaVersion": "1.3.0",
   "id": "segmented-button",
   "name": "SegmentedButton",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "category": "inputs",
   "description": "Elige un valor entre dos y cinco opciones cortas y homogéneas que se ven todas a la vez, como un plazo o un monto, como alternativa al RadioGroup y al Select. No filtra, no navega ni cambia el contenido de la pantalla.",
   "owner": "Equipo DSDD",
@@ -24,7 +24,7 @@
       "kind": "slot",
       "required": true,
       "interactive": true,
-      "description": "De dos a cinco segmentos, cada uno un SegmentedButtonItem, del mismo ancho y todos del mismo tipo (config.type); con config.type text o detail, todos con un icono o un logotipo delante de la etiqueta o ninguno, y entonces son dos. Siempre hay uno elegido, el de bindings.value: una caja de superficie con borde dentro del carril, o rellena del color de marca con config.emphasized."
+      "description": "De dos a cinco segmentos, cada uno un SegmentedButtonItem, del mismo ancho y todos del mismo tipo (config.type); con config.type text o detail, todos con un icono delante de la etiqueta o ninguno, y entonces son dos; con config.type image, dos o tres. Siempre hay uno elegido, el de bindings.value: una caja de superficie con borde dentro del carril, o rellena del color de marca con config.emphasized."
     }
   ],
   "componentId": {
@@ -48,18 +48,19 @@
       "values": [
         "text",
         "detail",
-        "icon"
+        "icon",
+        "image"
       ],
       "default": "text",
       "part": "items",
       "tokens": [
         "segmented-button.detail.*",
         "segmented-button.icon-size",
+        "segmented-button.image.*",
         "segmented-button.leading.*",
-        "segmented-button.logo.*",
         "segmented-button.padding-vertical"
       ],
-      "description": "Lo que enseñan todos los segmentos del grupo: text, la etiqueta; detail, la etiqueta y debajo un texto de detalle con el dato que ayuda a decidir (data.detail, como el importe de cada plazo); icon, solo el icono (data.icon), con data.label como nombre accesible, y solo si cada icono se entiende sin texto. Con text y detail, cada segmento puede llevar delante de la etiqueta un icono (data.icon) o un logotipo (data.logo): todos o ninguno."
+      "description": "Lo que enseñan todos los segmentos del grupo: text, la etiqueta; detail, la etiqueta y debajo un texto de detalle con el dato que ayuda a decidir (data.detail, como el importe de cada plazo); icon, solo el icono (data.icon), y image, solo una imagen (data.image), como un logotipo, las dos con data.label como nombre accesible y solo si cada icono o imagen identifica la opción sin texto. Con text y detail, cada segmento puede llevar un icono delante de la etiqueta (data.icon): todos o ninguno."
     },
     {
       "name": "fullWidth",
@@ -76,7 +77,7 @@
       "tokens": [
         "segmented-button-item.emphasized.*"
       ],
-      "description": "Énfasis primario: el segmento elegido va relleno del color de marca en lugar de la caja de superficie. Solo cuando elegir en este control es la acción principal de la pantalla, y como mucho uno por pantalla."
+      "description": "Énfasis primario: el segmento elegido va relleno del color de marca en lugar de la caja de superficie. Solo cuando elegir en este control es la acción principal de la pantalla, y como mucho uno por pantalla. No con config.type image (constraints)."
     }
   ],
   "state": [],
@@ -105,7 +106,18 @@
       "description": "Se emite al elegir un segmento que no es el elegido, con su data.value: al pulsarlo o al llegar a él con las flechas del teclado. Es el aviso de cambio de bindings.value. No se emite al pulsar el que ya está elegido ni uno con state.disabled."
     }
   ],
-  "constraints": [],
+  "constraints": [
+    {
+      "when": {
+        "config.type": "image"
+      },
+      "require": {
+        "absent": "config.emphasized"
+      },
+      "severity": "error",
+      "message": "Con config.type image no hay énfasis primario: en Coppel Dark, sobre el relleno de marca del elegido, ningún logotipo llega a 3:1 en todos los estados."
+    }
+  ],
   "content": {
     "guideline": "contenido/escritura"
   },
@@ -115,8 +127,9 @@
       "Con un segmento siempre elegido al entrar: el valor por defecto que fija quien diseña la pantalla.",
       "Etiquetas de una o dos palabras, sin punto final y del mismo tipo de dato: todas importes, todas plazos o todas formas de entrega.",
       "Las opciones en un orden lógico, de menor a mayor, y con el mismo nombre cada vez que se entra en la pantalla.",
-      "config.type detail cuando un dato de cada opción ayuda a decidir, como el importe de cada plazo; config.type icon solo si cada icono se entiende sin texto.",
-      "Un icono o un logotipo delante de la etiqueta cuando ayuda a reconocer cada opción, como una forma de entrega o un medio de pago: en todos los segmentos, y solo con dos.",
+      "config.type detail cuando un dato de cada opción ayuda a decidir, como el importe de cada plazo; config.type icon solo si cada icono se entiende sin texto, y config.type image solo si cada imagen identifica la opción sin texto, como la marca de un medio de pago.",
+      "Un icono delante de la etiqueta cuando ayuda a reconocer cada opción, como una forma de entrega: en todos los segmentos, y solo con dos.",
+      "config.type image con dos o tres segmentos; con tres, ninguna imagen más ancha que tres veces su alto, así que el logo horizontal de Coppel va solo con dos.",
       "config.emphasized solo cuando elegir en este control es la acción principal de la pantalla, y como mucho uno por pantalla.",
       "config.fullWidth en el teléfono, cuando el componente va solo en su fila."
     ],
@@ -129,9 +142,12 @@
       "Para elegir varias opciones a la vez: eso son Tags.",
       "Para ejecutar una acción, como pagar o compartir: eso es un Button.",
       "Con segmentos de tipos distintos mezclados.",
-      "Con un icono o un logotipo delante en unos segmentos y en otros no, o con más de dos segmentos con algo delante: en un teléfono no caben.",
-      "Con un logotipo en config.type icon: un logotipo no es un nombre accesible.",
-      "Con etiquetas que no caben ni partidas en dos líneas: la etiqueta se parte entre palabras y nunca dentro de una, así que si su palabra más larga no cabe, se acorta la etiqueta o se usa un Select."
+      "Con un icono delante en unos segmentos y en otros no, o con más de dos segmentos con icono delante: en un teléfono no caben.",
+      "Con un logotipo o una imagen delante de la etiqueta: la imagen va sola, con config.type image.",
+      "Con config.type image y más de tres segmentos: en un teléfono no caben.",
+      "Con config.type image y config.emphasized: en Coppel Dark, sobre el relleno de marca del elegido, ningún logotipo llega a 3:1 en reposo, con el cursor y al pulsar; el énfasis va con text, detail o icon.",
+      "Con config.type text o detail y más de tres segmentos en un teléfono: con cuatro, a la etiqueta de cada segmento no le cabe una palabra como «meses» o «$1,000».",
+      "Con una etiqueta cuya palabra más larga no cabe en su segmento: la etiqueta salta de línea solo entre palabras y nunca parte una, así que se usan menos segmentos o etiquetas más cortas, y con más opciones un Select."
     ]
   },
   "openQuestions": [
@@ -140,6 +156,7 @@
     "¿Hay alguna pantalla donde elegir en el SegmentedButton sea la acción principal, para el énfasis primario, o se queda sin uso hasta que la haya?",
     "Cuando el monto no está entre las opciones, ¿se ofrece «Otro monto» junto al componente (un Link o un Button que abre un NumberField), como el «Custom tip» de Lyft?",
     "Si una opción no se puede elegir (un plazo que no aplica al importe), ¿se enseña deshabilitada con su explicación, o no se enseña?",
-    "¿Dónde está el logotipo de Coppel Collect? No está en la página Logos de [DSDD] Icons, Spots & Assets (14/12/2026): queda pendiente de que llegue el recurso, sin inventarlo; hasta entonces, los ejemplos usan logo / coppel en su versión apilada (responsable del DSDD, 14/12/2026)."
+    "¿Dónde está el logotipo de Coppel Collect? No está en la página Logos de [DSDD] Icons, Spots & Assets (14/12/2026): queda pendiente de que llegue el recurso, sin inventarlo; hasta entonces, los ejemplos de config.type image usan logo / coppel (responsable del DSDD, 14/12/2026: «usa el logo de coppel por ahora»).",
+    "Con config.type image, ¿qué imágenes que no son de la librería se van a usar (fotos, sellos de terceros como Visa o Mastercard), quién las da en sus dos versiones y con qué derechos de uso?"
   ]
 }

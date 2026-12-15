@@ -261,7 +261,8 @@ const ANCHO = 900, MOVIL = 390
 const ventana = (w = ANCHO) => pg.cambiarAncho(w)
 // «Reducir movimiento»: `movimiento('reduce')` y después `movimiento()`; el tema del sistema se queda en claro
 const movimiento = (valor = 'no-preference') => pg.esquema('light', valor)
-const utiles = { contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, EVENTOS, PISTA, ESCRIBIR, ESTILO, CONMUTABLES, porValor, porBooleano, porBinding, porAccesible, CENTINELA, tecla: pg.tecla, letra, ventana, MOVIL, movimiento }
+// avisos: lo que la página escribe en la consola como warning o error (y las excepciones), en orden; un vivo puede comprobar que avisa
+const utiles = { avisos: pg.avisos, contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, EVENTOS, PISTA, ESCRIBIR, ESTILO, CONMUTABLES, porValor, porBooleano, porBinding, porAccesible, CENTINELA, tecla: pg.tecla, letra, ventana, MOVIL, movimiento }
 for (const id of VIVOS) {
   const f = path.join(AQUI, 'cobertura', `${id}.mjs`)
   if (!fs.existsSync(f)) { comprobar(`${id}: tiene sus comprobaciones en Chrome (scripts/cobertura/${id}.mjs)`, false); continue }

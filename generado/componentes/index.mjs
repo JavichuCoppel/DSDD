@@ -3499,23 +3499,33 @@ var recetas = {
   "segmented-button": {
     "className": "dsdd-segmented-button",
     "slots": [
+      "scroller",
       "root",
       "indicator",
       "item",
       "itemText",
       "row",
       "leading",
-      "logo",
+      "image",
       "detail"
     ],
     "base": {
+      "scroller": {
+        "display": "inline-block",
+        "verticalAlign": "top",
+        "maxWidth": "100%",
+        "overflowX": "auto",
+        "overflowY": "hidden"
+      },
       "root": {
         "display": "inline-grid",
         "gridAutoFlow": "column",
-        "gridAutoColumns": "1fr",
+        "gridAutoColumns": "minmax(var(--dsdd-sb-col-min, auto), 1fr)",
         "alignItems": "stretch",
         "position": "relative",
-        "minHeight": "{spacing.segmented-button.height}",
+        "boxSizing": "border-box",
+        "minWidth": "min-content",
+        "minHeight": "calc({spacing.segmented-button.height} + 2 * {spacing.segmented-button.padding} + 2 * {borderWidths.segmented-button.border-width})",
         "padding": "{spacing.segmented-button.padding}",
         "paddingInlineStart": "{spacing.segmented-button.padding-horizontal}",
         "paddingInlineEnd": "{spacing.segmented-button.padding-horizontal}",
@@ -3557,7 +3567,6 @@ var recetas = {
         "justifyContent": "center",
         "paddingInline": "{spacing.segmented-button.padding-horizontal}",
         "paddingBlock": "{spacing.segmented-button.padding-vertical}",
-        "minWidth": 0,
         "cursor": "pointer",
         "userSelect": "none",
         "zIndex": 1,
@@ -3591,8 +3600,8 @@ var recetas = {
           "cursor": "not-allowed",
           "color": "{colors.segmented-button-item.unselected.text.disabled}",
           "opacity": 1,
-          "& [data-dsdd-sb-logo]": {
-            "opacity": "{opacity.segmented-button-item.logo.disabled-opacity}"
+          "& [data-dsdd-sb-image]": {
+            "opacity": "{opacity.segmented-button-item.image.disabled-opacity}"
           }
         }
       },
@@ -3603,7 +3612,8 @@ var recetas = {
         "pointerEvents": "none",
         "whiteSpace": "normal",
         "textAlign": "center",
-        "overflowWrap": "anywhere",
+        "overflowWrap": "normal",
+        "wordBreak": "normal",
         "hyphens": "manual"
       },
       "row": {
@@ -3622,21 +3632,26 @@ var recetas = {
           "height": "1em"
         }
       },
-      "logo": {
+      "image": {
         "display": "inline-flex",
-        "flexShrink": 0,
-        "height": "{spacing.segmented-button.logo.height}",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "height": "{spacing.segmented-button.image.height}",
+        "maxWidth": "100%",
+        "minWidth": 0,
         "& svg, & img": {
           "height": "100%",
-          "width": "auto"
+          "width": "auto",
+          "maxWidth": "100%",
+          "objectFit": "contain"
         },
-        "&[data-dsdd-sb-logo=dark]": {
+        "&[data-dsdd-sb-image=dark]": {
           "display": "none"
         },
-        ".dark &[data-dsdd-sb-logo=dark]": {
+        ".dark &[data-dsdd-sb-image=dark]": {
           "display": "inline-flex"
         },
-        ".dark &[data-dsdd-sb-logo=light]": {
+        ".dark &[data-dsdd-sb-image=light]": {
           "display": "none"
         }
       },
@@ -3650,6 +3665,10 @@ var recetas = {
     "variants": {
       "fullWidth": {
         "true": {
+          "scroller": {
+            "display": "block",
+            "width": "100%"
+          },
           "root": {
             "display": "grid",
             "width": "100%"
@@ -3666,12 +3685,6 @@ var recetas = {
           "item": {
             "&[data-state=checked]": {
               "color": "{colors.segmented-button-item.emphasized.text.default}"
-            },
-            "&[data-state=checked] [data-dsdd-sb-logo=dark]": {
-              "display": "inline-flex"
-            },
-            "&[data-state=checked] [data-dsdd-sb-logo=light]": {
-              "display": "none"
             }
           }
         },
@@ -3683,6 +3696,15 @@ var recetas = {
         "icon": {
           "item": {
             "fontSize": "{spacing.segmented-button.icon-size}"
+          }
+        },
+        "image": {
+          "item": {
+            "minWidth": 0
+          },
+          "itemText": {
+            "width": "100%",
+            "minWidth": 0
           }
         }
       }
@@ -7583,15 +7605,17 @@ var DsSearchField = forwardRef17(function DsSearchField2(props, ref) {
 });
 
 // web/DsSegmentedButton.jsx
-import React20, { forwardRef as forwardRef18, createContext as createContext2, useContext as useContext2, useId as useId10 } from "react";
+import React20, { forwardRef as forwardRef18, createContext as createContext2, useContext as useContext2, useId as useId10, useRef as useRef6, useCallback as useCallback2, useEffect as useEffect3, useLayoutEffect } from "react";
 import { chakra as chakra18, useSlotRecipe as useSlotRecipe14, SegmentGroup, VisuallyHidden as VisuallyHidden9 } from "@chakra-ui/react";
 import { Fragment as Fragment7, jsx as jsx20, jsxs as jsxs16 } from "react/jsx-runtime";
+var useEfectoDeMaquetacion = typeof window !== "undefined" ? useLayoutEffect : useEffect3;
 var SBCtx = createContext2({ type: "text", emphasized: false });
 var DsSegmentedButtonItem = forwardRef18(function DsSegmentedButtonItem2(props, ref) {
   const {
     value,
     icon,
-    logo,
+    image,
+    imageOnDark,
     label,
     detail,
     disabled = false,
@@ -7601,11 +7625,8 @@ var DsSegmentedButtonItem = forwardRef18(function DsSegmentedButtonItem2(props, 
   } = props;
   const { type, estilos } = useContext2(SBCtx);
   const hintId = useId10();
-  const logoValido = Boolean(logo) && !icon && type !== "icon";
-  const delante = type !== "icon" && icon ? /* @__PURE__ */ jsx20(chakra18.span, { "aria-hidden": "true", css: estilos.leading, "data-dsdd-sb-leading": "", children: icon }) : logoValido ? /* @__PURE__ */ jsxs16(Fragment7, { children: [
-    /* @__PURE__ */ jsx20(chakra18.span, { "aria-hidden": "true", css: estilos.logo, "data-dsdd-sb-logo": "light", children: logo.onLight }),
-    /* @__PURE__ */ jsx20(chakra18.span, { "aria-hidden": "true", css: estilos.logo, "data-dsdd-sb-logo": "dark", children: logo.onDark ?? logo.onLight })
-  ] }) : null;
+  const soloImagen = type === "image" && Boolean(image);
+  const delante = type !== "icon" && type !== "image" && icon ? /* @__PURE__ */ jsx20(chakra18.span, { "aria-hidden": "true", css: estilos.leading, "data-dsdd-sb-leading": "", children: icon }) : null;
   return /* @__PURE__ */ jsxs16(
     SegmentGroup.Item,
     {
@@ -7617,8 +7638,16 @@ var DsSegmentedButtonItem = forwardRef18(function DsSegmentedButtonItem2(props, 
       "data-testid": testId,
       "data-dsdd-segmented-button-item": "",
       ...resto,
+      onFocus: (e) => {
+        resto.onFocus?.(e);
+        e.currentTarget.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+      },
       children: [
-        /* @__PURE__ */ jsx20(SegmentGroup.ItemText, { css: estilos.itemText, children: type === "icon" && icon ? /* @__PURE__ */ jsxs16(Fragment7, { children: [
+        /* @__PURE__ */ jsx20(SegmentGroup.ItemText, { css: estilos.itemText, children: soloImagen ? /* @__PURE__ */ jsxs16(Fragment7, { children: [
+          /* @__PURE__ */ jsx20(chakra18.span, { "aria-hidden": "true", css: estilos.image, "data-dsdd-sb-image": imageOnDark ? "light" : "unica", children: image }),
+          imageOnDark && /* @__PURE__ */ jsx20(chakra18.span, { "aria-hidden": "true", css: estilos.image, "data-dsdd-sb-image": "dark", children: imageOnDark }),
+          /* @__PURE__ */ jsx20(VisuallyHidden9, { children: label })
+        ] }) : type === "icon" && icon ? /* @__PURE__ */ jsxs16(Fragment7, { children: [
           /* @__PURE__ */ jsx20(chakra18.span, { "aria-hidden": "true", css: { display: "inline-flex", flexShrink: 0, "& svg": { width: "1em", height: "1em" } }, children: icon }),
           /* @__PURE__ */ jsx20(VisuallyHidden9, { children: label })
         ] }) : /* @__PURE__ */ jsxs16(Fragment7, { children: [
@@ -7628,7 +7657,7 @@ var DsSegmentedButtonItem = forwardRef18(function DsSegmentedButtonItem2(props, 
           ] }) : /* @__PURE__ */ jsx20(chakra18.span, { children: label }),
           type === "detail" && detail && /* @__PURE__ */ jsx20(chakra18.span, { css: estilos.detail, "data-dsdd-sb-detail": "", children: detail })
         ] }) }),
-        /* @__PURE__ */ jsx20(SegmentGroup.ItemHiddenInput, {}),
+        /* @__PURE__ */ jsx20(SegmentGroup.ItemHiddenInput, { "aria-label": soloImagen ? label : void 0 }),
         hint && /* @__PURE__ */ jsx20(chakra18.span, { id: hintId, hidden: true, children: hint })
       ]
     }
@@ -7647,14 +7676,60 @@ var DsSegmentedButton = forwardRef18(function DsSegmentedButton2(props, ref) {
     children,
     ...resto
   } = props;
-  const estilos = useSlotRecipe14({ key: "dsddSegmentedButton" })({ type, fullWidth, emphasized });
+  const enfasis = emphasized && type !== "image";
+  useEffect3(() => {
+    if (emphasized && type === "image" && typeof console !== "undefined") {
+      console.warn("[DSDD] DsSegmentedButton: type image no admite emphasized (constraint del contrato); se pinta sin énfasis.");
+    }
+  }, [emphasized, type]);
+  const estilos = useSlotRecipe14({ key: "dsddSegmentedButton" })({ type, fullWidth, emphasized: enfasis });
   const handleValueChange = ({ value }) => {
     onValueChange?.(value);
   };
-  return /* @__PURE__ */ jsx20(SBCtx.Provider, { value: { type, emphasized, estilos }, children: /* @__PURE__ */ jsxs16(
+  const raizRef = useRef6(null);
+  const refRaiz = useCallback2((nodo) => {
+    raizRef.current = nodo;
+    if (typeof ref === "function") ref(nodo);
+    else if (ref) ref.current = nodo;
+  }, [ref]);
+  useEfectoDeMaquetacion(() => {
+    const raiz = raizRef.current;
+    if (!raiz || type === "image") return void 0;
+    let suelo = -1;
+    const igualar = () => {
+      const items = raiz.querySelectorAll("[data-dsdd-segmented-button-item]");
+      const previo = raiz.style.gridAutoColumns;
+      raiz.style.gridAutoColumns = "min-content";
+      let mayor = 0;
+      items.forEach((item) => {
+        mayor = Math.max(mayor, item.getBoundingClientRect().width);
+      });
+      raiz.style.gridAutoColumns = previo;
+      const nuevo = Math.round(mayor * 64) / 64;
+      if (Math.abs(nuevo - suelo) < 0.5 / 64) return;
+      suelo = nuevo;
+      raiz.style.setProperty("--dsdd-sb-col-min", `${nuevo}px`);
+    };
+    igualar();
+    if (typeof ResizeObserver === "undefined") return () => raiz.style.removeProperty("--dsdd-sb-col-min");
+    let fotograma = 0;
+    const observador = new ResizeObserver(() => {
+      cancelAnimationFrame(fotograma);
+      fotograma = requestAnimationFrame(igualar);
+    });
+    observador.observe(raiz);
+    raiz.querySelectorAll("[data-dsdd-segmented-button-item] > *").forEach((hijo) => observador.observe(hijo));
+    document.fonts?.ready?.then(igualar);
+    return () => {
+      cancelAnimationFrame(fotograma);
+      observador.disconnect();
+      raiz.style.removeProperty("--dsdd-sb-col-min");
+    };
+  }, [type, children]);
+  return /* @__PURE__ */ jsx20(SBCtx.Provider, { value: { type, emphasized: enfasis, estilos }, children: /* @__PURE__ */ jsx20(chakra18.div, { css: estilos.scroller, "data-dsdd-sb-desplaza": "", children: /* @__PURE__ */ jsxs16(
     SegmentGroup.Root,
     {
-      ref,
+      ref: refRaiz,
       value: valueProp !== void 0 ? String(valueProp) : void 0,
       defaultValue: defaultValue !== void 0 ? String(defaultValue) : void 0,
       onValueChange: handleValueChange,
@@ -7669,12 +7744,12 @@ var DsSegmentedButton = forwardRef18(function DsSegmentedButton2(props, ref) {
         children
       ]
     }
-  ) });
+  ) }) });
 });
 DsSegmentedButton.Item = DsSegmentedButtonItem;
 
 // web/DsSelect.jsx
-import React21, { createContext as createContext3, useContext as useContext3, forwardRef as forwardRef19, useId as useId11, useState as useState8, useRef as useRef6, useCallback as useCallback2, Children as Children2, isValidElement as isValidElement3 } from "react";
+import React21, { createContext as createContext3, useContext as useContext3, forwardRef as forwardRef19, useId as useId11, useState as useState8, useRef as useRef7, useCallback as useCallback3, Children as Children2, isValidElement as isValidElement3 } from "react";
 import { Field as Field4, Select, Portal as Portal3, chakra as chakra19, useSlotRecipe as useSlotRecipe15 } from "@chakra-ui/react";
 import { createListCollection } from "@chakra-ui/react";
 import { jsx as jsx21, jsxs as jsxs17 } from "react/jsx-runtime";
@@ -7720,23 +7795,23 @@ var DsSelect = forwardRef19(function DsSelect2(props, ref) {
   });
   const coleccion = createListCollection({ items: opciones });
   const [tocado, setTocado] = useState8(false);
-  const raizRef = useRef6(null);
-  const contenedorPortal = useRef6(null);
+  const raizRef = useRef7(null);
+  const contenedorPortal = useRef7(null);
   const conError = !disabled && !readOnly && (invalid ?? (tocado && required && !valor));
   const ids = { ayuda: `${id}-ayuda`, error: `${id}-error`, pista: `${id}-pista` };
   const describe = [conError && errorText ? ids.error : helperText ? ids.ayuda : null, hint ? ids.pista : null].filter(Boolean).join(" ") || void 0;
-  const cambiarValor = useCallback2(({ value }) => {
+  const cambiarValor = useCallback3(({ value }) => {
     if (disabled || readOnly) return;
     const nuevo = value[0] ?? "";
     if (!controlado) setPropio(nuevo);
     if (nuevo !== valor) onValueChange?.(nuevo);
   }, [disabled, readOnly, controlado, valor, onValueChange]);
-  const cambiarAbierto = useCallback2(({ open: o }) => {
+  const cambiarAbierto = useCallback3(({ open: o }) => {
     if (disabled || readOnly) return;
     if (!controladoOpen) setAbiertoPropio(o);
     onOpenChange?.(o);
   }, [disabled, readOnly, controladoOpen, onOpenChange]);
-  const manejarFocusOut = useCallback2((e) => {
+  const manejarFocusOut = useCallback3((e) => {
     const raiz = raizRef.current;
     if (raiz && !raiz.contains(e.relatedTarget)) {
       setTocado(true);
@@ -8034,7 +8109,7 @@ var DsSkeleton = forwardRef21(function DsSkeleton2({ variant = "text", lines = 3
 });
 
 // web/DsSlider.jsx
-import React24, { forwardRef as forwardRef22, useState as useState10, useCallback as useCallback3, useMemo as useMemo2 } from "react";
+import React24, { forwardRef as forwardRef22, useState as useState10, useCallback as useCallback4, useMemo as useMemo2 } from "react";
 import { chakra as chakra22, useSlotRecipe as useSlotRecipe17, Slider } from "@chakra-ui/react";
 import { jsx as jsx24, jsxs as jsxs19 } from "react/jsx-runtime";
 var FMT_NUM = new Intl.NumberFormat("es-MX", { maximumFractionDigits: 2 });
@@ -8094,7 +8169,7 @@ var DsSlider = forwardRef22(function DsSlider2(props, ref) {
   const minEf = usaLista ? 0 : !Number.isNaN(minRaw) && !Number.isNaN(maxRaw) ? Math.min(minRaw, maxRaw) : !Number.isNaN(minRaw) ? minRaw : 0;
   const maxEf = usaLista ? valoresList.length - 1 : !Number.isNaN(maxRaw) && !Number.isNaN(minRaw) ? Math.max(minRaw, maxRaw) : !Number.isNaN(maxRaw) ? maxRaw : 100;
   const pasoEf = usaLista ? 1 : !Number.isNaN(stepRaw) && stepRaw > 0 ? stepRaw : 1;
-  const valorAIndice = useCallback3((v) => {
+  const valorAIndice = useCallback4((v) => {
     if (!usaLista) return v;
     let idx = 0, dist = Infinity;
     valoresList.forEach((x, i) => {
@@ -8106,7 +8181,7 @@ var DsSlider = forwardRef22(function DsSlider2(props, ref) {
     });
     return idx;
   }, [usaLista, valoresList]);
-  const indiceAValor = useCallback3((idx) => {
+  const indiceAValor = useCallback4((idx) => {
     if (!usaLista) return idx;
     return valoresList[Math.round(idx)] ?? valoresList[0];
   }, [usaLista, valoresList]);
@@ -8130,11 +8205,11 @@ var DsSlider = forwardRef22(function DsSlider2(props, ref) {
   const idx1 = controladoEnd ? valorAIndice(Math.max(minEf, Math.min(maxEf, endValueNumRaw))) : propioEnd;
   const valueArr = variant === "range" ? [idx0, idx1] : [idx0];
   const estilos = useSlotRecipe17({ key: "dsddSlider" })({ size });
-  const getAriaValueText = useCallback3(({ value }) => {
+  const getAriaValueText = useCallback4(({ value }) => {
     if (usaLista) return formatearDeValores(value, valoresList, format, unit);
     return formatear(value, format, unit);
   }, [usaLista, valoresList, format, unit]);
-  const handleValueChange = useCallback3(({ value }) => {
+  const handleValueChange = useCallback4(({ value }) => {
     if (!Array.isArray(value)) return;
     const v0 = value[0], v1 = value[1];
     const valorReal0 = indiceAValor(v0);
@@ -8146,7 +8221,7 @@ var DsSlider = forwardRef22(function DsSlider2(props, ref) {
       if (Number.isFinite(valorReal1)) onEndValueChange?.(valorReal1);
     }
   }, [controlado, controladoEnd, variant, indiceAValor, onValueChange, onEndValueChange]);
-  const handleValueChangeEnd = useCallback3(() => {
+  const handleValueChangeEnd = useCallback4(() => {
     onChangeEnd?.();
   }, [onChangeEnd]);
   const textoValor = useMemo2(() => {
@@ -8522,12 +8597,12 @@ var DsTag = forwardRef26(function DsTag2({
 });
 
 // web/DsText.jsx
-import React27, { forwardRef as forwardRef27, useCallback as useCallback4 } from "react";
+import React27, { forwardRef as forwardRef27, useCallback as useCallback5 } from "react";
 import { chakra as chakra27, useRecipe as useRecipe5 } from "@chakra-ui/react";
 import { jsx as jsx29 } from "react/jsx-runtime";
 var DsText = forwardRef27(function DsText2({ textStyle, color, align, maxLines, onLinkPress, children, ...resto }, ref) {
   const estilos = useRecipe5({ key: "dsddText" })({ textStyle, color, align });
-  const onClick = useCallback4((e) => {
+  const onClick = useCallback5((e) => {
     if (!onLinkPress) return;
     const a = e.target.closest("a[href]");
     if (!a) return;
@@ -8549,7 +8624,7 @@ var DsText = forwardRef27(function DsText2({ textStyle, color, align, maxLines, 
 });
 
 // web/DsTextArea.jsx
-import React28, { forwardRef as forwardRef28, useId as useId14, useRef as useRef7, useState as useState12 } from "react";
+import React28, { forwardRef as forwardRef28, useId as useId14, useRef as useRef8, useState as useState12 } from "react";
 import { Field as Field5, Textarea, chakra as chakra28, useSlotRecipe as useSlotRecipe22 } from "@chakra-ui/react";
 import { jsx as jsx30, jsxs as jsxs24 } from "react/jsx-runtime";
 function validar(valor, { required, minLength }) {
@@ -8588,7 +8663,7 @@ var DsTextArea = forwardRef28(function DsTextArea2(props, ref) {
   const idPropio = useId14();
   const id = idDado || `dsdd-area-${idPropio.replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const estilos = useSlotRecipe22({ key: "dsddTextArea" })({ size });
-  const entrada = useRef7(null);
+  const entrada = useRef8(null);
   const [propio, setPropio] = useState12(defaultValue);
   const controlado = value !== void 0;
   const texto = controlado ? value : propio;
@@ -8682,7 +8757,7 @@ var DsTextArea = forwardRef28(function DsTextArea2(props, ref) {
 });
 
 // web/DsTextField.jsx
-import React29, { forwardRef as forwardRef29, useId as useId15, useRef as useRef8, useState as useState13 } from "react";
+import React29, { forwardRef as forwardRef29, useId as useId15, useRef as useRef9, useState as useState13 } from "react";
 import { Field as Field6, Input as Input2, chakra as chakra29, useSlotRecipe as useSlotRecipe23 } from "@chakra-ui/react";
 import { jsx as jsx31, jsxs as jsxs25 } from "react/jsx-runtime";
 var NATIVO = { text: "text", email: "email", tel: "tel", url: "url", password: "password", currency: "text" };
@@ -8740,7 +8815,7 @@ var DsTextField = forwardRef29(function DsTextField2(props, ref) {
   } = props;
   const idPropio = useId15(), id = idDado || `dsdd-campo-${idPropio.replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const estilos = useSlotRecipe23({ key: "dsddTextField" })({ size });
-  const entrada = useRef8(null);
+  const entrada = useRef9(null);
   const [propio, setPropio] = useState13(defaultValue);
   const controlado = value !== void 0, texto = controlado ? value : propio;
   const [tocado, setTocado] = useState13(false), [enFoco, setEnFoco] = useState13(false), [visible, setVisible] = useState13(false);

@@ -316,7 +316,8 @@ export declare const DsSearchField: ForwardRefExoticComponent<DsSearchFieldProps
 export interface DsSegmentedButtonItemProps extends HTMLAttributes<HTMLElement> {
   /** data.value: el valor que identifica la opción (required) */ value: string
   /** data.icon: icono de la librería, como elemento. Con config.type icon, solo; con text o detail, delante de la etiqueta */ icon?: ReactNode
-  /** data.logo: logotipo de la librería delante de la etiqueta, en sus dos versiones (no con icon ni con config.type icon) */ logo?: { onLight: ReactNode; onDark: ReactNode }
+  /** data.image: la imagen sola de la opción (logotipo de la librería u otra), como elemento; solo con config.type image, sin icon ni detail */ image?: ReactNode
+  /** data.imageOnDark: la versión de image para fondo oscuro (en Coppel Dark, en todos los segmentos); obligatoria con un logotipo */ imageOnDark?: ReactNode
   /** data.label: nombre de la opción (required) */ label: string
   /** data.detail: texto de detalle debajo de la etiqueta (solo con config.type detail en el padre) */ detail?: string
   /** state.selected: si esta opción es la elegida (lo gestiona el padre) */ selected?: boolean
@@ -328,9 +329,9 @@ export interface DsSegmentedButtonProps extends Omit<HTMLAttributes<HTMLElement>
   /** bindings.value: el valor del segmento elegido (string) */ value?: string
   /** Solo en web: valor inicial sin controlarlo */ defaultValue?: string
   /** events.onValueChange: se llama con el valor del segmento elegido */ onValueChange?: (valor: string) => void
-  /** config.type: qué muestran los segmentos */ type?: "text" | "detail" | "icon"
+  /** config.type: qué muestran los segmentos */ type?: "text" | "detail" | "icon" | "image"
   /** config.fullWidth: ocupa todo el ancho de su contenedor */ fullWidth?: boolean
-  /** config.emphasized: el segmento elegido va relleno del color de marca */ emphasized?: boolean
+  /** config.emphasized: el segmento elegido va relleno del color de marca. No con type image: se ignora y se avisa en la consola */ emphasized?: boolean
   /** accessibility.label: nombre accesible del grupo (required si no hay título visible) */ 'aria-label'?: string
   /** componentId */ 'data-testid'?: string
   /** Solo en web: los DsSegmentedButton.Item que forman las opciones */ children?: React.ReactNode

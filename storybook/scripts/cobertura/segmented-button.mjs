@@ -1,5 +1,5 @@
 // Comprobaciones en Chrome del componente vivo «segmented-button» (CDS-T116 F5, tanda T3).
-export default async function ({ contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, EVENTOS, PISTA, ESTILO, porBooleano, porBinding, porAccesible, porValor, tecla, movimiento }) {
+export default async function ({ avisos, contrato, de, medir, tras, comprobar, cubre, token, igualColor, px, EVENTOS, PISTA, ESTILO, porBooleano, porBinding, porAccesible, porValor, tecla, movimiento }) {
   const c = contrato('segmented-button'), ci = contrato('segmented-button-item')
   const h = 'componentes-entradas-segmentedbutton-web--principal'
   const type = de(c, 'config', 'type')
@@ -32,7 +32,7 @@ export default async function ({ contrato, de, medir, tras, comprobar, cubre, to
   comprobar('SegmentedButton: hay un Indicator (caja deslizante)', r && r.hayIndicador, r && r.hayIndicador)
 
   // -----------------------------------------------------------------------
-  // config.type: text, detail, icon
+  // config.type: text, detail, icon (image, más abajo)
   // -----------------------------------------------------------------------
   const leerDetail = `function(v){ return { n: v.querySelectorAll('[data-dsdd-sb-detail]').length } }`
   const rText   = await medir(h, { type: 'text',   'aria-label': 'Plazo' }, '', leerDetail)
@@ -62,9 +62,9 @@ export default async function ({ contrato, de, medir, tras, comprobar, cubre, to
   cubre('segmented-button', 'config.fullWidth')
   // Sin fullWidth, cada segmento mide lo que el más ancho (contrato); se mide con etiquetas de distinto largo
   const anchos = `function(v){ return [].slice.call(v.querySelectorAll('[data-dsdd-segmented-button-item]')).map(function(i){ return Math.round(i.getBoundingClientRect().width * 10) / 10 }) }`
-  for (const extra of [{}, { delante: 'logotipo' }]) {
+  for (const extra of [{}, { delante: 'icono' }, { type: 'image' }]) {
     const r = await medir(h, { fullWidth: false, 'aria-label': 'Plazo', ...extra }, '', anchos)
-    comprobar(`SegmentedButton sin fullWidth${extra.delante ? ' y con logotipo delante' : ''}: todos los segmentos miden lo que el más ancho`, !!r && r.length >= 2 && Math.max.apply(null, r) - Math.min.apply(null, r) <= 1, r && r.join(' · '))
+    comprobar(`SegmentedButton sin fullWidth${extra.delante ? ' y con icono delante' : extra.type ? ' y type=image' : ''}: todos los segmentos miden lo que el más ancho`, !!r && r.length >= 2 && Math.max.apply(null, r) - Math.min.apply(null, r) <= 1, r && r.join(' · '))
   }
 
   // -----------------------------------------------------------------------
@@ -169,22 +169,14 @@ export default async function ({ contrato, de, medir, tras, comprobar, cubre, to
   if (rIcono && rIcono.conIcono === rIcono.n) cubre('segmented-button-item', 'data.icon')
 
   // -----------------------------------------------------------------------
-  // Delante de la etiqueta (contrato 0.2.0, 14/12/2026): icono con type text o detail, y logotipo, por observación
+  // Delante de la etiqueta (contrato 0.2.0, 14/12/2026): un icono con type text o detail
   // -----------------------------------------------------------------------
   const leerDelante = `function(v){
     var it = [].slice.call(v.querySelectorAll('[data-dsdd-segmented-button-item]'));
     var vis = function(e){ if (!e) return false; var r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).display !== 'none' };
     return it.map(function(i){
-      var lead = i.querySelector('[data-dsdd-sb-leading]'), logos = [].slice.call(i.querySelectorAll('[data-dsdd-sb-logo]')),
-          fila = i.querySelector('[data-dsdd-sb-row]'), etq = fila ? fila.lastElementChild : null;
-      return {
-        icono: !!lead && vis(lead.querySelector('svg')) && lead.getAttribute('aria-hidden') === 'true',
-        logoVisible: logos.filter(vis).map(function(l){ return l.getAttribute('data-dsdd-sb-logo') }).join(','),
-        logoOculto: logos.every(function(l){ return l.getAttribute('aria-hidden') === 'true' }),
-        etiquetaVisible: !!etq && vis(etq) && etq.textContent.trim().length > 0,
-        elegido: i.getAttribute('data-state') === 'checked',
-        opacidadLogo: logos.filter(vis).map(function(l){ return getComputedStyle(l).opacity }).join(','),
-      }
+      var lead = i.querySelector('[data-dsdd-sb-leading]'), fila = i.querySelector('[data-dsdd-sb-row]'), etq = fila ? fila.lastElementChild : null;
+      return { icono: !!lead && vis(lead.querySelector('svg')) && lead.getAttribute('aria-hidden') === 'true', etiquetaVisible: !!etq && vis(etq) && etq.textContent.trim().length > 0 }
     })
   }`
   for (const t of ['text', 'detail']) {
@@ -192,20 +184,88 @@ export default async function ({ contrato, de, medir, tras, comprobar, cubre, to
     comprobar(`SegmentedButton type=${t} con icono delante: cada segmento pinta su icono, oculto al lector, y su etiqueta visible`,
       !!r && r.length === 2 && r.every(function(x){ return x.icono && x.etiquetaVisible }), r && JSON.stringify(r))
   }
-  const rLogo = await medir(h, { type: 'text', delante: 'logotipo', 'aria-label': 'Entrega' }, '', leerDelante)
-  comprobar('SegmentedButton con logotipo: el segmento con logo pinta su versión clara, oculta al lector, y su etiqueta; el otro, su icono',
-    !!rLogo && rLogo.length === 2 && rLogo[0].icono && rLogo[1].logoVisible === 'light' && rLogo[1].logoOculto && rLogo[1].etiquetaVisible,
-    rLogo && JSON.stringify(rLogo))
-  const rLogoDark = await medir(h, { type: 'text', delante: 'logotipo', 'aria-label': 'Entrega' }, 'coppel-dark', leerDelante)
-  comprobar('SegmentedButton con logotipo en Coppel Dark: pinta la versión oscura', !!rLogoDark && rLogoDark[1] && rLogoDark[1].logoVisible === 'dark', rLogoDark && JSON.stringify(rLogoDark))
-  const rLogoEmph = await medir(h, { type: 'text', delante: 'logotipo', emphasized: true, value: 'collect', 'aria-label': 'Entrega' }, '', leerDelante)
-  comprobar('SegmentedButton con logotipo elegido y énfasis: pinta la versión para el relleno de marca', !!rLogoEmph && rLogoEmph[1] && rLogoEmph[1].elegido && rLogoEmph[1].logoVisible === 'dark', rLogoEmph && JSON.stringify(rLogoEmph))
-  const rLogoDis = await medir(h, { type: 'text', delante: 'logotipo', itemDisabled: true, 'aria-label': 'Entrega' }, '', leerDelante)
-  comprobar('SegmentedButton con logotipo deshabilitado: baja a logo.disabled-opacity', !!rLogoDis && rLogoDis[1] && Math.abs(parseFloat(rLogoDis[1].opacidadLogo) - parseFloat(token('segmented-button-item.logo.disabled-opacity'))) < 0.01,
-    rLogoDis && rLogoDis[1] && rLogoDis[1].opacidadLogo + ' frente a ' + token('segmented-button-item.logo.disabled-opacity'))
-  const rLogoIcon = await medir(h, { type: 'icon', delante: 'logotipo', 'aria-label': 'Entrega' }, '', `function(v){ return { logos: v.querySelectorAll('[data-dsdd-sb-logo]').length } }`)
-  comprobar('SegmentedButton type=icon: no pinta logotipos', !!rLogoIcon && rLogoIcon.logos === 0, rLogoIcon && rLogoIcon.logos)
-  if (rLogo && rLogo[1] && rLogo[1].logoVisible === 'light') cubre('segmented-button-item', 'data.logo')
+
+  // -----------------------------------------------------------------------
+  // config.type image (contrato 0.3.0, 14/12/2026): la imagen sola, sin teñir; imageOnDark en Coppel Dark, en todos los segmentos, y sin
+  // énfasis primario (15/12/2026: si llega emphasized, se pinta sin él y se avisa en la consola);
+  // image.disabled-opacity al deshabilitar; nunca más ancha que el segmento
+  // -----------------------------------------------------------------------
+  const leerImagen = `function(v){
+    var it = [].slice.call(v.querySelectorAll('[data-dsdd-segmented-button-item]'));
+    var vis = function(e){ if (!e) return false; var r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).display !== 'none' };
+    return it.map(function(i){
+      var imgs = [].slice.call(i.querySelectorAll('[data-dsdd-sb-image]')).filter(vis), img = imgs[0], svg = img ? img.querySelector('svg') : null,
+          inp = i.querySelector('input'), cs = getComputedStyle(i), b = i.getBoundingClientRect(),
+          caja = { izq: b.left + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth), der: b.right - parseFloat(cs.paddingRight) - parseFloat(cs.borderRightWidth) };
+      // Texto visible: un elemento con texto propio que mide más de 1 × 1 y no va recortado (VisuallyHidden mide 1 px y va con clip)
+      var textoVisible = [].slice.call(i.querySelectorAll('*')).filter(function(e){
+        var propio = [].slice.call(e.childNodes).some(function(n){ return n.nodeType === 3 && n.textContent.trim() }), r = e.getBoundingClientRect(), s = getComputedStyle(e);
+        return propio && r.width > 1 && r.height > 1 && s.clip === 'auto' && s.clipPath === 'none' && s.display !== 'none' && s.visibility !== 'hidden'
+      }).map(function(e){ return e.textContent.trim() });
+      var ri = img ? img.getBoundingClientRect() : null, rs = svg ? svg.getBoundingClientRect() : null;
+      // El dibujo, no la caja del svg: con preserveAspectRatio (meet, el de serie) se reduce entero dentro de su caja, centrado
+      var vb = svg && svg.viewBox && svg.viewBox.baseVal, esc = rs && vb && vb.width ? Math.min(rs.width / vb.width, rs.height / vb.height) : 0,
+          dib = rs && vb ? { w: vb.width * esc, h: vb.height * esc, izq: rs.left + (rs.width - vb.width * esc) / 2 } : null;
+      return {
+        visibles: imgs.map(function(x){ return x.getAttribute('data-dsdd-sb-image') }).join(','),
+        oculta: !!img && img.getAttribute('aria-hidden') === 'true',
+        pintada: !!rs && rs.width > 0 && rs.height > 0,
+        textoVisible: textoVisible.join('|'),
+        ariaLabel: inp ? inp.getAttribute('aria-label') : null,
+        elegido: i.getAttribute('data-state') === 'checked',
+        opacidad: img ? getComputedStyle(img).opacity : null,
+        dentro: !!ri && !!rs && !!dib && ri.left >= caja.izq - 0.5 && ri.right <= caja.der + 0.5 && rs.left >= caja.izq - 0.5 && rs.right <= caja.der + 0.5
+          && dib.izq >= caja.izq - 0.5 && dib.izq + dib.w <= caja.der + 0.5,
+        // Y el segmento, dentro del carril y el carril, dentro de su contenedor (si la rejilla creciera, la imagen seguiría «dentro»)
+        carril: (function(){ var raiz = i.closest('[data-dsdd-segmented-button]'), rr = raiz.getBoundingClientRect(), pc = (raiz.closest('[data-dsdd-sb-desplaza]') || raiz).parentElement, rp = pc.getBoundingClientRect(),
+          cp = getComputedStyle(pc), derP = rp.right - parseFloat(cp.paddingRight), q = function(n){ return Math.round(n * 10) / 10 };
+          return { ok: b.right <= rr.right + 0.5 && rr.right <= derP + 0.5, segmento: q(b.right), carril: q(rr.right), contenedor: q(derP) } })(),
+        proporcion: dib && dib.h ? Math.round(dib.w / dib.h * 100) / 100 : null,
+        alto: rs ? Math.round(rs.height * 10) / 10 : null, altoDibujo: dib ? Math.round(dib.h * 10) / 10 : null,
+        anchoImg: dib ? Math.round(dib.w * 10) / 10 : null, anchoCaja: Math.round((caja.der - caja.izq) * 10) / 10,
+      }
+    })
+  }`
+  const rImg = await medir(h, { type: 'image', 'aria-label': 'Medio de pago' }, '', leerImagen)
+  comprobar('SegmentedButton type=image en Coppel Light: cada segmento, el elegido también, pinta su imagen (la clara), oculta al lector, sin etiqueta visible y con aria-label',
+    !!rImg && rImg.length === 2 && rImg.every(function(x){ return x.visibles === 'light' && x.oculta && x.pintada && x.textoVisible === '' && !!x.ariaLabel }),
+    rImg && JSON.stringify(rImg))
+  comprobar('SegmentedButton type=image: la imagen mide image.height de alto', !!rImg && rImg.length === 2 && rImg.every(function(x){ return Math.abs(x.alto - parseFloat(token('segmented-button.image.height'))) <= 0.5 }),
+    rImg && rImg.map(function(x){ return x.alto }).join(' · ') + ' frente a ' + token('segmented-button.image.height'))
+  const rImgDark = await medir(h, { type: 'image', 'aria-label': 'Medio de pago' }, 'coppel-dark', leerImagen)
+  comprobar('SegmentedButton type=image en Coppel Dark: cada segmento, el elegido también, pinta imageOnDark',
+    !!rImgDark && rImgDark.length === 2 && rImgDark.some(function(x){ return x.elegido }) && rImgDark.every(function(x){ return x.visibles === 'dark' && x.pintada }),
+    rImgDark && JSON.stringify(rImgDark.map(function(x){ return [x.elegido, x.visibles] })))
+  // type image no admite énfasis (constraint del contrato, 15/12/2026). Si llega emphasized, DsSegmentedButton lo ignora: el indicador
+  // sin relleno de marca, la imagen según el tema y nada más, y un aviso en la consola. Sin emphasized, ningún aviso (control)
+  const AVISO_ENFASIS = '[DSDD] DsSegmentedButton: type image no admite emphasized'
+  const leerImagenEInd = `function(v){ var ind = v.querySelector('[data-dsdd-sb-indicator]'); return { imgs: (${leerImagen})(v), ind: ind ? (${ESTILO})(ind).bg : null } }`
+  const avisosDe = async (args, tema) => { const desde = avisos.length; const r = await medir(h, args, tema, leerImagenEInd); await new Promise((ok) => setTimeout(ok, 200)); return { r, avisado: avisos.slice(desde).some(function(a){ return String(a).includes(AVISO_ENFASIS) }) } }
+  const eLuz = await avisosDe({ type: 'image', emphasized: true, value: 'credito', 'aria-label': 'Medio de pago' }, '')
+  comprobar('SegmentedButton type=image con emphasized en Coppel Light: se pinta sin énfasis (el indicador, con el relleno del elegido sin énfasis) y con la imagen clara en todos',
+    !!eLuz.r && igualColor(eLuz.r.ind, token('segmented-button-item.selected.bg.default')) && eLuz.r.imgs.length === 2 && eLuz.r.imgs[0].elegido && eLuz.r.imgs.every(function(x){ return x.visibles === 'light' }),
+    eLuz.r && JSON.stringify({ indicador: eLuz.r.ind, imagenes: eLuz.r.imgs.map(function(x){ return [x.elegido, x.visibles] }) }))
+  const eOsc = await avisosDe({ type: 'image', emphasized: true, value: 'credito', 'aria-label': 'Medio de pago' }, 'coppel-dark')
+  const eOscSin = await medir(h, { type: 'image', value: 'credito', 'aria-label': 'Medio de pago' }, 'coppel-dark', leerImagenEInd)
+  comprobar('SegmentedButton type=image con emphasized en Coppel Dark: se pinta igual que sin él (el mismo indicador) y con imageOnDark en todos',
+    !!eOsc.r && !!eOscSin && eOsc.r.ind === eOscSin.ind && eOsc.r.imgs.length === 2 && eOsc.r.imgs.every(function(x){ return x.visibles === 'dark' }),
+    eOsc.r && eOscSin && JSON.stringify({ indicador: eOsc.r.ind, sinEnfasis: eOscSin.ind, imagenes: eOsc.r.imgs.map(function(x){ return [x.elegido, x.visibles] }) }))
+  const sinEnf = await avisosDe({ type: 'image', value: 'credito', 'aria-label': 'Medio de pago' }, '')
+  comprobar('SegmentedButton type=image con emphasized: avisa en la consola, y sin emphasized no', eLuz.avisado && eOsc.avisado && !sinEnf.avisado,
+    `con emphasized: ${eLuz.avisado} (Light) · ${eOsc.avisado} (Dark) · sin emphasized: ${sinEnf.avisado}`)
+  const rImgDis = await medir(h, { type: 'image', itemDisabled: true, 'aria-label': 'Medio de pago' }, '', leerImagen)
+  const opDis = parseFloat(token('segmented-button-item.image.disabled-opacity'))
+  comprobar('SegmentedButton type=image deshabilitado: la imagen baja a image.disabled-opacity y la otra queda entera',
+    !!rImgDis && rImgDis[1] && Math.abs(parseFloat(rImgDis[1].opacidad) - opDis) < 0.01 && parseFloat(rImgDis[0].opacidad) === 1,
+    rImgDis && rImgDis.map(function(x){ return x.opacidad }).join(' · ') + ' frente a ' + opDis)
+  const rImgTel = await medir(h, { type: 'image', imagenAncha: true, anchoTelefono: true, 'aria-label': 'Medio de pago' }, '', leerImagen)
+  comprobar('SegmentedButton type=image en 328 px con dos segmentos e imagen de 10 × 1: la imagen no se sale del segmento, ni el segmento del carril, ni el carril de los 328, y se reduce entera',
+    !!rImgTel && rImgTel.length === 2 && rImgTel.every(function(x){ return x.dentro && x.carril.ok && x.pintada && Math.abs(x.proporcion - 10) <= 0.2 && x.altoDibujo < parseFloat(token('segmented-button.image.height')) - 1 }),
+    rImgTel && JSON.stringify(rImgTel.map(function(x){ return { dentro: x.dentro, carril: x.carril, dibujo: x.anchoImg + ' × ' + x.altoDibujo, caja: x.anchoCaja, prop: x.proporcion } })))
+  const rImgCaja = await medir(h, { type: 'image', imagenAncha: true, anchoTelefono: true, 'aria-label': 'Medio de pago' }, '', cajas)
+  comprobar('SegmentedButton type=image en 328 px: el indicador cubre justo el segmento elegido', !!rImgCaja && rImgCaja.d !== undefined && rImgCaja.d <= 1, rImgCaja && JSON.stringify(rImgCaja))
+  if (rImg && rImg.every(function(x){ return x.visibles === 'light' && x.pintada })) cubre('segmented-button-item', 'data.image')
+  if (rImgDark && rImgDark.every(function(x){ return x.visibles === 'dark' })) cubre('segmented-button-item', 'data.imageOnDark')
 
   // La etiqueta que no cabe se parte en dos líneas entre palabras; el grupo se iguala en alto y el indicador sigue al elegido
   const leerTelefono = `function(v){
@@ -217,12 +277,102 @@ export default async function ({ contrato, de, medir, tras, comprobar, cubre, to
                texto: etq.textContent.trim() }
     })
   }`
-  const rTel = await medir(h, { type: 'text', delante: 'logotipo', anchoTelefono: true, 'aria-label': 'Entrega' }, '', leerTelefono)
+  const rTel = await medir(h, { type: 'text', delante: 'icono', anchoTelefono: true, 'aria-label': 'Entrega' }, '', leerTelefono)
   comprobar('SegmentedButton en 328 px: «Coppel Collect» se parte en dos líneas sin recortarse y los segmentos se igualan en alto',
     !!rTel && rTel.length === 2 && rTel[1].lineas === 2 && rTel.every(function(x){ return !x.recortada }) && rTel[0].alto === rTel[1].alto,
     rTel && JSON.stringify(rTel))
-  const rTelCaja = await medir(h, { type: 'detail', delante: 'logotipo', anchoTelefono: true, 'aria-label': 'Entrega' }, '', cajas)
+  const rTelCaja = await medir(h, { type: 'detail', delante: 'icono', anchoTelefono: true, 'aria-label': 'Entrega' }, '', cajas)
   comprobar('SegmentedButton en 328 px con detalle: el indicador cubre justo el segmento elegido', !!rTelCaja && rTelCaja.d !== undefined && rTelCaja.d <= 1, rTelCaja && JSON.stringify(rTelCaja))
+
+  // -----------------------------------------------------------------------
+  // Nunca se parte una palabra (responsable del DSDD, 14/12/2026): en 320 (fullWidth) y 328 (anchoTelefono), con cada config.type y con icono delante,
+  // ninguna palabra visible de una etiqueta o de un detalle ocupa dos líneas, y ningún texto tiene más líneas que palabras. Con
+  // etiquetaLarga, el primer segmento lleva una palabra que no cabe: se sale, pero no se parte (con overflow-wrap anywhere, sí)
+  // -----------------------------------------------------------------------
+  const leerPalabras = `function(v){
+    var out = [];
+    [].slice.call(v.querySelectorAll('[data-dsdd-segmented-button-item] span')).forEach(function(e){
+      var tn = [].slice.call(e.childNodes).filter(function(n){ return n.nodeType === 3 && n.textContent.trim() })[0];
+      if (!tn) return;
+      var r = e.getBoundingClientRect(), s = getComputedStyle(e);
+      if (r.width <= 1 || r.height <= 1 || s.clip !== 'auto' || s.display === 'none' || e.closest('[hidden]')) return;   // VisuallyHidden o la pista: no se ven
+      var txt = tn.textContent, re = /[^ ]+/g, m, palabras = 0, partidas = [], lineas = {};
+      while ((m = re.exec(txt))) {
+        palabras++;
+        var rg = document.createRange(); rg.setStart(tn, m.index); rg.setEnd(tn, m.index + m[0].length);
+        var suyas = {};
+        [].slice.call(rg.getClientRects()).forEach(function(x){ if (x.width > 0) { suyas[Math.round(x.top)] = 1; lineas[Math.round(x.top)] = 1 } });
+        if (Object.keys(suyas).length > 1) partidas.push(m[0]);
+      }
+      out.push({ texto: txt.trim(), palabras: palabras, lineas: Object.keys(lineas).length, partidas: partidas });
+    });
+    return out }`
+  const sinPartir = (r) => !!r && r.every(function(x){ return x.partidas.length === 0 && x.lineas <= x.palabras })
+  for (const [ancho, extraAncho] of [['320', { fullWidth: true }], ['328', { anchoTelefono: true }]]) {
+    const casos = []
+    for (const t of type.values) for (const larga of [false, true]) casos.push([`type=${t}${larga ? ' con una palabra que no cabe' : ''}`, { type: t, etiquetaLarga: larga }, t === 'text' || t === 'detail'])
+    for (const t of ['text', 'detail']) casos.push([`type=${t} con icono delante`, { type: t, delante: 'icono' }, true])
+    for (const [nombre, args, conTexto] of casos) {
+      const r = await medir(h, { 'aria-label': 'Plazo', ...extraAncho, ...args }, '', leerPalabras)
+      const conLarga = !args.etiquetaLarga || !conTexto || (!!r && r.some(function(x){ return x.texto === 'Transferencias' }))
+      comprobar(`SegmentedButton en ${ancho} px, ${nombre}: ninguna palabra se parte (una palabra, una línea; nunca más líneas que palabras)`,
+        sinPartir(r) && (!conTexto || r.length > 0) && conLarga,
+        r ? JSON.stringify(r.filter(function(x){ return x.partidas.length || x.lineas > 1 }).map(function(x){ return x.texto + ': ' + x.lineas + ' líneas' + (x.partidas.length ? ', parte ' + x.partidas.join(' ') : '') })) + ' de ' + r.length + ' textos' : 'no se pintó')
+    }
+  }
+
+  // -----------------------------------------------------------------------
+  // Texto grande (WCAG 1.4.4, 14/12/2026): con la letra al 200 % (el font-size raíz al doble: la letra del DSDD va en rem), en 320 y
+  // 328, con text y detail y con icono delante: ninguna palabra se sale de su segmento; si el carril no cabe, se desplaza dentro de su
+  // contenedor y la página no; cada segmento, al recibir el foco, queda entero a la vista; y todos miden lo que el más ancho (la regla
+  // del ítem, también cuando el carril no cabe: con icono delante medían 245,1 y 214,4). La letra se pone en un paso y se lee en otro:
+  // el suelo de las pistas lo mide un ResizeObserver, que responde en el fotograma siguiente. Y sin errores en la página: escribir el
+  // suelo dentro del aviso del observador lanzaba «ResizeObserver loop completed with undelivered notifications» (15/12/2026)
+  // -----------------------------------------------------------------------
+  const ponerGrande = (estrecho) => `function(v){ ${estrecho ? `document.querySelector('#storybook-root').style.width = '${estrecho}px'; ` : ''}window.__erroresSB = []; window.addEventListener('error', function(e){ window.__erroresSB.push(e.message) }); document.documentElement.style.fontSize = '200%'; return true }`
+  const leerGrande = `function(v){
+    var raiz = v.querySelector('[data-dsdd-segmented-button]'), cont = v.querySelector('[data-dsdd-sb-desplaza]') || raiz.parentElement,
+        items = [].slice.call(v.querySelectorAll('[data-dsdd-segmented-button-item]')), fuera = [], se = document.scrollingElement;
+    items.forEach(function(i){
+      var b = i.getBoundingClientRect(), cs = getComputedStyle(i), izq = b.left + parseFloat(cs.paddingLeft) - 0.5, der = b.right - parseFloat(cs.paddingRight) + 0.5;
+      [].slice.call(i.querySelectorAll('span')).forEach(function(e){
+        var s = getComputedStyle(e), r = e.getBoundingClientRect();
+        if (r.width <= 1 || r.height <= 1 || s.clip !== 'auto' || s.display === 'none' || e.closest('[hidden]')) return;
+        [].slice.call(e.childNodes).filter(function(n){ return n.nodeType === 3 && n.textContent.trim() }).forEach(function(tn){
+          var re = /[^ ]+/g, m;
+          while ((m = re.exec(tn.textContent))) {
+            var rg = document.createRange(); rg.setStart(tn, m.index); rg.setEnd(tn, m.index + m[0].length);
+            [].slice.call(rg.getClientRects()).forEach(function(x){ if (x.width > 0 && (x.left < izq || x.right > der)) fuera.push(m[0]) });
+          }
+        });
+      });
+    });
+    var res = { letra: getComputedStyle(items[0]).fontSize, fuera: fuera, carril: Math.round(raiz.getBoundingClientRect().width * 10) / 10,
+      caja: cont.clientWidth, desplaza: cont.scrollWidth > cont.clientWidth + 1, overflowX: getComputedStyle(cont).overflowX,
+      anchos: items.map(function(i){ return Math.round(i.getBoundingClientRect().width * 10) / 10 }), n: items.length, alcanzables: 0 };
+    items.forEach(function(i){
+      i.querySelector('input').focus();
+      var b = i.getBoundingClientRect(), c = cont.getBoundingClientRect();
+      if (b.left >= c.left - 1 && b.right <= c.right + 1) res.alcanzables++;
+    });
+    res.pagina = se.scrollWidth - se.clientWidth; res.scrollX = window.scrollX; res.errores = (window.__erroresSB || ['sin escucha']).slice();
+    return res }`
+  // «320 px sin fullWidth»: el carril a su ancho, en una página de 320 (el ancho se pone a mano: la historia sin fullWidth no lo fija).
+  // La palabra larga, solo en 320 y 328: a 200 % «Transferencias» pide un segmento de 277 px, y en los 272 que deja la página sin
+  // fullWidth ningún segmento de ese ancho puede verse entero, con o sin desplazar
+  for (const [ancho, extraAncho, estrecho] of [['320 px', { fullWidth: true }], ['328 px', { anchoTelefono: true }], ['320 px sin fullWidth', { fullWidth: false }, 320]]) {
+    for (const [nombre, args] of [['type=text', { type: 'text' }], ['type=detail', { type: 'detail' }], ['type=text con icono delante', { type: 'text', delante: 'icono' }], ['type=detail con icono delante', { type: 'detail', delante: 'icono' }], ...(estrecho ? [] : [['type=text con una palabra larga', { type: 'text', etiquetaLarga: true }]])]) {
+      const puesta = await medir(h, { 'aria-label': 'Plazo', ...extraAncho, ...args }, '', ponerGrande(estrecho))
+      const r = puesta ? await tras('function(v){}', leerGrande) : null
+      const de2 = r ? `letra ${r.letra} · carril ${r.carril} en ${r.caja} · desplaza ${r.desplaza} (${r.overflowX}) · segmentos ${r.anchos.join(' · ')} · página ${r.pagina} · alcanzables ${r.alcanzables} de ${r.n}${r.fuera.length ? ' · se salen ' + r.fuera.join(' ') : ''}` : 'no se pintó'
+      comprobar(`SegmentedButton en ${ancho}, ${nombre}, letra al 200 %: ninguna palabra se sale de su segmento`, !!r && r.letra === '28px' && r.fuera.length === 0, de2)
+      comprobar(`SegmentedButton en ${ancho}, ${nombre}, letra al 200 %: si el carril no cabe, se desplaza en su contenedor y la página no`,
+        !!r && (r.carril <= r.caja + 1 || (r.desplaza && r.overflowX === 'auto')) && r.pagina <= 0 && r.scrollX === 0, de2)
+      comprobar(`SegmentedButton en ${ancho}, ${nombre}, letra al 200 %: cada segmento, con el foco, queda entero a la vista`, !!r && r.n > 1 && r.alcanzables === r.n, de2)
+      comprobar(`SegmentedButton en ${ancho}, ${nombre}, letra al 200 %: todos los segmentos miden lo que el más ancho`, !!r && r.n > 1 && Math.max.apply(null, r.anchos) - Math.min.apply(null, r.anchos) <= 1, de2)
+      comprobar(`SegmentedButton en ${ancho}, ${nombre}, letra al 200 %: sin errores en la página`, !!r && r.errores.length === 0, r ? (r.errores.join(' | ') || 'ninguno') : 'no se pintó')
+    }
+  }
 
   // -----------------------------------------------------------------------
   // SegmentedButtonItem: state.selected (data-state=checked)

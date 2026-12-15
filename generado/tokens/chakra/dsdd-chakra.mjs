@@ -2848,22 +2848,22 @@ export const dsddConfig = {
           },
           "icon-size": {
             "value": "1.25rem",
-            "description": "Tamaño del icono con config.type icon, el icono solo en el segmento. El de delante de la etiqueta es leading.icon-size."
+            "description": "Tamaño del icono con config.type icon, el icono solo en el segmento. El de delante de la etiqueta es leading.icon-size; la imagen de config.type image mide de alto lo mismo (image.height)."
+          },
+          "image": {
+            "height": {
+              "value": "1.25rem",
+              "description": "Alto de la imagen, el del icono solo (icon-size): el contenido del segmento mide 28 con el carril de 40, y deja 4 de aire arriba y abajo. El ancho sale de sus proporciones, como top-bar.logo.height, y como mucho es el del segmento sin su relleno (padding-horizontal a cada lado): si es más ancha, se reduce entera."
+            }
           },
           "leading": {
             "gap": {
               "value": "0.5rem",
-              "description": "Hueco entre el icono o el logotipo y la etiqueta, el del Button md (button.size.md.gap). No es segmented-button.gap, que separa dos segmentos."
+              "description": "Hueco entre el icono y la etiqueta, el del Button md (button.size.md.gap). No es segmented-button.gap, que separa dos segmentos."
             },
             "icon-size": {
               "value": "1rem",
               "description": "Tamaño del icono delante de la etiqueta, el del Button md (button.size.md.icon-size) con la etiqueta de 14. No es segmented-button.icon-size, el del icono solo de config.type icon."
-            }
-          },
-          "logo": {
-            "height": {
-              "value": "1rem",
-              "description": "Alto del logotipo: el del icono de delante (leading.icon-size), para que un segmento con icono y otro con logotipo tengan la etiqueta a la misma altura. El ancho sale de sus proporciones, como top-bar.logo.height."
             }
           },
           "padding": {
@@ -7561,10 +7561,10 @@ export const dsddConfig = {
           }
         },
         "segmented-button-item": {
-          "logo": {
+          "image": {
             "disabled-opacity": {
               "value": 0.5,
-              "description": "Opacidad del logotipo en un segmento deshabilitado: un logotipo no tiene color de deshabilitado, como la muestra del Tag (tag.swatch.disabled-opacity)."
+              "description": "Opacidad de la imagen en un segmento deshabilitado: una imagen no tiene color de deshabilitado, como la muestra del Tag (tag.swatch.disabled-opacity)."
             }
           }
         },

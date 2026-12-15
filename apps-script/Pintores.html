@@ -2959,13 +2959,17 @@ PINTORES['floating-action-button'] = { pintar: pintarBotonFlotante, leer: functi
   // no en la carcasa (CDS-T73); home (4851:79) ya lo tiene la carcasa, del BottomNav
   if (typeof ICONOS_ALERT !== 'undefined' && !ICONOS_ALERT['store']) ICONOS_ALERT['store'] = [0, 0, 'M5.57796 1.5C4.63283 1.5 3.77396 2.04953 3.3779 2.90766L1.58157 6.79971C1.5299 6.90545 1.50065 7.02416 1.50001 7.14963L1.5 7.15385V7.96154C1.5 10.1919 3.30808 12 5.53846 12C6.85952 12 8.03244 11.3657 8.76923 10.385C9.50604 11.3657 10.6789 12 12 12C13.3211 12 14.494 11.3657 15.2308 10.385C15.9676 11.3657 17.1405 12 18.4615 12C20.6919 12 22.5 10.1919 22.5 7.96154V7.15619L22.4997 7.13362C22.4968 7.0141 22.4679 6.90102 22.4184 6.79982L20.6221 2.90766C20.226 2.04953 19.3671 1.5 18.4221 1.5H5.57796ZM2.30769 13.0867C3.24276 13.6774 4.35068 14.0192 5.53846 14.0192C6.72651 14.0192 7.83471 13.6764 8.76923 13.0862C9.70375 13.6764 10.8119 14.0192 12 14.0192C13.188 14.0192 14.2963 13.6764 15.2308 13.0862C16.1653 13.6764 17.2734 14.0192 18.4615 14.0192C19.6493 14.0192 20.7572 13.6774 21.6923 13.0867V20.8846C21.6923 21.313 21.522 21.724 21.2192 22.0269C20.9163 22.3297 20.5053 22.5 20.0769 22.5H15.2308V19.3196C15.2308 17.5354 13.7843 16.0889 12 16.0889C10.2157 16.0889 8.76923 17.5354 8.76923 19.3196V22.5H3.92308C3.49464 22.5 3.08377 22.3297 2.78082 22.0269C2.47789 21.724 2.30769 21.313 2.30769 20.8846V13.0867Z'];
   // Un segmento del SegmentedButton (13/12/2026, CDS-T126): f = { variant (unselected, selected o emphasized, de GRUPOS_VISTA),
-  // estado (hover, press, focus o disabled), texto, detalle, icono, delante, logo }. Las medidas son del SegmentedButton (segmented-button.*): el
+  // estado (hover, press, focus o disabled), texto, detalle, icono, delante, imagen }. Las medidas son del SegmentedButton (segmented-button.*): el
   // segmento mide el alto del carril menos su relleno y su borde, con padding-horizontal a cada lado; con detalle, el alto lo da el
   // contenido. Con icono no se ve el texto: es su nombre accesible. El foco, un anillo por fuera, en el aire del carril.
-  // Delante de la etiqueta (14/12/2026, «icono y logotipo»): f.delante, el nombre de un icono de segmented-button.leading.icon-size, o
-  // f.logo, el de un logotipo de segmented-button.logo.height, uno u otro, centrado en el alto de la etiqueta y a segmented-button.leading.gap.
-  // El logotipo es un hueco con línea discontinua, como el del TopBar: el site no lleva los logotipos de la librería. No se tiñe con
-  // la situación (no está en INTERACCIONES) y, deshabilitado, baja a segmented-button-item.logo.disabled-opacity. Los dos, aria-hidden.
+  // Delante de la etiqueta (14/12/2026): f.delante, el nombre de un icono de segmented-button.leading.icon-size, centrado en el alto de
+  // la etiqueta y a segmented-button.leading.gap, aria-hidden.
+  // Solo la imagen (config.type image, 14/12/2026, «solo imagen»): f.imagen = [nombre, proporción, rótulo], en lugar del icono y la etiqueta, con
+  // la etiqueta como nombre accesible del segmento. Es un hueco con línea discontinua, como el logo del TopBar (el site no lleva los
+  // logotipos de la librería), de segmented-button.image.height de alto y el ancho de su proporción, como mucho el del segmento: si no
+  // cabe, se reduce entera (aspect-ratio). En Coppel Dark, en todos los segmentos, su versión para fondo oscuro (data-version oscura,
+  // en blanco); en lo demás, la clara (el azul de marca). No se tiñe con la situación (no está en INTERACCIONES) y, deshabilitada, baja
+  // a segmented-button-item.image.disabled-opacity.
   // La etiqueta que no cabe se parte en dos líneas, entre palabras y centrada (14/12/2026): con texto, el segmento tiene alto mínimo
   // y segmented-button.padding-vertical arriba y abajo, y la rejilla del carril iguala todos al más alto.
   function pintarSegmento(id, f) {
@@ -2979,8 +2983,8 @@ PINTORES['floating-action-button'] = { pintar: pintarBotonFlotante, leer: functi
     r.setAttribute('aria-checked', v !== 'unselected' ? 'true' : 'false'); r.setAttribute('tabindex', v !== 'unselected' ? '0' : '-1');
     if (apagado) r.setAttribute('aria-disabled', 'true');
     var alto = num(tk(P + '.height')), relleno = num(tk(P + '.padding')) || 0, borde = num(tk(P + '.border-width')) || 0;
-    if (alto !== null && !f.detalle) r.style[f.icono ? 'height' : 'minHeight'] = (alto - 2 * relleno - 2 * borde) + 'px';
-    var ph = num(tk(P + '.padding-horizontal')) || 0, pv = f.detalle ? (num(tk(P + '.detail.padding-vertical')) || 0) : f.icono ? 0 : (num(tk(P + '.padding-vertical')) || 0); r.style.padding = pv + 'px ' + ph + 'px';
+    if (alto !== null && !f.detalle) r.style[f.icono || f.imagen ? 'height' : 'minHeight'] = (alto - 2 * relleno - 2 * borde) + 'px';
+    var ph = num(tk(P + '.padding-horizontal')) || 0, pv = f.detalle ? (num(tk(P + '.detail.padding-vertical')) || 0) : f.icono || f.imagen ? 0 : (num(tk(P + '.padding-vertical')) || 0); r.style.padding = pv + 'px ' + ph + 'px';
     var radio = num(tk(id + '.radius')); if (radio !== null) r.style.borderRadius = radio + 'px';
     var bw = num(tk(id + '.border-width')); r.style.borderStyle = 'solid'; r.style.borderWidth = (bw === null ? 1 : bw) + 'px';
     r.style.background = c('bg') || 'transparent'; r.style.borderColor = c('border') || 'transparent';
@@ -2990,6 +2994,18 @@ PINTORES['floating-action-button'] = { pintar: pintarBotonFlotante, leer: functi
     if (f.icono) {
       var ic = parte(icono(f.icono, num(tk(P + '.icon-size')) || 20), 'icon'); ic.classList.add('vp-segmento-icono'); ic.style.color = c('icon') || '';
       r.appendChild(ic); r.setAttribute('aria-label', nombre); r.title = nombre;
+    } else if (f.imagen) {
+      var fondo = /^#([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})$/.exec(color(tk('surface.background.default')) || '#FFFFFF');
+      // Solo el tema decide la versión: type image no admite énfasis (15/12/2026)
+      var oscura = (fondo ? (parseInt(fondo[1], 16) * 299 + parseInt(fondo[2], 16) * 587 + parseInt(fondo[3], 16) * 114) / 1000 < 128 : false);
+      var ia = num(tk(P + '.image.height')) || 20, prop = Number(f.imagen[1]) || 1, im = document.createElement('span');
+      im.className = 'vp-segmento-imagen'; im.textContent = f.imagen[2] || 'imagen'; im.title = 'Imagen de la librería (' + f.imagen[0] + '), versión para fondo ' + (oscura ? 'oscuro' : 'claro');
+      im.setAttribute('data-version', oscura ? 'oscura' : 'clara');
+      im.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;border:1px dashed currentColor;border-radius:2px;font-size:9px;line-height:1;overflow:hidden;white-space:nowrap;max-width:100%;height:auto;aspect-ratio:' + Math.round(ia * prop) + ' / ' + ia + ';width:' + Math.round(ia * prop) + 'px';
+      im.style.color = oscura ? (color(tk('color.base.white')) || '#FFFFFF') : (color(tk('color.blue.500')) || '#1C42E8');
+      var pi = parte(im, 'image'); pi.setAttribute('aria-hidden', 'true'); pi.style.maxWidth = '100%';
+      if (apagado) { var op = num(tk(id + '.image.disabled-opacity')); if (op !== null) pi.style.opacity = op; }
+      r.appendChild(pi); r.setAttribute('aria-label', nombre); r.title = nombre;
     } else {
       var et = document.createElement('span'); et.className = 'vp-parte vp-segmento-et'; et.setAttribute('data-parte', 'label'); et.textContent = nombre;
       et.style.color = c('text') || '';
@@ -2997,15 +3013,7 @@ PINTORES['floating-action-button'] = { pintar: pintarBotonFlotante, leer: functi
       var peso = num(tk(P + '.font-weight')); if (peso !== null) et.style.fontWeight = peso;
       if (lh !== null) et.style.lineHeight = lh;
       var lead = null;
-      if (f.logo) {
-        // Proporción del logo de Coppel apilado (logo / coppel, version=secondary, 160 × 74, leído de la librería el 14/12/2026): el ancho sale del alto
-        var la = num(tk(P + '.logo.height')) || 16, lg = document.createElement('span');
-        lg.className = 'vp-segmento-logo'; lg.textContent = 'logo'; lg.title = 'Logotipo de la librería (' + f.logo + ')';
-        lg.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;border:1px dashed currentColor;border-radius:2px;font-size:9px;line-height:1;opacity:.7;height:' + la + 'px;width:' + Math.round(la * 160 / 74) + 'px';
-        lg.style.color = c('text') || '';
-        lead = parte(lg, 'logo'); lead.setAttribute('aria-hidden', 'true');
-        if (apagado) { var op = num(tk(id + '.logo.disabled-opacity')); if (op !== null) lead.style.opacity = op; }
-      } else if (f.delante) {
+      if (f.delante) {
         lead = parte(icono(f.delante, num(tk(P + '.leading.icon-size')) || 16), 'icon'); lead.classList.add('vp-segmento-icono'); lead.style.color = c('icon') || '';
       }
       if (lead) {
@@ -3032,24 +3040,27 @@ PINTORES['segmented-button-item'] = { pintar: pintarSegmento, leer: function(for
   // Lyft), elegido (0 a 3), estado (el de un segmento sin elegir), estadoElegido, fullWidth, texto (el nombre del grupo) }. Un carril
   // con el fondo segmented-button.bg, el borde de campo segmented-button.border y el relleno .padding; dentro, los segmentos
   // (pintarSegmento), todos del ancho del más ancho o, con fullWidth, repartidos en la fila. Los ejemplos: un monto, un plazo con su
-  // importe, la entrega y un monto con énfasis primario. Con f.leading (COMPLETA y el interruptor de Propiedades; 14/12/2026), los tipos
-  // text y detail, y el énfasis, enseñan el ejemplo del equipo: un icono delante de «Domicilio» y el logo de Coppel delante de «Coppel
-  // Collect»; icon no lo admite (un logotipo no es un nombre accesible) y se queda igual. Con f.telefono (14/12/2026), el carril mide
+  // importe, la entrega, el medio de pago con imágenes y un monto con énfasis primario. Con f.leading (COMPLETA y el interruptor de
+  // Propiedades; 14/12/2026), los tipos text y detail, y el énfasis, enseñan la entrega con un icono delante de «Domicilio» y de «Coppel
+  // Collect»; icon e image no lo admiten y se quedan igual. image (14/12/2026, «solo imagen») enseña solo la imagen de cada opción, el logo
+  // de Coppel horizontal y el sello de los métodos de pago, sin énfasis: type image no lo admite (15/12/2026). Con f.telefono (14/12/2026), el carril mide
   // 328, el ancho útil de un teléfono de 360 con márgenes de 16, y la etiqueta que no cabe se parte en dos líneas.
   function pintarSegmentado(id, f) {
     var comp = (D.componentes || {})[id]; if (!comp || !(D.componentes || {})['segmented-button-item']) return null;
     var tk = function (n) { return T[n]; };
     var CASOS = {
       text: ['Monto de la recarga', [['$100'], ['$200'], ['$500']]],
-      detail: ['Plazo', [['6 meses', null, '$2,400 al mes'], ['12 meses', null, '$1,250 al mes'], ['18 meses', null, '$870 al mes'], ['24 meses', null, '$680 al mes']]],
+      detail: ['Plazo', [['6 meses', null, '$2,400 al mes'], ['12 meses', null, '$1,250 al mes'], ['18 meses', null, '$870 al mes']]],
       icon: ['Entrega', [['A domicilio', 'home'], ['En tienda', 'store']]],
+      // [etiqueta (nombre accesible), …, [imagen, proporción, rótulo del hueco]]: logo / coppel horizontal, 232 × 48, y payment / metodos-de-pago, 58 × 40 (librería, 14/12/2026)
+      image: ['Medio de pago', [['Crédito Coppel', null, null, null, ['logo / coppel', 232 / 48, 'coppel']], ['Tarjeta', null, null, null, ['payment / metodos-de-pago', 58 / 40, 'pago']]]],
       emphasized: ['Monto del abono', [['$200'], ['$500'], ['$1,000']]]
     };
-    // [etiqueta, icono solo, detalle, icono delante, logotipo]
+    // [etiqueta, icono solo, detalle, icono delante]
     var DELANTE = {
-      text: ['Entrega', [['Domicilio', null, null, 'home'], ['Coppel Collect', null, null, null, 'coppel']]],
-      detail: ['Entrega', [['Domicilio', null, 'Llega mañana', 'home'], ['Coppel Collect', null, 'Recoge en tienda', null, 'coppel']]],
-      emphasized: ['Entrega', [['Domicilio', null, null, 'home'], ['Coppel Collect', null, null, null, 'coppel']]]
+      text: ['Entrega', [['Domicilio', null, null, 'home'], ['Coppel Collect', null, null, 'store']]],
+      detail: ['Entrega', [['Domicilio', null, 'Llega mañana', 'home'], ['Coppel Collect', null, 'Recoge en tienda', 'store']]],
+      emphasized: ['Entrega', [['Domicilio', null, null, 'home'], ['Coppel Collect', null, null, 'store']]]
     };
     var caso = (f.leading && DELANTE[f.variant]) || CASOS[f.variant] || CASOS.text, lista = caso[1], marca = f.variant === 'emphasized' ? 'emphasized' : 'selected';
     var elegido = Math.min(Math.max(parseInt(f.elegido, 10) || 0, 0), lista.length - 1), otro = elegido === 0 ? 1 : 0;
@@ -3059,12 +3070,12 @@ PINTORES['segmented-button-item'] = { pintar: pintarSegmento, leer: function(for
     r.style.background = color(tk(id + '.bg')) || 'transparent';
     var rel = num(tk(id + '.padding')); if (rel !== null) r.style.padding = rel + 'px';
     var radio = num(tk(id + '.radius')); if (radio !== null) r.style.borderRadius = radio + 'px';
-    var alto = num(tk(id + '.height')); if (alto !== null && f.variant !== 'detail') r.style[f.variant === 'icon' ? 'height' : 'minHeight'] = alto + 'px';
+    var alto = num(tk(id + '.height')); if (alto !== null && f.variant !== 'detail') r.style[/^(icon|image)/.test(f.variant) ? 'height' : 'minHeight'] = alto + 'px';
     var it = document.createElement('div'); it.className = 'vp-parte vp-segmentado-items'; it.setAttribute('data-parte', 'items'); it.style.alignItems = 'stretch';
     var gap = num(tk(id + '.gap')); if (gap !== null) it.style.gap = gap + 'px';
     lista.forEach(function (d, i) {
       var v = i === elegido ? marca : 'unselected', e = i === elegido ? (f.estadoElegido || 'default') : i === otro ? (f.estado || 'default') : 'default';
-      var o = pintarSegmento('segmented-button-item', { variant: v, estado: e, texto: d[0], icono: d[1], detalle: d[2], delante: d[3], logo: d[4] });
+      var o = pintarSegmento('segmented-button-item', { variant: v, estado: e, texto: d[0], icono: d[1], detalle: d[2], delante: d[3], imagen: d[4] });
       if (o) { o.setAttribute('data-segmento', v); o.setAttribute('data-segmento-estado', e); o.setAttribute('aria-posinset', String(i + 1)); o.setAttribute('aria-setsize', String(lista.length)); it.appendChild(o); }
     });
     r.appendChild(it);
