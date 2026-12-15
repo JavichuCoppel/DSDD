@@ -818,7 +818,7 @@
     {
       "id": "segmented-button",
       "nombre": "SegmentedButton",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "categoria": "inputs",
       "descripcion": "Elige un valor entre dos y cinco opciones cortas y homogéneas que se ven todas a la vez, como un plazo o un monto, como alternativa al RadioGroup y al Select. No filtra, no navega ni cambia el contenido de la pantalla.",
       "plataformas": {
@@ -838,9 +838,9 @@
     {
       "id": "segmented-button-item",
       "nombre": "SegmentedButtonItem",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "categoria": "inputs",
-      "descripcion": "Ofrece una de las opciones de un SegmentedButton, con su etiqueta, su etiqueta y un texto de detalle, o su icono, y dice si es la elegida. Nunca se usa suelto: vive dentro del SegmentedButton, que es quien guarda la opción elegida.",
+      "descripcion": "Ofrece una de las opciones de un SegmentedButton, con su etiqueta, su etiqueta y un texto de detalle, o solo su icono, y dice si es la elegida. Delante de la etiqueta puede llevar un icono o un logotipo. Nunca se usa suelto: vive dentro del SegmentedButton, que es quien guarda la opción elegida.",
       "plataformas": {
         "web": "beta",
         "android": "beta",

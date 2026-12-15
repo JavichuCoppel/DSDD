@@ -2987,9 +2987,9 @@
   --segmented-button-font-weight: var(--font-weight-label);
   /* Separación entre dos segmentos: ninguna, para que sus áreas se toquen sin pisarse; el aire lo da el relleno horizontal de cada segmento. */
   --segmented-button-gap: var(--spacing-none);
-  /* Alto del contenedor con su borde y su relleno, el de un campo md (text-field.size.md.height), con config.type text o icon. Con detail lo da el contenido (detail.padding-vertical). El segmento mide height menos dos veces padding y border-width; el área que se pulsa la escribe cada implementación de plataforma. */
+  /* Alto del contenedor con su borde y su relleno, el de un campo md (text-field.size.md.height), con config.type text o icon; con text es el mínimo: si una etiqueta se parte en dos líneas, el carril crece (padding-vertical). Con detail lo da el contenido (detail.padding-vertical). El segmento mide height menos dos veces padding y border-width; el área que se pulsa la escribe cada implementación de plataforma. */
   --segmented-button-height: var(--size-control-md);
-  /* Tamaño del icono con config.type icon. */
+  /* Tamaño del icono con config.type icon, el icono solo en el segmento. El de delante de la etiqueta es leading.icon-size. */
   --segmented-button-icon-size: var(--size-icon-md);
   /* Grosor de borde de 1 px */
   --segmented-button-item-border-width: var(--border-width-1);
@@ -3019,6 +3019,7 @@
   --segmented-button-item-focus-ring-offset: 2px;
   /* Grosor del anillo de foco. */
   --segmented-button-item-focus-ring-width: var(--focus-width);
+  --segmented-button-item-logo-disabled-opacity: var(--opacity-disabled);
   --segmented-button-item-radius: var(--rounded-xs);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --segmented-button-item-selected-bg-active: var(--surface-raised);
@@ -3059,11 +3060,19 @@
   --segmented-button-item-unselected-text-default: var(--text-body-secondary);
   --segmented-button-item-unselected-text-disabled: var(--text-disabled);
   --segmented-button-item-unselected-text-hover: var(--text-body-default);
+  /* Hueco entre el icono o el logotipo y la etiqueta, el del Button md (button.size.md.gap). No es segmented-button.gap, que separa dos segmentos. */
+  --segmented-button-leading-gap: var(--spacing-8);
+  /* Tamaño del icono delante de la etiqueta, el del Button md (button.size.md.icon-size) con la etiqueta de 14. No es segmented-button.icon-size, el del icono solo de config.type icon. */
+  --segmented-button-leading-icon-size: var(--size-icon-sm);
   --segmented-button-line-height: var(--line-height-label);
+  /* Alto del logotipo: el del icono de delante (leading.icon-size), para que un segmento con icono y otro con logotipo tengan la etiqueta a la misma altura. El ancho sale de sus proporciones, como top-bar.logo.height. */
+  --segmented-button-logo-height: var(--size-icon-sm);
   /* Aire entre el borde del contenedor y los segmentos, por los cuatro lados: la caja del elegido se ve dentro del carril, y cabe el anillo de foco (focus.width más focus.offset) sin salirse del borde. */
   --segmented-button-padding: var(--spacing-4);
   /* Relleno a izquierda y derecha del texto o del icono de cada segmento. */
   --segmented-button-padding-horizontal: var(--spacing-16);
+  /* Aire mínimo encima y debajo del contenido del segmento con config.type text: con una línea no se nota, porque manda el alto (height menos dos veces padding y border-width); con la etiqueta partida en dos líneas, la separa del borde, y el segmento mide las dos líneas, este aire y su borde. Con detail manda detail.padding-vertical. */
+  --segmented-button-padding-vertical: var(--spacing-4);
   --segmented-button-radius: var(--rounded-sm);
   --segmented-button-transition-duration: var(--motion-duration-base);
   --segmented-button-transition-easing: var(--motion-easing-enter);
@@ -7568,9 +7577,9 @@
   --segmented-button-font-weight: var(--font-weight-label);
   /* Separación entre dos segmentos: ninguna, para que sus áreas se toquen sin pisarse; el aire lo da el relleno horizontal de cada segmento. */
   --segmented-button-gap: var(--spacing-none);
-  /* Alto del contenedor con su borde y su relleno, el de un campo md (text-field.size.md.height), con config.type text o icon. Con detail lo da el contenido (detail.padding-vertical). El segmento mide height menos dos veces padding y border-width; el área que se pulsa la escribe cada implementación de plataforma. */
+  /* Alto del contenedor con su borde y su relleno, el de un campo md (text-field.size.md.height), con config.type text o icon; con text es el mínimo: si una etiqueta se parte en dos líneas, el carril crece (padding-vertical). Con detail lo da el contenido (detail.padding-vertical). El segmento mide height menos dos veces padding y border-width; el área que se pulsa la escribe cada implementación de plataforma. */
   --segmented-button-height: var(--size-control-md);
-  /* Tamaño del icono con config.type icon. */
+  /* Tamaño del icono con config.type icon, el icono solo en el segmento. El de delante de la etiqueta es leading.icon-size. */
   --segmented-button-icon-size: var(--size-icon-md);
   /* Grosor de borde de 1 px */
   --segmented-button-item-border-width: var(--border-width-1);
@@ -7600,6 +7609,7 @@
   --segmented-button-item-focus-ring-offset: 2px;
   /* Grosor del anillo de foco. */
   --segmented-button-item-focus-ring-width: var(--focus-width);
+  --segmented-button-item-logo-disabled-opacity: var(--opacity-disabled);
   --segmented-button-item-radius: var(--rounded-xs);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --segmented-button-item-selected-bg-active: var(--surface-raised);
@@ -7640,11 +7650,19 @@
   --segmented-button-item-unselected-text-default: var(--text-body-secondary);
   --segmented-button-item-unselected-text-disabled: var(--text-disabled);
   --segmented-button-item-unselected-text-hover: var(--text-body-default);
+  /* Hueco entre el icono o el logotipo y la etiqueta, el del Button md (button.size.md.gap). No es segmented-button.gap, que separa dos segmentos. */
+  --segmented-button-leading-gap: var(--spacing-8);
+  /* Tamaño del icono delante de la etiqueta, el del Button md (button.size.md.icon-size) con la etiqueta de 14. No es segmented-button.icon-size, el del icono solo de config.type icon. */
+  --segmented-button-leading-icon-size: var(--size-icon-sm);
   --segmented-button-line-height: var(--line-height-label);
+  /* Alto del logotipo: el del icono de delante (leading.icon-size), para que un segmento con icono y otro con logotipo tengan la etiqueta a la misma altura. El ancho sale de sus proporciones, como top-bar.logo.height. */
+  --segmented-button-logo-height: var(--size-icon-sm);
   /* Aire entre el borde del contenedor y los segmentos, por los cuatro lados: la caja del elegido se ve dentro del carril, y cabe el anillo de foco (focus.width más focus.offset) sin salirse del borde. */
   --segmented-button-padding: var(--spacing-4);
   /* Relleno a izquierda y derecha del texto o del icono de cada segmento. */
   --segmented-button-padding-horizontal: var(--spacing-16);
+  /* Aire mínimo encima y debajo del contenido del segmento con config.type text: con una línea no se nota, porque manda el alto (height menos dos veces padding y border-width); con la etiqueta partida en dos líneas, la separa del borde, y el segmento mide las dos líneas, este aire y su borde. Con detail manda detail.padding-vertical. */
+  --segmented-button-padding-vertical: var(--spacing-4);
   --segmented-button-radius: var(--rounded-sm);
   --segmented-button-transition-duration: var(--motion-duration-base);
   --segmented-button-transition-easing: var(--motion-easing-enter);

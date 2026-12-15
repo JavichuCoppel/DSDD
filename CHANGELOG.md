@@ -4,6 +4,17 @@ Lo escribe `npm run semver -- --escribir vX.Y.Z` antes de cada tag: qué cambió
 componente y subrutas del paquete) y qué versión exigía. La historia contada de cada versión está en Novedades
 (`fuente/paginas/empezar/novedades.md`).
 
+## v10.12.0 (14/12/2026)
+
+Desde v10.11.0; exigía MINOR.
+
+- MINOR · token nuevo: `segmented-button-item.logo.disabled-opacity`
+- MINOR · token nuevo: `segmented-button.padding-vertical`
+- MINOR · token nuevo: `segmented-button.leading.gap`
+- MINOR · token nuevo: `segmented-button.leading.icon-size`
+- MINOR · token nuevo: `segmented-button.logo.height`
+- MINOR · segmented-button-item: data `logo` nuevo
+
 ## v10.11.0 (14/12/2026)
 
 Desde v10.10.1; exigía PATCH.

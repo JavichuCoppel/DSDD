@@ -3,9 +3,9 @@
   "schemaVersion": "1.3.0",
   "id": "segmented-button-item",
   "name": "SegmentedButtonItem",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "category": "inputs",
-  "description": "Ofrece una de las opciones de un SegmentedButton, con su etiqueta, su etiqueta y un texto de detalle, o su icono, y dice si es la elegida. Nunca se usa suelto: vive dentro del SegmentedButton, que es quien guarda la opción elegida.",
+  "description": "Ofrece una de las opciones de un SegmentedButton, con su etiqueta, su etiqueta y un texto de detalle, o solo su icono, y dice si es la elegida. Delante de la etiqueta puede llevar un icono o un logotipo. Nunca se usa suelto: vive dentro del SegmentedButton, que es quien guarda la opción elegida.",
   "partOf": "segmented-button",
   "owner": "Equipo DSDD",
   "platforms": {
@@ -25,19 +25,25 @@
       "name": "icon",
       "kind": "icon",
       "presentWhen": "data.icon",
-      "description": "El icono de la opción, de la librería, en lugar del texto (config.type icon del SegmentedButton): con él, data.label no se ve y es el nombre accesible."
+      "description": "El icono de la opción, de la librería. Con config.type icon del SegmentedButton, solo y en lugar del texto: data.label no se ve y es el nombre accesible. Con config.type text o detail, delante de la etiqueta y centrado en su alto, de segmented-button.leading.icon-size: es decorativo, porque la etiqueta se ve y es el nombre accesible."
+    },
+    {
+      "name": "logo",
+      "kind": "icon",
+      "presentWhen": "data.logo",
+      "description": "El logotipo de una marca, delante de la etiqueta y centrado en su alto, en el sitio del icono (config.type text o detail del SegmentedButton): una instancia de [DSDD] Icons, Spots & Assets › Logos en su versión compacta, nunca dibujada ni teñida, del alto segmented-button.logo.height. Es decorativo: la etiqueta se ve y es el nombre accesible."
     },
     {
       "name": "label",
       "kind": "text",
       "required": true,
-      "description": "El nombre de la opción, en una línea y nunca recortado. Con data.icon no se ve: es el nombre accesible del segmento."
+      "description": "El nombre de la opción, nunca recortado: si no cabe en una línea, se parte en dos entre palabras, nunca dentro de una, centrado, y el segmento crece. Con el icono o el logotipo delante si los hay. Con config.type icon no se ve: es el nombre accesible del segmento."
     },
     {
       "name": "detail",
       "kind": "text",
       "presentWhen": "data.detail",
-      "description": "El texto de detalle, debajo de la etiqueta y más pequeño (config.type detail del SegmentedButton): el dato que ayuda a decidir, como el importe de cada plazo. En una línea y nunca recortado."
+      "description": "El texto de detalle, debajo de la etiqueta y más pequeño (config.type detail del SegmentedButton): el dato que ayuda a decidir, como el importe de cada plazo. En una línea y nunca recortado, debajo de la etiqueta aunque esta se parta en dos. Con un icono o un logotipo delante, va centrado debajo de la etiqueta, sin icono propio."
     }
   ],
   "componentId": {
@@ -55,7 +61,13 @@
       "name": "icon",
       "type": "icon",
       "part": "icon",
-      "description": "Un icono de la librería del DSDD en lugar del texto, como home y store para la entrega a domicilio o en tienda. Solo con config.type icon del SegmentedButton, y entonces en todos los segmentos."
+      "description": "Un icono de la librería del DSDD. Con config.type icon del SegmentedButton, solo y en lugar del texto, en todos los segmentos (home y store para la entrega a domicilio o en tienda). Con config.type text o detail, opcional, delante de la etiqueta; nunca con data.logo."
+    },
+    {
+      "name": "logo",
+      "type": "icon",
+      "part": "logo",
+      "description": "Un logotipo de [DSDD] Icons, Spots & Assets › Logos delante de la etiqueta, en el sitio del icono y en su versión compacta, como el logo de Coppel apilado (logo / coppel, version=secondary) o el símbolo (logo / coppel-symbol). Solo con config.type text o detail del SegmentedButton, y nunca con data.icon."
     },
     {
       "name": "label",
@@ -63,7 +75,7 @@
       "required": true,
       "part": "label",
       "maxWords": 2,
-      "description": "El nombre de la opción, de una o dos palabras y sin punto final («12 meses», «$500»). Se pinta entero; con data.icon no se ve y es el nombre accesible («A domicilio»)."
+      "description": "El nombre de la opción, de una o dos palabras y sin punto final («12 meses», «$500»). Se pinta entero, también con un icono o un logotipo delante: si no cabe en una línea, en dos, partido entre palabras; con config.type icon no se ve y es el nombre accesible («A domicilio»)."
     },
     {
       "name": "detail",
@@ -128,6 +140,16 @@
       },
       "severity": "error",
       "message": "El segmento elegido no puede estar deshabilitado: siempre hay uno elegido y tiene que poder verse qué es."
+    },
+    {
+      "when": {
+        "data.logo": true
+      },
+      "require": {
+        "absent": "data.icon"
+      },
+      "severity": "error",
+      "message": "Delante de la etiqueta va un icono o un logotipo, no los dos: ocupan el mismo sitio."
     }
   ],
   "content": {
@@ -137,11 +159,14 @@
     "always": [
       "Dentro de un SegmentedButton, siempre: él guarda la opción elegida y avisa del cambio.",
       "Con data.label siempre, también con icono: es su nombre accesible.",
-      "Con el mismo ancho que los demás segmentos del grupo."
+      "Con el mismo ancho que los demás segmentos del grupo.",
+      "Con un icono o un logotipo delante de la etiqueta solo si todos los segmentos del grupo llevan uno; uno con icono y otro con logotipo sí valen juntos."
     ],
     "never": [
       "Un segmento suelto, fuera de un SegmentedButton.",
-      "Con el icono y el texto visibles a la vez, o con data.icon y data.detail.",
+      "Con data.icon y data.logo a la vez: ocupan el mismo sitio.",
+      "Con data.logo o data.detail en config.type icon del SegmentedButton: el segmento de icono no lleva texto visible, y un logotipo no es un nombre accesible.",
+      "Con el logotipo teñido con el color de la situación, dibujado o en su versión horizontal, que no cabe.",
       "El segmento elegido marcado solo con el color del texto.",
       "Deshabilitado sin explicar en la pantalla por qué, o siendo el elegido."
     ]

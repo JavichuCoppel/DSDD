@@ -29,7 +29,36 @@ const OPCIONES_ICON = [
   { value: 'subir',    label: 'Subir',     icon: 'chevron-up' },
 ]
 
-function pintarOpciones(tipoReal, opcionesText, opcionesDetail, opcionesIcon, { itemTestId, itemHint, itemDisabled }) {
+// Delante de la etiqueta (contrato 0.2.0): como mucho dos segmentos. El ejemplo del equipo, «Domicilio» con icono y «Coppel Collect»
+// con logotipo. Storybook no lleva los logotipos de la librería: un logotipo de muestra, con su versión clara y su versión oscura.
+const LogoMuestra = ({ oscuro }) => (
+  <svg viewBox="0 0 36 16" role="img" aria-hidden="true" focusable="false" data-logo-muestra={oscuro ? 'oscuro' : 'claro'}>
+    <rect x="0.5" y="0.5" width="35" height="15" rx="3" fill="none" stroke={oscuro ? '#FFFFFF' : '#1A2C8E'} strokeDasharray="3 2" />
+    <circle cx="8" cy="8" r="3.5" fill="#FFCD00" /><circle cx="15" cy="8" r="2" fill="#FFCD00" /><circle cx="20" cy="8" r="1.4" fill="#FFCD00" />
+  </svg>
+)
+const LOGO = { onLight: <LogoMuestra />, onDark: <LogoMuestra oscuro /> }
+const OPCIONES_DELANTE = [
+  { value: 'domicilio', label: 'Domicilio', detail: 'Llega mañana', icon: 'home' },
+  { value: 'collect',   label: 'Coppel Collect', detail: 'Recoge en tienda', logo: LOGO },
+]
+
+function pintarOpciones(tipoReal, opcionesText, opcionesDetail, opcionesIcon, { itemTestId, itemHint, itemDisabled, delante }) {
+  if (delante && delante !== 'ninguno' && tipoReal !== 'icon') {
+    return OPCIONES_DELANTE.map((op, i) => (
+      <DsSegmentedButton.Item
+        key={op.value}
+        value={op.value}
+        label={op.label}
+        detail={tipoReal === 'detail' ? op.detail : undefined}
+        icon={delante === 'icono' || !op.logo ? <Icono nombre={op.icon || 'home'} /> : undefined}
+        logo={delante === 'logotipo' && op.logo ? op.logo : undefined}
+        disabled={itemDisabled && i === 1}
+        hint={i === 0 ? itemHint : undefined}
+        data-testid={i === 0 ? itemTestId || undefined : undefined}
+      />
+    ))
+  }
   if (tipoReal === 'detail') {
     return opcionesDetail.map((op, i) => (
       <DsSegmentedButton.Item
@@ -74,23 +103,24 @@ function pintar(a) {
     type: tipoProp = 'text', fullWidth, emphasized, disabled,
     'aria-label': ariaLabel,
     'data-testid': testId,
-    itemTestId, itemHint, itemDisabled,
+    itemTestId, itemHint, itemDisabled, delante, anchoTelefono,
   } = a
+  const conDelante = delante && delante !== 'ninguno' && tipoProp !== 'icon'
   return (
-    <div style={{ padding: '16px', width: fullWidth ? 320 : 'auto', maxWidth: '100%' }}>
+    <div style={{ padding: '16px', width: anchoTelefono ? 328 : fullWidth ? 320 : 'auto', maxWidth: '100%', boxSizing: anchoTelefono ? 'content-box' : undefined }}>
       <DsSegmentedButton
         value={value}
         // Con iconos, las opciones son otras: si el valor inicial no es una de ellas, se elige la primera (sin elegido no hay indicador)
-        defaultValue={value !== undefined ? undefined : tipoProp === 'icon' && !OPCIONES_ICON.some((o) => o.value === defaultValue) ? OPCIONES_ICON[0].value : defaultValue}
+        defaultValue={value !== undefined ? undefined : conDelante ? OPCIONES_DELANTE[0].value : tipoProp === 'icon' && !OPCIONES_ICON.some((o) => o.value === defaultValue) ? OPCIONES_ICON[0].value : defaultValue}
         type={tipoProp}
-        fullWidth={fullWidth}
+        fullWidth={fullWidth || anchoTelefono}
         emphasized={emphasized}
         disabled={disabled}
         aria-label={ariaLabel || 'Plazo'}
         data-testid={testId}
         onValueChange={(v) => { anotar('onValueChange', v); onValueChange?.(v) }}
       >
-        {pintarOpciones(tipoProp, OPCIONES_TEXT, OPCIONES_DETAIL, OPCIONES_ICON, { itemTestId, itemHint, itemDisabled })}
+        {pintarOpciones(tipoProp, OPCIONES_TEXT, OPCIONES_DETAIL, OPCIONES_ICON, { itemTestId, itemHint, itemDisabled, delante })}
       </DsSegmentedButton>
     </div>
   )
@@ -108,6 +138,8 @@ export const historias = {
       value:         { name: 'Valor elegido (controlado)', description: '`bindings.value` · string', control: 'text', table: { category: 'datos' } },
       'aria-label':  { name: 'Nombre accesible del grupo', description: '`accessibility.label`', control: 'text', table: { category: 'accesibilidad' } },
       onValueChange: { name: 'Al elegir', description: '`events.onValueChange`', action: 'onValueChange', table: { category: 'eventos' } },
+      delante:       { name: 'Delante de la etiqueta', description: '`segmented-button-item.data.icon` o `data.logo` con `type` text o detail: icono o logotipo (como mucho dos segmentos)', control: 'select', options: ['ninguno', 'icono', 'logotipo'], table: { category: 'datos' } },
+      anchoTelefono: { name: 'Ancho de teléfono (328)', description: 'Solo para ver la etiqueta partida en dos líneas', control: 'boolean', table: { category: 'vista' } },
       disabled:      { name: 'Deshabilitado', description: '`state.disabled` del grupo', control: 'boolean', table: { category: 'estado' } },
       // Props del Item para tests
       itemTestId:  { name: 'componentId del primer ítem', description: '`segmented-button-item.componentId`', control: 'text', table: { category: 'ítem de prueba' } },
@@ -121,6 +153,8 @@ export const historias = {
       emphasized: false,
       disabled: false,
       itemDisabled: false,
+      delante: 'ninguno',
+      anchoTelefono: false,
     },
     parameters: { docs: { description: { component: contratoSB.description } } },
   },

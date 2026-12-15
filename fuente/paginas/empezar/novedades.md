@@ -11,6 +11,7 @@ Lo anterior al 03/11/2026, en el [historial del site anterior](#/empezar/histori
 
 ## 14 de diciembre de 2026
 
+- **v10.12.0** · SegmentedButton: icono o logotipo delante del texto y etiqueta en dos líneas.
 - **v10.11.0** · T3 de F5: entradas complejas en React (Select, PinField, DatePicker, Slider, SelectionCard, VariantSelector y SegmentedButton).
 
 ## 13 de diciembre de 2026

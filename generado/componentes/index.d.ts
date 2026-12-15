@@ -315,7 +315,8 @@ export declare const DsSearchField: ForwardRefExoticComponent<DsSearchFieldProps
 
 export interface DsSegmentedButtonItemProps extends HTMLAttributes<HTMLElement> {
   /** data.value: el valor que identifica la opción (required) */ value: string
-  /** data.icon: icono de la librería, como elemento (solo con config.type icon en el padre) */ icon?: ReactNode
+  /** data.icon: icono de la librería, como elemento. Con config.type icon, solo; con text o detail, delante de la etiqueta */ icon?: ReactNode
+  /** data.logo: logotipo de la librería delante de la etiqueta, en sus dos versiones (no con icon ni con config.type icon) */ logo?: { onLight: ReactNode; onDark: ReactNode }
   /** data.label: nombre de la opción (required) */ label: string
   /** data.detail: texto de detalle debajo de la etiqueta (solo con config.type detail en el padre) */ detail?: string
   /** state.selected: si esta opción es la elegida (lo gestiona el padre) */ selected?: boolean

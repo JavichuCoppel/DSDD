@@ -3104,15 +3104,19 @@ export const recetas = {
       "indicator",
       "item",
       "itemText",
+      "row",
+      "leading",
+      "logo",
       "detail"
     ],
     "base": {
       "root": {
-        "display": "inline-flex",
-        "flexDirection": "row",
+        "display": "inline-grid",
+        "gridAutoFlow": "column",
+        "gridAutoColumns": "1fr",
         "alignItems": "stretch",
         "position": "relative",
-        "height": "{spacing.segmented-button.height}",
+        "minHeight": "{spacing.segmented-button.height}",
         "padding": "{spacing.segmented-button.padding}",
         "paddingInlineStart": "{spacing.segmented-button.padding-horizontal}",
         "paddingInlineEnd": "{spacing.segmented-button.padding-horizontal}",
@@ -3124,8 +3128,7 @@ export const recetas = {
         "borderColor": "{colors.segmented-button.border}",
         "fontFamily": "{fonts.segmented-button.font-family}",
         "lineHeight": "{lineHeights.segmented-button.line-height}",
-        "outline": "none",
-        "flexWrap": "nowrap"
+        "outline": "none"
       },
       "indicator": {
         "position": "absolute",
@@ -3154,6 +3157,7 @@ export const recetas = {
         "alignItems": "center",
         "justifyContent": "center",
         "paddingInline": "{spacing.segmented-button.padding-horizontal}",
+        "paddingBlock": "{spacing.segmented-button.padding-vertical}",
         "minWidth": 0,
         "cursor": "pointer",
         "userSelect": "none",
@@ -3187,7 +3191,10 @@ export const recetas = {
         "&[data-disabled]": {
           "cursor": "not-allowed",
           "color": "{colors.segmented-button-item.unselected.text.disabled}",
-          "opacity": 1
+          "opacity": 1,
+          "& [data-dsdd-sb-logo]": {
+            "opacity": "{opacity.segmented-button-item.logo.disabled-opacity}"
+          }
         }
       },
       "itemText": {
@@ -3195,9 +3202,44 @@ export const recetas = {
         "flexDirection": "column",
         "alignItems": "center",
         "pointerEvents": "none",
-        "whiteSpace": "nowrap",
-        "overflow": "hidden",
-        "textOverflow": "ellipsis"
+        "whiteSpace": "normal",
+        "textAlign": "center",
+        "overflowWrap": "anywhere",
+        "hyphens": "manual"
+      },
+      "row": {
+        "display": "inline-flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "gap": "{spacing.segmented-button.leading.gap}",
+        "maxWidth": "100%"
+      },
+      "leading": {
+        "display": "inline-flex",
+        "flexShrink": 0,
+        "fontSize": "{spacing.segmented-button.leading.icon-size}",
+        "& svg": {
+          "width": "1em",
+          "height": "1em"
+        }
+      },
+      "logo": {
+        "display": "inline-flex",
+        "flexShrink": 0,
+        "height": "{spacing.segmented-button.logo.height}",
+        "& svg, & img": {
+          "height": "100%",
+          "width": "auto"
+        },
+        "&[data-dsdd-sb-logo=dark]": {
+          "display": "none"
+        },
+        ".dark &[data-dsdd-sb-logo=dark]": {
+          "display": "inline-flex"
+        },
+        ".dark &[data-dsdd-sb-logo=light]": {
+          "display": "none"
+        }
       },
       "detail": {
         "fontSize": "{fontSizes.segmented-button.detail.font-size}",
@@ -3210,11 +3252,8 @@ export const recetas = {
       "fullWidth": {
         "true": {
           "root": {
-            "display": "flex",
+            "display": "grid",
             "width": "100%"
-          },
-          "item": {
-            "flex": 1
           }
         },
         "false": {}
@@ -3228,6 +3267,12 @@ export const recetas = {
           "item": {
             "&[data-state=checked]": {
               "color": "{colors.segmented-button-item.emphasized.text.default}"
+            },
+            "&[data-state=checked] [data-dsdd-sb-logo=dark]": {
+              "display": "inline-flex"
+            },
+            "&[data-state=checked] [data-dsdd-sb-logo=light]": {
+              "display": "none"
             }
           }
         },

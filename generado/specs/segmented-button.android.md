@@ -1,6 +1,6 @@
 # SegmentedButton · Android
 
-**Versión del contrato:** 0.1.0 · **Categoría:** inputs · **Responsable:** Equipo DSDD · **Estado en Android:** beta · **Tecnologías:** XML (Views), Jetpack Compose
+**Versión del contrato:** 0.2.0 · **Categoría:** inputs · **Responsable:** Equipo DSDD · **Estado en Android:** beta · **Tecnologías:** XML (Views), Jetpack Compose
 
 ## Propósito y alcance
 
@@ -34,6 +34,7 @@ Esta spec se genera desde `componentes/segmented-button/segmented-button.contrat
 - **Un plazo:** 6, 12, 18 o 24 meses, con el importe de cada uno debajo como texto de detalle cuando ayuda a decidir.
 - **Un monto predefinido:** $100, $200 o $500 de una recarga o de un abono, junto a la opción de escribir otro con un NumberField.
 - **Una forma de entrega corta:** a domicilio o en tienda, con texto o, si se entiende sin él, con los iconos `home` y `store`.
+- **Una forma de entrega o un medio de pago que se reconoce por su marca o su dibujo:** la etiqueta con un icono o un logotipo delante, como «A domicilio» con el icono `home` y «En tienda» con el logo de Coppel (`logo / coppel`, en su versión apilada), y, si ayuda a decidir, un detalle debajo («Recoge en tienda»).
 
 Qué pantallas de Coppel lo usan, con qué opciones y qué dato va en el detalle, está en `openQuestions`.
 
@@ -51,6 +52,7 @@ emphasized: Monto del abono
 - Etiquetas de una o dos palabras, sin punto final y del mismo tipo de dato: todas importes, todas plazos o todas formas de entrega.
 - Las opciones en un orden lógico, de menor a mayor, y con el mismo nombre cada vez que se entra en la pantalla.
 - `config.type` `detail` cuando un dato de cada opción ayuda a decidir, como el importe de cada plazo; `config.type` `icon` solo si cada icono se entiende sin texto.
+- Un icono o un logotipo delante de la etiqueta cuando ayuda a reconocer cada opción, como una forma de entrega o un medio de pago: en todos los segmentos, y solo con dos.
 - `config.emphasized` solo cuando elegir en este control es la acción principal de la pantalla, y como mucho uno por pantalla.
 - `config.fullWidth` en el teléfono, cuando el componente va solo en su fila.
 
@@ -64,7 +66,9 @@ emphasized: Monto del abono
 - Para elegir varias opciones a la vez: eso son Tags.
 - Para ejecutar una acción, como pagar o compartir: eso es un Button.
 - Con segmentos de tipos distintos mezclados.
-- Con etiquetas que no caben en el ancho: el componente no se parte en dos líneas ni recorta el texto, así que se acortan las etiquetas o se usa un Select.
+- Con un icono o un logotipo delante en unos segmentos y en otros no, o con más de dos segmentos con algo delante: en un teléfono no caben.
+- Con un logotipo en `config.type` `icon`: un logotipo no es un nombre accesible.
+- Con etiquetas que no caben ni partidas en dos líneas: la etiqueta se parte entre palabras y nunca dentro de una, así que si su palabra más larga no cabe, se acorta la etiqueta o se usa un Select.
 
 ## Anatomía
 
@@ -72,10 +76,10 @@ emphasized: Monto del abono
 detail: Plazo
 ```
 
-1. **Contenedor** (`container`): el carril, con aspecto de campo. Fondo `segmented-button.bg`, borde de `segmented-button.border-width` en `segmented-button.border` y las esquinas de un campo (`segmented-button.radius`). Deja `segmented-button.padding` de aire por dentro, en los cuatro lados. Mide `segmented-button.height` de alto con su borde, o lo que pida el contenido con `config.type` `detail`. Nunca se parte en dos líneas.
-2. **Segmentos** (`items`): de dos a cinco, cada uno un SegmentedButtonItem, seguidos y sin hueco entre ellos (`segmented-button.gap`), del mismo ancho y con `segmented-button.padding-horizontal` a cada lado de su contenido. El elegido es una caja de superficie con borde, o rellena del color de marca con `config.emphasized`; los demás no tienen caja. Sus colores son los del SegmentedButtonItem (`segmented-button-item.*`).
+1. **Contenedor** (`container`): el carril, con aspecto de campo. Fondo `segmented-button.bg`, borde de `segmented-button.border-width` en `segmented-button.border` y las esquinas de un campo (`segmented-button.radius`). Deja `segmented-button.padding` de aire por dentro, en los cuatro lados. Mide `segmented-button.height` de alto con su borde, o lo que pida el contenido si una etiqueta se parte en dos líneas o con `config.type` `detail`. La fila de segmentos nunca se parte en dos.
+2. **Segmentos** (`items`): de dos a cinco, cada uno un SegmentedButtonItem, seguidos y sin hueco entre ellos (`segmented-button.gap`), del mismo ancho y con `segmented-button.padding-horizontal` a cada lado de su contenido. Con un icono o un logotipo delante de la etiqueta, todos llevan uno, y son dos. El elegido es una caja de superficie con borde, o rellena del color de marca con `config.emphasized`; los demás no tienen caja. Sus colores son los del SegmentedButtonItem (`segmented-button-item.*`).
 
-**Otros tokens del componente.** Etiqueta: `segmented-button.font-family`, `segmented-button.font-size`, `segmented-button.font-weight` y `segmented-button.line-height`. Detalle: `segmented-button.detail.font-size`, `segmented-button.detail.font-weight` y `segmented-button.detail.padding-vertical`. Icono: `segmented-button.icon-size`. Movimiento: `segmented-button.transition-duration` y `segmented-button.transition-easing`, el deslizamiento de la caja del elegido de un segmento a otro. Qué pinta cada uno lo dice su descripción en `segmented-button.tokens.json`.
+**Otros tokens del componente.** Etiqueta: `segmented-button.font-family`, `segmented-button.font-size`, `segmented-button.font-weight`, `segmented-button.line-height` y `segmented-button.padding-vertical` (el aire encima y debajo, que solo se nota con la etiqueta en dos líneas). Detalle: `segmented-button.detail.font-size`, `segmented-button.detail.font-weight` y `segmented-button.detail.padding-vertical`. Icono solo (`config.type` `icon`): `segmented-button.icon-size`. Delante de la etiqueta: `segmented-button.leading.gap` (el hueco hasta la etiqueta), `segmented-button.leading.icon-size` (el icono) y `segmented-button.logo.height` (el alto del logotipo; el ancho sale de sus proporciones). Movimiento: `segmented-button.transition-duration` y `segmented-button.transition-easing`, el deslizamiento de la caja del elegido de un segmento a otro. Qué pinta cada uno lo dice su descripción en `segmented-button.tokens.json`.
 
 ## API
 
@@ -83,8 +87,8 @@ detail: Plazo
 
 | **Parte** | **Clase** | **Está** | **Interactiva** | **Descripción** |
 |---|---|---|---|---|
-| `container` | container | Siempre | No | El contenedor de los segmentos, con aspecto de campo: un carril con el fondo segmented-button.bg, el borde de campo segmented-button.border y las esquinas de un campo, que deja segmented-button.padding de aire por dentro. Mide lo que sus segmentos, o todo el ancho con config.fullWidth, y nunca se parte en varias líneas. Con nombre accesible (accessibility.label). |
-| `items` | slot | Siempre | Sí | De dos a cinco segmentos, cada uno un SegmentedButtonItem, del mismo ancho y todos del mismo tipo (config.type). Siempre hay uno elegido, el de bindings.value: una caja de superficie con borde dentro del carril, o rellena del color de marca con config.emphasized. |
+| `container` | container | Siempre | No | El contenedor de los segmentos, con aspecto de campo: un carril con el fondo segmented-button.bg, el borde de campo segmented-button.border y las esquinas de un campo, que deja segmented-button.padding de aire por dentro. Mide lo que sus segmentos, o todo el ancho con config.fullWidth, y su fila de segmentos nunca se parte en varias: una etiqueta que no cabe se parte ella, en dos líneas, y el carril crece. Con nombre accesible (accessibility.label). |
+| `items` | slot | Siempre | Sí | De dos a cinco segmentos, cada uno un SegmentedButtonItem, del mismo ancho y todos del mismo tipo (config.type); con config.type text o detail, todos con un icono o un logotipo delante de la etiqueta o ninguno, y entonces son dos. Siempre hay uno elegido, el de bindings.value: una caja de superficie con borde dentro del carril, o rellena del color de marca con config.emphasized. |
 
 ### componentId · lo da quien lo usa
 
@@ -104,7 +108,7 @@ Sin propiedades en esta parte.
 
 | **Propiedad** | **Tipo** | **Valores** | **Por defecto** | **Obligatoria** | **Parte** | **Tokens** | **Descripción** |
 |---|---|---|---|---|---|---|---|
-| `type` | enum | `text` · `detail` · `icon` | `text` | No | `items` | `segmented-button.detail.*` · `segmented-button.icon-size` | Lo que enseñan todos los segmentos del grupo: text, la etiqueta; detail, la etiqueta y debajo un texto de detalle con el dato que ayuda a decidir (data.detail, como el importe de cada plazo); icon, solo el icono (data.icon), con data.label como nombre accesible, y solo si cada icono se entiende sin texto. |
+| `type` | enum | `text` · `detail` · `icon` | `text` | No | `items` | `segmented-button.detail.*` · `segmented-button.icon-size` · `segmented-button.leading.*` · `segmented-button.logo.*` · `segmented-button.padding-vertical` | Lo que enseñan todos los segmentos del grupo: text, la etiqueta; detail, la etiqueta y debajo un texto de detalle con el dato que ayuda a decidir (data.detail, como el importe de cada plazo); icon, solo el icono (data.icon), con data.label como nombre accesible, y solo si cada icono se entiende sin texto. Con text y detail, cada segmento puede llevar delante de la etiqueta un icono (data.icon) o un logotipo (data.logo): todos o ninguno. |
 | `fullWidth` | boolean | — | `false` | No | `container` | — | El componente ocupa todo el ancho de su contenedor y los segmentos se lo reparten a partes iguales. Sin él, cada segmento mide lo que el más ancho. |
 | `emphasized` | boolean | — | `false` | No | `items` | `segmented-button-item.emphasized.*` | Énfasis primario: el segmento elegido va relleno del color de marca en lugar de la caja de superficie. Solo cuando elegir en este control es la acción principal de la pantalla, y como mucho uno por pantalla. |
 
@@ -142,11 +146,11 @@ Ninguna.
 
 ### SegmentedButtonItem · `segmented-button-item`
 
-Ofrece una de las opciones de un SegmentedButton, con su etiqueta, su etiqueta y un texto de detalle, o su icono, y dice si es la elegida. Nunca se usa suelto: vive dentro del SegmentedButton, que es quien guarda la opción elegida.
+Ofrece una de las opciones de un SegmentedButton, con su etiqueta, su etiqueta y un texto de detalle, o solo su icono, y dice si es la elegida. Delante de la etiqueta puede llevar un icono o un logotipo. Nunca se usa suelto: vive dentro del SegmentedButton, que es quien guarda la opción elegida.
 
 > **Borrador.** Propuesta de /dsdd (13/12/2026, CDS-T126), con el SegmentedButton. Los nombres nativos que siguen «por confirmar» los cierra el equipo de desarrollo en el documento de cada plataforma.
 
-El SegmentedButtonItem es un segmento del SegmentedButton: ofrece una de sus opciones, con su etiqueta, su etiqueta y un texto de detalle, o su icono. **Nunca se usa suelto.** Quien sabe qué opción está elegida es el SegmentedButton: el segmento solo dice si es el elegido (`state.selected`) y si se puede elegir (`state.disabled`).
+El SegmentedButtonItem es un segmento del SegmentedButton: ofrece una de sus opciones, con su etiqueta, su etiqueta y un texto de detalle, o solo su icono; delante de la etiqueta puede llevar un icono o un logotipo. **Nunca se usa suelto.** Quien sabe qué opción está elegida es el SegmentedButton: el segmento solo dice si es el elegido (`state.selected`) y si se puede elegir (`state.disabled`).
 
 En Figma, su máster se llama `.SegmentedButtonItem` y no aparece en el panel de recursos: se edita desde la instancia del SegmentedButton.
 
@@ -155,15 +159,16 @@ Es **parte del SegmentedButton** (`partOf`): no tiene página ni spec propias, y
 #### Anatomía
 
 1. **Contenedor** (`container`): el segmento entero, del alto del carril del SegmentedButton menos su relleno y su borde, con `segmented-button.padding-horizontal` a cada lado y las esquinas de `segmented-button-item.radius`. Elegido, es una caja con fondo `segmented-button-item.selected.bg` y borde de `segmented-button-item.border-width` en `segmented-button-item.selected.border`, o rellena de `segmented-button-item.emphasized.bg` con el énfasis primario. Sin elegir, el fondo y el borde son transparentes (`segmented-button-item.unselected.*`) y se sombrea con el cursor y al pulsar. Se pulsa en cualquier punto.
-2. **Icono** (`icon`): `data.icon`, de la librería del DSDD, de `segmented-button.icon-size`, en `segmented-button-item.<situación>.icon`. Solo con `config.type` `icon`, y entonces sin texto visible.
-3. **Etiqueta** (`label`): `data.label`, en `segmented-button-item.<situación>.text`, con la letra del SegmentedButton y el mismo peso elegida o no. Con `data.icon` no se ve y es el nombre accesible del segmento.
-4. **Detalle** (`detail`): `data.detail`, debajo de la etiqueta, con `segmented-button.detail.font-size` y `segmented-button.detail.font-weight`, en el mismo color que la etiqueta. Solo con `config.type` `detail`.
+2. **Icono** (`icon`): `data.icon`, de la librería del DSDD, en `segmented-button-item.<situación>.icon`. Con `config.type` `icon`, solo y sin texto visible, de `segmented-button.icon-size`. Con `config.type` `text` o `detail`, delante de la etiqueta y centrado en su alto, de `segmented-button.leading.icon-size` y separado de ella `segmented-button.leading.gap`; es decorativo.
+3. **Logotipo** (`logo`): `data.logo`, una instancia de `[DSDD] Icons, Spots & Assets` › Logos en su versión compacta (la apilada, el símbolo o el sello de un medio de pago), en el sitio del icono de delante y nunca con él: de `segmented-button.logo.height` de alto, el ancho de sus proporciones y separado de la etiqueta `segmented-button.leading.gap`. Conserva sus colores de marca; sobre el relleno de marca y en Coppel Dark, su versión para fondo oscuro de la librería. Es decorativo.
+4. **Etiqueta** (`label`): `data.label`, en `segmented-button-item.<situación>.text`, con la letra del SegmentedButton y el mismo peso elegida o no. Si no cabe en una línea, se parte en dos entre palabras, centrada, y el segmento crece `segmented-button.padding-vertical` arriba y abajo; nunca se recorta. Con `config.type` `icon` no se ve y es el nombre accesible del segmento.
+5. **Detalle** (`detail`): `data.detail`, debajo de la etiqueta, con `segmented-button.detail.font-size` y `segmented-button.detail.font-weight`, en el mismo color que la etiqueta. Solo con `config.type` `detail`. Con un icono o un logotipo delante, centrado debajo de la etiqueta; siempre en una línea, también con la etiqueta partida.
 
-**Otros tokens del componente.** Foco: `segmented-button-item.<situación>.focus-ring`, `segmented-button-item.focus-ring.width` y `segmented-button-item.focus-ring.offset`. Qué pinta cada uno lo dice su descripción en `segmented-button-item.tokens.json`; las medidas, en `segmented-button.tokens.json`.
+**Otros tokens del componente.** Foco: `segmented-button-item.<situación>.focus-ring`, `segmented-button-item.focus-ring.width` y `segmented-button-item.focus-ring.offset`. Logotipo deshabilitado: `segmented-button-item.logo.disabled-opacity`. Qué pinta cada uno lo dice su descripción en `segmented-button-item.tokens.json`; las medidas, en `segmented-button.tokens.json`.
 
 #### Variantes y jerarquías
 
-El SegmentedButtonItem no tiene variantes propias: las pone el SegmentedButton. Su `config.type` dice si el segmento enseña la etiqueta (`data.label`), la etiqueta y el detalle (`data.detail`) o el icono (`data.icon`), y su `config.emphasized`, si el elegido va relleno del color de marca. El segmento solo dice si es el elegido (`state.selected`) y si está deshabilitado (`state.disabled`).
+El SegmentedButtonItem no tiene variantes propias: las pone el SegmentedButton. Su `config.type` dice si el segmento enseña la etiqueta (`data.label`), la etiqueta y el detalle (`data.detail`) o solo el icono (`data.icon`), y su `config.emphasized`, si el elegido va relleno del color de marca. Con la etiqueta, el segmento puede llevar delante un icono (`data.icon`) o un logotipo (`data.logo`), si los llevan todos. El segmento solo dice si es el elegido (`state.selected`) y si está deshabilitado (`state.disabled`).
 
 #### API
 
@@ -172,9 +177,10 @@ El SegmentedButtonItem no tiene variantes propias: las pone el SegmentedButton. 
 | **Parte** | **Clase** | **Está** | **Interactiva** | **Descripción** |
 |---|---|---|---|---|
 | `container` | container | Siempre | Sí | El segmento entero, del alto del carril menos su relleno, con el contenido centrado y las esquinas de segmented-button-item.radius. Elegido, es una caja de superficie con borde (segmented-button-item.selected.\*), o rellena del color de marca con el énfasis primario (segmented-button-item.emphasized.\*); sin elegir, no tiene caja y se sombrea con el cursor y al pulsar. Se pulsa en cualquier punto. No es un Button ni un IconButton: es una pieza del SegmentedButton. |
-| `icon` | icon | Con `data.icon` | No | El icono de la opción, de la librería, en lugar del texto (config.type icon del SegmentedButton): con él, data.label no se ve y es el nombre accesible. |
-| `label` | text | Siempre | No | El nombre de la opción, en una línea y nunca recortado. Con data.icon no se ve: es el nombre accesible del segmento. |
-| `detail` | text | Con `data.detail` | No | El texto de detalle, debajo de la etiqueta y más pequeño (config.type detail del SegmentedButton): el dato que ayuda a decidir, como el importe de cada plazo. En una línea y nunca recortado. |
+| `icon` | icon | Con `data.icon` | No | El icono de la opción, de la librería. Con config.type icon del SegmentedButton, solo y en lugar del texto: data.label no se ve y es el nombre accesible. Con config.type text o detail, delante de la etiqueta y centrado en su alto, de segmented-button.leading.icon-size: es decorativo, porque la etiqueta se ve y es el nombre accesible. |
+| `logo` | icon | Con `data.logo` | No | El logotipo de una marca, delante de la etiqueta y centrado en su alto, en el sitio del icono (config.type text o detail del SegmentedButton): una instancia de [DSDD] Icons, Spots & Assets › Logos en su versión compacta, nunca dibujada ni teñida, del alto segmented-button.logo.height. Es decorativo: la etiqueta se ve y es el nombre accesible. |
+| `label` | text | Siempre | No | El nombre de la opción, nunca recortado: si no cabe en una línea, se parte en dos entre palabras, nunca dentro de una, centrado, y el segmento crece. Con el icono o el logotipo delante si los hay. Con config.type icon no se ve: es el nombre accesible del segmento. |
+| `detail` | text | Con `data.detail` | No | El texto de detalle, debajo de la etiqueta y más pequeño (config.type detail del SegmentedButton): el dato que ayuda a decidir, como el importe de cada plazo. En una línea y nunca recortado, debajo de la etiqueta aunque esta se parta en dos. Con un icono o un logotipo delante, va centrado debajo de la etiqueta, sin icono propio. |
 
 ##### componentId · lo da quien lo usa
 
@@ -185,8 +191,9 @@ Obligatorio. Identificador del segmento para los tests (por ejemplo, credit-term
 | **Propiedad** | **Tipo** | **Valores** | **Por defecto** | **Obligatoria** | **Parte** | **Tokens** | **Descripción** |
 |---|---|---|---|---|---|---|---|
 | `value` | string | — | — | Sí | — | — | El valor que identifica la opción dentro del SegmentedButton («12»). No se pinta: es lo que recibe onValueChange del SegmentedButton y lo que guarda su bindings.value. |
-| `icon` | icon | — | — | No | `icon` | — | Un icono de la librería del DSDD en lugar del texto, como home y store para la entrega a domicilio o en tienda. Solo con config.type icon del SegmentedButton, y entonces en todos los segmentos. |
-| `label` | string | — | — | Sí | `label` | — | El nombre de la opción, de una o dos palabras y sin punto final («12 meses», «$500»). Se pinta entero; con data.icon no se ve y es el nombre accesible («A domicilio»). Como mucho, 2 palabras. |
+| `icon` | icon | — | — | No | `icon` | — | Un icono de la librería del DSDD. Con config.type icon del SegmentedButton, solo y en lugar del texto, en todos los segmentos (home y store para la entrega a domicilio o en tienda). Con config.type text o detail, opcional, delante de la etiqueta; nunca con data.logo. |
+| `logo` | icon | — | — | No | `logo` | — | Un logotipo de [DSDD] Icons, Spots & Assets › Logos delante de la etiqueta, en el sitio del icono y en su versión compacta, como el logo de Coppel apilado (logo / coppel, version=secondary) o el símbolo (logo / coppel-symbol). Solo con config.type text o detail del SegmentedButton, y nunca con data.icon. |
+| `label` | string | — | — | Sí | `label` | — | El nombre de la opción, de una o dos palabras y sin punto final («12 meses», «$500»). Se pinta entero, también con un icono o un logotipo delante: si no cabe en una línea, en dos, partido entre palabras; con config.type icon no se ve y es el nombre accesible («A domicilio»). Como mucho, 2 palabras. |
 | `detail` | string | — | — | No | `detail` | — | El dato que ayuda a decidir, debajo de la etiqueta («$1,250 al mes»). Solo con config.type detail del SegmentedButton, y entonces en todos los segmentos. Se anuncia detrás de la etiqueta. Como mucho, 3 palabras. |
 
 ##### bindings · lo que cambia la persona
@@ -231,21 +238,23 @@ No aplica: solo se validan los campos.
 | **Cuando** | **Exige** | **Gravedad** | **Mensaje** |
 |---|---|---|---|
 | `state.disabled` = `true` | que no esté `state.selected` | error | El segmento elegido no puede estar deshabilitado: siempre hay uno elegido y tiene que poder verse qué es. |
+| `data.logo` = `true` | que no esté `data.icon` | error | Delante de la etiqueta va un icono o un logotipo, no los dos: ocupan el mismo sitio. |
 
 #### Estados
 
 | Estado | Qué pasa |
 |---|---|
-| Sin elegir | `state.selected` en `false`: sin caja, sobre el carril, con la etiqueta, el detalle y el icono en `text.body.secondary`. |
+| Sin elegir | `state.selected` en `false`: sin caja, sobre el carril, con la etiqueta, el detalle y el icono en `text.body.secondary`. El logotipo, con sus colores de marca, en esta y en todas las situaciones. |
 | Elegido | `state.selected` en `true`: una caja de `surface.raised` con borde de `field.border.strong`, con la etiqueta y el detalle en `text.body.default` y el icono en `icon.default`. Lo pone el SegmentedButton con su `bindings.value`. |
-| Elegido con énfasis primario | `config.emphasized` del SegmentedButton: la caja rellena de `action.secondary.border.*`, con la etiqueta y el detalle en `text.body.inverse` y el icono en `icon.inverse`. |
+| Elegido con énfasis primario | `config.emphasized` del SegmentedButton: la caja rellena de `action.secondary.border.*`, con la etiqueta y el detalle en `text.body.inverse` y el icono en `icon.inverse`. El logotipo, en su versión para fondo oscuro. |
 | Hover y pulsado | En todo el segmento: el sin elegir se sombrea (`segmented-button-item.unselected.bg.hover` y `.active`) y su texto pasa a `text.body.default`; el borde del elegido se oscurece en Coppel Light y se aclara en Coppel Dark (`field.border.hover`), y el relleno de marca, igual. |
 | Foco de teclado | El anillo `segmented-button-item.<situación>.focus-ring`, de `segmented-button-item.focus-ring.width`, por fuera del segmento y separado `segmented-button-item.focus-ring.offset`: cae en el aire del carril y en el relleno lateral del vecino, sin tapar su contenido. Por dentro no se vería sobre el relleno de marca, que es del mismo azul. |
-| Deshabilitado | `state.disabled`: la etiqueta, el detalle y el icono en `text.disabled`, sin sombreado, y el foco lo salta. Gana al cursor y al pulsado. Nunca el segmento elegido (la restricción del contrato). |
+| Deshabilitado | `state.disabled`: la etiqueta, el detalle y el icono en `text.disabled`, y el logotipo a `segmented-button-item.logo.disabled-opacity`, sin sombreado, y el foco lo salta. Gana al cursor y al pulsado. Nunca el segmento elegido (la restricción del contrato). |
 
 #### Accesibilidad
 
 - Rol `radio`, con `aria-checked` en el elegido, dentro del `radiogroup` del SegmentedButton. El nombre accesible es `data.label`, también cuando el segmento solo enseña su icono; el detalle se anuncia detrás.
+- El icono y el logotipo de delante de la etiqueta son decorativos (`aria-hidden`): no se anuncian, porque la etiqueta se ve y ya es el nombre.
 - Elegir el segmento con foco (`select`) es Espacio, cuando no lo eligieron ya las flechas del SegmentedButton.
 - `accessibility.hint` dice por qué un segmento deshabilitado no se puede elegir, si la pantalla no lo dice junto a él.
 - El elegido no depende del color: lo marca el borde de su caja, o el relleno de marca. Los contrastes, en la guía del SegmentedButton.
@@ -259,6 +268,7 @@ No aplica: solo se validan los campos.
 **TalkBack**
 
 - Lee la etiqueta y el detalle (o la `contentDescription` del segmento de icono), «botón de opción», «seleccionado» si lo está, y «desactivado» si lo está.
+- El icono y el logotipo de delante de la etiqueta no se leen: `contentDescription = null`.
 
 #### Tokens autorizados
 
@@ -311,6 +321,7 @@ No aplica: solo se validan los campos.
 | `segmented-button-item.emphasized.focus-ring` | color | `focus.color.default` | #1C42E8 | #758BEC | Color del anillo de foco: va por fuera del relleno de marca, separado por focus.offset de carril, porque es el mismo azul que el relleno en los dos temas (1,00:1). |
 | `segmented-button-item.focus-ring.width` | dimension | `focus.width` | 2px | 2px | Grosor del anillo de foco. |
 | `segmented-button-item.focus-ring.offset` | dimension | `focus.offset` | 2px | 2px | Separación del anillo por fuera del segmento: el anillo cae en el aire del carril (segmented-button.padding) y sobre el relleno lateral del vecino, sin tapar su contenido. |
+| `segmented-button-item.logo.disabled-opacity` | number | `opacity.disabled` | 0.5 | 0.5 | Opacidad del logotipo en un segmento deshabilitado: un logotipo no tiene color de deshabilitado, como la muestra del Tag (tag.swatch.disabled-opacity). |
 
 #### Implementación en Android
 
@@ -318,8 +329,8 @@ Estado en Android según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| XML (Views) | beta | 0.1.0 | 13/12/2026 | RadioButton del framework sin círculo (android:button="@null"), con el fondo y los colores de los tokens |
-| Jetpack Compose | beta | 0.1.0 | 13/12/2026 | Vista propia del DSDD (DsSegmentedButtonItem), un Box con Modifier.selectable y Role.RadioButton |
+| XML (Views) | beta | 0.2.0 | 14/12/2026 | RadioButton del framework sin círculo (android:button="@null"), con el fondo y los colores de los tokens |
+| Jetpack Compose | beta | 0.2.0 | 14/12/2026 | Vista propia del DSDD (DsSegmentedButtonItem), un Box con Modifier.selectable y Role.RadioButton |
 
 ##### Cómo se llama cada parte del contrato
 
@@ -327,8 +338,9 @@ Estado en Android según el contrato: `beta`.
 |---|---|---|
 | `componentId` | `android:id` del `RadioButton` (por confirmar): su `tag` ya lleva `data.value` | `Modifier.testTag` |
 | `data.value` | `tag` del `RadioButton` | Parámetro `value` |
-| `data.icon` | `android:drawableTop` o un `ImageView` en una vista propia (por confirmar), con el texto oculto | Parámetro `icon`, que pinta un `Icon` con `contentDescription = null` |
-| `data.label` | `android:text`; con icono, `contentDescription` | Parámetro `label`; con icono, la `contentDescription` del segmento |
+| `data.icon` | Con `icon`, `android:drawableTop` o un `ImageView` en una vista propia (por confirmar), con el texto oculto; con `text` o `detail`, `android:drawableStart` con `android:drawablePadding` de `segmented-button.leading.gap` (por confirmar) | Parámetro `icon`, que pinta un `Icon` con `contentDescription = null`: solo, o delante de la etiqueta en un `Row`, de `segmented-button.leading.icon-size` |
+| `data.logo` | `android:drawableStart` con el vector del logotipo, sin `drawableTint` (por confirmar) | Parámetro `logo`, un `Image` del logotipo con `contentDescription = null`, sin `colorFilter`, de `segmented-button.logo.height` de alto y `ContentScale.Fit`; deshabilitado, con `Modifier.alpha` de `segmented-button-item.logo.disabled-opacity`. `DsLogos.CoppelSecondary` (el logo de Coppel apilado) lleva las dos versiones de la librería y el DS pinta la de fondo oscuro (`color=white`) sobre el énfasis y en Coppel Dark |
+| `data.label` | `android:text`; con `type` `icon`, `contentDescription` | Parámetro `label`, también con un icono o un logotipo delante, en dos líneas entre palabras si no cabe; con `type` `icon`, la `contentDescription` del segmento |
 | `data.detail` | Una segunda línea en el texto, con un `TextAppearanceSpan` (por confirmar) | Parámetro `detail`, un segundo `Text` debajo de la etiqueta, con la semántica fusionada (`Modifier.semantics(mergeDescendants = true)`) |
 | `state.selected` | `isChecked`: lo pone el `RadioGroup` | `selected`: su `value` es el de la fila |
 | `state.disabled` | `isEnabled = false` | Parámetro `disabled` (`enabled = false` en `Modifier.selectable`) |
@@ -337,12 +349,14 @@ Estado en Android según el contrato: `beta`.
 ##### Área táctil y texto
 
 - El segmento entero: su área táctil, de 48 × 48 dp como mínimo, que crece en vertical sin que crezca el segmento.
+- **La etiqueta en dos líneas:** si no cabe, se parte entre palabras y centrada (`TextAlign.Center`, `Hyphens.None`, sin `maxLines`); el detalle sigue en una línea.
 - **Texto escalable:** la etiqueta y el detalle, en sp, crecen con el tamaño de fuente del sistema y pasan a la segunda línea si no caben, sin recortar.
 
 ##### Reglas de la plataforma
 
 - Solo dentro de un `DsSegmentedButton`.
 - Sin la onda de Material: el pulsado es el sombreado `segmented-button-item.unselected.bg.active`.
+- El logotipo no se tiñe (sin `tint` ni `colorFilter`): sobre el relleno de marca y con el tema Coppel Dark se pinta su versión para fondo oscuro, del recurso `-night` o del parámetro del logotipo (por confirmar).
 
 #### Ejemplos de uso
 
@@ -359,6 +373,12 @@ DsSegmentedButtonItem(
 )
 ```
 
+##### Compose · Con el logo de Coppel delante
+
+```kotlin
+DsSegmentedButtonItem(value = "coppel", label = "Crédito", logo = DsLogos.CoppelSecondary, modifier = Modifier.testTag("payment-coppel"))
+```
+
 #### Traducción a Figma
 
 Component set `.SegmentedButtonItem`, en la página de `SegmentedButton`: el punto delante lo saca del panel de recursos, porque no se usa suelto.
@@ -371,6 +391,8 @@ Sus propiedades salen del contrato con las reglas de `scripts/dsdd-figma-spec-co
 | `state` | variante | los estados de la plataforma | interactions |
 | `icon` | booleano | — | `data.icon`: enseña `icon` |
 | `iconName` | cambio de instancia | un recurso de [DSDD] Icons, Spots & Assets | `data.icon` |
+| `logo` | booleano | — | `data.logo`: enseña `logo` |
+| `logoName` | cambio de instancia | un recurso de [DSDD] Icons, Spots & Assets | `data.logo` |
 | `label` | texto | — | `data.label` |
 | `showDetail` | booleano | — | `data.detail`: enseña `detail` |
 | `detail` | texto | — | `data.detail` |
@@ -386,7 +408,7 @@ Sus propiedades salen del contrato con las reglas de `scripts/dsdd-figma-spec-co
 
 Si el máster se aparta de estas reglas, la diferencia se declara en el `informe-figma.md` del componente: manda el máster, y esta tabla no se corrige a mano.
 
-Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `segmented-button-item`: 48 variables, una por token de «Tokens autorizados», más `segmented-button-item/touch-target`, que no es token: su valor sale de `segmented-button-item.android.md`. Nunca a un semántico ni a un valor suelto.
+Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `segmented-button-item`: 49 variables, una por token de «Tokens autorizados», más `segmented-button-item/touch-target`, que no es token: su valor sale de `segmented-button-item.android.md`. Nunca a un semántico ni a un valor suelto.
 
 #### Reglas: siempre y nunca
 
@@ -395,11 +417,14 @@ Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variable
 - Dentro de un SegmentedButton, siempre: él guarda la opción elegida y avisa del cambio.
 - Con data.label siempre, también con icono: es su nombre accesible.
 - Con el mismo ancho que los demás segmentos del grupo.
+- Con un icono o un logotipo delante de la etiqueta solo si todos los segmentos del grupo llevan uno; uno con icono y otro con logotipo sí valen juntos.
 
 ##### Nunca
 
 - Un segmento suelto, fuera de un SegmentedButton.
-- Con el icono y el texto visibles a la vez, o con data.icon y data.detail.
+- Con data.icon y data.logo a la vez: ocupan el mismo sitio.
+- Con data.logo o data.detail en config.type icon del SegmentedButton: el segmento de icono no lleva texto visible, y un logotipo no es un nombre accesible.
+- Con el logotipo teñido con el color de la situación, dibujado o en su versión horizontal, que no cabe.
 - El segmento elegido marcado solo con el color del texto.
 - Deshabilitado sin explicar en la pantalla por qué, o siendo el elegido.
 
@@ -407,10 +432,13 @@ Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variable
 
 - 13/12/2026 · **Un hijo con contrato propio (`partOf`)**, como el radio del RadioGroup y el Tab del Tabs: cada segmento tiene su valor, su etiqueta, su detalle o su icono y su deshabilitado, y en código es una pieza propia (`SegmentGroup.Item` en Chakra UI v3, un segmento seleccionable en Compose y en SwiftUI). Sin contrato, esas propiedades no tendrían sitio en la norma: `data` no admite listas.
 - 13/12/2026 · **No es un Button ni un IconButton**, ni los compone (regla 31 de /dsdd): rol `radio`, sin variantes de jerarquía, y se pinta con sus tokens. Lo que se parece a otros componentes es el relleno de selección de /dsdd con su tinta inversa, que el énfasis primario comparte con el indicador del BottomNavItem porque es el mismo rol.
-- 13/12/2026 · **La etiqueta, el detalle o el icono, según el `config.type` del SegmentedButton**, nunca el icono con texto: la guía del SegmentedButton lo explica. Con icono, `data.label` sigue siendo obligatorio porque es el nombre accesible (Primer, React Aria).
+- 13/12/2026 · **La etiqueta, el detalle o el icono, según el `config.type` del SegmentedButton**, ~~nunca el icono con texto: la guía del SegmentedButton lo explica.~~ Sustituida el 14/12/2026 en su segunda mitad por la siguiente: el icono puede ir también delante de la etiqueta. Con icono, `data.label` sigue siendo obligatorio porque es el nombre accesible (Primer, React Aria).
 - 13/12/2026 · **El detalle, en el color de la etiqueta y más pequeño**: la jerarquía la da el tamaño, como en Lyft, y el detalle se lee igual de bien que la etiqueta en las tres situaciones.
 - 13/12/2026 · **Deshabilitado, sí, y nunca el elegido.** La restricción lo comprueba: un segmento elegido y deshabilitado no deja ver qué opción se aplica.
 - 13/12/2026 · **El sin elegir, con el texto en `text.body.secondary`**, apagado, como en Lyft: la caja con borde ya distingue al elegido y el apagado separa las dos situaciones a primera vista; con el cursor pasa a `text.body.default` para decir que se puede pulsar.
+- 14/12/2026 · **Un icono o un logotipo delante de la etiqueta** (lo pidió el equipo el 14/12/2026). `data.icon` deja de ser solo de `config.type` `icon`: con `text` o `detail` va delante de la etiqueta, centrado en su alto, más pequeño (`segmented-button.leading.icon-size`). `data.logo` es nuevo, del tipo `icon` de la norma porque es un recurso de la librería de Icons, Spots & Assets, y va en el mismo sitio. Los dos son excluyentes, y lo comprueba la restricción del contrato: en el mismo sitio no caben dos. Por qué cada medida y el límite de dos segmentos, en la guía del SegmentedButton.
+- 14/12/2026 · **La etiqueta, en dos líneas si no cabe en una** (responsable del DSDD, 14/12/2026: «Si una palabra no cabe valoremos el salto de línea para poner 2 palabras»). Se parte entre palabras y nunca dentro de una, centrada, y nunca se recorta; el detalle sigue en una línea debajo. El segmento crece y todos los del grupo se igualan al más alto: lo decide el SegmentedButton, y las medidas están en su guía.
+- 14/12/2026 · **El logotipo no cambia con la situación del segmento**: conserva sus colores de marca y solo pasa a su versión para fondo oscuro sobre el relleno de marca y en Coppel Dark, como el logo del TopBar; deshabilitado, baja de opacidad (`opacity.disabled`), como la muestra del Tag. Teñirlo con el color del texto lo dejaría de reconocer como la marca, que es para lo que se pone.
 
 #### Preguntas abiertas
 
@@ -421,10 +449,11 @@ Ninguna.
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 13/12/2026 | Beta | Primera versión (CDS-T126), con el SegmentedButton |
+| 0.2.0 | 14/12/2026 | Beta | Contrato 0.2.0: `icon` también delante de la etiqueta con `type` `text` o `detail`, y el parámetro nuevo `logo`, excluyente con `icon`; la etiqueta, en dos líneas entre palabras si no cabe |
 
 #### Contrato completo · JSON
 
-Contenido íntegro de `componentes/segmented-button-item/segmented-button-item.contrato.json`, con SHA-1 `40b2615183efc27132e1aab7f2ba5d2f7780ae2c`.
+Contenido íntegro de `componentes/segmented-button-item/segmented-button-item.contrato.json`, con SHA-1 `9b50209277230fde4c144092b7cbcbfa9d7257b3`.
 
 ```json
 {
@@ -432,9 +461,9 @@ Contenido íntegro de `componentes/segmented-button-item/segmented-button-item.c
   "schemaVersion": "1.3.0",
   "id": "segmented-button-item",
   "name": "SegmentedButtonItem",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "category": "inputs",
-  "description": "Ofrece una de las opciones de un SegmentedButton, con su etiqueta, su etiqueta y un texto de detalle, o su icono, y dice si es la elegida. Nunca se usa suelto: vive dentro del SegmentedButton, que es quien guarda la opción elegida.",
+  "description": "Ofrece una de las opciones de un SegmentedButton, con su etiqueta, su etiqueta y un texto de detalle, o solo su icono, y dice si es la elegida. Delante de la etiqueta puede llevar un icono o un logotipo. Nunca se usa suelto: vive dentro del SegmentedButton, que es quien guarda la opción elegida.",
   "partOf": "segmented-button",
   "owner": "Equipo DSDD",
   "platforms": {
@@ -454,19 +483,25 @@ Contenido íntegro de `componentes/segmented-button-item/segmented-button-item.c
       "name": "icon",
       "kind": "icon",
       "presentWhen": "data.icon",
-      "description": "El icono de la opción, de la librería, en lugar del texto (config.type icon del SegmentedButton): con él, data.label no se ve y es el nombre accesible."
+      "description": "El icono de la opción, de la librería. Con config.type icon del SegmentedButton, solo y en lugar del texto: data.label no se ve y es el nombre accesible. Con config.type text o detail, delante de la etiqueta y centrado en su alto, de segmented-button.leading.icon-size: es decorativo, porque la etiqueta se ve y es el nombre accesible."
+    },
+    {
+      "name": "logo",
+      "kind": "icon",
+      "presentWhen": "data.logo",
+      "description": "El logotipo de una marca, delante de la etiqueta y centrado en su alto, en el sitio del icono (config.type text o detail del SegmentedButton): una instancia de [DSDD] Icons, Spots & Assets › Logos en su versión compacta, nunca dibujada ni teñida, del alto segmented-button.logo.height. Es decorativo: la etiqueta se ve y es el nombre accesible."
     },
     {
       "name": "label",
       "kind": "text",
       "required": true,
-      "description": "El nombre de la opción, en una línea y nunca recortado. Con data.icon no se ve: es el nombre accesible del segmento."
+      "description": "El nombre de la opción, nunca recortado: si no cabe en una línea, se parte en dos entre palabras, nunca dentro de una, centrado, y el segmento crece. Con el icono o el logotipo delante si los hay. Con config.type icon no se ve: es el nombre accesible del segmento."
     },
     {
       "name": "detail",
       "kind": "text",
       "presentWhen": "data.detail",
-      "description": "El texto de detalle, debajo de la etiqueta y más pequeño (config.type detail del SegmentedButton): el dato que ayuda a decidir, como el importe de cada plazo. En una línea y nunca recortado."
+      "description": "El texto de detalle, debajo de la etiqueta y más pequeño (config.type detail del SegmentedButton): el dato que ayuda a decidir, como el importe de cada plazo. En una línea y nunca recortado, debajo de la etiqueta aunque esta se parta en dos. Con un icono o un logotipo delante, va centrado debajo de la etiqueta, sin icono propio."
     }
   ],
   "componentId": {
@@ -484,7 +519,13 @@ Contenido íntegro de `componentes/segmented-button-item/segmented-button-item.c
       "name": "icon",
       "type": "icon",
       "part": "icon",
-      "description": "Un icono de la librería del DSDD en lugar del texto, como home y store para la entrega a domicilio o en tienda. Solo con config.type icon del SegmentedButton, y entonces en todos los segmentos."
+      "description": "Un icono de la librería del DSDD. Con config.type icon del SegmentedButton, solo y en lugar del texto, en todos los segmentos (home y store para la entrega a domicilio o en tienda). Con config.type text o detail, opcional, delante de la etiqueta; nunca con data.logo."
+    },
+    {
+      "name": "logo",
+      "type": "icon",
+      "part": "logo",
+      "description": "Un logotipo de [DSDD] Icons, Spots & Assets › Logos delante de la etiqueta, en el sitio del icono y en su versión compacta, como el logo de Coppel apilado (logo / coppel, version=secondary) o el símbolo (logo / coppel-symbol). Solo con config.type text o detail del SegmentedButton, y nunca con data.icon."
     },
     {
       "name": "label",
@@ -492,7 +533,7 @@ Contenido íntegro de `componentes/segmented-button-item/segmented-button-item.c
       "required": true,
       "part": "label",
       "maxWords": 2,
-      "description": "El nombre de la opción, de una o dos palabras y sin punto final («12 meses», «$500»). Se pinta entero; con data.icon no se ve y es el nombre accesible («A domicilio»)."
+      "description": "El nombre de la opción, de una o dos palabras y sin punto final («12 meses», «$500»). Se pinta entero, también con un icono o un logotipo delante: si no cabe en una línea, en dos, partido entre palabras; con config.type icon no se ve y es el nombre accesible («A domicilio»)."
     },
     {
       "name": "detail",
@@ -557,6 +598,16 @@ Contenido íntegro de `componentes/segmented-button-item/segmented-button-item.c
       },
       "severity": "error",
       "message": "El segmento elegido no puede estar deshabilitado: siempre hay uno elegido y tiene que poder verse qué es."
+    },
+    {
+      "when": {
+        "data.logo": true
+      },
+      "require": {
+        "absent": "data.icon"
+      },
+      "severity": "error",
+      "message": "Delante de la etiqueta va un icono o un logotipo, no los dos: ocupan el mismo sitio."
     }
   ],
   "content": {
@@ -566,11 +617,14 @@ Contenido íntegro de `componentes/segmented-button-item/segmented-button-item.c
     "always": [
       "Dentro de un SegmentedButton, siempre: él guarda la opción elegida y avisa del cambio.",
       "Con data.label siempre, también con icono: es su nombre accesible.",
-      "Con el mismo ancho que los demás segmentos del grupo."
+      "Con el mismo ancho que los demás segmentos del grupo.",
+      "Con un icono o un logotipo delante de la etiqueta solo si todos los segmentos del grupo llevan uno; uno con icono y otro con logotipo sí valen juntos."
     ],
     "never": [
       "Un segmento suelto, fuera de un SegmentedButton.",
-      "Con el icono y el texto visibles a la vez, o con data.icon y data.detail.",
+      "Con data.icon y data.logo a la vez: ocupan el mismo sitio.",
+      "Con data.logo o data.detail en config.type icon del SegmentedButton: el segmento de icono no lleva texto visible, y un logotipo no es un nombre accesible.",
+      "Con el logotipo teñido con el color de la situación, dibujado o en su versión horizontal, que no cabe.",
       "El segmento elegido marcado solo con el color del texto.",
       "Deshabilitado sin explicar en la pantalla por qué, o siendo el elegido."
     ]
@@ -580,13 +634,14 @@ Contenido íntegro de `componentes/segmented-button-item/segmented-button-item.c
 
 ## Variantes y jerarquías
 
-Los cuatro estilos de Lyft, con dos propiedades: `config.type` dice qué enseña cada segmento y `config.emphasized` cómo se marca el elegido. Todos los segmentos de un grupo son del mismo tipo.
+Los cuatro estilos de Lyft, con dos propiedades: `config.type` dice qué enseña cada segmento y `config.emphasized` cómo se marca el elegido. Todos los segmentos de un grupo son del mismo tipo. Con texto, o con texto y detalle, cada segmento puede llevar además un icono o un logotipo delante de la etiqueta (`data.icon` o `data.logo` del SegmentedButtonItem).
 
 | Estilo | Propiedades | Qué hace | Cuándo |
 |---|---|---|---|
 | Texto (por defecto) | `config.type` `text` | La etiqueta de cada opción. | Casi siempre: opciones que se entienden por su nombre. |
 | Texto con detalle | `config.type` `detail` | La etiqueta y debajo, más pequeño, el dato de cada opción (`data.detail`). El alto lo da el contenido. | Cuando un dato ayuda a decidir: el importe de cada plazo o de cada porcentaje. |
 | Solo icono | `config.type` `icon` | El icono de cada opción (`data.icon`); `data.label` no se ve y es su nombre accesible. | Solo si cada icono se entiende sin texto; si hay duda, texto. |
+| Con icono o logotipo delante | `data.icon` o `data.logo` de cada segmento, con `config.type` `text` o `detail` | Un icono o un logotipo delante de la etiqueta, centrado en su alto; con detalle, el detalle va centrado debajo de la etiqueta. En todos los segmentos o en ninguno; uno con icono y otro con logotipo sí valen juntos. | Cuando lo de delante ayuda a reconocer la opción: una forma de entrega, un medio de pago. Solo con dos segmentos. |
 | Énfasis primario | `config.emphasized` | El elegido va relleno del color de marca en lugar de la caja de superficie. Se combina con cualquiera de los tres tipos. | Solo cuando elegir en este control es la acción principal de la pantalla; como mucho uno por pantalla. |
 
 Cómo ocupa el ancho:
@@ -610,8 +665,8 @@ El SegmentedButton no tiene estados propios. Cada segmento tiene los suyos (sin 
 | Un segmento elegido | Siempre hay uno: el de `bindings.value`. Al entrar en la pantalla, el que fija quien lo usa. |
 | La persona elige otro | Se emite `onValueChange` con su valor y quien usa el componente lo guarda. La caja del elegido se desliza hasta el segmento nuevo en `segmented-button.transition-duration`, sin movimiento si la persona lo ha pedido en su sistema. El contenido de la pantalla no cambia. |
 | Un segmento deshabilitado | No se puede elegir y el foco lo salta. La pantalla dice por qué junto al componente. Nunca el elegido. |
-| No caben las etiquetas | No pasa: el componente no se parte ni recorta el texto. Se acortan las etiquetas o, con más opciones, se usa un Select (ver «Cuándo no usarlo»). |
-| Texto grande | Con el tamaño de letra de la persona, la etiqueta y el detalle crecen y el segmento con ellos; si no caben en una línea, pasan a la segunda dentro de su segmento y todos crecen a la vez. La fila nunca se parte. |
+| No caben las etiquetas | La que no cabe se parte en dos líneas, entre palabras y centrada; el segmento crece y todos los del grupo se igualan al más alto. Si ni así cabe su palabra más larga, se acorta la etiqueta o, con más opciones, se usa un Select (ver «Cuándo no usarlo»). Nunca se recorta. Con un icono o un logotipo delante, cada segmento pide además lo de delante y su hueco: por eso son dos. |
+| Texto grande | Con el tamaño de letra de la persona, la etiqueta y el detalle crecen y el segmento con ellos; si no caben en una línea, pasan a la segunda dentro de su segmento y todos crecen a la vez. Si aun así una palabra no cabe sola en el segmento, se parte antes que recortarse o salirse: es una red de seguridad, y la etiqueta se acorta. La fila nunca se parte. |
 
 ## Tokens autorizados
 
@@ -623,13 +678,17 @@ El SegmentedButton no tiene estados propios. Cada segmento tiene los suyos (sin 
 | `segmented-button.radius` | dimension | `rounded.sm` | 8px | 8px | Esquinas del contenedor, las de un campo (text-field.radius): ni la píldora del Tag ni la fila sin caja del Tabs. |
 | `segmented-button.padding` | dimension | `spacing.4` | 4px | 4px | Aire entre el borde del contenedor y los segmentos, por los cuatro lados: la caja del elegido se ve dentro del carril, y cabe el anillo de foco (focus.width más focus.offset) sin salirse del borde. |
 | `segmented-button.gap` | dimension | `spacing.none` | 0px | 0px | Separación entre dos segmentos: ninguna, para que sus áreas se toquen sin pisarse; el aire lo da el relleno horizontal de cada segmento. |
-| `segmented-button.height` | dimension | `size.control.md` | 40px | 40px | Alto del contenedor con su borde y su relleno, el de un campo md (text-field.size.md.height), con config.type text o icon. Con detail lo da el contenido (detail.padding-vertical). El segmento mide height menos dos veces padding y border-width; el área que se pulsa la escribe cada implementación de plataforma. |
+| `segmented-button.height` | dimension | `size.control.md` | 40px | 40px | Alto del contenedor con su borde y su relleno, el de un campo md (text-field.size.md.height), con config.type text o icon; con text es el mínimo: si una etiqueta se parte en dos líneas, el carril crece (padding-vertical). Con detail lo da el contenido (detail.padding-vertical). El segmento mide height menos dos veces padding y border-width; el área que se pulsa la escribe cada implementación de plataforma. |
 | `segmented-button.padding-horizontal` | dimension | `spacing.16` | 16px | 16px | Relleno a izquierda y derecha del texto o del icono de cada segmento. |
-| `segmented-button.icon-size` | dimension | `size.icon.md` | 20px | 20px | Tamaño del icono con config.type icon. |
+| `segmented-button.padding-vertical` | dimension | `spacing.4` | 4px | 4px | Aire mínimo encima y debajo del contenido del segmento con config.type text: con una línea no se nota, porque manda el alto (height menos dos veces padding y border-width); con la etiqueta partida en dos líneas, la separa del borde, y el segmento mide las dos líneas, este aire y su borde. Con detail manda detail.padding-vertical. |
+| `segmented-button.icon-size` | dimension | `size.icon.md` | 20px | 20px | Tamaño del icono con config.type icon, el icono solo en el segmento. El de delante de la etiqueta es leading.icon-size. |
+| `segmented-button.leading.gap` | dimension | `spacing.8` | 8px | 8px | Hueco entre el icono o el logotipo y la etiqueta, el del Button md (button.size.md.gap). No es segmented-button.gap, que separa dos segmentos. |
+| `segmented-button.leading.icon-size` | dimension | `size.icon.sm` | 16px | 16px | Tamaño del icono delante de la etiqueta, el del Button md (button.size.md.icon-size) con la etiqueta de 14. No es segmented-button.icon-size, el del icono solo de config.type icon. |
+| `segmented-button.logo.height` | dimension | `size.icon.sm` | 16px | 16px | Alto del logotipo: el del icono de delante (leading.icon-size), para que un segmento con icono y otro con logotipo tengan la etiqueta a la misma altura. El ancho sale de sus proporciones, como top-bar.logo.height. |
 | `segmented-button.font-family` | fontFamily | `typeface.label` | Sharp Sans Disp No2, Poppins, Arial, sans-serif | Sharp Sans Disp No2, Poppins, Arial, sans-serif | Familia de la etiqueta y del texto de detalle. |
 | `segmented-button.font-size` | dimension | `font-size.label.md` | 14px | 14px | Tamaño de la etiqueta. |
 | `segmented-button.font-weight` | fontWeight | `font-weight.label` | 600 | 600 | Peso de la etiqueta, el mismo elegida o no: cambiar de peso al elegir ensancharía el texto. |
-| `segmented-button.line-height` | number | `line-height.label` | 1.3 | 1.3 | Interlineado de la etiqueta y del texto de detalle. |
+| `segmented-button.line-height` | number | `line-height.label` | 1.3 | 1.3 | Interlineado de la etiqueta y del texto de detalle, también entre las dos líneas de una etiqueta partida. |
 | `segmented-button.detail.font-size` | dimension | `font-size.body.sm` | 12px | 12px | Tamaño del texto de detalle, menor que la etiqueta. |
 | `segmented-button.detail.font-weight` | fontWeight | `font-weight.body` | 400 | 400 | Peso del texto de detalle, el del texto corrido: la etiqueta manda. |
 | `segmented-button.detail.padding-vertical` | dimension | `spacing.6` | 6px | 6px | Relleno encima de la etiqueta y debajo del detalle: con detalle, el alto lo da el contenido. |
@@ -645,9 +704,12 @@ Guía de voz: contenido/escritura.
 - Rol `radiogroup`, con nombre accesible (`accessibility.label`): «Plazo», «Monto de la recarga». Cada segmento es un `radio`, con `aria-checked` en el elegido.
 - Teclado (patrón Radio Group de WAI-ARIA APG): Tab entra en el grupo por el segmento elegido y Tab sale de él; las flechas izquierda y derecha pasan al segmento anterior o siguiente, en círculo, y lo eligen al llegar (`navigate` y `select`), saltando los deshabilitados; Espacio elige el segmento con foco si no lo está.
 - El texto de detalle se anuncia detrás de la etiqueta («12 meses, $1,250 al mes, botón de opción, seleccionado, 2 de 4»). Un segmento de icono se anuncia por su `data.label` («A domicilio»).
+- Con un icono o un logotipo delante de la etiqueta, el segmento se anuncia igual, por su etiqueta y su detalle: lo de delante es decorativo y no se anuncia, como el icono de delante del Button. El icono lleva los colores del icono del segmento (`segmented-button-item.<situación>.icon`), los mismos que el de `config.type` `icon`. El logotipo conserva sus colores de marca: no tiene que cumplir un contraste porque es decorativo y la etiqueta lleva el significado (WCAG 1.4.11 pide contraste a lo que hace falta para entender el control, y 1.4.3 exime los logotipos), pero el azul de Coppel da 1,94:1 sobre el fondo oscuro del TopBar (`top-bar.guia.md`, Decisiones del 25/11/2026), así que sobre el relleno de marca y en Coppel Dark va su versión para fondo oscuro de la librería.
+- Con la etiqueta partida en dos líneas, el lector de pantalla la lee de una vez, como una sola etiqueta, y lo que se pulsa sigue siendo el segmento entero, que crece con ella.
 - El elegido no depende del color: lo marca el borde de su caja, `segmented-button-item.selected.border`, que da al menos 4,15:1 en Coppel Light y 4,04:1 en Coppel Dark contra el carril y contra su propio fondo (WCAG 1.4.11). Con el énfasis primario, el relleno de marca da al menos 5,47:1 y 5,52:1 contra el carril; la etiqueta sobre él, al menos 5,47:1 y 5,28:1.
 - La etiqueta y el detalle sin elegir, en `text.body.secondary` sobre el carril, dan 6,91:1 y 8,49:1; con el cursor y al pulsar, en `text.body.default`, al menos 7,85:1 y 10,58:1. El detalle es de 12 px y cumple el 4,5:1 del texto normal. El borde del contenedor, en `field.border.strong`, da al menos 3,22:1 y 4,04:1 contra el carril y las cuatro superficies: es el límite del control.
 - El anillo de foco va por fuera del segmento, separado por `focus.offset`, en el aire del carril (`segmented-button.padding`, que se hace de 4 para que quepa), y da 5,47:1 y 5,52:1 contra el carril. Por dentro no valdría: sobre el relleno de marca, `focus.color.default` es el mismo azul (1,00:1 en los dos temas).
+- Lo de delante no es una parte que se pulse aparte: el área es el segmento entero, como sin él.
 - Comprobado con `validar.mjs` y con una sonda aparte (`03 …/Componentes/segmented-button/sondas/sonda-contraste.py`), con la misma fórmula, que lee los tokens de componente de la propuesta y tiene dos controles positivos con cifras ya publicadas (2,82:1 de `action.primary.bg.default` en Coppel Dark y las del icono del BottomNavItem, `bottom-nav.guia.md:118`). No se ha probado con lector de pantalla ni en dispositivo: esta guía no lo certifica.
 
 ### En Android
@@ -658,6 +720,7 @@ Guía de voz: contenido/escritura.
 
 - Lee el nombre del grupo al entrar, y cada segmento con su etiqueta y su detalle, «botón de opción», «seleccionado» si lo está y su posición («2 de 4»).
 - Un segmento de icono se lee por su `data.label` (`contentDescription` del segmento; el icono, con `contentDescription = null`).
+- Con un icono o un logotipo delante de la etiqueta, el segmento se lee por su etiqueta y su detalle: lo de delante, con `contentDescription = null`.
 - Doble toque elige el segmento, y el foco se queda en él.
 - Con teclado físico o D-pad, las flechas pasan de un segmento a otro y Espacio o Intro lo eligen.
 
@@ -670,6 +733,7 @@ Guía de voz: contenido/escritura.
 - Etiquetas de una o dos palabras, sin punto final y del mismo tipo de dato: todas importes, todas plazos o todas formas de entrega.
 - Las opciones en un orden lógico, de menor a mayor, y con el mismo nombre cada vez que se entra en la pantalla.
 - config.type detail cuando un dato de cada opción ayuda a decidir, como el importe de cada plazo; config.type icon solo si cada icono se entiende sin texto.
+- Un icono o un logotipo delante de la etiqueta cuando ayuda a reconocer cada opción, como una forma de entrega o un medio de pago: en todos los segmentos, y solo con dos.
 - config.emphasized solo cuando elegir en este control es la acción principal de la pantalla, y como mucho uno por pantalla.
 - config.fullWidth en el teléfono, cuando el componente va solo en su fila.
 
@@ -683,7 +747,9 @@ Guía de voz: contenido/escritura.
 - Para elegir varias opciones a la vez: eso son Tags.
 - Para ejecutar una acción, como pagar o compartir: eso es un Button.
 - Con segmentos de tipos distintos mezclados.
-- Con etiquetas que no caben en el ancho: el componente no se parte en dos líneas ni recorta el texto, así que se acortan las etiquetas o se usa un Select.
+- Con un icono o un logotipo delante en unos segmentos y en otros no, o con más de dos segmentos con algo delante: en un teléfono no caben.
+- Con un logotipo en config.type icon: un logotipo no es un nombre accesible.
+- Con etiquetas que no caben ni partidas en dos líneas: la etiqueta se parte entre palabras y nunca dentro de una, así que si su palabra más larga no cabe, se acorta la etiqueta o se usa un Select.
 
 ## Implementación por plataforma
 
@@ -693,8 +759,8 @@ Estado en Android según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| XML (Views) | beta | 0.1.0 | 13/12/2026 | RadioGroup horizontal del framework con un RadioButton sin círculo por segmento, y el fondo y los colores de los tokens (por confirmar con desarrollo) |
-| Jetpack Compose | beta | 0.1.0 | 13/12/2026 | Vista propia del DSDD (DsSegmentedButton), un Row con Modifier.selectableGroup y un segmento seleccionable por opción, con los colores y medidas de los tokens; no el SegmentedButton de Material 3 |
+| XML (Views) | beta | 0.2.0 | 14/12/2026 | RadioGroup horizontal del framework con un RadioButton sin círculo por segmento, y el fondo y los colores de los tokens (por confirmar con desarrollo) |
+| Jetpack Compose | beta | 0.2.0 | 14/12/2026 | Vista propia del DSDD (DsSegmentedButton), un Row con Modifier.selectableGroup y un segmento seleccionable por opción, con los colores y medidas de los tokens; no el SegmentedButton de Material 3 |
 
 #### Cómo se llama cada parte del contrato
 
@@ -702,7 +768,7 @@ Estado en Android según el contrato: `beta`.
 |---|---|---|
 | `componentId` | `android:tag` del `RadioGroup` (por confirmar) | `Modifier.testTag` |
 | `bindings.value` | El `RadioButton` marcado (`check`), con el `data.value` de cada segmento en su `tag` | Parámetro `value` |
-| `config.type` | Atributo `app:dsType` del estilo `Widget.DSDD.SegmentedButton` (`text`, `detail`, `icon`; por confirmar) | Parámetro `type`, `DsSegmentedButtonType.Text`, `.Detail` o `.Icon` |
+| `config.type` | Atributo `app:dsType` del estilo `Widget.DSDD.SegmentedButton` (`text`, `detail`, `icon`; por confirmar); con `text` y `detail`, el icono o el logotipo de cada segmento va delante de la etiqueta | Parámetro `type`, `DsSegmentedButtonType.Text`, `.Detail` o `.Icon`; con `Text` y `Detail`, el `icon` o el `logo` de cada `DsSegmentedButtonItem` va delante de la etiqueta |
 | `config.fullWidth` | `android:layout_width="match_parent"` y `android:layout_weight="1"` en cada segmento | Parámetro `fullWidth`: `Modifier.fillMaxWidth()` en la fila y `Modifier.weight(1f)` en cada segmento |
 | `config.emphasized` | Atributo `app:dsEmphasized` (por confirmar) | Parámetro `emphasized` |
 | `accessibility.label` | `contentDescription` del `RadioGroup` (por confirmar que TalkBack lo lee al entrar) | `Modifier.semantics { contentDescription = … }` en la fila |
@@ -711,8 +777,9 @@ Estado en Android según el contrato: `beta`.
 #### Área táctil y texto
 
 - Cada segmento: su área táctil, de 48 × 48 dp como mínimo.
-- Con `config.type` `text` o `icon`, el segmento se ve de 30 dp de alto (`segmented-button.height`, 40, menos dos veces el relleno, 4, y dos veces el borde, 1): el área crece hacia arriba y hacia abajo sin que crezca el control (`Modifier.minimumInteractiveComponentSize()`), y en ancho el segmento ya la cubre. Con `detail`, el segmento ya mide más de 48. Las áreas de dos segmentos vecinos no se pisan: van seguidos, sin hueco y sin solaparse.
-- **Texto escalable:** la etiqueta y el detalle, en sp, crecen con el tamaño de fuente del sistema; el segmento crece con ellos y, si no caben en una línea, pasan a la segunda, sin `TextOverflow.Ellipsis`. La fila nunca se parte.
+- Con `config.type` `text` o `icon`, el segmento se ve de 30 dp de alto (`segmented-button.height`, 40, menos dos veces el relleno, 4, y dos veces el borde, 1), o de 46,4 con la etiqueta en dos líneas: el área crece hacia arriba y hacia abajo sin que crezca el control (`Modifier.minimumInteractiveComponentSize()`), y en ancho el segmento ya la cubre. Con `detail`, el segmento mide 47,8 (66 con la etiqueta en dos líneas; medido el 14/12/2026 con `sonda-cabe.mjs`), así que con una línea el área también crece hasta 48. Las áreas de dos segmentos vecinos no se pisan: van seguidos, sin hueco y sin solaparse.
+- **La etiqueta en dos líneas:** si no cabe, se parte entre palabras (`Text` con `textAlign = TextAlign.Center`, `softWrap = true`, `Hyphens.None` y sin `maxLines`; en XML, `android:gravity="center"` y `android:hyphenationFrequency="none"`, por confirmar). El segmento crece con `segmented-button.padding-vertical` arriba y abajo, y todos se igualan al más alto: `Modifier.height(IntrinsicSize.Max)` en la fila y `fillMaxHeight()` en cada segmento. El icono o el logotipo de delante, centrado en el alto de la etiqueta (`Alignment.CenterVertically`). Con `detail`, la etiqueta se parte igual y el detalle sigue en una línea.
+- **Texto escalable:** la etiqueta y el detalle, en sp, crecen con el tamaño de fuente del sistema; el segmento crece con ellos y, si no caben en una línea, pasan a la segunda, sin `TextOverflow.Ellipsis`. Si una palabra no cabe sola, se parte antes que recortarse (red de seguridad; la guía manda acortar esa etiqueta). La fila nunca se parte.
 
 #### Reglas de la plataforma
 
@@ -749,6 +816,15 @@ DsSegmentedButton(value = monto, onValueChange = { monto = it }, accessibilityLa
 }
 ```
 
+#### Compose · Entrega, con un icono y un logotipo delante
+
+```kotlin
+DsSegmentedButton(value = entrega, onValueChange = { entrega = it }, accessibilityLabel = "Entrega", type = DsSegmentedButtonType.Detail, fullWidth = true) {
+    DsSegmentedButtonItem(value = "home", label = "A domicilio", detail = "Llega mañana", icon = DsIcons.Home)
+    DsSegmentedButtonItem(value = "store", label = "En tienda", detail = "Recoge hoy", logo = DsLogos.CoppelSecondary)
+}
+```
+
 #### XML · Entrega
 
 ```xml
@@ -781,7 +857,7 @@ Sus propiedades salen del contrato con las reglas de `scripts/dsdd-figma-spec-co
 
 Si el máster se aparta de estas reglas, la diferencia se declara en el `informe-figma.md` del componente: manda el máster, y esta tabla no se corrige a mano.
 
-Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `segmented-button`: 18 variables, una por token de «Tokens autorizados». Nunca a un semántico ni a un valor suelto.
+Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `segmented-button`: 22 variables, una por token de «Tokens autorizados». Nunca a un semántico ni a un valor suelto.
 
 ## Pruebas
 
@@ -800,16 +876,24 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 13/12/2026 · **Se construye en las tres plataformas, de marca e igual en las dos apps** (responsable del DSDD, 13/12/2026; criterio del 29/11/2026). Ni `UISegmentedControl`, ni `Picker` con `pickerStyle(.segmented)`, ni el `SegmentedButton` de Material 3 tal cual: se pinta con los tokens del DSDD.
 - 13/12/2026 · **Selección única, siempre una elegida.** Lo comparten Lyft, designsystems.surf, Carbon y Primer. La selección múltiple son Tags (`tag.guia.md`), que ya marcan varios valores de un conjunto.
 - 13/12/2026 · **De dos a cinco segmentos.** Es el rango de Lyft, designsystems.surf, Primer (con texto), Compose y Flutter. Con uno no hay nada que elegir; con más de cinco, un Select.
-- 13/12/2026 · **Todos del mismo tipo, sin mezclar** (Lyft, designsystems.surf, Carbon, Primer, Apple). Un grupo mixto obliga a leer dos códigos a la vez. Tampoco icono y texto en el mismo segmento: el ancho de un teléfono no lo aguanta con cinco.
+- 13/12/2026 · **Todos del mismo tipo, sin mezclar** (Lyft, designsystems.surf, Carbon, Primer, Apple). Un grupo mixto obliga a leer dos códigos a la vez. ~~Tampoco icono y texto en el mismo segmento: el ancho de un teléfono no lo aguanta con cinco.~~ Sustituida el 14/12/2026 por «Un icono o un logotipo delante de la etiqueta», más abajo: lo pidió el equipo, y el ancho se resuelve con un límite de dos segmentos.
 - 13/12/2026 · **Mismo ancho para todos** (Carbon, Apple): el del segmento más ancho, o el reparto a partes iguales con `config.fullWidth`. Segmentos de anchos distintos parecen de importancia distinta, y la caja cambiaría de tamaño al deslizarse.
 - 13/12/2026 · **Un solo alto, el de un campo `md`** (`size.control.md`), sin `config.size`: va junto a los campos y los botones de una pantalla. Los tamaños pequeños de Carbon y Primer son para barras de herramientas, donde el control filtra o cambia la vista: aquí eso es del Tabs. En las apps el área táctil crece hasta la mínima sin que crezca el control, como en el IconButton.
-- 13/12/2026 · **Estrecho, no se parte ni se recorta.** Primer pasa a solo iconos o a un menú y Carbon a iconos; aquí el componente no cambia de forma solo, porque la forma es decisión de quien diseña la pantalla: si no caben las etiquetas, se acortan o se usa un Select. Con texto grande, la etiqueta pasa a dos líneas dentro de su segmento (WCAG 1.4.4 y 1.4.10) y la fila sigue entera.
+- 13/12/2026 · **Estrecho, no se parte ni se recorta.** Primer pasa a solo iconos o a un menú y Carbon a iconos; aquí el componente no cambia de forma solo, porque la forma es decisión de quien diseña la pantalla: ~~si no caben las etiquetas, se acortan o se usa un Select~~ Sustituida el 14/12/2026 por «La etiqueta, en dos líneas si no cabe en una», más abajo: primero se parte la etiqueta, y solo si ni así cabe se acorta o se usa un Select. Con texto grande, la etiqueta pasa a dos líneas dentro de su segmento (WCAG 1.4.4 y 1.4.10) y la fila sigue entera.
 - 13/12/2026 · **Segmento deshabilitado, sí; el elegido, nunca** (designsystems.surf, Carbon, React Aria). Si se enseña deshabilitado o no se enseña lo decide el negocio (`openQuestions`); la regla es que la pantalla diga por qué.
 - 13/12/2026 · **Semántica de grupo de radios (`radiogroup` y `radio`), con flechas.** Es la de una elección única: anuncia cuántas opciones hay («2 de 4»), deja una sola parada de Tab y elige al llegar con las flechas. `tablist` promete un panel que no existe, y los botones con `aria-pressed` anuncian interruptores independientes. Es la semántica del VariantSelector y la SelectionCard del DSDD, la del `SegmentGroup` de Chakra UI v3 y la de las filas de selección única de Compose (`Role.RadioButton`).
 - 13/12/2026 · **El segmento no es un Button ni un IconButton**, ni los compone (regla 31 de /dsdd): es una pieza del SegmentedButton, con su propio rol (`radio`), y no se usa suelto. Por eso es un hijo con `partOf` y lleva sus tokens (`segmented-button-item.*`). `dsdd-composicion-fuente.mjs` no lo acerca a ningún Button ni IconButton: acerca `segmented-button-item.emphasized` al FloatingActionButton y al PaginationItem elegido (10/13) y al indicador del BottomNavItem (6/6), porque usan el relleno de selección de /dsdd, y `segmented-button-item.unselected` a la cabecera del AccordionItem y a la TableHeaderCell (13/17), y al Tab sin elegir (7/7), porque es el fondo transparente con el sombreado sutil de lo que se pulsa sin relleno. Es el mismo rol, no la misma pieza.
 - 13/12/2026 · **El anillo de foco, por fuera del segmento**, en el aire del carril, que por eso es de `spacing.4` (`focus.width` más `focus.offset`). Por dentro, sobre el relleno de marca, `focus.color.default` sería invisible: es el mismo azul en los dos temas. Por fuera cae sobre el carril, con 5,47:1 y 5,52:1, y sobre el relleno lateral del vecino, sin tapar su texto.
 - 13/12/2026 · **El mismo peso elegido o no** (`font-weight.label`): cambiar a otro peso al elegir ensancharía la etiqueta.
 - 13/12/2026 · **Los iconos son `home` y `store`**, de la librería (`[DSDD] Icons, Spots & Assets`), para la entrega a domicilio o en tienda. Si se entienden sin texto está en `openQuestions`; si hay duda, el ejemplo va con texto.
+- 14/12/2026 · **Un icono o un logotipo delante de la etiqueta** (lo pidió el equipo el 14/12/2026, con «[camión] Domicilio» y «[logo] Coppel Collect» con el detalle «Recoge en tienda»). Con `config.type` `text` o `detail`, cada segmento puede llevar delante de la etiqueta un icono (`data.icon`) o un logotipo (`data.logo`), como la etiqueta con icono del Button y el segmento con icono y texto de Material 3 y de Spectrum. Es un añadido y no cambia nada de lo publicado: `config.type` `icon` sigue siendo el icono solo, con la etiqueta como nombre accesible. No es un cuarto valor de `config.type`: lo de delante se combina con `text` y con `detail`, y un valor más obligaría a repetir cada uno con y sin icono (la misma razón por la que `config.emphasized` es una propiedad aparte).
+- 14/12/2026 · **El icono de delante reutiliza `data.icon`**, y no es un `data.leadingIcon` nuevo: es el mismo icono de la librería en el mismo segmento, y lo que cambia es su sitio según `config.type`. Con un nombre nuevo, un segmento podría llevar los dos y habría que prohibirlo con otra regla. El icono solo sigue en `segmented-button.icon-size` (20); el de delante, en `segmented-button.leading.icon-size` (16), el del Button `md`, que lleva la misma letra de 14: un icono de 20 junto a una etiqueta de 14 pesa más que ella.
+- 14/12/2026 · **El logotipo, en el sitio del icono y nunca con él** (responsable del DSDD, 14/12/2026: «Sí, también logotipos»). Es una instancia de `[DSDD] Icons, Spots & Assets` › Logos (regla 14 de /dsdd), en su versión compacta: la apilada (`logo / coppel` `version=secondary`, 2,16:1), el símbolo (`logo / coppel-symbol`, 2,24:1) o el sello de un medio de pago (`payment / metodos-de-pago`, 1,45:1), nunca la horizontal (`logo / coppel` `version=primary`, 4,83:1; `logo / coppel-pay`, 6,96:1), que no cabe: a 16 de alto mide 77 de ancho y, con dos segmentos en 360 dp, deja 42 px de etiqueta, en los que no cabe ninguna real. Los ejemplos usan el logo de Coppel apilado (responsable del DSDD, 14/12/2026: «usa el logo de coppel por ahora») hasta que llegue el de Coppel Collect, que no está en la librería. Mide de alto `segmented-button.logo.height`, el mismo que el icono de delante, para que en un grupo con icono en un segmento y logotipo en otro las etiquetas queden a la misma altura; el ancho sale de sus proporciones, como el logo del TopBar. Lo excluyente lo comprueba la restricción del SegmentedButtonItem (`data.logo` exige que no haya `data.icon`). No vale con `config.type` `icon`: sin etiqueta visible, un logotipo no dice qué se elige.
+- 14/12/2026 · **El logotipo no se tiñe y es decorativo.** Conserva sus colores de marca en reposo, con el cursor, al pulsar y elegido, y no cambia con el énfasis primario: «Mismo color» para todas las opciones (responsable del DSDD, 14/12/2026), sin un color por opción. Sobre el relleno de marca del énfasis primario y en Coppel Dark va su versión para fondo oscuro de la librería (`color=white`, el nombre en blanco con los círculos amarillos, o, en los conjuntos que no la tienen, como el símbolo, `color=positive`, la blanca entera; `negative` es la negra, comprobado en la librería el 14/12/2026), como el logo del TopBar en Coppel Dark: se cambia de versión, no de color. Deshabilitado, baja a `segmented-button-item.logo.disabled-opacity` (`opacity.disabled`), como la muestra del Tag: un logotipo no tiene color de deshabilitado. Lleva `aria-hidden`: la etiqueta se ve y es el nombre accesible, y anunciar la marca repetiría el nombre.
+- 14/12/2026 · **Todos con algo delante o ninguno; icono y logotipo, mezclados, sí.** Un segmento con icono junto a otro sin nada parece de otra importancia, como un segmento más ancho. El icono y el logotipo cumplen la misma función, reconocer la opción, y miden lo mismo de alto: el ejemplo del equipo los mezcla. La regla es del grupo, entre varios segmentos, así que va en `rules` y no en `constraints`, que comprueban un solo componente.
+- 14/12/2026 · **Con detalle, el icono va solo a la altura de la etiqueta**, como en el ejemplo del equipo, y el detalle, centrado debajo de ella. Un icono a la altura de la etiqueta y del detalle crecería con el detalle y dejaría de medir lo que en los segmentos de texto; el detalle es un dato de la opción y no necesita otro dibujo.
+- 14/12/2026 · **Dos segmentos con algo delante, no más.** Medido en Chrome con la letra de la etiqueta (`sondas/sonda-cabe.mjs` de la propuesta), lo de delante cuesta por segmento `segmented-button.leading.icon-size` más `segmented-button.leading.gap` (24) con un icono, y 19 más con el logo de Coppel apilado (35 de ancho a 16 de alto; el símbolo, 36). En un teléfono de 360 dp, con los dos márgenes de 16 (328 útiles), caben dos segmentos con etiquetas de hasta 103 px con icono (dos palabras como «A domicilio», 81) y tres con etiquetas de hasta 50 px (una palabra corta, como «Tienda»); cuatro, solo con etiquetas de 23 px, que no existen. Con el logo de Coppel apilado delante son 84 px con dos y 31 con tres. En 320 px, el ancho de WCAG 1.4.10, con los márgenes de 12, son 87 px con dos y 39 con tres con icono, y 68 y 20 con el logo. Con tres, ninguna etiqueta real cabe en 320 y en 360 solo una palabra corta con icono, así que el límite son dos: tres dependería del ancho de cada etiqueta, y una regla que hay que medir en cada pantalla no se cumple. Con la etiqueta en dos líneas (decisión siguiente) lo que tiene que caber en una línea es su palabra más larga, y el límite no sube: con tres segmentos quedan 50 px por línea con icono y 31 con el logo en 360 dp (solo «En tienda» con icono, partida en «En» y «tienda»), y 39 y 20 en 320, donde no cabe ninguna de las medidas («Envío» mide 40). Con dos, en cambio, caben las de dos palabras que en una línea no: «Coppel Collect» (105 entera, 52 su palabra más larga) y «Crédito Coppel», en 360 y en 320; y el ejemplo del equipo, «Domicilio» con icono y «Coppel Collect» con el logo y el detalle «Recoge en tienda», cabe en 328 y en 296. Sin nada delante, el límite sigue siendo el de siempre: si no caben, se acortan las etiquetas o se usa un Select.
+- 14/12/2026 · **La etiqueta, en dos líneas si no cabe en una** (responsable del DSDD, 14/12/2026: «no importa si es Collect o cualquier otra palabra, lo que importa es que se pueda poner un label. Si una palabra no cabe valoremos el salto de línea para poner 2 palabras»). Sustituye a «Estrecho, no se parte ni se recorta» del 13/12/2026 en lo que toca a la etiqueta; la fila de segmentos sigue sin partirse. Se parte solo cuando no cabe, entre palabras y nunca dentro de una (sin guiones), y como mucho en dos líneas, porque la etiqueta es de una o dos palabras; nunca se recorta. El texto partido va centrado, y el icono o el logotipo de delante, centrado en el alto de las dos líneas: es de la etiqueta entera, no de su primera línea. El segmento crece de 30 a 46,4 (dos líneas de 18,2, `segmented-button.padding-vertical`, `spacing.4`, encima y debajo, y su borde; medido con `sondas/sonda-cabe.mjs` y en el site), y todos los del grupo se igualan al más alto: el carril pasa de 40 a 56,4. El alto mínimo sigue siendo `segmented-button.height`: con una línea, 18,2 de texto, 8 de aire y 2 de borde no llegan a los 30 del segmento, y el token no se nota. El interlineado es el de siempre, `line-height.label` (1,3), y no hace falta otro. Con `config.type` `detail` la etiqueta también se parte y el detalle sigue en una línea debajo: tres líneas, 66 de segmento y 76 de carril. El ejemplo del equipo es justo ese («Coppel Collect» con «Recoge en tienda»), así que prohibirlo devolvería el problema; el detalle es un dato corto y, si no cabe en una línea, se acorta. El área que se pulsa es el segmento entero y nunca baja: con dos líneas crece con él. Red de seguridad: si aun así una palabra no cabe sola en el segmento (una etiqueta que la pantalla no acortó, o la letra ampliada por la persona, WCAG 1.4.4), se parte por donde quepa antes que recortarse o salirse del carril, y entonces puede pasar de dos líneas; no es diseño, y esa etiqueta se acorta. Es la única vez que se parte una palabra.
 - 13/12/2026 · Todas estas decisiones son propuesta de /dsdd, a petición del responsable del sistema de diseño. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
 
 ## Preguntas abiertas
@@ -819,16 +903,18 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - ¿Hay alguna pantalla donde elegir en el SegmentedButton sea la acción principal, para el énfasis primario, o se queda sin uso hasta que la haya?
 - Cuando el monto no está entre las opciones, ¿se ofrece «Otro monto» junto al componente (un Link o un Button que abre un NumberField), como el «Custom tip» de Lyft?
 - Si una opción no se puede elegir (un plazo que no aplica al importe), ¿se enseña deshabilitada con su explicación, o no se enseña?
+- ¿Dónde está el logotipo de Coppel Collect? No está en la página Logos de [DSDD] Icons, Spots & Assets (14/12/2026): queda pendiente de que llegue el recurso, sin inventarlo; hasta entonces, los ejemplos usan logo / coppel en su versión apilada (responsable del DSDD, 14/12/2026).
 
 ## Ciclo de vida
 
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 13/12/2026 | Beta | Primera versión (CDS-T126): elige un valor, como Lyft, con sus cuatro estilos; de marca e igual en las tres plataformas |
+| 0.2.0 | 14/12/2026 | Beta | Contrato 0.2.0: un icono o un logotipo delante de la etiqueta con `config.type` `text` o `detail`, solo con dos segmentos; la etiqueta en dos líneas, entre palabras, si no cabe; tokens `segmented-button.leading.*`, `segmented-button.logo.height` y `segmented-button.padding-vertical` |
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/segmented-button/segmented-button.contrato.json`, con SHA-1 `ad4e69931bfb86d7d3cf17308f30994db93cb45c`.
+Contenido íntegro de `componentes/segmented-button/segmented-button.contrato.json`, con SHA-1 `8a3d96a558292a8361b1aafc56789e5708d2d80d`.
 
 ```json
 {
@@ -836,7 +922,7 @@ Contenido íntegro de `componentes/segmented-button/segmented-button.contrato.js
   "schemaVersion": "1.3.0",
   "id": "segmented-button",
   "name": "SegmentedButton",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "category": "inputs",
   "description": "Elige un valor entre dos y cinco opciones cortas y homogéneas que se ven todas a la vez, como un plazo o un monto, como alternativa al RadioGroup y al Select. No filtra, no navega ni cambia el contenido de la pantalla.",
   "owner": "Equipo DSDD",
@@ -850,14 +936,14 @@ Contenido íntegro de `componentes/segmented-button/segmented-button.contrato.js
       "name": "container",
       "kind": "container",
       "required": true,
-      "description": "El contenedor de los segmentos, con aspecto de campo: un carril con el fondo segmented-button.bg, el borde de campo segmented-button.border y las esquinas de un campo, que deja segmented-button.padding de aire por dentro. Mide lo que sus segmentos, o todo el ancho con config.fullWidth, y nunca se parte en varias líneas. Con nombre accesible (accessibility.label)."
+      "description": "El contenedor de los segmentos, con aspecto de campo: un carril con el fondo segmented-button.bg, el borde de campo segmented-button.border y las esquinas de un campo, que deja segmented-button.padding de aire por dentro. Mide lo que sus segmentos, o todo el ancho con config.fullWidth, y su fila de segmentos nunca se parte en varias: una etiqueta que no cabe se parte ella, en dos líneas, y el carril crece. Con nombre accesible (accessibility.label)."
     },
     {
       "name": "items",
       "kind": "slot",
       "required": true,
       "interactive": true,
-      "description": "De dos a cinco segmentos, cada uno un SegmentedButtonItem, del mismo ancho y todos del mismo tipo (config.type). Siempre hay uno elegido, el de bindings.value: una caja de superficie con borde dentro del carril, o rellena del color de marca con config.emphasized."
+      "description": "De dos a cinco segmentos, cada uno un SegmentedButtonItem, del mismo ancho y todos del mismo tipo (config.type); con config.type text o detail, todos con un icono o un logotipo delante de la etiqueta o ninguno, y entonces son dos. Siempre hay uno elegido, el de bindings.value: una caja de superficie con borde dentro del carril, o rellena del color de marca con config.emphasized."
     }
   ],
   "componentId": {
@@ -887,9 +973,12 @@ Contenido íntegro de `componentes/segmented-button/segmented-button.contrato.js
       "part": "items",
       "tokens": [
         "segmented-button.detail.*",
-        "segmented-button.icon-size"
+        "segmented-button.icon-size",
+        "segmented-button.leading.*",
+        "segmented-button.logo.*",
+        "segmented-button.padding-vertical"
       ],
-      "description": "Lo que enseñan todos los segmentos del grupo: text, la etiqueta; detail, la etiqueta y debajo un texto de detalle con el dato que ayuda a decidir (data.detail, como el importe de cada plazo); icon, solo el icono (data.icon), con data.label como nombre accesible, y solo si cada icono se entiende sin texto."
+      "description": "Lo que enseñan todos los segmentos del grupo: text, la etiqueta; detail, la etiqueta y debajo un texto de detalle con el dato que ayuda a decidir (data.detail, como el importe de cada plazo); icon, solo el icono (data.icon), con data.label como nombre accesible, y solo si cada icono se entiende sin texto. Con text y detail, cada segmento puede llevar delante de la etiqueta un icono (data.icon) o un logotipo (data.logo): todos o ninguno."
     },
     {
       "name": "fullWidth",
@@ -946,6 +1035,7 @@ Contenido íntegro de `componentes/segmented-button/segmented-button.contrato.js
       "Etiquetas de una o dos palabras, sin punto final y del mismo tipo de dato: todas importes, todas plazos o todas formas de entrega.",
       "Las opciones en un orden lógico, de menor a mayor, y con el mismo nombre cada vez que se entra en la pantalla.",
       "config.type detail cuando un dato de cada opción ayuda a decidir, como el importe de cada plazo; config.type icon solo si cada icono se entiende sin texto.",
+      "Un icono o un logotipo delante de la etiqueta cuando ayuda a reconocer cada opción, como una forma de entrega o un medio de pago: en todos los segmentos, y solo con dos.",
       "config.emphasized solo cuando elegir en este control es la acción principal de la pantalla, y como mucho uno por pantalla.",
       "config.fullWidth en el teléfono, cuando el componente va solo en su fila."
     ],
@@ -958,7 +1048,9 @@ Contenido íntegro de `componentes/segmented-button/segmented-button.contrato.js
       "Para elegir varias opciones a la vez: eso son Tags.",
       "Para ejecutar una acción, como pagar o compartir: eso es un Button.",
       "Con segmentos de tipos distintos mezclados.",
-      "Con etiquetas que no caben en el ancho: el componente no se parte en dos líneas ni recorta el texto, así que se acortan las etiquetas o se usa un Select."
+      "Con un icono o un logotipo delante en unos segmentos y en otros no, o con más de dos segmentos con algo delante: en un teléfono no caben.",
+      "Con un logotipo en config.type icon: un logotipo no es un nombre accesible.",
+      "Con etiquetas que no caben ni partidas en dos líneas: la etiqueta se parte entre palabras y nunca dentro de una, así que si su palabra más larga no cabe, se acorta la etiqueta o se usa un Select."
     ]
   },
   "openQuestions": [
@@ -966,7 +1058,8 @@ Contenido íntegro de `componentes/segmented-button/segmented-button.contrato.js
     "En el plazo de un crédito, ¿qué dato va en el detalle de cada segmento (la mensualidad, el total a pagar) y con qué formato legal tiene que enseñarse?",
     "¿Hay alguna pantalla donde elegir en el SegmentedButton sea la acción principal, para el énfasis primario, o se queda sin uso hasta que la haya?",
     "Cuando el monto no está entre las opciones, ¿se ofrece «Otro monto» junto al componente (un Link o un Button que abre un NumberField), como el «Custom tip» de Lyft?",
-    "Si una opción no se puede elegir (un plazo que no aplica al importe), ¿se enseña deshabilitada con su explicación, o no se enseña?"
+    "Si una opción no se puede elegir (un plazo que no aplica al importe), ¿se enseña deshabilitada con su explicación, o no se enseña?",
+    "¿Dónde está el logotipo de Coppel Collect? No está en la página Logos de [DSDD] Icons, Spots & Assets (14/12/2026): queda pendiente de que llegue el recurso, sin inventarlo; hasta entonces, los ejemplos usan logo / coppel en su versión apilada (responsable del DSDD, 14/12/2026)."
   ]
 }
 ```
@@ -975,11 +1068,11 @@ Contenido íntegro de `componentes/segmented-button/segmented-button.contrato.js
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/segmented-button/segmented-button.contrato.json` | `ad4e69931bfb86d7d3cf17308f30994db93cb45c` |
-| `componentes/segmented-button/segmented-button.guia.md` | `4b67cf2cf21fe3160cf304e8bac81ffbfe1a2ad4` |
-| `componentes/segmented-button/segmented-button.android.md` | `2d33ef7603de13e1d801cc2d2b9ed4b03f7890b5` |
-| `tokens/componentes/segmented-button.tokens.json` | `38068c6dd75567431c9c2f92285a9c23d9523580` |
-| `componentes/segmented-button-item/segmented-button-item.contrato.json` | `40b2615183efc27132e1aab7f2ba5d2f7780ae2c` |
-| `componentes/segmented-button-item/segmented-button-item.guia.md` | `02c48cbac8b4167a5ad4609ab3a7d1ec7d9970aa` |
-| `componentes/segmented-button-item/segmented-button-item.android.md` | `ef93bad368182e980c7edff17178d7e6efac9841` |
-| `tokens/componentes/segmented-button-item.tokens.json` | `8ad9628a7fb9fdc6ec92b4d9d5945eee8cb53630` |
+| `componentes/segmented-button/segmented-button.contrato.json` | `8a3d96a558292a8361b1aafc56789e5708d2d80d` |
+| `componentes/segmented-button/segmented-button.guia.md` | `e1357b44cd2e9a7a454079d4badf45f6d4aaf687` |
+| `componentes/segmented-button/segmented-button.android.md` | `5b296c4b6e72625fd41a88861199d2e86e0cd673` |
+| `tokens/componentes/segmented-button.tokens.json` | `5b2d9a918fdb5a4bea12c60458b2594517a3d2c3` |
+| `componentes/segmented-button-item/segmented-button-item.contrato.json` | `9b50209277230fde4c144092b7cbcbfa9d7257b3` |
+| `componentes/segmented-button-item/segmented-button-item.guia.md` | `b1aedcd358cf05e8de0876b954a8093d5c8b7076` |
+| `componentes/segmented-button-item/segmented-button-item.android.md` | `7d1371303ef6ed601695484509d282e64eef9c76` |
+| `tokens/componentes/segmented-button-item.tokens.json` | `cf0a6cf053f02c6e0a1dda0cbe36bcd97926e597` |

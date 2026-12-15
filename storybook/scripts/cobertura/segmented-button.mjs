@@ -60,6 +60,12 @@ export default async function ({ contrato, de, medir, tras, comprobar, cubre, to
     args: { 'aria-label': 'Plazo' },
   })
   cubre('segmented-button', 'config.fullWidth')
+  // Sin fullWidth, cada segmento mide lo que el más ancho (contrato); se mide con etiquetas de distinto largo
+  const anchos = `function(v){ return [].slice.call(v.querySelectorAll('[data-dsdd-segmented-button-item]')).map(function(i){ return Math.round(i.getBoundingClientRect().width * 10) / 10 }) }`
+  for (const extra of [{}, { delante: 'logotipo' }]) {
+    const r = await medir(h, { fullWidth: false, 'aria-label': 'Plazo', ...extra }, '', anchos)
+    comprobar(`SegmentedButton sin fullWidth${extra.delante ? ' y con logotipo delante' : ''}: todos los segmentos miden lo que el más ancho`, !!r && r.length >= 2 && Math.max.apply(null, r) - Math.min.apply(null, r) <= 1, r && r.join(' · '))
+  }
 
   // -----------------------------------------------------------------------
   // config.emphasized: Indicator con color de marca
@@ -161,6 +167,62 @@ export default async function ({ contrato, de, medir, tras, comprobar, cubre, to
 
   // data.icon: lo pinta el segmento con type=icon (comprobado arriba: un icono visible por segmento)
   if (rIcono && rIcono.conIcono === rIcono.n) cubre('segmented-button-item', 'data.icon')
+
+  // -----------------------------------------------------------------------
+  // Delante de la etiqueta (contrato 0.2.0, 14/12/2026): icono con type text o detail, y logotipo, por observación
+  // -----------------------------------------------------------------------
+  const leerDelante = `function(v){
+    var it = [].slice.call(v.querySelectorAll('[data-dsdd-segmented-button-item]'));
+    var vis = function(e){ if (!e) return false; var r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).display !== 'none' };
+    return it.map(function(i){
+      var lead = i.querySelector('[data-dsdd-sb-leading]'), logos = [].slice.call(i.querySelectorAll('[data-dsdd-sb-logo]')),
+          fila = i.querySelector('[data-dsdd-sb-row]'), etq = fila ? fila.lastElementChild : null;
+      return {
+        icono: !!lead && vis(lead.querySelector('svg')) && lead.getAttribute('aria-hidden') === 'true',
+        logoVisible: logos.filter(vis).map(function(l){ return l.getAttribute('data-dsdd-sb-logo') }).join(','),
+        logoOculto: logos.every(function(l){ return l.getAttribute('aria-hidden') === 'true' }),
+        etiquetaVisible: !!etq && vis(etq) && etq.textContent.trim().length > 0,
+        elegido: i.getAttribute('data-state') === 'checked',
+        opacidadLogo: logos.filter(vis).map(function(l){ return getComputedStyle(l).opacity }).join(','),
+      }
+    })
+  }`
+  for (const t of ['text', 'detail']) {
+    const r = await medir(h, { type: t, delante: 'icono', 'aria-label': 'Entrega' }, '', leerDelante)
+    comprobar(`SegmentedButton type=${t} con icono delante: cada segmento pinta su icono, oculto al lector, y su etiqueta visible`,
+      !!r && r.length === 2 && r.every(function(x){ return x.icono && x.etiquetaVisible }), r && JSON.stringify(r))
+  }
+  const rLogo = await medir(h, { type: 'text', delante: 'logotipo', 'aria-label': 'Entrega' }, '', leerDelante)
+  comprobar('SegmentedButton con logotipo: el segmento con logo pinta su versión clara, oculta al lector, y su etiqueta; el otro, su icono',
+    !!rLogo && rLogo.length === 2 && rLogo[0].icono && rLogo[1].logoVisible === 'light' && rLogo[1].logoOculto && rLogo[1].etiquetaVisible,
+    rLogo && JSON.stringify(rLogo))
+  const rLogoDark = await medir(h, { type: 'text', delante: 'logotipo', 'aria-label': 'Entrega' }, 'coppel-dark', leerDelante)
+  comprobar('SegmentedButton con logotipo en Coppel Dark: pinta la versión oscura', !!rLogoDark && rLogoDark[1] && rLogoDark[1].logoVisible === 'dark', rLogoDark && JSON.stringify(rLogoDark))
+  const rLogoEmph = await medir(h, { type: 'text', delante: 'logotipo', emphasized: true, value: 'collect', 'aria-label': 'Entrega' }, '', leerDelante)
+  comprobar('SegmentedButton con logotipo elegido y énfasis: pinta la versión para el relleno de marca', !!rLogoEmph && rLogoEmph[1] && rLogoEmph[1].elegido && rLogoEmph[1].logoVisible === 'dark', rLogoEmph && JSON.stringify(rLogoEmph))
+  const rLogoDis = await medir(h, { type: 'text', delante: 'logotipo', itemDisabled: true, 'aria-label': 'Entrega' }, '', leerDelante)
+  comprobar('SegmentedButton con logotipo deshabilitado: baja a logo.disabled-opacity', !!rLogoDis && rLogoDis[1] && Math.abs(parseFloat(rLogoDis[1].opacidadLogo) - parseFloat(token('segmented-button-item.logo.disabled-opacity'))) < 0.01,
+    rLogoDis && rLogoDis[1] && rLogoDis[1].opacidadLogo + ' frente a ' + token('segmented-button-item.logo.disabled-opacity'))
+  const rLogoIcon = await medir(h, { type: 'icon', delante: 'logotipo', 'aria-label': 'Entrega' }, '', `function(v){ return { logos: v.querySelectorAll('[data-dsdd-sb-logo]').length } }`)
+  comprobar('SegmentedButton type=icon: no pinta logotipos', !!rLogoIcon && rLogoIcon.logos === 0, rLogoIcon && rLogoIcon.logos)
+  if (rLogo && rLogo[1] && rLogo[1].logoVisible === 'light') cubre('segmented-button-item', 'data.logo')
+
+  // La etiqueta que no cabe se parte en dos líneas entre palabras; el grupo se iguala en alto y el indicador sigue al elegido
+  const leerTelefono = `function(v){
+    var it = [].slice.call(v.querySelectorAll('[data-dsdd-segmented-button-item]'));
+    return it.map(function(i){
+      var fila = i.querySelector('[data-dsdd-sb-row]'), etq = fila ? fila.lastElementChild : i.querySelector('[data-part=item-text] > span');
+      var lh = parseFloat(getComputedStyle(etq).lineHeight), r = etq.getBoundingClientRect(), b = i.getBoundingClientRect();
+      return { lineas: Math.round(r.height / lh), recortada: etq.scrollWidth > etq.clientWidth + 1 || r.right > b.right + 0.5, alto: Math.round(b.height * 10) / 10,
+               texto: etq.textContent.trim() }
+    })
+  }`
+  const rTel = await medir(h, { type: 'text', delante: 'logotipo', anchoTelefono: true, 'aria-label': 'Entrega' }, '', leerTelefono)
+  comprobar('SegmentedButton en 328 px: «Coppel Collect» se parte en dos líneas sin recortarse y los segmentos se igualan en alto',
+    !!rTel && rTel.length === 2 && rTel[1].lineas === 2 && rTel.every(function(x){ return !x.recortada }) && rTel[0].alto === rTel[1].alto,
+    rTel && JSON.stringify(rTel))
+  const rTelCaja = await medir(h, { type: 'detail', delante: 'logotipo', anchoTelefono: true, 'aria-label': 'Entrega' }, '', cajas)
+  comprobar('SegmentedButton en 328 px con detalle: el indicador cubre justo el segmento elegido', !!rTelCaja && rTelCaja.d !== undefined && rTelCaja.d <= 1, rTelCaja && JSON.stringify(rTelCaja))
 
   // -----------------------------------------------------------------------
   // SegmentedButtonItem: state.selected (data-state=checked)

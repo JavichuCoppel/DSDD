@@ -3503,15 +3503,19 @@ var recetas = {
       "indicator",
       "item",
       "itemText",
+      "row",
+      "leading",
+      "logo",
       "detail"
     ],
     "base": {
       "root": {
-        "display": "inline-flex",
-        "flexDirection": "row",
+        "display": "inline-grid",
+        "gridAutoFlow": "column",
+        "gridAutoColumns": "1fr",
         "alignItems": "stretch",
         "position": "relative",
-        "height": "{spacing.segmented-button.height}",
+        "minHeight": "{spacing.segmented-button.height}",
         "padding": "{spacing.segmented-button.padding}",
         "paddingInlineStart": "{spacing.segmented-button.padding-horizontal}",
         "paddingInlineEnd": "{spacing.segmented-button.padding-horizontal}",
@@ -3523,8 +3527,7 @@ var recetas = {
         "borderColor": "{colors.segmented-button.border}",
         "fontFamily": "{fonts.segmented-button.font-family}",
         "lineHeight": "{lineHeights.segmented-button.line-height}",
-        "outline": "none",
-        "flexWrap": "nowrap"
+        "outline": "none"
       },
       "indicator": {
         "position": "absolute",
@@ -3553,6 +3556,7 @@ var recetas = {
         "alignItems": "center",
         "justifyContent": "center",
         "paddingInline": "{spacing.segmented-button.padding-horizontal}",
+        "paddingBlock": "{spacing.segmented-button.padding-vertical}",
         "minWidth": 0,
         "cursor": "pointer",
         "userSelect": "none",
@@ -3586,7 +3590,10 @@ var recetas = {
         "&[data-disabled]": {
           "cursor": "not-allowed",
           "color": "{colors.segmented-button-item.unselected.text.disabled}",
-          "opacity": 1
+          "opacity": 1,
+          "& [data-dsdd-sb-logo]": {
+            "opacity": "{opacity.segmented-button-item.logo.disabled-opacity}"
+          }
         }
       },
       "itemText": {
@@ -3594,9 +3601,44 @@ var recetas = {
         "flexDirection": "column",
         "alignItems": "center",
         "pointerEvents": "none",
-        "whiteSpace": "nowrap",
-        "overflow": "hidden",
-        "textOverflow": "ellipsis"
+        "whiteSpace": "normal",
+        "textAlign": "center",
+        "overflowWrap": "anywhere",
+        "hyphens": "manual"
+      },
+      "row": {
+        "display": "inline-flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "gap": "{spacing.segmented-button.leading.gap}",
+        "maxWidth": "100%"
+      },
+      "leading": {
+        "display": "inline-flex",
+        "flexShrink": 0,
+        "fontSize": "{spacing.segmented-button.leading.icon-size}",
+        "& svg": {
+          "width": "1em",
+          "height": "1em"
+        }
+      },
+      "logo": {
+        "display": "inline-flex",
+        "flexShrink": 0,
+        "height": "{spacing.segmented-button.logo.height}",
+        "& svg, & img": {
+          "height": "100%",
+          "width": "auto"
+        },
+        "&[data-dsdd-sb-logo=dark]": {
+          "display": "none"
+        },
+        ".dark &[data-dsdd-sb-logo=dark]": {
+          "display": "inline-flex"
+        },
+        ".dark &[data-dsdd-sb-logo=light]": {
+          "display": "none"
+        }
       },
       "detail": {
         "fontSize": "{fontSizes.segmented-button.detail.font-size}",
@@ -3609,11 +3651,8 @@ var recetas = {
       "fullWidth": {
         "true": {
           "root": {
-            "display": "flex",
+            "display": "grid",
             "width": "100%"
-          },
-          "item": {
-            "flex": 1
           }
         },
         "false": {}
@@ -3627,6 +3666,12 @@ var recetas = {
           "item": {
             "&[data-state=checked]": {
               "color": "{colors.segmented-button-item.emphasized.text.default}"
+            },
+            "&[data-state=checked] [data-dsdd-sb-logo=dark]": {
+              "display": "inline-flex"
+            },
+            "&[data-state=checked] [data-dsdd-sb-logo=light]": {
+              "display": "none"
             }
           }
         },
@@ -7546,6 +7591,7 @@ var DsSegmentedButtonItem = forwardRef18(function DsSegmentedButtonItem2(props, 
   const {
     value,
     icon,
+    logo,
     label,
     detail,
     disabled = false,
@@ -7555,6 +7601,11 @@ var DsSegmentedButtonItem = forwardRef18(function DsSegmentedButtonItem2(props, 
   } = props;
   const { type, estilos } = useContext2(SBCtx);
   const hintId = useId10();
+  const logoValido = Boolean(logo) && !icon && type !== "icon";
+  const delante = type !== "icon" && icon ? /* @__PURE__ */ jsx20(chakra18.span, { "aria-hidden": "true", css: estilos.leading, "data-dsdd-sb-leading": "", children: icon }) : logoValido ? /* @__PURE__ */ jsxs16(Fragment7, { children: [
+    /* @__PURE__ */ jsx20(chakra18.span, { "aria-hidden": "true", css: estilos.logo, "data-dsdd-sb-logo": "light", children: logo.onLight }),
+    /* @__PURE__ */ jsx20(chakra18.span, { "aria-hidden": "true", css: estilos.logo, "data-dsdd-sb-logo": "dark", children: logo.onDark ?? logo.onLight })
+  ] }) : null;
   return /* @__PURE__ */ jsxs16(
     SegmentGroup.Item,
     {
@@ -7571,7 +7622,10 @@ var DsSegmentedButtonItem = forwardRef18(function DsSegmentedButtonItem2(props, 
           /* @__PURE__ */ jsx20(chakra18.span, { "aria-hidden": "true", css: { display: "inline-flex", flexShrink: 0, "& svg": { width: "1em", height: "1em" } }, children: icon }),
           /* @__PURE__ */ jsx20(VisuallyHidden9, { children: label })
         ] }) : /* @__PURE__ */ jsxs16(Fragment7, { children: [
-          /* @__PURE__ */ jsx20(chakra18.span, { children: label }),
+          delante ? /* @__PURE__ */ jsxs16(chakra18.span, { css: estilos.row, "data-dsdd-sb-row": "", children: [
+            delante,
+            /* @__PURE__ */ jsx20(chakra18.span, { children: label })
+          ] }) : /* @__PURE__ */ jsx20(chakra18.span, { children: label }),
           type === "detail" && detail && /* @__PURE__ */ jsx20(chakra18.span, { css: estilos.detail, "data-dsdd-sb-detail": "", children: detail })
         ] }) }),
         /* @__PURE__ */ jsx20(SegmentGroup.ItemHiddenInput, {}),

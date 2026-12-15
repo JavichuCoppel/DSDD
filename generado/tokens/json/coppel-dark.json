@@ -21350,6 +21350,12 @@
     "alias": "stroke.2",
     "descripcion": "Grosor del anillo de foco."
   },
+  "segmented-button-item.logo.disabled-opacity": {
+    "tipo": "number",
+    "valor": 0.5,
+    "alias": "alpha.50",
+    "descripcion": "Opacidad del logotipo en un segmento deshabilitado: un logotipo no tiene color de deshabilitado, como la muestra del Tag (tag.swatch.disabled-opacity)."
+  },
   "segmented-button-item.radius": {
     "tipo": "dimension",
     "valor": {
@@ -21914,7 +21920,7 @@
       "unit": "px"
     },
     "alias": "space.40",
-    "descripcion": "Alto del contenedor con su borde y su relleno, el de un campo md (text-field.size.md.height), con config.type text o icon. Con detail lo da el contenido (detail.padding-vertical). El segmento mide height menos dos veces padding y border-width; el área que se pulsa la escribe cada implementación de plataforma."
+    "descripcion": "Alto del contenedor con su borde y su relleno, el de un campo md (text-field.size.md.height), con config.type text o icon; con text es el mínimo: si una etiqueta se parte en dos líneas, el carril crece (padding-vertical). Con detail lo da el contenido (detail.padding-vertical). El segmento mide height menos dos veces padding y border-width; el área que se pulsa la escribe cada implementación de plataforma."
   },
   "segmented-button.icon-size": {
     "tipo": "dimension",
@@ -21923,13 +21929,40 @@
       "unit": "px"
     },
     "alias": "space.20",
-    "descripcion": "Tamaño del icono con config.type icon."
+    "descripcion": "Tamaño del icono con config.type icon, el icono solo en el segmento. El de delante de la etiqueta es leading.icon-size."
+  },
+  "segmented-button.leading.gap": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 8,
+      "unit": "px"
+    },
+    "alias": "space.8",
+    "descripcion": "Hueco entre el icono o el logotipo y la etiqueta, el del Button md (button.size.md.gap). No es segmented-button.gap, que separa dos segmentos."
+  },
+  "segmented-button.leading.icon-size": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 16,
+      "unit": "px"
+    },
+    "alias": "space.16",
+    "descripcion": "Tamaño del icono delante de la etiqueta, el del Button md (button.size.md.icon-size) con la etiqueta de 14. No es segmented-button.icon-size, el del icono solo de config.type icon."
   },
   "segmented-button.line-height": {
     "tipo": "number",
     "valor": 1.3,
     "alias": "font.line-height.130",
-    "descripcion": "Interlineado de la etiqueta y del texto de detalle."
+    "descripcion": "Interlineado de la etiqueta y del texto de detalle, también entre las dos líneas de una etiqueta partida."
+  },
+  "segmented-button.logo.height": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 16,
+      "unit": "px"
+    },
+    "alias": "space.16",
+    "descripcion": "Alto del logotipo: el del icono de delante (leading.icon-size), para que un segmento con icono y otro con logotipo tengan la etiqueta a la misma altura. El ancho sale de sus proporciones, como top-bar.logo.height."
   },
   "segmented-button.padding": {
     "tipo": "dimension",
@@ -21948,6 +21981,15 @@
     },
     "alias": "space.16",
     "descripcion": "Relleno a izquierda y derecha del texto o del icono de cada segmento."
+  },
+  "segmented-button.padding-vertical": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 4,
+      "unit": "px"
+    },
+    "alias": "space.4",
+    "descripcion": "Aire mínimo encima y debajo del contenido del segmento con config.type text: con una línea no se nota, porque manda el alto (height menos dos veces padding y border-width); con la etiqueta partida en dos líneas, la separa del borde, y el segmento mide las dos líneas, este aire y su borde. Con detail manda detail.padding-vertical."
   },
   "segmented-button.radius": {
     "tipo": "dimension",

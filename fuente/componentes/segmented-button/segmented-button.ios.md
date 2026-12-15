@@ -6,14 +6,14 @@ technologies:
   uikit:
     name: UIKit
     status: beta
-    version: 0.1.0
-    updated: 13/12/2026
+    version: 0.2.0
+    updated: 14/12/2026
     base: Vista propia del DSDD (DSSegmentedButton), un UIControl con una UIStackView horizontal de segmentos y la caja del elegido, con los colores y medidas de los tokens (por confirmar con desarrollo)
   swiftui:
     name: SwiftUI
     status: beta
-    version: 0.1.0
-    updated: 13/12/2026
+    version: 0.2.0
+    updated: 14/12/2026
     base: Vista propia del DSDD (DSSegmentedButton), un HStack de segmentos con la caja del elegido, con los colores y medidas de los tokens (por confirmar con desarrollo)
 ---
 
@@ -25,7 +25,7 @@ technologies:
 |---|---|---|
 | `componentId` | `accessibilityIdentifier` | `.accessibilityIdentifier` |
 | `bindings.value` | Propiedad `value` | `selection: Binding<String>` |
-| `config.type` | Propiedad `type` (`.text`, `.detail`, `.icon`) | Parámetro `type` (`.text`, `.detail`, `.icon`) |
+| `config.type` | Propiedad `type` (`.text`, `.detail`, `.icon`); con `.text` y `.detail`, el icono o el logotipo de cada segmento va delante de la etiqueta | Parámetro `type` (`.text`, `.detail`, `.icon`); con `.text` y `.detail`, el `icon` o el `logo` de cada `DSSegmentedButtonItem` va delante de la etiqueta |
 | `config.fullWidth` | Propiedad `fullWidth`: la pila con `distribution = .fillEqually` y el ancho del contenedor | Parámetro `fullWidth`: `.frame(maxWidth: .infinity)` en cada segmento |
 | `config.emphasized` | Propiedad `emphasized` | Parámetro `emphasized` |
 | `accessibility.label` | `accessibilityLabel` del grupo | `.accessibilityLabel` del grupo |
@@ -34,8 +34,9 @@ technologies:
 ## Área táctil y texto
 
 - Cada segmento: su área táctil, de 44 × 44 pt como mínimo.
-- Con `config.type` `text` o `icon`, el segmento se ve de 30 pt de alto (`segmented-button.height`, 40, menos dos veces el relleno, 4, y dos veces el borde, 1): el área crece hacia arriba y hacia abajo sin que crezca el control (`point(inside:with:)` en UIKit, `.contentShape` en SwiftUI), y en ancho el segmento ya la cubre. Con `detail`, el segmento ya mide más de 44. Las áreas de dos segmentos vecinos no se pisan.
-- **Dynamic Type:** la etiqueta y el detalle crecen con el tamaño de texto del sistema (`UIFontMetrics`, o `.font` con `relativeTo:`); el segmento crece con ellos y, si no caben, pasan a la segunda línea, sin recortar. La fila nunca se parte.
+- Con `config.type` `text` o `icon`, el segmento se ve de 30 pt de alto (`segmented-button.height`, 40, menos dos veces el relleno, 4, y dos veces el borde, 1), o de 46,4 con la etiqueta en dos líneas: el área crece hacia arriba y hacia abajo sin que crezca el control (`point(inside:with:)` en UIKit, `.contentShape` en SwiftUI), y en ancho el segmento ya la cubre. Con `detail`, el segmento ya mide más de 44. Las áreas de dos segmentos vecinos no se pisan.
+- **La etiqueta en dos líneas:** si no cabe, se parte entre palabras (UIKit: `numberOfLines = 0`, `lineBreakMode = .byWordWrapping` y `textAlignment = .center`; SwiftUI: `.multilineTextAlignment(.center)` y `.fixedSize(horizontal: false, vertical: true)`, sin `.lineLimit(1)`). El segmento crece con `segmented-button.padding-vertical` arriba y abajo, y todos se igualan al más alto: en SwiftUI, `.frame(maxHeight: .infinity)` en cada segmento y `.fixedSize(horizontal: false, vertical: true)` en la fila; en UIKit, `UIStackView` con `alignment = .fill`. El icono o el logotipo de delante, centrado en el alto de la etiqueta. Con `detail`, la etiqueta se parte igual y el detalle sigue en una línea.
+- **Dynamic Type:** la etiqueta y el detalle crecen con el tamaño de texto del sistema (`UIFontMetrics`, o `.font` con `relativeTo:`); el segmento crece con ellos y, si no caben, pasan a la segunda línea, sin recortar. Si una palabra no cabe sola, se parte antes que recortarse (red de seguridad; la guía manda acortar esa etiqueta). La fila nunca se parte.
 
 ## Reglas de la plataforma
 
@@ -52,6 +53,7 @@ technologies:
 
 - Lee el nombre del grupo al entrar, y cada segmento con su etiqueta y su detalle, «botón», «seleccionado» si lo está y su posición.
 - Un segmento de icono se lee por su `data.label`: el icono no es accesible por sí solo.
+- Con un icono o un logotipo delante de la etiqueta, el segmento se lee por su etiqueta y su detalle: lo de delante no es accesible.
 - Doble toque elige el segmento. El foco se queda en él, y el rasgo `.selected` anuncia el cambio.
 - Con teclado externo, las flechas pasan de un segmento a otro y Espacio lo elige.
 
@@ -68,6 +70,16 @@ DSSegmentedButton(selection: $plazo, accessibilityLabel: "Plazo", type: .detail,
     DSSegmentedButtonItem(value: "18", label: "18 meses", detail: "$870 al mes")
 }
 .accessibilityIdentifier("credit-term")
+```
+
+### SwiftUI · Entrega, con un icono y un logotipo delante
+
+```swift
+DSSegmentedButton(selection: $entrega, accessibilityLabel: "Entrega", type: .detail, fullWidth: true) {
+    DSSegmentedButtonItem(value: "home", icon: .home, label: "A domicilio", detail: "Llega mañana")
+    DSSegmentedButtonItem(value: "store", logo: .coppelSecondary, label: "En tienda", detail: "Recoge hoy")
+}
+.accessibilityIdentifier("delivery")
 ```
 
 ### UIKit · Entrega, solo con iconos
@@ -88,3 +100,4 @@ entrega.onValueChange = { guardar($0) }
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 13/12/2026 | Beta | Primera versión (CDS-T126): elige un valor, como Lyft, con sus cuatro estilos; de marca e igual en las tres plataformas |
+| 0.2.0 | 14/12/2026 | Beta | Contrato 0.2.0: un icono o un logotipo delante de la etiqueta con `config.type` `text` o `detail`, solo con dos segmentos; la etiqueta en dos líneas, entre palabras, si no cabe; tokens `segmented-button.leading.*`, `segmented-button.logo.height` y `segmented-button.padding-vertical` |

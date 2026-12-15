@@ -2844,11 +2844,27 @@ export const dsddConfig = {
           },
           "height": {
             "value": "2.5rem",
-            "description": "Alto del contenedor con su borde y su relleno, el de un campo md (text-field.size.md.height), con config.type text o icon. Con detail lo da el contenido (detail.padding-vertical). El segmento mide height menos dos veces padding y border-width; el área que se pulsa la escribe cada implementación de plataforma."
+            "description": "Alto del contenedor con su borde y su relleno, el de un campo md (text-field.size.md.height), con config.type text o icon; con text es el mínimo: si una etiqueta se parte en dos líneas, el carril crece (padding-vertical). Con detail lo da el contenido (detail.padding-vertical). El segmento mide height menos dos veces padding y border-width; el área que se pulsa la escribe cada implementación de plataforma."
           },
           "icon-size": {
             "value": "1.25rem",
-            "description": "Tamaño del icono con config.type icon."
+            "description": "Tamaño del icono con config.type icon, el icono solo en el segmento. El de delante de la etiqueta es leading.icon-size."
+          },
+          "leading": {
+            "gap": {
+              "value": "0.5rem",
+              "description": "Hueco entre el icono o el logotipo y la etiqueta, el del Button md (button.size.md.gap). No es segmented-button.gap, que separa dos segmentos."
+            },
+            "icon-size": {
+              "value": "1rem",
+              "description": "Tamaño del icono delante de la etiqueta, el del Button md (button.size.md.icon-size) con la etiqueta de 14. No es segmented-button.icon-size, el del icono solo de config.type icon."
+            }
+          },
+          "logo": {
+            "height": {
+              "value": "1rem",
+              "description": "Alto del logotipo: el del icono de delante (leading.icon-size), para que un segmento con icono y otro con logotipo tengan la etiqueta a la misma altura. El ancho sale de sus proporciones, como top-bar.logo.height."
+            }
           },
           "padding": {
             "value": "0.25rem",
@@ -2857,6 +2873,10 @@ export const dsddConfig = {
           "padding-horizontal": {
             "value": "1rem",
             "description": "Relleno a izquierda y derecha del texto o del icono de cada segmento."
+          },
+          "padding-vertical": {
+            "value": "0.25rem",
+            "description": "Aire mínimo encima y debajo del contenido del segmento con config.type text: con una línea no se nota, porque manda el alto (height menos dos veces padding y border-width); con la etiqueta partida en dos líneas, la separa del borde, y el segmento mide las dos líneas, este aire y su borde. Con detail manda detail.padding-vertical."
           }
         },
         "select-option": {
@@ -5667,7 +5687,7 @@ export const dsddConfig = {
         "segmented-button": {
           "line-height": {
             "value": 1.3,
-            "description": "Interlineado de la etiqueta y del texto de detalle."
+            "description": "Interlineado de la etiqueta y del texto de detalle, también entre las dos líneas de una etiqueta partida."
           }
         },
         "select-option": {
@@ -7538,6 +7558,14 @@ export const dsddConfig = {
           "pulse-opacity": {
             "value": 0.5,
             "description": "Con «reducir movimiento», la indeterminada no se desplaza: su tramo, quieto en el centro, va de opacidad completa a esta y vuelve."
+          }
+        },
+        "segmented-button-item": {
+          "logo": {
+            "disabled-opacity": {
+              "value": 0.5,
+              "description": "Opacidad del logotipo en un segmento deshabilitado: un logotipo no tiene color de deshabilitado, como la muestra del Tag (tag.swatch.disabled-opacity)."
+            }
           }
         },
         "skeleton": {

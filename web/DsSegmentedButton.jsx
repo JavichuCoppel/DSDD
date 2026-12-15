@@ -1,7 +1,8 @@
 // DsSegmentedButton — el SegmentedButton del DSDD en web (fuente/componentes/segmented-button).
 // Base: SegmentGroup de Chakra UI v3 (Root, Indicator, Item, ItemText, ItemHiddenInput).
 // DsSegmentedButton.Item es el SegmentedButtonItem (partOf: segmented-button): vive siempre dentro del padre.
-// config.type determina qué se pinta en cada Item: text (etiqueta), detail (etiqueta + detalle), icon (solo icono).
+// config.type determina qué se pinta en cada Item: text (etiqueta), detail (etiqueta + detalle), icon (solo icono). Con text o detail,
+// el Item puede llevar delante de la etiqueta un icono (icon) o un logotipo (logo: { onLight, onDark }), nunca los dos (contrato 0.2.0).
 // El Indicator (caja de superficie deslizante) lo gestiona Chakra: position absolute + transición.
 // Roving tabindex nativo de Ark: Tab entra en el elegido, flechas navegan y eligen.
 import React, { forwardRef, createContext, useContext, useId } from 'react'
@@ -15,6 +16,7 @@ const DsSegmentedButtonItem = forwardRef(function DsSegmentedButtonItem(props, r
   const {
     value,
     icon,
+    logo,
     label,
     detail,
     disabled = false,
@@ -25,6 +27,18 @@ const DsSegmentedButtonItem = forwardRef(function DsSegmentedButtonItem(props, r
 
   const { type, estilos } = useContext(SBCtx)
   const hintId = useId()
+  // data.logo es excluyente con data.icon y no vale con type icon (un logotipo no es un nombre accesible): en esos casos no se pinta
+  const logoValido = Boolean(logo) && !icon && type !== 'icon'
+  const delante = type !== 'icon' && icon
+    ? <chakra.span aria-hidden="true" css={estilos.leading} data-dsdd-sb-leading="">{icon}</chakra.span>
+    : logoValido
+      ? (
+        <>
+          <chakra.span aria-hidden="true" css={estilos.logo} data-dsdd-sb-logo="light">{logo.onLight}</chakra.span>
+          <chakra.span aria-hidden="true" css={estilos.logo} data-dsdd-sb-logo="dark">{logo.onDark ?? logo.onLight}</chakra.span>
+        </>
+      )
+      : null
 
   return (
     <SegmentGroup.Item
@@ -46,7 +60,9 @@ const DsSegmentedButtonItem = forwardRef(function DsSegmentedButtonItem(props, r
           </>
         ) : (
           <>
-            <chakra.span>{label}</chakra.span>
+            {delante
+              ? <chakra.span css={estilos.row} data-dsdd-sb-row="">{delante}<chakra.span>{label}</chakra.span></chakra.span>
+              : <chakra.span>{label}</chakra.span>}
             {type === 'detail' && detail && (
               <chakra.span css={estilos.detail} data-dsdd-sb-detail="">{detail}</chakra.span>
             )}

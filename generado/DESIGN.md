@@ -1036,7 +1036,7 @@ Cada componente hereda su aspecto de estos tokens. Las variantes de estado se ll
   - **Radio**, parte de RadioGroup. Una opción de un RadioGroup, con su etiqueta y su texto de ayuda. Nunca se usa suelto: vive dentro de un grupo, que es quien guarda la opción elegida. Su contrato está en `componentes/radio/radio.contrato.json`.
 - **SearchField:** Busca en un catálogo o en una lista: un campo de una línea con la lupa al principio, el botón de borrar al final y, si hace falta, el botón de buscar. Su contrato está en `componentes/search-field/search-field.contrato.json` y su guía, en `componentes/search-field/search-field.guia.md`.
 - **SegmentedButton:** Elige un valor entre dos y cinco opciones cortas y homogéneas que se ven todas a la vez, como un plazo o un monto, como alternativa al RadioGroup y al Select. No filtra, no navega ni cambia el contenido de la pantalla. Su contrato está en `componentes/segmented-button/segmented-button.contrato.json` y su guía, en `componentes/segmented-button/segmented-button.guia.md`.
-  - **SegmentedButtonItem**, parte de SegmentedButton. Ofrece una de las opciones de un SegmentedButton, con su etiqueta, su etiqueta y un texto de detalle, o su icono, y dice si es la elegida. Nunca se usa suelto: vive dentro del SegmentedButton, que es quien guarda la opción elegida. Su contrato está en `componentes/segmented-button-item/segmented-button-item.contrato.json`.
+  - **SegmentedButtonItem**, parte de SegmentedButton. Ofrece una de las opciones de un SegmentedButton, con su etiqueta, su etiqueta y un texto de detalle, o solo su icono, y dice si es la elegida. Delante de la etiqueta puede llevar un icono o un logotipo. Nunca se usa suelto: vive dentro del SegmentedButton, que es quien guarda la opción elegida. Su contrato está en `componentes/segmented-button-item/segmented-button-item.contrato.json`.
 - **Select:** Campo para elegir una opción de una lista cerrada, con su etiqueta encima, la opción elegida en la caja, su texto de ayuda y su error. La lista se abre debajo de la caja. Su contrato está en `componentes/select/select.contrato.json` y su guía, en `componentes/select/select.guia.md`.
   - **SelectOption**, parte de Select. Una opción de la lista de un Select. Nunca se usa suelta: vive dentro de un Select, que es quien guarda la opción elegida. Su contrato está en `componentes/select-option/select-option.contrato.json`.
 - **SelectionCard:** Permite elegir una sola opción entre varias excluyentes presentadas como tarjetas, con su leyenda, su texto de ayuda y su error. Cada tarjeta es una SelectionCardOption. Su contrato está en `componentes/selection-card/selection-card.contrato.json` y su guía, en `componentes/selection-card/selection-card.guia.md`.
@@ -1504,8 +1504,11 @@ Cada componente hereda su aspecto de estos tokens. Las variantes de estado se ll
 - Do (SegmentedButtonItem): Dentro de un SegmentedButton, siempre: él guarda la opción elegida y avisa del cambio.
 - Do (SegmentedButtonItem): Con data.label siempre, también con icono: es su nombre accesible.
 - Do (SegmentedButtonItem): Con el mismo ancho que los demás segmentos del grupo.
+- Do (SegmentedButtonItem): Con un icono o un logotipo delante de la etiqueta solo si todos los segmentos del grupo llevan uno; uno con icono y otro con logotipo sí valen juntos.
 - Don't (SegmentedButtonItem): Un segmento suelto, fuera de un SegmentedButton.
-- Don't (SegmentedButtonItem): Con el icono y el texto visibles a la vez, o con data.icon y data.detail.
+- Don't (SegmentedButtonItem): Con data.icon y data.logo a la vez: ocupan el mismo sitio.
+- Don't (SegmentedButtonItem): Con data.logo o data.detail en config.type icon del SegmentedButton: el segmento de icono no lleva texto visible, y un logotipo no es un nombre accesible.
+- Don't (SegmentedButtonItem): Con el logotipo teñido con el color de la situación, dibujado o en su versión horizontal, que no cabe.
 - Don't (SegmentedButtonItem): El segmento elegido marcado solo con el color del texto.
 - Don't (SegmentedButtonItem): Deshabilitado sin explicar en la pantalla por qué, o siendo el elegido.
 - Do (SegmentedButton): Para elegir un valor entre dos y cinco opciones cortas y homogéneas que se ven todas a la vez, fuera de un formulario: un plazo, un monto predefinido, una forma de entrega.
@@ -1513,6 +1516,7 @@ Cada componente hereda su aspecto de estos tokens. Las variantes de estado se ll
 - Do (SegmentedButton): Etiquetas de una o dos palabras, sin punto final y del mismo tipo de dato: todas importes, todas plazos o todas formas de entrega.
 - Do (SegmentedButton): Las opciones en un orden lógico, de menor a mayor, y con el mismo nombre cada vez que se entra en la pantalla.
 - Do (SegmentedButton): config.type detail cuando un dato de cada opción ayuda a decidir, como el importe de cada plazo; config.type icon solo si cada icono se entiende sin texto.
+- Do (SegmentedButton): Un icono o un logotipo delante de la etiqueta cuando ayuda a reconocer cada opción, como una forma de entrega o un medio de pago: en todos los segmentos, y solo con dos.
 - Do (SegmentedButton): config.emphasized solo cuando elegir en este control es la acción principal de la pantalla, y como mucho uno por pantalla.
 - Do (SegmentedButton): config.fullWidth en el teléfono, cuando el componente va solo en su fila.
 - Don't (SegmentedButton): Para filtrar lo que se ve, como el periodo de unos movimientos o el color de unos productos: eso son Tags; para cambiar entre vistas del mismo contenido, como la lista o la cuadrícula: eso es un Tabs.
@@ -1523,7 +1527,9 @@ Cada componente hereda su aspecto de estos tokens. Las variantes de estado se ll
 - Don't (SegmentedButton): Para elegir varias opciones a la vez: eso son Tags.
 - Don't (SegmentedButton): Para ejecutar una acción, como pagar o compartir: eso es un Button.
 - Don't (SegmentedButton): Con segmentos de tipos distintos mezclados.
-- Don't (SegmentedButton): Con etiquetas que no caben en el ancho: el componente no se parte en dos líneas ni recorta el texto, así que se acortan las etiquetas o se usa un Select.
+- Don't (SegmentedButton): Con un icono o un logotipo delante en unos segmentos y en otros no, o con más de dos segmentos con algo delante: en un teléfono no caben.
+- Don't (SegmentedButton): Con un logotipo en config.type icon: un logotipo no es un nombre accesible.
+- Don't (SegmentedButton): Con etiquetas que no caben ni partidas en dos líneas: la etiqueta se parte entre palabras y nunca dentro de una, así que si su palabra más larga no cabe, se acorta la etiqueta o se usa un Select.
 - Do (SelectOption): Dentro de un Select, siempre: el Select guarda la opción elegida y avisa del cambio.
 - Do (SelectOption): La etiqueta dice la opción, corta y sin punto final.
 - Do (SelectOption): Toda la fila se pulsa, no solo el texto.

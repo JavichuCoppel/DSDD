@@ -6,14 +6,14 @@ technologies:
   xml:
     name: XML (Views)
     status: beta
-    version: 0.1.0
-    updated: 13/12/2026
+    version: 0.2.0
+    updated: 14/12/2026
     base: RadioGroup horizontal del framework con un RadioButton sin círculo por segmento, y el fondo y los colores de los tokens (por confirmar con desarrollo)
   jetpack-compose:
     name: Jetpack Compose
     status: beta
-    version: 0.1.0
-    updated: 13/12/2026
+    version: 0.2.0
+    updated: 14/12/2026
     base: Vista propia del DSDD (DsSegmentedButton), un Row con Modifier.selectableGroup y un segmento seleccionable por opción, con los colores y medidas de los tokens; no el SegmentedButton de Material 3
 ---
 
@@ -25,7 +25,7 @@ technologies:
 |---|---|---|
 | `componentId` | `android:tag` del `RadioGroup` (por confirmar) | `Modifier.testTag` |
 | `bindings.value` | El `RadioButton` marcado (`check`), con el `data.value` de cada segmento en su `tag` | Parámetro `value` |
-| `config.type` | Atributo `app:dsType` del estilo `Widget.DSDD.SegmentedButton` (`text`, `detail`, `icon`; por confirmar) | Parámetro `type`, `DsSegmentedButtonType.Text`, `.Detail` o `.Icon` |
+| `config.type` | Atributo `app:dsType` del estilo `Widget.DSDD.SegmentedButton` (`text`, `detail`, `icon`; por confirmar); con `text` y `detail`, el icono o el logotipo de cada segmento va delante de la etiqueta | Parámetro `type`, `DsSegmentedButtonType.Text`, `.Detail` o `.Icon`; con `Text` y `Detail`, el `icon` o el `logo` de cada `DsSegmentedButtonItem` va delante de la etiqueta |
 | `config.fullWidth` | `android:layout_width="match_parent"` y `android:layout_weight="1"` en cada segmento | Parámetro `fullWidth`: `Modifier.fillMaxWidth()` en la fila y `Modifier.weight(1f)` en cada segmento |
 | `config.emphasized` | Atributo `app:dsEmphasized` (por confirmar) | Parámetro `emphasized` |
 | `accessibility.label` | `contentDescription` del `RadioGroup` (por confirmar que TalkBack lo lee al entrar) | `Modifier.semantics { contentDescription = … }` en la fila |
@@ -34,8 +34,9 @@ technologies:
 ## Área táctil y texto
 
 - Cada segmento: su área táctil, de 48 × 48 dp como mínimo.
-- Con `config.type` `text` o `icon`, el segmento se ve de 30 dp de alto (`segmented-button.height`, 40, menos dos veces el relleno, 4, y dos veces el borde, 1): el área crece hacia arriba y hacia abajo sin que crezca el control (`Modifier.minimumInteractiveComponentSize()`), y en ancho el segmento ya la cubre. Con `detail`, el segmento ya mide más de 48. Las áreas de dos segmentos vecinos no se pisan: van seguidos, sin hueco y sin solaparse.
-- **Texto escalable:** la etiqueta y el detalle, en sp, crecen con el tamaño de fuente del sistema; el segmento crece con ellos y, si no caben en una línea, pasan a la segunda, sin `TextOverflow.Ellipsis`. La fila nunca se parte.
+- Con `config.type` `text` o `icon`, el segmento se ve de 30 dp de alto (`segmented-button.height`, 40, menos dos veces el relleno, 4, y dos veces el borde, 1), o de 46,4 con la etiqueta en dos líneas: el área crece hacia arriba y hacia abajo sin que crezca el control (`Modifier.minimumInteractiveComponentSize()`), y en ancho el segmento ya la cubre. Con `detail`, el segmento mide 47,8 (66 con la etiqueta en dos líneas; medido el 14/12/2026 con `sonda-cabe.mjs`), así que con una línea el área también crece hasta 48. Las áreas de dos segmentos vecinos no se pisan: van seguidos, sin hueco y sin solaparse.
+- **La etiqueta en dos líneas:** si no cabe, se parte entre palabras (`Text` con `textAlign = TextAlign.Center`, `softWrap = true`, `Hyphens.None` y sin `maxLines`; en XML, `android:gravity="center"` y `android:hyphenationFrequency="none"`, por confirmar). El segmento crece con `segmented-button.padding-vertical` arriba y abajo, y todos se igualan al más alto: `Modifier.height(IntrinsicSize.Max)` en la fila y `fillMaxHeight()` en cada segmento. El icono o el logotipo de delante, centrado en el alto de la etiqueta (`Alignment.CenterVertically`). Con `detail`, la etiqueta se parte igual y el detalle sigue en una línea.
+- **Texto escalable:** la etiqueta y el detalle, en sp, crecen con el tamaño de fuente del sistema; el segmento crece con ellos y, si no caben en una línea, pasan a la segunda, sin `TextOverflow.Ellipsis`. Si una palabra no cabe sola, se parte antes que recortarse (red de seguridad; la guía manda acortar esa etiqueta). La fila nunca se parte.
 
 ## Reglas de la plataforma
 
@@ -52,6 +53,7 @@ technologies:
 
 - Lee el nombre del grupo al entrar, y cada segmento con su etiqueta y su detalle, «botón de opción», «seleccionado» si lo está y su posición («2 de 4»).
 - Un segmento de icono se lee por su `data.label` (`contentDescription` del segmento; el icono, con `contentDescription = null`).
+- Con un icono o un logotipo delante de la etiqueta, el segmento se lee por su etiqueta y su detalle: lo de delante, con `contentDescription = null`.
 - Doble toque elige el segmento, y el foco se queda en él.
 - Con teclado físico o D-pad, las flechas pasan de un segmento a otro y Espacio o Intro lo eligen.
 
@@ -83,6 +85,15 @@ DsSegmentedButton(value = monto, onValueChange = { monto = it }, accessibilityLa
 }
 ```
 
+### Compose · Entrega, con un icono y un logotipo delante
+
+```kotlin
+DsSegmentedButton(value = entrega, onValueChange = { entrega = it }, accessibilityLabel = "Entrega", type = DsSegmentedButtonType.Detail, fullWidth = true) {
+    DsSegmentedButtonItem(value = "home", label = "A domicilio", detail = "Llega mañana", icon = DsIcons.Home)
+    DsSegmentedButtonItem(value = "store", label = "En tienda", detail = "Recoge hoy", logo = DsLogos.CoppelSecondary)
+}
+```
+
 ### XML · Entrega
 
 ```xml
@@ -105,3 +116,4 @@ DsSegmentedButton(value = monto, onValueChange = { monto = it }, accessibilityLa
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 13/12/2026 | Beta | Primera versión (CDS-T126): elige un valor, como Lyft, con sus cuatro estilos; de marca e igual en las tres plataformas |
+| 0.2.0 | 14/12/2026 | Beta | Contrato 0.2.0: un icono o un logotipo delante de la etiqueta con `config.type` `text` o `detail`, solo con dos segmentos; la etiqueta en dos líneas, entre palabras, si no cabe; tokens `segmented-button.leading.*`, `segmented-button.logo.height` y `segmented-button.padding-vertical` |

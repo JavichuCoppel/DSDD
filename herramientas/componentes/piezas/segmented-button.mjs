@@ -11,7 +11,7 @@ import { contrato } from '../recetas.mjs'
 
 export const tema = { tipo: 'slotRecipes', clave: 'dsddSegmentedButton' }
 
-export const PARTES_SEGMENTED_BUTTON = ['root', 'indicator', 'item', 'itemText', 'detail']
+export const PARTES_SEGMENTED_BUTTON = ['root', 'indicator', 'item', 'itemText', 'row', 'leading', 'logo', 'detail']
 
 export function receta(c, ref) {
   const id = 'segmented-button', idItem = 'segmented-button-item'
@@ -26,11 +26,15 @@ export function receta(c, ref) {
   const base = {
     // SegmentGroup.Root — el carril del grupo
     root: {
-      display: 'inline-flex',
-      flexDirection: 'row',
+      // Una rejilla de columnas iguales: sin fullWidth, cada segmento mide lo que el más ancho (contrato, config.fullWidth); con flex
+      // cada uno medía lo suyo
+      display: 'inline-grid',
+      gridAutoFlow: 'column',
+      gridAutoColumns: '1fr',
       alignItems: 'stretch',
       position: 'relative',
-      height: ref(`${id}.height`),
+      // Alto mínimo, no fijo: con la etiqueta en dos líneas el carril crece (contrato 0.2.0, 14/12/2026)
+      minHeight: ref(`${id}.height`),
       padding: ref(`${id}.padding`),
       paddingInlineStart: ref(`${id}.padding-horizontal`),
       paddingInlineEnd: ref(`${id}.padding-horizontal`),
@@ -43,7 +47,6 @@ export function receta(c, ref) {
       fontFamily: ref(`${id}.font-family`),
       lineHeight: ref(`${id}.line-height`),
       outline: 'none',
-      flexWrap: 'nowrap',
     },
     // SegmentGroup.Indicator — la caja de superficie deslizante del segmento elegido
     indicator: {
@@ -67,6 +70,7 @@ export function receta(c, ref) {
       alignItems: 'center',
       justifyContent: 'center',
       paddingInline: ref(`${id}.padding-horizontal`),
+      paddingBlock: ref(`${id}.padding-vertical`),
       minWidth: 0,
       cursor: 'pointer',
       userSelect: 'none',
@@ -101,6 +105,8 @@ export function receta(c, ref) {
         cursor: 'not-allowed',
         color: ref(`${idItem}.unselected.text.disabled`),
         opacity: 1,
+        // El logotipo no se tiñe: deshabilitado, baja de opacidad
+        '& [data-dsdd-sb-logo]': { opacity: ref(`${idItem}.logo.disabled-opacity`) },
       },
     },
     // SegmentGroup.ItemText — el label y el contenedor de label+detail
@@ -109,9 +115,37 @@ export function receta(c, ref) {
       flexDirection: 'column',
       alignItems: 'center',
       pointerEvents: 'none',
-      whiteSpace: 'nowrap',
-      overflow: 'hidden',
-      textOverflow: 'ellipsis',
+      // La etiqueta nunca se recorta: si no cabe se parte en dos líneas entre palabras, centrada; overflow-wrap anywhere es la red de
+      // seguridad si una palabra sola no cabe (texto ampliado, WCAG 1.4.4)
+      whiteSpace: 'normal',
+      textAlign: 'center',
+      overflowWrap: 'anywhere',
+      hyphens: 'manual',
+    },
+    // La línea de la etiqueta, con el icono o el logotipo delante, centrados en el alto de la etiqueta
+    row: {
+      display: 'inline-flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: ref(`${id}.leading.gap`),
+      maxWidth: '100%',
+    },
+    // data.icon delante de la etiqueta (type text o detail)
+    leading: {
+      display: 'inline-flex',
+      flexShrink: 0,
+      fontSize: ref(`${id}.leading.icon-size`),
+      '& svg': { width: '1em', height: '1em' },
+    },
+    // data.logo: no se tiñe; versión clara u oscura según el fondo (onLight / onDark)
+    logo: {
+      display: 'inline-flex',
+      flexShrink: 0,
+      height: ref(`${id}.logo.height`),
+      '& svg, & img': { height: '100%', width: 'auto' },
+      '&[data-dsdd-sb-logo=dark]': { display: 'none' },
+      '.dark &[data-dsdd-sb-logo=dark]': { display: 'inline-flex' },
+      '.dark &[data-dsdd-sb-logo=light]': { display: 'none' },
     },
     // Slot extra para el texto de detalle (config.type detail)
     // El color lo hereda del item (ya cambia con data-state=checked y data-disabled)
@@ -127,8 +161,7 @@ export function receta(c, ref) {
     // config.fullWidth: los ítems se reparten el ancho
     fullWidth: {
       true: {
-        root: { display: 'flex', width: '100%' },
-        item: { flex: 1 },
+        root: { display: 'grid', width: '100%' },
       },
       false: {},
     },
@@ -143,6 +176,9 @@ export function receta(c, ref) {
           '&[data-state=checked]': {
             color: ref(`${idItem}.emphasized.text.default`),
           },
+          // Sobre el relleno de marca, la versión del logotipo para fondo oscuro
+          '&[data-state=checked] [data-dsdd-sb-logo=dark]': { display: 'inline-flex' },
+          '&[data-state=checked] [data-dsdd-sb-logo=light]': { display: 'none' },
         },
       },
       false: {},
@@ -175,7 +211,8 @@ export function receta(c, ref) {
 export function tipos(valores) {
   return `export interface DsSegmentedButtonItemProps extends HTMLAttributes<HTMLElement> {
   /** data.value: el valor que identifica la opción (required) */ value: string
-  /** data.icon: icono de la librería, como elemento (solo con config.type icon en el padre) */ icon?: ReactNode
+  /** data.icon: icono de la librería, como elemento. Con config.type icon, solo; con text o detail, delante de la etiqueta */ icon?: ReactNode
+  /** data.logo: logotipo de la librería delante de la etiqueta, en sus dos versiones (no con icon ni con config.type icon) */ logo?: { onLight: ReactNode; onDark: ReactNode }
   /** data.label: nombre de la opción (required) */ label: string
   /** data.detail: texto de detalle debajo de la etiqueta (solo con config.type detail en el padre) */ detail?: string
   /** state.selected: si esta opción es la elegida (lo gestiona el padre) */ selected?: boolean

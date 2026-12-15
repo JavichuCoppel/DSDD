@@ -3381,6 +3381,8 @@ object DsTokens {
     val SegmentedButtonItemFocusRingOffset = 2.dp
     /// Grosor del anillo de foco.
     val SegmentedButtonItemFocusRingWidth = 2.dp
+    /// Opacidad del logotipo en un segmento deshabilitado: un logotipo no tiene color de deshabilitado, como la muestra del Tag (tag.swatch.disabled-opacity).
+    val SegmentedButtonItemLogoDisabledOpacity: Float = 0.5f
     /// Esquinas de cada segmento y de la caja del elegido: las del contenedor menos su relleno y su borde, para que las dos curvas vayan paralelas.
     val SegmentedButtonItemRadius = 4.dp
     /// Fondo del segmento elegido, la superficie elevada: se distingue del carril por su borde. Al pulsar.
@@ -3489,16 +3491,24 @@ object DsTokens {
     val SegmentedButtonFontWeight: FontWeight = FontWeight(600)
     /// Separación entre dos segmentos: ninguna, para que sus áreas se toquen sin pisarse; el aire lo da el relleno horizontal de cada segmento.
     val SegmentedButtonGap = 0.dp
-    /// Alto del contenedor con su borde y su relleno, el de un campo md (text-field.size.md.height), con config.type text o icon. Con detail lo da el contenido (detail.padding-vertical). El segmento mide height menos dos veces padding y border-width; el área que se pulsa la escribe cada implementación de plataforma.
+    /// Alto del contenedor con su borde y su relleno, el de un campo md (text-field.size.md.height), con config.type text o icon; con text es el mínimo: si una etiqueta se parte en dos líneas, el carril crece (padding-vertical). Con detail lo da el contenido (detail.padding-vertical). El segmento mide height menos dos veces padding y border-width; el área que se pulsa la escribe cada implementación de plataforma.
     val SegmentedButtonHeight = 40.dp
-    /// Tamaño del icono con config.type icon.
+    /// Tamaño del icono con config.type icon, el icono solo en el segmento. El de delante de la etiqueta es leading.icon-size.
     val SegmentedButtonIconSize = 20.dp
-    /// Interlineado de la etiqueta y del texto de detalle.
+    /// Hueco entre el icono o el logotipo y la etiqueta, el del Button md (button.size.md.gap). No es segmented-button.gap, que separa dos segmentos.
+    val SegmentedButtonLeadingGap = 8.dp
+    /// Tamaño del icono delante de la etiqueta, el del Button md (button.size.md.icon-size) con la etiqueta de 14. No es segmented-button.icon-size, el del icono solo de config.type icon.
+    val SegmentedButtonLeadingIconSize = 16.dp
+    /// Interlineado de la etiqueta y del texto de detalle, también entre las dos líneas de una etiqueta partida.
     val SegmentedButtonLineHeight: Float = 1.3f
+    /// Alto del logotipo: el del icono de delante (leading.icon-size), para que un segmento con icono y otro con logotipo tengan la etiqueta a la misma altura. El ancho sale de sus proporciones, como top-bar.logo.height.
+    val SegmentedButtonLogoHeight = 16.dp
     /// Aire entre el borde del contenedor y los segmentos, por los cuatro lados: la caja del elegido se ve dentro del carril, y cabe el anillo de foco (focus.width más focus.offset) sin salirse del borde.
     val SegmentedButtonPadding = 4.dp
     /// Relleno a izquierda y derecha del texto o del icono de cada segmento.
     val SegmentedButtonPaddingHorizontal = 16.dp
+    /// Aire mínimo encima y debajo del contenido del segmento con config.type text: con una línea no se nota, porque manda el alto (height menos dos veces padding y border-width); con la etiqueta partida en dos líneas, la separa del borde, y el segmento mide las dos líneas, este aire y su borde. Con detail manda detail.padding-vertical.
+    val SegmentedButtonPaddingVertical = 4.dp
     /// Esquinas del contenedor, las de un campo (text-field.radius): ni la píldora del Tag ni la fila sin caja del Tabs.
     val SegmentedButtonRadius = 8.dp
     /// Lo que tarda la caja del elegido en deslizarse de un segmento a otro. Sin movimiento si la persona lo ha pedido en su sistema.
