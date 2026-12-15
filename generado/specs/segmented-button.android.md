@@ -1,6 +1,6 @@
 # SegmentedButton · Android
 
-**Versión del contrato:** 0.3.0 · **Categoría:** inputs · **Responsable:** Equipo DSDD · **Estado en Android:** beta · **Tecnologías:** XML (Views), Jetpack Compose
+**Versión del contrato:** 0.3.1 · **Categoría:** inputs · **Responsable:** Equipo DSDD · **Estado en Android:** beta · **Tecnologías:** XML (Views), Jetpack Compose
 
 ## Propósito y alcance
 
@@ -72,6 +72,7 @@ emphasized: Monto del abono
 - Con un icono delante en unos segmentos y en otros no, o con más de dos segmentos con icono delante: en un teléfono no caben.
 - Con un logotipo o una imagen delante de la etiqueta: la imagen va sola, con `config.type` `image`.
 - Con `config.type` `image` y más de tres segmentos: en un teléfono no caben.
+- Con `config.type` `image`, `config.fullWidth` y una imagen más ancha que siete veces su alto, como el logo de Grupo Coppel o el de Coppel Marketplace: no cabe entera en su segmento con `segmented-button.image.height` de alto.
 - Con `config.type` `image` y `config.emphasized`: en Coppel Dark, sobre el relleno de marca del elegido, ningún logotipo llega a 3:1 en reposo, con el cursor y al pulsar; el énfasis va con `text`, `detail` o `icon`.
 - Con `config.type` `text` o `detail` y más de tres segmentos en un teléfono: con cuatro, a la etiqueta de cada segmento no le cabe una palabra como «meses» o «$1,000».
 - Con una etiqueta cuya palabra más larga no cabe en su segmento: la etiqueta salta de línea solo entre palabras y nunca parte una, así que se usan menos segmentos o etiquetas más cortas, y con más opciones un Select.
@@ -796,6 +797,7 @@ Guía de voz: contenido/escritura.
 - Con un icono delante en unos segmentos y en otros no, o con más de dos segmentos con icono delante: en un teléfono no caben.
 - Con un logotipo o una imagen delante de la etiqueta: la imagen va sola, con config.type image.
 - Con config.type image y más de tres segmentos: en un teléfono no caben.
+- Con config.type image, config.fullWidth y una imagen más ancha que siete veces su alto, como el logo de Grupo Coppel o el de Coppel Marketplace: no cabe entera en su segmento con segmented-button.image.height de alto.
 - Con config.type image y config.emphasized: en Coppel Dark, sobre el relleno de marca del elegido, ningún logotipo llega a 3:1 en reposo, con el cursor y al pulsar; el énfasis va con text, detail o icon.
 - Con config.type text o detail y más de tres segmentos en un teléfono: con cuatro, a la etiqueta de cada segmento no le cabe una palabra como «meses» o «$1,000».
 - Con una etiqueta cuya palabra más larga no cabe en su segmento: la etiqueta salta de línea solo entre palabras y nunca parte una, así que se usan menos segmentos o etiquetas más cortas, y con más opciones un Select.
@@ -961,6 +963,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 14/12/2026 · **Texto grande: ninguna palabra se sale, y el carril se desplaza en su contenedor** (WCAG 1.4.4 y 1.4.10). Como ninguna palabra se parte, el segmento crece como mínimo hasta su palabra más larga; si entonces el carril no cabe, se desplaza en horizontal dentro de su propio contenedor, nunca la página ni el contenido de al lado, y el segmento que recibe el foco con el teclado se lleva a la vista entero. Medido en Chrome con la letra al 200 % (la del DSDD va en rem, así que basta doblar la de la página): con los tres plazos, cada segmento pasa a 158,4 y el carril a 541,3 en un contenedor de 320; con icono delante, 245,1 y 214,4, carril de 525,5. ~~Los segmentos dejan de medir lo mismo, y es aceptable: manda que ninguna palabra se salga.~~ Sustituido el 15/12/2026 por «Con texto grande, los segmentos siguen midiendo lo mismo», más abajo. La página no se desplaza y los tres segmentos se ven enteros al recibir el foco; sin llevar el segmento enfocado a la vista, solo dos de tres. Lo vigila la comprobación del componente vivo.
 - 14/12/2026 · **La imagen, a 20 de alto: `segmented-button.image.height` es `size.icon.md`**, el mismo que el icono solo (`segmented-button.icon-size`), porque ocupa su sitio. El contenido del segmento mide 28 con el carril de 40, y a 20 quedan 4 de aire arriba y abajo; a 24 (`size.icon.lg`) quedarían 2, y el logo horizontal de Coppel (4,83:1) mediría 116 de ancho, que con dos segmentos no cabe en 320 (111). A 16, el alto del logotipo de antes, se quedaba pequeño en el segmento. El ancho sale de sus proporciones (el logo horizontal de Coppel, 97; el apilado, 43; el símbolo, 45; el sello de los métodos de pago, 29) y como mucho es el del segmento sin su relleno: si es más ancha, se reduce entera, sin recortarse ni deformarse. Ese máximo no es un token: depende del ancho del segmento, que lo pone el layout, y un token fijo dejaría sitio sin usar o se saldría.
 - 14/12/2026 · **Dos o tres segmentos con imagen.** Medido con `solo-imagen/sondas/sonda-cabe.mjs` a 20 de alto: a cada imagen le quedan 127 px con dos segmentos, 74 con tres y 47 con cuatro en 360 dp (328 útiles), y 111, 63 y 39 en 320 px (296 útiles, el ancho de WCAG 1.4.10). Con dos cabe todo lo medido de la librería salvo los logotipos más anchos (`logo / bancoppel`, 132; `logo / coppel-pay`, 139), que se reducen. Con tres, solo lo que no pasa de tres veces su alto (60 a 20), porque en 320 quedan 63: el apilado, el símbolo, el sello de un medio de pago; el logo horizontal de Coppel, solo con dos. Con cuatro, en 320 no cabe ni el apilado (43 en 39): el límite es tres.
+- 15/12/2026 · **Con ancho completo, ninguna imagen más ancha que siete veces su alto** (responsable del DSDD, 15/12/2026: «Prohibirlos en la guía»). Medido en Figma con los 226 componentes de `[DSDD] Icons, Spots & Assets` › Logos: con dos segmentos y `config.fullWidth`, a la imagen le quedan 169 px en Web, 154 en iOS y 151 en Android, y no caben 24, 33 y 37 logotipos. Todos pasan de siete veces su alto (Coppel Marketplace, 11,35; Grupo Coppel, 8,02), y quedan dentro Coppel Pay (6,96) y Coppel Max (6,98). En Figma, la imagen conserva su alto y la que no cabe se sale de su segmento; en código se reduciría hasta no leerse bien. En un teléfono más estrecho, la permitida que no cabe se reduce entera, como ya se decía arriba.
 - 14/12/2026 · **La imagen no se tiñe y cambia de versión en lo oscuro.** Conserva sus colores en reposo, con el cursor, al pulsar y elegida: «Mismo color» para el elegido (responsable del DSDD, 14/12/2026). En Coppel Dark ~~y sobre el relleno de marca del énfasis primario~~ va su versión para fondo oscuro, `data.imageOnDark` (lo del énfasis, sustituido el 15/12/2026 por «`config.type` `image` no admite énfasis primario», más abajo): con un logotipo de la librería, obligatoria (`color=white`, o `color=positive` en los que no la tienen, como el símbolo; `negative` es la negra), como el logo del TopBar; con una imagen que se ve en los dos fondos, como una foto, se puede omitir. Deshabilitada, baja a `segmented-button-item.image.disabled-opacity` (`opacity.disabled`), como la muestra del Tag.
 - 13/12/2026 · Todas estas decisiones son propuesta de /dsdd, a petición del responsable del sistema de diseño. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
 
@@ -984,7 +987,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/segmented-button/segmented-button.contrato.json`, con SHA-1 `62cd64038cab682b5a03b39ff3af72e42d753420`.
+Contenido íntegro de `componentes/segmented-button/segmented-button.contrato.json`, con SHA-1 `d0cafa97d877d14e3753e0ff81a228dd15f23278`.
 
 ```json
 {
@@ -992,7 +995,7 @@ Contenido íntegro de `componentes/segmented-button/segmented-button.contrato.js
   "schemaVersion": "1.3.0",
   "id": "segmented-button",
   "name": "SegmentedButton",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "category": "inputs",
   "description": "Elige un valor entre dos y cinco opciones cortas y homogéneas que se ven todas a la vez, como un plazo o un monto, como alternativa al RadioGroup y al Select. No filtra, no navega ni cambia el contenido de la pantalla.",
   "owner": "Equipo DSDD",
@@ -1134,6 +1137,7 @@ Contenido íntegro de `componentes/segmented-button/segmented-button.contrato.js
       "Con un icono delante en unos segmentos y en otros no, o con más de dos segmentos con icono delante: en un teléfono no caben.",
       "Con un logotipo o una imagen delante de la etiqueta: la imagen va sola, con config.type image.",
       "Con config.type image y más de tres segmentos: en un teléfono no caben.",
+      "Con config.type image, config.fullWidth y una imagen más ancha que siete veces su alto, como el logo de Grupo Coppel o el de Coppel Marketplace: no cabe entera en su segmento con segmented-button.image.height de alto.",
       "Con config.type image y config.emphasized: en Coppel Dark, sobre el relleno de marca del elegido, ningún logotipo llega a 3:1 en reposo, con el cursor y al pulsar; el énfasis va con text, detail o icon.",
       "Con config.type text o detail y más de tres segmentos en un teléfono: con cuatro, a la etiqueta de cada segmento no le cabe una palabra como «meses» o «$1,000».",
       "Con una etiqueta cuya palabra más larga no cabe en su segmento: la etiqueta salta de línea solo entre palabras y nunca parte una, así que se usan menos segmentos o etiquetas más cortas, y con más opciones un Select."
@@ -1155,8 +1159,8 @@ Contenido íntegro de `componentes/segmented-button/segmented-button.contrato.js
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/segmented-button/segmented-button.contrato.json` | `62cd64038cab682b5a03b39ff3af72e42d753420` |
-| `componentes/segmented-button/segmented-button.guia.md` | `99769e0a35abfca66052a513972de6d9311b8f65` |
+| `componentes/segmented-button/segmented-button.contrato.json` | `d0cafa97d877d14e3753e0ff81a228dd15f23278` |
+| `componentes/segmented-button/segmented-button.guia.md` | `c82ac4789839f6dd8722e236c8e1ef1686dbf071` |
 | `componentes/segmented-button/segmented-button.android.md` | `27643837daaa1d4ca4acb7f440052abd0b1cb2b2` |
 | `tokens/componentes/segmented-button.tokens.json` | `e992fe581f9e66556b7d13923a36affbebc4455a` |
 | `componentes/segmented-button-item/segmented-button-item.contrato.json` | `15fca4bf463b4b4552d3cc4ad6f37575776f8cdc` |

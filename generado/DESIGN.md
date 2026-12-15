@@ -1532,6 +1532,7 @@ Cada componente hereda su aspecto de estos tokens. Las variantes de estado se ll
 - Don't (SegmentedButton): Con un icono delante en unos segmentos y en otros no, o con más de dos segmentos con icono delante: en un teléfono no caben.
 - Don't (SegmentedButton): Con un logotipo o una imagen delante de la etiqueta: la imagen va sola, con config.type image.
 - Don't (SegmentedButton): Con config.type image y más de tres segmentos: en un teléfono no caben.
+- Don't (SegmentedButton): Con config.type image, config.fullWidth y una imagen más ancha que siete veces su alto, como el logo de Grupo Coppel o el de Coppel Marketplace: no cabe entera en su segmento con segmented-button.image.height de alto.
 - Don't (SegmentedButton): Con config.type image y config.emphasized: en Coppel Dark, sobre el relleno de marca del elegido, ningún logotipo llega a 3:1 en reposo, con el cursor y al pulsar; el énfasis va con text, detail o icon.
 - Don't (SegmentedButton): Con config.type text o detail y más de tres segmentos en un teléfono: con cuatro, a la etiqueta de cada segmento no le cabe una palabra como «meses» o «$1,000».
 - Don't (SegmentedButton): Con una etiqueta cuya palabra más larga no cabe en su segmento: la etiqueta salta de línea solo entre palabras y nunca parte una, así que se usan menos segmentos o etiquetas más cortas, y con más opciones un Select.

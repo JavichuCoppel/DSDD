@@ -11,6 +11,7 @@ Lo anterior al 03/11/2026, en el [historial del site anterior](#/empezar/histori
 
 ## 15 de diciembre de 2026
 
+- **v11.1.1** · SegmentedButton: límite de ancho para los logos con ancho completo.
 - **v11.1.0** · Nueve componentes React de navegación y avisos (T4 de F5): Link, Breadcrumb, Alert, AnnouncementBar, Tabs, Pagination, Tooltip, Toast y EmptyState.
 - **v11.0.0** · SegmentedButton: type image (la imagen sola, sin énfasis), fuera el logotipo junto a la etiqueta, ninguna palabra se parte y texto grande.
 

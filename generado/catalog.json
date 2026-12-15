@@ -818,7 +818,7 @@
     {
       "id": "segmented-button",
       "nombre": "SegmentedButton",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "categoria": "inputs",
       "descripcion": "Elige un valor entre dos y cinco opciones cortas y homogéneas que se ven todas a la vez, como un plazo o un monto, como alternativa al RadioGroup y al Select. No filtra, no navega ni cambia el contenido de la pantalla.",
       "plataformas": {
