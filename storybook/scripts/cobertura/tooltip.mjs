@@ -22,6 +22,12 @@ export default async function ({ contrato, de, medir, tras, comprobar, cubre, to
       enlazado: !!b && desc.indexOf(b.id) >= 0, describe: desc.length, foco: document.activeElement === t,
       eventos: v.dataset.eventos || '' } }`
   const leer = () => `function(v){ return (${LEER})(v) }`
+  // La geometría se lee con la capa ya asentada. El posicionador es asíncrono: al abrirse, el tooltip pasa un fotograma sin `data-side`
+  // y en x = 0, y otro a 4 px de su sitio, hasta que cuenta la flecha (medido en Chrome, 15/12/2026: la puerta paró una versión por leer
+  // justo ahí). Por eso se piden el lado y dos lecturas seguidas iguales: con null, `medir` vuelve a mirar, y si no se asienta
+  // nunca, agota sus intentos y la comprobación cae con «no se pintó»
+  const ASENTADO = `function(v){ var r = (${LEER})(v), s = JSON.stringify([r.lado, r.b, r.p]), igual = window.__dsddGeo === s;
+    window.__dsddGeo = s; return r.abierto && (!r.lado || !igual) ? null : r }`
 
   // El cursor: entra en el control (o en la burbuja) y sale hacia `hacia` (otro elemento o fuera de todo)
   const ENTRA = (sel) => `function(v){ var t = document.querySelector(${JSON.stringify(sel)}), o = { bubbles: true, cancelable: true, pointerType: 'mouse', pointerId: 1, isPrimary: true, relatedTarget: document.body };
@@ -48,7 +54,7 @@ export default async function ({ contrato, de, medir, tras, comprobar, cubre, to
   const FISICO = { top: 'top', bottom: 'bottom', start: 'left', end: 'right' } // la historia es de izquierda a derecha
   const cerca = (a, b) => Math.abs(a - b) <= 0.6
   for (const p of placement.values) for (const al of align.values) for (const flecha of [true, false]) {
-    const r = await medir(h, { open: true, placement: p, align: al, showArrow: flecha }, '', leer())
+    const r = await medir(h, { open: true, placement: p, align: al, showArrow: flecha }, '', ASENTADO)
     const nombre = `Tooltip placement=${p} align=${al}${flecha ? '' : ' sin flecha'}`
     if (!r || !r.b) { comprobar(`${nombre}: se pinta abierto`, false, 'no se pintó'); continue }
     const lado = FISICO[p], vertical = lado === 'top' || lado === 'bottom', { b, t } = r

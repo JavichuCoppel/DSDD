@@ -203,7 +203,7 @@ El foco es el de `@FocusState` en SwiftUI y `isFirstResponder` en UIKit. Los tok
 | `search-field.box.bg.focus` | color | `field.bg.default` | #FFFFFF | #2E2E2E | — |
 | `search-field.box.bg.disabled` | color | `field.bg.disabled` | #C9C9C9 | #4A4A4A | — |
 | `search-field.box.border.default` | color | `field.border.strong` | #6B6B6B | #8C8C8C | 3:1 sobre las tres superficies en los dos temas (WCAG 1.4.11), como el TextField: field.border.default no llega. |
-| `search-field.box.border.hover` | color | `field.border.hover` | #4A4A4A | #B5B5B5 | — |
+| `search-field.box.border.hover` | color | `field.border.hover` | #2E2E2E | #C9C9C9 | — |
 | `search-field.box.border.focus` | color | `field.border.focus` | #1C42E8 | #758BEC | — |
 | `search-field.box.border.disabled` | color | `field.border.disabled` | #B5B5B5 | #4A4A4A | — |
 | `search-field.box.border-width.default` | dimension | `border-width.1` | 1px | 1px | — |

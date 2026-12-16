@@ -598,7 +598,7 @@ Las opciones de la lista son SelectOption (`select-option`), con sus propios est
 | `select.box.bg.read-only` | color | `surface.background.subtle` | #E3E3E3 | #1A1A1A | — |
 | `select.box.bg.disabled` | color | `field.bg.disabled` | #C9C9C9 | #4A4A4A | — |
 | `select.box.border.default` | color | `field.border.strong` | #6B6B6B | #8C8C8C | 3:1 sobre las tres superficies en los dos temas (WCAG 1.4.11): field.border.default no llega. |
-| `select.box.border.hover` | color | `field.border.hover` | #4A4A4A | #B5B5B5 | — |
+| `select.box.border.hover` | color | `field.border.hover` | #2E2E2E | #C9C9C9 | — |
 | `select.box.border.focus` | color | `field.border.focus` | #1C42E8 | #758BEC | Con foco y con la lista abierta. |
 | `select.box.border.invalid` | color | `border.states.error.deep` | #A1221A | #FFAFAA | — |
 | `select.box.border.read-only` | color | `field.border.strong` | #6B6B6B | #8C8C8C | El mismo que el reposo: 3:1 sobre las superficies (WCAG 1.4.11), porque el solo lectura recibe el foco. Se distingue por el fondo y porque no abre la lista. |

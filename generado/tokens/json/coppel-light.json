@@ -7041,14 +7041,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.2902,
-        0.2902,
-        0.2902
+        0.1804,
+        0.1804,
+        0.1804
       ],
-      "hex": "#4A4A4A",
+      "hex": "#2E2E2E",
       "alpha": 1
     },
-    "alias": "color.grey.700",
+    "alias": "color.grey.800",
     "descripcion": ""
   },
   "checkbox.unchecked.focus-ring": {
@@ -9415,14 +9415,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.8902,
-        0.8902,
-        0.8902
+        1,
+        1,
+        1
       ],
-      "hex": "#E3E3E3",
+      "hex": "#FFFFFF",
       "alpha": 1
     },
-    "alias": "color.grey.100",
+    "alias": "color.base.white",
     "descripcion": "La cifra y el nombre de la unidad dentro de la caja."
   },
   "countdown.ended.text.default": {
@@ -10149,14 +10149,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.2902,
-        0.2902,
-        0.2902
+        0.1804,
+        0.1804,
+        0.1804
       ],
-      "hex": "#4A4A4A",
+      "hex": "#2E2E2E",
       "alpha": 1
     },
-    "alias": "color.grey.700",
+    "alias": "color.grey.800",
     "descripcion": ""
   },
   "date-picker.box.border.invalid": {
@@ -12407,15 +12407,15 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.2902,
-        0.2902,
-        0.2902
+        0.1804,
+        0.1804,
+        0.1804
       ],
-      "hex": "#4A4A4A",
+      "hex": "#2E2E2E",
       "alpha": 1
     },
-    "alias": "color.grey.700",
-    "descripcion": "Borde con el cursor encima."
+    "alias": "color.grey.800",
+    "descripcion": "Borde con el cursor encima: el gris de más contraste, para que se distinga del reposo."
   },
   "field.border.strong": {
     "tipo": "color",
@@ -12781,14 +12781,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.8902,
-        0.8902,
-        0.8902
+        1,
+        1,
+        1
       ],
-      "hex": "#E3E3E3",
+      "hex": "#FFFFFF",
       "alpha": 1
     },
-    "alias": "color.grey.100",
+    "alias": "color.base.white",
     "descripcion": ""
   },
   "floating-action-button.text.default": {
@@ -12796,14 +12796,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.8902,
-        0.8902,
-        0.8902
+        1,
+        1,
+        1
       ],
-      "hex": "#E3E3E3",
+      "hex": "#FFFFFF",
       "alpha": 1
     },
-    "alias": "color.grey.100",
+    "alias": "color.base.white",
     "descripcion": ""
   },
   "floating-action-button.text.hover": {
@@ -12811,14 +12811,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.8902,
-        0.8902,
-        0.8902
+        1,
+        1,
+        1
       ],
-      "hex": "#E3E3E3",
+      "hex": "#FFFFFF",
       "alpha": 1
     },
-    "alias": "color.grey.100",
+    "alias": "color.base.white",
     "descripcion": ""
   },
   "floating-action-button.transition-duration": {
@@ -15027,6 +15027,21 @@
     "alias": "color.red.500",
     "descripcion": "Icono de error"
   },
+  "icon.states.error.inverse": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        1,
+        0.5569,
+        0.5216
+      ],
+      "hex": "#FF8E85",
+      "alpha": 1
+    },
+    "alias": "color.red.300",
+    "descripcion": "Icono de error sobre una superficie invertida (surface.inverse.default)"
+  },
   "icon.states.error.soft": {
     "tipo": "color",
     "valor": {
@@ -15102,6 +15117,21 @@
     "alias": "color.sky.500",
     "descripcion": "Icono informativo"
   },
+  "icon.states.information.inverse": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.4157,
+        0.7608,
+        0.9647
+      ],
+      "hex": "#6AC2F6",
+      "alpha": 1
+    },
+    "alias": "color.sky.300",
+    "descripcion": "Icono de información sobre una superficie invertida (surface.inverse.default)"
+  },
   "icon.states.information.soft": {
     "tipo": "color",
     "valor": {
@@ -15162,6 +15192,21 @@
     "alias": "color.green.500",
     "descripcion": "Icono de éxito"
   },
+  "icon.states.success.inverse": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.4275,
+        0.9137,
+        0.6118
+      ],
+      "hex": "#6DE99C",
+      "alpha": 1
+    },
+    "alias": "color.green.300",
+    "descripcion": "Icono de éxito sobre una superficie invertida (surface.inverse.default)"
+  },
   "icon.states.success.soft": {
     "tipo": "color",
     "valor": {
@@ -15221,6 +15266,21 @@
     },
     "alias": "color.orange.500",
     "descripcion": "Icono de advertencia"
+  },
+  "icon.states.warning.inverse": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        1,
+        0.7529,
+        0.4196
+      ],
+      "hex": "#FFC06B",
+      "alpha": 1
+    },
+    "alias": "color.orange.300",
+    "descripcion": "Icono de advertencia sobre una superficie invertida (surface.inverse.default)"
   },
   "icon.states.warning.soft": {
     "tipo": "color",
@@ -17029,14 +17089,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.2902,
-        0.2902,
-        0.2902
+        0.1804,
+        0.1804,
+        0.1804
       ],
-      "hex": "#4A4A4A",
+      "hex": "#2E2E2E",
       "alpha": 1
     },
-    "alias": "color.grey.700",
+    "alias": "color.grey.800",
     "descripcion": ""
   },
   "number-field.box.border.invalid": {
@@ -17716,14 +17776,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.8902,
-        0.8902,
-        0.8902
+        1,
+        1,
+        1
       ],
-      "hex": "#E3E3E3",
+      "hex": "#FFFFFF",
       "alpha": 1
     },
-    "alias": "color.grey.100",
+    "alias": "color.base.white",
     "descripcion": ""
   },
   "pagination-item.selected.text.default": {
@@ -17731,14 +17791,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.8902,
-        0.8902,
-        0.8902
+        1,
+        1,
+        1
       ],
-      "hex": "#E3E3E3",
+      "hex": "#FFFFFF",
       "alpha": 1
     },
-    "alias": "color.grey.100",
+    "alias": "color.base.white",
     "descripcion": ""
   },
   "pagination-item.selected.text.disabled": {
@@ -17761,14 +17821,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.8902,
-        0.8902,
-        0.8902
+        1,
+        1,
+        1
       ],
-      "hex": "#E3E3E3",
+      "hex": "#FFFFFF",
       "alpha": 1
     },
-    "alias": "color.grey.100",
+    "alias": "color.base.white",
     "descripcion": ""
   },
   "pagination-item.size.md.font-size": {
@@ -18281,14 +18341,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.2902,
-        0.2902,
-        0.2902
+        0.1804,
+        0.1804,
+        0.1804
       ],
-      "hex": "#4A4A4A",
+      "hex": "#2E2E2E",
       "alpha": 1
     },
-    "alias": "color.grey.700",
+    "alias": "color.grey.800",
     "descripcion": ""
   },
   "pin-field.cell.border.invalid": {
@@ -20307,14 +20367,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.2902,
-        0.2902,
-        0.2902
+        0.1804,
+        0.1804,
+        0.1804
       ],
-      "hex": "#4A4A4A",
+      "hex": "#2E2E2E",
       "alpha": 1
     },
-    "alias": "color.grey.700",
+    "alias": "color.grey.800",
     "descripcion": ""
   },
   "radio.unchecked.focus-ring": {
@@ -20712,14 +20772,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.2902,
-        0.2902,
-        0.2902
+        0.1804,
+        0.1804,
+        0.1804
       ],
-      "hex": "#4A4A4A",
+      "hex": "#2E2E2E",
       "alpha": 1
     },
-    "alias": "color.grey.700",
+    "alias": "color.grey.800",
     "descripcion": ""
   },
   "search-field.cancel.text.active": {
@@ -21292,14 +21352,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.8902,
-        0.8902,
-        0.8902
+        1,
+        1,
+        1
       ],
-      "hex": "#E3E3E3",
+      "hex": "#FFFFFF",
       "alpha": 1
     },
-    "alias": "color.grey.100",
+    "alias": "color.base.white",
     "descripcion": "Etiqueta y detalle sobre el relleno de marca. Al pulsar."
   },
   "segmented-button-item.emphasized.text.default": {
@@ -21307,14 +21367,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.8902,
-        0.8902,
-        0.8902
+        1,
+        1,
+        1
       ],
-      "hex": "#E3E3E3",
+      "hex": "#FFFFFF",
       "alpha": 1
     },
-    "alias": "color.grey.100",
+    "alias": "color.base.white",
     "descripcion": "Etiqueta y detalle sobre el relleno de marca. En reposo."
   },
   "segmented-button-item.emphasized.text.hover": {
@@ -21322,14 +21382,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.8902,
-        0.8902,
-        0.8902
+        1,
+        1,
+        1
       ],
-      "hex": "#E3E3E3",
+      "hex": "#FFFFFF",
       "alpha": 1
     },
-    "alias": "color.grey.100",
+    "alias": "color.base.white",
     "descripcion": "Etiqueta y detalle sobre el relleno de marca. Con el cursor encima."
   },
   "segmented-button-item.focus-ring.offset": {
@@ -21415,14 +21475,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.2902,
-        0.2902,
-        0.2902
+        0.1804,
+        0.1804,
+        0.1804
       ],
-      "hex": "#4A4A4A",
+      "hex": "#2E2E2E",
       "alpha": 1
     },
-    "alias": "color.grey.700",
+    "alias": "color.grey.800",
     "descripcion": "Borde de la caja del elegido, el de los campos: es lo que marca la elección, con 3:1 o más contra el carril y contra su propio fondo en los dos temas (WCAG 1.4.11). Al pulsar."
   },
   "segmented-button-item.selected.border.default": {
@@ -21445,14 +21505,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.2902,
-        0.2902,
-        0.2902
+        0.1804,
+        0.1804,
+        0.1804
       ],
-      "hex": "#4A4A4A",
+      "hex": "#2E2E2E",
       "alpha": 1
     },
-    "alias": "color.grey.700",
+    "alias": "color.grey.800",
     "descripcion": "Borde de la caja del elegido, el de los campos: es lo que marca la elección, con 3:1 o más contra el carril y contra su propio fondo en los dos temas (WCAG 1.4.11). Con el cursor encima."
   },
   "segmented-button-item.selected.focus-ring": {
@@ -22515,14 +22575,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.2902,
-        0.2902,
-        0.2902
+        0.1804,
+        0.1804,
+        0.1804
       ],
-      "hex": "#4A4A4A",
+      "hex": "#2E2E2E",
       "alpha": 1
     },
-    "alias": "color.grey.700",
+    "alias": "color.grey.800",
     "descripcion": ""
   },
   "select.box.border.invalid": {
@@ -25280,14 +25340,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.8902,
-        0.8902,
-        0.8902
+        1,
+        1,
+        1
       ],
-      "hex": "#E3E3E3",
+      "hex": "#FFFFFF",
       "alpha": 1
     },
-    "alias": "color.grey.100",
+    "alias": "color.base.white",
     "descripcion": "Color de una marca sobre el relleno."
   },
   "slider.mark.fill.disabled": {
@@ -25295,14 +25355,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.8902,
-        0.8902,
-        0.8902
+        1,
+        1,
+        1
       ],
-      "hex": "#E3E3E3",
+      "hex": "#FFFFFF",
       "alpha": 1
     },
-    "alias": "color.grey.100",
+    "alias": "color.base.white",
     "descripcion": "Color de una marca sobre el relleno con state.disabled."
   },
   "slider.mark.track.default": {
@@ -26444,14 +26504,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.8902,
-        0.8902,
-        0.8902
+        1,
+        1,
+        1
       ],
-      "hex": "#E3E3E3",
+      "hex": "#FFFFFF",
       "alpha": 1
     },
-    "alias": "color.grey.100",
+    "alias": "color.base.white",
     "descripcion": "El número sobre el relleno."
   },
   "stepper-step.description.text.default": {
@@ -27719,14 +27779,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.2902,
-        0.2902,
-        0.2902
+        0.1804,
+        0.1804,
+        0.1804
       ],
-      "hex": "#4A4A4A",
+      "hex": "#2E2E2E",
       "alpha": 1
     },
-    "alias": "color.grey.700",
+    "alias": "color.grey.800",
     "descripcion": ""
   },
   "switch.unchecked.focus-ring": {
@@ -27794,14 +27854,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.2902,
-        0.2902,
-        0.2902
+        0.1804,
+        0.1804,
+        0.1804
       ],
-      "hex": "#4A4A4A",
+      "hex": "#2E2E2E",
       "alpha": 1
     },
-    "alias": "color.grey.700",
+    "alias": "color.grey.800",
     "descripcion": ""
   },
   "tab.focus-ring.offset": {
@@ -29969,14 +30029,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.2902,
-        0.2902,
-        0.2902
+        0.1804,
+        0.1804,
+        0.1804
       ],
-      "hex": "#4A4A4A",
+      "hex": "#2E2E2E",
       "alpha": 1
     },
-    "alias": "color.grey.700",
+    "alias": "color.grey.800",
     "descripcion": ""
   },
   "tag.unselected.focus-ring": {
@@ -30227,14 +30287,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.2902,
-        0.2902,
-        0.2902
+        0.1804,
+        0.1804,
+        0.1804
       ],
-      "hex": "#4A4A4A",
+      "hex": "#2E2E2E",
       "alpha": 1
     },
-    "alias": "color.grey.700",
+    "alias": "color.grey.800",
     "descripcion": ""
   },
   "text-area.box.border.invalid": {
@@ -30864,14 +30924,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.2902,
-        0.2902,
-        0.2902
+        0.1804,
+        0.1804,
+        0.1804
       ],
-      "hex": "#4A4A4A",
+      "hex": "#2E2E2E",
       "alpha": 1
     },
-    "alias": "color.grey.700",
+    "alias": "color.grey.800",
     "descripcion": ""
   },
   "text-field.box.border.invalid": {
@@ -31372,14 +31432,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.8902,
-        0.8902,
-        0.8902
+        1,
+        1,
+        1
       ],
-      "hex": "#E3E3E3",
+      "hex": "#FFFFFF",
       "alpha": 1
     },
-    "alias": "color.grey.100",
+    "alias": "color.base.white",
     "descripcion": "Texto de cuerpo sobre una superficie invertida"
   },
   "text.body.secondary": {
@@ -31432,14 +31492,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.8902,
-        0.8902,
-        0.8902
+        1,
+        1,
+        1
       ],
-      "hex": "#E3E3E3",
+      "hex": "#FFFFFF",
       "alpha": 1
     },
-    "alias": "color.grey.100",
+    "alias": "color.base.white",
     "descripcion": "Encabezado sobre una superficie invertida"
   },
   "text.link.active": {
@@ -32349,14 +32409,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.8902,
-        0.8902,
-        0.8902
+        1,
+        1,
+        1
       ],
-      "hex": "#E3E3E3",
+      "hex": "#FFFFFF",
       "alpha": 1
     },
-    "alias": "color.grey.100",
+    "alias": "color.base.white",
     "descripcion": "Texto sobre la superficie invertida."
   },
   "tooltip.transition-duration": {

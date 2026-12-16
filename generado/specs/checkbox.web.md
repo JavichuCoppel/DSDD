@@ -198,7 +198,7 @@ checked disabled: Deshabilitada
 | `checkbox.unchecked.bg.active` | color | `field.bg.default` | #FFFFFF | #2E2E2E | — |
 | `checkbox.unchecked.bg.disabled` | color | `field.bg.disabled` | #C9C9C9 | #4A4A4A | — |
 | `checkbox.unchecked.border.default` | color | `field.border.strong` | #6B6B6B | #8C8C8C | — |
-| `checkbox.unchecked.border.hover` | color | `field.border.hover` | #4A4A4A | #B5B5B5 | — |
+| `checkbox.unchecked.border.hover` | color | `field.border.hover` | #2E2E2E | #C9C9C9 | — |
 | `checkbox.unchecked.border.active` | color | `border.contrast` | #2E2E2E | #C9C9C9 | — |
 | `checkbox.unchecked.border.disabled` | color | `field.border.disabled` | #B5B5B5 | #4A4A4A | — |
 | `checkbox.unchecked.focus-ring` | color | `focus.color.default` | #1C42E8 | #758BEC | Anillo de foco de teclado. |

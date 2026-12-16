@@ -263,7 +263,7 @@ No responde al cursor ni al pulsar, y no tiene deshabilitado: un paso que no apl
 | `stepper-step.complete.label.text.default` | color | `text.body.default` | #081754 | #E3E3E3 | — |
 | `stepper-step.current.bg.default` | color | `indicator.fill` | #1C42E8 | #758BEC | — |
 | `stepper-step.current.border.default` | color | `indicator.fill` | #1C42E8 | #758BEC | — |
-| `stepper-step.current.text.default` | color | `text.body.inverse` | #E3E3E3 | #081754 | El número sobre el relleno. |
+| `stepper-step.current.text.default` | color | `text.body.inverse` | #FFFFFF | #081754 | El número sobre el relleno. |
 | `stepper-step.current.icon.default` | color | `icon.inverse` | #FFFFFF | #081754 | El icono de data.icon sobre el relleno. |
 | `stepper-step.current.connector` | color | `indicator.track` | #B5B5B5 | #4A4A4A | Tramo que queda por recorrer. |
 | `stepper-step.current.progress` | color | `indicator.fill` | #1C42E8 | #758BEC | Tramo del conector ya recorrido dentro del paso actual (state.progress): lo que ya se completó, como el relleno del ProgressBar. |
@@ -662,7 +662,7 @@ El contrato no fija límites de texto.
 - El avance del paso actual se dice con palabras junto a `aria-current="step"`, en un texto oculto dentro del `li`: «Pago, paso actual, en curso, 50%». WAI-ARIA no tiene una propiedad de avance para un elemento de lista: `aria-current="step"` dice cuál es el paso, y `aria-valuenow` solo vale con un rol de rango como `progressbar`, que añadiría un segundo widget por paso a una lista que no se maneja. Como en el ProgressBar, lo que se anuncia es el porcentaje; el tramo y el punto son decorativos (`aria-hidden`).
 - Ningún estado depende solo del color (WCAG 1.4.1): completado lleva la marca check, el actual lleva relleno, número y seminegrita, y el pendiente, solo contorno.
 - No es interactivo: no recibe el foco ni tiene teclado. Si un proceso permite volver atrás, lo hace un botón o un enlace de la página, con su propio nombre y su foco.
-- Contraste, medido con los semánticos en Coppel Light y Coppel Dark: el número sobre el relleno del actual, 5,47:1 y 5,28:1; la marca sobre el relleno del completado, 7,01:1 y 5,28:1; las etiquetas y la descripción, al menos 5,35:1 sobre las tres superficies. El relleno (`indicator.fill`) y el contorno del pendiente (`field.border.strong`) llegan a 3:1 sobre las tres superficies en los dos temas (WCAG 1.4.11). El tramo recorrido y el punto del avance usan también `indicator.fill`; lo que queda, `indicator.track`, decorativo como el resto del conector. El conector es decorativo: el estado ya lo dice el indicador.
+- Contraste, medido con los semánticos en Coppel Light y Coppel Dark: el número sobre el relleno del actual, 7,01:1 y 5,28:1; la marca sobre el relleno del completado, 7,01:1 y 5,28:1; las etiquetas y la descripción, al menos 5,35:1 sobre las tres superficies. El relleno (`indicator.fill`) y el contorno del pendiente (`field.border.strong`) llegan a 3:1 sobre las tres superficies en los dos temas (WCAG 1.4.11). El tramo recorrido y el punto del avance usan también `indicator.fill`; lo que queda, `indicator.track`, decorativo como el resto del conector. El conector es decorativo: el estado ya lo dice el indicador.
 - Lo comprobado: el contraste, con `validar.mjs` y con la fórmula de WCAG 2.2 sobre los semánticos. No se ha probado con lector de pantalla ni en un dispositivo, así que esta guía no lo certifica.
 
 ### En Web
@@ -968,7 +968,7 @@ Contenido íntegro de `componentes/stepper/stepper.contrato.json`, con SHA-1 `fe
 | **Fichero** | **SHA-1** |
 |---|---|
 | `componentes/stepper/stepper.contrato.json` | `fe9c0437d906cdff1f0b7ed86a180c72bcef2ae0` |
-| `componentes/stepper/stepper.guia.md` | `c2d7f680bfca5f198fbe6a9271f4732aa4443464` |
+| `componentes/stepper/stepper.guia.md` | `d893415e1edd0ce79a8d6fbafe1939a6e693bc33` |
 | `componentes/stepper/stepper.web.md` | `f340987a286facdf71b81affa8b2dbcf6cdfdb08` |
 | `tokens/componentes/stepper.tokens.json` | `f433643cc64fa60debe275a8e5377e496eb6978b` |
 | `componentes/stepper-step/stepper-step.contrato.json` | `1956799cb8d05a831d56a585e370e9ad69396bd4` |

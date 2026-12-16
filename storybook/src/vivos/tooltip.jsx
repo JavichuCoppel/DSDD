@@ -4,7 +4,7 @@
 import React from 'react'
 import { DsTooltip, DsButton, DsIconButton } from '@coppel/dsdd/componentes'
 import contrato from '@fuente/componentes/tooltip/tooltip.contrato.json'
-import { decoradores, accesibles, control, de, Rejilla, Icono, anotar } from './comun.jsx'
+import { decoradores, accesibles, control, de, Rejilla, Icono, anotar, Antes } from './comun.jsx'
 
 const placement = de(contrato, 'config', 'placement')
 const align = de(contrato, 'config', 'align')
@@ -39,7 +39,7 @@ export const historias = {
     decorators: decoradores,
     render: (a) => (
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 24, padding: '120px 200px' }}>
-        <button type="button" data-dsdd-antes="">Antes</button>
+        <Antes />
         {pintar(a)}
       </div>
     ),

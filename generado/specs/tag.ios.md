@@ -212,7 +212,7 @@ unselected disabled: Café
 | `tag.unselected.text.active` | color | `field.text.default` | #081754 | #E3E3E3 | — |
 | `tag.unselected.text.disabled` | color | `field.text.disabled` | #8C8C8C | #6B6B6B | — |
 | `tag.unselected.border.default` | color | `field.border.strong` | #6B6B6B | #8C8C8C | — |
-| `tag.unselected.border.hover` | color | `field.border.hover` | #4A4A4A | #B5B5B5 | — |
+| `tag.unselected.border.hover` | color | `field.border.hover` | #2E2E2E | #C9C9C9 | — |
 | `tag.unselected.border.active` | color | `border.contrast` | #2E2E2E | #C9C9C9 | — |
 | `tag.unselected.border.disabled` | color | `field.border.disabled` | #B5B5B5 | #4A4A4A | — |
 | `tag.unselected.icon.default` | color | `icon.default` | #081754 | #E3E3E3 | — |

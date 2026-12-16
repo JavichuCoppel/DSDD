@@ -123,7 +123,7 @@ Con «reducir movimiento», el pulgar salta a su sitio sin transición.
 | `slider.limit.text.default` | Coppel Light | 8,86:1 | 6,91:1 | 5,35:1 |
 | `slider.limit.text.default` | Coppel Dark | 6,62:1 | 8,49:1 | 6,62:1 |
 
-Una marca sobre el relleno (`slider.mark.fill.default`) da 5,47:1 en Coppel Light y 5,28:1 en Coppel Dark contra él.
+Una marca sobre el relleno (`slider.mark.fill.default`) da 7,01:1 en Coppel Light y 5,28:1 en Coppel Dark contra él.
 
 - El tema lo ponen los tokens: el componente no tiene propiedad de tema.
 

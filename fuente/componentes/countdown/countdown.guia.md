@@ -120,7 +120,7 @@ No tiene `disabled` ni `loading`: si todavía no hay fecha, la pantalla no pinta
 - **Área táctil.** La pausa tiene el área de su IconButton; cada plataforma la escribe en su documento.
 - **Tamaño del texto.** Las cajas crecen con el texto; con el texto muy grande, la fila de cajas pasa a la línea siguiente sin partir una
   unidad.
-- **Contraste.** La cifra y el nombre de la unidad, en `text.body.inverse` sobre `surface.inverse.default`, dan 12,98:1 en Coppel Light y
+- **Contraste.** La cifra y el nombre de la unidad, en `text.body.inverse` sobre `surface.inverse.default`, dan 16,65:1 en Coppel Light y
   11,53:1 en Coppel Dark. La etiqueta, la línea de `inline` y el texto del final, en `text.body.default`, dan 10,06:1 o más sobre las tres
   superficies de los dos temas. El color no dice nada que no diga el texto.
 

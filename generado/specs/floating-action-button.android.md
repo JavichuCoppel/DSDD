@@ -200,9 +200,9 @@ No hay deshabilitado ni cargando: si la acción no se puede hacer en esa pantall
 | `floating-action-button.icon.default` | color | `icon.inverse` | #FFFFFF | #081754 | — |
 | `floating-action-button.icon.hover` | color | `icon.inverse` | #FFFFFF | #081754 | — |
 | `floating-action-button.icon.active` | color | `icon.inverse` | #FFFFFF | #081754 | — |
-| `floating-action-button.text.default` | color | `text.body.inverse` | #E3E3E3 | #081754 | — |
-| `floating-action-button.text.hover` | color | `text.body.inverse` | #E3E3E3 | #081754 | — |
-| `floating-action-button.text.active` | color | `text.body.inverse` | #E3E3E3 | #081754 | — |
+| `floating-action-button.text.default` | color | `text.body.inverse` | #FFFFFF | #081754 | — |
+| `floating-action-button.text.hover` | color | `text.body.inverse` | #FFFFFF | #081754 | — |
+| `floating-action-button.text.active` | color | `text.body.inverse` | #FFFFFF | #081754 | — |
 | `floating-action-button.border.default` | color | `action.tertiary.border.default` | #000000 · 0 % | #000000 · 0 % | — |
 | `floating-action-button.border.hover` | color | `action.tertiary.border.hover` | #000000 · 0 % | #000000 · 0 % | — |
 | `floating-action-button.border.active` | color | `action.tertiary.border.active` | #000000 · 0 % | #000000 · 0 % | — |
@@ -240,7 +240,7 @@ Guía de voz: contenido/escritura. Límites: `label`, como mucho 4 palabras.
 |---|---|---|
 | Relleno contra la superficie de debajo, la peor de las cuatro (WCAG 1.4.11, 3:1) | 4,24 · 6,26 · 8,35 | 4,31 · 6,40 · 9,07 |
 | Icono (`icon.inverse`) sobre el relleno (3:1) | 7,01 · 10,37 · 13,82 | 5,28 · 7,85 · 11,12 |
-| Etiqueta (`text.body.inverse`) sobre el relleno (4,5:1) | 5,47 · 8,08 · 10,77 | 5,28 · 7,85 · 11,12 |
+| Etiqueta (`text.body.inverse`) sobre el relleno (4,5:1) | 7,01 · 10,37 · 13,82 | 5,28 · 7,85 · 11,12 |
 | Anillo de foco contra la superficie, el peor (3:1) | 4,24 | 4,31 |
 
 - **Sobre una foto**, lo que separa el botón de la imagen es su relleno y su sombra; el contraste con la imagen no se puede medir de antemano.
@@ -492,7 +492,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 12/12/2026 · **Componente propio, no una variante del IconButton** (decisión de diseño, regla 2 de /dsdd). El IconButton es una acción dentro del contenido: `primary` es la acción principal de una sección cuando cabe en un icono (`fuente/componentes/icon-button/icon-button.guia.md:65`) y `elevated`, una acción secundaria sobre una foto o un carrusel (`fuente/componentes/icon-button/icon-button.guia.md:70`). El FloatingActionButton no pertenece a ningún contenido: flota sobre la pantalla, tiene reglas de posición y de convivencia que el IconButton no tiene, una forma extendida con texto, que un IconButton nunca lleva, y un estado plegado. Material 3 y Compose los separan igual (`FloatingActionButton` frente a `IconButton`). Tampoco es un Button `primary`: también es la acción principal de la pantalla (`fuente/componentes/button/button.guia.md:30`), pero va en el contenido, al final del formulario (`fuente/patterns/form/form.guia.md:33`), y confirma lo que la persona acaba de rellenar o leer; el FloatingActionButton lleva una acción que no confirma nada de lo que se ve.
 - 12/12/2026 · **El relleno es `action.secondary.border.*`, no `action.primary.bg.*`.** El botón flota sobre cualquier superficie y lo que lo separa es su relleno: tiene que llegar a 3:1 contra ella (WCAG 1.4.11). `action.primary.bg` da 2,82, 1,94 y 1,31 contra `surface.raised` en Coppel Dark (reposo, cursor y pulsado), porque en Dark oscurece contra un fondo oscuro; `action.secondary.border` es el mismo azul de acción en Coppel Light y en Dark aclara: 4,31 o más en los dos temas y los tres estados. Es la solución del destino elegido del BottomNavItem (`fuente/componentes/bottom-nav/bottom-nav.guia.md:132`) y de la página actual de la Pagination, sin un semántico nuevo. La sombra sola no basta: en Coppel Dark casi no separa una superficie del fondo.
 - 12/12/2026 · **No compone el BottomNavItem.** `dsdd-composicion-fuente.mjs` señala que el relleno y el icono del botón coinciden con los del indicador del destino elegido (`bottom-nav-item.selected.indicator`), porque salen de la decisión anterior. Es el mismo rol, un relleno de marca que tiene que verse solo sobre la superficie con su icono encima, no la misma pieza: el botón no es un destino de navegación, no tiene estado elegido y lleva sombra, forma y etiqueta propias.
-- 12/12/2026 · **Icono `icon.inverse` y etiqueta `text.body.inverse` sobre el relleno**, como el BottomNavItem: blanco y casi blanco en Coppel Light, azul marino en Dark. Las cifras, en Accesibilidad.
+- 12/12/2026 · **Icono `icon.inverse` y etiqueta `text.body.inverse` sobre el relleno**, como el BottomNavItem: blancos en Coppel Light y azul marino en Dark. Las cifras, en Accesibilidad.
 - 12/12/2026 · **Una sola talla, de 56 dp de alto** (`floating-action-button.height`, `spacing.56`). Es la del FAB de Material 3; su FAB pequeño (40) está retirado en Material 3 Expressive y el mediano (80) y el grande (96) son para pantallas grandes, que la app de Coppel no tiene. Ningún semántico `size.*` mide 56: se usa `spacing.56`, como el indicador del BottomNavItem (`bottom-nav-item.indicator-width`). Como el lado pasa del área mínima de Android, el área táctil es el propio botón.
 - 12/12/2026 · **Un cuadrado de esquinas redondeadas** (`rounded.lg`), como el FAB de Material 3, y no un círculo. El círculo es el IconButton y la píldora, el Button: la forma propia dice que el botón no es parte del contenido.
 - 12/12/2026 · **La sombra `elevation.high`**, la de los elementos que flotan sobre el contenido (`fuente/paginas/fundamentos/elevacion.md:46`), la misma que el Toast. Sin borde: lo separan el relleno y la sombra.
@@ -678,6 +678,6 @@ Contenido íntegro de `componentes/floating-action-button/floating-action-button
 | **Fichero** | **SHA-1** |
 |---|---|
 | `componentes/floating-action-button/floating-action-button.contrato.json` | `7c72b0808545b31e0cd7c2f2fda23c45486161bc` |
-| `componentes/floating-action-button/floating-action-button.guia.md` | `65aa79ac302b5331eefefbef5d053308ad751439` |
+| `componentes/floating-action-button/floating-action-button.guia.md` | `14a885eae83c46e4c7d515ae3d841ba4b969d8ba` |
 | `componentes/floating-action-button/floating-action-button.android.md` | `615714a31d055c27355db700e20cba8a9e764826` |
 | `tokens/componentes/floating-action-button.tokens.json` | `1450ecec3950fe9fb136400fc1725f022f1891a7` |

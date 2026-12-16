@@ -9825,8 +9825,8 @@ export const dsddConfig = {
               },
               "hover": {
                 "value": {
-                  "base": "#4A4A4A",
-                  "_dark": "#B5B5B5"
+                  "base": "#2E2E2E",
+                  "_dark": "#C9C9C9"
                 }
               }
             },
@@ -9916,7 +9916,7 @@ export const dsddConfig = {
             "text": {
               "default": {
                 "value": {
-                  "base": "#E3E3E3",
+                  "base": "#FFFFFF",
                   "_dark": "#081754"
                 },
                 "description": "La cifra y el nombre de la unidad dentro de la caja."
@@ -10114,8 +10114,8 @@ export const dsddConfig = {
               },
               "hover": {
                 "value": {
-                  "base": "#4A4A4A",
-                  "_dark": "#B5B5B5"
+                  "base": "#2E2E2E",
+                  "_dark": "#C9C9C9"
                 }
               },
               "invalid": {
@@ -10539,10 +10539,10 @@ export const dsddConfig = {
             },
             "hover": {
               "value": {
-                "base": "#4A4A4A",
-                "_dark": "#B5B5B5"
+                "base": "#2E2E2E",
+                "_dark": "#C9C9C9"
               },
-              "description": "Borde con el cursor encima."
+              "description": "Borde con el cursor encima: el gris de más contraste, para que se distinga del reposo."
             },
             "strong": {
               "value": {
@@ -10627,19 +10627,19 @@ export const dsddConfig = {
           "text": {
             "active": {
               "value": {
-                "base": "#E3E3E3",
+                "base": "#FFFFFF",
                 "_dark": "#081754"
               }
             },
             "default": {
               "value": {
-                "base": "#E3E3E3",
+                "base": "#FFFFFF",
                 "_dark": "#081754"
               }
             },
             "hover": {
               "value": {
-                "base": "#E3E3E3",
+                "base": "#FFFFFF",
                 "_dark": "#081754"
               }
             }
@@ -11136,6 +11136,13 @@ export const dsddConfig = {
                 },
                 "description": "Icono de error"
               },
+              "inverse": {
+                "value": {
+                  "base": "#FF8E85",
+                  "_dark": "#A1221A"
+                },
+                "description": "Icono de error sobre una superficie invertida (surface.inverse.default)"
+              },
               "soft": {
                 "value": {
                   "base": "#FF8E85",
@@ -11173,6 +11180,13 @@ export const dsddConfig = {
                 },
                 "description": "Icono informativo"
               },
+              "inverse": {
+                "value": {
+                  "base": "#6AC2F6",
+                  "_dark": "#075E8F"
+                },
+                "description": "Icono de información sobre una superficie invertida (surface.inverse.default)"
+              },
               "soft": {
                 "value": {
                   "base": "#6AC2F6",
@@ -11203,6 +11217,13 @@ export const dsddConfig = {
                 },
                 "description": "Icono de éxito"
               },
+              "inverse": {
+                "value": {
+                  "base": "#6DE99C",
+                  "_dark": "#037F32"
+                },
+                "description": "Icono de éxito sobre una superficie invertida (surface.inverse.default)"
+              },
               "soft": {
                 "value": {
                   "base": "#6DE99C",
@@ -11232,6 +11253,13 @@ export const dsddConfig = {
                   "_dark": "#FFAE43"
                 },
                 "description": "Icono de advertencia"
+              },
+              "inverse": {
+                "value": {
+                  "base": "#FFC06B",
+                  "_dark": "#9D5F0C"
+                },
+                "description": "Icono de advertencia sobre una superficie invertida (surface.inverse.default)"
               },
               "soft": {
                 "value": {
@@ -11684,8 +11712,8 @@ export const dsddConfig = {
               },
               "hover": {
                 "value": {
-                  "base": "#4A4A4A",
-                  "_dark": "#B5B5B5"
+                  "base": "#2E2E2E",
+                  "_dark": "#C9C9C9"
                 }
               },
               "invalid": {
@@ -11843,13 +11871,13 @@ export const dsddConfig = {
             "text": {
               "active": {
                 "value": {
-                  "base": "#E3E3E3",
+                  "base": "#FFFFFF",
                   "_dark": "#081754"
                 }
               },
               "default": {
                 "value": {
-                  "base": "#E3E3E3",
+                  "base": "#FFFFFF",
                   "_dark": "#081754"
                 }
               },
@@ -11861,7 +11889,7 @@ export const dsddConfig = {
               },
               "hover": {
                 "value": {
-                  "base": "#E3E3E3",
+                  "base": "#FFFFFF",
                   "_dark": "#081754"
                 }
               }
@@ -11998,8 +12026,8 @@ export const dsddConfig = {
               },
               "hover": {
                 "value": {
-                  "base": "#4A4A4A",
-                  "_dark": "#B5B5B5"
+                  "base": "#2E2E2E",
+                  "_dark": "#C9C9C9"
                 }
               },
               "invalid": {
@@ -12580,8 +12608,8 @@ export const dsddConfig = {
               },
               "hover": {
                 "value": {
-                  "base": "#4A4A4A",
-                  "_dark": "#B5B5B5"
+                  "base": "#2E2E2E",
+                  "_dark": "#C9C9C9"
                 }
               }
             },
@@ -12687,8 +12715,8 @@ export const dsddConfig = {
               },
               "hover": {
                 "value": {
-                  "base": "#4A4A4A",
-                  "_dark": "#B5B5B5"
+                  "base": "#2E2E2E",
+                  "_dark": "#C9C9C9"
                 }
               }
             }
@@ -12849,21 +12877,21 @@ export const dsddConfig = {
             "text": {
               "active": {
                 "value": {
-                  "base": "#E3E3E3",
+                  "base": "#FFFFFF",
                   "_dark": "#081754"
                 },
                 "description": "Etiqueta y detalle sobre el relleno de marca. Al pulsar."
               },
               "default": {
                 "value": {
-                  "base": "#E3E3E3",
+                  "base": "#FFFFFF",
                   "_dark": "#081754"
                 },
                 "description": "Etiqueta y detalle sobre el relleno de marca. En reposo."
               },
               "hover": {
                 "value": {
-                  "base": "#E3E3E3",
+                  "base": "#FFFFFF",
                   "_dark": "#081754"
                 },
                 "description": "Etiqueta y detalle sobre el relleno de marca. Con el cursor encima."
@@ -12897,8 +12925,8 @@ export const dsddConfig = {
             "border": {
               "active": {
                 "value": {
-                  "base": "#4A4A4A",
-                  "_dark": "#B5B5B5"
+                  "base": "#2E2E2E",
+                  "_dark": "#C9C9C9"
                 },
                 "description": "Borde de la caja del elegido, el de los campos: es lo que marca la elección, con 3:1 o más contra el carril y contra su propio fondo en los dos temas (WCAG 1.4.11). Al pulsar."
               },
@@ -12911,8 +12939,8 @@ export const dsddConfig = {
               },
               "hover": {
                 "value": {
-                  "base": "#4A4A4A",
-                  "_dark": "#B5B5B5"
+                  "base": "#2E2E2E",
+                  "_dark": "#C9C9C9"
                 },
                 "description": "Borde de la caja del elegido, el de los campos: es lo que marca la elección, con 3:1 o más contra el carril y contra su propio fondo en los dos temas (WCAG 1.4.11). Con el cursor encima."
               }
@@ -13203,8 +13231,8 @@ export const dsddConfig = {
               },
               "hover": {
                 "value": {
-                  "base": "#4A4A4A",
-                  "_dark": "#B5B5B5"
+                  "base": "#2E2E2E",
+                  "_dark": "#C9C9C9"
                 }
               },
               "invalid": {
@@ -14065,14 +14093,14 @@ export const dsddConfig = {
             "fill": {
               "default": {
                 "value": {
-                  "base": "#E3E3E3",
+                  "base": "#FFFFFF",
                   "_dark": "#081754"
                 },
                 "description": "Color de una marca sobre el relleno."
               },
               "disabled": {
                 "value": {
-                  "base": "#E3E3E3",
+                  "base": "#FFFFFF",
                   "_dark": "#081754"
                 },
                 "description": "Color de una marca sobre el relleno con state.disabled."
@@ -14324,7 +14352,7 @@ export const dsddConfig = {
             "text": {
               "default": {
                 "value": {
-                  "base": "#E3E3E3",
+                  "base": "#FFFFFF",
                   "_dark": "#081754"
                 },
                 "description": "El número sobre el relleno."
@@ -14708,8 +14736,8 @@ export const dsddConfig = {
               },
               "hover": {
                 "value": {
-                  "base": "#4A4A4A",
-                  "_dark": "#B5B5B5"
+                  "base": "#2E2E2E",
+                  "_dark": "#C9C9C9"
                 }
               }
             },
@@ -14741,8 +14769,8 @@ export const dsddConfig = {
               },
               "hover": {
                 "value": {
-                  "base": "#4A4A4A",
-                  "_dark": "#B5B5B5"
+                  "base": "#2E2E2E",
+                  "_dark": "#C9C9C9"
                 }
               }
             }
@@ -15341,8 +15369,8 @@ export const dsddConfig = {
               },
               "hover": {
                 "value": {
-                  "base": "#4A4A4A",
-                  "_dark": "#B5B5B5"
+                  "base": "#2E2E2E",
+                  "_dark": "#C9C9C9"
                 }
               }
             },
@@ -15451,8 +15479,8 @@ export const dsddConfig = {
               },
               "hover": {
                 "value": {
-                  "base": "#4A4A4A",
-                  "_dark": "#B5B5B5"
+                  "base": "#2E2E2E",
+                  "_dark": "#C9C9C9"
                 }
               },
               "invalid": {
@@ -15663,8 +15691,8 @@ export const dsddConfig = {
               },
               "hover": {
                 "value": {
-                  "base": "#4A4A4A",
-                  "_dark": "#B5B5B5"
+                  "base": "#2E2E2E",
+                  "_dark": "#C9C9C9"
                 }
               },
               "invalid": {
@@ -15776,7 +15804,7 @@ export const dsddConfig = {
             },
             "inverse": {
               "value": {
-                "base": "#E3E3E3",
+                "base": "#FFFFFF",
                 "_dark": "#081754"
               },
               "description": "Texto de cuerpo sobre una superficie invertida"
@@ -15806,7 +15834,7 @@ export const dsddConfig = {
             },
             "inverse": {
               "value": {
-                "base": "#E3E3E3",
+                "base": "#FFFFFF",
                 "_dark": "#081754"
               },
               "description": "Encabezado sobre una superficie invertida"
@@ -16147,7 +16175,7 @@ export const dsddConfig = {
           "text": {
             "default": {
               "value": {
-                "base": "#E3E3E3",
+                "base": "#FFFFFF",
                 "_dark": "#081754"
               },
               "description": "Texto sobre la superficie invertida."

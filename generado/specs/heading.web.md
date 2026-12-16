@@ -119,7 +119,7 @@ No tiene estados: no se pulsa ni cambia.
 | **Token** | **Tipo** | **Apunta a** | **Coppel Light** | **Coppel Dark** | **Descripción** |
 |---|---|---|---|---|---|
 | `text.heading.default` | color | `color.navy.600` | #081754 | #E3E3E3 | Encabezado sobre las superficies del tema |
-| `text.heading.inverse` | color | `color.grey.100` | #E3E3E3 | #081754 | Encabezado sobre una superficie invertida |
+| `text.heading.inverse` | color | `color.base.white` | #FFFFFF | #081754 | Encabezado sobre una superficie invertida |
 | `typography.header.1` | typography | valor | Sharp Sans Disp No2 · 36px / 1.3 · 600 | Sharp Sans Disp No2 · 36px / 1.3 · 600 | — |
 | `typography.header.2` | typography | valor | Sharp Sans Disp No2 · 28px / 1.3 · 600 | Sharp Sans Disp No2 · 28px / 1.3 · 600 | — |
 | `typography.header.3` | typography | valor | Sharp Sans Disp No2 · 24px / 1.3 · 600 | Sharp Sans Disp No2 · 24px / 1.3 · 600 | — |

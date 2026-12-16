@@ -109,7 +109,7 @@ No tiene hover, pulsado ni foco propios: no es interactivo, y por eso `interacti
 - WCAG 1.4.13, contenido al pasar el cursor o al enfocar: se puede descartar con Escape sin mover nada, se puede pasar el cursor por encima sin que se cierre, y se queda abierto mientras el cursor o el foco sigan ahí.
 - WCAG 2.1.1 y 2.4.7: sale también con el foco del teclado, no solo con el cursor. Por eso no se pone sobre algo que no se puede enfocar.
 - No lleva información imprescindible ni controles: quien no lo abre, por usar una pantalla táctil o por no pasar el cursor, no pierde nada.
-- El texto llega a 12,98:1 sobre su fondo en Coppel Light y a 11,53:1 en Coppel Dark.
+- El texto llega a 16,65:1 sobre su fondo en Coppel Light y a 11,53:1 en Coppel Dark.
 - Funciona en Coppel Light y Coppel Dark sin cambiar nada del contrato: el tema lo ponen los tokens.
 
 Comprobado: el contraste del texto, con `validar.mjs` y con la fórmula de WCAG 2.2 sobre los semánticos, en los dos temas. No se ha probado con NVDA, JAWS, TalkBack ni VoiceOver, y esta guía no certifica el comportamiento de cada plataforma.

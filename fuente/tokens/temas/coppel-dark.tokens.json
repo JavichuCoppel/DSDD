@@ -280,6 +280,10 @@
         "soft": {
           "$type": "color",
           "$value": "{color.green.500}"
+        },
+        "inverse": {
+          "$type": "color",
+          "$value": "{color.green.700}"
         }
       },
       "error": {
@@ -298,6 +302,10 @@
         "soft": {
           "$type": "color",
           "$value": "{color.red.500}"
+        },
+        "inverse": {
+          "$type": "color",
+          "$value": "{color.red.700}"
         }
       },
       "warning": {
@@ -316,6 +324,10 @@
         "soft": {
           "$type": "color",
           "$value": "{color.orange.500}"
+        },
+        "inverse": {
+          "$type": "color",
+          "$value": "{color.orange.700}"
         }
       },
       "information": {
@@ -334,6 +346,10 @@
         "soft": {
           "$type": "color",
           "$value": "{color.sky.500}"
+        },
+        "inverse": {
+          "$type": "color",
+          "$value": "{color.sky.700}"
         }
       }
     },
@@ -790,7 +806,7 @@
       },
       "hover": {
         "$type": "color",
-        "$value": "{color.grey.300}"
+        "$value": "{border.contrast}"
       },
       "focus": {
         "$type": "color",

@@ -1046,6 +1046,7 @@
   --checkbox-unchecked-border-default: var(--field-border-strong);
   /* Borde deshabilitado */
   --checkbox-unchecked-border-disabled: var(--field-border-disabled);
+  /* Borde de máximo contraste con la superficie */
   --checkbox-unchecked-border-hover: var(--field-border-hover);
   /* Anillo de foco de teclado. */
   --checkbox-unchecked-focus-ring: var(--focus-color-default);
@@ -1278,6 +1279,7 @@
   --color-yellow-800: #8f7a04;
   --color-yellow-900: #635503;
   --countdown-boxed-bg-default: var(--surface-inverse-default);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --countdown-boxed-text-default: var(--text-body-inverse);
   --countdown-ended-text-default: var(--text-body-default);
   --countdown-inline-text-default: var(--text-body-default);
@@ -1429,6 +1431,7 @@
   /* Borde deshabilitado */
   --date-picker-box-border-disabled: var(--field-border-disabled);
   --date-picker-box-border-focus: var(--field-border-focus);
+  /* Borde de máximo contraste con la superficie */
   --date-picker-box-border-hover: var(--field-border-hover);
   /* Borde de error profundo */
   --date-picker-box-border-invalid: var(--border-states-error-deep);
@@ -1752,7 +1755,8 @@
   /* Borde de error */
   --field-border-error: var(--border-states-error-default);
   --field-border-focus: var(--color-blue-500);
-  --field-border-hover: var(--color-grey-700);
+  /* Borde de máximo contraste con la superficie */
+  --field-border-hover: var(--border-contrast);
   --field-border-strong: var(--color-grey-600);
   --field-text-default: var(--text-body-default);
   --field-text-disabled: var(--color-grey-500);
@@ -1803,8 +1807,11 @@
   /* Radio de las esquinas: un cuadrado redondeado, como el FAB de Material 3. El extendido, con el mismo radio. */
   --floating-action-button-radius: var(--rounded-lg);
   --floating-action-button-shadow: var(--elevation-high);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --floating-action-button-text-active: var(--text-body-inverse);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --floating-action-button-text-default: var(--text-body-inverse);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --floating-action-button-text-hover: var(--text-body-inverse);
   --floating-action-button-transition-duration: var(--motion-duration-base);
   --floating-action-button-transition-easing: var(--motion-easing-default);
@@ -2095,19 +2102,23 @@
   --icon-states-active: var(--color-blue-400);
   --icon-states-error-deep: var(--color-red-700);
   --icon-states-error-default: var(--color-red-500);
+  --icon-states-error-inverse: var(--color-red-300);
   --icon-states-error-soft: var(--color-red-300);
   --icon-states-error-strong: var(--color-red-600);
   --icon-states-hover: var(--color-blue-600);
   --icon-states-information-deep: var(--color-sky-700);
   --icon-states-information-default: var(--color-sky-500);
+  --icon-states-information-inverse: var(--color-sky-300);
   --icon-states-information-soft: var(--color-sky-300);
   --icon-states-information-strong: var(--color-sky-600);
   --icon-states-success-deep: var(--color-green-700);
   --icon-states-success-default: var(--color-green-500);
+  --icon-states-success-inverse: var(--color-green-300);
   --icon-states-success-soft: var(--color-green-300);
   --icon-states-success-strong: var(--color-green-600);
   --icon-states-warning-deep: var(--color-orange-700);
   --icon-states-warning-default: var(--color-orange-500);
+  --icon-states-warning-inverse: var(--color-orange-300);
   --icon-states-warning-soft: var(--color-orange-300);
   --icon-states-warning-strong: var(--color-orange-600);
   --image-fade-duration: var(--motion-duration-base);
@@ -2356,6 +2367,7 @@
   /* Borde deshabilitado */
   --number-field-box-border-disabled: var(--field-border-disabled);
   --number-field-box-border-focus: var(--field-border-focus);
+  /* Borde de máximo contraste con la superficie */
   --number-field-box-border-hover: var(--field-border-hover);
   /* Borde de error profundo */
   --number-field-box-border-invalid: var(--border-states-error-deep);
@@ -2453,10 +2465,13 @@
   --pagination-item-selected-focus-ring: var(--focus-color-default);
   /* Texto de controles. */
   --pagination-item-selected-font-weight: var(--font-weight-label);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --pagination-item-selected-text-active: var(--text-body-inverse);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --pagination-item-selected-text-default: var(--text-body-inverse);
   /* Texto e icono deshabilitado. */
   --pagination-item-selected-text-disabled: var(--action-primary-text-disabled);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --pagination-item-selected-text-hover: var(--text-body-inverse);
   /* Control por defecto. */
   --pagination-item-size-md-font-size: var(--font-size-label-md);
@@ -2513,6 +2528,7 @@
   /* Borde deshabilitado */
   --pin-field-cell-border-disabled: var(--field-border-disabled);
   --pin-field-cell-border-focus: var(--field-border-focus);
+  /* Borde de máximo contraste con la superficie */
   --pin-field-cell-border-hover: var(--field-border-hover);
   /* Borde de error profundo */
   --pin-field-cell-border-invalid: var(--border-states-error-deep);
@@ -2850,6 +2866,7 @@
   --radio-unchecked-border-default: var(--field-border-strong);
   /* Borde deshabilitado */
   --radio-unchecked-border-disabled: var(--field-border-disabled);
+  /* Borde de máximo contraste con la superficie */
   --radio-unchecked-border-hover: var(--field-border-hover);
   --radio-unchecked-focus-ring: var(--focus-color-default);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
@@ -2905,6 +2922,7 @@
   /* Borde deshabilitado */
   --search-field-box-border-disabled: var(--field-border-disabled);
   --search-field-box-border-focus: var(--field-border-focus);
+  /* Borde de máximo contraste con la superficie */
   --search-field-box-border-hover: var(--field-border-hover);
   /* Grosor de borde de 1 px */
   --search-field-box-border-width-default: var(--border-width-1);
@@ -3014,8 +3032,11 @@
   --segmented-button-item-emphasized-icon-default: var(--icon-inverse);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --segmented-button-item-emphasized-icon-hover: var(--icon-inverse);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --segmented-button-item-emphasized-text-active: var(--text-body-inverse);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --segmented-button-item-emphasized-text-default: var(--text-body-inverse);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --segmented-button-item-emphasized-text-hover: var(--text-body-inverse);
   /* Separación entre el control y su anillo de foco. */
   --segmented-button-item-focus-ring-offset: 2px;
@@ -3029,8 +3050,10 @@
   --segmented-button-item-selected-bg-default: var(--surface-raised);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --segmented-button-item-selected-bg-hover: var(--surface-raised);
+  /* Borde de máximo contraste con la superficie */
   --segmented-button-item-selected-border-active: var(--field-border-hover);
   --segmented-button-item-selected-border-default: var(--field-border-strong);
+  /* Borde de máximo contraste con la superficie */
   --segmented-button-item-selected-border-hover: var(--field-border-hover);
   --segmented-button-item-selected-focus-ring: var(--focus-color-default);
   --segmented-button-item-selected-icon-active: var(--icon-default);
@@ -3088,6 +3111,7 @@
   /* Borde deshabilitado */
   --select-box-border-disabled: var(--field-border-disabled);
   --select-box-border-focus: var(--field-border-focus);
+  /* Borde de máximo contraste con la superficie */
   --select-box-border-hover: var(--field-border-hover);
   /* Borde de error profundo */
   --select-box-border-invalid: var(--border-states-error-deep);
@@ -3469,7 +3493,9 @@
   --slider-limit-text-default: var(--text-body-secondary);
   --slider-limit-text-disabled: var(--text-disabled);
   --slider-line-height: var(--line-height-label);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --slider-mark-fill-default: var(--text-body-inverse);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --slider-mark-fill-disabled: var(--text-body-inverse);
   /* Diámetro de una marca de paso. */
   --slider-mark-size: var(--spacing-2);
@@ -3607,6 +3633,7 @@
   --stepper-step-current-label-text-default: var(--text-body-default);
   --stepper-step-current-progress: var(--indicator-fill);
   --stepper-step-current-progress-dot: var(--indicator-fill);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --stepper-step-current-text-default: var(--text-body-inverse);
   --stepper-step-description-text-default: var(--text-body-secondary);
   --stepper-step-font-family: var(--typeface-body);
@@ -3756,12 +3783,14 @@
   --switch-unchecked-border-default: var(--field-border-strong);
   /* Borde deshabilitado */
   --switch-unchecked-border-disabled: var(--field-border-disabled);
+  /* Borde de máximo contraste con la superficie */
   --switch-unchecked-border-hover: var(--field-border-hover);
   --switch-unchecked-focus-ring: var(--focus-color-default);
   /* Borde de máximo contraste con la superficie */
   --switch-unchecked-thumb-active: var(--border-contrast);
   --switch-unchecked-thumb-default: var(--field-border-strong);
   --switch-unchecked-thumb-disabled: var(--text-disabled);
+  /* Borde de máximo contraste con la superficie */
   --switch-unchecked-thumb-hover: var(--field-border-hover);
   /* Separación entre el control y su anillo de foco. */
   --tab-focus-ring-offset: 2px;
@@ -4034,6 +4063,7 @@
   --tag-unselected-border-default: var(--field-border-strong);
   /* Borde deshabilitado */
   --tag-unselected-border-disabled: var(--field-border-disabled);
+  /* Borde de máximo contraste con la superficie */
   --tag-unselected-border-hover: var(--field-border-hover);
   --tag-unselected-focus-ring: var(--focus-color-default);
   --tag-unselected-icon-default: var(--icon-default);
@@ -4054,6 +4084,7 @@
   /* Borde deshabilitado */
   --text-area-box-border-disabled: var(--field-border-disabled);
   --text-area-box-border-focus: var(--field-border-focus);
+  /* Borde de máximo contraste con la superficie */
   --text-area-box-border-hover: var(--field-border-hover);
   /* Borde de error profundo */
   --text-area-box-border-invalid: var(--border-states-error-deep);
@@ -4102,7 +4133,8 @@
   --text-area-value-text-disabled: var(--field-text-disabled);
   --text-area-value-text-placeholder: var(--field-text-placeholder);
   --text-body-default: var(--color-navy-600);
-  --text-body-inverse: var(--color-grey-100);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
+  --text-body-inverse: var(--color-base-white);
   --text-body-secondary: var(--color-grey-700);
   --text-disabled: var(--color-grey-400);
   --text-field-action-focus-ring: var(--focus-color-default);
@@ -4125,6 +4157,7 @@
   /* Borde deshabilitado */
   --text-field-box-border-disabled: var(--field-border-disabled);
   --text-field-box-border-focus: var(--field-border-focus);
+  /* Borde de máximo contraste con la superficie */
   --text-field-box-border-hover: var(--field-border-hover);
   /* Borde de error profundo */
   --text-field-box-border-invalid: var(--border-states-error-deep);
@@ -4193,7 +4226,8 @@
   --text-field-value-text-disabled: var(--field-text-disabled);
   --text-field-value-text-placeholder: var(--field-text-placeholder);
   --text-heading-default: var(--color-navy-600);
-  --text-heading-inverse: var(--color-grey-100);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
+  --text-heading-inverse: var(--color-base-white);
   --text-link-active: var(--color-blue-400);
   --text-link-default: var(--color-blue-500);
   --text-link-hover: var(--color-blue-600);
@@ -4290,6 +4324,7 @@
   --tooltip-padding-horizontal: var(--spacing-8);
   --tooltip-padding-vertical: var(--spacing-4);
   --tooltip-radius: var(--rounded-xs);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --tooltip-text-default: var(--text-body-inverse);
   --tooltip-transition-duration: var(--motion-duration-fast);
   --tooltip-transition-easing: var(--motion-easing-enter);
@@ -5636,6 +5671,7 @@
   --checkbox-unchecked-border-default: var(--field-border-strong);
   /* Borde deshabilitado */
   --checkbox-unchecked-border-disabled: var(--field-border-disabled);
+  /* Borde de máximo contraste con la superficie */
   --checkbox-unchecked-border-hover: var(--field-border-hover);
   /* Anillo de foco de teclado. */
   --checkbox-unchecked-focus-ring: var(--focus-color-default);
@@ -5868,6 +5904,7 @@
   --color-yellow-800: #8f7a04;
   --color-yellow-900: #635503;
   --countdown-boxed-bg-default: var(--surface-inverse-default);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --countdown-boxed-text-default: var(--text-body-inverse);
   --countdown-ended-text-default: var(--text-body-default);
   --countdown-inline-text-default: var(--text-body-default);
@@ -6019,6 +6056,7 @@
   /* Borde deshabilitado */
   --date-picker-box-border-disabled: var(--field-border-disabled);
   --date-picker-box-border-focus: var(--field-border-focus);
+  /* Borde de máximo contraste con la superficie */
   --date-picker-box-border-hover: var(--field-border-hover);
   /* Borde de error profundo */
   --date-picker-box-border-invalid: var(--border-states-error-deep);
@@ -6342,7 +6380,8 @@
   /* Borde de error */
   --field-border-error: var(--border-states-error-default);
   --field-border-focus: var(--color-blue-300);
-  --field-border-hover: var(--color-grey-300);
+  /* Borde de máximo contraste con la superficie */
+  --field-border-hover: var(--border-contrast);
   --field-border-strong: var(--color-grey-500);
   --field-text-default: var(--text-body-default);
   --field-text-disabled: var(--color-grey-600);
@@ -6393,8 +6432,11 @@
   /* Radio de las esquinas: un cuadrado redondeado, como el FAB de Material 3. El extendido, con el mismo radio. */
   --floating-action-button-radius: var(--rounded-lg);
   --floating-action-button-shadow: var(--elevation-high);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --floating-action-button-text-active: var(--text-body-inverse);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --floating-action-button-text-default: var(--text-body-inverse);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --floating-action-button-text-hover: var(--text-body-inverse);
   --floating-action-button-transition-duration: var(--motion-duration-base);
   --floating-action-button-transition-easing: var(--motion-easing-default);
@@ -6685,19 +6727,23 @@
   --icon-states-active: var(--color-blue-100);
   --icon-states-error-deep: var(--color-red-200);
   --icon-states-error-default: var(--color-red-400);
+  --icon-states-error-inverse: var(--color-red-700);
   --icon-states-error-soft: var(--color-red-500);
   --icon-states-error-strong: var(--color-red-300);
   --icon-states-hover: var(--color-blue-200);
   --icon-states-information-deep: var(--color-sky-200);
   --icon-states-information-default: var(--color-sky-400);
+  --icon-states-information-inverse: var(--color-sky-700);
   --icon-states-information-soft: var(--color-sky-500);
   --icon-states-information-strong: var(--color-sky-300);
   --icon-states-success-deep: var(--color-green-200);
   --icon-states-success-default: var(--color-green-400);
+  --icon-states-success-inverse: var(--color-green-700);
   --icon-states-success-soft: var(--color-green-500);
   --icon-states-success-strong: var(--color-green-300);
   --icon-states-warning-deep: var(--color-orange-200);
   --icon-states-warning-default: var(--color-orange-400);
+  --icon-states-warning-inverse: var(--color-orange-700);
   --icon-states-warning-soft: var(--color-orange-500);
   --icon-states-warning-strong: var(--color-orange-300);
   --image-fade-duration: var(--motion-duration-base);
@@ -6946,6 +6992,7 @@
   /* Borde deshabilitado */
   --number-field-box-border-disabled: var(--field-border-disabled);
   --number-field-box-border-focus: var(--field-border-focus);
+  /* Borde de máximo contraste con la superficie */
   --number-field-box-border-hover: var(--field-border-hover);
   /* Borde de error profundo */
   --number-field-box-border-invalid: var(--border-states-error-deep);
@@ -7043,10 +7090,13 @@
   --pagination-item-selected-focus-ring: var(--focus-color-default);
   /* Texto de controles. */
   --pagination-item-selected-font-weight: var(--font-weight-label);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --pagination-item-selected-text-active: var(--text-body-inverse);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --pagination-item-selected-text-default: var(--text-body-inverse);
   /* Texto e icono deshabilitado. */
   --pagination-item-selected-text-disabled: var(--action-primary-text-disabled);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --pagination-item-selected-text-hover: var(--text-body-inverse);
   /* Control por defecto. */
   --pagination-item-size-md-font-size: var(--font-size-label-md);
@@ -7103,6 +7153,7 @@
   /* Borde deshabilitado */
   --pin-field-cell-border-disabled: var(--field-border-disabled);
   --pin-field-cell-border-focus: var(--field-border-focus);
+  /* Borde de máximo contraste con la superficie */
   --pin-field-cell-border-hover: var(--field-border-hover);
   /* Borde de error profundo */
   --pin-field-cell-border-invalid: var(--border-states-error-deep);
@@ -7440,6 +7491,7 @@
   --radio-unchecked-border-default: var(--field-border-strong);
   /* Borde deshabilitado */
   --radio-unchecked-border-disabled: var(--field-border-disabled);
+  /* Borde de máximo contraste con la superficie */
   --radio-unchecked-border-hover: var(--field-border-hover);
   --radio-unchecked-focus-ring: var(--focus-color-default);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
@@ -7495,6 +7547,7 @@
   /* Borde deshabilitado */
   --search-field-box-border-disabled: var(--field-border-disabled);
   --search-field-box-border-focus: var(--field-border-focus);
+  /* Borde de máximo contraste con la superficie */
   --search-field-box-border-hover: var(--field-border-hover);
   /* Grosor de borde de 1 px */
   --search-field-box-border-width-default: var(--border-width-1);
@@ -7604,8 +7657,11 @@
   --segmented-button-item-emphasized-icon-default: var(--icon-inverse);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --segmented-button-item-emphasized-icon-hover: var(--icon-inverse);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --segmented-button-item-emphasized-text-active: var(--text-body-inverse);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --segmented-button-item-emphasized-text-default: var(--text-body-inverse);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --segmented-button-item-emphasized-text-hover: var(--text-body-inverse);
   /* Separación entre el control y su anillo de foco. */
   --segmented-button-item-focus-ring-offset: 2px;
@@ -7619,8 +7675,10 @@
   --segmented-button-item-selected-bg-default: var(--surface-raised);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --segmented-button-item-selected-bg-hover: var(--surface-raised);
+  /* Borde de máximo contraste con la superficie */
   --segmented-button-item-selected-border-active: var(--field-border-hover);
   --segmented-button-item-selected-border-default: var(--field-border-strong);
+  /* Borde de máximo contraste con la superficie */
   --segmented-button-item-selected-border-hover: var(--field-border-hover);
   --segmented-button-item-selected-focus-ring: var(--focus-color-default);
   --segmented-button-item-selected-icon-active: var(--icon-default);
@@ -7678,6 +7736,7 @@
   /* Borde deshabilitado */
   --select-box-border-disabled: var(--field-border-disabled);
   --select-box-border-focus: var(--field-border-focus);
+  /* Borde de máximo contraste con la superficie */
   --select-box-border-hover: var(--field-border-hover);
   /* Borde de error profundo */
   --select-box-border-invalid: var(--border-states-error-deep);
@@ -8059,7 +8118,9 @@
   --slider-limit-text-default: var(--text-body-secondary);
   --slider-limit-text-disabled: var(--text-disabled);
   --slider-line-height: var(--line-height-label);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --slider-mark-fill-default: var(--text-body-inverse);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --slider-mark-fill-disabled: var(--text-body-inverse);
   /* Diámetro de una marca de paso. */
   --slider-mark-size: var(--spacing-2);
@@ -8197,6 +8258,7 @@
   --stepper-step-current-label-text-default: var(--text-body-default);
   --stepper-step-current-progress: var(--indicator-fill);
   --stepper-step-current-progress-dot: var(--indicator-fill);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --stepper-step-current-text-default: var(--text-body-inverse);
   --stepper-step-description-text-default: var(--text-body-secondary);
   --stepper-step-font-family: var(--typeface-body);
@@ -8346,12 +8408,14 @@
   --switch-unchecked-border-default: var(--field-border-strong);
   /* Borde deshabilitado */
   --switch-unchecked-border-disabled: var(--field-border-disabled);
+  /* Borde de máximo contraste con la superficie */
   --switch-unchecked-border-hover: var(--field-border-hover);
   --switch-unchecked-focus-ring: var(--focus-color-default);
   /* Borde de máximo contraste con la superficie */
   --switch-unchecked-thumb-active: var(--border-contrast);
   --switch-unchecked-thumb-default: var(--field-border-strong);
   --switch-unchecked-thumb-disabled: var(--text-disabled);
+  /* Borde de máximo contraste con la superficie */
   --switch-unchecked-thumb-hover: var(--field-border-hover);
   /* Separación entre el control y su anillo de foco. */
   --tab-focus-ring-offset: 2px;
@@ -8624,6 +8688,7 @@
   --tag-unselected-border-default: var(--field-border-strong);
   /* Borde deshabilitado */
   --tag-unselected-border-disabled: var(--field-border-disabled);
+  /* Borde de máximo contraste con la superficie */
   --tag-unselected-border-hover: var(--field-border-hover);
   --tag-unselected-focus-ring: var(--focus-color-default);
   --tag-unselected-icon-default: var(--icon-default);
@@ -8644,6 +8709,7 @@
   /* Borde deshabilitado */
   --text-area-box-border-disabled: var(--field-border-disabled);
   --text-area-box-border-focus: var(--field-border-focus);
+  /* Borde de máximo contraste con la superficie */
   --text-area-box-border-hover: var(--field-border-hover);
   /* Borde de error profundo */
   --text-area-box-border-invalid: var(--border-states-error-deep);
@@ -8692,6 +8758,7 @@
   --text-area-value-text-disabled: var(--field-text-disabled);
   --text-area-value-text-placeholder: var(--field-text-placeholder);
   --text-body-default: var(--color-grey-100);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --text-body-inverse: var(--color-navy-600);
   --text-body-secondary: var(--color-grey-300);
   --text-disabled: var(--color-grey-600);
@@ -8715,6 +8782,7 @@
   /* Borde deshabilitado */
   --text-field-box-border-disabled: var(--field-border-disabled);
   --text-field-box-border-focus: var(--field-border-focus);
+  /* Borde de máximo contraste con la superficie */
   --text-field-box-border-hover: var(--field-border-hover);
   /* Borde de error profundo */
   --text-field-box-border-invalid: var(--border-states-error-deep);
@@ -8783,6 +8851,7 @@
   --text-field-value-text-disabled: var(--field-text-disabled);
   --text-field-value-text-placeholder: var(--field-text-placeholder);
   --text-heading-default: var(--color-grey-100);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --text-heading-inverse: var(--color-navy-600);
   --text-link-active: var(--color-blue-50);
   --text-link-default: var(--color-blue-200);
@@ -8880,6 +8949,7 @@
   --tooltip-padding-horizontal: var(--spacing-8);
   --tooltip-padding-vertical: var(--spacing-4);
   --tooltip-radius: var(--rounded-xs);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --tooltip-text-default: var(--text-body-inverse);
   --tooltip-transition-duration: var(--motion-duration-fast);
   --tooltip-transition-easing: var(--motion-easing-enter);

@@ -250,7 +250,7 @@ La caja cambia los tokens `date-picker.box.*` con el foco, `isInvalid`, `isReadO
 | `date-picker.box.bg.read-only` | color | `surface.background.subtle` | #E3E3E3 | #1A1A1A | — |
 | `date-picker.box.bg.disabled` | color | `field.bg.disabled` | #C9C9C9 | #4A4A4A | — |
 | `date-picker.box.border.default` | color | `field.border.strong` | #6B6B6B | #8C8C8C | Borde de reposo: 3:1 sobre las tres superficies, como el TextField. |
-| `date-picker.box.border.hover` | color | `field.border.hover` | #4A4A4A | #B5B5B5 | — |
+| `date-picker.box.border.hover` | color | `field.border.hover` | #2E2E2E | #C9C9C9 | — |
 | `date-picker.box.border.focus` | color | `field.border.focus` | #1C42E8 | #758BEC | — |
 | `date-picker.box.border.invalid` | color | `border.states.error.deep` | #A1221A | #FFAFAA | — |
 | `date-picker.box.border.read-only` | color | `field.border.strong` | #6B6B6B | #8C8C8C | — |

@@ -1589,7 +1589,7 @@ public enum DsTokens {
     public static var fieldBorderError: Color { Color("field.border.error") }
     /// Borde con el foco (además del anillo).
     public static var fieldBorderFocus: Color { Color("field.border.focus") }
-    /// Borde con el cursor encima.
+    /// Borde con el cursor encima: el gris de más contraste, para que se distinga del reposo.
     public static var fieldBorderHover: Color { Color("field.border.hover") }
     /// Contorno de un control que solo se reconoce por su borde, como la casilla de un Checkbox sin marcar: 3:1 sobre las tres superficies (WCAG 1.4.11).
     public static var fieldBorderStrong: Color { Color("field.border.strong") }
@@ -1960,6 +1960,8 @@ public enum DsTokens {
     public static var iconStatesErrorDeep: Color { Color("icon.states.error.deep") }
     /// Icono de error
     public static var iconStatesErrorDefault: Color { Color("icon.states.error.default") }
+    /// Icono de error sobre una superficie invertida (surface.inverse.default)
+    public static var iconStatesErrorInverse: Color { Color("icon.states.error.inverse") }
     /// Icono de error suave
     public static var iconStatesErrorSoft: Color { Color("icon.states.error.soft") }
     /// Icono de error con contraste de 3:1 y cercano a su borde
@@ -1970,6 +1972,8 @@ public enum DsTokens {
     public static var iconStatesInformationDeep: Color { Color("icon.states.information.deep") }
     /// Icono informativo
     public static var iconStatesInformationDefault: Color { Color("icon.states.information.default") }
+    /// Icono de información sobre una superficie invertida (surface.inverse.default)
+    public static var iconStatesInformationInverse: Color { Color("icon.states.information.inverse") }
     /// Icono informativo suave
     public static var iconStatesInformationSoft: Color { Color("icon.states.information.soft") }
     /// Icono de información con contraste de 3:1 y cercano a su borde
@@ -1978,6 +1982,8 @@ public enum DsTokens {
     public static var iconStatesSuccessDeep: Color { Color("icon.states.success.deep") }
     /// Icono de éxito
     public static var iconStatesSuccessDefault: Color { Color("icon.states.success.default") }
+    /// Icono de éxito sobre una superficie invertida (surface.inverse.default)
+    public static var iconStatesSuccessInverse: Color { Color("icon.states.success.inverse") }
     /// Icono de éxito suave
     public static var iconStatesSuccessSoft: Color { Color("icon.states.success.soft") }
     /// Icono de éxito con contraste de 3:1 y cercano a su borde
@@ -1986,6 +1992,8 @@ public enum DsTokens {
     public static var iconStatesWarningDeep: Color { Color("icon.states.warning.deep") }
     /// Icono de advertencia
     public static var iconStatesWarningDefault: Color { Color("icon.states.warning.default") }
+    /// Icono de advertencia sobre una superficie invertida (surface.inverse.default)
+    public static var iconStatesWarningInverse: Color { Color("icon.states.warning.inverse") }
     /// Icono de advertencia suave
     public static var iconStatesWarningSoft: Color { Color("icon.states.warning.soft") }
     /// Icono de advertencia con contraste de 3:1 y cercano a su borde

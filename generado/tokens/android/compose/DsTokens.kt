@@ -1267,7 +1267,7 @@ object DsTokens {
     val CheckboxUncheckedBorderDisabled: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF4A4A4A) else Color(0xFFB5B5B5)
     val CheckboxUncheckedBorderHover: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFB5B5B5) else Color(0xFF4A4A4A)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFC9C9C9) else Color(0xFF2E2E2E)
     /// Anillo de foco de teclado.
     val CheckboxUncheckedFocusRing: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
@@ -1467,7 +1467,7 @@ object DsTokens {
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFCDD7ED) else Color(0xFF081754)
     /// La cifra y el nombre de la unidad dentro de la caja.
     val CountdownBoxedTextDefault: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFE3E3E3)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
     /// «La oferta terminó»: el color del texto, no el de un error. Que terminó lo dice el texto.
     val CountdownEndedTextDefault: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFE3E3E3) else Color(0xFF081754)
@@ -1589,7 +1589,7 @@ object DsTokens {
     val DatePickerBoxBorderFocus: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
     val DatePickerBoxBorderHover: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFB5B5B5) else Color(0xFF4A4A4A)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFC9C9C9) else Color(0xFF2E2E2E)
     val DatePickerBoxBorderInvalid: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFFFAFAA) else Color(0xFFA1221A)
     val DatePickerBoxBorderReadOnly: Color
@@ -1907,9 +1907,9 @@ object DsTokens {
     /// Borde con el foco (además del anillo).
     val FieldBorderFocus: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
-    /// Borde con el cursor encima.
+    /// Borde con el cursor encima: el gris de más contraste, para que se distinga del reposo.
     val FieldBorderHover: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFB5B5B5) else Color(0xFF4A4A4A)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFC9C9C9) else Color(0xFF2E2E2E)
     /// Contorno de un control que solo se reconoce por su borde, como la casilla de un Checkbox sin marcar: 3:1 sobre las tres superficies (WCAG 1.4.11).
     val FieldBorderStrong: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF8C8C8C) else Color(0xFF6B6B6B)
@@ -1969,11 +1969,11 @@ object DsTokens {
     /// Sombra de un elemento que flota sobre el contenido (Fundamentos › Elevación), la misma que el Toast.
     val FloatingActionButtonShadow: List<DsShadow> = listOf(DsShadow(0.dp, 8.dp, 16.dp, 0.dp, Color(0x4D000000), false))
     val FloatingActionButtonTextActive: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFE3E3E3)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
     val FloatingActionButtonTextDefault: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFE3E3E3)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
     val FloatingActionButtonTextHover: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFE3E3E3)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
     /// Lo que tardan el cambio de color al pulsar y el pliegue del extendido.
     val FloatingActionButtonTransitionDurationMs: Int = 200
     /// Curva de esos cambios.
@@ -2355,6 +2355,9 @@ object DsTokens {
     /// Icono de error
     val IconStatesErrorDefault: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFFF7269) else Color(0xFFFF594D)
+    /// Icono de error sobre una superficie invertida (surface.inverse.default)
+    val IconStatesErrorInverse: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFA1221A) else Color(0xFFFF8E85)
     /// Icono de error suave
     val IconStatesErrorSoft: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFFF594D) else Color(0xFFFF8E85)
@@ -2370,6 +2373,9 @@ object DsTokens {
     /// Icono informativo
     val IconStatesInformationDefault: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF1CA8F7) else Color(0xFF0594E8)
+    /// Icono de información sobre una superficie invertida (surface.inverse.default)
+    val IconStatesInformationInverse: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF075E8F) else Color(0xFF6AC2F6)
     /// Icono informativo suave
     val IconStatesInformationSoft: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF0594E8) else Color(0xFF6AC2F6)
@@ -2382,6 +2388,9 @@ object DsTokens {
     /// Icono de éxito
     val IconStatesSuccessDefault: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF25E970) else Color(0xFF0ABF4F)
+    /// Icono de éxito sobre una superficie invertida (surface.inverse.default)
+    val IconStatesSuccessInverse: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF037F32) else Color(0xFF6DE99C)
     /// Icono de éxito suave
     val IconStatesSuccessSoft: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF0ABF4F) else Color(0xFF6DE99C)
@@ -2394,6 +2403,9 @@ object DsTokens {
     /// Icono de advertencia
     val IconStatesWarningDefault: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFFFAE43) else Color(0xFFF3971B)
+    /// Icono de advertencia sobre una superficie invertida (surface.inverse.default)
+    val IconStatesWarningInverse: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF9D5F0C) else Color(0xFFFFC06B)
     /// Icono de advertencia suave
     val IconStatesWarningSoft: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFF3971B) else Color(0xFFFFC06B)
@@ -2719,7 +2731,7 @@ object DsTokens {
     val NumberFieldBoxBorderFocus: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
     val NumberFieldBoxBorderHover: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFB5B5B5) else Color(0xFF4A4A4A)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFC9C9C9) else Color(0xFF2E2E2E)
     val NumberFieldBoxBorderInvalid: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFFFAFAA) else Color(0xFFA1221A)
     val NumberFieldBoxBorderReadOnly: Color
@@ -2811,13 +2823,13 @@ object DsTokens {
     val PaginationItemSelectedFocusRing: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
     val PaginationItemSelectedTextActive: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFE3E3E3)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
     val PaginationItemSelectedTextDefault: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFE3E3E3)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
     val PaginationItemSelectedTextDisabled: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF8C8C8C) else Color(0xFFFFFFFF)
     val PaginationItemSelectedTextHover: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFE3E3E3)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
     /// Tamaño del número.
     val PaginationItemSizeMdFontSize = 14.sp
     /// Alto de la píldora: el mismo que el IconButton md de las flechas.
@@ -2896,7 +2908,7 @@ object DsTokens {
     val PinFieldCellBorderFocus: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
     val PinFieldCellBorderHover: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFB5B5B5) else Color(0xFF4A4A4A)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFC9C9C9) else Color(0xFF2E2E2E)
     /// En todas las celdas: el error es del código entero.
     val PinFieldCellBorderInvalid: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFFFAFAA) else Color(0xFFA1221A)
@@ -3206,7 +3218,7 @@ object DsTokens {
     val RadioUncheckedBorderDisabled: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF4A4A4A) else Color(0xFFB5B5B5)
     val RadioUncheckedBorderHover: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFB5B5B5) else Color(0xFF4A4A4A)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFC9C9C9) else Color(0xFF2E2E2E)
     /// Anillo de foco de teclado.
     val RadioUncheckedFocusRing: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
@@ -3270,7 +3282,7 @@ object DsTokens {
     val SearchFieldBoxBorderFocus: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
     val SearchFieldBoxBorderHover: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFB5B5B5) else Color(0xFF4A4A4A)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFC9C9C9) else Color(0xFF2E2E2E)
     val SearchFieldCancelTextActive: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFEBEEF9) else Color(0xFF102375)
     val SearchFieldCancelTextDefault: Color
@@ -3370,13 +3382,13 @@ object DsTokens {
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
     /// Etiqueta y detalle sobre el relleno de marca. Al pulsar.
     val SegmentedButtonItemEmphasizedTextActive: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFE3E3E3)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
     /// Etiqueta y detalle sobre el relleno de marca. En reposo.
     val SegmentedButtonItemEmphasizedTextDefault: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFE3E3E3)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
     /// Etiqueta y detalle sobre el relleno de marca. Con el cursor encima.
     val SegmentedButtonItemEmphasizedTextHover: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFE3E3E3)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
     /// Separación del anillo por fuera del segmento: el anillo cae en el aire del carril (segmented-button.padding) y sobre el relleno lateral del vecino, sin tapar su contenido.
     val SegmentedButtonItemFocusRingOffset = 2.dp
     /// Grosor del anillo de foco.
@@ -3396,13 +3408,13 @@ object DsTokens {
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF2E2E2E) else Color(0xFFFFFFFF)
     /// Borde de la caja del elegido, el de los campos: es lo que marca la elección, con 3:1 o más contra el carril y contra su propio fondo en los dos temas (WCAG 1.4.11). Al pulsar.
     val SegmentedButtonItemSelectedBorderActive: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFB5B5B5) else Color(0xFF4A4A4A)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFC9C9C9) else Color(0xFF2E2E2E)
     /// Borde de la caja del elegido, el de los campos: es lo que marca la elección, con 3:1 o más contra el carril y contra su propio fondo en los dos temas (WCAG 1.4.11). En reposo.
     val SegmentedButtonItemSelectedBorderDefault: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF8C8C8C) else Color(0xFF6B6B6B)
     /// Borde de la caja del elegido, el de los campos: es lo que marca la elección, con 3:1 o más contra el carril y contra su propio fondo en los dos temas (WCAG 1.4.11). Con el cursor encima.
     val SegmentedButtonItemSelectedBorderHover: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFB5B5B5) else Color(0xFF4A4A4A)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFC9C9C9) else Color(0xFF2E2E2E)
     /// Color del anillo de foco.
     val SegmentedButtonItemSelectedFocusRing: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
@@ -3589,7 +3601,7 @@ object DsTokens {
     val SelectBoxBorderFocus: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
     val SelectBoxBorderHover: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFB5B5B5) else Color(0xFF4A4A4A)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFC9C9C9) else Color(0xFF2E2E2E)
     val SelectBoxBorderInvalid: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFFFAFAA) else Color(0xFFA1221A)
     /// El mismo que el reposo: 3:1 sobre las superficies (WCAG 1.4.11), porque el solo lectura recibe el foco. Se distingue por el fondo y porque no abre la lista.
@@ -4081,10 +4093,10 @@ object DsTokens {
     val SliderMarkSize = 2.dp
     /// Color de una marca sobre el relleno.
     val SliderMarkFillDefault: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFE3E3E3)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
     /// Color de una marca sobre el relleno con state.disabled.
     val SliderMarkFillDisabled: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFE3E3E3)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
     /// Color de una marca sobre la pista.
     val SliderMarkTrackDefault: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
@@ -4290,7 +4302,7 @@ object DsTokens {
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
     /// El número sobre el relleno.
     val StepperStepCurrentTextDefault: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFE3E3E3)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
     /// La descripción del paso, en cualquier estado.
     val StepperStepDescriptionTextDefault: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFB5B5B5) else Color(0xFF4A4A4A)
@@ -4498,7 +4510,7 @@ object DsTokens {
     val SwitchUncheckedBorderDisabled: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF4A4A4A) else Color(0xFFB5B5B5)
     val SwitchUncheckedBorderHover: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFB5B5B5) else Color(0xFF4A4A4A)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFC9C9C9) else Color(0xFF2E2E2E)
     /// Anillo de foco de teclado alrededor del carril.
     val SwitchUncheckedFocusRing: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
@@ -4509,7 +4521,7 @@ object DsTokens {
     val SwitchUncheckedThumbDisabled: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF6B6B6B) else Color(0xFFA0A0A0)
     val SwitchUncheckedThumbHover: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFB5B5B5) else Color(0xFF4A4A4A)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFC9C9C9) else Color(0xFF2E2E2E)
     /// Separación del anillo de foco, por dentro de la pestaña para que no lo corte la fila al desplazarse.
     val TabFocusRingOffset = 2.dp
     /// Grosor del anillo de foco.
@@ -4865,7 +4877,7 @@ object DsTokens {
     val TagUnselectedBorderDisabled: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF4A4A4A) else Color(0xFFB5B5B5)
     val TagUnselectedBorderHover: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFB5B5B5) else Color(0xFF4A4A4A)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFC9C9C9) else Color(0xFF2E2E2E)
     /// Anillo de foco de teclado alrededor de la píldora.
     val TagUnselectedFocusRing: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
@@ -4902,7 +4914,7 @@ object DsTokens {
     val TextAreaBoxBorderFocus: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
     val TextAreaBoxBorderHover: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFB5B5B5) else Color(0xFF4A4A4A)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFC9C9C9) else Color(0xFF2E2E2E)
     val TextAreaBoxBorderInvalid: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFFFAFAA) else Color(0xFFA1221A)
     /// El mismo que el reposo: 3:1 sobre las superficies (WCAG 1.4.11), porque el solo lectura recibe el foco. Se distingue por el fondo y porque no deja escribir.
@@ -4998,7 +5010,7 @@ object DsTokens {
     val TextFieldBoxBorderFocus: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
     val TextFieldBoxBorderHover: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFB5B5B5) else Color(0xFF4A4A4A)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFC9C9C9) else Color(0xFF2E2E2E)
     val TextFieldBoxBorderInvalid: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFFFAFAA) else Color(0xFFA1221A)
     /// El mismo que el reposo: 3:1 sobre las superficies (WCAG 1.4.11), porque el solo lectura recibe el foco. Se distingue por el fondo y porque no deja escribir.
@@ -5075,7 +5087,7 @@ object DsTokens {
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFE3E3E3) else Color(0xFF081754)
     /// Texto de cuerpo sobre una superficie invertida
     val TextBodyInverse: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFE3E3E3)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
     /// Texto cuerpo secundario, menos contraste
     val TextBodySecondary: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFB5B5B5) else Color(0xFF4A4A4A)
@@ -5087,7 +5099,7 @@ object DsTokens {
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFE3E3E3) else Color(0xFF081754)
     /// Encabezado sobre una superficie invertida
     val TextHeadingInverse: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFE3E3E3)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
     /// Enlace activo
     val TextLinkActive: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFEBEEF9) else Color(0xFF4866EA)
@@ -5274,7 +5286,7 @@ object DsTokens {
     val TooltipRadius = 4.dp
     /// Texto sobre la superficie invertida.
     val TooltipTextDefault: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFE3E3E3)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
     /// Duración del fundido al aparecer y al irse.
     val TooltipTransitionDurationMs: Int = 100
     /// Curva del fundido.

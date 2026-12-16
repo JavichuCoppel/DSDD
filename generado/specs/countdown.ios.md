@@ -185,7 +185,7 @@ No tiene `disabled` ni `loading`: si todavía no hay fecha, la pantalla no pinta
 | **Token** | **Tipo** | **Apunta a** | **Coppel Light** | **Coppel Dark** | **Descripción** |
 |---|---|---|---|---|---|
 | `countdown.boxed.bg.default` | color | `surface.inverse.default` | #081754 | #CDD7ED | El fondo de cada caja: el inverso de la superficie, como el Tooltip, para que la cuenta destaque en Coppel Light y en Coppel Dark. |
-| `countdown.boxed.text.default` | color | `text.body.inverse` | #E3E3E3 | #081754 | La cifra y el nombre de la unidad dentro de la caja. |
+| `countdown.boxed.text.default` | color | `text.body.inverse` | #FFFFFF | #081754 | La cifra y el nombre de la unidad dentro de la caja. |
 | `countdown.inline.text.default` | color | `text.body.default` | #081754 | #E3E3E3 | La cifra y el nombre de la unidad. |
 | `countdown.inline.value-font-weight` | fontWeight | `font-weight.label` | 600 | 600 | La cifra, en 600 sobre el estilo del texto, para que se distinga de la etiqueta. |
 | `countdown.label.text.default` | color | `text.body.default` | #081754 | #E3E3E3 | La etiqueta, en las dos variantes. |
@@ -227,7 +227,7 @@ Guía de voz: contenido/escritura. Límites: `label`, como mucho 6 palabras; `en
 - **Área táctil.** La pausa tiene el área de su IconButton; cada plataforma la escribe en su documento.
 - **Tamaño del texto.** Las cajas crecen con el texto; con el texto muy grande, la fila de cajas pasa a la línea siguiente sin partir una
   unidad.
-- **Contraste.** La cifra y el nombre de la unidad, en `text.body.inverse` sobre `surface.inverse.default`, dan 12,98:1 en Coppel Light y
+- **Contraste.** La cifra y el nombre de la unidad, en `text.body.inverse` sobre `surface.inverse.default`, dan 16,65:1 en Coppel Light y
   11,53:1 en Coppel Dark. La etiqueta, la línea de `inline` y el texto del final, en `text.body.default`, dan 10,06:1 o más sobre las tres
   superficies de los dos temas. El color no dice nada que no diga el texto.
 
@@ -725,6 +725,6 @@ Contenido íntegro de `componentes/countdown/countdown.contrato.json`, con SHA-1
 | **Fichero** | **SHA-1** |
 |---|---|
 | `componentes/countdown/countdown.contrato.json` | `f9cbe461a3aea89897ccd41383faf4913c04e263` |
-| `componentes/countdown/countdown.guia.md` | `2db3939072727761972dc077a37101afab79f1d5` |
+| `componentes/countdown/countdown.guia.md` | `938063d9a3f2f87274d7a617b158304706e7eae0` |
 | `componentes/countdown/countdown.ios.md` | `ae2e51041f39db358e2c92ad3bbe0e04798c8a50` |
 | `tokens/componentes/countdown.tokens.json` | `e60337851d57a1e67b4e7393c90130de0e8a6ac5` |

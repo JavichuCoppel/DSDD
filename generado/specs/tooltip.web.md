@@ -179,7 +179,7 @@ No tiene hover, pulsado ni foco propios: no es interactivo, y por eso `interacti
 | **Token** | **Tipo** | **Apunta a** | **Coppel Light** | **Coppel Dark** | **Descripción** |
 |---|---|---|---|---|---|
 | `tooltip.bg.default` | color | `surface.inverse.default` | #081754 | #CDD7ED | Fondo del contenedor y de la flecha: la superficie invertida, azul marino en Coppel Light y azul muy claro en Coppel Dark. |
-| `tooltip.text.default` | color | `text.body.inverse` | #E3E3E3 | #081754 | Texto sobre la superficie invertida. |
+| `tooltip.text.default` | color | `text.body.inverse` | #FFFFFF | #081754 | Texto sobre la superficie invertida. |
 | `tooltip.padding-vertical` | dimension | `spacing.4` | 4px | 4px | Relleno arriba y abajo. |
 | `tooltip.padding-horizontal` | dimension | `spacing.8` | 8px | 8px | Relleno a izquierda y derecha. |
 | `tooltip.max-width` | dimension | `size.message.min-width` | 288px | 288px | Ancho máximo: a partir de aquí el texto se parte en otra línea. Provisional, con el valor del ancho mínimo de un mensaje, hasta que exista un rol propio para las pistas (informe). |
@@ -205,7 +205,7 @@ Guía de voz: contenido/escritura. Límites: `text`, como mucho 12 palabras.
 - WCAG 1.4.13, contenido al pasar el cursor o al enfocar: se puede descartar con Escape sin mover nada, se puede pasar el cursor por encima sin que se cierre, y se queda abierto mientras el cursor o el foco sigan ahí.
 - WCAG 2.1.1 y 2.4.7: sale también con el foco del teclado, no solo con el cursor. Por eso no se pone sobre algo que no se puede enfocar.
 - No lleva información imprescindible ni controles: quien no lo abre, por usar una pantalla táctil o por no pasar el cursor, no pierde nada.
-- El texto llega a 12,98:1 sobre su fondo en Coppel Light y a 11,53:1 en Coppel Dark.
+- El texto llega a 16,65:1 sobre su fondo en Coppel Light y a 11,53:1 en Coppel Dark.
 - Funciona en Coppel Light y Coppel Dark sin cambiar nada del contrato: el tema lo ponen los tokens.
 
 Comprobado: el contraste del texto, con `validar.mjs` y con la fórmula de WCAG 2.2 sobre los semánticos, en los dos temas. No se ha probado con NVDA, JAWS, TalkBack ni VoiceOver, y esta guía no certifica el comportamiento de cada plataforma.
@@ -520,6 +520,6 @@ Contenido íntegro de `componentes/tooltip/tooltip.contrato.json`, con SHA-1 `e2
 | **Fichero** | **SHA-1** |
 |---|---|
 | `componentes/tooltip/tooltip.contrato.json` | `e2eda32233bd63e89ac48f9ffffe7ef36bd18ea3` |
-| `componentes/tooltip/tooltip.guia.md` | `c540b9cd11af8f6187fdc83d6b81a5caff3602b7` |
+| `componentes/tooltip/tooltip.guia.md` | `80e6d6d59df26c6b104678b45e5897145cb173df` |
 | `componentes/tooltip/tooltip.web.md` | `b166eb1ca476f721fbf1363cbdff8806d381c353` |
 | `tokens/componentes/tooltip.tokens.json` | `50009bff1fb4e6751e4b8337a45f83e469c69641` |

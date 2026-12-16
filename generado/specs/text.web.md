@@ -129,7 +129,7 @@ sm: Nota o condición
 |---|---|---|---|---|---|
 | `text.disabled` | color | `color.grey.400` | #A0A0A0 | #6B6B6B | Texto de un elemento deshabilitado. No tiene que cumplir contraste (WCAG 1.4.3 exime los componentes inactivos). |
 | `text.body.default` | color | `color.navy.600` | #081754 | #E3E3E3 | Texto de cuerpo sobre las superficies del tema |
-| `text.body.inverse` | color | `color.grey.100` | #E3E3E3 | #081754 | Texto de cuerpo sobre una superficie invertida |
+| `text.body.inverse` | color | `color.base.white` | #FFFFFF | #081754 | Texto de cuerpo sobre una superficie invertida |
 | `text.body.secondary` | color | `color.grey.700` | #4A4A4A | #B5B5B5 | Texto cuerpo secundario, menos contraste |
 | `text.states.success.default` | color | `color.green.500` | #0ABF4F | #25E970 | Texto de éxito |
 | `text.states.error.default` | color | `color.red.500` | #FF594D | #FF7269 | Texto de error |

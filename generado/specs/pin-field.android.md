@@ -216,7 +216,7 @@ filled disabled helper: Deshabilitado
 | `pin-field.cell.bg.read-only` | color | `surface.background.subtle` | #E3E3E3 | #1A1A1A | — |
 | `pin-field.cell.bg.disabled` | color | `field.bg.disabled` | #C9C9C9 | #4A4A4A | — |
 | `pin-field.cell.border.default` | color | `field.border.strong` | #6B6B6B | #8C8C8C | 3:1 sobre las tres superficies en los dos temas (WCAG 1.4.11): el borde es lo único que dibuja una celda vacía. |
-| `pin-field.cell.border.hover` | color | `field.border.hover` | #4A4A4A | #B5B5B5 | — |
+| `pin-field.cell.border.hover` | color | `field.border.hover` | #2E2E2E | #C9C9C9 | — |
 | `pin-field.cell.border.focus` | color | `field.border.focus` | #1C42E8 | #758BEC | Solo en la celda que recibe el siguiente carácter. |
 | `pin-field.cell.border.invalid` | color | `border.states.error.deep` | #A1221A | #FFAFAA | En todas las celdas: el error es del código entero. |
 | `pin-field.cell.border.read-only` | color | `field.border.strong` | #6B6B6B | #8C8C8C | El mismo que el reposo: el solo lectura recibe el foco, y WCAG 1.4.11 solo exime a lo inactivo. |

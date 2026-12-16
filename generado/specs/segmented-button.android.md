@@ -310,8 +310,8 @@ No aplica: solo se validan los campos.
 | `segmented-button-item.selected.bg.hover` | color | `surface.raised` | #FFFFFF | #2E2E2E | Fondo del segmento elegido, la superficie elevada: se distingue del carril por su borde. Con el cursor encima. |
 | `segmented-button-item.selected.bg.active` | color | `surface.raised` | #FFFFFF | #2E2E2E | Fondo del segmento elegido, la superficie elevada: se distingue del carril por su borde. Al pulsar. |
 | `segmented-button-item.selected.border.default` | color | `field.border.strong` | #6B6B6B | #8C8C8C | Borde de la caja del elegido, el de los campos: es lo que marca la elección, con 3:1 o más contra el carril y contra su propio fondo en los dos temas (WCAG 1.4.11). En reposo. |
-| `segmented-button-item.selected.border.hover` | color | `field.border.hover` | #4A4A4A | #B5B5B5 | Borde de la caja del elegido, el de los campos: es lo que marca la elección, con 3:1 o más contra el carril y contra su propio fondo en los dos temas (WCAG 1.4.11). Con el cursor encima. |
-| `segmented-button-item.selected.border.active` | color | `field.border.hover` | #4A4A4A | #B5B5B5 | Borde de la caja del elegido, el de los campos: es lo que marca la elección, con 3:1 o más contra el carril y contra su propio fondo en los dos temas (WCAG 1.4.11). Al pulsar. |
+| `segmented-button-item.selected.border.hover` | color | `field.border.hover` | #2E2E2E | #C9C9C9 | Borde de la caja del elegido, el de los campos: es lo que marca la elección, con 3:1 o más contra el carril y contra su propio fondo en los dos temas (WCAG 1.4.11). Con el cursor encima. |
+| `segmented-button-item.selected.border.active` | color | `field.border.hover` | #2E2E2E | #C9C9C9 | Borde de la caja del elegido, el de los campos: es lo que marca la elección, con 3:1 o más contra el carril y contra su propio fondo en los dos temas (WCAG 1.4.11). Al pulsar. |
 | `segmented-button-item.selected.text.default` | color | `text.body.default` | #081754 | #E3E3E3 | Etiqueta y detalle del segmento elegido. En reposo. |
 | `segmented-button-item.selected.text.hover` | color | `text.body.default` | #081754 | #E3E3E3 | Etiqueta y detalle del segmento elegido. Con el cursor encima. |
 | `segmented-button-item.selected.text.active` | color | `text.body.default` | #081754 | #E3E3E3 | Etiqueta y detalle del segmento elegido. Al pulsar. |
@@ -325,9 +325,9 @@ No aplica: solo se validan los campos.
 | `segmented-button-item.emphasized.border.default` | color | `action.secondary.border.default` | #1C42E8 | #758BEC | Borde del elegido, del mismo color que su relleno. En reposo. |
 | `segmented-button-item.emphasized.border.hover` | color | `action.secondary.border.hover` | #1430A9 | #A1AFEF | Borde del elegido, del mismo color que su relleno. Con el cursor encima. |
 | `segmented-button-item.emphasized.border.active` | color | `action.secondary.border.active` | #102375 | #CAD2F3 | Borde del elegido, del mismo color que su relleno. Al pulsar. |
-| `segmented-button-item.emphasized.text.default` | color | `text.body.inverse` | #E3E3E3 | #081754 | Etiqueta y detalle sobre el relleno de marca. En reposo. |
-| `segmented-button-item.emphasized.text.hover` | color | `text.body.inverse` | #E3E3E3 | #081754 | Etiqueta y detalle sobre el relleno de marca. Con el cursor encima. |
-| `segmented-button-item.emphasized.text.active` | color | `text.body.inverse` | #E3E3E3 | #081754 | Etiqueta y detalle sobre el relleno de marca. Al pulsar. |
+| `segmented-button-item.emphasized.text.default` | color | `text.body.inverse` | #FFFFFF | #081754 | Etiqueta y detalle sobre el relleno de marca. En reposo. |
+| `segmented-button-item.emphasized.text.hover` | color | `text.body.inverse` | #FFFFFF | #081754 | Etiqueta y detalle sobre el relleno de marca. Con el cursor encima. |
+| `segmented-button-item.emphasized.text.active` | color | `text.body.inverse` | #FFFFFF | #081754 | Etiqueta y detalle sobre el relleno de marca. Al pulsar. |
 | `segmented-button-item.emphasized.icon.default` | color | `icon.inverse` | #FFFFFF | #081754 | Icono sobre el relleno de marca. En reposo. |
 | `segmented-button-item.emphasized.icon.hover` | color | `icon.inverse` | #FFFFFF | #081754 | Icono sobre el relleno de marca. Con el cursor encima. |
 | `segmented-button-item.emphasized.icon.active` | color | `icon.inverse` | #FFFFFF | #081754 | Icono sobre el relleno de marca. Al pulsar. |
@@ -752,7 +752,7 @@ Guía de voz: contenido/escritura.
 - Con un icono delante de la etiqueta, el segmento se anuncia igual, por su etiqueta y su detalle: el icono es decorativo y no se anuncia, como el icono de delante del Button. Lleva los colores del icono del segmento (`segmented-button-item.<situación>.icon`), los mismos que el de `config.type` `icon`.
 - Con `config.type` `image`, la imagen es lo único que identifica la opción a la vista, así que no es decorativa: es como el icono solo, con `data.label` como nombre accesible del segmento y sin nombre propio (se anuncia una vez, por el segmento). Por eso solo vale si cada imagen identifica la opción sin texto. WCAG 1.4.3 exime el texto de un logotipo, pero el logotipo tiene que verse: el azul de Coppel da 1,94:1 sobre el fondo oscuro del TopBar (`top-bar.guia.md`, Decisiones del 25/11/2026), así que en Coppel Dark, en todos los segmentos, va su versión para fondo oscuro (`data.imageOnDark`), obligatoria con un logotipo. Con `config.type` `image` no hay énfasis primario: En Coppel Dark, el relleno de marca del elegido es claro (`segmented-button-item.emphasized.bg.*`: #758BEC, #A1AFEF y #CAD2F3) y ningún logotipo llega a 3:1 en los tres estados: el blanco da 3,15:1 en reposo, 2,12:1 con el cursor y 1,50:1 al pulsar; el azul `color.blue.500`, 2,22:1, 3,30:1 y 4,68:1. La imagen no se tiñe con la situación: el elegido lo sigue marcando la caja con borde.
 - Con la etiqueta partida en dos líneas, el lector de pantalla la lee de una vez, como una sola etiqueta, y lo que se pulsa sigue siendo el segmento entero, que crece con ella.
-- El elegido no depende del color: lo marca el borde de su caja, `segmented-button-item.selected.border`, que da al menos 4,15:1 en Coppel Light y 4,04:1 en Coppel Dark contra el carril y contra su propio fondo (WCAG 1.4.11). Con el énfasis primario, el relleno de marca da al menos 5,47:1 y 5,52:1 contra el carril; la etiqueta sobre él, al menos 5,47:1 y 5,28:1.
+- El elegido no depende del color: lo marca el borde de su caja, `segmented-button-item.selected.border`, que da al menos 4,15:1 en Coppel Light y 4,04:1 en Coppel Dark contra el carril y contra su propio fondo (WCAG 1.4.11). Con el énfasis primario, el relleno de marca da al menos 5,47:1 y 5,52:1 contra el carril; la etiqueta sobre él, al menos 7,01:1 y 5,28:1.
 - La etiqueta y el detalle sin elegir, en `text.body.secondary` sobre el carril, dan 6,91:1 y 8,49:1; con el cursor y al pulsar, en `text.body.default`, al menos 7,85:1 y 10,58:1. El detalle es de 12 px y cumple el 4,5:1 del texto normal. El borde del contenedor, en `field.border.strong`, da al menos 3,22:1 y 4,04:1 contra el carril y las cuatro superficies: es el límite del control.
 - El anillo de foco va por fuera del segmento, separado por `focus.offset`, en el aire del carril (`segmented-button.padding`, que se hace de 4 para que quepa), y da 5,47:1 y 5,52:1 contra el carril. Por dentro no valdría: sobre el relleno de marca, `focus.color.default` es el mismo azul (1,00:1 en los dos temas).
 - El icono de delante y la imagen no son partes que se pulsen aparte: el área es el segmento entero.
@@ -1160,7 +1160,7 @@ Contenido íntegro de `componentes/segmented-button/segmented-button.contrato.js
 | **Fichero** | **SHA-1** |
 |---|---|
 | `componentes/segmented-button/segmented-button.contrato.json` | `d0cafa97d877d14e3753e0ff81a228dd15f23278` |
-| `componentes/segmented-button/segmented-button.guia.md` | `c82ac4789839f6dd8722e236c8e1ef1686dbf071` |
+| `componentes/segmented-button/segmented-button.guia.md` | `cf0f8f66d4f31f9c701aa34b73d03d1029055aa0` |
 | `componentes/segmented-button/segmented-button.android.md` | `27643837daaa1d4ca4acb7f440052abd0b1cb2b2` |
 | `tokens/componentes/segmented-button.tokens.json` | `e992fe581f9e66556b7d13923a36affbebc4455a` |
 | `componentes/segmented-button-item/segmented-button-item.contrato.json` | `15fca4bf463b4b4552d3cc4ad6f37575776f8cdc` |

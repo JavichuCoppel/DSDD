@@ -273,9 +273,9 @@ Ninguna.
 | `pagination-item.selected.bg.hover` | color | `action.secondary.border.hover` | #1430A9 | #A1AFEF | — |
 | `pagination-item.selected.bg.active` | color | `action.secondary.border.active` | #102375 | #CAD2F3 | — |
 | `pagination-item.selected.bg.disabled` | color | `action.primary.bg.disabled` | #A0A0A0 | #4A4A4A | — |
-| `pagination-item.selected.text.default` | color | `text.body.inverse` | #E3E3E3 | #081754 | — |
-| `pagination-item.selected.text.hover` | color | `text.body.inverse` | #E3E3E3 | #081754 | — |
-| `pagination-item.selected.text.active` | color | `text.body.inverse` | #E3E3E3 | #081754 | — |
+| `pagination-item.selected.text.default` | color | `text.body.inverse` | #FFFFFF | #081754 | — |
+| `pagination-item.selected.text.hover` | color | `text.body.inverse` | #FFFFFF | #081754 | — |
+| `pagination-item.selected.text.active` | color | `text.body.inverse` | #FFFFFF | #081754 | — |
 | `pagination-item.selected.text.disabled` | color | `action.primary.text.disabled` | #FFFFFF | #8C8C8C | — |
 | `pagination-item.selected.border.default` | color | `action.secondary.border.default` | #1C42E8 | #758BEC | — |
 | `pagination-item.selected.border.hover` | color | `action.secondary.border.hover` | #1430A9 | #A1AFEF | — |
@@ -586,7 +586,7 @@ Guía de voz: contenido/escritura.
 - La elipsis no se enfoca ni se anuncia. En `compact`, «Página 3 de 10» se lee como texto entre las dos flechas.
 - Tab recorre las flechas y los números en el orden de lectura; Intro (y Espacio, si es un botón) activa el que tiene el foco (`activate`).
 - La página actual no depende solo del color: la píldora rellena y el número en seminegrita.
-- Contraste, medido con los tokens en Coppel Light y en Coppel Dark: el número de la página actual sobre su relleno, 5,47:1 o más en Light y 5,28:1 o más en Dark; el relleno contra las superficies, 4,24:1 o más en los dos temas y en sus tres estados. El número de las demás páginas usa `text.body.default` y la elipsis, `text.body.secondary`, los dos con 4,5:1 sobre las tres superficies.
+- Contraste, medido con los tokens en Coppel Light y en Coppel Dark: el número de la página actual sobre su relleno, 7,01:1 o más en Light y 5,28:1 o más en Dark; el relleno contra las superficies, 4,24:1 o más en los dos temas y en sus tres estados. El número de las demás páginas usa `text.body.default` y la elipsis, `text.body.secondary`, los dos con 4,5:1 sobre las tres superficies.
 - Está comprobado con `validar.mjs` (texto sobre fondo, anillo de foco y roles) y con una sonda propia del relleno contra las superficies. No se ha probado con lector de pantalla: esta guía no lo certifica.
 
 ### En Web
@@ -968,7 +968,7 @@ Contenido íntegro de `componentes/pagination/pagination.contrato.json`, con SHA
 | **Fichero** | **SHA-1** |
 |---|---|
 | `componentes/pagination/pagination.contrato.json` | `9673dfbcb76162749ad1c696b638b4c753748e28` |
-| `componentes/pagination/pagination.guia.md` | `531f2daca628fd305fe4b9c13761a961303d7423` |
+| `componentes/pagination/pagination.guia.md` | `ae99728f5a77db4e23b49dbee211fc9e7de08105` |
 | `componentes/pagination/pagination.web.md` | `771678b8dcb7143559cf3f54f2a1d80326d78370` |
 | `tokens/componentes/pagination.tokens.json` | `d8691e6d04e0ab0b42b8d11c0a6f3ca69e0c5dbd` |
 | `componentes/pagination-item/pagination-item.contrato.json` | `f3121eacfd8c76ec3649a3e905d4c0e3ed9cdcd7` |

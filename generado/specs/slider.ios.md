@@ -220,8 +220,8 @@ Con «reducir movimiento», el pulgar salta a su sitio sin transición.
 | `slider.stop.bg.disabled` | color | `action.primary.bg.disabled` | #A0A0A0 | #4A4A4A | Color de los puntos de fin con state.disabled. |
 | `slider.mark.track.default` | color | `indicator.fill` | #1C42E8 | #758BEC | Color de una marca sobre la pista. |
 | `slider.mark.track.disabled` | color | `action.primary.bg.disabled` | #A0A0A0 | #4A4A4A | Color de una marca sobre la pista con state.disabled. |
-| `slider.mark.fill.default` | color | `text.body.inverse` | #E3E3E3 | #081754 | Color de una marca sobre el relleno. |
-| `slider.mark.fill.disabled` | color | `text.body.inverse` | #E3E3E3 | #081754 | Color de una marca sobre el relleno con state.disabled. |
+| `slider.mark.fill.default` | color | `text.body.inverse` | #FFFFFF | #081754 | Color de una marca sobre el relleno. |
+| `slider.mark.fill.disabled` | color | `text.body.inverse` | #FFFFFF | #081754 | Color de una marca sobre el relleno con state.disabled. |
 | `slider.thumb.bg.default` | color | `action.secondary.border.default` | #1C42E8 | #758BEC | Color del pulgar en reposo: el del relleno. |
 | `slider.thumb.bg.hover` | color | `action.secondary.border.hover` | #1430A9 | #A1AFEF | Color del pulgar con el cursor encima. |
 | `slider.thumb.bg.active` | color | `action.secondary.border.active` | #102375 | #CAD2F3 | Color del pulgar mientras se pulsa o se arrastra. |
@@ -279,7 +279,7 @@ Guía de voz: contenido/escritura. Límites: `label`, como mucho 4 palabras.
 | `slider.limit.text.default` | Coppel Light | 8,86:1 | 6,91:1 | 5,35:1 |
 | `slider.limit.text.default` | Coppel Dark | 6,62:1 | 8,49:1 | 6,62:1 |
 
-Una marca sobre el relleno (`slider.mark.fill.default`) da 5,47:1 en Coppel Light y 5,28:1 en Coppel Dark contra él.
+Una marca sobre el relleno (`slider.mark.fill.default`) da 7,01:1 en Coppel Light y 5,28:1 en Coppel Dark contra él.
 
 - El tema lo ponen los tokens: el componente no tiene propiedad de tema.
 
@@ -864,6 +864,6 @@ Contenido íntegro de `componentes/slider/slider.contrato.json`, con SHA-1 `1915
 | **Fichero** | **SHA-1** |
 |---|---|
 | `componentes/slider/slider.contrato.json` | `191520e2342eaf651c788892f43b84cb2c14079d` |
-| `componentes/slider/slider.guia.md` | `f867e3398a40c8c7664691b43347083bba537135` |
+| `componentes/slider/slider.guia.md` | `b6c011947914292a311dca72c8e16957cb8ea6be` |
 | `componentes/slider/slider.ios.md` | `885ba67c5dc96eea70aada4fd83af551c8d581ea` |
 | `tokens/componentes/slider.tokens.json` | `37adf2badaf7ef9665c5f70a9bccc5583de9688a` |

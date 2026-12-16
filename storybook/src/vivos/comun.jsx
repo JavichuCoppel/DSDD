@@ -55,6 +55,17 @@ const ACCESIBLES = /^(data-testid|aria-label|hint|accessibilityLabel|decorative|
 export const accesibles = (a) => Object.fromEntries(Object.entries(a || {}).filter(([k, v]) => ACCESIBLES.test(k) && k !== 'label' && v !== undefined && v !== ''))
 export const de = (contrato, seccion, nombre) => contrato[seccion].find((x) => x.name === nombre)
 
+// El punto de partida del teclado: la cobertura enfoca este botón y pulsa Tab para llegar al componente con foco de teclado
+// (:focus-visible), que un focus() por script no da. Uno solo y discreto, con un texto que se entiende en la documentación.
+export function Antes() {
+  return (
+    <button type="button" data-dsdd-antes="" className="dsdd-antes"
+      style={{ font: 'inherit', fontSize: '0.75rem', color: 'inherit', opacity: 0.7, background: 'none', border: '1px dashed currentColor', borderRadius: 4, padding: '2px 8px', cursor: 'default' }}>
+      Empieza aquí con Tab
+    </button>
+  )
+}
+
 // Una rejilla con un ejemplar por valor, con el valor debajo
 export function Rejilla({ items }) {
   return (

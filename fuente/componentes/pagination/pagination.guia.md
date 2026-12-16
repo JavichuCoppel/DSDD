@@ -98,7 +98,7 @@ numbered: Página 1 de 20
 - La elipsis no se enfoca ni se anuncia. En `compact`, «Página 3 de 10» se lee como texto entre las dos flechas.
 - Tab recorre las flechas y los números en el orden de lectura; Intro (y Espacio, si es un botón) activa el que tiene el foco (`activate`).
 - La página actual no depende solo del color: la píldora rellena y el número en seminegrita.
-- Contraste, medido con los tokens en Coppel Light y en Coppel Dark: el número de la página actual sobre su relleno, 5,47:1 o más en Light y 5,28:1 o más en Dark; el relleno contra las superficies, 4,24:1 o más en los dos temas y en sus tres estados. El número de las demás páginas usa `text.body.default` y la elipsis, `text.body.secondary`, los dos con 4,5:1 sobre las tres superficies.
+- Contraste, medido con los tokens en Coppel Light y en Coppel Dark: el número de la página actual sobre su relleno, 7,01:1 o más en Light y 5,28:1 o más en Dark; el relleno contra las superficies, 4,24:1 o más en los dos temas y en sus tres estados. El número de las demás páginas usa `text.body.default` y la elipsis, `text.body.secondary`, los dos con 4,5:1 sobre las tres superficies.
 - Está comprobado con `validar.mjs` (texto sobre fondo, anillo de foco y roles) y con una sonda propia del relleno contra las superficies. No se ha probado con lector de pantalla: esta guía no lo certifica.
 
 ## Decisiones

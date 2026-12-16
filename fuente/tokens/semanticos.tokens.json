@@ -149,7 +149,7 @@
       },
       "inverse": {
         "$type": "color",
-        "$value": "{color.grey.100}",
+        "$value": "{color.base.white}",
         "$description": "Encabezado sobre una superficie invertida"
       }
     },
@@ -161,7 +161,7 @@
       },
       "inverse": {
         "$type": "color",
-        "$value": "{color.grey.100}",
+        "$value": "{color.base.white}",
         "$description": "Texto de cuerpo sobre una superficie invertida"
       },
       "secondary": {
@@ -347,6 +347,11 @@
           "$type": "color",
           "$value": "{color.green.300}",
           "$description": "Icono de éxito suave"
+        },
+        "inverse": {
+          "$type": "color",
+          "$value": "{color.green.300}",
+          "$description": "Icono de éxito sobre una superficie invertida (surface.inverse.default)"
         }
       },
       "error": {
@@ -369,6 +374,11 @@
           "$type": "color",
           "$value": "{color.red.300}",
           "$description": "Icono de error suave"
+        },
+        "inverse": {
+          "$type": "color",
+          "$value": "{color.red.300}",
+          "$description": "Icono de error sobre una superficie invertida (surface.inverse.default)"
         }
       },
       "warning": {
@@ -391,6 +401,11 @@
           "$type": "color",
           "$value": "{color.orange.300}",
           "$description": "Icono de advertencia suave"
+        },
+        "inverse": {
+          "$type": "color",
+          "$value": "{color.orange.300}",
+          "$description": "Icono de advertencia sobre una superficie invertida (surface.inverse.default)"
         }
       },
       "information": {
@@ -413,6 +428,11 @@
           "$type": "color",
           "$value": "{color.sky.300}",
           "$description": "Icono informativo suave"
+        },
+        "inverse": {
+          "$type": "color",
+          "$value": "{color.sky.300}",
+          "$description": "Icono de información sobre una superficie invertida (surface.inverse.default)"
         }
       }
     },
@@ -1306,8 +1326,8 @@
       },
       "hover": {
         "$type": "color",
-        "$value": "{color.grey.700}",
-        "$description": "Borde con el cursor encima."
+        "$value": "{border.contrast}",
+        "$description": "Borde con el cursor encima: el gris de más contraste, para que se distinga del reposo."
       },
       "focus": {
         "$type": "color",

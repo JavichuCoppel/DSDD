@@ -4,7 +4,7 @@
 import React, { useState } from 'react'
 import { DsToast, DsToastRegion, DsButton } from '@coppel/dsdd/componentes'
 import contrato from '@fuente/componentes/toast/toast.contrato.json'
-import { decoradores, accesibles, control, de, anotar } from './comun.jsx'
+import { decoradores, accesibles, control, de, anotar, Antes } from './comun.jsx'
 
 const variant = de(contrato, 'config', 'variant')
 const persistent = de(contrato, 'config', 'persistent')
@@ -48,7 +48,7 @@ export const historias = {
     decorators: decoradores,
     render: (a) => (
       <div style={{ minHeight: 240, display: 'flex', alignItems: 'flex-start', gap: 16 }}>
-        <button type="button" data-dsdd-antes="">Antes</button>
+        <Antes />
         {a.conEstado ? <ConEstado a={a} /> : aviso(a)}
         <DsToastRegion />
       </div>

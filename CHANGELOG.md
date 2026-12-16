@@ -4,6 +4,23 @@ Lo escribe `npm run semver -- --escribir vX.Y.Z` antes de cada tag: qué cambió
 componente y subrutas del paquete) y qué versión exigía. La historia contada de cada versión está en Novedades
 (`fuente/paginas/empezar/novedades.md`).
 
+## v11.2.0 (15/12/2026)
+
+Desde v11.1.1; exigía MINOR.
+
+- MINOR · token nuevo: `icon.states.success.inverse`
+- MINOR · token nuevo: `icon.states.error.inverse`
+- MINOR · token nuevo: `icon.states.warning.inverse`
+- MINOR · token nuevo: `icon.states.information.inverse`
+- PATCH · valor cambiado: `text.heading.inverse`
+- PATCH · valor cambiado: `text.body.inverse`
+- PATCH · valor cambiado: `field.border.hover`
+- PATCH · valor cambiado: `coppel-dark:field.border.hover`
+- PATCH · valor cambiado: `coppel-dark:icon.states.success.inverse`
+- PATCH · valor cambiado: `coppel-dark:icon.states.error.inverse`
+- PATCH · valor cambiado: `coppel-dark:icon.states.warning.inverse`
+- PATCH · valor cambiado: `coppel-dark:icon.states.information.inverse`
+
 ## v11.1.1 (15/12/2026)
 
 Desde v11.1.0; exigía PATCH.

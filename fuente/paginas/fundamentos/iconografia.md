@@ -119,6 +119,7 @@ El grosor es **1,5 px a 24 px** de lado (se escala con el icono). Los iconos de 
 | Sobre fondo oscuro | `icon.inverse` | Blanco |
 | Mensajes y estados | `icon.states.*` | Según el estado |
 | Sobre el fondo suave de un estado | `icon.states.*.deep` sobre `surface.states.*.subtle` | El profundo del mismo tono |
+| De un estado, sobre la superficie invertida | `icon.states.*.inverse` sobre `surface.inverse.default` | El claro del mismo tono en Coppel Light y el oscuro en Coppel Dark |
 
 Usen un solo color principal. Se cambia solo para estados de mensajes, modales informativos o interacciones.
 
