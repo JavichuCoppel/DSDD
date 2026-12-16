@@ -283,7 +283,7 @@
     {
       "id": "checkbox-group",
       "nombre": "CheckboxGroup",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "categoria": "inputs",
       "descripcion": "Permite marcar varias opciones de una lista, con su leyenda, su texto de ayuda y su error, y si hace falta una casilla madre que las marca todas. Cada opción es un Checkbox.",
       "plataformas": {
@@ -363,7 +363,7 @@
     {
       "id": "date-picker",
       "nombre": "DatePicker",
-      "version": "0.2.3",
+      "version": "0.2.4",
       "categoria": "inputs",
       "descripcion": "Campo para elegir un día, normalmente futuro (una entrega, una cita, un pago): se escribe en DD/MM/AAAA o se elige en un calendario que abre su botón, con la etiqueta encima, su texto de ayuda y su error.",
       "plataformas": {

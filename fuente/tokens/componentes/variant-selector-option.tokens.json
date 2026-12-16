@@ -181,12 +181,12 @@
         },
         "hover": {
           "$type": "color",
-          "$value": "{border.states.error.deep}",
+          "$value": "{icon.states.error.strong}",
           "$description": "Borde, con el cursor encima."
         },
         "active": {
           "$type": "color",
-          "$value": "{border.states.error.deep}",
+          "$value": "{border.contrast}",
           "$description": "Borde, al pulsar."
         },
         "disabled": {
@@ -293,12 +293,12 @@
         },
         "hover": {
           "$type": "color",
-          "$value": "{border.states.error.deep}",
+          "$value": "{icon.states.error.strong}",
           "$description": "Anillo exterior de la muestra, separado de ella por swatch-ring-offset, con el cursor encima."
         },
         "active": {
           "$type": "color",
-          "$value": "{border.states.error.deep}",
+          "$value": "{border.contrast}",
           "$description": "Anillo exterior de la muestra, separado de ella por swatch-ring-offset, al pulsar."
         },
         "disabled": {
@@ -327,11 +327,16 @@
       }
     },
     "sold-out": {
-      "$description": "Lo que marca una opción agotada, además de los valores disabled de su grupo.",
+      "$description": "Lo que marca una opción agotada, además de los valores disabled de su grupo. Con el grupo deshabilitado, la agotada se apaga como las demás: el nombre, «Agotada» y la línea, en unselected.text.disabled.",
       "line": {
         "$type": "color",
         "$value": "{text.body.default}",
-        "$description": "El tachado: una línea de esquina a esquina sobre toda la opción. Con su borde, da 4,22:1 o más en Coppel Light y 3,69:1 o más en Coppel Dark sobre cualquier muestra atenuada."
+        "$description": "El tachado de una muestra, de color o de imagen: una línea de esquina a esquina. Con su borde, da 4,22:1 o más en Coppel Light y 3,69:1 o más en Coppel Dark sobre cualquier muestra atenuada."
+      },
+      "text-line": {
+        "$type": "color",
+        "$value": "{text.body.secondary}",
+        "$description": "El tachado de una caja de texto: una línea de esquina a esquina, en el mismo gris que el nombre y «Agotada». 5,35:1 en Coppel Light y 4,32:1 en Coppel Dark sobre el fondo de la opción. Sobre una muestra bajaría a 2,64:1, y por eso la muestra lleva sold-out.line."
       },
       "halo": {
         "$type": "color",
@@ -341,7 +346,7 @@
       "text": {
         "$type": "color",
         "$value": "{text.body.secondary}",
-        "$description": "«Agotada», en el lugar del precio."
+        "$description": "El nombre de una opción de texto agotada y «Agotada», en el lugar del precio. 5,35:1 en Coppel Light y 4,32:1 en Coppel Dark sobre el fondo de la opción."
       }
     },
     "radius": {

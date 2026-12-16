@@ -41,6 +41,15 @@
 PINTORES['alert'] = { pintar: pintarAlerta, leer: function(form) { return { variant: form.variant.value, size: (form.size||{}).value || 'md', icon: !!(form.icon&&form.icon.checked), title: !!(form.elements&&form.elements.title&&form.elements.title.checked), close: !!(form.close&&form.close.checked), link: !!(form.link&&form.link.checked) }; } };
 // @pintor:alert:fin
 
+// @pintor:campo-flota
+  // Lo que se abre flota sobre la ayuda y no la mueve: los dos van en la misma celda (.vp-campo-flota). En Anatomía, la clase los pone uno
+  // debajo del otro para que se vean las dos partes
+  function flotar(capa, pie) {
+    var f = document.createElement('div'); f.className = 'vp-campo-flota'; capa.classList.add('vp-campo-capa'); f.appendChild(capa);
+    if (pie.textContent) f.appendChild(pie); return f;
+  }
+// @pintor:campo-flota:fin
+
 // @pintor:campo
   function pintarCampo(id, f) {
     var comp = (D.componentes || {})[id]; if (!comp) return null;
@@ -60,7 +69,7 @@ PINTORES['alert'] = { pintar: pintarAlerta, leer: function(form) { return { vari
     var area = id === 'text-area', pv = num(tk(pre + 'padding-vertical'));
     // SearchField (15/11/2026): sin etiqueta salvo con «label», lupa fija al principio, borrar con texto y botón de buscar con «submit»
     var busca = id === 'search-field';
-    var etiquetaTxt = busca ? (f.texto && f.texto !== v ? f.texto : 'Buscar productos') : f.texto || (sel ? 'Estado de entrega' : area ? 'Indicaciones de entrega' : ({ password: 'Contraseña', currency: 'Monto' })[v] || 'Correo electrónico'), lt = num(tk(id + '.label-font-size'));
+    var etiquetaTxt = busca ? (f.texto && f.texto !== v ? f.texto : 'Buscar productos') : f.texto || (sel ? 'Estado de entrega' : area ? 'Indicaciones de entrega' : ({ password: 'Crea tu contraseña', currency: 'Monto del abono' })[v] || 'Correo electrónico'), lt = num(tk(id + '.label-font-size'));
     cab.appendChild(texto('label', etiquetaTxt, id + '.label.text.' + (apagado ? 'disabled' : 'default'), lt, id + '.label-font-weight'));
     if (f.required) cab.appendChild(texto('required-indicator', '*', id + '.label.text.' + (apagado ? 'disabled' : 'default'), lt, id + '.label-font-weight'));
     if (num(tk(id + '.label-gap')) !== null) cab.style.marginBottom = tk(id + '.label-gap') + 'px';
@@ -104,7 +113,7 @@ PINTORES['alert'] = { pintar: pintarAlerta, leer: function(form) { return { vari
     if (busca) {
       var fila = document.createElement('div'); fila.className = 'vp-busca-fila'; fila.style.gap = (sep !== null ? sep : 8) + 'px';
       caja.style.flex = '1 1 auto'; caja.style.minWidth = '0'; fila.appendChild(caja);
-      var cc = texto('cancel-button', 'Cancelar', id + '.cancel.text.default', letra, id + '.font-weight'); cc.classList.add('vp-solo-ios');
+      var cc = texto('cancel-button', 'Cancelar', id + '.cancel.text.' + (apagado ? 'disabled' : 'default'), letra, id + '.font-weight'); cc.classList.add('vp-solo-ios');
       fila.appendChild(cc); r.appendChild(fila);
     } else r.appendChild(caja);
     // La lista abierta del Select, con cuatro opciones: la primera con el cursor y la segunda elegida
@@ -117,17 +126,16 @@ PINTORES['alert'] = { pintar: pintarAlerta, leer: function(form) { return { vari
       if (num(tk(id + '.list.radius')) !== null) li.style.borderRadius = tk(id + '.list.radius') + 'px';
       li.style.padding = (num(tk(id + '.list.padding-vertical')) || 0) + 'px 0'; li.style.marginTop = (num(tk(id + '.list.gap')) || 0) + 'px'; li.style.boxShadow = '0 4px 12px rgba(0,0,0,0.16)'; li.style.overflow = 'hidden';
       ['Jalisco', 'Nuevo León', 'Querétaro', 'Sinaloa'].forEach(function (t, i) { var o = pintarOpcion('select-option', { variant: i === 1 ? 'selected' : 'unselected', size: f.size, estado: i === 0 ? 'hover' : 'default', texto: t }); if (o) li.appendChild(o); });
-      r.appendChild(lf);
     }
     var pie = document.createElement('div'), ht = num(tk(id + '.helper-font-size')); pie.className = 'vp-campo-pie';
     if (num(tk(id + '.helper-gap')) !== null) pie.style.marginTop = tk(id + '.helper-gap') + 'px';
     if (error) {
       var te = texto('error-text', '', id + '.error.text', ht, id + '.font-weight'); var ie = icono('alert-info', num(tk(id + '.helper-icon')) || 16); ie.style.color = color(tk(id + '.error.icon')) || ''; ie.style.flex = 'none';
-      var tt = document.createElement('span'); tt.textContent = sel ? 'Elige el estado al que enviamos tu pedido' : area ? 'Cuéntanos en al menos 10 caracteres cómo llegar' : 'Escribe un correo completo, como ana@correo.com'; te.appendChild(ie); te.appendChild(tt); pie.appendChild(te);
-    } else if (f.helper) pie.appendChild(texto('helper-text', sel ? 'Calculamos el envío con el estado' : area ? 'Ayuda al repartidor a encontrar tu casa' : 'Te enviaremos aquí la confirmación', id + '.helper.text.' + (apagado ? 'disabled' : 'default'), ht, id + '.font-weight'));
+      var tt = document.createElement('span'); tt.textContent = sel ? 'Elige el estado al que enviamos tu pedido' : area ? 'Cuéntanos en al menos 10 caracteres cómo llegar' : ({ password: 'Escribe al menos 8 caracteres, con un número', currency: 'Escribe un monto, como 250.00' })[v] || 'Escribe un correo completo, como ana@correo.com'; te.appendChild(ie); te.appendChild(tt); pie.appendChild(te);
+    } else if (f.helper) pie.appendChild(texto('helper-text', sel ? 'Calculamos el envío con el estado' : area ? 'Ayuda al repartidor a encontrar tu casa' : ({ password: 'Usa 8 caracteres o más, con un número', currency: 'Escribe cuánto quieres abonar' })[v] || 'Te enviaremos aquí la confirmación', id + '.helper.text.' + (apagado ? 'disabled' : 'default'), ht, id + '.font-weight'));
     else pie.appendChild(document.createElement('span'));
     if (f.counter) pie.appendChild(texto('counter', (vacio ? 0 : valor.length) + (area ? '/200' : '/50'), id + '.helper.text.' + (apagado ? 'disabled' : 'default'), ht, id + '.font-weight'));
-    if (pie.textContent) r.appendChild(pie);
+    if (abierto && !apagado) r.appendChild(flotar(lf, pie)); else if (pie.textContent) r.appendChild(pie);
     if (apagado) r.setAttribute('aria-disabled', 'true');
     return r;
   }
@@ -218,7 +226,7 @@ PINTORES['number-field'] = { pintar: pintarNumero, leer: function(form) { return
     e.style.color = color(tk(id + '.text.' + (apagado ? 'disabled' : est))) || color(tk(id + '.text.default')) || '';
     if (num(tk(pre + 'font-size')) !== null) e.style.fontSize = tk(pre + 'font-size') + 'px'; if (lh !== null) e.style.lineHeight = lh;
     e.style.fontWeight = tk(id + (elegida ? '.selected-font-weight' : '.font-weight')) || ''; o.appendChild(e);
-    if (elegida) { var c = parte(icono('check', num(tk(pre + 'icon')) || 20), 'check-icon'); c.style.color = color(tk(id + '.check.icon')) || ''; c.style.display = 'flex'; c.style.flex = 'none'; o.appendChild(c); }
+    if (elegida) { var c = parte(icono('check', num(tk(pre + 'icon')) || 20), 'check-icon'); c.style.color = color(tk(id + '.check.icon' + (apagado ? '-disabled' : ''))) || ''; c.style.display = 'flex'; c.style.flex = 'none'; o.appendChild(c); }
     if (apagado) o.setAttribute('aria-disabled', 'true');
     return o;
   }
@@ -1380,7 +1388,6 @@ PINTORES['selection-card'] = { pintar: pintarSeleccion, leer: function(form) { r
         meter(c);
       }
       rejilla.appendChild(dias); cal.appendChild(rejilla);
-      r.appendChild(cal);
     }
     var pie = document.createElement('div'), ht = num(tk(id + '.helper-font-size')); pie.className = 'vp-campo-pie';
     if (num(tk(id + '.helper-gap')) !== null) pie.style.marginTop = tk(id + '.helper-gap') + 'px';
@@ -1388,7 +1395,7 @@ PINTORES['selection-card'] = { pintar: pintarSeleccion, leer: function(form) { r
       var te = texto('error-text', '', id + '.error.text', ht, id + '.font-weight'); var ie = icono('alert-info', num(tk(id + '.helper-icon')) || 16); ie.style.color = color(tk(id + '.error.icon')) || ''; ie.style.flex = 'none';
       var tt = document.createElement('span'); tt.textContent = 'Elige un día entre el 13 y el 31 de agosto'; te.appendChild(ie); te.appendChild(tt); pie.appendChild(te);
     } else if (f.helper) pie.appendChild(texto('helper-text', 'Entre el 13 y el 31 de agosto', id + '.helper.text.' + (apagado ? 'disabled' : 'default'), ht, id + '.font-weight'));
-    if (pie.textContent) r.appendChild(pie);   // debajo del calendario, como la lista del Select: así el número de la ayuda no lo tapa en Anatomía
+    if (conCal) r.appendChild(flotar(cal, pie)); else if (pie.textContent) r.appendChild(pie);
     if (apagado) r.setAttribute('aria-disabled', 'true');
     return r;
   }
@@ -2447,8 +2454,8 @@ PINTORES['button'] = { pintar: pintarBoton, leer: function(form) { return { vari
   //   swatchImage, el círculo lleva una imagen (image-swatch) en lugar del color: aquí, unas vetas de madera de dos marrones de la paleta
   //   primitiva sobre swatch.placeholder, el relleno de espera, porque el site no carga imágenes (como la muestra con imagen del Tag).
   // - El precio es un Price sm (pintarPrecio, con sus tokens): regular o, con sale, sale. En la agotada, «Agotada» ocupa su lugar.
-  // - La agotada se pinta con los valores disabled de su grupo y el tachado encima: una línea de esquina a esquina con su borde del color
-  //   de la superficie, en un SVG sin eventos. La muestra y el Price se atenúan con disabled-opacity: son datos sin color de deshabilitado.
+  // - La agotada lleva el fondo y el borde disabled de su grupo, el nombre y «Agotada» en sold-out.text y el tachado, en la caja por detrás del nombre y en la muestra encima: una línea de
+  //   esquina a esquina con su borde, en un SVG sin eventos, gris en la caja y oscura en la muestra. Deshabilitada, se apaga entera. La muestra y el Price se atenúan con disabled-opacity: son datos sin color de deshabilitado.
   // Solo usa lo que ya usan los demás pintores: D, T, color, num, SVG y pintarPrecio.
   function pintarOpcionVariante(id, f) {
     var comp = (D.componentes || {})[id]; if (!comp) return null;
@@ -2480,7 +2487,7 @@ PINTORES['button'] = { pintar: pintarBoton, leer: function(form) { return { vari
       var svg = document.createElementNS(SVG, 'svg');
       svg.setAttribute('class', 'vp-parte vp-variante-tachado'); svg.setAttribute('data-parte', 'sold-out-line'); svg.setAttribute('aria-hidden', 'true');
       svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('preserveAspectRatio', 'none');
-      [[color(tk('sold-out.halo')), linea + 2 * halo], [color(tk('sold-out.line')), linea]].forEach(function (trazo) {
+      [[color(tk('sold-out.halo')), linea + 2 * halo], [color(tk(f.estado === 'disabled' ? 'unselected.text.disabled' : esMuestra ? 'sold-out.line' : 'sold-out.text-line')), linea]].forEach(function (trazo) {
         var l = document.createElementNS(SVG, 'line');
         l.setAttribute('x1', '0'); l.setAttribute('y1', '100'); l.setAttribute('x2', '100'); l.setAttribute('y2', '0');
         l.setAttribute('stroke', trazo[0] || 'none'); l.setAttribute('stroke-width', trazo[1]); l.setAttribute('vector-effect', 'non-scaling-stroke');
@@ -2522,15 +2529,15 @@ PINTORES['button'] = { pintar: pintarBoton, leer: function(form) { return { vari
     if (num(tk('radius')) !== null) opcion.style.borderRadius = tk('radius') + 'px';
     if (num(tk('line-height')) !== null) opcion.style.lineHeight = tk('line-height');
     ponerFoco(opcion);
-    var etiqueta = crear('span', 'vp-parte', 'label'); etiqueta.textContent = nombre; etiqueta.style.color = colorDe('text') || '';
+    var etiqueta = crear('span', 'vp-parte', 'label'); etiqueta.textContent = nombre; etiqueta.style.color = (agotada && f.estado !== 'disabled' ? color(tk('sold-out.text')) : colorDe('text')) || '';
     if (num(tk('font-weight')) !== null) etiqueta.style.fontWeight = tk('font-weight');
     if (num(tk('font-size')) !== null) etiqueta.style.fontSize = tk('font-size') + 'px';
     opcion.appendChild(etiqueta);
     if (f.price) {
       var debajo;
       if (agotada) {
-        debajo = crear('span', 'vp-parte', 'sold-out-text'); debajo.textContent = 'Agotada';
-        debajo.style.color = color(tk('sold-out.text')) || '';
+        debajo = crear('span', 'vp-parte', 'sold-out-text'); debajo.textContent = 'Agotada'; if (num(tk('font-weight')) !== null) debajo.style.fontWeight = tk('font-weight');
+        debajo.style.color = etiqueta.style.color;
         if (num(tk('sold-out-font-size')) !== null) debajo.style.fontSize = tk('sold-out-font-size') + 'px';
       } else {
         // El Price compuesto: sus tokens, no unos propios (regla 31). Su raíz pasa a ser la parte price de la opción
@@ -2539,7 +2546,11 @@ PINTORES['button'] = { pintar: pintarBoton, leer: function(form) { return { vari
       }
       if (debajo) { if (num(tk('text-gap')) !== null) debajo.style.marginTop = tk('text-gap') + 'px'; opcion.appendChild(debajo); }
     }
-    if (agotada) tachar(opcion);
+    // El tachado pasa por detrás del nombre y de «Agotada», que lo interrumpen con un contorno del color del fondo
+    if (agotada) {
+      [].forEach.call(opcion.children, function (e) { e.style.zIndex = 1; e.style.paintOrder = 'stroke fill'; e.style.webkitTextStroke = 2 * (num(tk('sold-out-line-width')) || 2) + 'px ' + (colorDe('bg') || 'transparent'); });
+      tachar(opcion);
+    }
     return opcion;
   }
 PINTORES['variant-selector-option'] = { pintar: pintarOpcionVariante, leer: function(form) { return { variant: (form.variant||{}).value||'unselected', estado: (form.estado||{}).value||'default' }; } };

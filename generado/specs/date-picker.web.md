@@ -1,6 +1,6 @@
 # DatePicker · Web
 
-**Versión del contrato:** 0.2.3 · **Categoría:** inputs · **Responsable:** Equipo DSDD · **Estado en Web:** beta · **Tecnologías:** Chakra UI
+**Versión del contrato:** 0.2.4 · **Categoría:** inputs · **Responsable:** Equipo DSDD · **Estado en Web:** beta · **Tecnologías:** Chakra UI
 
 ## Propósito y alcance
 
@@ -61,13 +61,13 @@ open required helper: Fecha de entrega
 ```
 
 1. **Etiqueta** (`label`): `data.label`, encima de la caja, en `date-picker.label.text` y en seminegrita (`date-picker.label-font-weight`).
-2. **Marca de obligatorio** (`required-indicator`): el asterisco detrás de la etiqueta, con `config.required`.
+2. **Marca de obligatorio** (`required-indicator`): el asterisco, pegado a la última palabra de la etiqueta, con `config.required`.
 3. **Caja** (`box`): el rectángulo con `date-picker.box.bg`, `date-picker.box.border`, `date-picker.box.border-width` y `date-picker.radius`. Se pulsa para escribir.
 4. **Valor** (`value`): la fecha. Mientras se escribe, en DD/MM/AAAA, que es el placeholder de la caja vacía; sin foco, en texto, con `config.displayFormat`.
 5. **Botón de calendario** (`calendar-button`): el icono `calendar` en `date-picker.action.icon`, con su halo al pasar el cursor y al pulsar. Abre y cierra el calendario.
 6. **Texto de ayuda** (`helper-text`): `data.helperText`, debajo de la caja.
 7. **Texto de error** (`error-text`): `data.errorText` con el icono de error delante, en `date-picker.error.*`. Con `state.invalid`, ocupa el lugar del texto de ayuda.
-8. **Calendario** (`calendar`): un mes, en `date-picker.calendar.bg` con su borde, su radio y la sombra `date-picker.calendar.shadow`. En web, a `date-picker.calendar.gap` debajo de la caja; en las apps, en un diálogo.
+8. **Calendario** (`calendar`): un mes, en `date-picker.calendar.bg` con su borde, su radio y la sombra `date-picker.calendar.shadow`. Su ancho es propio, el de siete días (`date-picker.size.<tamaño>.day`) más el relleno y el borde, y no el de la caja: las celdas no se estiran. En web, a `date-picker.calendar.gap` debajo de la caja, alineado a su inicio y flotando sobre la ayuda sin moverla; en las apps, en una hoja que sube desde abajo.
 9. **Mes** (`month`): el mes y el año, «agosto de 2026», en `date-picker.month.text` y en seminegrita.
 10. **Mes anterior** (`previous`): `chevron-left`, en `date-picker.nav.icon`.
 11. **Mes siguiente** (`next`): `chevron-right`, en `date-picker.nav.icon`.
@@ -91,7 +91,7 @@ open required helper: Fecha de entrega
 | `calendar-button` | control | Opcional | Sí | Botón con el icono calendar al final de la caja. Abre y cierra el calendario. Con disabled se ve apagado, y con readOnly no aparece. |
 | `helper-text` | text | Con `data.helperText` | No | Texto de apoyo debajo de la caja: el formato DD/MM/AAAA, que sigue a la vista mientras se escribe, y para qué es la fecha o entre qué días se puede elegir. |
 | `error-text` | text | Con `state.invalid` | No | Qué falta o qué está mal, con el icono de error delante, en el lugar del texto de ayuda. |
-| `calendar` | container | Con `bindings.open` | No | El calendario de un mes, con su cabecera, los días de la semana y los días. En web, en una capa debajo de la caja; en las apps, en un diálogo. |
+| `calendar` | container | Con `bindings.open` | No | El calendario de un mes, con su cabecera, los días de la semana y los días. En web, en una capa debajo de la caja, que no mueve lo demás; en las apps, en una hoja. |
 | `month` | text | Con `bindings.open` | No | El mes y el año que enseña el calendario, en texto («agosto de 2026»). Se anuncia cuando cambia. |
 | `previous` | control | Con `bindings.open` | Sí | Botón con el icono chevron-left que pasa al mes anterior. Se deshabilita en el mes de config.min. |
 | `next` | control | Con `bindings.open` | Sí | Botón con el icono chevron-right que pasa al mes siguiente. Se deshabilita en el mes de config.max. |
@@ -220,7 +220,7 @@ filled disabled helper: Deshabilitado
 | Abierto | `bindings.open`: el calendario aparece en el mes del día elegido o, sin ninguno, en el de hoy (o en el de `config.min`, si hoy queda antes). Se cierra al elegir un día, al pulsar fuera, con Escape o con el botón de calendario, sin cambiar la fecha salvo al elegir. |
 | Con fecha | La fecha en texto, en `date-picker.value.text.default`, con `config.displayFormat`. |
 | Error | `state.invalid`: borde de 2 px en `date-picker.box.border.invalid` y `data.errorText` con su icono en lugar de la ayuda. Lo activa `validation` al salir del campo: obligatorio sin fecha, una fecha que no existe (31/02/2026) o una fuera de `config.min` y `config.max`. También lo puede declarar quien usa el componente. |
-| Solo lectura | `state.readOnly`: caja en `date-picker.box.bg.read-only` y el mismo borde que el reposo. Recibe el foco y se lee, pero no se escribe y el botón de calendario no aparece; sin hover y sin error. |
+| Solo lectura | `state.readOnly`: caja en `date-picker.box.bg.read-only`, el placeholder, si está vacío, en `date-picker.value.text.placeholder-read-only`, y el mismo borde que el reposo. Recibe el foco y se lee, pero no se escribe y el botón de calendario no aparece; sin hover y sin error. |
 | Deshabilitado | `state.disabled`: gris, con el botón de calendario apagado, sin interacciones ni eventos. Gana a todos los demás estados. |
 
 Dentro del calendario, cada día tiene su situación. Ninguna depende solo del color:
@@ -259,6 +259,7 @@ Los botones de mes se apagan en `date-picker.nav.icon.disabled` en el mes de `co
 | `date-picker.box.border-width.focus` | dimension | `border-width.2` | 2px | 2px | Con foco y con error. |
 | `date-picker.value.text.default` | color | `field.text.default` | #081754 | #E3E3E3 | — |
 | `date-picker.value.text.placeholder` | color | `field.text.placeholder` | #6B6B6B | #A0A0A0 | El formato DD/MM/AAAA con la caja vacía. |
+| `date-picker.value.text.placeholder-read-only` | color | `text.body.secondary` | #4A4A4A | #B5B5B5 | El placeholder de un campo vacío de solo lectura, sobre box.bg.read-only: 6,91:1 en Coppel Light y 8,49:1 en Coppel Dark. Con field.text.placeholder se quedaba en 4,15:1 en Light. |
 | `date-picker.value.text.disabled` | color | `field.text.disabled` | #8C8C8C | #6B6B6B | — |
 | `date-picker.label.text.default` | color | `text.body.default` | #081754 | #E3E3E3 | — |
 | `date-picker.label.text.disabled` | color | `text.disabled` | #A0A0A0 | #6B6B6B | — |
@@ -300,13 +301,13 @@ Los botones de mes se apagan en `date-picker.nav.icon.disabled` en el mes de `co
 | `date-picker.day.text.disabled` | color | `text.disabled` | #A0A0A0 | #6B6B6B | Fuera de rango o no disponible: exento de contraste (WCAG 1.4.3). El no disponible lleva además el texto tachado. |
 | `date-picker.day.focus-ring` | color | `focus.color.default` | #1C42E8 | #758BEC | — |
 | `date-picker.today.border` | color | `border.selected` | #1C42E8 | #758BEC | El anillo del día de hoy: lo marca sin depender del color, con el anillo y con «hoy» en su nombre accesible. |
-| `date-picker.selected.bg.default` | color | `action.primary.bg.default` | #1C42E8 | #4866EA | — |
-| `date-picker.selected.bg.hover` | color | `action.primary.bg.hover` | #1430A9 | #1C42E8 | — |
-| `date-picker.selected.bg.active` | color | `action.primary.bg.active` | #102375 | #1430A9 | — |
+| `date-picker.selected.bg.default` | color | `indicator.fill` | #1C42E8 | #758BEC | — |
+| `date-picker.selected.bg.hover` | color | `action.secondary.border.hover` | #1430A9 | #A1AFEF | — |
+| `date-picker.selected.bg.active` | color | `action.secondary.border.active` | #102375 | #CAD2F3 | — |
 | `date-picker.selected.bg.disabled` | color | `action.primary.bg.disabled` | #A0A0A0 | #4A4A4A | — |
-| `date-picker.selected.text.default` | color | `action.primary.text.default` | #FFFFFF | #FFFFFF | — |
-| `date-picker.selected.text.hover` | color | `action.primary.text.hover` | #FFFFFF | #FFFFFF | — |
-| `date-picker.selected.text.active` | color | `action.primary.text.active` | #FFFFFF | #FFFFFF | — |
+| `date-picker.selected.text.default` | color | `text.body.inverse` | #FFFFFF | #081754 | — |
+| `date-picker.selected.text.hover` | color | `text.body.inverse` | #FFFFFF | #081754 | — |
+| `date-picker.selected.text.active` | color | `text.body.inverse` | #FFFFFF | #081754 | — |
 | `date-picker.selected.text.disabled` | color | `action.primary.text.disabled` | #FFFFFF | #8C8C8C | — |
 | `date-picker.size.sm.height` | dimension | `size.control.sm` | 32px | 32px | — |
 | `date-picker.size.sm.padding-horizontal` | dimension | `spacing.8` | 8px | 8px | — |
@@ -530,7 +531,7 @@ Sus propiedades salen del contrato con las reglas de `scripts/dsdd-figma-spec-co
 
 Si el máster se aparta de estas reglas, la diferencia se declara en el `informe-figma.md` del componente: manda el máster, y esta tabla no se corrige a mano.
 
-Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `date-picker`: 107 variables, una por token de «Tokens autorizados» salvo el que es sombra o tipografía compuesta, que en Figma es un estilo de Foundations. Nunca a un semántico ni a un valor suelto.
+Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `date-picker`: 108 variables, una por token de «Tokens autorizados» salvo el que es sombra o tipografía compuesta, que en Figma es un estilo de Foundations. Nunca a un semántico ni a un valor suelto.
 
 ## Pruebas
 
@@ -544,15 +545,21 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 15/11/2026 · **Un componente, sin hijo con `partOf`.** Hoy, elegido, fuera de rango y no disponible salen de `bindings.value`, `config.min`, `config.max`, `config.unavailableDates` y la fecha del dispositivo: nadie los declara día a día, así que el día es una parte de la anatomía (`day`, `today`, `selected-day`), como en la anatomía del date picker de Material 3, y no un contrato propio como el SelectOption. Un Calendar que se use suelto sería otro componente.
 - 15/11/2026 · **La semana empieza en lunes** (decisión de negocio del responsable del sistema de diseño), y la plataforma no lo decide: el es-MX empieza en domingo, como el kit de Android y el de iOS. Abreviaturas de tres letras, **lun, mar, mié, jue, vie, sáb, dom**: no se repiten, como sí lo hacía la «M» de martes y miércoles del kit, y son las del formato corto de la fecha.
 - 15/11/2026 · **Se escribe en DD/MM/AAAA y se lee en texto** (decisión de negocio del responsable del sistema de diseño). Con foco, la caja enseña la fecha en DD/MM/AAAA para editarla; sin foco, en texto con `config.displayFormat`: `long`, «17 de agosto de 2026», o `short`, «lun, 17 de ago». La barra se pone sola, con teclado numérico. `bindings.value` guarda AAAA-MM-DD: el formato de la pantalla no viaja con el dato.
-- 15/11/2026 · **Elegir al pulsar, sin Cancelar ni Aceptar.** Pulsar un día lo elige, cierra el calendario y devuelve el foco; Escape, pulsar fuera o el botón de calendario cierran sin cambiar nada. Es lo que hacen React Aria, Spectrum y el modo docked de Material, y ahorra un paso con un solo día. El «OK» del kit de Material servía para su modo de rango y para escribir dentro del diálogo, y aquí se escribe en la caja. Vale igual en las tres plataformas: en las apps el diálogo se cierra al elegir.
-- 15/11/2026 · **Hoy con anillo, elegido con círculo relleno y seminegrita, no disponible tachado.** Las tres señales son de forma, no solo de color (WCAG 1.4.1), como hacen Material 3 (anillo de hoy) y Spectrum (tachado de lo no disponible). El elegido usa `action.primary.*`, el azul de la acción principal, porque es lo que la persona ha hecho; hoy, `border.selected`. Fuera de rango y no disponible se diferencian por el tachado: lo segundo es una regla del producto, que puede cambiar, y conviene verlo.
+- 15/11/2026 · **Elegir al pulsar, sin Cancelar ni Aceptar.** Pulsar un día lo elige, cierra el calendario y devuelve el foco; Escape, pulsar fuera o el botón de calendario cierran sin cambiar nada. Es lo que hacen React Aria, Spectrum y el modo docked de Material, y ahorra un paso con un solo día. El «OK» del kit de Material servía para su modo de rango y para escribir dentro del diálogo, y aquí se escribe en la caja. Vale igual en las tres plataformas: en las apps la hoja se cierra al elegir.
+- 15/11/2026 · **Hoy con anillo, elegido con círculo relleno y seminegrita, no disponible tachado.** Las tres señales son de forma, no solo de color (WCAG 1.4.1), como hacen Material 3 (anillo de hoy) y Spectrum (tachado de lo no disponible). El elegido usaba `action.primary.*`, el azul de la acción principal, porque es lo que la persona ha hecho (sus tokens cambian el 15/12/2026, más abajo); hoy, `border.selected`. Fuera de rango y no disponible se diferencian por el tachado: lo segundo es una regla del producto, que puede cambiar, y conviene verlo.
 - 15/11/2026 · **Los días de otros meses no se pintan.** El kit los enseñaba en el modo docked, apagados; con un solo día y botones de mes, solo confunden.
 - 15/11/2026 · **`config.min` y `config.max` en AAAA-MM-DD, y sin bloqueos comunes a Coppel** (decisión de negocio del responsable del sistema de diseño): cada producto pone los suyos, y el componente no trae festivos. ~~Las fechas no disponibles no caben en la norma: `config` no admite una lista.~~ Sustituido el mismo día: **las fechas no disponibles van en `config.unavailableDates`**, una lista de AAAA-MM-DD vacía por defecto. Para eso la norma del contrato pasa a la 1.2.0, que admite listas de textos en `config` (decisión del responsable del sistema de diseño): las pone quien usa el componente y la persona no las cambia, así que no son un `binding`.
-- 15/11/2026 · **En web, flotante; en las apps, diálogo.** En web el calendario cuelga de la caja, como la lista del Select, y no tapa el formulario. En las apps, el diálogo de la plataforma: en una pantalla de móvil un calendario flotante no cabe debajo del campo.
+- 15/11/2026 · **En web, flotante; en las apps, diálogo** (sustituida el 15/12/2026: en las apps, una hoja). En web el calendario cuelga de la caja, como la lista del Select, y no tapa el formulario. En las apps, el diálogo de la plataforma: en una pantalla de móvil un calendario flotante no cabe debajo del campo.
 - 15/11/2026 · **Textos del kit en un idioma.** El kit mezclaba «August 2023» con «Agosto», «S M T W» con «D L M» y «Depart - Return dates». Todo va en español y en minúscula, como escribe las fechas la RAE: «agosto de 2026», «lun, 17 de ago».
 - 15/11/2026 · Todas estas decisiones son propuesta de /dsdd, a petición del responsable del sistema de diseño. Quedan PENDIENTES de revisar con Diseño y con el equipo de desarrollo.
 - 18/11/2026 · **El formato, también en el texto de ayuda.** El placeholder DD/MM/AAAA desaparece al escribir y solo el lector de pantalla lo oía siempre; en `data.helperText` queda a la vista de quien ve mientras escribe (CDS-T46; contrastado con GOV.UK, Spectrum y WCAG 3.3.2).
 - 18/11/2026 · **El formato, solo en la ayuda.** `accessibility.hint` deja de anunciarlo: lo dice `data.helperText`, que el lector de pantalla ya lee con la caja, y los ejemplos de código lo llevan (CDS-T47; decisión del responsable del DSDD).
+- 15/12/2026 · **La ayuda no se mueve al abrir** (CDS-T76): el calendario flota encima de la ayuda y de lo que haya debajo, y al cerrar todo sigue en su sitio. En React ya era así; el máster de Figma y la vista previa del site la empujaban hacia abajo.
+- 15/12/2026 · **En las apps, el calendario va en una hoja** (CDS-T76), en Android y en iOS. La guía decía diálogo y el documento de iOS, hoja: una sola forma para las dos, en la mitad de abajo, donde llega el pulgar, que se cierra al elegir, al deslizarla o al tocar fuera. Sustituye la del 15/11/2026.
+- 15/12/2026 · **El calendario tiene su ancho y no el de la caja** (CDS-T76). Si se estirara con un campo ancho, los días quedarían separados y la fila costaría más de seguir; en un campo estrecho no cabrían siete celdas pulsables. Es lo que hacen React Aria, Spectrum y Material 3.
+- 15/12/2026 · **El día elegido, en `indicator.fill` con el número en `text.body.inverse`** (CDS-T76), y el cursor y el pulsado en `action.secondary.border.*`, como el BottomNav. En Coppel Light se ve igual: mismo azul y número blanco. En Coppel Dark el círculo se confundía con el calendario, 2,82:1 y menos con el cursor; ahora da 4,31:1, 6,40:1 con el cursor y 9,07:1 al pulsar, y el número, 5,28:1 o más.
+- 15/12/2026 · **Solo lectura y vacío: el placeholder, en `date-picker.value.text.placeholder-read-only`** (CDS-T76). El gris del placeholder sobre el fondo de solo lectura daba 4,15:1 en Coppel Light; con `text.body.secondary` da 6,91:1, y 8,49:1 en Coppel Dark.
+- 15/12/2026 · **El asterisco va pegado a la última palabra de la etiqueta** (CDS-T76): con una etiqueta de dos líneas se quedaba a la derecha del bloque, lejos del texto.
 
 ## Preguntas abiertas
 
@@ -568,7 +575,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/date-picker/date-picker.contrato.json`, con SHA-1 `b30088c8cfdea9f88a8460f12cf228fae1d03a83`.
+Contenido íntegro de `componentes/date-picker/date-picker.contrato.json`, con SHA-1 `72a3438bc8df1eff67d52c735384d4c732e800a8`.
 
 ```json
 {
@@ -576,7 +583,7 @@ Contenido íntegro de `componentes/date-picker/date-picker.contrato.json`, con S
   "schemaVersion": "1.2.0",
   "id": "date-picker",
   "name": "DatePicker",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "category": "inputs",
   "description": "Campo para elegir un día, normalmente futuro (una entrega, una cita, un pago): se escribe en DD/MM/AAAA o se elige en un calendario que abre su botón, con la etiqueta encima, su texto de ayuda y su error.",
   "owner": "Equipo DSDD",
@@ -633,7 +640,7 @@ Contenido íntegro de `componentes/date-picker/date-picker.contrato.json`, con S
       "name": "calendar",
       "kind": "container",
       "presentWhen": "bindings.open",
-      "description": "El calendario de un mes, con su cabecera, los días de la semana y los días. En web, en una capa debajo de la caja; en las apps, en un diálogo."
+      "description": "El calendario de un mes, con su cabecera, los días de la semana y los días. En web, en una capa debajo de la caja, que no mueve lo demás; en las apps, en una hoja."
     },
     {
       "name": "month",
@@ -961,7 +968,7 @@ Contenido íntegro de `componentes/date-picker/date-picker.contrato.json`, con S
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/date-picker/date-picker.contrato.json` | `b30088c8cfdea9f88a8460f12cf228fae1d03a83` |
-| `componentes/date-picker/date-picker.guia.md` | `87d5b8c1fb5d8ef163b959aac04e0f19dc27b2bb` |
+| `componentes/date-picker/date-picker.contrato.json` | `72a3438bc8df1eff67d52c735384d4c732e800a8` |
+| `componentes/date-picker/date-picker.guia.md` | `e3fc74298669b220f5067970b6c7a043834366e5` |
 | `componentes/date-picker/date-picker.web.md` | `bffb26083b8d9d5798ea6d11f643f36a7efd4ee0` |
-| `tokens/componentes/date-picker.tokens.json` | `a97ee9876031e116db43f328ccfbf6ffd8384a69` |
+| `tokens/componentes/date-picker.tokens.json` | `d57e900c9afe29a9e734f94057569b7190dc7419` |

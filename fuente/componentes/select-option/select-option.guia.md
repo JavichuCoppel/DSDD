@@ -14,7 +14,7 @@ Sin variantes. Su tamaño (`config.size`) lo fija el Select: todas las opciones 
 
 1. **Contenedor** (`container`): la fila entera, del ancho de la lista, en `select-option.bg`. Se pulsa en cualquier punto.
 2. **Etiqueta** (`label`): `data.label`, en `select-option.text`; en la elegida, en seminegrita (`select-option.selected-font-weight`).
-3. **Icono de elegida** (`check-icon`): `check`, en `select-option.check.icon`, al final de la fila de la elegida.
+3. **Icono de elegida** (`check-icon`): `check`, en `select-option.check.icon` (deshabilitada, `select-option.check.icon-disabled`), al final de la fila de la elegida.
 
 **Otros tokens del componente.** Tipografía: `select-option.font-family`, `select-option.font-weight`, `select-option.line-height`. Movimiento: `select-option.transition-duration`, `select-option.transition-easing`. Medidas: `select-option.radius`. Qué pinta cada uno lo dice su descripción en `select-option.tokens.json`.
 
@@ -26,7 +26,7 @@ Sin variantes. Su tamaño (`config.size`) lo fija el Select: todas las opciones 
 | Hover | Fondo `select-option.bg.hover`. Solo con cursor. |
 | Activa con el teclado | El mismo fondo de hover y un anillo de `select-option.focus-ring.color` por dentro, de `select-option.focus-ring.width`. |
 | Pulsada | Fondo `select-option.bg.active`. |
-| Elegida | `state.selected`: el check y la etiqueta en seminegrita. Se combina con los anteriores. |
+| Elegida | `state.selected`: el check y la etiqueta en seminegrita. Se combina con los anteriores; deshabilitada, el check pasa a `select-option.check.icon-disabled`. |
 | Deshabilitada | `state.disabled`: texto en `select-option.text.disabled`; no responde y el teclado la salta. |
 
 ## Accesibilidad
@@ -43,3 +43,4 @@ Sin variantes. Su tamaño (`config.size`) lo fija el Select: todas las opciones 
 - 13/11/2026 · **La elegida, con check y seminegrita**, no con fondo: el fondo es de la opción con el cursor. Ver las decisiones del Select.
 - 13/11/2026 · **Sin iconos ni texto de ayuda**: el `.MenuItem` de producción los tenía, pero una lista de valores se recorre más rápido sin ellos.
 - 13/11/2026 · Todas estas decisiones son propuesta de /dsdd, a petición del responsable del sistema de diseño. Quedan PENDIENTES de revisar con Diseño y con el equipo de desarrollo.
+- 15/12/2026 · **El check de la elegida se apaga con la opción** (CDS-T76): se quedaba en `select-option.check.icon`, el azul marino, junto a un texto gris, y parecía activa. Lleva su token, `select-option.check.icon-disabled`, con el gris del texto.

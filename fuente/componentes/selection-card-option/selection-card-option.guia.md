@@ -65,7 +65,7 @@ unselected disabled description: Deshabilitada
 |---|---|
 | Sin elegir | `state.selected` en `false`: fondo `surface.raised`, borde `field.border.strong` de `selection-card-option.border-width` e indicador vacío. |
 | Elegida | `state.selected` en `true`: fondo `surface.selected`, borde `border.selected` de `selection-card-option.border-width-selected` e indicador con su punto. El grosor de más se dibuja hacia dentro: el contenido no se mueve. Lo pone el grupo con su `bindings.value`. |
-| Error | `state.invalid`, que pone el grupo: borde e indicador, y el punto si es la elegida, en `border.states.error.deep`. El texto de error es del grupo. |
+| Error | `state.invalid`, que pone el grupo: borde e indicador, y el punto si es la elegida, en `border.states.error.deep`. La elegida cambia además su fondo a `selection-card-option.selected-invalid.bg`. Con el cursor, el borde y el indicador pasan a un rojo más vivo, y al pulsar, al tono del borde de mayor contraste. El texto de error es del grupo. |
 | Deshabilitada | `state.disabled`: fondo, borde y textos en gris, sin interacciones, y el foco la salta. Gana al error. |
 | Hover y pulsado | En toda la tarjeta. Cambian el borde y el indicador (`border.states.hover` y `border.states.active`), no el fondo: el fondo de hover sería igual al de la elegida. |
 | Foco de teclado | El anillo `selection-card-option.<situación>.focus-ring` alrededor de la tarjeta, a `selection-card-option.focus-ring-offset`. |
@@ -89,3 +89,5 @@ unselected disabled description: Deshabilitada
 - 15/11/2026 · El 2,49:1 que la documentación de accesibilidad de producción daba como fallo (`#8C8C8C` sobre `#DEDEDE`) es el de un texto deshabilitado, que WCAG 1.4.3 exime; con la fórmula de WCAG da 2,50:1. La tarjeta deshabilitada usa los semánticos de deshabilitado de los campos (`field.bg.disabled`, `field.border.disabled` y `text.disabled`), como el Radio y el Checkbox.
 - 15/11/2026 · Título en `font-weight.label` (600) en todos los estados. En producción, Poppins Regular a 16, 14 y 12 px, y en negrita al elegir.
 - 15/11/2026 · Todas estas decisiones son propuesta de /dsdd, con su regla 2. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
+- 15/12/2026 · **La elegida con error, sobre el fondo de error suave** (CDS-T76). Con el azul de elegida y el borde rojo, la tarjeta decía dos cosas a la vez. En `surface.states.error.subtle` el título da 14,53:1 en Coppel Light y 13,25:1 en Dark, la descripción 7,73:1 y 8,29:1, y el borde, 6,64:1 y 9,69:1. La distinguen de las demás el punto y el borde grueso, no el fondo.
+- 15/12/2026 · **Con error, el cursor y el pulsado también se ven** (CDS-T76). El borde no cambiaba en ninguno de los dos. El cursor pasa a `icon.states.error.strong` y el pulsado a `border.contrast`: 4,88:1 y 13,58:1 sobre la tarjeta en Coppel Light, 6,12:1 y 8,20:1 en Dark.

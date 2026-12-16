@@ -1420,6 +1420,8 @@ public enum DsTokens {
     public static var datePickerValueTextDisabled: Color { Color("date-picker.value.text.disabled") }
     /// El formato DD/MM/AAAA con la caja vacía.
     public static var datePickerValueTextPlaceholder: Color { Color("date-picker.value.text.placeholder") }
+    /// El placeholder de un campo vacío de solo lectura, sobre box.bg.read-only: 6,91:1 en Coppel Light y 8,49:1 en Coppel Dark. Con field.text.placeholder se quedaba en 4,15:1 en Light.
+    public static var datePickerValueTextPlaceholderReadOnly: Color { Color("date-picker.value.text.placeholder-read-only") }
     public static let datePickerWeekdayFontSize: CGFloat = 12
     /// Las abreviaturas de los días de la semana, de lunes a domingo.
     public static var datePickerWeekdayText: Color { Color("date-picker.weekday.text") }
@@ -2684,6 +2686,8 @@ public enum DsTokens {
     public static var searchFieldBoxBorderHover: Color { Color("search-field.box.border.hover") }
     public static var searchFieldCancelTextActive: Color { Color("search-field.cancel.text.active") }
     public static var searchFieldCancelTextDefault: Color { Color("search-field.cancel.text.default") }
+    /// «Cancelar» con el buscador deshabilitado: no responde.
+    public static var searchFieldCancelTextDisabled: Color { Color("search-field.cancel.text.disabled") }
     public static var searchFieldCancelTextHover: Color { Color("search-field.cancel.text.hover") }
     public static let searchFieldFocusRingOffset: CGFloat = 2
     public static let searchFieldFocusRingWidth: CGFloat = 2
@@ -2884,6 +2888,8 @@ public enum DsTokens {
     public static var selectOptionBgHover: Color { Color("select-option.bg.hover") }
     /// El check de la elegida. Con la seminegrita, la marca sin depender del color.
     public static var selectOptionCheckIcon: Color { Color("select-option.check.icon") }
+    /// El check de la elegida cuando está deshabilitada: el mismo gris que su texto.
+    public static var selectOptionCheckIconDisabled: Color { Color("select-option.check.icon-disabled") }
     /// Anillo por dentro de la opción activa con el teclado, sobre el fondo de hover.
     public static var selectOptionFocusRingColor: Color { Color("select-option.focus-ring.color") }
     public static let selectOptionFocusRingWidth: CGFloat = 2
@@ -2999,6 +3005,8 @@ public enum DsTokens {
     public static var selectValueTextDefault: Color { Color("select.value.text.default") }
     public static var selectValueTextDisabled: Color { Color("select.value.text.disabled") }
     public static var selectValueTextPlaceholder: Color { Color("select.value.text.placeholder") }
+    /// El placeholder de un campo vacío de solo lectura, sobre box.bg.read-only: 6,91:1 en Coppel Light y 8,49:1 en Coppel Dark. Con field.text.placeholder se quedaba en 4,15:1 en Light.
+    public static var selectValueTextPlaceholderReadOnly: Color { Color("select.value.text.placeholder-read-only") }
     /// Grosor del borde sin elegir. Con field.border.strong da 3:1 sobre las tres superficies.
     public static let selectionCardOptionBorderWidth: CGFloat = 1
     /// Grosor del borde de la elegida y de la que tiene error. El grosor de más se dibuja hacia dentro: el contenido no se mueve.
@@ -4004,6 +4012,8 @@ public enum DsTokens {
     public static var textAreaValueTextDefault: Color { Color("text-area.value.text.default") }
     public static var textAreaValueTextDisabled: Color { Color("text-area.value.text.disabled") }
     public static var textAreaValueTextPlaceholder: Color { Color("text-area.value.text.placeholder") }
+    /// El placeholder de un campo vacío de solo lectura, sobre box.bg.read-only: 6,91:1 en Coppel Light y 8,49:1 en Coppel Dark. Con field.text.placeholder se quedaba en 4,15:1 en Light.
+    public static var textAreaValueTextPlaceholderReadOnly: Color { Color("text-area.value.text.placeholder-read-only") }
     public static var textFieldActionFocusRing: Color { Color("text-field.action.focus-ring") }
     public static var textFieldActionHaloActive: Color { Color("text-field.action.halo.active") }
     public static var textFieldActionHaloHover: Color { Color("text-field.action.halo.hover") }
@@ -4084,6 +4094,8 @@ public enum DsTokens {
     public static var textFieldValueTextDefault: Color { Color("text-field.value.text.default") }
     public static var textFieldValueTextDisabled: Color { Color("text-field.value.text.disabled") }
     public static var textFieldValueTextPlaceholder: Color { Color("text-field.value.text.placeholder") }
+    /// El placeholder de un campo vacío de solo lectura, sobre box.bg.read-only: 6,91:1 en Coppel Light y 8,49:1 en Coppel Dark. Con field.text.placeholder se quedaba en 4,15:1 en Light.
+    public static var textFieldValueTextPlaceholderReadOnly: Color { Color("text-field.value.text.placeholder-read-only") }
     /// Texto de cuerpo sobre las superficies del tema
     public static var textBodyDefault: Color { Color("text.body.default") }
     /// Texto de cuerpo sobre una superficie invertida
@@ -4387,10 +4399,12 @@ public enum DsTokens {
     public static let variantSelectorOptionSoldOutLineWidth: CGFloat = 2
     /// El borde de la línea del tachado, que la separa de una muestra o una imagen del mismo tono que la línea.
     public static var variantSelectorOptionSoldOutHalo: Color { Color("variant-selector-option.sold-out.halo") }
-    /// El tachado: una línea de esquina a esquina sobre toda la opción. Con su borde, da 4,22:1 o más en Coppel Light y 3,69:1 o más en Coppel Dark sobre cualquier muestra atenuada.
+    /// El tachado de una muestra, de color o de imagen: una línea de esquina a esquina. Con su borde, da 4,22:1 o más en Coppel Light y 3,69:1 o más en Coppel Dark sobre cualquier muestra atenuada.
     public static var variantSelectorOptionSoldOutLine: Color { Color("variant-selector-option.sold-out.line") }
-    /// «Agotada», en el lugar del precio.
+    /// El nombre de una opción de texto agotada y «Agotada», en el lugar del precio. 5,35:1 en Coppel Light y 4,32:1 en Coppel Dark sobre el fondo de la opción.
     public static var variantSelectorOptionSoldOutText: Color { Color("variant-selector-option.sold-out.text") }
+    /// El tachado de una caja de texto: una línea de esquina a esquina, en el mismo gris que el nombre y «Agotada». 5,35:1 en Coppel Light y 4,32:1 en Coppel Dark sobre el fondo de la opción. Sobre una muestra bajaría a 2,64:1, y por eso la muestra lleva sold-out.line.
+    public static var variantSelectorOptionSoldOutTextLine: Color { Color("variant-selector-option.sold-out.text-line") }
     /// Contorno de la muestra.
     public static let variantSelectorOptionSwatchBorderWidth: CGFloat = 1
     /// Separación entre la muestra y su anillo, con el color de la superficie.

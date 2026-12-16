@@ -64,8 +64,16 @@ export function receta(c, ref) {
       fontSize: ref(`${idO}.font-size`),
       fontWeight: ref(`${idO}.font-weight`),
       lineHeight: ref(`${idO}.line-height`),
+      // Agotada: el tachado pasa por detrás del nombre, que lo interrumpe con un contorno del color del fondo. Sin él, la línea tapa una talla corta
+      '[data-sold-out] &': {
+        position: 'relative',
+        zIndex: 1,
+        paintOrder: 'stroke fill',
+        WebkitTextStroke: `calc(2 * ${ref(`${idO}.sold-out-line-width`)}) ${ref(`${idO}.unselected.bg.disabled`)}`,
+      },
     },
-    // Muestra de color: solo con config.type=swatch
+    // Muestra de color o de imagen: solo con config.type=swatch. El anillo es un ::before separado del círculo: con dos sombras, la de
+    // dentro es transparente y no hace hueco
     swatch: {
       position: 'relative',
       display: 'flex',
@@ -73,30 +81,56 @@ export function receta(c, ref) {
       justifyContent: 'center',
       width: ref(`${idO}.swatch-target`),
       height: ref(`${idO}.swatch-target`),
+      '&::before': {
+        content: '""',
+        position: 'absolute',
+        top: '50%',
+        left: '50%',
+        transform: 'translate(-50%, -50%)',
+        boxSizing: 'border-box',
+        width: `calc(${ref(`${idO}.swatch-size`)} + 2 * (${ref(`${idO}.swatch-ring-offset`)} + ${ref(`${idO}.swatch-ring-width`)}))`,
+        height: `calc(${ref(`${idO}.swatch-size`)} + 2 * (${ref(`${idO}.swatch-ring-offset`)} + ${ref(`${idO}.swatch-ring-width`)}))`,
+        borderRadius: '50%',
+        borderStyle: 'solid',
+        borderWidth: ref(`${idO}.swatch-ring-width`),
+        borderColor: ref(`${idO}.swatch-unselected.ring.default`),
+        pointerEvents: 'none',
+      },
+      '[data-hover]:not([data-disabled]):not([data-state=checked]) &::before': { borderColor: ref(`${idO}.swatch-unselected.ring.hover`) },
+      '[data-active]:not([data-disabled]):not([data-state=checked]) &::before': { borderColor: ref(`${idO}.swatch-unselected.ring.active`) },
+      '[data-state=checked] &::before': { borderColor: ref(`${idO}.swatch-selected.ring.default`) },
+      '[data-state=checked][data-hover]:not([data-disabled]) &::before': { borderColor: ref(`${idO}.swatch-selected.ring.hover`) },
+      '[data-state=checked][data-active]:not([data-disabled]) &::before': { borderColor: ref(`${idO}.swatch-selected.ring.active`) },
+      '[data-invalid][data-state]:not([data-disabled]) &::before': { borderColor: ref(`${idO}.swatch-unselected-invalid.ring.default`) },
+      '[data-invalid][data-state][data-hover]:not([data-disabled]) &::before': { borderColor: ref(`${idO}.swatch-unselected-invalid.ring.hover`) },
+      '[data-invalid][data-state][data-active]:not([data-disabled]) &::before': { borderColor: ref(`${idO}.swatch-unselected-invalid.ring.active`) },
+      '[data-state=checked][data-disabled] &::before': { borderColor: ref(`${idO}.swatch-selected.ring.disabled`) },
+      '[data-disabled][data-sold-out][data-state] &::before': { borderColor: ref(`${idO}.swatch-unselected.ring.disabled`) },
+      '[data-focus-visible]:not([data-disabled]) &::before': {
+        outlineStyle: 'solid',
+        outlineWidth: ref(`${idO}.focus-ring-width`),
+        outlineOffset: ref(`${idO}.focus-ring-offset`),
+        outlineColor: ref(`${idO}.swatch-unselected.focus-ring`),
+      },
+      '[data-state=checked][data-focus-visible]:not([data-disabled]) &::before': { outlineColor: ref(`${idO}.swatch-selected.focus-ring`) },
     },
     swatchCircle: {
+      position: 'relative',
+      boxSizing: 'border-box',
       borderRadius: '50%',
       width: ref(`${idO}.swatch-size`),
       height: ref(`${idO}.swatch-size`),
       border: `${ref(`${idO}.swatch-border-width`)} solid ${ref(`${idO}.swatch.border`)}`,
+      overflow: 'hidden',
+    },
+    // El color o la imagen, en su propia capa: deshabilitada o agotada se atenúa ella, no su contorno ni el tachado
+    swatchFill: {
+      position: 'absolute',
+      inset: 0,
       backgroundColor: ref(`${idO}.swatch.placeholder`),
       backgroundSize: 'cover',
       backgroundPosition: 'center',
-      position: 'relative',
-      overflow: 'hidden',
-      // Anillo de selección (box-shadow doble: offset de superficie + anillo)
-      '[data-state=checked] &': {
-        boxShadow: `0 0 0 ${ref(`${idO}.swatch-ring-offset`)} ${ref(`${idO}.swatch-unselected.ring.default`)}, 0 0 0 calc(${ref(`${idO}.swatch-ring-offset`)} + ${ref(`${idO}.swatch-ring-width`)}) ${ref(`${idO}.swatch-selected.ring.default`)}`,
-      },
-      '[data-state=checked][data-hover]:not([data-disabled]) &': {
-        boxShadow: `0 0 0 ${ref(`${idO}.swatch-ring-offset`)} ${ref(`${idO}.swatch-unselected.ring.hover`)}, 0 0 0 calc(${ref(`${idO}.swatch-ring-offset`)} + ${ref(`${idO}.swatch-ring-width`)}) ${ref(`${idO}.swatch-selected.ring.hover`)}`,
-      },
-      '[data-invalid]:not([data-disabled]):not([data-state=checked]) &': {
-        boxShadow: `0 0 0 ${ref(`${idO}.swatch-ring-offset`)} ${ref(`${idO}.swatch-unselected.ring.default`)}, 0 0 0 calc(${ref(`${idO}.swatch-ring-offset`)} + ${ref(`${idO}.swatch-ring-width`)}) ${ref(`${idO}.swatch-unselected-invalid.ring.default`)}`,
-      },
-      '[data-state=checked][data-invalid]:not([data-disabled]) &': {
-        boxShadow: `0 0 0 ${ref(`${idO}.swatch-ring-offset`)} ${ref(`${idO}.swatch-unselected.ring.default`)}, 0 0 0 calc(${ref(`${idO}.swatch-ring-offset`)} + ${ref(`${idO}.swatch-ring-width`)}) ${ref(`${idO}.swatch-unselected-invalid.ring.default`)}`,
-      },
+      '[data-disabled] &': { opacity: ref(`${idO}.disabled-opacity`) },
     },
     // Texto: caja para las opciones de tipo text
     textBox: {
@@ -156,24 +190,45 @@ export function receta(c, ref) {
         borderColor: ref(`${idO}.unselected-invalid.border.hover`),
         color: ref(`${idO}.unselected-invalid.text.hover`),
       },
+      '[data-invalid][data-active]:not([data-disabled]):not([data-state=checked]) &': {
+        backgroundColor: ref(`${idO}.unselected-invalid.bg.active`),
+        borderColor: ref(`${idO}.unselected-invalid.border.active`),
+        color: ref(`${idO}.unselected-invalid.text.active`),
+      },
       '[data-state=checked][data-invalid]:not([data-disabled]) &': {
         backgroundColor: ref(`${idO}.selected.bg.default`),
         borderColor: ref(`${idO}.unselected-invalid.border.default`),
         boxShadow: `inset 0 0 0 calc(${ref(`${idO}.border-width-selected`)} - ${ref(`${idO}.border-width`)}) ${ref(`${idO}.unselected-invalid.border.default`)}`,
         color: ref(`${idO}.selected.text.default`),
       },
+      '[data-state=checked][data-invalid][data-hover]:not([data-disabled]) &': {
+        borderColor: ref(`${idO}.unselected-invalid.border.hover`),
+        boxShadow: `inset 0 0 0 calc(${ref(`${idO}.border-width-selected`)} - ${ref(`${idO}.border-width`)}) ${ref(`${idO}.unselected-invalid.border.hover`)}`,
+      },
+      '[data-state=checked][data-invalid][data-active]:not([data-disabled]) &': {
+        borderColor: ref(`${idO}.unselected-invalid.border.active`),
+        boxShadow: `inset 0 0 0 calc(${ref(`${idO}.border-width-selected`)} - ${ref(`${idO}.border-width`)}) ${ref(`${idO}.unselected-invalid.border.active`)}`,
+      },
       '[data-disabled]:not([data-state=checked]) &': {
         backgroundColor: ref(`${idO}.unselected.bg.disabled`),
         borderColor: ref(`${idO}.unselected.border.disabled`),
         color: ref(`${idO}.unselected.text.disabled`),
-        opacity: ref(`${idO}.disabled-opacity`),
       },
       '[data-state=checked][data-disabled] &': {
         backgroundColor: ref(`${idO}.selected.bg.disabled`),
         borderColor: ref(`${idO}.selected.border.disabled`),
+        boxShadow: `inset 0 0 0 calc(${ref(`${idO}.border-width-selected`)} - ${ref(`${idO}.border-width`)}) ${ref(`${idO}.selected.border.disabled`)}`,
         color: ref(`${idO}.selected.text.disabled`),
-        opacity: ref(`${idO}.disabled-opacity`),
       },
+      // Agotada: gana a la elegida. El nombre y «Agotada» se leen (sold-out.text); con el grupo o la opción deshabilitados
+      // (data-sold-out=disabled) se apaga como las demás
+      '[data-disabled][data-sold-out][data-state] &': {
+        backgroundColor: ref(`${idO}.unselected.bg.disabled`),
+        borderColor: ref(`${idO}.unselected.border.disabled`),
+        boxShadow: 'none',
+        color: ref(`${idO}.sold-out.text`),
+      },
+      '[data-disabled][data-sold-out=disabled][data-state] &': { color: ref(`${idO}.unselected.text.disabled`) },
       // Focus ring
       '[data-focus-visible]:not([data-disabled]):not([data-state=checked]) &': {
         outlineStyle: 'solid',
@@ -196,17 +251,31 @@ export function receta(c, ref) {
     },
     soldOutText: {
       fontSize: ref(`${idO}.sold-out-font-size`),
-      color: ref(`${idO}.sold-out.text`),
+      fontWeight: ref(`${idO}.font-weight`),
+      color: 'inherit',
       marginTop: ref(`${idO}.text-gap`),
       display: 'block',
+      position: 'relative',
+      zIndex: 1,
+      paintOrder: 'stroke fill',
+      WebkitTextStroke: `calc(2 * ${ref(`${idO}.sold-out-line-width`)}) ${ref(`${idO}.unselected.bg.disabled`)}`,
     },
-    // Línea diagonal de «agotada»: encima de la caja, sin recibir eventos
+    // Tachado de «agotada»: de esquina a esquina, con su borde debajo (la primera línea), sin recibir eventos
     soldOutLine: {
       position: 'absolute',
-      inset: '-1px',
+      inset: 0,
+      width: '100%',
+      height: '100%',
       pointerEvents: 'none',
       borderRadius: ref(`${idO}.radius`),
       overflow: 'hidden',
+      '& line:first-of-type': {
+        stroke: ref(`${idO}.sold-out.halo`),
+        strokeWidth: `calc(${ref(`${idO}.sold-out-line-width`)} + 2 * ${ref(`${idO}.sold-out-halo-width`)})`,
+      },
+      '& line:last-of-type': { stroke: ref(`${idO}.sold-out.text-line`), strokeWidth: ref(`${idO}.sold-out-line-width`) },
+      '[data-dsdd-vs-swatch] & line:last-of-type': { stroke: ref(`${idO}.sold-out.line`) },
+      '[data-sold-out=disabled][data-state] & line:last-of-type': { stroke: ref(`${idO}.unselected.text.disabled`) },
     },
     helper: {
       marginTop: ref(`${id}.text-gap`),
@@ -237,7 +306,7 @@ export function receta(c, ref) {
 
   return {
     className: 'dsdd-variant-selector',
-    slots: ['root', 'legendRow', 'legend', 'value', 'options', 'item', 'itemLabel', 'swatch', 'swatchCircle', 'textBox', 'priceWrapper', 'soldOutText', 'soldOutLine', 'helper', 'error'],
+    slots: ['root', 'legendRow', 'legend', 'value', 'options', 'item', 'itemLabel', 'swatch', 'swatchCircle', 'swatchFill', 'textBox', 'priceWrapper', 'soldOutText', 'soldOutLine', 'helper', 'error'],
     base,
     variants: { type: typeVar },
     defaultVariants: { type: type.default },

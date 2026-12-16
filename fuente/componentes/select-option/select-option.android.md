@@ -27,7 +27,7 @@ technologies:
 | `data.value` | El valor de la opción en `DsSelectOption` |
 | `data.label` | `text` de `DropdownMenuItem` |
 | `config.size` | El `size` del Select |
-| `state.selected` | `trailingIcon` con el icono `check` y la etiqueta en seminegrita cuando su valor es el del Select |
+| `state.selected` | `trailingIcon` con el icono `check`, en `select-option.check.icon` (deshabilitada, `select-option.check.icon-disabled`), y la etiqueta en seminegrita cuando su valor es el del Select |
 | `state.disabled` | `enabled = false` |
 | `accessibility.hint` | `Modifier.semantics { stateDescription }` (por confirmar) |
 

@@ -217,11 +217,17 @@ export function receta(c, ref) {
       '[data-invalid][data-hover]:not([data-disabled]):not([data-state=checked]) &': {
         borderColor: ref(`${idO}.unselected-invalid.indicator.hover`),
       },
+      '[data-invalid][data-active]:not([data-disabled]):not([data-state=checked]) &': {
+        borderColor: ref(`${idO}.unselected-invalid.indicator.active`),
+      },
       '[data-state=checked][data-invalid]:not([data-disabled]) &': {
         borderColor: ref(`${idO}.selected-invalid.indicator.default`),
       },
       '[data-state=checked][data-invalid][data-hover]:not([data-disabled]) &': {
         borderColor: ref(`${idO}.selected-invalid.indicator.hover`),
+      },
+      '[data-state=checked][data-invalid][data-active]:not([data-disabled]) &': {
+        borderColor: ref(`${idO}.selected-invalid.indicator.active`),
       },
       '[data-disabled]:not([data-state=checked]) &': {
         borderColor: ref(`${idO}.unselected.indicator.disabled`),
@@ -254,6 +260,9 @@ export function receta(c, ref) {
       },
       '[data-state=checked][data-invalid][data-hover]:not([data-disabled]) &': {
         backgroundColor: ref(`${idO}.selected-invalid.dot.hover`),
+      },
+      '[data-state=checked][data-invalid][data-active]:not([data-disabled]) &': {
+        backgroundColor: ref(`${idO}.selected-invalid.dot.active`),
       },
       '[data-state=checked][data-disabled] &': {
         backgroundColor: ref(`${idO}.selected.dot.disabled`),

@@ -64,7 +64,7 @@ open required helper: Estado de entrega
 ```
 
 1. **Etiqueta** (`label`): `data.label`, encima de la caja, en `select.label.text` y en seminegrita (`select.label-font-weight`).
-2. **Marca de obligatorio** (`required-indicator`): el asterisco detrás de la etiqueta, con `config.required`.
+2. **Marca de obligatorio** (`required-indicator`): el asterisco, pegado a la última palabra de la etiqueta, con `config.required`.
 3. **Caja** (`box`): el rectángulo con `select.box.bg`, `select.box.border`, `select.box.border-width` y `select.radius`. Se pulsa entera y abre o cierra la lista.
 4. **Valor** (`value`): la etiqueta de la opción elegida, o `data.placeholder` sin ninguna.
 5. **Icono de desplegar** (`expand-icon`): `chevron-down`, en `select.icon`, al final de la caja. Gira 180° con la lista abierta.
@@ -170,7 +170,7 @@ Una opción de la lista de un Select. Nunca se usa suelta: vive dentro de un Sel
 
 1. **Contenedor** (`container`): la fila entera, del ancho de la lista, en `select-option.bg`. Se pulsa en cualquier punto.
 2. **Etiqueta** (`label`): `data.label`, en `select-option.text`; en la elegida, en seminegrita (`select-option.selected-font-weight`).
-3. **Icono de elegida** (`check-icon`): `check`, en `select-option.check.icon`, al final de la fila de la elegida.
+3. **Icono de elegida** (`check-icon`): `check`, en `select-option.check.icon` (deshabilitada, `select-option.check.icon-disabled`), al final de la fila de la elegida.
 
 **Otros tokens del componente.** Tipografía: `select-option.font-family`, `select-option.font-weight`, `select-option.line-height`. Movimiento: `select-option.transition-duration`, `select-option.transition-easing`. Medidas: `select-option.radius`. Qué pinta cada uno lo dice su descripción en `select-option.tokens.json`.
 
@@ -250,7 +250,7 @@ Ninguna.
 | Hover | Fondo `select-option.bg.hover`. Solo con cursor. |
 | Activa con el teclado | El mismo fondo de hover y un anillo de `select-option.focus-ring.color` por dentro, de `select-option.focus-ring.width`. |
 | Pulsada | Fondo `select-option.bg.active`. |
-| Elegida | `state.selected`: el check y la etiqueta en seminegrita. Se combina con los anteriores. |
+| Elegida | `state.selected`: el check y la etiqueta en seminegrita. Se combina con los anteriores; deshabilitada, el check pasa a `select-option.check.icon-disabled`. |
 | Deshabilitada | `state.disabled`: texto en `select-option.text.disabled`; no responde y el teclado la salta. |
 
 #### Accesibilidad
@@ -281,6 +281,7 @@ Ninguna.
 | `select-option.text.active` | color | `text.body.default` | #081754 | #E3E3E3 | — |
 | `select-option.text.disabled` | color | `field.text.disabled` | #8C8C8C | #6B6B6B | — |
 | `select-option.check.icon` | color | `icon.default` | #081754 | #E3E3E3 | El check de la elegida. Con la seminegrita, la marca sin depender del color. |
+| `select-option.check.icon-disabled` | color | `field.text.disabled` | #8C8C8C | #6B6B6B | El check de la elegida cuando está deshabilitada: el mismo gris que su texto. |
 | `select-option.focus-ring.color` | color | `focus.color.default` | #1C42E8 | #758BEC | Anillo por dentro de la opción activa con el teclado, sobre el fondo de hover. |
 | `select-option.focus-ring.width` | dimension | `focus.width` | 2px | 2px | — |
 | `select-option.size.sm.height` | dimension | `size.control.sm` | 32px | 32px | Alto de la fila. |
@@ -323,7 +324,7 @@ Estado en Android según el contrato: `beta`.
 | `data.value` | El valor de la opción en `DsSelectOption` |
 | `data.label` | `text` de `DropdownMenuItem` |
 | `config.size` | El `size` del Select |
-| `state.selected` | `trailingIcon` con el icono `check` y la etiqueta en seminegrita cuando su valor es el del Select |
+| `state.selected` | `trailingIcon` con el icono `check`, en `select-option.check.icon` (deshabilitada, `select-option.check.icon-disabled`), y la etiqueta en seminegrita cuando su valor es el del Select |
 | `state.disabled` | `enabled = false` |
 | `accessibility.hint` | `Modifier.semantics { stateDescription }` (por confirmar) |
 
@@ -369,7 +370,7 @@ Sus propiedades salen del contrato con las reglas de `scripts/dsdd-figma-spec-co
 
 Si el máster se aparta de estas reglas, la diferencia se declara en el `informe-figma.md` del componente: manda el máster, y esta tabla no se corrige a mano.
 
-Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `select-option`: 33 variables, una por token de «Tokens autorizados». Nunca a un semántico ni a un valor suelto.
+Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `select-option`: 34 variables, una por token de «Tokens autorizados». Nunca a un semántico ni a un valor suelto.
 
 #### Reglas: siempre y nunca
 
@@ -392,6 +393,7 @@ Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variable
 - 13/11/2026 · **La elegida, con check y seminegrita**, no con fondo: el fondo es de la opción con el cursor. Ver las decisiones del Select.
 - 13/11/2026 · **Sin iconos ni texto de ayuda**: el `.MenuItem` de producción los tenía, pero una lista de valores se recorre más rápido sin ellos.
 - 13/11/2026 · Todas estas decisiones son propuesta de /dsdd, a petición del responsable del sistema de diseño. Quedan PENDIENTES de revisar con Diseño y con el equipo de desarrollo.
+- 15/12/2026 · **El check de la elegida se apaga con la opción** (CDS-T76): se quedaba en `select-option.check.icon`, el azul marino, junto a un texto gris, y parecía activa. Lleva su token, `select-option.check.icon-disabled`, con el gris del texto.
 
 #### Preguntas abiertas
 
@@ -557,7 +559,7 @@ El Select no tiene variantes de jerarquía. Cambia el tamaño (`config.size`), y
 | `md` | `select.size.md.height` | `font-size.body.lg` | Por defecto en web |
 | `lg` | `select.size.lg.height` | `font-size.body.lg` | Apps, y formularios destacados en web |
 
-La lista mide lo que la caja de ancho, enseña hasta seis opciones y desplaza el resto.
+La lista mide lo que la caja de ancho, enseña hasta seis opciones y desplaza el resto. Flota encima de la ayuda y de lo que haya debajo, sin moverlo.
 
 ## Estados
 
@@ -579,7 +581,7 @@ filled disabled helper: Deshabilitado
 | Abierto | `bindings.open`: la caja sigue con el borde de foco, el chevron gira y la lista aparece debajo. Se cierra al elegir, al pulsar fuera o con Escape. |
 | Con valor | La etiqueta de la opción elegida en `select.value.text.default`; si no cabe, se corta con puntos suspensivos. |
 | Error | `state.invalid`: borde de 2 px en `select.box.border.invalid` y `data.errorText` con su icono en lugar de la ayuda. Lo activa `validation` al salir del campo sin elegir, o lo declara quien usa el componente. |
-| Solo lectura | `state.readOnly`: caja en `select.box.bg.read-only` y el mismo borde que el reposo, que da 3:1. Recibe el foco y se lee, pero la lista no se abre; sin hover y sin error. |
+| Solo lectura | `state.readOnly`: caja en `select.box.bg.read-only`, el placeholder, si está vacío, en `select.value.text.placeholder-read-only`, y el mismo borde que el reposo, que da 3:1. Recibe el foco y se lee, pero la lista no se abre; sin hover y sin error. |
 | Deshabilitado | `state.disabled`: gris, sin interacciones ni eventos. Gana a todos los demás estados. |
 
 Las opciones de la lista son SelectOption (`select-option`), con sus propios estados: con el cursor, activa con el teclado, pulsada, elegida y deshabilitada.
@@ -607,6 +609,7 @@ Las opciones de la lista son SelectOption (`select-option`), con sus propios est
 | `select.box.border-width.focus` | dimension | `border-width.2` | 2px | 2px | Con foco, con la lista abierta y con error: el grosor y el color cambian a la vez, así que el foco no depende solo del color. |
 | `select.value.text.default` | color | `field.text.default` | #081754 | #E3E3E3 | — |
 | `select.value.text.placeholder` | color | `field.text.placeholder` | #6B6B6B | #A0A0A0 | — |
+| `select.value.text.placeholder-read-only` | color | `text.body.secondary` | #4A4A4A | #B5B5B5 | El placeholder de un campo vacío de solo lectura, sobre box.bg.read-only: 6,91:1 en Coppel Light y 8,49:1 en Coppel Dark. Con field.text.placeholder se quedaba en 4,15:1 en Light. |
 | `select.value.text.disabled` | color | `field.text.disabled` | #8C8C8C | #6B6B6B | — |
 | `select.icon.default` | color | `icon.default` | #081754 | #E3E3E3 | El chevron, 3:1 sobre la caja. |
 | `select.icon.disabled` | color | `field.text.disabled` | #8C8C8C | #6B6B6B | — |
@@ -795,7 +798,7 @@ Sus propiedades salen del contrato con las reglas de `scripts/dsdd-figma-spec-co
 
 Si el máster se aparta de estas reglas, la diferencia se declara en el `informe-figma.md` del componente: manda el máster, y esta tabla no se corrige a mano.
 
-Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `select`: 58 variables, una por token de «Tokens autorizados» salvo el que es sombra o tipografía compuesta, que en Figma es un estilo de Foundations. Nunca a un semántico ni a un valor suelto.
+Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `select`: 59 variables, una por token de «Tokens autorizados» salvo el que es sombra o tipografía compuesta, que en Figma es un estilo de Foundations. Nunca a un semántico ni a un valor suelto.
 
 ## Pruebas
 
@@ -819,6 +822,9 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 18/11/2026 · **Las opciones de un filtro de resultados, si son pocas y cortas, son Tags**, que ya cubren los filtros; el Select queda para un filtro de una opción entre muchas (CDS-T46; contrastado con Material 3 y Polaris).
 - 29/11/2026 · **En iOS, la lista es de marca, igual que en Android** (decisión del responsable del DSDD, que la mantiene aunque el Figma de producción de iOS documenta la rueda, `UIPickerView`, o la hoja de acciones, `UIAlertController`; con el criterio general del DSDD: todo componente es de marca e igual en Android e iOS, y al sistema solo va lo que pinta el sistema operativo; `_norma-contrato.md`, «Marca o sistema», fuente v6.28.1). Sustituye la del 13/11 sobre el menú del sistema (`Picker` con estilo `.menu` y `UIMenu`) y la del 17/11 sobre las opciones de iOS, sin borrarlas: la lista se abre debajo de la caja con los tokens `select.list.*`, y cada opción es un SelectOption con sus tokens, su check y sus estados, como en Android. La rueda sigue reservada para fechas y horas. Producción de iOS tampoco usaba el menú: su `SelectField` documenta la rueda (`UIPickerView`), que el DSDD descartó el 13/11, o una hoja de acciones (`UIAlertController`), y las dos son del sistema.
 - 13/12/2026 · **De dos a cinco opciones cortas a la vista, un SegmentedButton** (CDS-T126; frontera decidida por el responsable del DSDD el 13/12/2026, como la de Lyft): con seis o más, el Select (la regla pasa de «entre 5 y 15» a «entre 6 y 15», para que el cinco no sea de los dos); con dos a cinco, cortas y homogéneas, se ven todas en un SegmentedButton, y si son largas o llevan descripción, en un RadioGroup. Cambian la Definición y la regla del número de opciones, en su sitio. Contrato 0.3.1.
+- 15/12/2026 · **La ayuda no se mueve al abrir** (CDS-T76): la lista flota encima de la ayuda y de lo que haya debajo, y al cerrar todo sigue en su sitio. En React ya era así; el máster de Figma y la vista previa del site la empujaban hacia abajo.
+- 15/12/2026 · **Solo lectura y vacío: el placeholder, en `select.value.text.placeholder-read-only`** (CDS-T76). El gris del placeholder sobre el fondo de solo lectura daba 4,15:1 en Coppel Light; con `text.body.secondary` da 6,91:1, y 8,49:1 en Coppel Dark.
+- 15/12/2026 · **El asterisco va pegado a la última palabra de la etiqueta** (CDS-T76): con una etiqueta de dos líneas se quedaba a la derecha del bloque, lejos del texto.
 
 ## Preguntas abiertas
 
@@ -1109,10 +1115,10 @@ Contenido íntegro de `componentes/select/select.contrato.json`, con SHA-1 `6a0d
 | **Fichero** | **SHA-1** |
 |---|---|
 | `componentes/select/select.contrato.json` | `6a0dcfafccff697f4b056963b89016f3411893cc` |
-| `componentes/select/select.guia.md` | `966a9af9577431508da3211bf608aaeee7609fb4` |
+| `componentes/select/select.guia.md` | `4364f50cf9ec5cc4df412cda4bd2980298e38ee5` |
 | `componentes/select/select.android.md` | `e400518e58817f02a9890edb8ee3f9b2962c840d` |
-| `tokens/componentes/select.tokens.json` | `8347e6dcb7030c9ac715a4cd9ee461b8732beed7` |
+| `tokens/componentes/select.tokens.json` | `de831ab498913d49e1a2e6c027ace724bf472c96` |
 | `componentes/select-option/select-option.contrato.json` | `76a3f44f8db3b22d36ab0e2a910f8629aee68c53` |
-| `componentes/select-option/select-option.guia.md` | `a2bb18754cd27b2998158d40df30b252c1c1696e` |
-| `componentes/select-option/select-option.android.md` | `defb8a65cd82529d0c321c7b8f7e8ded2159d105` |
-| `tokens/componentes/select-option.tokens.json` | `68c31e31b585794187b630c6dbd1a697539b98fe` |
+| `componentes/select-option/select-option.guia.md` | `4c3f9175aa73892fcac1af5cc284fd65651fcc02` |
+| `componentes/select-option/select-option.android.md` | `a31757b4c428aa99066a1f5648a1b2c7efdf77dd` |
+| `tokens/componentes/select-option.tokens.json` | `837d5d97bbd39640ea3820c378a66bea96c67420` |

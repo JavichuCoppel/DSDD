@@ -79,6 +79,11 @@
           "$type": "color",
           "$value": "{field.text.placeholder}"
         },
+        "placeholder-read-only": {
+          "$type": "color",
+          "$value": "{text.body.secondary}",
+          "$description": "El placeholder de un campo vacío de solo lectura, sobre box.bg.read-only: 6,91:1 en Coppel Light y 8,49:1 en Coppel Dark. Con field.text.placeholder se quedaba en 4,15:1 en Light."
+        },
         "disabled": {
           "$type": "color",
           "$value": "{field.text.disabled}"

@@ -88,6 +88,13 @@ export default async function ({ contrato, de, medir, tras, comprobar, cubre, to
   await porBooleano('text-field', h, de(c, 'config', 'required'), {})
   // Genérico (tanda T2): el binding en modo controlado
   await porBinding('text-field', h, de(c, 'bindings', 'value'), 'ana correo')
+  // Solo lectura y vacío (CDS-T76): el placeholder, con su token propio
+  for (const tema of ['', 'coppel-dark']) {
+    for (const [args, clave] of [[{}, 'placeholder'], [{ readOnly: true }, 'placeholder-read-only'], [{ disabled: true }, 'disabled']]) {
+      const rv = await medir(h, { value: '', ...args }, tema, `function(v){ var i = v.querySelector('input'); return i && i.placeholder ? getComputedStyle(i, '::placeholder').color : null }`)
+      comprobar(`text-field vacío ${JSON.stringify(args)} [${tema || 'claro'}]: ${clave}`, !!rv && igualColor(rv, token('text-field.value.text.' + clave, tema)), rv)
+    }
+  }
   cubre('text-field', 'config.type', 'config.size', 'config.clearable', 'config.showCounter', 'config.required', 'config.minLength', 'config.maxLength',
     'config.pattern', 'config.autocomplete', 'state.invalid', 'state.readOnly', 'state.disabled', 'events.onValueChange')
   // accessibility.* y componentId de las partes que solo existen en un estado, o de un hijo (tanda T3): con el centinela, en Chrome

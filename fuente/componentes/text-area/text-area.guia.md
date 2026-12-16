@@ -70,7 +70,7 @@ filled required helper counter: Indicaciones de entrega
 ```
 
 1. **Etiqueta** (`label`): `data.label`, encima de la caja, en `text-area.label.text` y en seminegrita (`text-area.label-font-weight`).
-2. **Marca de obligatorio** (`required-indicator`): el asterisco detrás de la etiqueta, con `config.required`.
+2. **Marca de obligatorio** (`required-indicator`): el asterisco, pegado a la última palabra de la etiqueta, con `config.required`.
 3. **Caja** (`box`): el rectángulo con `text-area.box.bg`, `text-area.box.border`, `text-area.box.border-width` y `text-area.radius`. Mide `config.rows` filas y crece hasta `config.maxRows`; después aparece la barra de desplazamiento (`text-area.scroll.thumb`).
 4. **Valor** (`value`): `bindings.value`, en varias líneas, o `data.placeholder` cuando está vacío.
 5. **Texto de ayuda** (`helper-text`): `data.helperText`, debajo de la caja.
@@ -98,7 +98,7 @@ filled disabled helper: Deshabilitado
 | Foco | El borde pasa a 2 px y a `text-area.box.border.focus`. Cambian a la vez el grosor y el color. Llega por cualquier medio (`focus`), también al tocarlo. |
 | Con valor | El texto en `text-area.value.text.default`, en las líneas que haga falta hasta `config.maxRows`. |
 | Error | `state.invalid`: borde de 2 px en `text-area.box.border.invalid` y `data.errorText` con su icono en lugar de la ayuda. Lo activa `validation` al salir del campo, o lo declara quien usa el componente. |
-| Solo lectura | `state.readOnly`: caja en `text-area.box.bg.read-only` y el mismo borde que el reposo, que da 3:1. Se puede enfocar, seleccionar y copiar, pero no escribir; sin hover y sin error. |
+| Solo lectura | `state.readOnly`: caja en `text-area.box.bg.read-only`, el placeholder, si está vacío, en `text-area.value.text.placeholder-read-only`, y el mismo borde que el reposo, que da 3:1. Se puede enfocar, seleccionar y copiar, pero no escribir; sin hover y sin error. |
 | Deshabilitado | `state.disabled`: gris, sin interacciones ni `onValueChange`. Gana a todos los demás estados. |
 
 ## Accesibilidad
@@ -122,3 +122,5 @@ filled disabled helper: Deshabilitado
 - 13/11/2026 · **Sin token de alto**: el alto sale de las filas por el interlineado más el relleno vertical (`text-area.size.<tamaño>.padding-vertical`). `generar-design-md.mjs` admite desde hoy un componente sin `height` ni `box` si declara ese relleno.
 - 13/11/2026 · **El borde de solo lectura es el de reposo**, `field.border.strong`. `field.border.default` daba 2,03:1 sobre `surface.background.primary` en Coppel Light, y el solo lectura recibe el foco: WCAG 1.4.11 solo exime a lo inactivo. Se distingue del reposo por el fondo y porque no deja escribir.
 - 13/11/2026 · Todas estas decisiones son propuesta de /dsdd, a petición del responsable del sistema de diseño. Quedan PENDIENTES de revisar con Diseño y con el equipo de desarrollo.
+- 15/12/2026 · **Solo lectura y vacío: el placeholder, en `text-area.value.text.placeholder-read-only`** (CDS-T76). El gris del placeholder sobre el fondo de solo lectura daba 4,15:1 en Coppel Light; con `text.body.secondary` da 6,91:1, y 8,49:1 en Coppel Dark.
+- 15/12/2026 · **El asterisco va pegado a la última palabra de la etiqueta** (CDS-T76): con una etiqueta de dos líneas se quedaba a la derecha del bloque, lejos del texto.

@@ -224,6 +224,7 @@ filled disabled: Deshabilitado
 | `search-field.cancel.text.default` | color | `text.link.default` | #1C42E8 | #A1AFEF | — |
 | `search-field.cancel.text.hover` | color | `text.link.hover` | #1430A9 | #CAD2F3 | — |
 | `search-field.cancel.text.active` | color | `action.tertiary.text.active` | #102375 | #EBEEF9 | — |
+| `search-field.cancel.text.disabled` | color | `text.disabled` | #A0A0A0 | #6B6B6B | «Cancelar» con el buscador deshabilitado: no responde. |
 | `search-field.size.sm.height` | dimension | `size.control.sm` | 32px | 32px | Alto de la caja, el mismo que el del TextField. |
 | `search-field.size.sm.padding-horizontal` | dimension | `spacing.8` | 8px | 8px | — |
 | `search-field.size.sm.gap` | dimension | `spacing.6` | 6px | 6px | Entre la lupa, el valor y los botones. |
@@ -394,7 +395,7 @@ Sus propiedades salen del contrato con las reglas de `scripts/dsdd-figma-spec-co
 
 Si el máster se aparta de estas reglas, la diferencia se declara en el `informe-figma.md` del componente: manda el máster, y esta tabla no se corrige a mano.
 
-Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `search-field`: 55 variables, una por token de «Tokens autorizados». Nunca a un semántico ni a un valor suelto.
+Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `search-field`: 56 variables, una por token de «Tokens autorizados». Nunca a un semántico ni a un valor suelto.
 
 ## Pruebas
 
@@ -419,6 +420,8 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 16/11/2026 · **El botón de buscar compone el Button primary** (regla 31 de `/dsdd`, decisión del responsable del DSDD). Era una copia más baja que el Button, dentro del borde; el Button de cada talla mide lo que la caja y no cabe dentro, así que va **encajado al final, de la talla de la caja, tapando el borde en su tramo** (patrón de grupo de entrada). La caja no cambia de alto, y el relleno del botón pasa a ser el del Button de su talla.
 - 17/11/2026 · **Sin tokens propios en el botón de buscar** (fuente v6.0.0, CDS-T41). Se pintan con los del componente que componen (regla 31): ningún archivo de Figma enlazaba los suyos, que repetían los mismos semánticos. Se borraron `search-field.submit.*`, `search-field.submit-font-weight` y `search-field.size.*.submit-padding-horizontal`.
 - 18/11/2026 · **Lo que enseña la lista de sugerencias, a `openQuestions`**: si con el campo vacío y con foco enseña búsquedas recientes y populares, y si admite filas de producto con precio o valoración. Las dos son de esa lista, que todavía no existe, y no del SearchField (CDS-T46; contrastado con Spectrum, Material 3 y WAI-ARIA APG).
+- 15/12/2026 · **El ancho lo da el contenedor, y no baja del que deja leer entero el placeholder** (CDS-T76). Si no cabe, primero se quita el botón de buscar (`config.showSubmitButton`), porque la lupa y la tecla Buscar ya lo cubren; después se acorta el placeholder. El botón de borrar y el de buscar sí conviven: uno vacía y el otro busca.
+- 15/12/2026 · **Deshabilitado, todo se apaga** (CDS-T76): el botón de buscar usa el estado deshabilitado del Button, y «Cancelar» de iOS, `search-field.cancel.text.disabled`. En Figma los dos seguían en su color de reposo.
 
 ## Preguntas abiertas
 
@@ -673,6 +676,6 @@ Contenido íntegro de `componentes/search-field/search-field.contrato.json`, con
 | **Fichero** | **SHA-1** |
 |---|---|
 | `componentes/search-field/search-field.contrato.json` | `18ff7546cf43ab312b1ba9fdb383f75509405cd5` |
-| `componentes/search-field/search-field.guia.md` | `c436231cf8ce5360db070a1c4fcd32a56d583501` |
+| `componentes/search-field/search-field.guia.md` | `166825d130a8d9d861f04e991676ce911e0cccf4` |
 | `componentes/search-field/search-field.android.md` | `17bc651764430a983a43685d38b63dda6d5ce9ac` |
-| `tokens/componentes/search-field.tokens.json` | `202884c7f878136cf242521a3c650146e4c488e1` |
+| `tokens/componentes/search-field.tokens.json` | `f1a09f0a26f4b39b059e4b45ab91515eb6b9af7d` |

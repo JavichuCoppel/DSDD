@@ -214,6 +214,17 @@ export default async function ({ contrato, de, medir, tras, comprobar, cubre, to
   comprobar('select-option state.disabled: la opción lleva data-disabled', rODis && rODis.disabled === true, rODis && JSON.stringify(rODis))
 
   // ── Declaración de cobertura ──────────────────────────────────────────────
+  // Solo lectura y vacío, y el check de una elegida deshabilitada (CDS-T76)
+  for (const tema of ['', 'coppel-dark']) {
+    for (const [args, clave] of [[{}, 'placeholder'], [{ readOnly: true }, 'placeholder-read-only'], [{ disabled: true }, 'disabled']]) {
+      const rv = await medir(h, args, tema, `function(v){ var i = v.querySelector('[data-dsdd-select] [data-part=trigger] [data-part=value-text]'); return i ? getComputedStyle(i).color : null }`)
+      comprobar(`Select vacío ${JSON.stringify(args)} [${tema || 'claro'}]: value.text.${clave}`, !!rv && igualColor(rv, token('select.value.text.' + clave, tema)), rv)
+    }
+    await medir(h, { value: 'nl' }, tema, 'function(){ return true }')
+    const ck = await tras(`function(){ var o = document.querySelector('[data-dsdd-select-lista] [data-part=item][data-state=checked]'); if (o) o.setAttribute('data-disabled', '') }`,
+      `function(){ var s = document.querySelector('[data-dsdd-select-lista] [data-part=item][data-state=checked] svg'); return s ? getComputedStyle(s.parentElement).color : null }`)
+    comprobar(`SelectOption elegida y deshabilitada [${tema || 'claro'}]: check.icon-disabled`, !!ck && igualColor(ck, token('select-option.check.icon-disabled', tema)), ck)
+  }
   cubre('select',
     'config.size', 'config.required',
     'state.invalid', 'state.readOnly', 'state.disabled',

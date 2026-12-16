@@ -65,7 +65,7 @@ El Select no tiene variantes de jerarquía. Cambia el tamaño (`config.size`), y
 | `md` | `select.size.md.height` | `font-size.body.lg` | Por defecto en web |
 | `lg` | `select.size.lg.height` | `font-size.body.lg` | Apps, y formularios destacados en web |
 
-La lista mide lo que la caja de ancho, enseña hasta seis opciones y desplaza el resto.
+La lista mide lo que la caja de ancho, enseña hasta seis opciones y desplaza el resto. Flota encima de la ayuda y de lo que haya debajo, sin moverlo.
 
 ## Anatomía
 
@@ -74,7 +74,7 @@ open required helper: Estado de entrega
 ```
 
 1. **Etiqueta** (`label`): `data.label`, encima de la caja, en `select.label.text` y en seminegrita (`select.label-font-weight`).
-2. **Marca de obligatorio** (`required-indicator`): el asterisco detrás de la etiqueta, con `config.required`.
+2. **Marca de obligatorio** (`required-indicator`): el asterisco, pegado a la última palabra de la etiqueta, con `config.required`.
 3. **Caja** (`box`): el rectángulo con `select.box.bg`, `select.box.border`, `select.box.border-width` y `select.radius`. Se pulsa entera y abre o cierra la lista.
 4. **Valor** (`value`): la etiqueta de la opción elegida, o `data.placeholder` sin ninguna.
 5. **Icono de desplegar** (`expand-icon`): `chevron-down`, en `select.icon`, al final de la caja. Gira 180° con la lista abierta.
@@ -104,7 +104,7 @@ filled disabled helper: Deshabilitado
 | Abierto | `bindings.open`: la caja sigue con el borde de foco, el chevron gira y la lista aparece debajo. Se cierra al elegir, al pulsar fuera o con Escape. |
 | Con valor | La etiqueta de la opción elegida en `select.value.text.default`; si no cabe, se corta con puntos suspensivos. |
 | Error | `state.invalid`: borde de 2 px en `select.box.border.invalid` y `data.errorText` con su icono en lugar de la ayuda. Lo activa `validation` al salir del campo sin elegir, o lo declara quien usa el componente. |
-| Solo lectura | `state.readOnly`: caja en `select.box.bg.read-only` y el mismo borde que el reposo, que da 3:1. Recibe el foco y se lee, pero la lista no se abre; sin hover y sin error. |
+| Solo lectura | `state.readOnly`: caja en `select.box.bg.read-only`, el placeholder, si está vacío, en `select.value.text.placeholder-read-only`, y el mismo borde que el reposo, que da 3:1. Recibe el foco y se lee, pero la lista no se abre; sin hover y sin error. |
 | Deshabilitado | `state.disabled`: gris, sin interacciones ni eventos. Gana a todos los demás estados. |
 
 Las opciones de la lista son SelectOption (`select-option`), con sus propios estados: con el cursor, activa con el teclado, pulsada, elegida y deshabilitada.
@@ -137,3 +137,6 @@ Las opciones de la lista son SelectOption (`select-option`), con sus propios est
 - 18/11/2026 · **Las opciones de un filtro de resultados, si son pocas y cortas, son Tags**, que ya cubren los filtros; el Select queda para un filtro de una opción entre muchas (CDS-T46; contrastado con Material 3 y Polaris).
 - 29/11/2026 · **En iOS, la lista es de marca, igual que en Android** (decisión del responsable del DSDD, que la mantiene aunque el Figma de producción de iOS documenta la rueda, `UIPickerView`, o la hoja de acciones, `UIAlertController`; con el criterio general del DSDD: todo componente es de marca e igual en Android e iOS, y al sistema solo va lo que pinta el sistema operativo; `_norma-contrato.md`, «Marca o sistema», fuente v6.28.1). Sustituye la del 13/11 sobre el menú del sistema (`Picker` con estilo `.menu` y `UIMenu`) y la del 17/11 sobre las opciones de iOS, sin borrarlas: la lista se abre debajo de la caja con los tokens `select.list.*`, y cada opción es un SelectOption con sus tokens, su check y sus estados, como en Android. La rueda sigue reservada para fechas y horas. Producción de iOS tampoco usaba el menú: su `SelectField` documenta la rueda (`UIPickerView`), que el DSDD descartó el 13/11, o una hoja de acciones (`UIAlertController`), y las dos son del sistema.
 - 13/12/2026 · **De dos a cinco opciones cortas a la vista, un SegmentedButton** (CDS-T126; frontera decidida por el responsable del DSDD el 13/12/2026, como la de Lyft): con seis o más, el Select (la regla pasa de «entre 5 y 15» a «entre 6 y 15», para que el cinco no sea de los dos); con dos a cinco, cortas y homogéneas, se ven todas en un SegmentedButton, y si son largas o llevan descripción, en un RadioGroup. Cambian la Definición y la regla del número de opciones, en su sitio. Contrato 0.3.1.
+- 15/12/2026 · **La ayuda no se mueve al abrir** (CDS-T76): la lista flota encima de la ayuda y de lo que haya debajo, y al cerrar todo sigue en su sitio. En React ya era así; el máster de Figma y la vista previa del site la empujaban hacia abajo.
+- 15/12/2026 · **Solo lectura y vacío: el placeholder, en `select.value.text.placeholder-read-only`** (CDS-T76). El gris del placeholder sobre el fondo de solo lectura daba 4,15:1 en Coppel Light; con `text.body.secondary` da 6,91:1, y 8,49:1 en Coppel Dark.
+- 15/12/2026 · **El asterisco va pegado a la última palabra de la etiqueta** (CDS-T76): con una etiqueta de dos líneas se quedaba a la derecha del bloque, lejos del texto.

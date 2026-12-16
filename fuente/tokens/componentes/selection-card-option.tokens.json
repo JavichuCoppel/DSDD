@@ -247,12 +247,12 @@
         },
         "hover": {
           "$type": "color",
-          "$value": "{border.states.error.deep}",
+          "$value": "{icon.states.error.strong}",
           "$description": "Borde con el cursor encima."
         },
         "active": {
           "$type": "color",
-          "$value": "{border.states.error.deep}",
+          "$value": "{border.contrast}",
           "$description": "Borde al pulsar."
         },
         "disabled": {
@@ -291,12 +291,12 @@
         },
         "hover": {
           "$type": "color",
-          "$value": "{border.states.error.deep}",
+          "$value": "{icon.states.error.strong}",
           "$description": "Contorno del indicador con el cursor encima."
         },
         "active": {
           "$type": "color",
-          "$value": "{border.states.error.deep}",
+          "$value": "{border.contrast}",
           "$description": "Contorno del indicador al pulsar."
         },
         "disabled": {
@@ -312,21 +312,21 @@
       }
     },
     "selected-invalid": {
-      "$description": "Elegida, con el error del grupo: el fondo de elegida y el borde, el indicador y el punto en el rojo deep.",
+      "$description": "Elegida, con el error del grupo: el fondo de error suave en lugar del de elegida, y el borde, el indicador y el punto en rojo.",
       "bg": {
         "default": {
           "$type": "color",
-          "$value": "{surface.selected}",
+          "$value": "{surface.states.error.subtle}",
           "$description": "Fondo."
         },
         "hover": {
           "$type": "color",
-          "$value": "{surface.selected}",
+          "$value": "{surface.states.error.subtle}",
           "$description": "Fondo con el cursor encima."
         },
         "active": {
           "$type": "color",
-          "$value": "{surface.selected}",
+          "$value": "{surface.states.error.subtle}",
           "$description": "Fondo al pulsar."
         },
         "disabled": {
@@ -343,12 +343,12 @@
         },
         "hover": {
           "$type": "color",
-          "$value": "{border.states.error.deep}",
+          "$value": "{icon.states.error.strong}",
           "$description": "Borde con el cursor encima."
         },
         "active": {
           "$type": "color",
-          "$value": "{border.states.error.deep}",
+          "$value": "{border.contrast}",
           "$description": "Borde al pulsar."
         },
         "disabled": {
@@ -387,12 +387,12 @@
         },
         "hover": {
           "$type": "color",
-          "$value": "{border.states.error.deep}",
+          "$value": "{icon.states.error.strong}",
           "$description": "Contorno del indicador con el cursor encima."
         },
         "active": {
           "$type": "color",
-          "$value": "{border.states.error.deep}",
+          "$value": "{border.contrast}",
           "$description": "Contorno del indicador al pulsar."
         },
         "disabled": {
@@ -409,12 +409,12 @@
         },
         "hover": {
           "$type": "color",
-          "$value": "{border.states.error.deep}",
+          "$value": "{icon.states.error.strong}",
           "$description": "Punto del indicador con el cursor encima."
         },
         "active": {
           "$type": "color",
-          "$value": "{border.states.error.deep}",
+          "$value": "{border.contrast}",
           "$description": "Punto del indicador al pulsar."
         },
         "disabled": {

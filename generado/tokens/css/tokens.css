@@ -1492,23 +1492,22 @@
   --date-picker-nav-icon-disabled: var(--field-text-disabled);
   --date-picker-nav-icon-hover: var(--icon-states-hover);
   --date-picker-radius: var(--rounded-sm);
-  /* Fondo pulsado. */
-  --date-picker-selected-bg-active: var(--action-primary-bg-active);
-  /* Fondo en reposo. */
-  --date-picker-selected-bg-default: var(--action-primary-bg-default);
+  /* Borde pulsado. */
+  --date-picker-selected-bg-active: var(--action-secondary-border-active);
+  --date-picker-selected-bg-default: var(--indicator-fill);
   /* Fondo deshabilitado. */
   --date-picker-selected-bg-disabled: var(--action-primary-bg-disabled);
-  /* Fondo con el cursor encima. */
-  --date-picker-selected-bg-hover: var(--action-primary-bg-hover);
+  /* Borde con el cursor encima. */
+  --date-picker-selected-bg-hover: var(--action-secondary-border-hover);
   --date-picker-selected-font-weight: var(--font-weight-label);
-  /* Texto e icono pulsado. */
-  --date-picker-selected-text-active: var(--action-primary-text-active);
-  /* Texto e icono en reposo. */
-  --date-picker-selected-text-default: var(--action-primary-text-default);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
+  --date-picker-selected-text-active: var(--text-body-inverse);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
+  --date-picker-selected-text-default: var(--text-body-inverse);
   /* Texto e icono deshabilitado. */
   --date-picker-selected-text-disabled: var(--action-primary-text-disabled);
-  /* Texto e icono con el cursor encima. */
-  --date-picker-selected-text-hover: var(--action-primary-text-hover);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
+  --date-picker-selected-text-hover: var(--text-body-inverse);
   --date-picker-size-lg-action: var(--spacing-32);
   /* Lado de la celda de cada día y de los botones de mes, que es también su área de pulsación. */
   --date-picker-size-lg-day: var(--size-control-lg);
@@ -1545,6 +1544,7 @@
   --date-picker-value-text-default: var(--field-text-default);
   --date-picker-value-text-disabled: var(--field-text-disabled);
   --date-picker-value-text-placeholder: var(--field-text-placeholder);
+  --date-picker-value-text-placeholder-read-only: var(--text-body-secondary);
   --date-picker-weekday-font-size: var(--font-size-body-sm);
   --date-picker-weekday-text: var(--text-body-secondary);
   --description-list-font-family: var(--typeface-body);
@@ -2931,6 +2931,7 @@
   /* Texto e icono pulsado. */
   --search-field-cancel-text-active: var(--action-tertiary-text-active);
   --search-field-cancel-text-default: var(--text-link-default);
+  --search-field-cancel-text-disabled: var(--text-disabled);
   --search-field-cancel-text-hover: var(--text-link-hover);
   /* Separación entre el control y su anillo de foco. */
   --search-field-focus-ring-offset: 2px;
@@ -3165,6 +3166,7 @@
   --select-option-bg-disabled: var(--surface-raised);
   --select-option-bg-hover: var(--surface-states-hover-subtle);
   --select-option-check-icon: var(--icon-default);
+  --select-option-check-icon-disabled: var(--field-text-disabled);
   --select-option-focus-ring-color: var(--focus-color-default);
   /* Grosor del anillo de foco. */
   --select-option-focus-ring-width: var(--focus-width);
@@ -3228,6 +3230,7 @@
   --select-value-text-default: var(--field-text-default);
   --select-value-text-disabled: var(--field-text-disabled);
   --select-value-text-placeholder: var(--field-text-placeholder);
+  --select-value-text-placeholder-read-only: var(--text-body-secondary);
   --selection-card-error-text-default: var(--text-states-error-deep);
   --selection-card-font-family: var(--typeface-body);
   /* Entre tarjetas en fila, y entre filas cuando pasan a la siguiente. */
@@ -3300,35 +3303,32 @@
   --selection-card-option-selected-indicator-disabled: var(--action-primary-bg-disabled);
   /* Borde en hover */
   --selection-card-option-selected-indicator-hover: var(--border-states-hover);
-  --selection-card-option-selected-invalid-bg-active: var(--surface-selected);
-  --selection-card-option-selected-invalid-bg-default: var(--surface-selected);
+  --selection-card-option-selected-invalid-bg-active: var(--surface-states-error-subtle);
+  --selection-card-option-selected-invalid-bg-default: var(--surface-states-error-subtle);
   --selection-card-option-selected-invalid-bg-disabled: var(--field-bg-disabled);
-  --selection-card-option-selected-invalid-bg-hover: var(--surface-selected);
-  /* Borde de error profundo */
-  --selection-card-option-selected-invalid-border-active: var(--border-states-error-deep);
+  --selection-card-option-selected-invalid-bg-hover: var(--surface-states-error-subtle);
+  /* Borde de máximo contraste con la superficie */
+  --selection-card-option-selected-invalid-border-active: var(--border-contrast);
   /* Borde de error profundo */
   --selection-card-option-selected-invalid-border-default: var(--border-states-error-deep);
   /* Fondo deshabilitado. */
   --selection-card-option-selected-invalid-border-disabled: var(--action-primary-bg-disabled);
-  /* Borde de error profundo */
-  --selection-card-option-selected-invalid-border-hover: var(--border-states-error-deep);
-  /* Borde de error profundo */
-  --selection-card-option-selected-invalid-dot-active: var(--border-states-error-deep);
+  --selection-card-option-selected-invalid-border-hover: var(--icon-states-error-strong);
+  /* Borde de máximo contraste con la superficie */
+  --selection-card-option-selected-invalid-dot-active: var(--border-contrast);
   /* Borde de error profundo */
   --selection-card-option-selected-invalid-dot-default: var(--border-states-error-deep);
   /* Fondo deshabilitado. */
   --selection-card-option-selected-invalid-dot-disabled: var(--action-primary-bg-disabled);
-  /* Borde de error profundo */
-  --selection-card-option-selected-invalid-dot-hover: var(--border-states-error-deep);
+  --selection-card-option-selected-invalid-dot-hover: var(--icon-states-error-strong);
   --selection-card-option-selected-invalid-focus-ring: var(--focus-color-default);
-  /* Borde de error profundo */
-  --selection-card-option-selected-invalid-indicator-active: var(--border-states-error-deep);
+  /* Borde de máximo contraste con la superficie */
+  --selection-card-option-selected-invalid-indicator-active: var(--border-contrast);
   /* Borde de error profundo */
   --selection-card-option-selected-invalid-indicator-default: var(--border-states-error-deep);
   /* Fondo deshabilitado. */
   --selection-card-option-selected-invalid-indicator-disabled: var(--action-primary-bg-disabled);
-  /* Borde de error profundo */
-  --selection-card-option-selected-invalid-indicator-hover: var(--border-states-error-deep);
+  --selection-card-option-selected-invalid-indicator-hover: var(--icon-states-error-strong);
   --selection-card-option-selected-invalid-text-active: var(--text-body-default);
   --selection-card-option-selected-invalid-text-default: var(--text-body-default);
   --selection-card-option-selected-invalid-text-disabled: var(--text-disabled);
@@ -3396,23 +3396,21 @@
   --selection-card-option-unselected-invalid-bg-disabled: var(--field-bg-disabled);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --selection-card-option-unselected-invalid-bg-hover: var(--surface-raised);
-  /* Borde de error profundo */
-  --selection-card-option-unselected-invalid-border-active: var(--border-states-error-deep);
+  /* Borde de máximo contraste con la superficie */
+  --selection-card-option-unselected-invalid-border-active: var(--border-contrast);
   /* Borde de error profundo */
   --selection-card-option-unselected-invalid-border-default: var(--border-states-error-deep);
   /* Borde deshabilitado */
   --selection-card-option-unselected-invalid-border-disabled: var(--field-border-disabled);
-  /* Borde de error profundo */
-  --selection-card-option-unselected-invalid-border-hover: var(--border-states-error-deep);
+  --selection-card-option-unselected-invalid-border-hover: var(--icon-states-error-strong);
   --selection-card-option-unselected-invalid-focus-ring: var(--focus-color-default);
-  /* Borde de error profundo */
-  --selection-card-option-unselected-invalid-indicator-active: var(--border-states-error-deep);
+  /* Borde de máximo contraste con la superficie */
+  --selection-card-option-unselected-invalid-indicator-active: var(--border-contrast);
   /* Borde de error profundo */
   --selection-card-option-unselected-invalid-indicator-default: var(--border-states-error-deep);
   /* Borde deshabilitado */
   --selection-card-option-unselected-invalid-indicator-disabled: var(--field-border-disabled);
-  /* Borde de error profundo */
-  --selection-card-option-unselected-invalid-indicator-hover: var(--border-states-error-deep);
+  --selection-card-option-unselected-invalid-indicator-hover: var(--icon-states-error-strong);
   --selection-card-option-unselected-invalid-text-active: var(--text-body-default);
   --selection-card-option-unselected-invalid-text-default: var(--text-body-default);
   --selection-card-option-unselected-invalid-text-disabled: var(--text-disabled);
@@ -4132,6 +4130,7 @@
   --text-area-value-text-default: var(--field-text-default);
   --text-area-value-text-disabled: var(--field-text-disabled);
   --text-area-value-text-placeholder: var(--field-text-placeholder);
+  --text-area-value-text-placeholder-read-only: var(--text-body-secondary);
   --text-body-default: var(--color-navy-600);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --text-body-inverse: var(--color-base-white);
@@ -4225,6 +4224,7 @@
   --text-field-value-text-default: var(--field-text-default);
   --text-field-value-text-disabled: var(--field-text-disabled);
   --text-field-value-text-placeholder: var(--field-text-placeholder);
+  --text-field-value-text-placeholder-read-only: var(--text-body-secondary);
   --text-heading-default: var(--color-navy-600);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --text-heading-inverse: var(--color-base-white);
@@ -4533,6 +4533,7 @@
   /* Grosor de borde de 2 px */
   --variant-selector-option-sold-out-line-width: var(--border-width-2);
   --variant-selector-option-sold-out-text: var(--text-body-secondary);
+  --variant-selector-option-sold-out-text-line: var(--text-body-secondary);
   --variant-selector-option-swatch-border: var(--field-border-strong);
   /* Grosor de borde de 1 px */
   --variant-selector-option-swatch-border-width: var(--border-width-1);
@@ -4555,14 +4556,13 @@
   --variant-selector-option-swatch-target: var(--size-control-lg);
   --variant-selector-option-swatch-unselected-focus-ring: var(--focus-color-default);
   --variant-selector-option-swatch-unselected-invalid-focus-ring: var(--focus-color-default);
-  /* Borde de error profundo */
-  --variant-selector-option-swatch-unselected-invalid-ring-active: var(--border-states-error-deep);
+  /* Borde de máximo contraste con la superficie */
+  --variant-selector-option-swatch-unselected-invalid-ring-active: var(--border-contrast);
   /* Borde de error profundo */
   --variant-selector-option-swatch-unselected-invalid-ring-default: var(--border-states-error-deep);
   /* Borde en reposo. Transparente: esta variante no lo pinta. */
   --variant-selector-option-swatch-unselected-invalid-ring-disabled: var(--action-tertiary-border-default);
-  /* Borde de error profundo */
-  --variant-selector-option-swatch-unselected-invalid-ring-hover: var(--border-states-error-deep);
+  --variant-selector-option-swatch-unselected-invalid-ring-hover: var(--icon-states-error-strong);
   /* Borde en active */
   --variant-selector-option-swatch-unselected-ring-active: var(--border-states-active);
   /* Borde en reposo. Transparente: esta variante no lo pinta. */
@@ -4594,14 +4594,13 @@
   --variant-selector-option-unselected-invalid-bg-disabled: var(--field-bg-disabled);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --variant-selector-option-unselected-invalid-bg-hover: var(--surface-raised);
-  /* Borde de error profundo */
-  --variant-selector-option-unselected-invalid-border-active: var(--border-states-error-deep);
+  /* Borde de máximo contraste con la superficie */
+  --variant-selector-option-unselected-invalid-border-active: var(--border-contrast);
   /* Borde de error profundo */
   --variant-selector-option-unselected-invalid-border-default: var(--border-states-error-deep);
   /* Borde deshabilitado */
   --variant-selector-option-unselected-invalid-border-disabled: var(--field-border-disabled);
-  /* Borde de error profundo */
-  --variant-selector-option-unselected-invalid-border-hover: var(--border-states-error-deep);
+  --variant-selector-option-unselected-invalid-border-hover: var(--icon-states-error-strong);
   --variant-selector-option-unselected-invalid-focus-ring: var(--focus-color-default);
   --variant-selector-option-unselected-invalid-text-active: var(--text-body-default);
   --variant-selector-option-unselected-invalid-text-default: var(--text-body-default);
@@ -6117,23 +6116,22 @@
   --date-picker-nav-icon-disabled: var(--field-text-disabled);
   --date-picker-nav-icon-hover: var(--icon-states-hover);
   --date-picker-radius: var(--rounded-sm);
-  /* Fondo pulsado. */
-  --date-picker-selected-bg-active: var(--action-primary-bg-active);
-  /* Fondo en reposo. */
-  --date-picker-selected-bg-default: var(--action-primary-bg-default);
+  /* Borde pulsado. */
+  --date-picker-selected-bg-active: var(--action-secondary-border-active);
+  --date-picker-selected-bg-default: var(--indicator-fill);
   /* Fondo deshabilitado. */
   --date-picker-selected-bg-disabled: var(--action-primary-bg-disabled);
-  /* Fondo con el cursor encima. */
-  --date-picker-selected-bg-hover: var(--action-primary-bg-hover);
+  /* Borde con el cursor encima. */
+  --date-picker-selected-bg-hover: var(--action-secondary-border-hover);
   --date-picker-selected-font-weight: var(--font-weight-label);
-  /* Texto e icono pulsado. */
-  --date-picker-selected-text-active: var(--action-primary-text-active);
-  /* Texto e icono en reposo. */
-  --date-picker-selected-text-default: var(--action-primary-text-default);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
+  --date-picker-selected-text-active: var(--text-body-inverse);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
+  --date-picker-selected-text-default: var(--text-body-inverse);
   /* Texto e icono deshabilitado. */
   --date-picker-selected-text-disabled: var(--action-primary-text-disabled);
-  /* Texto e icono con el cursor encima. */
-  --date-picker-selected-text-hover: var(--action-primary-text-hover);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
+  --date-picker-selected-text-hover: var(--text-body-inverse);
   --date-picker-size-lg-action: var(--spacing-32);
   /* Lado de la celda de cada día y de los botones de mes, que es también su área de pulsación. */
   --date-picker-size-lg-day: var(--size-control-lg);
@@ -6170,6 +6168,7 @@
   --date-picker-value-text-default: var(--field-text-default);
   --date-picker-value-text-disabled: var(--field-text-disabled);
   --date-picker-value-text-placeholder: var(--field-text-placeholder);
+  --date-picker-value-text-placeholder-read-only: var(--text-body-secondary);
   --date-picker-weekday-font-size: var(--font-size-body-sm);
   --date-picker-weekday-text: var(--text-body-secondary);
   --description-list-font-family: var(--typeface-body);
@@ -7556,6 +7555,7 @@
   /* Texto e icono pulsado. */
   --search-field-cancel-text-active: var(--action-tertiary-text-active);
   --search-field-cancel-text-default: var(--text-link-default);
+  --search-field-cancel-text-disabled: var(--text-disabled);
   --search-field-cancel-text-hover: var(--text-link-hover);
   /* Separación entre el control y su anillo de foco. */
   --search-field-focus-ring-offset: 2px;
@@ -7790,6 +7790,7 @@
   --select-option-bg-disabled: var(--surface-raised);
   --select-option-bg-hover: var(--surface-states-hover-subtle);
   --select-option-check-icon: var(--icon-default);
+  --select-option-check-icon-disabled: var(--field-text-disabled);
   --select-option-focus-ring-color: var(--focus-color-default);
   /* Grosor del anillo de foco. */
   --select-option-focus-ring-width: var(--focus-width);
@@ -7853,6 +7854,7 @@
   --select-value-text-default: var(--field-text-default);
   --select-value-text-disabled: var(--field-text-disabled);
   --select-value-text-placeholder: var(--field-text-placeholder);
+  --select-value-text-placeholder-read-only: var(--text-body-secondary);
   --selection-card-error-text-default: var(--text-states-error-deep);
   --selection-card-font-family: var(--typeface-body);
   /* Entre tarjetas en fila, y entre filas cuando pasan a la siguiente. */
@@ -7925,35 +7927,32 @@
   --selection-card-option-selected-indicator-disabled: var(--action-primary-bg-disabled);
   /* Borde en hover */
   --selection-card-option-selected-indicator-hover: var(--border-states-hover);
-  --selection-card-option-selected-invalid-bg-active: var(--surface-selected);
-  --selection-card-option-selected-invalid-bg-default: var(--surface-selected);
+  --selection-card-option-selected-invalid-bg-active: var(--surface-states-error-subtle);
+  --selection-card-option-selected-invalid-bg-default: var(--surface-states-error-subtle);
   --selection-card-option-selected-invalid-bg-disabled: var(--field-bg-disabled);
-  --selection-card-option-selected-invalid-bg-hover: var(--surface-selected);
-  /* Borde de error profundo */
-  --selection-card-option-selected-invalid-border-active: var(--border-states-error-deep);
+  --selection-card-option-selected-invalid-bg-hover: var(--surface-states-error-subtle);
+  /* Borde de máximo contraste con la superficie */
+  --selection-card-option-selected-invalid-border-active: var(--border-contrast);
   /* Borde de error profundo */
   --selection-card-option-selected-invalid-border-default: var(--border-states-error-deep);
   /* Fondo deshabilitado. */
   --selection-card-option-selected-invalid-border-disabled: var(--action-primary-bg-disabled);
-  /* Borde de error profundo */
-  --selection-card-option-selected-invalid-border-hover: var(--border-states-error-deep);
-  /* Borde de error profundo */
-  --selection-card-option-selected-invalid-dot-active: var(--border-states-error-deep);
+  --selection-card-option-selected-invalid-border-hover: var(--icon-states-error-strong);
+  /* Borde de máximo contraste con la superficie */
+  --selection-card-option-selected-invalid-dot-active: var(--border-contrast);
   /* Borde de error profundo */
   --selection-card-option-selected-invalid-dot-default: var(--border-states-error-deep);
   /* Fondo deshabilitado. */
   --selection-card-option-selected-invalid-dot-disabled: var(--action-primary-bg-disabled);
-  /* Borde de error profundo */
-  --selection-card-option-selected-invalid-dot-hover: var(--border-states-error-deep);
+  --selection-card-option-selected-invalid-dot-hover: var(--icon-states-error-strong);
   --selection-card-option-selected-invalid-focus-ring: var(--focus-color-default);
-  /* Borde de error profundo */
-  --selection-card-option-selected-invalid-indicator-active: var(--border-states-error-deep);
+  /* Borde de máximo contraste con la superficie */
+  --selection-card-option-selected-invalid-indicator-active: var(--border-contrast);
   /* Borde de error profundo */
   --selection-card-option-selected-invalid-indicator-default: var(--border-states-error-deep);
   /* Fondo deshabilitado. */
   --selection-card-option-selected-invalid-indicator-disabled: var(--action-primary-bg-disabled);
-  /* Borde de error profundo */
-  --selection-card-option-selected-invalid-indicator-hover: var(--border-states-error-deep);
+  --selection-card-option-selected-invalid-indicator-hover: var(--icon-states-error-strong);
   --selection-card-option-selected-invalid-text-active: var(--text-body-default);
   --selection-card-option-selected-invalid-text-default: var(--text-body-default);
   --selection-card-option-selected-invalid-text-disabled: var(--text-disabled);
@@ -8021,23 +8020,21 @@
   --selection-card-option-unselected-invalid-bg-disabled: var(--field-bg-disabled);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --selection-card-option-unselected-invalid-bg-hover: var(--surface-raised);
-  /* Borde de error profundo */
-  --selection-card-option-unselected-invalid-border-active: var(--border-states-error-deep);
+  /* Borde de máximo contraste con la superficie */
+  --selection-card-option-unselected-invalid-border-active: var(--border-contrast);
   /* Borde de error profundo */
   --selection-card-option-unselected-invalid-border-default: var(--border-states-error-deep);
   /* Borde deshabilitado */
   --selection-card-option-unselected-invalid-border-disabled: var(--field-border-disabled);
-  /* Borde de error profundo */
-  --selection-card-option-unselected-invalid-border-hover: var(--border-states-error-deep);
+  --selection-card-option-unselected-invalid-border-hover: var(--icon-states-error-strong);
   --selection-card-option-unselected-invalid-focus-ring: var(--focus-color-default);
-  /* Borde de error profundo */
-  --selection-card-option-unselected-invalid-indicator-active: var(--border-states-error-deep);
+  /* Borde de máximo contraste con la superficie */
+  --selection-card-option-unselected-invalid-indicator-active: var(--border-contrast);
   /* Borde de error profundo */
   --selection-card-option-unselected-invalid-indicator-default: var(--border-states-error-deep);
   /* Borde deshabilitado */
   --selection-card-option-unselected-invalid-indicator-disabled: var(--field-border-disabled);
-  /* Borde de error profundo */
-  --selection-card-option-unselected-invalid-indicator-hover: var(--border-states-error-deep);
+  --selection-card-option-unselected-invalid-indicator-hover: var(--icon-states-error-strong);
   --selection-card-option-unselected-invalid-text-active: var(--text-body-default);
   --selection-card-option-unselected-invalid-text-default: var(--text-body-default);
   --selection-card-option-unselected-invalid-text-disabled: var(--text-disabled);
@@ -8757,6 +8754,7 @@
   --text-area-value-text-default: var(--field-text-default);
   --text-area-value-text-disabled: var(--field-text-disabled);
   --text-area-value-text-placeholder: var(--field-text-placeholder);
+  --text-area-value-text-placeholder-read-only: var(--text-body-secondary);
   --text-body-default: var(--color-grey-100);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --text-body-inverse: var(--color-navy-600);
@@ -8850,6 +8848,7 @@
   --text-field-value-text-default: var(--field-text-default);
   --text-field-value-text-disabled: var(--field-text-disabled);
   --text-field-value-text-placeholder: var(--field-text-placeholder);
+  --text-field-value-text-placeholder-read-only: var(--text-body-secondary);
   --text-heading-default: var(--color-grey-100);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --text-heading-inverse: var(--color-navy-600);
@@ -9158,6 +9157,7 @@
   /* Grosor de borde de 2 px */
   --variant-selector-option-sold-out-line-width: var(--border-width-2);
   --variant-selector-option-sold-out-text: var(--text-body-secondary);
+  --variant-selector-option-sold-out-text-line: var(--text-body-secondary);
   --variant-selector-option-swatch-border: var(--field-border-strong);
   /* Grosor de borde de 1 px */
   --variant-selector-option-swatch-border-width: var(--border-width-1);
@@ -9180,14 +9180,13 @@
   --variant-selector-option-swatch-target: var(--size-control-lg);
   --variant-selector-option-swatch-unselected-focus-ring: var(--focus-color-default);
   --variant-selector-option-swatch-unselected-invalid-focus-ring: var(--focus-color-default);
-  /* Borde de error profundo */
-  --variant-selector-option-swatch-unselected-invalid-ring-active: var(--border-states-error-deep);
+  /* Borde de máximo contraste con la superficie */
+  --variant-selector-option-swatch-unselected-invalid-ring-active: var(--border-contrast);
   /* Borde de error profundo */
   --variant-selector-option-swatch-unselected-invalid-ring-default: var(--border-states-error-deep);
   /* Borde en reposo. Transparente: esta variante no lo pinta. */
   --variant-selector-option-swatch-unselected-invalid-ring-disabled: var(--action-tertiary-border-default);
-  /* Borde de error profundo */
-  --variant-selector-option-swatch-unselected-invalid-ring-hover: var(--border-states-error-deep);
+  --variant-selector-option-swatch-unselected-invalid-ring-hover: var(--icon-states-error-strong);
   /* Borde en active */
   --variant-selector-option-swatch-unselected-ring-active: var(--border-states-active);
   /* Borde en reposo. Transparente: esta variante no lo pinta. */
@@ -9219,14 +9218,13 @@
   --variant-selector-option-unselected-invalid-bg-disabled: var(--field-bg-disabled);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --variant-selector-option-unselected-invalid-bg-hover: var(--surface-raised);
-  /* Borde de error profundo */
-  --variant-selector-option-unselected-invalid-border-active: var(--border-states-error-deep);
+  /* Borde de máximo contraste con la superficie */
+  --variant-selector-option-unselected-invalid-border-active: var(--border-contrast);
   /* Borde de error profundo */
   --variant-selector-option-unselected-invalid-border-default: var(--border-states-error-deep);
   /* Borde deshabilitado */
   --variant-selector-option-unselected-invalid-border-disabled: var(--field-border-disabled);
-  /* Borde de error profundo */
-  --variant-selector-option-unselected-invalid-border-hover: var(--border-states-error-deep);
+  --variant-selector-option-unselected-invalid-border-hover: var(--icon-states-error-strong);
   --variant-selector-option-unselected-invalid-focus-ring: var(--focus-color-default);
   --variant-selector-option-unselected-invalid-text-active: var(--text-body-default);
   --variant-selector-option-unselected-invalid-text-default: var(--text-body-default);

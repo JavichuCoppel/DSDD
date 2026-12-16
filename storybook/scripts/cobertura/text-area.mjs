@@ -2,7 +2,7 @@
 // tras(accion, leer): dos argumentos obligatorios.
 // medir devuelve cuando leer() es truthy — nunca devolver false puro; usar String(bool) o prose.
 
-export default async function ({ contrato, de, medir, tras, comprobar, porBooleano, porBinding, cubre, token, px, EVENTOS, PISTA, ESCRIBIR, ESTILO }) {
+export default async function ({ contrato, de, medir, tras, comprobar, porBooleano, porBinding, cubre, token, igualColor, px, EVENTOS, PISTA, ESCRIBIR, ESTILO }) {
   const id = 'text-area', c = contrato(id), h = 'componentes-entradas-textarea-web--principal'
 
   // ESCRIBIR no funciona con textarea: necesita HTMLTextAreaElement.prototype, no HTMLInputElement.prototype
@@ -108,6 +108,13 @@ export default async function ({ contrato, de, medir, tras, comprobar, porBoolea
   const tokenHover = token('text-area.box.border.hover')
   comprobar('TextArea: token border.hover existe', !!tokenHover, String(tokenHover))
 
+  // Solo lectura y vacío (CDS-T76): el placeholder, con su token propio
+  for (const tema of ['', 'coppel-dark']) {
+    for (const [args, clave] of [[{}, 'placeholder'], [{ readOnly: true }, 'placeholder-read-only'], [{ disabled: true }, 'disabled']]) {
+      const rv = await medir(h, { value: '', ...args }, tema, `function(v){ var i = v.querySelector('textarea'); return i && i.placeholder ? getComputedStyle(i, '::placeholder').color : null }`)
+      comprobar(`text-area vacío ${JSON.stringify(args)} [${tema || 'claro'}]: ${clave}`, !!rv && igualColor(rv, token('text-area.value.text.' + clave, tema)), rv)
+    }
+  }
   cubre(id,
     'data.label', 'data.placeholder', 'data.helperText', 'data.errorText',
     'config.size', 'config.rows', 'config.maxRows', 'config.showCounter',

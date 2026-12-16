@@ -43,7 +43,7 @@ technologies:
 - Los colores salen de la receta del DS, que lee los tokens `variant-selector-option.*`; el precio es el `DsPrice` del DS, con sus tokens. Nunca un color suelto, salvo el de `data.swatch`, que es un dato.
 - El borde de la elegida es más grueso hacia dentro: el grosor de más se resta del relleno, para que el contenido no se mueva.
 - El anillo de la muestra es un `box-shadow` doble: primero el color de la superficie de `variant-selector-option.swatch-ring-offset`, y después el anillo.
-- El tachado es un `linear-gradient` en diagonal o un SVG con `aria-hidden`, encima de la opción y sin recibir eventos (`pointer-events: none`).
+- El tachado es un `linear-gradient` en diagonal o un SVG con `aria-hidden` y sin recibir eventos (`pointer-events: none`). En la caja va por detrás del nombre y de «Agotada», que llevan un contorno del color del fondo (`paint-order: stroke fill`); en la muestra, encima.
 - La muestra con imagen no es un `<img>` con texto alternativo: es el fondo del círculo, decorativo, porque el nombre ya está en la etiqueta. Si la imagen no llega, se queda el relleno de espera.
 - Una variante que no existe en la combinación elegida en otro grupo lleva `soldOut`, como una agotada: la lista de opciones no cambia.
 - El foco visible es un contorno alrededor de la caja o del anillo, del grosor `variant-selector-option.focus-ring-width`, separado `variant-selector-option.focus-ring-offset`, y solo con teclado (`:focus-visible` sobre el `input`).

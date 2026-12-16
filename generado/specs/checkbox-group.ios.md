@@ -1,6 +1,6 @@
 # CheckboxGroup · iOS
 
-**Versión del contrato:** 0.2.2 · **Categoría:** inputs · **Responsable:** Equipo DSDD · **Estado en iOS:** beta · **Tecnologías:** UIKit, SwiftUI
+**Versión del contrato:** 0.2.3 · **Categoría:** inputs · **Responsable:** Equipo DSDD · **Estado en iOS:** beta · **Tecnologías:** UIKit, SwiftUI
 
 ## Propósito y alcance
 
@@ -33,6 +33,7 @@ madre: Días de entrega
 ```
 
 - Para marcar varias opciones de una lista, dos como mínimo.
+- Sin máximo de opciones: con más de diez, en grupos por tema, cada uno con su leyenda.
 - Cada opción es un Checkbox con su `data.value`.
 - La leyenda dice qué se elige, y cada etiqueta dice una opción, sin punto final.
 - La casilla madre, solo en columna y con las opciones sangradas bajo su etiqueta.
@@ -230,6 +231,7 @@ Guía de voz: contenido/mensajes-de-error.
 ### Siempre
 
 - Para marcar varias opciones de una lista, dos como mínimo.
+- Sin máximo de opciones: con más de diez, en grupos por tema, cada uno con su leyenda.
 - Cada opción es un Checkbox con su data.value.
 - La leyenda dice qué se elige, y cada etiqueta dice una opción, sin punto final.
 - La casilla madre, solo en columna y con las opciones sangradas bajo su etiqueta.
@@ -367,6 +369,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 13/11/2026 · Todas estas decisiones son propuesta de /dsdd, a petición del responsable del sistema de diseño. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
 - 17/11/2026 · **El nombre del evento.** `onValueChange` es el nombre común en el contrato, como en React Aria y Radix; cada plataforma lo traduce en su documento (el mismo que el RadioGroup y el TextField).
 - 13/12/2026 · **Opciones cortas fuera de un formulario, Tags** (CDS-T129; decisión del responsable del DSDD, 13/12/2026): varias opciones de una o dos palabras y del mismo tipo, a la vista y fuera de un formulario, se eligen con Tags aunque no filtren. El CheckboxGroup sigue para las opciones largas, con descripción o dentro de un formulario. Contrato 0.2.2.
+- 15/12/2026 · **Sin máximo, y por temas a partir de diez** (CDS-T76). Aquí se marcan varias, así que esconderlas en un desplegable no ayuda, como con el RadioGroup; una lista larga se recorre mejor en grupos con leyenda. Contrato 0.2.3.
 
 ## Preguntas abiertas
 
@@ -381,7 +384,7 @@ Ninguna.
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/checkbox-group/checkbox-group.contrato.json`, con SHA-1 `862d66dbcbb39ba776f4757c39d0ace83492d011`.
+Contenido íntegro de `componentes/checkbox-group/checkbox-group.contrato.json`, con SHA-1 `23658a1ab6d7e524ecf8f64a990bf189d0c414f6`.
 
 ```json
 {
@@ -389,7 +392,7 @@ Contenido íntegro de `componentes/checkbox-group/checkbox-group.contrato.json`,
   "schemaVersion": "1.0.0",
   "id": "checkbox-group",
   "name": "CheckboxGroup",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "category": "inputs",
   "description": "Permite marcar varias opciones de una lista, con su leyenda, su texto de ayuda y su error, y si hace falta una casilla madre que las marca todas. Cada opción es un Checkbox.",
   "owner": "Equipo DSDD",
@@ -622,6 +625,7 @@ Contenido íntegro de `componentes/checkbox-group/checkbox-group.contrato.json`,
   "rules": {
     "always": [
       "Para marcar varias opciones de una lista, dos como mínimo.",
+      "Sin máximo de opciones: con más de diez, en grupos por tema, cada uno con su leyenda.",
       "Cada opción es un Checkbox con su data.value.",
       "La leyenda dice qué se elige, y cada etiqueta dice una opción, sin punto final.",
       "La casilla madre, solo en columna y con las opciones sangradas bajo su etiqueta.",
@@ -643,7 +647,7 @@ Contenido íntegro de `componentes/checkbox-group/checkbox-group.contrato.json`,
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/checkbox-group/checkbox-group.contrato.json` | `862d66dbcbb39ba776f4757c39d0ace83492d011` |
-| `componentes/checkbox-group/checkbox-group.guia.md` | `cc8ef08c10155c60da17a866497c6941904df3fa` |
+| `componentes/checkbox-group/checkbox-group.contrato.json` | `23658a1ab6d7e524ecf8f64a990bf189d0c414f6` |
+| `componentes/checkbox-group/checkbox-group.guia.md` | `266d2a6254fc1e1be7e8c7411ee7faca29ba068a` |
 | `componentes/checkbox-group/checkbox-group.ios.md` | `128da6ee93a3981d8d74b571b9f923c1fdb60ecf` |
 | `tokens/componentes/checkbox-group.tokens.json` | `b07933f30e7d3d44eef72b287db6b40c2a99e565` |

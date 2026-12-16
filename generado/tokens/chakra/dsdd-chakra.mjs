@@ -4931,19 +4931,6 @@ export const dsddConfig = {
             "border": {
               "value": "#8C8C8C"
             }
-          },
-          "selected": {
-            "text": {
-              "active": {
-                "value": "#FFFFFF"
-              },
-              "default": {
-                "value": "#FFFFFF"
-              },
-              "hover": {
-                "value": "#FFFFFF"
-              }
-            }
           }
         },
         "divider": {
@@ -10310,13 +10297,13 @@ export const dsddConfig = {
               "active": {
                 "value": {
                   "base": "#102375",
-                  "_dark": "#1430A9"
+                  "_dark": "#CAD2F3"
                 }
               },
               "default": {
                 "value": {
                   "base": "#1C42E8",
-                  "_dark": "#4866EA"
+                  "_dark": "#758BEC"
                 }
               },
               "disabled": {
@@ -10328,15 +10315,33 @@ export const dsddConfig = {
               "hover": {
                 "value": {
                   "base": "#1430A9",
-                  "_dark": "#1C42E8"
+                  "_dark": "#A1AFEF"
                 }
               }
             },
             "text": {
+              "active": {
+                "value": {
+                  "base": "#FFFFFF",
+                  "_dark": "#081754"
+                }
+              },
+              "default": {
+                "value": {
+                  "base": "#FFFFFF",
+                  "_dark": "#081754"
+                }
+              },
               "disabled": {
                 "value": {
                   "base": "#FFFFFF",
                   "_dark": "#8C8C8C"
+                }
+              },
+              "hover": {
+                "value": {
+                  "base": "#FFFFFF",
+                  "_dark": "#081754"
                 }
               }
             }
@@ -10370,6 +10375,13 @@ export const dsddConfig = {
                   "_dark": "#A0A0A0"
                 },
                 "description": "El formato DD/MM/AAAA con la caja vacía."
+              },
+              "placeholder-read-only": {
+                "value": {
+                  "base": "#4A4A4A",
+                  "_dark": "#B5B5B5"
+                },
+                "description": "El placeholder de un campo vacío de solo lectura, sobre box.bg.read-only: 6,91:1 en Coppel Light y 8,49:1 en Coppel Dark. Con field.text.placeholder se quedaba en 4,15:1 en Light."
               }
             }
           },
@@ -12735,6 +12747,13 @@ export const dsddConfig = {
                   "_dark": "#A1AFEF"
                 }
               },
+              "disabled": {
+                "value": {
+                  "base": "#A0A0A0",
+                  "_dark": "#6B6B6B"
+                },
+                "description": "«Cancelar» con el buscador deshabilitado: no responde."
+              },
               "hover": {
                 "value": {
                   "base": "#1430A9",
@@ -13136,6 +13155,13 @@ export const dsddConfig = {
                 "_dark": "#E3E3E3"
               },
               "description": "El check de la elegida. Con la seminegrita, la marca sin depender del color."
+            },
+            "icon-disabled": {
+              "value": {
+                "base": "#8C8C8C",
+                "_dark": "#6B6B6B"
+              },
+              "description": "El check de la elegida cuando está deshabilitada: el mismo gris que su texto."
             }
           },
           "focus-ring": {
@@ -13338,6 +13364,13 @@ export const dsddConfig = {
                   "base": "#6B6B6B",
                   "_dark": "#A0A0A0"
                 }
+              },
+              "placeholder-read-only": {
+                "value": {
+                  "base": "#4A4A4A",
+                  "_dark": "#B5B5B5"
+                },
+                "description": "El placeholder de un campo vacío de solo lectura, sobre box.bg.read-only: 6,91:1 en Coppel Light y 8,49:1 en Coppel Dark. Con field.text.placeholder se quedaba en 4,15:1 en Light."
               }
             }
           }
@@ -13381,15 +13414,15 @@ export const dsddConfig = {
             "bg": {
               "active": {
                 "value": {
-                  "base": "#CAD2F3",
-                  "_dark": "#060A1E"
+                  "base": "#FFEBEA",
+                  "_dark": "#3D0804"
                 },
                 "description": "Fondo al pulsar."
               },
               "default": {
                 "value": {
-                  "base": "#CAD2F3",
-                  "_dark": "#060A1E"
+                  "base": "#FFEBEA",
+                  "_dark": "#3D0804"
                 },
                 "description": "Fondo."
               },
@@ -13402,8 +13435,8 @@ export const dsddConfig = {
               },
               "hover": {
                 "value": {
-                  "base": "#CAD2F3",
-                  "_dark": "#060A1E"
+                  "base": "#FFEBEA",
+                  "_dark": "#3D0804"
                 },
                 "description": "Fondo con el cursor encima."
               }
@@ -13411,8 +13444,8 @@ export const dsddConfig = {
             "border": {
               "active": {
                 "value": {
-                  "base": "#A1221A",
-                  "_dark": "#FFAFAA"
+                  "base": "#2E2E2E",
+                  "_dark": "#C9C9C9"
                 },
                 "description": "Borde al pulsar."
               },
@@ -13432,8 +13465,8 @@ export const dsddConfig = {
               },
               "hover": {
                 "value": {
-                  "base": "#A1221A",
-                  "_dark": "#FFAFAA"
+                  "base": "#D43328",
+                  "_dark": "#FF8E85"
                 },
                 "description": "Borde con el cursor encima."
               }
@@ -13441,8 +13474,8 @@ export const dsddConfig = {
             "dot": {
               "active": {
                 "value": {
-                  "base": "#A1221A",
-                  "_dark": "#FFAFAA"
+                  "base": "#2E2E2E",
+                  "_dark": "#C9C9C9"
                 },
                 "description": "Punto del indicador al pulsar."
               },
@@ -13462,8 +13495,8 @@ export const dsddConfig = {
               },
               "hover": {
                 "value": {
-                  "base": "#A1221A",
-                  "_dark": "#FFAFAA"
+                  "base": "#D43328",
+                  "_dark": "#FF8E85"
                 },
                 "description": "Punto del indicador con el cursor encima."
               }
@@ -13478,8 +13511,8 @@ export const dsddConfig = {
             "indicator": {
               "active": {
                 "value": {
-                  "base": "#A1221A",
-                  "_dark": "#FFAFAA"
+                  "base": "#2E2E2E",
+                  "_dark": "#C9C9C9"
                 },
                 "description": "Contorno del indicador al pulsar."
               },
@@ -13499,8 +13532,8 @@ export const dsddConfig = {
               },
               "hover": {
                 "value": {
-                  "base": "#A1221A",
-                  "_dark": "#FFAFAA"
+                  "base": "#D43328",
+                  "_dark": "#FF8E85"
                 },
                 "description": "Contorno del indicador con el cursor encima."
               }
@@ -13729,8 +13762,8 @@ export const dsddConfig = {
             "border": {
               "active": {
                 "value": {
-                  "base": "#A1221A",
-                  "_dark": "#FFAFAA"
+                  "base": "#2E2E2E",
+                  "_dark": "#C9C9C9"
                 },
                 "description": "Borde al pulsar."
               },
@@ -13750,8 +13783,8 @@ export const dsddConfig = {
               },
               "hover": {
                 "value": {
-                  "base": "#A1221A",
-                  "_dark": "#FFAFAA"
+                  "base": "#D43328",
+                  "_dark": "#FF8E85"
                 },
                 "description": "Borde con el cursor encima."
               }
@@ -13766,8 +13799,8 @@ export const dsddConfig = {
             "indicator": {
               "active": {
                 "value": {
-                  "base": "#A1221A",
-                  "_dark": "#FFAFAA"
+                  "base": "#2E2E2E",
+                  "_dark": "#C9C9C9"
                 },
                 "description": "Contorno del indicador al pulsar."
               },
@@ -13787,8 +13820,8 @@ export const dsddConfig = {
               },
               "hover": {
                 "value": {
-                  "base": "#A1221A",
-                  "_dark": "#FFAFAA"
+                  "base": "#D43328",
+                  "_dark": "#FF8E85"
                 },
                 "description": "Contorno del indicador con el cursor encima."
               }
@@ -15572,6 +15605,13 @@ export const dsddConfig = {
                   "base": "#6B6B6B",
                   "_dark": "#A0A0A0"
                 }
+              },
+              "placeholder-read-only": {
+                "value": {
+                  "base": "#4A4A4A",
+                  "_dark": "#B5B5B5"
+                },
+                "description": "El placeholder de un campo vacío de solo lectura, sobre box.bg.read-only: 6,91:1 en Coppel Light y 8,49:1 en Coppel Dark. Con field.text.placeholder se quedaba en 4,15:1 en Light."
               }
             }
           }
@@ -15789,6 +15829,13 @@ export const dsddConfig = {
                   "base": "#6B6B6B",
                   "_dark": "#A0A0A0"
                 }
+              },
+              "placeholder-read-only": {
+                "value": {
+                  "base": "#4A4A4A",
+                  "_dark": "#B5B5B5"
+                },
+                "description": "El placeholder de un campo vacío de solo lectura, sobre box.bg.read-only: 6,91:1 en Coppel Light y 8,49:1 en Coppel Dark. Con field.text.placeholder se quedaba en 4,15:1 en Light."
               }
             }
           }
@@ -16413,14 +16460,21 @@ export const dsddConfig = {
                 "base": "#081754",
                 "_dark": "#E3E3E3"
               },
-              "description": "El tachado: una línea de esquina a esquina sobre toda la opción. Con su borde, da 4,22:1 o más en Coppel Light y 3,69:1 o más en Coppel Dark sobre cualquier muestra atenuada."
+              "description": "El tachado de una muestra, de color o de imagen: una línea de esquina a esquina. Con su borde, da 4,22:1 o más en Coppel Light y 3,69:1 o más en Coppel Dark sobre cualquier muestra atenuada."
             },
             "text": {
               "value": {
                 "base": "#4A4A4A",
                 "_dark": "#B5B5B5"
               },
-              "description": "«Agotada», en el lugar del precio."
+              "description": "El nombre de una opción de texto agotada y «Agotada», en el lugar del precio. 5,35:1 en Coppel Light y 4,32:1 en Coppel Dark sobre el fondo de la opción."
+            },
+            "text-line": {
+              "value": {
+                "base": "#4A4A4A",
+                "_dark": "#B5B5B5"
+              },
+              "description": "El tachado de una caja de texto: una línea de esquina a esquina, en el mismo gris que el nombre y «Agotada». 5,35:1 en Coppel Light y 4,32:1 en Coppel Dark sobre el fondo de la opción. Sobre una muestra bajaría a 2,64:1, y por eso la muestra lleva sold-out.line."
             }
           },
           "swatch-selected": {
@@ -16473,8 +16527,8 @@ export const dsddConfig = {
             "ring": {
               "active": {
                 "value": {
-                  "base": "#A1221A",
-                  "_dark": "#FFAFAA"
+                  "base": "#2E2E2E",
+                  "_dark": "#C9C9C9"
                 },
                 "description": "Anillo exterior de la muestra, separado de ella por swatch-ring-offset, al pulsar."
               },
@@ -16487,8 +16541,8 @@ export const dsddConfig = {
               },
               "hover": {
                 "value": {
-                  "base": "#A1221A",
-                  "_dark": "#FFAFAA"
+                  "base": "#D43328",
+                  "_dark": "#FF8E85"
                 },
                 "description": "Anillo exterior de la muestra, separado de ella por swatch-ring-offset, con el cursor encima."
               }
@@ -16569,8 +16623,8 @@ export const dsddConfig = {
             "border": {
               "active": {
                 "value": {
-                  "base": "#A1221A",
-                  "_dark": "#FFAFAA"
+                  "base": "#2E2E2E",
+                  "_dark": "#C9C9C9"
                 },
                 "description": "Borde, al pulsar."
               },
@@ -16590,8 +16644,8 @@ export const dsddConfig = {
               },
               "hover": {
                 "value": {
-                  "base": "#A1221A",
-                  "_dark": "#FFAFAA"
+                  "base": "#D43328",
+                  "_dark": "#FF8E85"
                 },
                 "description": "Borde, con el cursor encima."
               }

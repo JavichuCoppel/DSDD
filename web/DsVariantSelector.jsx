@@ -79,7 +79,7 @@ export const DsVariantSelector = forwardRef(function DsVariantSelector(props, re
     return etiqueta
   }, [children, valor])
 
-  const ctx = { type, estilos, onItemInvalid, conError }
+  const ctx = { type, estilos, onItemInvalid, conError, grupoDeshabilitado: disabled }
 
   return (
     <VariantSelectorCtx.Provider value={ctx}>
@@ -112,9 +112,10 @@ export const DsVariantSelector = forwardRef(function DsVariantSelector(props, re
           )}
           {/* El valor elegido va fuera del elemento al que apunta aria-labelledby del Root */}
           {dataLabel && etiquetaElegida && (
-            <chakra.span css={estilos.value} aria-hidden="true" data-dsdd-vs-value="">
-              : {etiquetaElegida}
-            </chakra.span>
+            <>
+              <chakra.span css={estilos.legend} aria-hidden="true">:</chakra.span>
+              <chakra.span css={estilos.value} aria-hidden="true" data-dsdd-vs-value="">{etiquetaElegida}</chakra.span>
+            </>
           )}
         </chakra.div>
 
@@ -138,6 +139,15 @@ export const DsVariantSelector = forwardRef(function DsVariantSelector(props, re
   )
 })
 
+// El tachado de la agotada: de esquina a esquina, y debajo su borde, que lo separa de una muestra de su mismo tono
+function Tachado({ css }) {
+  return (
+    <chakra.svg css={css} viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" data-dsdd-vs-sold-out-line="">
+      {[0, 1].map((i) => <line key={i} x1="0" y1="1" x2="1" y2="0" vectorEffect="non-scaling-stroke" />)}
+    </chakra.svg>
+  )
+}
+
 // ── DsVariantSelectorOption (una opción) ─────────────────────────────────────
 const DsVariantSelectorOption = forwardRef(function DsVariantSelectorOption(props, ref) {
   const {
@@ -157,7 +167,7 @@ const DsVariantSelectorOption = forwardRef(function DsVariantSelectorOption(prop
 
   const ctx = useContext(VariantSelectorCtx)
   if (!ctx) return null
-  const { type, estilos, onItemInvalid } = ctx
+  const { type, estilos, onItemInvalid, grupoDeshabilitado } = ctx
 
   const uid = useId()
   const hintId = hint ? `vso-hint-${uid}` : undefined
@@ -176,7 +186,8 @@ const DsVariantSelectorOption = forwardRef(function DsVariantSelectorOption(prop
       css={estilos.item}
       data-testid={testId}
       data-dsdd-vs-item=""
-      data-sold-out={soldOut ? '' : undefined}
+      // «disabled»: la agotada de un grupo deshabilitado, o deshabilitada ella, se apaga como las demás
+      data-sold-out={soldOut ? (grupoDeshabilitado || itemDisabled ? 'disabled' : '') : undefined}
       {...resto}
     >
       <RadioGroup.ItemHiddenInput
@@ -189,43 +200,23 @@ const DsVariantSelectorOption = forwardRef(function DsVariantSelectorOption(prop
       {esSwatch ? (
         /* Muestra de color o de imagen */
         <chakra.div css={estilos.swatch} data-dsdd-vs-swatch="">
-          <RadioGroup.ItemContext>
-            {(itemState) => (
-              <chakra.div
-                aria-hidden="true"
-                data-state={itemState.checked ? 'checked' : 'unchecked'}
-                data-disabled={itemState.disabled ? '' : undefined}
-                data-invalid={itemState.invalid ? '' : undefined}
-                data-hover={itemState.hovered ? '' : undefined}
-                data-active={itemState.active ? '' : undefined}
-                data-focus-visible={itemState.focusVisible ? '' : undefined}
-                css={estilos.swatchCircle}
-                style={{
-                  // swatch gana a swatchImage; type=swatch exige uno de los dos
-                  backgroundColor: swatch || undefined,
-                  backgroundImage: !swatch && swatchImage ? `url(${swatchImage})` : undefined,
-                }}
-                data-dsdd-vs-swatch-circle=""
-              />
-            )}
-          </RadioGroup.ItemContext>
+          <chakra.div aria-hidden="true" css={estilos.swatchCircle} data-dsdd-vs-swatch-circle="">
+            <chakra.div
+              css={estilos.swatchFill}
+              style={{
+                // swatch gana a swatchImage; type=swatch exige uno de los dos
+                backgroundColor: swatch || undefined,
+                backgroundImage: !swatch && swatchImage ? `url(${swatchImage})` : undefined,
+              }}
+              data-dsdd-vs-swatch-fill=""
+            />
+            {soldOut && <Tachado css={estilos.soldOutLine} />}
+          </chakra.div>
           {/* Etiqueta visible oculta para el lector de pantalla */}
           <VisuallyHidden>
             <RadioGroup.ItemText>{label}</RadioGroup.ItemText>
             {soldOut && ', agotada'}
           </VisuallyHidden>
-          {soldOut && (
-            <chakra.svg
-              css={estilos.soldOutLine}
-              viewBox="0 0 1 1"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-              data-dsdd-vs-sold-out-line=""
-            >
-              <line x1="0" y1="0" x2="1" y2="1" vectorEffect="non-scaling-stroke"
-                stroke="currentColor" strokeWidth="1.5" />
-            </chakra.svg>
-          )}
         </chakra.div>
       ) : (
         /* Caja de texto */
@@ -265,18 +256,7 @@ const DsVariantSelectorOption = forwardRef(function DsVariantSelectorOption(prop
               )}
 
               {/* Tachado diagonal */}
-              {soldOut && (
-                <chakra.svg
-                  css={estilos.soldOutLine}
-                  viewBox="0 0 1 1"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                  data-dsdd-vs-sold-out-line=""
-                >
-                  <line x1="0" y1="0" x2="1" y2="1" vectorEffect="non-scaling-stroke"
-                    stroke="currentColor" strokeWidth="1.5" />
-                </chakra.svg>
-              )}
+              {soldOut && <Tachado css={estilos.soldOutLine} />}
             </chakra.div>
           )}
         </RadioGroup.ItemContext>

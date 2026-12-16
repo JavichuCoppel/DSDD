@@ -18,9 +18,10 @@ export function receta(c, ref) {
   const enRoot = (estado) => `[data-dsdd-campo][data-${estado}] &`
   const base = {
     root: { display: 'flex', flexDirection: 'column', alignItems: 'stretch', width: '100%', fontFamily: ref(`${id}.font-family`), lineHeight: ref(`${id}.line-height`) },
-    label: { display: 'inline-flex', gap: '0.25em', marginBottom: ref(`${id}.label-gap`), fontSize: ref(`${id}.label-font-size`),
+    label: { display: 'inline-block', marginBottom: ref(`${id}.label-gap`), fontSize: ref(`${id}.label-font-size`),
       fontWeight: ref(`${id}.label-font-weight`), color: ref(`${id}.label.text.default`), [enRoot('disabled')]: { color: ref(`${id}.label.text.disabled`) } },
-    indicador: { color: 'inherit' },
+    // En línea con la etiqueta: si ocupa dos líneas, el asterisco va detrás de la última palabra
+    indicador: { display: 'inline', marginInlineStart: '0.25em', color: 'inherit' },
     box: {
       display: 'flex', alignItems: 'center', cursor: 'text', borderStyle: 'solid', borderRadius: ref(`${id}.radius`),
       borderWidth: ref(`${id}.box.border-width.default`), borderColor: ref(`${id}.box.border.default`), bg: ref(`${id}.box.bg.default`),
@@ -37,6 +38,8 @@ export function receta(c, ref) {
       flex: '1', minWidth: 0, alignSelf: 'stretch', bg: 'transparent', border: 'none', outline: 'none', padding: 0, margin: 0,
       font: 'inherit', fontFamily: ref(`${id}.font-family`), fontWeight: ref(`${id}.font-weight`), color: ref(`${id}.value.text.default`),
       '&::placeholder': { color: ref(`${id}.value.text.placeholder`), opacity: 1 },
+      [`${enRoot('readonly')}::placeholder`]: { color: ref(`${id}.value.text.placeholder-read-only`) },
+      [`${enRoot('disabled')}::placeholder`]: { color: ref(`${id}.value.text.disabled`) },
       _disabled: { color: ref(`${id}.value.text.disabled`), cursor: 'not-allowed' },
     },
     afijo: { flexShrink: 0, color: ref(`${id}.affix.text.default`), [enRoot('disabled')]: { color: ref(`${id}.affix.text.disabled`) } },

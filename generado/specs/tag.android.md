@@ -69,7 +69,7 @@ removable swatch count: Etiqueta
 1. **Contenedor** (`container`): la píldora, con `tag.<situación>.bg`, `tag.<situación>.border`, `tag.radius` y `tag.border-width`. Mide `tag.size.<tamaño>.height` de alto y crece a lo ancho con su contenido, con `tag.size.<tamaño>.padding-horizontal` a cada lado.
 2. **Marca** (`checkmark`): el icono `check` de la librería, en `tag.selected.icon`, mientras el Tag está marcado.
 3. **Icono** (`leading-icon`): opcional, con `data.icon`. Cede su sitio a la marca al marcar.
-4. **Muestra de color** (`color-swatch`): opcional, con `data.swatch`. Un círculo del tamaño de los iconos, con el contorno `tag.swatch.border`.
+4. **Muestra de color** (`color-swatch`): opcional, con `data.swatch`, el color del catálogo en hexadecimal: es un dato y no un token. En Figma se cambia el relleno de la capa `color-swatch` de la instancia. Un círculo del tamaño de los iconos, con el contorno `tag.swatch.border`.
 5. **Muestra con imagen** (`image-swatch`): opcional, con `data.swatchImage`, en el sitio de la muestra de color. El mismo círculo, con la imagen recortada para llenarlo (sin deformarla) y el mismo contorno, que separa del fondo una imagen clara. Mientras carga, o si no llega, el círculo se queda con `tag.swatch.placeholder`, así que el Tag no cambia de ancho.
 6. **Etiqueta** (`label`): `data.label`, en una línea.
 7. **Contador** (`counter`): opcional, con `data.count`. El número entre paréntesis, detrás de la etiqueta y con su mismo estilo.
@@ -486,6 +486,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 23/11/2026 · **Cuándo va el VariantSelector** (CDS-T56, propuesta de /dsdd): la talla, el color o el modelo de un producto antes de comprarlo se eligen con un VariantSelector, no con un Tag. Va en «Cuándo no usarlo» y en `rules.never`. Contrato 0.3.2.
 - 13/12/2026 · **El SegmentedButton, en la frontera de la Definición** (CDS-T126; frontera decidida por el responsable del DSDD el 13/12/2026): elegir un solo valor entre dos y cinco opciones cortas y homogéneas, todas a la vista, es un SegmentedButton. Marcar valores de un conjunto para filtrar sigue siendo del Tag, y el SegmentedButton no filtra. Cambian el párrafo de la frontera y «Cuándo no usarlo», en su sitio. Contrato 0.3.3.
 - 13/12/2026 · **El Tag también elige sin filtrar** (CDS-T129; decisión del responsable del DSDD, 13/12/2026, frente a un ToggleButton propio): varias opciones cortas y del mismo tipo, a la vista y fuera de un formulario, aunque no filtren, como el «Toggle Button» del árbol de Lyft, que su guía anterior llama «Choice Chips». Material 3 presenta sus filter chips como alternativa a los toggle buttons y Carbon usa un mismo Tag para filtrar y para elegir; en web los dos serían el mismo botón con `aria-pressed`, así que un segundo componente repetiría el contrato. Dentro de un formulario, o con opciones largas, es un CheckboxGroup. Contrato 0.4.0.
+- 15/12/2026 · **Cómo se cambia la muestra de color** (CDS-T76): con `data.swatch` en código y con el relleno de `color-swatch` en Figma. Sin una variante por color: son los del catálogo, y no tienen lista cerrada. Un grupo de Tags no tiene un máximo: se envuelve en filas.
 
 ## Preguntas abiertas
 
@@ -776,6 +777,6 @@ Contenido íntegro de `componentes/tag/tag.contrato.json`, con SHA-1 `c512a1e9ac
 | **Fichero** | **SHA-1** |
 |---|---|
 | `componentes/tag/tag.contrato.json` | `c512a1e9ac7dbfac1c51dce5323583f45e277570` |
-| `componentes/tag/tag.guia.md` | `abe2b441f7dc8f4c7294b8e361ae4333b1edfeb3` |
+| `componentes/tag/tag.guia.md` | `2cc408a693854bfe840a29a9ed3a5cf0e5fd1b9b` |
 | `componentes/tag/tag.android.md` | `82392397b82de58b79bc1207feb1226b35e8448b` |
 | `tokens/componentes/tag.tokens.json` | `cc0e6c70f0ffeacf7bd92a4bbb9be4fd0a920aaa` |

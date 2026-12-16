@@ -1198,6 +1198,7 @@ Cada componente hereda su aspecto de estos tokens. Las variantes de estado se ll
 - Don't (Carousel): Avance automático en multiple, o sin botón de pausa.
 - Don't (Carousel): Más de 6 diapositivas en single o más de 12 en multiple: las del final casi no se ven. Eso es un listado.
 - Do (CheckboxGroup): Para marcar varias opciones de una lista, dos como mínimo.
+- Do (CheckboxGroup): Sin máximo de opciones: con más de diez, en grupos por tema, cada uno con su leyenda.
 - Do (CheckboxGroup): Cada opción es un Checkbox con su data.value.
 - Do (CheckboxGroup): La leyenda dice qué se elige, y cada etiqueta dice una opción, sin punto final.
 - Do (CheckboxGroup): La casilla madre, solo en columna y con las opciones sangradas bajo su etiqueta.

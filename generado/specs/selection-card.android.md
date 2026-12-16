@@ -275,7 +275,7 @@ unselected disabled description: Deshabilitada
 |---|---|
 | Sin elegir | `state.selected` en `false`: fondo `surface.raised`, borde `field.border.strong` de `selection-card-option.border-width` e indicador vacío. |
 | Elegida | `state.selected` en `true`: fondo `surface.selected`, borde `border.selected` de `selection-card-option.border-width-selected` e indicador con su punto. El grosor de más se dibuja hacia dentro: el contenido no se mueve. Lo pone el grupo con su `bindings.value`. |
-| Error | `state.invalid`, que pone el grupo: borde e indicador, y el punto si es la elegida, en `border.states.error.deep`. El texto de error es del grupo. |
+| Error | `state.invalid`, que pone el grupo: borde e indicador, y el punto si es la elegida, en `border.states.error.deep`. La elegida cambia además su fondo a `selection-card-option.selected-invalid.bg`. Con el cursor, el borde y el indicador pasan a un rojo más vivo, y al pulsar, al tono del borde de mayor contraste. El texto de error es del grupo. |
 | Deshabilitada | `state.disabled`: fondo, borde y textos en gris, sin interacciones, y el foco la salta. Gana al error. |
 | Hover y pulsado | En toda la tarjeta. Cambian el borde y el indicador (`border.states.hover` y `border.states.active`), no el fondo: el fondo de hover sería igual al de la elegida. |
 | Foco de teclado | El anillo `selection-card-option.<situación>.focus-ring` alrededor de la tarjeta, a `selection-card-option.focus-ring-offset`. |
@@ -351,37 +351,37 @@ unselected disabled description: Deshabilitada
 | `selection-card-option.unselected-invalid.bg.active` | color | `surface.raised` | #FFFFFF | #2E2E2E | Fondo al pulsar. |
 | `selection-card-option.unselected-invalid.bg.disabled` | color | `field.bg.disabled` | #C9C9C9 | #4A4A4A | Fondo de una tarjeta deshabilitada. |
 | `selection-card-option.unselected-invalid.border.default` | color | `border.states.error.deep` | #A1221A | #FFAFAA | Borde. |
-| `selection-card-option.unselected-invalid.border.hover` | color | `border.states.error.deep` | #A1221A | #FFAFAA | Borde con el cursor encima. |
-| `selection-card-option.unselected-invalid.border.active` | color | `border.states.error.deep` | #A1221A | #FFAFAA | Borde al pulsar. |
+| `selection-card-option.unselected-invalid.border.hover` | color | `icon.states.error.strong` | #D43328 | #FF8E85 | Borde con el cursor encima. |
+| `selection-card-option.unselected-invalid.border.active` | color | `border.contrast` | #2E2E2E | #C9C9C9 | Borde al pulsar. |
 | `selection-card-option.unselected-invalid.border.disabled` | color | `field.border.disabled` | #B5B5B5 | #4A4A4A | Borde de una tarjeta deshabilitada. |
 | `selection-card-option.unselected-invalid.text.default` | color | `text.body.default` | #081754 | #E3E3E3 | Título e icono. |
 | `selection-card-option.unselected-invalid.text.hover` | color | `text.body.default` | #081754 | #E3E3E3 | Título e icono con el cursor encima. |
 | `selection-card-option.unselected-invalid.text.active` | color | `text.body.default` | #081754 | #E3E3E3 | Título e icono al pulsar. |
 | `selection-card-option.unselected-invalid.text.disabled` | color | `text.disabled` | #A0A0A0 | #6B6B6B | Título e icono de una tarjeta deshabilitada. |
 | `selection-card-option.unselected-invalid.indicator.default` | color | `border.states.error.deep` | #A1221A | #FFAFAA | Contorno del indicador. |
-| `selection-card-option.unselected-invalid.indicator.hover` | color | `border.states.error.deep` | #A1221A | #FFAFAA | Contorno del indicador con el cursor encima. |
-| `selection-card-option.unselected-invalid.indicator.active` | color | `border.states.error.deep` | #A1221A | #FFAFAA | Contorno del indicador al pulsar. |
+| `selection-card-option.unselected-invalid.indicator.hover` | color | `icon.states.error.strong` | #D43328 | #FF8E85 | Contorno del indicador con el cursor encima. |
+| `selection-card-option.unselected-invalid.indicator.active` | color | `border.contrast` | #2E2E2E | #C9C9C9 | Contorno del indicador al pulsar. |
 | `selection-card-option.unselected-invalid.indicator.disabled` | color | `field.border.disabled` | #B5B5B5 | #4A4A4A | Contorno del indicador de una tarjeta deshabilitada. |
 | `selection-card-option.unselected-invalid.focus-ring` | color | `focus.color.default` | #1C42E8 | #758BEC | Anillo de foco de teclado, por fuera de la tarjeta. |
-| `selection-card-option.selected-invalid.bg.default` | color | `surface.selected` | #CAD2F3 | #060A1E | Fondo. |
-| `selection-card-option.selected-invalid.bg.hover` | color | `surface.selected` | #CAD2F3 | #060A1E | Fondo con el cursor encima. |
-| `selection-card-option.selected-invalid.bg.active` | color | `surface.selected` | #CAD2F3 | #060A1E | Fondo al pulsar. |
+| `selection-card-option.selected-invalid.bg.default` | color | `surface.states.error.subtle` | #FFEBEA | #3D0804 | Fondo. |
+| `selection-card-option.selected-invalid.bg.hover` | color | `surface.states.error.subtle` | #FFEBEA | #3D0804 | Fondo con el cursor encima. |
+| `selection-card-option.selected-invalid.bg.active` | color | `surface.states.error.subtle` | #FFEBEA | #3D0804 | Fondo al pulsar. |
 | `selection-card-option.selected-invalid.bg.disabled` | color | `field.bg.disabled` | #C9C9C9 | #4A4A4A | Fondo de una tarjeta deshabilitada. |
 | `selection-card-option.selected-invalid.border.default` | color | `border.states.error.deep` | #A1221A | #FFAFAA | Borde. |
-| `selection-card-option.selected-invalid.border.hover` | color | `border.states.error.deep` | #A1221A | #FFAFAA | Borde con el cursor encima. |
-| `selection-card-option.selected-invalid.border.active` | color | `border.states.error.deep` | #A1221A | #FFAFAA | Borde al pulsar. |
+| `selection-card-option.selected-invalid.border.hover` | color | `icon.states.error.strong` | #D43328 | #FF8E85 | Borde con el cursor encima. |
+| `selection-card-option.selected-invalid.border.active` | color | `border.contrast` | #2E2E2E | #C9C9C9 | Borde al pulsar. |
 | `selection-card-option.selected-invalid.border.disabled` | color | `action.primary.bg.disabled` | #A0A0A0 | #4A4A4A | Borde de una tarjeta deshabilitada. |
 | `selection-card-option.selected-invalid.text.default` | color | `text.body.default` | #081754 | #E3E3E3 | Título e icono. |
 | `selection-card-option.selected-invalid.text.hover` | color | `text.body.default` | #081754 | #E3E3E3 | Título e icono con el cursor encima. |
 | `selection-card-option.selected-invalid.text.active` | color | `text.body.default` | #081754 | #E3E3E3 | Título e icono al pulsar. |
 | `selection-card-option.selected-invalid.text.disabled` | color | `text.disabled` | #A0A0A0 | #6B6B6B | Título e icono de una tarjeta deshabilitada. |
 | `selection-card-option.selected-invalid.indicator.default` | color | `border.states.error.deep` | #A1221A | #FFAFAA | Contorno del indicador. |
-| `selection-card-option.selected-invalid.indicator.hover` | color | `border.states.error.deep` | #A1221A | #FFAFAA | Contorno del indicador con el cursor encima. |
-| `selection-card-option.selected-invalid.indicator.active` | color | `border.states.error.deep` | #A1221A | #FFAFAA | Contorno del indicador al pulsar. |
+| `selection-card-option.selected-invalid.indicator.hover` | color | `icon.states.error.strong` | #D43328 | #FF8E85 | Contorno del indicador con el cursor encima. |
+| `selection-card-option.selected-invalid.indicator.active` | color | `border.contrast` | #2E2E2E | #C9C9C9 | Contorno del indicador al pulsar. |
 | `selection-card-option.selected-invalid.indicator.disabled` | color | `action.primary.bg.disabled` | #A0A0A0 | #4A4A4A | Contorno del indicador de una tarjeta deshabilitada. |
 | `selection-card-option.selected-invalid.dot.default` | color | `border.states.error.deep` | #A1221A | #FFAFAA | Punto del indicador. |
-| `selection-card-option.selected-invalid.dot.hover` | color | `border.states.error.deep` | #A1221A | #FFAFAA | Punto del indicador con el cursor encima. |
-| `selection-card-option.selected-invalid.dot.active` | color | `border.states.error.deep` | #A1221A | #FFAFAA | Punto del indicador al pulsar. |
+| `selection-card-option.selected-invalid.dot.hover` | color | `icon.states.error.strong` | #D43328 | #FF8E85 | Punto del indicador con el cursor encima. |
+| `selection-card-option.selected-invalid.dot.active` | color | `border.contrast` | #2E2E2E | #C9C9C9 | Punto del indicador al pulsar. |
 | `selection-card-option.selected-invalid.dot.disabled` | color | `action.primary.bg.disabled` | #A0A0A0 | #4A4A4A | Punto del indicador de una tarjeta deshabilitada. |
 | `selection-card-option.selected-invalid.focus-ring` | color | `focus.color.default` | #1C42E8 | #758BEC | Anillo de foco de teclado, por fuera de la tarjeta. |
 | `selection-card-option.description.text.default` | color | `text.body.secondary` | #4A4A4A | #B5B5B5 | Descripción. |
@@ -535,6 +535,8 @@ Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variable
 - 15/11/2026 · El 2,49:1 que la documentación de accesibilidad de producción daba como fallo (`#8C8C8C` sobre `#DEDEDE`) es el de un texto deshabilitado, que WCAG 1.4.3 exime; con la fórmula de WCAG da 2,50:1. La tarjeta deshabilitada usa los semánticos de deshabilitado de los campos (`field.bg.disabled`, `field.border.disabled` y `text.disabled`), como el Radio y el Checkbox.
 - 15/11/2026 · Título en `font-weight.label` (600) en todos los estados. En producción, Poppins Regular a 16, 14 y 12 px, y en negrita al elegir.
 - 15/11/2026 · Todas estas decisiones son propuesta de /dsdd, con su regla 2. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
+- 15/12/2026 · **La elegida con error, sobre el fondo de error suave** (CDS-T76). Con el azul de elegida y el borde rojo, la tarjeta decía dos cosas a la vez. En `surface.states.error.subtle` el título da 14,53:1 en Coppel Light y 13,25:1 en Dark, la descripción 7,73:1 y 8,29:1, y el borde, 6,64:1 y 9,69:1. La distinguen de las demás el punto y el borde grueso, no el fondo.
+- 15/12/2026 · **Con error, el cursor y el pulsado también se ven** (CDS-T76). El borde no cambiaba en ninguno de los dos. El cursor pasa a `icon.states.error.strong` y el pulsado a `border.contrast`: 4,88:1 y 13,58:1 sobre la tarjeta en Coppel Light, 6,12:1 y 8,20:1 en Dark.
 
 #### Preguntas abiertas
 
@@ -1245,6 +1247,6 @@ Contenido íntegro de `componentes/selection-card/selection-card.contrato.json`,
 | `componentes/selection-card/selection-card.android.md` | `f02e25f2bff22f5f0bc713417defac70e8834c4f` |
 | `tokens/componentes/selection-card.tokens.json` | `2d659a61175dc560849040426e3214e4306c3bef` |
 | `componentes/selection-card-option/selection-card-option.contrato.json` | `3cf8a10c8b852d6bcd8b4c71d2b7d40cf9bad830` |
-| `componentes/selection-card-option/selection-card-option.guia.md` | `55a4a0099ec3d2f95289614f968b014ad1b2ea66` |
+| `componentes/selection-card-option/selection-card-option.guia.md` | `f2d9fb5fd32e9f0577a2b89ea914a361ced13198` |
 | `componentes/selection-card-option/selection-card-option.android.md` | `5c6f673b297087586460d5e45eae8eb33cc9ce35` |
-| `tokens/componentes/selection-card-option.tokens.json` | `7fee60a02a7c368bef43325c9067fe9030ae976e` |
+| `tokens/componentes/selection-card-option.tokens.json` | `1bc1aabeafacad4913931c72b49aca8ac38f45db` |

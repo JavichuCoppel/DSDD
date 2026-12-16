@@ -26,12 +26,13 @@ export function receta(c, ref) {
       fontFamily: ref(`${id}.font-family`), lineHeight: ref(`${id}.line-height`),
     },
     label: {
-      display: 'inline-flex', gap: '0.25em', marginBottom: ref(`${id}.label-gap`),
+      display: 'inline-block', marginBottom: ref(`${id}.label-gap`),
       fontSize: ref(`${id}.label-font-size`), fontWeight: ref(`${id}.label-font-weight`),
       color: ref(`${id}.label.text.default`),
       [enCampo('disabled')]: { color: ref(`${id}.label.text.disabled`) },
     },
-    indicador: { color: 'inherit' },
+    // En línea con la etiqueta: si ocupa dos líneas, el asterisco va detrás de la última palabra
+    indicador: { display: 'inline', marginInlineStart: '0.25em', color: 'inherit' },
     // caja = DatePicker.Control: lleva data-disabled/data-readonly/data-focus de Ark;
     // data-invalid viene de Field.Root (data-dsdd-dp) vía enCampo
     caja: {
@@ -58,6 +59,8 @@ export function receta(c, ref) {
       padding: 0, margin: 0, fontFamily: ref(`${id}.font-family`), fontWeight: ref(`${id}.font-weight`),
       color: ref(`${id}.value_.text.default`),
       '&::placeholder': { color: ref(`${id}.value_.text.placeholder`), opacity: 1 },
+      [`${enCaja('readonly')}::placeholder`]: { color: ref(`${id}.value_.text.placeholder-read-only`) },
+      [`${enCaja('disabled')}::placeholder`]: { color: ref(`${id}.value_.text.disabled`) },
       _disabled: { color: ref(`${id}.value_.text.disabled`), cursor: 'not-allowed' },
     },
     accion: {

@@ -29,12 +29,13 @@ export function receta(c, ref) {
       fontFamily: ref(`${id}.font-family`), lineHeight: ref(`${id}.line-height`),
     },
     label: {
-      display: 'inline-flex', gap: '0.25em', marginBottom: ref(`${id}.label-gap`),
+      display: 'inline-block', marginBottom: ref(`${id}.label-gap`),
       fontSize: ref(`${id}.label-font-size`), fontWeight: ref(`${id}.label-font-weight`),
       color: ref(`${id}.label.text.default`),
       [enRoot('disabled')]: { color: ref(`${id}.label.text.disabled`) },
     },
-    indicador: { color: 'inherit' },
+    // En línea con la etiqueta: si ocupa dos líneas, el asterisco va detrás de la última palabra
+    indicador: { display: 'inline', marginInlineStart: '0.25em', color: 'inherit' },
     box: {
       display: 'flex', alignItems: 'center', cursor: 'pointer',
       borderStyle: 'solid', borderRadius: ref(`${id}.radius`),
@@ -68,7 +69,9 @@ export function receta(c, ref) {
       flex: '1', minWidth: 0,
       fontFamily: ref(`${id}.font-family`), fontWeight: ref(`${id}.font-weight`),
       color: ref(`${id}.value.text.default`),
-      '&[data-placeholder]': { color: ref(`${id}.value.text.placeholder`) },
+      // Ark marca el vacío en el botón (data-placeholder-shown), no en el texto
+      '[data-placeholder-shown] &': { color: ref(`${id}.value.text.placeholder`) },
+      '[data-dsdd-select][data-readonly]:not([data-disabled]) [data-placeholder-shown] &': { color: ref(`${id}.value.text.placeholder-read-only`) },
       [enRoot('disabled')]: { color: ref(`${id}.value.text.disabled`) },
       whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
     },
@@ -133,6 +136,7 @@ export function receta(c, ref) {
       display: 'inline-flex', flexShrink: 0,
       color: ref(`${idO}.check.icon`),
       '[data-state!=checked] &': { visibility: 'hidden' },
+      '[data-disabled] &': { color: ref(`${idO}.check.icon-disabled`) },
     },
     ayuda: {
       display: 'flex', alignItems: 'flex-start', gap: '0.25em',

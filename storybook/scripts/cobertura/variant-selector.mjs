@@ -321,6 +321,38 @@ export default async function ({ contrato, de, medir, tras, comprobar, cubre, to
   await porAccesible('Opción', h, 'label', { hijo: 'variant-selector-option', prop: 'opcionAriaLabel' })
   await porAccesible('Opción', h, 'hint', { hijo: 'variant-selector-option', prop: 'opcionHint' })
 
+  // ── CDS-T76: la agotada se lee, su tachado, el anillo de la muestra y el cursor con error ──
+  const O = 'variant-selector-option.'
+  const AGOTADA = `function(v){ var i = v.querySelector('[data-sold-out]'); if (!i) return null; var l = i.querySelectorAll('[data-dsdd-vs-sold-out-line] line'), b = i.querySelector('[data-dsdd-vs-text-box]'), f = i.querySelector('[data-dsdd-vs-swatch-fill]'), s = i.querySelector('[data-dsdd-vs-sold-out-line]').getBoundingClientRect(), r = (b || i.querySelector('[data-dsdd-vs-swatch-circle]')).getBoundingClientRect();
+    return { n: l.length, halo: getComputedStyle(l[0]).stroke, linea: getComputedStyle(l[1]).stroke, sube: l[1].getAttribute('y1') === '1', texto: b && getComputedStyle(b).color, delante: b && getComputedStyle(i.querySelector('[data-dsdd-vs-item-label]')).zIndex === '1', opCaja: b && getComputedStyle(b).opacity, opMuestra: f && getComputedStyle(f).opacity, cubre: Math.abs(s.width - r.width) <= 2 && Math.abs(s.height - r.height) <= 2 } }`
+  const anilloDe = (n) => `function(v){ var i = v.querySelectorAll('[data-dsdd-vs-item]')[${n}], s = getComputedStyle(i.querySelector('[data-dsdd-vs-swatch]'), '::before'); return { c: s.borderTopColor, w: s.width, o: s.outlineStyle, oc: s.outlineColor } }`
+  const poner = (n, at) => `function(v){ v.querySelectorAll('[data-dsdd-vs-item]')[${n}].setAttribute('${at}', '') }`
+  const peso = await medir(h, { type: 'text', conPrecio: true }, '', `function(v){ var s = v.querySelector('[data-sold-out] [data-dsdd-vs-sold-out-text]'); return s ? getComputedStyle(s).fontWeight : null }`)
+  comprobar('VariantSelector «Agotada»: con el peso del nombre', peso === String(token(O + 'font-weight')), peso)
+  for (const tema of ['', 'coppel-dark']) {
+    const t = tema || 'claro'
+    const a = await medir(h, { type: 'text' }, tema, AGOTADA)
+    comprobar(`VariantSelector agotada [${t}]: nombre en sold-out.text, sin atenuar`, !!a && igualColor(a.texto, token(O + 'sold-out.text', tema)) && a.opCaja === '1' && a.delante, JSON.stringify(a))
+    comprobar(`VariantSelector agotada [${t}]: tachado de la caja en text-line, con su borde, de abajo arriba y de esquina a esquina`, !!a && a.n === 2 && a.sube && a.cubre && igualColor(a.linea, token(O + 'sold-out.text-line', tema)) && igualColor(a.halo, token(O + 'sold-out.halo', tema)), JSON.stringify(a))
+    const d = await medir(h, { type: 'text', disabled: true }, tema, AGOTADA)
+    comprobar(`VariantSelector agotada en un grupo deshabilitado [${t}]: se apaga`, !!d && igualColor(d.texto, token(O + 'unselected.text.disabled', tema)) && igualColor(d.linea, token(O + 'unselected.text.disabled', tema)), JSON.stringify(d))
+    const m = await medir(h, { type: 'swatch' }, tema, AGOTADA)
+    comprobar(`VariantSelector muestra agotada [${t}]: tachado en sold-out.line y color atenuado`, !!m && m.cubre && igualColor(m.linea, token(O + 'sold-out.line', tema)) && Number(m.opMuestra) < 1, JSON.stringify(m))
+    await medir(h, { type: 'swatch', value: 'rosa' }, tema, 'function(){ return true }')
+    const e = await tras('function(){}', anilloDe(1)), n = (x) => parseFloat(token(O + x)), lado = n('swatch-size') + 2 * (n('swatch-ring-offset') + n('swatch-ring-width'))
+    comprobar(`VariantSelector muestra elegida [${t}]: anillo separado del círculo`, !!e && igualColor(e.c, token(O + 'swatch-selected.ring.default', tema)) && Math.abs(parseFloat(e.w) - lado) < 1, JSON.stringify(e) + ' ≠ ' + lado)
+    const foco = await tras(poner(1, 'data-focus-visible'), anilloDe(1))
+    comprobar(`VariantSelector muestra con foco de teclado [${t}]: anillo de foco`, !!foco && foco.o === 'solid' && igualColor(foco.oc, token(O + 'swatch-selected.focus-ring', tema)), JSON.stringify(foco))
+    for (const [at, est] of [['data-hover', 'hover'], ['data-active', 'active']]) {
+      await medir(h, { type: 'text', invalid: true }, tema, 'function(){ return true }')
+      const c1 = await tras(poner(0, at), `function(v){ return (${leerOpcion})(v, 0) }`)
+      comprobar(`VariantSelector con error, ${est} [${t}]: borde de la caja`, !!c1 && igualColor(c1.boxBorder, token(O + `unselected-invalid.border.${est}`, tema)), c1 && c1.boxBorder)
+      await medir(h, { type: 'swatch', invalid: true }, tema, 'function(){ return true }')
+      const c2 = await tras(poner(0, at), anilloDe(0))
+      comprobar(`VariantSelector con error, ${est} [${t}]: anillo de la muestra`, !!c2 && igualColor(c2.c, token(O + `swatch-unselected-invalid.ring.${est}`, tema)), c2 && c2.c)
+    }
+  }
+
   // ── Declaración de cobertura ─────────────────────────────────────────────
   cubre('variant-selector',
     'config.type', 'config.required',

@@ -166,8 +166,8 @@ unselected price sale: 27
 3. **Muestra con imagen** (`image-swatch`): solo con `swatch` y `data.swatchImage`, en el sitio de la muestra de color: el mismo círculo, el mismo contorno y el mismo anillo, con la imagen recortada para llenarlo sin deformarla. Mientras carga, o si no llega, el círculo se queda con `variant-selector-option.swatch.placeholder`.
 4. **Nombre** (`label`): `data.label`, en `variant-selector-option.font-size`, `variant-selector-option.font-weight` y el color de su situación. Solo se ve con `text`.
 5. **Precio** (`price`): con `data.price`, es un Price `sm`, `regular` o, con `data.previousPrice`, `sale`, centrado debajo del nombre a `variant-selector-option.text-gap`. Se pinta con los tokens del Price, no con unos propios.
-6. **Agotada** (`sold-out-text`): con `state.soldOut` y si la opción lleva precio, «Agotada» en el lugar del precio, en `variant-selector-option.sold-out.text` y `variant-selector-option.sold-out-font-size`.
-7. **Tachado** (`sold-out-line`): con `state.soldOut`, una línea de esquina a esquina sobre la caja o sobre la muestra de color o de imagen, en `variant-selector-option.sold-out.line` de `variant-selector-option.sold-out-line-width`, con un borde `variant-selector-option.sold-out.halo` de `variant-selector-option.sold-out-halo-width` a cada lado. No recibe el foco: la opción agotada entera no lo recibe.
+6. **Agotada** (`sold-out-text`): con `state.soldOut` y si la opción lleva precio, «Agotada» en el lugar del precio, en `variant-selector-option.sold-out.text`, `variant-selector-option.sold-out-font-size` y el peso del nombre, `variant-selector-option.font-weight`.
+7. **Tachado** (`sold-out-line`): con `state.soldOut`, una línea de esquina a esquina sobre la caja o sobre la muestra de color o de imagen, en `variant-selector-option.sold-out.text-line` sobre la caja y en `variant-selector-option.sold-out.line` sobre la muestra, de `variant-selector-option.sold-out-line-width`, con un borde `variant-selector-option.sold-out.halo` de `variant-selector-option.sold-out-halo-width` a cada lado. En la caja pasa por detrás del nombre y de «Agotada», que la interrumpen con un contorno del color del fondo. No recibe el foco: la opción agotada entera no lo recibe.
 
 **Otros tokens del componente.** `variant-selector-option.border-width-selected`, `variant-selector-option.font-family`, `variant-selector-option.line-height`, `variant-selector-option.disabled-opacity`, `variant-selector-option.focus-ring-width` y `variant-selector-option.focus-ring-offset`. Qué pinta cada uno lo dice su descripción en `variant-selector-option.tokens.json`.
 
@@ -287,8 +287,8 @@ swatch-sold-out soldOut: Rojo
 |---|---|
 | Sin elegir | `state.selected` en `false`. Caja: fondo `surface.raised` y borde `field.border.strong`. Muestra: sin anillo. |
 | Elegida | `state.selected` en `true`. Caja: fondo `surface.selected` y borde `border.selected` de `variant-selector-option.border-width-selected`, más grueso hacia dentro para que el contenido no se mueva. Muestra, de color o de imagen: el anillo en `border.selected`. Lo pone el grupo con su `bindings.value`, que además escribe el nombre junto a la leyenda. |
-| Agotada | `state.soldOut`: la variante está agotada o no existe en la combinación elegida en otro grupo. La opción se queda en su sitio con los colores de deshabilitada, el tachado y, si lleva precio, «Agotada» en su lugar. La muestra, de color o de imagen, se atenúa con `variant-selector-option.disabled-opacity`, y se sigue viendo. No se elige, no responde al cursor y no recibe el foco del teclado; el lector de pantalla la anuncia como «agotada». Gana a la elegida y al error. |
-| Error | `state.invalid`, que pone el grupo: el borde de la caja, o el anillo de la muestra, en `border.states.error.deep`. El texto de error es del grupo. |
+| Agotada | `state.soldOut`: la variante está agotada o no existe en la combinación elegida en otro grupo. La opción se queda en su sitio con el fondo y el borde de deshabilitada, el nombre en `variant-selector-option.sold-out.text`, que se lee, el tachado y, si lleva precio, «Agotada» en su lugar. La muestra, de color o de imagen, se atenúa con `variant-selector-option.disabled-opacity`, y se sigue viendo. No se elige, no responde al cursor y no recibe el foco del teclado; el lector de pantalla la anuncia como «agotada». Gana a la elegida y al error. Con el grupo deshabilitado se apaga como las demás. |
+| Error | `state.invalid`, que pone el grupo: el borde de la caja, o el anillo de la muestra, en `border.states.error.deep`. Con el cursor pasa a un rojo más vivo, y al pulsar, al tono del borde de mayor contraste. El texto de error es del grupo. |
 | Deshabilitada | `state.disabled`: fondo, borde y nombre en gris, la muestra y el Price atenuados con `variant-selector-option.disabled-opacity`, sin interacciones, y el foco la salta. Gana al error. |
 | Imagen sin cargar | Con `data.swatchImage`, mientras la imagen llega o si falla: el círculo con `variant-selector-option.swatch.placeholder` y su contorno. La opción funciona igual, porque la nombra `data.label`. |
 | Hover y pulsado | En toda la opción. Cambian el borde de la caja o el anillo de la muestra (`border.states.hover` y `border.states.active`), no el fondo: el fondo de hover sería igual al de la elegida. |
@@ -306,7 +306,7 @@ swatch-sold-out soldOut: Rojo
   - El anillo de la elegida se mide contra la superficie, no contra el color o la imagen: 4,24:1 o más en Light y 4,31:1 o más en Dark.
   - El Price dentro de la opción da 5,08:1 o más sobre los fondos de la opción sin elegir y elegida, en los dos temas.
   - El tachado, con su borde, da 4,22:1 o más en Light y 3,69:1 o más en Dark sobre cualquier muestra atenuada, de color o de imagen. Con una imagen clara (mármol blanco) y una oscura (mármol negro) da 16,23:1 y 4,95:1 en Light, y 5,67:1 y 12,10:1 en Dark.
-  - Una opción agotada o deshabilitada está exenta de los mínimos de contraste (WCAG 1.4.3 y 1.4.11), y aun así su «Agotada» da 5,35:1 en Light y 4,32:1 en Dark, y su tachado, 10,06:1 y 6,91:1, sobre su fondo.
+  - Una opción agotada o deshabilitada está exenta de los mínimos de contraste (WCAG 1.4.3 y 1.4.11), y aun así el nombre, «Agotada» y el tachado de la caja dan 5,35:1 en Light y 4,32:1 en Dark sobre su fondo.
 - No se ha probado con lector de pantalla ni en dispositivo: esta guía no lo certifica.
 
 ##### En Web
@@ -360,8 +360,8 @@ swatch-sold-out soldOut: Rojo
 | `variant-selector-option.unselected-invalid.bg.active` | color | `surface.raised` | #FFFFFF | #2E2E2E | Fondo, al pulsar. |
 | `variant-selector-option.unselected-invalid.bg.disabled` | color | `field.bg.disabled` | #C9C9C9 | #4A4A4A | Fondo, deshabilitada o agotada. |
 | `variant-selector-option.unselected-invalid.border.default` | color | `border.states.error.deep` | #A1221A | #FFAFAA | Borde, en reposo. |
-| `variant-selector-option.unselected-invalid.border.hover` | color | `border.states.error.deep` | #A1221A | #FFAFAA | Borde, con el cursor encima. |
-| `variant-selector-option.unselected-invalid.border.active` | color | `border.states.error.deep` | #A1221A | #FFAFAA | Borde, al pulsar. |
+| `variant-selector-option.unselected-invalid.border.hover` | color | `icon.states.error.strong` | #D43328 | #FF8E85 | Borde, con el cursor encima. |
+| `variant-selector-option.unselected-invalid.border.active` | color | `border.contrast` | #2E2E2E | #C9C9C9 | Borde, al pulsar. |
 | `variant-selector-option.unselected-invalid.border.disabled` | color | `field.border.disabled` | #B5B5B5 | #4A4A4A | Borde, deshabilitada o agotada. |
 | `variant-selector-option.unselected-invalid.text.default` | color | `text.body.default` | #081754 | #E3E3E3 | Texto de la opción, en reposo. |
 | `variant-selector-option.unselected-invalid.text.hover` | color | `text.body.default` | #081754 | #E3E3E3 | Texto de la opción, con el cursor encima. |
@@ -379,15 +379,16 @@ swatch-sold-out soldOut: Rojo
 | `variant-selector-option.swatch-selected.ring.disabled` | color | `action.primary.bg.disabled` | #A0A0A0 | #4A4A4A | Anillo exterior de la muestra, separado de ella por swatch-ring-offset, deshabilitada o agotada. |
 | `variant-selector-option.swatch-selected.focus-ring` | color | `focus.color.default` | #1C42E8 | #758BEC | Anillo de foco del teclado, por fuera del anillo de la muestra. |
 | `variant-selector-option.swatch-unselected-invalid.ring.default` | color | `border.states.error.deep` | #A1221A | #FFAFAA | Anillo exterior de la muestra, separado de ella por swatch-ring-offset, en reposo. |
-| `variant-selector-option.swatch-unselected-invalid.ring.hover` | color | `border.states.error.deep` | #A1221A | #FFAFAA | Anillo exterior de la muestra, separado de ella por swatch-ring-offset, con el cursor encima. |
-| `variant-selector-option.swatch-unselected-invalid.ring.active` | color | `border.states.error.deep` | #A1221A | #FFAFAA | Anillo exterior de la muestra, separado de ella por swatch-ring-offset, al pulsar. |
+| `variant-selector-option.swatch-unselected-invalid.ring.hover` | color | `icon.states.error.strong` | #D43328 | #FF8E85 | Anillo exterior de la muestra, separado de ella por swatch-ring-offset, con el cursor encima. |
+| `variant-selector-option.swatch-unselected-invalid.ring.active` | color | `border.contrast` | #2E2E2E | #C9C9C9 | Anillo exterior de la muestra, separado de ella por swatch-ring-offset, al pulsar. |
 | `variant-selector-option.swatch-unselected-invalid.ring.disabled` | color | `action.tertiary.border.default` | #000000 · 0 % | #000000 · 0 % | Anillo exterior de la muestra, separado de ella por swatch-ring-offset, deshabilitada o agotada. |
 | `variant-selector-option.swatch-unselected-invalid.focus-ring` | color | `focus.color.default` | #1C42E8 | #758BEC | Anillo de foco del teclado, por fuera del anillo de la muestra. |
 | `variant-selector-option.swatch.border` | color | `field.border.strong` | #6B6B6B | #8C8C8C | Contorno de la muestra, encima del color: 3,22:1 o más sobre las tres superficies en Coppel Light y 4,04:1 en Coppel Dark. |
 | `variant-selector-option.swatch.placeholder` | color | `surface.disabled` | #C9C9C9 | #4A4A4A | Relleno de la muestra con imagen mientras carga, o si no llega: la opción no cambia de tamaño y sigue funcionando, porque la nombra data.label. El mismo gris que tag.swatch.placeholder. |
-| `variant-selector-option.sold-out.line` | color | `text.body.default` | #081754 | #E3E3E3 | El tachado: una línea de esquina a esquina sobre toda la opción. Con su borde, da 4,22:1 o más en Coppel Light y 3,69:1 o más en Coppel Dark sobre cualquier muestra atenuada. |
+| `variant-selector-option.sold-out.line` | color | `text.body.default` | #081754 | #E3E3E3 | El tachado de una muestra, de color o de imagen: una línea de esquina a esquina. Con su borde, da 4,22:1 o más en Coppel Light y 3,69:1 o más en Coppel Dark sobre cualquier muestra atenuada. |
+| `variant-selector-option.sold-out.text-line` | color | `text.body.secondary` | #4A4A4A | #B5B5B5 | El tachado de una caja de texto: una línea de esquina a esquina, en el mismo gris que el nombre y «Agotada». 5,35:1 en Coppel Light y 4,32:1 en Coppel Dark sobre el fondo de la opción. Sobre una muestra bajaría a 2,64:1, y por eso la muestra lleva sold-out.line. |
 | `variant-selector-option.sold-out.halo` | color | `surface.background.subtle` | #E3E3E3 | #1A1A1A | El borde de la línea del tachado, que la separa de una muestra o una imagen del mismo tono que la línea. |
-| `variant-selector-option.sold-out.text` | color | `text.body.secondary` | #4A4A4A | #B5B5B5 | «Agotada», en el lugar del precio. |
+| `variant-selector-option.sold-out.text` | color | `text.body.secondary` | #4A4A4A | #B5B5B5 | El nombre de una opción de texto agotada y «Agotada», en el lugar del precio. 5,35:1 en Coppel Light y 4,32:1 en Coppel Dark sobre el fondo de la opción. |
 | `variant-selector-option.radius` | dimension | `rounded.sm` | 8px | 8px | Radio de la opción de texto. |
 | `variant-selector-option.border-width` | dimension | `border-width.1` | 1px | 1px | Borde de la opción de texto sin elegir. |
 | `variant-selector-option.border-width-selected` | dimension | `border-width.2` | 2px | 2px | Borde de la opción de texto elegida o con error: más grueso hacia dentro, sin mover el contenido. |
@@ -450,7 +451,7 @@ Estado en Web según el contrato: `beta`.
 - Los colores salen de la receta del DS, que lee los tokens `variant-selector-option.*`; el precio es el `DsPrice` del DS, con sus tokens. Nunca un color suelto, salvo el de `data.swatch`, que es un dato.
 - El borde de la elegida es más grueso hacia dentro: el grosor de más se resta del relleno, para que el contenido no se mueva.
 - El anillo de la muestra es un `box-shadow` doble: primero el color de la superficie de `variant-selector-option.swatch-ring-offset`, y después el anillo.
-- El tachado es un `linear-gradient` en diagonal o un SVG con `aria-hidden`, encima de la opción y sin recibir eventos (`pointer-events: none`).
+- El tachado es un `linear-gradient` en diagonal o un SVG con `aria-hidden` y sin recibir eventos (`pointer-events: none`). En la caja va por detrás del nombre y de «Agotada», que llevan un contorno del color del fondo (`paint-order: stroke fill`); en la muestra, encima.
 - La muestra con imagen no es un `<img>` con texto alternativo: es el fondo del círculo, decorativo, porque el nombre ya está en la etiqueta. Si la imagen no llega, se queda el relleno de espera.
 - Una variante que no existe en la combinación elegida en otro grupo lleva `soldOut`, como una agotada: la lista de opciones no cambia.
 - El foco visible es un contorno alrededor de la caja o del anillo, del grosor `variant-selector-option.focus-ring-width`, separado `variant-selector-option.focus-ring-offset`, y solo con teclado (`:focus-visible` sobre el `input`).
@@ -509,7 +510,7 @@ Sus propiedades salen del contrato con las reglas de `scripts/dsdd-figma-spec-co
 
 Si el máster se aparta de estas reglas, la diferencia se declara en el `informe-figma.md` del componente: manda el máster, y esta tabla no se corrige a mano.
 
-Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `variant-selector-option`: 82 variables, una por token de «Tokens autorizados». Nunca a un semántico ni a un valor suelto.
+Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `variant-selector-option`: 83 variables, una por token de «Tokens autorizados». Nunca a un semántico ni a un valor suelto.
 
 #### Reglas: siempre y nunca
 
@@ -553,6 +554,10 @@ Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variable
 - 23/11/2026 · **Cada opción mide al menos lo que su área táctil**: la caja de texto, `variant-selector-option.min-width` por `variant-selector-option.min-height`; la muestra, en un área de `variant-selector-option.swatch-target`. Así el área no sale de la opción ni entra en la vecina, como la opción del RadioGroup.
 - 23/11/2026 · **Los grupos `unselected`, `selected` y `unselected-invalid` repiten los valores de los de la SelectionCardOption** (13 de 13 tokens cada uno, según `dsdd-composicion-fuente.mjs`), y es a propósito: es el mismo modelo de selección, el de la SelectionCard. No es composición (regla 31 de /dsdd): la SelectionCardOption es un hijo con `partOf`, que no se usa suelto, y una caja de talla no es una tarjeta, porque no lleva indicador ni descripción. Si cambia el modelo de selección de la SelectionCard, se cambia aquí también.
 - 23/11/2026 · Todas estas decisiones son propuesta de /dsdd, con su regla 2. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
+- 15/12/2026 · **El nombre de la agotada se lee** (CDS-T76). Iba en el gris de deshabilitado, 1,58:1 en Coppel Light y 1,66:1 en Dark, y no se sabía qué talla faltaba. Pasa a `variant-selector-option.sold-out.text`: 5,35:1 y 4,32:1.
+- 15/12/2026 · **El tachado, gris en la caja y oscuro en la muestra** (CDS-T76; decisión del responsable del DSDD, 15/12/2026). En la caja, del mismo gris que el nombre y por detrás de él, para no taparlo (`sold-out.text-line`): una talla de dos cifras queda justo en el centro, donde cruza la línea. Sobre una muestra de color ese gris bajaría a 2,64:1 en el peor color de Coppel Light, así que la muestra sigue con `sold-out.line`, 4,22:1 o más.
+- 15/12/2026 · **En un grupo deshabilitado, la agotada también se apaga** (CDS-T76): nombre, «Agotada» y tachado en `unselected.text.disabled`. Era lo único que destacaba en un grupo que no responde.
+- 15/12/2026 · **Con error, el cursor y el pulsado también se ven** (CDS-T76), como en la SelectionCardOption: `icon.states.error.strong` y `border.contrast`, en el borde de la caja y en el anillo de la muestra. La elegida no cambia de fondo con error porque el error de este grupo es no haber elegido: al elegir, desaparece.
 
 #### Preguntas abiertas
 
@@ -858,7 +863,7 @@ Contenido íntegro de `componentes/variant-selector-option/variant-selector-opti
 El VariantSelector no tiene variantes. Lo que cambia es la forma de sus opciones (`config.type`), igual para todas las del grupo, y su situación (`bindings.value`, `state.invalid` y `state.disabled`).
 
 ```ejemplo
-text: Talla
+text soldOut: Talla
 text price: Talla
 swatch: Color
 ```
@@ -889,7 +894,7 @@ text soldOut disabled: Talla
 | Con agotadas | Las opciones con `state.soldOut` de la VariantSelectorOption, tachadas y apagadas en su sitio: las agotadas y las que no existen en la combinación elegida en otro grupo (una talla que no se fabrica en ese color). La lista no cambia al elegir en otro grupo: solo cambia cuáles van tachadas. Una agotada no recibe el foco: las flechas y Tab la saltan, y el lector de pantalla la anuncia al recorrer la página. Pulsarla no hace nada. |
 | Todas agotadas | Todas las opciones tachadas, en su sitio, y ninguna recibe el foco. Que no hay existencias lo explica la ficha, fuera del componente. |
 | Error | `state.invalid`: se intentó continuar sin elegir. Las opciones sin elegir pasan a su borde de error y `data.errorText` sustituye al texto de ayuda. Desaparece al elegir. |
-| Deshabilitado | `state.disabled`: todo el grupo apagado, sin interacciones ni `onValueChange`. Gana al error. La muestra y el precio se atenúan con `variant-selector-option.disabled-opacity`. |
+| Deshabilitado | `state.disabled`: todo el grupo apagado, sin interacciones ni `onValueChange`. Gana al error y también apaga las agotadas, que conservan su tachado. La muestra y el precio se atenúan con `variant-selector-option.disabled-opacity`. |
 | Hover, pulsado y foco | Son de cada opción: los describe la guía de la VariantSelectorOption. |
 
 ## Tokens autorizados
@@ -1090,6 +1095,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 23/11/2026 · **Muestra con imagen para estampados y acabados** (responsable del DSDD, 23/11/2026: madera, mármol). Es una propiedad del tipo `swatch` (`data.swatchImage` de la opción), no un tercer tipo: tiene la misma forma, el mismo anillo, el mismo tachado y la misma API, y solo cambia el relleno, como en el Tag (`tag.guia.md:142`). El detalle, en la guía de la VariantSelectorOption.
 - 23/11/2026 · «Selecciona tu talla», que producción ponía junto a la leyenda en el lugar de la elegida, no se escribe: la leyenda sola ya lo pide, y ese hueco es el de la elegida.
 - 23/11/2026 · Todas estas decisiones son propuesta de /dsdd, con su regla 2. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
+- 15/12/2026 · **La talla, también sin precio** (CDS-T76): es el caso más común y todos los ejemplos de agotada lo llevaban. Sin precio, la agotada se dice con el tachado y con su nombre accesible.
 
 ## Preguntas abiertas
 
@@ -1325,10 +1331,10 @@ Contenido íntegro de `componentes/variant-selector/variant-selector.contrato.js
 | **Fichero** | **SHA-1** |
 |---|---|
 | `componentes/variant-selector/variant-selector.contrato.json` | `1561f9a2e6ea50b6bbaf73bb18771640c7002141` |
-| `componentes/variant-selector/variant-selector.guia.md` | `ad859c2de65ea0e40070b1c78f3c5d82d7f7e9fb` |
+| `componentes/variant-selector/variant-selector.guia.md` | `0be579394cac318439b98d134a505ea31f7aeb09` |
 | `componentes/variant-selector/variant-selector.web.md` | `6fa0a71fd8bb8983b7e642e9cf9b31f0d7d2764f` |
 | `tokens/componentes/variant-selector.tokens.json` | `cb64045e6694fca2ea08b0a4d6e58c52fd1b24c6` |
 | `componentes/variant-selector-option/variant-selector-option.contrato.json` | `ef7b192a23054f9962c3680d2db69534b6933134` |
-| `componentes/variant-selector-option/variant-selector-option.guia.md` | `25c96a73f4b0d9fb671fce3b57e97da836d1d102` |
-| `componentes/variant-selector-option/variant-selector-option.web.md` | `efcb5b1b501e2f3952908d1867c50280f31e9155` |
-| `tokens/componentes/variant-selector-option.tokens.json` | `080bd19681ef8eec9cf3b617427b85805b4f16a2` |
+| `componentes/variant-selector-option/variant-selector-option.guia.md` | `04aee7087ee85a0d7e7eb879b32f5a0c90da5249` |
+| `componentes/variant-selector-option/variant-selector-option.web.md` | `ccf14380d745f9b56046775b06b55686dd707d89` |
+| `tokens/componentes/variant-selector-option.tokens.json` | `3b019ccdc113562a9727e00213dbead54d2dad88` |

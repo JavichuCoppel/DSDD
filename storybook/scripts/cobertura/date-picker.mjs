@@ -302,6 +302,13 @@ export default async function ({ contrato, de, medir, tras, comprobar, cubre, to
   // ——————————————————————————————
   // Declarar cobertura de todos los campos del contrato
   // ——————————————————————————————
+  // Solo lectura y vacío (CDS-T76): el placeholder, con su token propio
+  for (const tema of ['', 'coppel-dark']) {
+    for (const [args, clave] of [[{}, 'placeholder'], [{ readOnly: true }, 'placeholder-read-only'], [{ disabled: true }, 'disabled']]) {
+      const rv = await medir(h, { value: '', ...args }, tema, `function(v){ var i = v.querySelector('input'); return i && i.placeholder ? getComputedStyle(i, '::placeholder').color : null }`)
+      comprobar(`date-picker vacío ${JSON.stringify(args)} [${tema || 'claro'}]: ${clave}`, !!rv && igualColor(rv, token('date-picker.value.text.' + clave, tema)), rv)
+    }
+  }
   cubre('date-picker',
     'config.size',
     'config.displayFormat',

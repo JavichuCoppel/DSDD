@@ -2653,10 +2653,11 @@ var Nucleo = (function () {
   // el navegador eval()úa en cargarFichaDif para registrar PINTORES[id].
 
   var DEPS_PINTOR_ = {
-    'text-field':            ['select-option', 'campo'],
-    'text-area':             ['select-option', 'campo'],
-    'select':                ['select-option', 'campo'],
-    'search-field':          ['select-option', 'campo'],
+    'text-field':            ['select-option', 'campo-flota', 'campo'],
+    'text-area':             ['select-option', 'campo-flota', 'campo'],
+    'select':                ['select-option', 'campo-flota', 'campo'],
+    'search-field':          ['select-option', 'campo-flota', 'campo'],
+    'date-picker':           ['campo-flota'],
     'list-item':             ['avatar', 'checkbox', 'divider', 'image', 'switch'],
     'radio-group':           ['radio'],
     'checkbox-group':        ['checkbox'],

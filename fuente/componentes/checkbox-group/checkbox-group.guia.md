@@ -27,6 +27,7 @@ madre: Días de entrega
 ```
 
 - Para marcar varias opciones de una lista, dos como mínimo.
+- Sin máximo de opciones: con más de diez, en grupos por tema, cada uno con su leyenda.
 - Cada opción es un Checkbox con su `data.value`.
 - La leyenda dice qué se elige, y cada etiqueta dice una opción, sin punto final.
 - La casilla madre, solo en columna y con las opciones sangradas bajo su etiqueta.
@@ -120,3 +121,4 @@ vertical disabled: Deshabilitado
 - 13/11/2026 · Todas estas decisiones son propuesta de /dsdd, a petición del responsable del sistema de diseño. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
 - 17/11/2026 · **El nombre del evento.** `onValueChange` es el nombre común en el contrato, como en React Aria y Radix; cada plataforma lo traduce en su documento (el mismo que el RadioGroup y el TextField).
 - 13/12/2026 · **Opciones cortas fuera de un formulario, Tags** (CDS-T129; decisión del responsable del DSDD, 13/12/2026): varias opciones de una o dos palabras y del mismo tipo, a la vista y fuera de un formulario, se eligen con Tags aunque no filtren. El CheckboxGroup sigue para las opciones largas, con descripción o dentro de un formulario. Contrato 0.2.2.
+- 15/12/2026 · **Sin máximo, y por temas a partir de diez** (CDS-T76). Aquí se marcan varias, así que esconderlas en un desplegable no ayuda, como con el RadioGroup; una lista larga se recorre mejor en grupos con leyenda. Contrato 0.2.3.

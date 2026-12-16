@@ -3,7 +3,7 @@
   "schemaVersion": "1.2.0",
   "id": "date-picker",
   "name": "DatePicker",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "category": "inputs",
   "description": "Campo para elegir un día, normalmente futuro (una entrega, una cita, un pago): se escribe en DD/MM/AAAA o se elige en un calendario que abre su botón, con la etiqueta encima, su texto de ayuda y su error.",
   "owner": "Equipo DSDD",
@@ -60,7 +60,7 @@
       "name": "calendar",
       "kind": "container",
       "presentWhen": "bindings.open",
-      "description": "El calendario de un mes, con su cabecera, los días de la semana y los días. En web, en una capa debajo de la caja; en las apps, en un diálogo."
+      "description": "El calendario de un mes, con su cabecera, los días de la semana y los días. En web, en una capa debajo de la caja, que no mueve lo demás; en las apps, en una hoja."
     },
     {
       "name": "month",

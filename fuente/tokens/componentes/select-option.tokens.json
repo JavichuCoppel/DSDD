@@ -43,6 +43,11 @@
         "$type": "color",
         "$value": "{icon.default}",
         "$description": "El check de la elegida. Con la seminegrita, la marca sin depender del color."
+      },
+      "icon-disabled": {
+        "$type": "color",
+        "$value": "{field.text.disabled}",
+        "$description": "El check de la elegida cuando está deshabilitada: el mismo gris que su texto."
       }
     },
     "focus-ring": {

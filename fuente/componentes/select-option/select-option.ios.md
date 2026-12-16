@@ -41,7 +41,7 @@ technologies:
 - Solo dentro de la lista del `DSSelect`: no es un `UIAction` de un `UIMenu`, ni una fila de un `Picker` o de una `UIPickerView`.
 - Los colores, medidas y tipografía salen de los tokens `select-option.*`; nunca el `tintColor` de la app, el resaltado gris de la celda del sistema ni su marca de verificación (`accessoryType = .checkmark`, `UICellAccessory.checkmark`).
 - Al pulsar, el fondo pasa a `select-option.bg.active`; con el foco de un teclado externo en iPad, a `select-option.bg.hover` con el anillo de `select-option.focus-ring.color` por dentro, y en iPad con puntero, el sombreado del cursor es también `select-option.bg.hover` (`UIPointerInteraction` o `.hoverEffect`, por confirmar).
-- La elegida lleva el icono `check` de la librería al final, en `select-option.check.icon`, y la etiqueta en `select-option.selected-font-weight`: no depende solo del color.
+- La elegida lleva el icono `check` de la librería al final, en `select-option.check.icon` (deshabilitada, `select-option.check.icon-disabled`), y la etiqueta en `select-option.selected-font-weight`: no depende solo del color.
 
 ## Accesibilidad
 

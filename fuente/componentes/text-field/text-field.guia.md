@@ -67,8 +67,8 @@ empty: Escribe aquí tu correo electrónico personal
 filled sm: Pequeño
 filled md: Mediano
 filled lg: Grande
-password: Contraseña
-currency: Monto
+password helper: Crea tu contraseña
+currency helper: Monto del abono
 ```
 
 El TextField no tiene variantes de jerarquía: todos los campos pesan lo mismo. Lo que cambia es el dato que se pide (`config.type`), que no cambia el aspecto, y el tamaño (`config.size`).
@@ -95,7 +95,7 @@ filled required icon clearable helper counter: Correo electrónico
 ```
 
 1. **Etiqueta** (`label`): `data.label`, encima de la caja, en `text-field.label.text` y en seminegrita (`text-field.label-font-weight`).
-2. **Marca de obligatorio** (`required-indicator`): el asterisco detrás de la etiqueta, con `config.required`.
+2. **Marca de obligatorio** (`required-indicator`): el asterisco, pegado a la última palabra de la etiqueta, con `config.required`.
 3. **Caja** (`box`): el rectángulo con `text-field.box.bg`, `text-field.box.border`, `text-field.box.border-width` y `text-field.radius`. Al pulsar en cualquier punto, el foco pasa al texto.
 4. **Icono de inicio** (`leading-icon`): `data.leadingIcon`, decorativo.
 5. **Prefijo** (`prefix`): `data.prefix`, o «$» con `currency`, en `text-field.affix.text`.
@@ -129,7 +129,7 @@ filled disabled helper: Deshabilitado
 | Foco | El borde pasa a 2 px y a `text-field.box.border.focus`. Cambian a la vez el grosor y el color, así que no depende solo del color. Llega por cualquier medio (`focus`), también al tocarlo. |
 | Con valor | El texto en `text-field.value.text.default`. Si hay `config.clearable`, aparece el botón de borrar. |
 | Error | `state.invalid`: borde de 2 px en `text-field.box.border.invalid`, y `data.errorText` con su icono en lugar de la ayuda. Lo activa `validation` al salir del campo, o lo declara quien usa el componente. Con foco, el borde de error se mantiene. |
-| Solo lectura | `state.readOnly`: caja en `text-field.box.bg.read-only` y el mismo borde que el reposo, que da 3:1. Se puede enfocar, seleccionar y copiar, pero no escribir; sin botón de borrar, sin hover y sin error. |
+| Solo lectura | `state.readOnly`: caja en `text-field.box.bg.read-only`, el placeholder, si está vacío, en `text-field.value.text.placeholder-read-only`, y el mismo borde que el reposo, que da 3:1. Se puede enfocar, seleccionar y copiar, pero no escribir; sin botón de borrar, sin hover y sin error. |
 | Deshabilitado | `state.disabled`: gris, sin interacciones ni `onValueChange`. Gana a todos los demás estados, también al error y a la solo lectura. |
 | Botones | El de borrar y el de contraseña tienen hover y pulsado (`text-field.action.halo.*` e icono `text-field.action.icon.*`) y el anillo de foco de teclado `text-field.action.focus-ring`. |
 
@@ -171,3 +171,6 @@ filled disabled helper: Deshabilitado
 - 18/11/2026 · **La ayuda larga, fuera del Tooltip.** Si no cabe en dos líneas de `data.helperText`, va detrás de un Button `tertiary` debajo del campo que abre un Modal en web o un BottomSheet en las apps, como dice el Tooltip: el Tooltip no admite texto largo ni se descubre en una pantalla táctil, y el icono del campo no se pulsa (CDS-T46; contrastado con Spectrum, Carbon, GOV.UK y WCAG 1.4.13).
 - 18/11/2026 · **`spacing.24` entre un campo y el siguiente**, más que la separación de la etiqueta y la de la ayuda, para que el error de un campo no se lea junto a la etiqueta del siguiente. El valor es una propuesta, PENDIENTE de revisar con Diseño (CDS-T46; contrastado con GOV.UK).
 - 18/11/2026 · **Pulsar la etiqueta pone el foco en el campo.** En web lo da el `label` asociado al `input`; en las apps, por confirmar (CDS-T46; contrastado con GOV.UK, Spectrum y WCAG 1.3.1).
+- 15/12/2026 · **Solo lectura y vacío: el placeholder, en `text-field.value.text.placeholder-read-only`** (CDS-T76). El gris del placeholder sobre el fondo de solo lectura daba 4,15:1 en Coppel Light; con `text.body.secondary` da 6,91:1, y 8,49:1 en Coppel Dark.
+- 15/12/2026 · **El asterisco va pegado a la última palabra de la etiqueta** (CDS-T76): con una etiqueta de dos líneas se quedaba a la derecha del bloque, lejos del texto.
+- 15/12/2026 · **Cada ejemplo, con sus textos** (CDS-T76): la contraseña y el importe llevaban la ayuda y el error del correo. La contraseña se enseña también visible, y su ayuda dice el requisito antes de escribir. Las cifras de los ejemplos no son una regla: las pone el producto.

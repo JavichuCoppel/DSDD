@@ -4,6 +4,41 @@ Lo escribe `npm run semver -- --escribir vX.Y.Z` antes de cada tag: qué cambió
 componente y subrutas del paquete) y qué versión exigía. La historia contada de cada versión está en Novedades
 (`fuente/paginas/empezar/novedades.md`).
 
+## v11.3.0 (15/12/2026)
+
+Desde v11.2.0; exigía MINOR.
+
+- MINOR · token nuevo: `date-picker.value.text.placeholder-read-only`
+- MINOR · token nuevo: `search-field.cancel.text.disabled`
+- MINOR · token nuevo: `select-option.check.icon-disabled`
+- MINOR · token nuevo: `select.value.text.placeholder-read-only`
+- MINOR · token nuevo: `text-area.value.text.placeholder-read-only`
+- MINOR · token nuevo: `text-field.value.text.placeholder-read-only`
+- MINOR · token nuevo: `variant-selector-option.sold-out.text-line`
+- PATCH · valor cambiado: `date-picker.selected.bg.default`
+- PATCH · valor cambiado: `date-picker.selected.bg.hover`
+- PATCH · valor cambiado: `date-picker.selected.bg.active`
+- PATCH · valor cambiado: `date-picker.selected.text.default`
+- PATCH · valor cambiado: `date-picker.selected.text.hover`
+- PATCH · valor cambiado: `date-picker.selected.text.active`
+- PATCH · valor cambiado: `selection-card-option.unselected-invalid.border.hover`
+- PATCH · valor cambiado: `selection-card-option.unselected-invalid.border.active`
+- PATCH · valor cambiado: `selection-card-option.unselected-invalid.indicator.hover`
+- PATCH · valor cambiado: `selection-card-option.unselected-invalid.indicator.active`
+- PATCH · valor cambiado: `selection-card-option.selected-invalid.bg.default`
+- PATCH · valor cambiado: `selection-card-option.selected-invalid.bg.hover`
+- PATCH · valor cambiado: `selection-card-option.selected-invalid.bg.active`
+- PATCH · valor cambiado: `selection-card-option.selected-invalid.border.hover`
+- PATCH · valor cambiado: `selection-card-option.selected-invalid.border.active`
+- PATCH · valor cambiado: `selection-card-option.selected-invalid.indicator.hover`
+- PATCH · valor cambiado: `selection-card-option.selected-invalid.indicator.active`
+- PATCH · valor cambiado: `selection-card-option.selected-invalid.dot.hover`
+- PATCH · valor cambiado: `selection-card-option.selected-invalid.dot.active`
+- PATCH · valor cambiado: `variant-selector-option.unselected-invalid.border.hover`
+- PATCH · valor cambiado: `variant-selector-option.unselected-invalid.border.active`
+- PATCH · valor cambiado: `variant-selector-option.swatch-unselected-invalid.ring.hover`
+- PATCH · valor cambiado: `variant-selector-option.swatch-unselected-invalid.ring.active`
+
 ## v11.2.0 (15/12/2026)
 
 Desde v11.1.1; exigía MINOR.

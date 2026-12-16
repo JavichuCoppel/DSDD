@@ -54,7 +54,7 @@ El VariantSelector no tiene variantes. Lo que cambia es la forma de sus opciones
 situación (`bindings.value`, `state.invalid` y `state.disabled`).
 
 ```ejemplo
-text: Talla
+text soldOut: Talla
 text price: Talla
 swatch: Color
 ```
@@ -102,7 +102,7 @@ text soldOut disabled: Talla
 | Con agotadas | Las opciones con `state.soldOut` de la VariantSelectorOption, tachadas y apagadas en su sitio: las agotadas y las que no existen en la combinación elegida en otro grupo (una talla que no se fabrica en ese color). La lista no cambia al elegir en otro grupo: solo cambia cuáles van tachadas. Una agotada no recibe el foco: las flechas y Tab la saltan, y el lector de pantalla la anuncia al recorrer la página. Pulsarla no hace nada. |
 | Todas agotadas | Todas las opciones tachadas, en su sitio, y ninguna recibe el foco. Que no hay existencias lo explica la ficha, fuera del componente. |
 | Error | `state.invalid`: se intentó continuar sin elegir. Las opciones sin elegir pasan a su borde de error y `data.errorText` sustituye al texto de ayuda. Desaparece al elegir. |
-| Deshabilitado | `state.disabled`: todo el grupo apagado, sin interacciones ni `onValueChange`. Gana al error. La muestra y el precio se atenúan con `variant-selector-option.disabled-opacity`. |
+| Deshabilitado | `state.disabled`: todo el grupo apagado, sin interacciones ni `onValueChange`. Gana al error y también apaga las agotadas, que conservan su tachado. La muestra y el precio se atenúan con `variant-selector-option.disabled-opacity`. |
 | Hover, pulsado y foco | Son de cada opción: los describe la guía de la VariantSelectorOption. |
 
 ## Accesibilidad
@@ -133,3 +133,4 @@ text soldOut disabled: Talla
 - 23/11/2026 · **Muestra con imagen para estampados y acabados** (responsable del DSDD, 23/11/2026: madera, mármol). Es una propiedad del tipo `swatch` (`data.swatchImage` de la opción), no un tercer tipo: tiene la misma forma, el mismo anillo, el mismo tachado y la misma API, y solo cambia el relleno, como en el Tag (`tag.guia.md:142`). El detalle, en la guía de la VariantSelectorOption.
 - 23/11/2026 · «Selecciona tu talla», que producción ponía junto a la leyenda en el lugar de la elegida, no se escribe: la leyenda sola ya lo pide, y ese hueco es el de la elegida.
 - 23/11/2026 · Todas estas decisiones son propuesta de /dsdd, con su regla 2. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
+- 15/12/2026 · **La talla, también sin precio** (CDS-T76): es el caso más común y todos los ejemplos de agotada lo llevaban. Sin precio, la agotada se dice con el tachado y con su nombre accesible.

@@ -42,7 +42,7 @@ technologies:
 - Solo dentro de un `DsVariantSelector`.
 - Cada opción es un `Button` con `.contentShape(Rectangle())` en toda la opción. El rasgo `.isButton` lo pone el `Button`; se usa con `.isSelected` porque SwiftUI no tiene rasgo de radio, como el RadioGroup de esta fuente.
 - Los colores salen de los tokens `variant-selector-option.*`, y el precio es el `DsPrice` con los suyos; el color de la muestra es un dato.
-- El tachado es un `Path` en `.overlay`, con `.accessibilityHidden(true)`.
+- El tachado es un `Path` con `.accessibilityHidden(true)`. En la caja va por detrás del nombre y de «Agotada», que llevan un contorno del color del fondo; en la muestra, en `.overlay`.
 - La muestra con imagen, mientras carga o si falla, enseña el relleno de espera.
 - Una variante que no existe en la combinación elegida en otro grupo lleva `soldOut: true`, como una agotada: la lista de opciones no cambia.
 

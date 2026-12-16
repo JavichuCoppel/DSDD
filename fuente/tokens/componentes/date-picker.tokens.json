@@ -74,6 +74,11 @@
           "$value": "{field.text.placeholder}",
           "$description": "El formato DD/MM/AAAA con la caja vacía."
         },
+        "placeholder-read-only": {
+          "$type": "color",
+          "$value": "{text.body.secondary}",
+          "$description": "El placeholder de un campo vacío de solo lectura, sobre box.bg.read-only: 6,91:1 en Coppel Light y 8,49:1 en Coppel Dark. Con field.text.placeholder se quedaba en 4,15:1 en Light."
+        },
         "disabled": {
           "$type": "color",
           "$value": "{field.text.disabled}"
@@ -287,19 +292,19 @@
       }
     },
     "selected": {
-      "$description": "El día elegido: círculo relleno con el número en seminegrita. Gana al anillo de hoy.",
+      "$description": "El día elegido: círculo relleno con el número en seminegrita. Gana al anillo de hoy. En Coppel Light es el azul de action.primary; en Coppel Dark, uno claro con el número oscuro, para que el círculo se separe del calendario (4,31:1 en reposo; action.primary.bg daba 2,82:1).",
       "bg": {
         "default": {
           "$type": "color",
-          "$value": "{action.primary.bg.default}"
+          "$value": "{indicator.fill}"
         },
         "hover": {
           "$type": "color",
-          "$value": "{action.primary.bg.hover}"
+          "$value": "{action.secondary.border.hover}"
         },
         "active": {
           "$type": "color",
-          "$value": "{action.primary.bg.active}"
+          "$value": "{action.secondary.border.active}"
         },
         "disabled": {
           "$type": "color",
@@ -309,15 +314,15 @@
       "text": {
         "default": {
           "$type": "color",
-          "$value": "{action.primary.text.default}"
+          "$value": "{text.body.inverse}"
         },
         "hover": {
           "$type": "color",
-          "$value": "{action.primary.text.hover}"
+          "$value": "{text.body.inverse}"
         },
         "active": {
           "$type": "color",
-          "$value": "{action.primary.text.active}"
+          "$value": "{text.body.inverse}"
         },
         "disabled": {
           "$type": "color",

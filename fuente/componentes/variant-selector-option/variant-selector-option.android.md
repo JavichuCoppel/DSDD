@@ -42,7 +42,7 @@ technologies:
 - Solo dentro de un `DsVariantSelector`.
 - `Modifier.selectable(selected, enabled, role = Role.RadioButton, onClick)` en toda la opción.
 - Los colores salen de los tokens `variant-selector-option.*`, y el precio es el `DsPrice` con los suyos; el color de la muestra es un dato.
-- El tachado se dibuja con `Modifier.drawWithContent`, encima de la opción, primero el borde y después la línea.
+- El tachado se dibuja con `Modifier.drawWithContent`, primero el borde y después la línea. En la caja va por detrás del nombre y de «Agotada», que llevan un contorno del color del fondo; en la muestra, encima.
 - La muestra con imagen se recorta en círculo (`Modifier.clip(CircleShape)`) y, mientras carga o si falla, enseña el relleno de espera.
 - Una variante que no existe en la combinación elegida en otro grupo lleva `soldOut = true`, como una agotada: la lista de opciones no cambia.
 

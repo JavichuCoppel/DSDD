@@ -11198,6 +11198,21 @@
     "alias": "color.grey.600",
     "descripcion": "El formato DD/MM/AAAA con la caja vacía."
   },
+  "date-picker.value.text.placeholder-read-only": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.2902,
+        0.2902,
+        0.2902
+      ],
+      "hex": "#4A4A4A",
+      "alpha": 1
+    },
+    "alias": "color.grey.700",
+    "descripcion": "El placeholder de un campo vacío de solo lectura, sobre box.bg.read-only: 6,91:1 en Coppel Light y 8,49:1 en Coppel Dark. Con field.text.placeholder se quedaba en 4,15:1 en Light."
+  },
   "date-picker.weekday-font-size": {
     "tipo": "dimension",
     "valor": {
@@ -20812,6 +20827,21 @@
     "alias": "color.blue.500",
     "descripcion": ""
   },
+  "search-field.cancel.text.disabled": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.6275,
+        0.6275,
+        0.6275
+      ],
+      "hex": "#A0A0A0",
+      "alpha": 1
+    },
+    "alias": "color.grey.400",
+    "descripcion": "«Cancelar» con el buscador deshabilitado: no responde."
+  },
   "search-field.cancel.text.hover": {
     "tipo": "color",
     "valor": {
@@ -22155,6 +22185,21 @@
     "alias": "color.navy.600",
     "descripcion": "El check de la elegida. Con la seminegrita, la marca sin depender del color."
   },
+  "select-option.check.icon-disabled": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.549,
+        0.549,
+        0.549
+      ],
+      "hex": "#8C8C8C",
+      "alpha": 1
+    },
+    "alias": "color.grey.500",
+    "descripcion": "El check de la elegida cuando está deshabilitada: el mismo gris que su texto."
+  },
   "select-option.focus-ring.color": {
     "tipo": "color",
     "valor": {
@@ -23126,6 +23171,21 @@
     "alias": "color.grey.600",
     "descripcion": ""
   },
+  "select.value.text.placeholder-read-only": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.2902,
+        0.2902,
+        0.2902
+      ],
+      "hex": "#4A4A4A",
+      "alpha": 1
+    },
+    "alias": "color.grey.700",
+    "descripcion": "El placeholder de un campo vacío de solo lectura, sobre box.bg.read-only: 6,91:1 en Coppel Light y 8,49:1 en Coppel Dark. Con field.text.placeholder se quedaba en 4,15:1 en Light."
+  },
   "selection-card-option.border-width": {
     "tipo": "dimension",
     "valor": {
@@ -23274,14 +23334,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.7922,
-        0.8235,
-        0.9529
+        1,
+        0.9216,
+        0.9176
       ],
-      "hex": "#CAD2F3",
+      "hex": "#FFEBEA",
       "alpha": 1
     },
-    "alias": "color.blue.100",
+    "alias": "color.red.50",
     "descripcion": "Fondo al pulsar."
   },
   "selection-card-option.selected-invalid.bg.default": {
@@ -23289,14 +23349,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.7922,
-        0.8235,
-        0.9529
+        1,
+        0.9216,
+        0.9176
       ],
-      "hex": "#CAD2F3",
+      "hex": "#FFEBEA",
       "alpha": 1
     },
-    "alias": "color.blue.100",
+    "alias": "color.red.50",
     "descripcion": "Fondo."
   },
   "selection-card-option.selected-invalid.bg.disabled": {
@@ -23319,14 +23379,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.7922,
-        0.8235,
-        0.9529
+        1,
+        0.9216,
+        0.9176
       ],
-      "hex": "#CAD2F3",
+      "hex": "#FFEBEA",
       "alpha": 1
     },
-    "alias": "color.blue.100",
+    "alias": "color.red.50",
     "descripcion": "Fondo con el cursor encima."
   },
   "selection-card-option.selected-invalid.border.active": {
@@ -23334,14 +23394,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.6314,
-        0.1333,
-        0.102
+        0.1804,
+        0.1804,
+        0.1804
       ],
-      "hex": "#A1221A",
+      "hex": "#2E2E2E",
       "alpha": 1
     },
-    "alias": "color.red.700",
+    "alias": "color.grey.800",
     "descripcion": "Borde al pulsar."
   },
   "selection-card-option.selected-invalid.border.default": {
@@ -23379,14 +23439,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.6314,
-        0.1333,
-        0.102
+        0.8314,
+        0.2,
+        0.1569
       ],
-      "hex": "#A1221A",
+      "hex": "#D43328",
       "alpha": 1
     },
-    "alias": "color.red.700",
+    "alias": "color.red.600",
     "descripcion": "Borde con el cursor encima."
   },
   "selection-card-option.selected-invalid.dot.active": {
@@ -23394,14 +23454,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.6314,
-        0.1333,
-        0.102
+        0.1804,
+        0.1804,
+        0.1804
       ],
-      "hex": "#A1221A",
+      "hex": "#2E2E2E",
       "alpha": 1
     },
-    "alias": "color.red.700",
+    "alias": "color.grey.800",
     "descripcion": "Punto del indicador al pulsar."
   },
   "selection-card-option.selected-invalid.dot.default": {
@@ -23439,14 +23499,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.6314,
-        0.1333,
-        0.102
+        0.8314,
+        0.2,
+        0.1569
       ],
-      "hex": "#A1221A",
+      "hex": "#D43328",
       "alpha": 1
     },
-    "alias": "color.red.700",
+    "alias": "color.red.600",
     "descripcion": "Punto del indicador con el cursor encima."
   },
   "selection-card-option.selected-invalid.focus-ring": {
@@ -23469,14 +23529,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.6314,
-        0.1333,
-        0.102
+        0.1804,
+        0.1804,
+        0.1804
       ],
-      "hex": "#A1221A",
+      "hex": "#2E2E2E",
       "alpha": 1
     },
-    "alias": "color.red.700",
+    "alias": "color.grey.800",
     "descripcion": "Contorno del indicador al pulsar."
   },
   "selection-card-option.selected-invalid.indicator.default": {
@@ -23514,14 +23574,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.6314,
-        0.1333,
-        0.102
+        0.8314,
+        0.2,
+        0.1569
       ],
-      "hex": "#A1221A",
+      "hex": "#D43328",
       "alpha": 1
     },
-    "alias": "color.red.700",
+    "alias": "color.red.600",
     "descripcion": "Contorno del indicador con el cursor encima."
   },
   "selection-card-option.selected-invalid.text.active": {
@@ -24137,14 +24197,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.6314,
-        0.1333,
-        0.102
+        0.1804,
+        0.1804,
+        0.1804
       ],
-      "hex": "#A1221A",
+      "hex": "#2E2E2E",
       "alpha": 1
     },
-    "alias": "color.red.700",
+    "alias": "color.grey.800",
     "descripcion": "Borde al pulsar."
   },
   "selection-card-option.unselected-invalid.border.default": {
@@ -24182,14 +24242,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.6314,
-        0.1333,
-        0.102
+        0.8314,
+        0.2,
+        0.1569
       ],
-      "hex": "#A1221A",
+      "hex": "#D43328",
       "alpha": 1
     },
-    "alias": "color.red.700",
+    "alias": "color.red.600",
     "descripcion": "Borde con el cursor encima."
   },
   "selection-card-option.unselected-invalid.focus-ring": {
@@ -24212,14 +24272,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.6314,
-        0.1333,
-        0.102
+        0.1804,
+        0.1804,
+        0.1804
       ],
-      "hex": "#A1221A",
+      "hex": "#2E2E2E",
       "alpha": 1
     },
-    "alias": "color.red.700",
+    "alias": "color.grey.800",
     "descripcion": "Contorno del indicador al pulsar."
   },
   "selection-card-option.unselected-invalid.indicator.default": {
@@ -24257,14 +24317,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.6314,
-        0.1333,
-        0.102
+        0.8314,
+        0.2,
+        0.1569
       ],
-      "hex": "#A1221A",
+      "hex": "#D43328",
       "alpha": 1
     },
-    "alias": "color.red.700",
+    "alias": "color.red.600",
     "descripcion": "Contorno del indicador con el cursor encima."
   },
   "selection-card-option.unselected-invalid.text.active": {
@@ -30661,6 +30721,21 @@
     "alias": "color.grey.600",
     "descripcion": ""
   },
+  "text-area.value.text.placeholder-read-only": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.2902,
+        0.2902,
+        0.2902
+      ],
+      "hex": "#4A4A4A",
+      "alpha": 1
+    },
+    "alias": "color.grey.700",
+    "descripcion": "El placeholder de un campo vacío de solo lectura, sobre box.bg.read-only: 6,91:1 en Coppel Light y 8,49:1 en Coppel Dark. Con field.text.placeholder se quedaba en 4,15:1 en Light."
+  },
   "text-field.action.focus-ring": {
     "tipo": "color",
     "valor": {
@@ -31411,6 +31486,21 @@
     },
     "alias": "color.grey.600",
     "descripcion": ""
+  },
+  "text-field.value.text.placeholder-read-only": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.2902,
+        0.2902,
+        0.2902
+      ],
+      "hex": "#4A4A4A",
+      "alpha": 1
+    },
+    "alias": "color.grey.700",
+    "descripcion": "El placeholder de un campo vacío de solo lectura, sobre box.bg.read-only: 6,91:1 en Coppel Light y 8,49:1 en Coppel Dark. Con field.text.placeholder se quedaba en 4,15:1 en Light."
   },
   "text.body.default": {
     "tipo": "color",
@@ -33553,7 +33643,7 @@
       "alpha": 1
     },
     "alias": "color.navy.600",
-    "descripcion": "El tachado: una línea de esquina a esquina sobre toda la opción. Con su borde, da 4,22:1 o más en Coppel Light y 3,69:1 o más en Coppel Dark sobre cualquier muestra atenuada."
+    "descripcion": "El tachado de una muestra, de color o de imagen: una línea de esquina a esquina. Con su borde, da 4,22:1 o más en Coppel Light y 3,69:1 o más en Coppel Dark sobre cualquier muestra atenuada."
   },
   "variant-selector-option.sold-out.text": {
     "tipo": "color",
@@ -33568,7 +33658,22 @@
       "alpha": 1
     },
     "alias": "color.grey.700",
-    "descripcion": "«Agotada», en el lugar del precio."
+    "descripcion": "El nombre de una opción de texto agotada y «Agotada», en el lugar del precio. 5,35:1 en Coppel Light y 4,32:1 en Coppel Dark sobre el fondo de la opción."
+  },
+  "variant-selector-option.sold-out.text-line": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.2902,
+        0.2902,
+        0.2902
+      ],
+      "hex": "#4A4A4A",
+      "alpha": 1
+    },
+    "alias": "color.grey.700",
+    "descripcion": "El tachado de una caja de texto: una línea de esquina a esquina, en el mismo gris que el nombre y «Agotada». 5,35:1 en Coppel Light y 4,32:1 en Coppel Dark sobre el fondo de la opción. Sobre una muestra bajaría a 2,64:1, y por eso la muestra lleva sold-out.line."
   },
   "variant-selector-option.swatch-border-width": {
     "tipo": "dimension",
@@ -33710,14 +33815,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.6314,
-        0.1333,
-        0.102
+        0.1804,
+        0.1804,
+        0.1804
       ],
-      "hex": "#A1221A",
+      "hex": "#2E2E2E",
       "alpha": 1
     },
-    "alias": "color.red.700",
+    "alias": "color.grey.800",
     "descripcion": "Anillo exterior de la muestra, separado de ella por swatch-ring-offset, al pulsar."
   },
   "variant-selector-option.swatch-unselected-invalid.ring.default": {
@@ -33755,14 +33860,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.6314,
-        0.1333,
-        0.102
+        0.8314,
+        0.2,
+        0.1569
       ],
-      "hex": "#A1221A",
+      "hex": "#D43328",
       "alpha": 1
     },
-    "alias": "color.red.700",
+    "alias": "color.red.600",
     "descripcion": "Anillo exterior de la muestra, separado de ella por swatch-ring-offset, con el cursor encima."
   },
   "variant-selector-option.swatch-unselected.focus-ring": {
@@ -33944,14 +34049,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.6314,
-        0.1333,
-        0.102
+        0.1804,
+        0.1804,
+        0.1804
       ],
-      "hex": "#A1221A",
+      "hex": "#2E2E2E",
       "alpha": 1
     },
-    "alias": "color.red.700",
+    "alias": "color.grey.800",
     "descripcion": "Borde, al pulsar."
   },
   "variant-selector-option.unselected-invalid.border.default": {
@@ -33989,14 +34094,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.6314,
-        0.1333,
-        0.102
+        0.8314,
+        0.2,
+        0.1569
       ],
-      "hex": "#A1221A",
+      "hex": "#D43328",
       "alpha": 1
     },
-    "alias": "color.red.700",
+    "alias": "color.red.600",
     "descripcion": "Borde, con el cursor encima."
   },
   "variant-selector-option.unselected-invalid.focus-ring": {

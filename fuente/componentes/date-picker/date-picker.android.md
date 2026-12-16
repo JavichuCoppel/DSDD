@@ -8,7 +8,7 @@ technologies:
     status: beta
     version: 0.1.0
     updated: 15/11/2026
-    base: BasicTextField con el decorationBox del DS, el mismo que el del TextField, y DatePicker de Material 3 dentro de un Dialog del DS, sin botones de confirmar
+    base: BasicTextField con el decorationBox del DS, el mismo que el del TextField, y DatePicker de Material 3 dentro de un ModalBottomSheet del DS, sin botones de confirmar
   xml:
     name: XML
     status: planned
@@ -27,7 +27,7 @@ technologies:
 | `data.label` | Parámetro `label`, en un `Text` encima de la caja |
 | `data.helperText` · `data.errorText` | Parámetros `helperText` y `errorText` |
 | `bindings.value` | `value: String` (AAAA-MM-DD) y `onValueChange`; dentro, `rememberDatePickerState` en milisegundos UTC |
-| `bindings.open` | `expanded` y `onExpandedChange`: muestran u ocultan el `Dialog` |
+| `bindings.open` | `expanded` y `onExpandedChange`: muestran u ocultan el `ModalBottomSheet` |
 | `config.size` | Parámetro `size` |
 | `config.displayFormat` | Parámetro `displayFormat`, con `DateTimeFormatter.ofPattern` en `Locale("es", "MX")` (por confirmar) |
 | `config.unavailableDates` | Parámetro `unavailableDates: List<String>`, que el DS lleva a `selectableDates` del `DatePickerState` |
@@ -57,7 +57,7 @@ Sin variantes. En las apps se usa `config.size` `lg`.
 - **Cada día:** su área táctil es la celda, de 48 × 48 dp.
 - **Mes anterior y mes siguiente:** su área táctil es de 48 × 48 dp.
 - Las celdas se apilan sin hueco y sus áreas no se pisan.
-- **Texto escalable:** las tallas van en `sp`. Con la letra grande del sistema, la caja crece en alto y el calendario se desplaza dentro del diálogo.
+- **Texto escalable:** las tallas van en `sp`. Con la letra grande del sistema, la caja crece en alto y el calendario se desplaza dentro de la hoja.
 
 ## Temas
 
@@ -65,8 +65,8 @@ Los colores salen de los tokens `date-picker.*` como colores del tema del DS (Co
 
 ## Reglas de la plataforma
 
-- El calendario es el `DatePicker` de Material 3 con `showModeToggle = false` y sin título ni cabecera grande: se escribe en la caja, no en el diálogo. Va dentro de un `Dialog` del DS con el fondo `date-picker.calendar.bg` y el radio `date-picker.calendar.radius`.
-- **Elegir al pulsar:** el DS observa `datePickerState.selectedDateMillis`; al cambiar, emite `onValueChange` y cierra el diálogo. Sin `confirmButton` ni `dismissButton`: atrás, pulsar fuera o el botón de calendario cierran sin cambiar nada (por confirmar con `DatePickerDialog`, que pide un `confirmButton`; por eso se usa `Dialog`).
+- El calendario es el `DatePicker` de Material 3 con `showModeToggle = false` y sin título ni cabecera grande: se escribe en la caja, no en la hoja. Va dentro de un `ModalBottomSheet` con `rememberModalBottomSheetState(skipPartiallyExpanded = true)`, el fondo `date-picker.calendar.bg` y el radio `date-picker.calendar.radius` en las esquinas de arriba, y centrado a lo ancho.
+- **Elegir al pulsar:** el DS observa `datePickerState.selectedDateMillis`; al cambiar, emite `onValueChange` y cierra la hoja. Sin botones de confirmar: atrás, deslizar la hoja hacia abajo o tocar fuera cierran sin cambiar nada. No se usa `DatePickerDialog`, que es un diálogo y pide un `confirmButton`.
 - **La semana empieza en lunes:** el `DatePicker` de Material 3 toma el primer día del `Locale`, y `es-MX` empieza en domingo. Se fuerza con un `CalendarLocale` que empiece en lunes (por confirmar el mecanismo en la versión de Material 3 que se use).
 - Sin selector de año: el `DatePicker` de Material 3 lo abre al tocar el mes; se desactiva o se limita `yearRange` a los años de `config.min` a `config.max` (por confirmar).
 - **Días no disponibles:** el DS lleva `config.unavailableDates` a `SelectableDates.isSelectableDate`, que es también donde van `min` y `max`. El tachado del no disponible lo tiene que dibujar el DS: Material 3 solo apaga el día (por confirmar).
@@ -74,13 +74,13 @@ Los colores salen de los tokens `date-picker.*` como colores del tema del DS (Co
 
 ## Accesibilidad
 
-- **Nivel WCAG:** AA · **Rol:** campo de texto, con un botón que abre un diálogo
+- **Nivel WCAG:** AA · **Rol:** campo de texto, con un botón que abre una hoja
 
 **TalkBack**
 
 - La caja lee la etiqueta, «obligatorio» si lo es, la fecha en texto, y la ayuda (que dice el formato) o el error.
 - Cada día lee su fecha entera, «lunes, 17 de agosto de 2026», y si es hoy, si está elegido o si no está disponible.
-- Al cerrar el diálogo, el foco vuelve al botón de calendario.
+- Al cerrar la hoja, el foco vuelve al botón de calendario.
 
 ## Código
 

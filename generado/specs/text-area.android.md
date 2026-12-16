@@ -60,7 +60,7 @@ filled required helper counter: Indicaciones de entrega
 ```
 
 1. **Etiqueta** (`label`): `data.label`, encima de la caja, en `text-area.label.text` y en seminegrita (`text-area.label-font-weight`).
-2. **Marca de obligatorio** (`required-indicator`): el asterisco detrás de la etiqueta, con `config.required`.
+2. **Marca de obligatorio** (`required-indicator`): el asterisco, pegado a la última palabra de la etiqueta, con `config.required`.
 3. **Caja** (`box`): el rectángulo con `text-area.box.bg`, `text-area.box.border`, `text-area.box.border-width` y `text-area.radius`. Mide `config.rows` filas y crece hasta `config.maxRows`; después aparece la barra de desplazamiento (`text-area.scroll.thumb`).
 4. **Valor** (`value`): `bindings.value`, en varias líneas, o `data.placeholder` cuando está vacío.
 5. **Texto de ayuda** (`helper-text`): `data.helperText`, debajo de la caja.
@@ -191,7 +191,7 @@ filled disabled helper: Deshabilitado
 | Foco | El borde pasa a 2 px y a `text-area.box.border.focus`. Cambian a la vez el grosor y el color. Llega por cualquier medio (`focus`), también al tocarlo. |
 | Con valor | El texto en `text-area.value.text.default`, en las líneas que haga falta hasta `config.maxRows`. |
 | Error | `state.invalid`: borde de 2 px en `text-area.box.border.invalid` y `data.errorText` con su icono en lugar de la ayuda. Lo activa `validation` al salir del campo, o lo declara quien usa el componente. |
-| Solo lectura | `state.readOnly`: caja en `text-area.box.bg.read-only` y el mismo borde que el reposo, que da 3:1. Se puede enfocar, seleccionar y copiar, pero no escribir; sin hover y sin error. |
+| Solo lectura | `state.readOnly`: caja en `text-area.box.bg.read-only`, el placeholder, si está vacío, en `text-area.value.text.placeholder-read-only`, y el mismo borde que el reposo, que da 3:1. Se puede enfocar, seleccionar y copiar, pero no escribir; sin hover y sin error. |
 | Deshabilitado | `state.disabled`: gris, sin interacciones ni `onValueChange`. Gana a todos los demás estados. |
 
 ### En Android
@@ -217,6 +217,7 @@ filled disabled helper: Deshabilitado
 | `text-area.box.border-width.focus` | dimension | `border-width.2` | 2px | 2px | Con foco y con error: el grosor y el color cambian a la vez, así que el foco no depende solo del color. |
 | `text-area.value.text.default` | color | `field.text.default` | #081754 | #E3E3E3 | — |
 | `text-area.value.text.placeholder` | color | `field.text.placeholder` | #6B6B6B | #A0A0A0 | — |
+| `text-area.value.text.placeholder-read-only` | color | `text.body.secondary` | #4A4A4A | #B5B5B5 | El placeholder de un campo vacío de solo lectura, sobre box.bg.read-only: 6,91:1 en Coppel Light y 8,49:1 en Coppel Dark. Con field.text.placeholder se quedaba en 4,15:1 en Light. |
 | `text-area.value.text.disabled` | color | `field.text.disabled` | #8C8C8C | #6B6B6B | — |
 | `text-area.label.text.default` | color | `text.body.default` | #081754 | #E3E3E3 | — |
 | `text-area.label.text.disabled` | color | `text.disabled` | #A0A0A0 | #6B6B6B | — |
@@ -392,7 +393,7 @@ Sus propiedades salen del contrato con las reglas de `scripts/dsdd-figma-spec-co
 
 Si el máster se aparta de estas reglas, la diferencia se declara en el `informe-figma.md` del componente: manda el máster, y esta tabla no se corrige a mano.
 
-Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `text-area`: 44 variables, una por token de «Tokens autorizados». Nunca a un semántico ni a un valor suelto.
+Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `text-area`: 45 variables, una por token de «Tokens autorizados». Nunca a un semántico ni a un valor suelto.
 
 ## Pruebas
 
@@ -409,6 +410,8 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 13/11/2026 · **Sin token de alto**: el alto sale de las filas por el interlineado más el relleno vertical (`text-area.size.<tamaño>.padding-vertical`). `generar-design-md.mjs` admite desde hoy un componente sin `height` ni `box` si declara ese relleno.
 - 13/11/2026 · **El borde de solo lectura es el de reposo**, `field.border.strong`. `field.border.default` daba 2,03:1 sobre `surface.background.primary` en Coppel Light, y el solo lectura recibe el foco: WCAG 1.4.11 solo exime a lo inactivo. Se distingue del reposo por el fondo y porque no deja escribir.
 - 13/11/2026 · Todas estas decisiones son propuesta de /dsdd, a petición del responsable del sistema de diseño. Quedan PENDIENTES de revisar con Diseño y con el equipo de desarrollo.
+- 15/12/2026 · **Solo lectura y vacío: el placeholder, en `text-area.value.text.placeholder-read-only`** (CDS-T76). El gris del placeholder sobre el fondo de solo lectura daba 4,15:1 en Coppel Light; con `text.body.secondary` da 6,91:1, y 8,49:1 en Coppel Dark.
+- 15/12/2026 · **El asterisco va pegado a la última palabra de la etiqueta** (CDS-T76): con una etiqueta de dos líneas se quedaba a la derecha del bloque, lejos del texto.
 
 ## Preguntas abiertas
 
@@ -710,6 +713,6 @@ Contenido íntegro de `componentes/text-area/text-area.contrato.json`, con SHA-1
 | **Fichero** | **SHA-1** |
 |---|---|
 | `componentes/text-area/text-area.contrato.json` | `99ed178d8dec7e1850ff1499388bd78443d2eb46` |
-| `componentes/text-area/text-area.guia.md` | `be777c84cb39d47705b7af3e9a1cc193aff1f9c7` |
+| `componentes/text-area/text-area.guia.md` | `75e0bb0972d8ac6cc12684c9774f675c6c67ea32` |
 | `componentes/text-area/text-area.android.md` | `7b5b3fd39986c1bdc19470e8cf7723608f6cbdf3` |
-| `tokens/componentes/text-area.tokens.json` | `3bfb8ced679fe6cf72d58aeec052d624b84c5a2c` |
+| `tokens/componentes/text-area.tokens.json` | `8282f668fa84666d492b696a523726f10ef88c37` |

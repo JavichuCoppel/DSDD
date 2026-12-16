@@ -142,6 +142,11 @@
         "active": {
           "$type": "color",
           "$value": "{action.tertiary.text.active}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}",
+          "$description": "«Cancelar» con el buscador deshabilitado: no responde."
         }
       }
     },

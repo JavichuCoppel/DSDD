@@ -1661,8 +1661,7 @@ var recetas = {
         "lineHeight": "{lineHeights.date-picker.line-height}"
       },
       "label": {
-        "display": "inline-flex",
-        "gap": "0.25em",
+        "display": "inline-block",
         "marginBottom": "{spacing.date-picker.label-gap}",
         "fontSize": "{fontSizes.date-picker.label-font-size}",
         "fontWeight": "{fontWeights.date-picker.label-font-weight}",
@@ -1672,6 +1671,8 @@ var recetas = {
         }
       },
       "indicador": {
+        "display": "inline",
+        "marginInlineStart": "0.25em",
         "color": "inherit"
       },
       "caja": {
@@ -1731,6 +1732,12 @@ var recetas = {
         "&::placeholder": {
           "color": "{colors.date-picker.value_.text.placeholder}",
           "opacity": 1
+        },
+        "[data-readonly] &::placeholder": {
+          "color": "{colors.date-picker.value_.text.placeholder-read-only}"
+        },
+        "[data-disabled] &::placeholder": {
+          "color": "{colors.date-picker.value_.text.disabled}"
         },
         "_disabled": {
           "color": "{colors.date-picker.value_.text.disabled}",
@@ -4310,8 +4317,7 @@ var recetas = {
         "lineHeight": "{lineHeights.select.line-height}"
       },
       "label": {
-        "display": "inline-flex",
-        "gap": "0.25em",
+        "display": "inline-block",
         "marginBottom": "{spacing.select.label-gap}",
         "fontSize": "{fontSizes.select.label-font-size}",
         "fontWeight": "{fontWeights.select.label-font-weight}",
@@ -4321,6 +4327,8 @@ var recetas = {
         }
       },
       "indicador": {
+        "display": "inline",
+        "marginInlineStart": "0.25em",
         "color": "inherit"
       },
       "box": {
@@ -4371,8 +4379,11 @@ var recetas = {
         "fontFamily": "{fonts.select.font-family}",
         "fontWeight": "{fontWeights.select.font-weight}",
         "color": "{colors.select.value_.text.default}",
-        "&[data-placeholder]": {
+        "[data-placeholder-shown] &": {
           "color": "{colors.select.value_.text.placeholder}"
+        },
+        "[data-dsdd-select][data-readonly]:not([data-disabled]) [data-placeholder-shown] &": {
+          "color": "{colors.select.value_.text.placeholder-read-only}"
         },
         "[data-dsdd-select][data-disabled] &": {
           "color": "{colors.select.value_.text.disabled}"
@@ -4463,6 +4474,9 @@ var recetas = {
         "color": "{colors.select-option.check.icon}",
         "[data-state!=checked] &": {
           "visibility": "hidden"
+        },
+        "[data-disabled] &": {
+          "color": "{colors.select-option.check.icon-disabled}"
         }
       },
       "ayuda": {
@@ -4789,11 +4803,17 @@ var recetas = {
         "[data-invalid][data-hover]:not([data-disabled]):not([data-state=checked]) &": {
           "borderColor": "{colors.selection-card-option.unselected-invalid.indicator.hover}"
         },
+        "[data-invalid][data-active]:not([data-disabled]):not([data-state=checked]) &": {
+          "borderColor": "{colors.selection-card-option.unselected-invalid.indicator.active}"
+        },
         "[data-state=checked][data-invalid]:not([data-disabled]) &": {
           "borderColor": "{colors.selection-card-option.selected-invalid.indicator.default}"
         },
         "[data-state=checked][data-invalid][data-hover]:not([data-disabled]) &": {
           "borderColor": "{colors.selection-card-option.selected-invalid.indicator.hover}"
+        },
+        "[data-state=checked][data-invalid][data-active]:not([data-disabled]) &": {
+          "borderColor": "{colors.selection-card-option.selected-invalid.indicator.active}"
         },
         "[data-disabled]:not([data-state=checked]) &": {
           "borderColor": "{colors.selection-card-option.unselected.indicator.disabled}",
@@ -4828,6 +4848,9 @@ var recetas = {
         },
         "[data-state=checked][data-invalid][data-hover]:not([data-disabled]) &": {
           "backgroundColor": "{colors.selection-card-option.selected-invalid.dot.hover}"
+        },
+        "[data-state=checked][data-invalid][data-active]:not([data-disabled]) &": {
+          "backgroundColor": "{colors.selection-card-option.selected-invalid.dot.active}"
         },
         "[data-state=checked][data-disabled] &": {
           "backgroundColor": "{colors.selection-card-option.selected.dot.disabled}"
@@ -6238,8 +6261,7 @@ var recetas = {
         "lineHeight": "{lineHeights.text-area.line-height}"
       },
       "label": {
-        "display": "inline-flex",
-        "gap": "0.25em",
+        "display": "inline-block",
         "marginBottom": "{spacing.text-area.label-gap}",
         "fontSize": "{fontSizes.text-area.label-font-size}",
         "fontWeight": "{fontWeights.text-area.label-font-weight}",
@@ -6249,6 +6271,8 @@ var recetas = {
         }
       },
       "indicador": {
+        "display": "inline",
+        "marginInlineStart": "0.25em",
         "color": "inherit"
       },
       "box": {
@@ -6308,6 +6332,12 @@ var recetas = {
         "&::placeholder": {
           "color": "{colors.text-area.value_.text.placeholder}",
           "opacity": 1
+        },
+        "[data-dsdd-area][data-readonly] &::placeholder": {
+          "color": "{colors.text-area.value_.text.placeholder-read-only}"
+        },
+        "[data-dsdd-area][data-disabled] &::placeholder": {
+          "color": "{colors.text-area.value_.text.disabled}"
         },
         "_disabled": {
           "color": "{colors.text-area.value_.text.disabled}",
@@ -6428,8 +6458,7 @@ var recetas = {
         "lineHeight": "{lineHeights.text-field.line-height}"
       },
       "label": {
-        "display": "inline-flex",
-        "gap": "0.25em",
+        "display": "inline-block",
         "marginBottom": "{spacing.text-field.label-gap}",
         "fontSize": "{fontSizes.text-field.label-font-size}",
         "fontWeight": "{fontWeights.text-field.label-font-weight}",
@@ -6439,6 +6468,8 @@ var recetas = {
         }
       },
       "indicador": {
+        "display": "inline",
+        "marginInlineStart": "0.25em",
         "color": "inherit"
       },
       "box": {
@@ -6494,6 +6525,12 @@ var recetas = {
         "&::placeholder": {
           "color": "{colors.text-field.value_.text.placeholder}",
           "opacity": 1
+        },
+        "[data-dsdd-campo][data-readonly] &::placeholder": {
+          "color": "{colors.text-field.value_.text.placeholder-read-only}"
+        },
+        "[data-dsdd-campo][data-disabled] &::placeholder": {
+          "color": "{colors.text-field.value_.text.disabled}"
         },
         "_disabled": {
           "color": "{colors.text-field.value_.text.disabled}",
@@ -7024,6 +7061,7 @@ var recetas = {
       "itemLabel",
       "swatch",
       "swatchCircle",
+      "swatchFill",
       "textBox",
       "priceWrapper",
       "soldOutText",
@@ -7082,7 +7120,13 @@ var recetas = {
         "fontFamily": "{fonts.variant-selector-option.font-family}",
         "fontSize": "{fontSizes.variant-selector-option.font-size}",
         "fontWeight": "{fontWeights.variant-selector-option.font-weight}",
-        "lineHeight": "{lineHeights.variant-selector-option.line-height}"
+        "lineHeight": "{lineHeights.variant-selector-option.line-height}",
+        "[data-sold-out] &": {
+          "position": "relative",
+          "zIndex": 1,
+          "paintOrder": "stroke fill",
+          "WebkitTextStroke": "calc(2 * {borderWidths.variant-selector-option.sold-out-line-width}) {colors.variant-selector-option.unselected.bg.disabled}"
+        }
       },
       "swatch": {
         "position": "relative",
@@ -7090,29 +7134,79 @@ var recetas = {
         "alignItems": "center",
         "justifyContent": "center",
         "width": "{spacing.variant-selector-option.swatch-target}",
-        "height": "{spacing.variant-selector-option.swatch-target}"
+        "height": "{spacing.variant-selector-option.swatch-target}",
+        "&::before": {
+          "content": '""',
+          "position": "absolute",
+          "top": "50%",
+          "left": "50%",
+          "transform": "translate(-50%, -50%)",
+          "boxSizing": "border-box",
+          "width": "calc({spacing.variant-selector-option.swatch-size} + 2 * ({spacing.variant-selector-option.swatch-ring-offset} + {borderWidths.variant-selector-option.swatch-ring-width}))",
+          "height": "calc({spacing.variant-selector-option.swatch-size} + 2 * ({spacing.variant-selector-option.swatch-ring-offset} + {borderWidths.variant-selector-option.swatch-ring-width}))",
+          "borderRadius": "50%",
+          "borderStyle": "solid",
+          "borderWidth": "{borderWidths.variant-selector-option.swatch-ring-width}",
+          "borderColor": "{colors.variant-selector-option.swatch-unselected.ring.default}",
+          "pointerEvents": "none"
+        },
+        "[data-hover]:not([data-disabled]):not([data-state=checked]) &::before": {
+          "borderColor": "{colors.variant-selector-option.swatch-unselected.ring.hover}"
+        },
+        "[data-active]:not([data-disabled]):not([data-state=checked]) &::before": {
+          "borderColor": "{colors.variant-selector-option.swatch-unselected.ring.active}"
+        },
+        "[data-state=checked] &::before": {
+          "borderColor": "{colors.variant-selector-option.swatch-selected.ring.default}"
+        },
+        "[data-state=checked][data-hover]:not([data-disabled]) &::before": {
+          "borderColor": "{colors.variant-selector-option.swatch-selected.ring.hover}"
+        },
+        "[data-state=checked][data-active]:not([data-disabled]) &::before": {
+          "borderColor": "{colors.variant-selector-option.swatch-selected.ring.active}"
+        },
+        "[data-invalid][data-state]:not([data-disabled]) &::before": {
+          "borderColor": "{colors.variant-selector-option.swatch-unselected-invalid.ring.default}"
+        },
+        "[data-invalid][data-state][data-hover]:not([data-disabled]) &::before": {
+          "borderColor": "{colors.variant-selector-option.swatch-unselected-invalid.ring.hover}"
+        },
+        "[data-invalid][data-state][data-active]:not([data-disabled]) &::before": {
+          "borderColor": "{colors.variant-selector-option.swatch-unselected-invalid.ring.active}"
+        },
+        "[data-state=checked][data-disabled] &::before": {
+          "borderColor": "{colors.variant-selector-option.swatch-selected.ring.disabled}"
+        },
+        "[data-disabled][data-sold-out][data-state] &::before": {
+          "borderColor": "{colors.variant-selector-option.swatch-unselected.ring.disabled}"
+        },
+        "[data-focus-visible]:not([data-disabled]) &::before": {
+          "outlineStyle": "solid",
+          "outlineWidth": "{borderWidths.variant-selector-option.focus-ring-width}",
+          "outlineOffset": "{spacing.variant-selector-option.focus-ring-offset}",
+          "outlineColor": "{colors.variant-selector-option.swatch-unselected.focus-ring}"
+        },
+        "[data-state=checked][data-focus-visible]:not([data-disabled]) &::before": {
+          "outlineColor": "{colors.variant-selector-option.swatch-selected.focus-ring}"
+        }
       },
       "swatchCircle": {
+        "position": "relative",
+        "boxSizing": "border-box",
         "borderRadius": "50%",
         "width": "{spacing.variant-selector-option.swatch-size}",
         "height": "{spacing.variant-selector-option.swatch-size}",
         "border": "{borderWidths.variant-selector-option.swatch-border-width} solid {colors.variant-selector-option.swatch.border}",
+        "overflow": "hidden"
+      },
+      "swatchFill": {
+        "position": "absolute",
+        "inset": 0,
         "backgroundColor": "{colors.variant-selector-option.swatch.placeholder}",
         "backgroundSize": "cover",
         "backgroundPosition": "center",
-        "position": "relative",
-        "overflow": "hidden",
-        "[data-state=checked] &": {
-          "boxShadow": "0 0 0 {spacing.variant-selector-option.swatch-ring-offset} {colors.variant-selector-option.swatch-unselected.ring.default}, 0 0 0 calc({spacing.variant-selector-option.swatch-ring-offset} + {borderWidths.variant-selector-option.swatch-ring-width}) {colors.variant-selector-option.swatch-selected.ring.default}"
-        },
-        "[data-state=checked][data-hover]:not([data-disabled]) &": {
-          "boxShadow": "0 0 0 {spacing.variant-selector-option.swatch-ring-offset} {colors.variant-selector-option.swatch-unselected.ring.hover}, 0 0 0 calc({spacing.variant-selector-option.swatch-ring-offset} + {borderWidths.variant-selector-option.swatch-ring-width}) {colors.variant-selector-option.swatch-selected.ring.hover}"
-        },
-        "[data-invalid]:not([data-disabled]):not([data-state=checked]) &": {
-          "boxShadow": "0 0 0 {spacing.variant-selector-option.swatch-ring-offset} {colors.variant-selector-option.swatch-unselected.ring.default}, 0 0 0 calc({spacing.variant-selector-option.swatch-ring-offset} + {borderWidths.variant-selector-option.swatch-ring-width}) {colors.variant-selector-option.swatch-unselected-invalid.ring.default}"
-        },
-        "[data-state=checked][data-invalid]:not([data-disabled]) &": {
-          "boxShadow": "0 0 0 {spacing.variant-selector-option.swatch-ring-offset} {colors.variant-selector-option.swatch-unselected.ring.default}, 0 0 0 calc({spacing.variant-selector-option.swatch-ring-offset} + {borderWidths.variant-selector-option.swatch-ring-width}) {colors.variant-selector-option.swatch-unselected-invalid.ring.default}"
+        "[data-disabled] &": {
+          "opacity": "{opacity.variant-selector-option.disabled-opacity}"
         }
       },
       "textBox": {
@@ -7171,23 +7265,44 @@ var recetas = {
           "borderColor": "{colors.variant-selector-option.unselected-invalid.border.hover}",
           "color": "{colors.variant-selector-option.unselected-invalid.text.hover}"
         },
+        "[data-invalid][data-active]:not([data-disabled]):not([data-state=checked]) &": {
+          "backgroundColor": "{colors.variant-selector-option.unselected-invalid.bg.active}",
+          "borderColor": "{colors.variant-selector-option.unselected-invalid.border.active}",
+          "color": "{colors.variant-selector-option.unselected-invalid.text.active}"
+        },
         "[data-state=checked][data-invalid]:not([data-disabled]) &": {
           "backgroundColor": "{colors.variant-selector-option.selected.bg.default}",
           "borderColor": "{colors.variant-selector-option.unselected-invalid.border.default}",
           "boxShadow": "inset 0 0 0 calc({borderWidths.variant-selector-option.border-width-selected} - {borderWidths.variant-selector-option.border-width}) {colors.variant-selector-option.unselected-invalid.border.default}",
           "color": "{colors.variant-selector-option.selected.text.default}"
         },
+        "[data-state=checked][data-invalid][data-hover]:not([data-disabled]) &": {
+          "borderColor": "{colors.variant-selector-option.unselected-invalid.border.hover}",
+          "boxShadow": "inset 0 0 0 calc({borderWidths.variant-selector-option.border-width-selected} - {borderWidths.variant-selector-option.border-width}) {colors.variant-selector-option.unselected-invalid.border.hover}"
+        },
+        "[data-state=checked][data-invalid][data-active]:not([data-disabled]) &": {
+          "borderColor": "{colors.variant-selector-option.unselected-invalid.border.active}",
+          "boxShadow": "inset 0 0 0 calc({borderWidths.variant-selector-option.border-width-selected} - {borderWidths.variant-selector-option.border-width}) {colors.variant-selector-option.unselected-invalid.border.active}"
+        },
         "[data-disabled]:not([data-state=checked]) &": {
           "backgroundColor": "{colors.variant-selector-option.unselected.bg.disabled}",
           "borderColor": "{colors.variant-selector-option.unselected.border.disabled}",
-          "color": "{colors.variant-selector-option.unselected.text.disabled}",
-          "opacity": "{opacity.variant-selector-option.disabled-opacity}"
+          "color": "{colors.variant-selector-option.unselected.text.disabled}"
         },
         "[data-state=checked][data-disabled] &": {
           "backgroundColor": "{colors.variant-selector-option.selected.bg.disabled}",
           "borderColor": "{colors.variant-selector-option.selected.border.disabled}",
-          "color": "{colors.variant-selector-option.selected.text.disabled}",
-          "opacity": "{opacity.variant-selector-option.disabled-opacity}"
+          "boxShadow": "inset 0 0 0 calc({borderWidths.variant-selector-option.border-width-selected} - {borderWidths.variant-selector-option.border-width}) {colors.variant-selector-option.selected.border.disabled}",
+          "color": "{colors.variant-selector-option.selected.text.disabled}"
+        },
+        "[data-disabled][data-sold-out][data-state] &": {
+          "backgroundColor": "{colors.variant-selector-option.unselected.bg.disabled}",
+          "borderColor": "{colors.variant-selector-option.unselected.border.disabled}",
+          "boxShadow": "none",
+          "color": "{colors.variant-selector-option.sold-out.text}"
+        },
+        "[data-disabled][data-sold-out=disabled][data-state] &": {
+          "color": "{colors.variant-selector-option.unselected.text.disabled}"
         },
         "[data-focus-visible]:not([data-disabled]):not([data-state=checked]) &": {
           "outlineStyle": "solid",
@@ -7212,16 +7327,37 @@ var recetas = {
       },
       "soldOutText": {
         "fontSize": "{fontSizes.variant-selector-option.sold-out-font-size}",
-        "color": "{colors.variant-selector-option.sold-out.text}",
+        "fontWeight": "{fontWeights.variant-selector-option.font-weight}",
+        "color": "inherit",
         "marginTop": "{spacing.variant-selector-option.text-gap}",
-        "display": "block"
+        "display": "block",
+        "position": "relative",
+        "zIndex": 1,
+        "paintOrder": "stroke fill",
+        "WebkitTextStroke": "calc(2 * {borderWidths.variant-selector-option.sold-out-line-width}) {colors.variant-selector-option.unselected.bg.disabled}"
       },
       "soldOutLine": {
         "position": "absolute",
-        "inset": "-1px",
+        "inset": 0,
+        "width": "100%",
+        "height": "100%",
         "pointerEvents": "none",
         "borderRadius": "{radii.variant-selector-option.radius}",
-        "overflow": "hidden"
+        "overflow": "hidden",
+        "& line:first-of-type": {
+          "stroke": "{colors.variant-selector-option.sold-out.halo}",
+          "strokeWidth": "calc({borderWidths.variant-selector-option.sold-out-line-width} + 2 * {borderWidths.variant-selector-option.sold-out-halo-width})"
+        },
+        "& line:last-of-type": {
+          "stroke": "{colors.variant-selector-option.sold-out.text-line}",
+          "strokeWidth": "{borderWidths.variant-selector-option.sold-out-line-width}"
+        },
+        "[data-dsdd-vs-swatch] & line:last-of-type": {
+          "stroke": "{colors.variant-selector-option.sold-out.line}"
+        },
+        "[data-sold-out=disabled][data-state] & line:last-of-type": {
+          "stroke": "{colors.variant-selector-option.unselected.text.disabled}"
+        }
       },
       "helper": {
         "marginTop": "{spacing.variant-selector.text-gap}",
@@ -10780,7 +10916,7 @@ function DsToastRegion({ label = "Avisos" }) {
 // web/DsVariantSelector.jsx
 import React39, { createContext as createContext8, useContext as useContext8, forwardRef as forwardRef39, useState as useState19, useId as useId17 } from "react";
 import { chakra as chakra39, useSlotRecipe as useSlotRecipe31, VisuallyHidden as VisuallyHidden13, RadioGroup as RadioGroup2 } from "@chakra-ui/react";
-import { jsx as jsx41, jsxs as jsxs35 } from "react/jsx-runtime";
+import { Fragment as Fragment11, jsx as jsx41, jsxs as jsxs35 } from "react/jsx-runtime";
 var VariantSelectorCtx = createContext8(null);
 var DsVariantSelector = forwardRef39(function DsVariantSelector2(props, ref) {
   const {
@@ -10837,7 +10973,7 @@ var DsVariantSelector = forwardRef39(function DsVariantSelector2(props, ref) {
     });
     return etiqueta;
   }, [children, valor]);
-  const ctx = { type, estilos, onItemInvalid, conError };
+  const ctx = { type, estilos, onItemInvalid, conError, grupoDeshabilitado: disabled };
   return /* @__PURE__ */ jsx41(VariantSelectorCtx.Provider, { value: ctx, children: /* @__PURE__ */ jsxs35(
     RadioGroup2.Root,
     {
@@ -10861,9 +10997,9 @@ var DsVariantSelector = forwardRef39(function DsVariantSelector2(props, ref) {
       children: [
         /* @__PURE__ */ jsxs35(chakra39.div, { css: estilos.legendRow, children: [
           dataLabel && /* @__PURE__ */ jsx41(RadioGroup2.Label, { css: estilos.legend, "data-dsdd-vs-legend": "", children: dataLabel }),
-          dataLabel && etiquetaElegida && /* @__PURE__ */ jsxs35(chakra39.span, { css: estilos.value, "aria-hidden": "true", "data-dsdd-vs-value": "", children: [
-            ": ",
-            etiquetaElegida
+          dataLabel && etiquetaElegida && /* @__PURE__ */ jsxs35(Fragment11, { children: [
+            /* @__PURE__ */ jsx41(chakra39.span, { css: estilos.legend, "aria-hidden": "true", children: ":" }),
+            /* @__PURE__ */ jsx41(chakra39.span, { css: estilos.value, "aria-hidden": "true", "data-dsdd-vs-value": "", children: etiquetaElegida })
           ] })
         ] }),
         /* @__PURE__ */ jsx41(chakra39.div, { css: estilos.options, "data-dsdd-vs-options": "", children }),
@@ -10874,6 +11010,9 @@ var DsVariantSelector = forwardRef39(function DsVariantSelector2(props, ref) {
     }
   ) });
 });
+function Tachado({ css }) {
+  return /* @__PURE__ */ jsx41(chakra39.svg, { css, viewBox: "0 0 1 1", preserveAspectRatio: "none", "aria-hidden": "true", "data-dsdd-vs-sold-out-line": "", children: [0, 1].map((i) => /* @__PURE__ */ jsx41("line", { x1: "0", y1: "1", x2: "1", y2: "0", vectorEffect: "non-scaling-stroke" }, i)) });
+}
 var DsVariantSelectorOption = forwardRef39(function DsVariantSelectorOption2(props, ref) {
   const {
     value,
@@ -10891,7 +11030,7 @@ var DsVariantSelectorOption = forwardRef39(function DsVariantSelectorOption2(pro
   } = props;
   const ctx = useContext8(VariantSelectorCtx);
   if (!ctx) return null;
-  const { type, estilos, onItemInvalid } = ctx;
+  const { type, estilos, onItemInvalid, grupoDeshabilitado } = ctx;
   const uid = useId17();
   const hintId = hint ? `vso-hint-${uid}` : void 0;
   const isDisabled = itemDisabled || soldOut;
@@ -10906,7 +11045,7 @@ var DsVariantSelectorOption = forwardRef39(function DsVariantSelectorOption2(pro
       css: estilos.item,
       "data-testid": testId,
       "data-dsdd-vs-item": "",
-      "data-sold-out": soldOut ? "" : void 0,
+      "data-sold-out": soldOut ? grupoDeshabilitado || itemDisabled ? "disabled" : "" : void 0,
       ...resto,
       children: [
         /* @__PURE__ */ jsx41(
@@ -10921,51 +11060,25 @@ var DsVariantSelectorOption = forwardRef39(function DsVariantSelectorOption2(pro
         esSwatch ? (
           /* Muestra de color o de imagen */
           /* @__PURE__ */ jsxs35(chakra39.div, { css: estilos.swatch, "data-dsdd-vs-swatch": "", children: [
-            /* @__PURE__ */ jsx41(RadioGroup2.ItemContext, { children: (itemState) => /* @__PURE__ */ jsx41(
-              chakra39.div,
-              {
-                "aria-hidden": "true",
-                "data-state": itemState.checked ? "checked" : "unchecked",
-                "data-disabled": itemState.disabled ? "" : void 0,
-                "data-invalid": itemState.invalid ? "" : void 0,
-                "data-hover": itemState.hovered ? "" : void 0,
-                "data-active": itemState.active ? "" : void 0,
-                "data-focus-visible": itemState.focusVisible ? "" : void 0,
-                css: estilos.swatchCircle,
-                style: {
-                  // swatch gana a swatchImage; type=swatch exige uno de los dos
-                  backgroundColor: swatch || void 0,
-                  backgroundImage: !swatch && swatchImage ? `url(${swatchImage})` : void 0
-                },
-                "data-dsdd-vs-swatch-circle": ""
-              }
-            ) }),
+            /* @__PURE__ */ jsxs35(chakra39.div, { "aria-hidden": "true", css: estilos.swatchCircle, "data-dsdd-vs-swatch-circle": "", children: [
+              /* @__PURE__ */ jsx41(
+                chakra39.div,
+                {
+                  css: estilos.swatchFill,
+                  style: {
+                    // swatch gana a swatchImage; type=swatch exige uno de los dos
+                    backgroundColor: swatch || void 0,
+                    backgroundImage: !swatch && swatchImage ? `url(${swatchImage})` : void 0
+                  },
+                  "data-dsdd-vs-swatch-fill": ""
+                }
+              ),
+              soldOut && /* @__PURE__ */ jsx41(Tachado, { css: estilos.soldOutLine })
+            ] }),
             /* @__PURE__ */ jsxs35(VisuallyHidden13, { children: [
               /* @__PURE__ */ jsx41(RadioGroup2.ItemText, { children: label }),
               soldOut && ", agotada"
-            ] }),
-            soldOut && /* @__PURE__ */ jsx41(
-              chakra39.svg,
-              {
-                css: estilos.soldOutLine,
-                viewBox: "0 0 1 1",
-                preserveAspectRatio: "none",
-                "aria-hidden": "true",
-                "data-dsdd-vs-sold-out-line": "",
-                children: /* @__PURE__ */ jsx41(
-                  "line",
-                  {
-                    x1: "0",
-                    y1: "0",
-                    x2: "1",
-                    y2: "1",
-                    vectorEffect: "non-scaling-stroke",
-                    stroke: "currentColor",
-                    strokeWidth: "1.5"
-                  }
-                )
-              }
-            )
+            ] })
           ] })
         ) : (
           /* Caja de texto */
@@ -10996,28 +11109,7 @@ var DsVariantSelectorOption = forwardRef39(function DsVariantSelectorOption2(pro
                   }
                 ) }),
                 tienePrecio && soldOut && /* @__PURE__ */ jsx41(chakra39.span, { css: estilos.soldOutText, "aria-hidden": "true", "data-dsdd-vs-sold-out-text": "", children: "Agotada" }),
-                soldOut && /* @__PURE__ */ jsx41(
-                  chakra39.svg,
-                  {
-                    css: estilos.soldOutLine,
-                    viewBox: "0 0 1 1",
-                    preserveAspectRatio: "none",
-                    "aria-hidden": "true",
-                    "data-dsdd-vs-sold-out-line": "",
-                    children: /* @__PURE__ */ jsx41(
-                      "line",
-                      {
-                        x1: "0",
-                        y1: "0",
-                        x2: "1",
-                        y2: "1",
-                        vectorEffect: "non-scaling-stroke",
-                        stroke: "currentColor",
-                        strokeWidth: "1.5"
-                      }
-                    )
-                  }
-                )
+                soldOut && /* @__PURE__ */ jsx41(Tachado, { css: estilos.soldOutLine })
               ]
             }
           ) })
