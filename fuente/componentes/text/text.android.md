@@ -6,9 +6,9 @@ technologies:
   jetpack-compose:
     name: Jetpack Compose
     status: beta
-    version: 0.1.0
-    updated: 13/11/2026
-    base: ColtraneText de la librería de Android
+    version: 0.2.1
+    updated: 16/12/2026
+    base: Texto de la librería de Android
 ---
 
 # Text · Android
@@ -19,15 +19,15 @@ technologies:
 |---|---|
 | `componentId` | `Modifier.testTag` |
 | `data.text` | Parámetro `text` (texto plano, texto anotado o HTML) |
-| `config.textStyle` | Parámetro `typography` (`ColtraneTypography`; sus valores, por confirmar) |
+| `config.textStyle` | Parámetro `typography`, con el estilo `typography.body.*` (sus valores, por confirmar) |
 | `config.color` | Parámetro `color`, desde el token `text.*` (por confirmar) |
-| `config.align` | `config.textAlign` de `ColtraneTextConfig` |
+| `config.align` | `config.textAlign` |
 | `config.maxLines` | `config.maxLines`, con `overflow` en elipsis |
 | `events.onLinkPress` | Enlace del texto anotado (por confirmar: el nombre del evento) |
 
 ## Solo en esta plataforma
 
-- `ColtraneTextConfig` trae además `textDecoration` y `minLines`: no son del contrato.
+- La configuración del texto de la librería trae además `textDecoration` y `minLines`: no son del contrato.
 
 ## Área táctil y texto
 
@@ -50,7 +50,7 @@ technologies:
 
 ```kotlin
 // Sin compilar: no hay repositorio del DSDD todavía.
-ColtraneText(text = "Al continuar aceptas los términos.", modifier = Modifier.testTag("checkout-legal-note"))
+DsText(text = "Al continuar aceptas los términos.", modifier = Modifier.testTag("checkout-legal-note"))
 ```
 
 ## Ciclo de vida
@@ -59,3 +59,4 @@ ColtraneText(text = "Al continuar aceptas los términos.", modifier = Modifier.t
 |---|---|---|---|
 | 0.1.0 | 13/11/2026 | Beta | Primera versión, desde el contrato tipográfico |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.2.1 | 16/12/2026 | Beta | El documento nombra las clases del DSDD, `DsText`, y no las de la librería anterior (CDS-T83) |

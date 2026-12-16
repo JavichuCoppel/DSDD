@@ -352,7 +352,7 @@
     <color name="checkbox_unchecked_bg_default">#FFFFFFFF</color>
     <color name="checkbox_unchecked_bg_disabled">#FFC9C9C9</color>
     <color name="checkbox_unchecked_bg_hover">#FFFFFFFF</color>
-    <color name="checkbox_unchecked_border_active">#FF2E2E2E</color>
+    <color name="checkbox_unchecked_border_active">#FF1C42E8</color>
     <color name="checkbox_unchecked_border_default">#FF6B6B6B</color>
     <color name="checkbox_unchecked_border_disabled">#FFB5B5B5</color>
     <color name="checkbox_unchecked_border_hover">#FF2E2E2E</color>
@@ -922,7 +922,7 @@
     <color name="radio_unchecked_bg_default">#FFFFFFFF</color>
     <color name="radio_unchecked_bg_disabled">#FFC9C9C9</color>
     <color name="radio_unchecked_bg_hover">#FFFFFFFF</color>
-    <color name="radio_unchecked_border_active">#FF2E2E2E</color>
+    <color name="radio_unchecked_border_active">#FF1C42E8</color>
     <color name="radio_unchecked_border_default">#FF6B6B6B</color>
     <color name="radio_unchecked_border_disabled">#FFB5B5B5</color>
     <color name="radio_unchecked_border_hover">#FF2E2E2E</color>
@@ -1212,12 +1212,12 @@
     <color name="switch_unchecked_bg_default">#FFFFFFFF</color>
     <color name="switch_unchecked_bg_disabled">#FFC9C9C9</color>
     <color name="switch_unchecked_bg_hover">#FFFFFFFF</color>
-    <color name="switch_unchecked_border_active">#FF2E2E2E</color>
+    <color name="switch_unchecked_border_active">#FF1C42E8</color>
     <color name="switch_unchecked_border_default">#FF6B6B6B</color>
     <color name="switch_unchecked_border_disabled">#FFB5B5B5</color>
     <color name="switch_unchecked_border_hover">#FF2E2E2E</color>
     <color name="switch_unchecked_focus_ring">#FF1C42E8</color> <!-- Anillo de foco de teclado alrededor del carril. -->
-    <color name="switch_unchecked_thumb_active">#FF2E2E2E</color>
+    <color name="switch_unchecked_thumb_active">#FF1C42E8</color>
     <color name="switch_unchecked_thumb_default">#FF6B6B6B</color>
     <color name="switch_unchecked_thumb_disabled">#FFA0A0A0</color>
     <color name="switch_unchecked_thumb_hover">#FF2E2E2E</color>
@@ -1309,7 +1309,7 @@
     <color name="tag_unselected_bg_default">#FFFFFFFF</color>
     <color name="tag_unselected_bg_disabled">#FFC9C9C9</color>
     <color name="tag_unselected_bg_hover">#FFCAD2F3</color>
-    <color name="tag_unselected_border_active">#FF2E2E2E</color>
+    <color name="tag_unselected_border_active">#FF1C42E8</color>
     <color name="tag_unselected_border_default">#FF6B6B6B</color>
     <color name="tag_unselected_border_disabled">#FFB5B5B5</color>
     <color name="tag_unselected_border_hover">#FF2E2E2E</color>

@@ -93,7 +93,7 @@ checked disabled: Compartir datos
 | Desactivado | `bindings.checked` en `false`: el carril con contorno `switch.unchecked.border.default` y el pulgar gris a la izquierda. |
 | Activado | `bindings.checked` en `true`: el carril relleno y el pulgar claro a la derecha. Al pulsar la fila se emite `onCheckedChange` con el valor nuevo, y el ajuste surte efecto en ese momento. |
 | Deshabilitado | `state.disabled`: gris, sin interacciones ni `onCheckedChange`. Conserva la posición del pulgar. Gana a todos los demás. |
-| Hover y pulsado | En toda la fila. Apagado, el contorno y el pulgar oscurecen; activado, el relleno cambia de tono. |
+| Hover y pulsado | En toda la fila. Apagado, el contorno y el pulgar ganan contraste con el cursor y pasan al azul de activado al pulsar; activado, el relleno cambia de tono. |
 | Foco de teclado | El anillo `switch.<situación>.focus-ring` alrededor del carril. |
 
 ## Accesibilidad
@@ -124,3 +124,4 @@ checked disabled: Compartir datos
 - 14/11/2026 · El texto de la documentación de Android que hablaba de «Text Fields», de «Checkbox», de ribbons y de rango de precios es de otras plantillas y no se migra.
 - 14/11/2026 · Todas estas decisiones son propuesta de /dsdd, a petición del responsable del sistema de diseño. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
 - 15/12/2026 · **Es de marca en las dos apps, no el interruptor del sistema** (CDS-T76), como todo componente desde el 29/11/2026: al sistema solo va lo que pinta el sistema operativo.
+- 16/12/2026 · **Apagado y pulsado, el contorno y el pulgar en `border.selected`** (CDS-T76). Desde el 15/12/2026, el cursor usa el gris de más contraste, el mismo que el pulsado, y los dos estados se veían igual: el Switch no lleva halo. Ahora el azul frente al gris del cursor da 1,94:1 en Coppel Light y 1,90:1 en Coppel Dark, y anuncia lo que va a pasar, como en el Checkbox, el Radio y el Tag. Contrato 0.2.3.

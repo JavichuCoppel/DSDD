@@ -1097,8 +1097,8 @@
   --checkbox-unchecked-bg-default: var(--field-bg-default);
   --checkbox-unchecked-bg-disabled: var(--field-bg-disabled);
   --checkbox-unchecked-bg-hover: var(--field-bg-default);
-  /* Borde de máximo contraste con la superficie */
-  --checkbox-unchecked-border-active: var(--border-contrast);
+  /* Borde de una opción seleccionada. */
+  --checkbox-unchecked-border-active: var(--border-selected);
   --checkbox-unchecked-border-default: var(--field-border-strong);
   /* Borde deshabilitado */
   --checkbox-unchecked-border-disabled: var(--field-border-disabled);
@@ -2954,8 +2954,8 @@
   --radio-unchecked-bg-disabled: var(--field-bg-disabled);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --radio-unchecked-bg-hover: var(--field-bg-default);
-  /* Borde de máximo contraste con la superficie */
-  --radio-unchecked-border-active: var(--border-contrast);
+  /* Borde de una opción seleccionada. */
+  --radio-unchecked-border-active: var(--border-selected);
   --radio-unchecked-border-default: var(--field-border-strong);
   /* Borde deshabilitado */
   --radio-unchecked-border-disabled: var(--field-border-disabled);
@@ -3876,16 +3876,16 @@
   --switch-unchecked-bg-disabled: var(--field-bg-disabled);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --switch-unchecked-bg-hover: var(--field-bg-default);
-  /* Borde de máximo contraste con la superficie */
-  --switch-unchecked-border-active: var(--border-contrast);
+  /* Borde de una opción seleccionada. */
+  --switch-unchecked-border-active: var(--border-selected);
   --switch-unchecked-border-default: var(--field-border-strong);
   /* Borde deshabilitado */
   --switch-unchecked-border-disabled: var(--field-border-disabled);
   /* Borde de máximo contraste con la superficie */
   --switch-unchecked-border-hover: var(--field-border-hover);
   --switch-unchecked-focus-ring: var(--focus-color-default);
-  /* Borde de máximo contraste con la superficie */
-  --switch-unchecked-thumb-active: var(--border-contrast);
+  /* Borde de una opción seleccionada. */
+  --switch-unchecked-thumb-active: var(--border-selected);
   --switch-unchecked-thumb-default: var(--field-border-strong);
   --switch-unchecked-thumb-disabled: var(--text-disabled);
   /* Borde de máximo contraste con la superficie */
@@ -4157,8 +4157,8 @@
   --tag-unselected-bg-default: var(--field-bg-default);
   --tag-unselected-bg-disabled: var(--field-bg-disabled);
   --tag-unselected-bg-hover: var(--surface-states-hover-subtle);
-  /* Borde de máximo contraste con la superficie */
-  --tag-unselected-border-active: var(--border-contrast);
+  /* Borde de una opción seleccionada. */
+  --tag-unselected-border-active: var(--border-selected);
   --tag-unselected-border-default: var(--field-border-strong);
   /* Borde deshabilitado */
   --tag-unselected-border-disabled: var(--field-border-disabled);
@@ -5820,8 +5820,8 @@
   --checkbox-unchecked-bg-default: var(--field-bg-default);
   --checkbox-unchecked-bg-disabled: var(--field-bg-disabled);
   --checkbox-unchecked-bg-hover: var(--field-bg-default);
-  /* Borde de máximo contraste con la superficie */
-  --checkbox-unchecked-border-active: var(--border-contrast);
+  /* Borde de una opción seleccionada. */
+  --checkbox-unchecked-border-active: var(--border-selected);
   --checkbox-unchecked-border-default: var(--field-border-strong);
   /* Borde deshabilitado */
   --checkbox-unchecked-border-disabled: var(--field-border-disabled);
@@ -7677,8 +7677,8 @@
   --radio-unchecked-bg-disabled: var(--field-bg-disabled);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --radio-unchecked-bg-hover: var(--field-bg-default);
-  /* Borde de máximo contraste con la superficie */
-  --radio-unchecked-border-active: var(--border-contrast);
+  /* Borde de una opción seleccionada. */
+  --radio-unchecked-border-active: var(--border-selected);
   --radio-unchecked-border-default: var(--field-border-strong);
   /* Borde deshabilitado */
   --radio-unchecked-border-disabled: var(--field-border-disabled);
@@ -8599,16 +8599,16 @@
   --switch-unchecked-bg-disabled: var(--field-bg-disabled);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --switch-unchecked-bg-hover: var(--field-bg-default);
-  /* Borde de máximo contraste con la superficie */
-  --switch-unchecked-border-active: var(--border-contrast);
+  /* Borde de una opción seleccionada. */
+  --switch-unchecked-border-active: var(--border-selected);
   --switch-unchecked-border-default: var(--field-border-strong);
   /* Borde deshabilitado */
   --switch-unchecked-border-disabled: var(--field-border-disabled);
   /* Borde de máximo contraste con la superficie */
   --switch-unchecked-border-hover: var(--field-border-hover);
   --switch-unchecked-focus-ring: var(--focus-color-default);
-  /* Borde de máximo contraste con la superficie */
-  --switch-unchecked-thumb-active: var(--border-contrast);
+  /* Borde de una opción seleccionada. */
+  --switch-unchecked-thumb-active: var(--border-selected);
   --switch-unchecked-thumb-default: var(--field-border-strong);
   --switch-unchecked-thumb-disabled: var(--text-disabled);
   /* Borde de máximo contraste con la superficie */
@@ -8880,8 +8880,8 @@
   --tag-unselected-bg-default: var(--field-bg-default);
   --tag-unselected-bg-disabled: var(--field-bg-disabled);
   --tag-unselected-bg-hover: var(--surface-states-hover-subtle);
-  /* Borde de máximo contraste con la superficie */
-  --tag-unselected-border-active: var(--border-contrast);
+  /* Borde de una opción seleccionada. */
+  --tag-unselected-border-active: var(--border-selected);
   --tag-unselected-border-default: var(--field-border-strong);
   /* Borde deshabilitado */
   --tag-unselected-border-disabled: var(--field-border-disabled);

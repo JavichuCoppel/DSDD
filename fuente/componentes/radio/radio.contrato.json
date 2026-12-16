@@ -3,7 +3,7 @@
   "schemaVersion": "1.0.0",
   "id": "radio",
   "name": "Radio",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "category": "inputs",
   "description": "Una opción de un RadioGroup, con su etiqueta y su texto de ayuda. Nunca se usa suelto: vive dentro de un grupo, que es quien guarda la opción elegida.",
   "partOf": "radio-group",

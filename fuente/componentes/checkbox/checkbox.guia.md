@@ -100,7 +100,7 @@ checked disabled: Deshabilitada
 | A medias | `state.indeterminate`: el relleno de marcada y la marca parcial. Lo declara quien usa el componente; al pulsar, la persona la marca. |
 | Error | `state.invalid`: contorno o relleno de error y `data.errorText` en lugar del texto de ayuda. |
 | Deshabilitada | `state.disabled`: gris, sin interacciones ni `onCheckedChange`. Gana a todas las demás, también al error. |
-| Hover y pulsado | En toda la fila. La casilla oscurece su contorno o su relleno, y detrás aparece el halo, `checkbox.halo.bg.*`. |
+| Hover y pulsado | En toda la fila. Sin marcar, el contorno gana contraste con el cursor y pasa al azul de marcada al pulsar; marcada, el relleno cambia de tono. Detrás aparece el halo, `checkbox.halo.bg.*`. |
 | Foco de teclado | El anillo `checkbox.<situación>.focus-ring` alrededor de la casilla. |
 
 ## Accesibilidad
@@ -134,3 +134,4 @@ checked disabled: Deshabilitada
 - 13/11/2026 · Todas estas decisiones son propuesta de /dsdd, a petición del responsable del sistema de diseño. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
 - 17/11/2026 · **El nombre del evento.** `onCheckedChange` es el nombre común en el contrato, como en React Aria y Radix; cada plataforma lo traduce en su documento (`onChange`, `setOnCheckedChangeListener`, `onCheckedChange`, el `Binding` de SwiftUI).
 - 18/11/2026 · **Una casilla puede revelar uno o dos campos relacionados** mientras está marcada: los compone la pantalla, van justo después de la casilla en el orden de lectura y no se anidan. No se adopta la condición de que la etiqueta exprese un beneficio (CDS-T46; contrastado con GOV.UK, Polaris y WCAG 1.3.2).
+- 16/12/2026 · **Sin marcar y pulsada, el contorno en `border.selected`** (CDS-T76). Desde el 15/12/2026, el cursor usa el gris de más contraste, el mismo que el pulsado, y la diferencia quedaba solo en el halo, que en Coppel Dark casi no se ve. Ahora el azul frente al gris del cursor da 1,94:1 en Coppel Light y 1,90:1 en Coppel Dark, y anuncia lo que va a pasar, como en el Radio, el Switch y el Tag. Contrato 0.3.3.

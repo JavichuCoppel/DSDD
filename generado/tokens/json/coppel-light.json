@@ -7410,14 +7410,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.1804,
-        0.1804,
-        0.1804
+        0.1098,
+        0.2588,
+        0.9098
       ],
-      "hex": "#2E2E2E",
+      "hex": "#1C42E8",
       "alpha": 1
     },
-    "alias": "color.grey.800",
+    "alias": "color.blue.500",
     "descripcion": ""
   },
   "checkbox.unchecked.border.default": {
@@ -21018,14 +21018,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.1804,
-        0.1804,
-        0.1804
+        0.1098,
+        0.2588,
+        0.9098
       ],
-      "hex": "#2E2E2E",
+      "hex": "#1C42E8",
       "alpha": 1
     },
-    "alias": "color.grey.800",
+    "alias": "color.blue.500",
     "descripcion": ""
   },
   "radio.unchecked.border.default": {
@@ -28526,14 +28526,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.1804,
-        0.1804,
-        0.1804
+        0.1098,
+        0.2588,
+        0.9098
       ],
-      "hex": "#2E2E2E",
+      "hex": "#1C42E8",
       "alpha": 1
     },
-    "alias": "color.grey.800",
+    "alias": "color.blue.500",
     "descripcion": ""
   },
   "switch.unchecked.border.default": {
@@ -28601,14 +28601,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.1804,
-        0.1804,
-        0.1804
+        0.1098,
+        0.2588,
+        0.9098
       ],
-      "hex": "#2E2E2E",
+      "hex": "#1C42E8",
       "alpha": 1
     },
-    "alias": "color.grey.800",
+    "alias": "color.blue.500",
     "descripcion": ""
   },
   "switch.unchecked.thumb.default": {
@@ -30785,14 +30785,14 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.1804,
-        0.1804,
-        0.1804
+        0.1098,
+        0.2588,
+        0.9098
       ],
-      "hex": "#2E2E2E",
+      "hex": "#1C42E8",
       "alpha": 1
     },
-    "alias": "color.grey.800",
+    "alias": "color.blue.500",
     "descripcion": ""
   },
   "tag.unselected.border.default": {

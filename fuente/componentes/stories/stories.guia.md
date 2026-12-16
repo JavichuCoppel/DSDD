@@ -136,3 +136,5 @@ las historias: el contraste de una imagen, su texto alternativo y su duración s
   nombre que no es su contenido, la estrella en coordenadas a mano y el relleno lateral de la barra enlazado a una variable de tamaño de
   letra. Los valores son los de la tabla, sin variables.
 - 09/12/2026 · Todas estas decisiones son propuesta de /dsdd. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
+- 16/12/2026 · **El modo oscuro del widget, cerrado** (decisión del responsable del DSDD): Stories es un widget externo, y sus colores en modo oscuro se fijan en el
+  panel de Storyly. El DSDD no los define ni los deja como pregunta abierta. Contrato 0.2.1.

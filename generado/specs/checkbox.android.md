@@ -1,6 +1,6 @@
 # Checkbox · Android
 
-**Versión del contrato:** 0.3.2 · **Categoría:** inputs · **Responsable:** Equipo DSDD · **Estado en Android:** beta · **Tecnologías:** Jetpack Compose
+**Versión del contrato:** 0.3.3 · **Categoría:** inputs · **Responsable:** Equipo DSDD · **Estado en Android:** beta · **Tecnologías:** Jetpack Compose
 
 ## Propósito y alcance
 
@@ -186,7 +186,7 @@ checked disabled: Deshabilitada
 | A medias | `state.indeterminate`: el relleno de marcada y la marca parcial. Lo declara quien usa el componente; al pulsar, la persona la marca. |
 | Error | `state.invalid`: contorno o relleno de error y `data.errorText` en lugar del texto de ayuda. |
 | Deshabilitada | `state.disabled`: gris, sin interacciones ni `onCheckedChange`. Gana a todas las demás, también al error. |
-| Hover y pulsado | En toda la fila. La casilla oscurece su contorno o su relleno, y detrás aparece el halo, `checkbox.halo.bg.*`. |
+| Hover y pulsado | En toda la fila. Sin marcar, el contorno gana contraste con el cursor y pasa al azul de marcada al pulsar; marcada, el relleno cambia de tono. Detrás aparece el halo, `checkbox.halo.bg.*`. |
 | Foco de teclado | El anillo `checkbox.<situación>.focus-ring` alrededor de la casilla. |
 
 ## Tokens autorizados
@@ -199,7 +199,7 @@ checked disabled: Deshabilitada
 | `checkbox.unchecked.bg.disabled` | color | `field.bg.disabled` | #C9C9C9 | #4A4A4A | — |
 | `checkbox.unchecked.border.default` | color | `field.border.strong` | #6B6B6B | #8C8C8C | — |
 | `checkbox.unchecked.border.hover` | color | `field.border.hover` | #2E2E2E | #C9C9C9 | — |
-| `checkbox.unchecked.border.active` | color | `border.contrast` | #2E2E2E | #C9C9C9 | — |
+| `checkbox.unchecked.border.active` | color | `border.selected` | #1C42E8 | #758BEC | — |
 | `checkbox.unchecked.border.disabled` | color | `field.border.disabled` | #B5B5B5 | #4A4A4A | — |
 | `checkbox.unchecked.focus-ring` | color | `focus.color.default` | #1C42E8 | #758BEC | Anillo de foco de teclado. |
 | `checkbox.checked.bg.default` | color | `border.selected` | #1C42E8 | #758BEC | — |
@@ -439,6 +439,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 13/11/2026 · Todas estas decisiones son propuesta de /dsdd, a petición del responsable del sistema de diseño. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
 - 17/11/2026 · **El nombre del evento.** `onCheckedChange` es el nombre común en el contrato, como en React Aria y Radix; cada plataforma lo traduce en su documento (`onChange`, `setOnCheckedChangeListener`, `onCheckedChange`, el `Binding` de SwiftUI).
 - 18/11/2026 · **Una casilla puede revelar uno o dos campos relacionados** mientras está marcada: los compone la pantalla, van justo después de la casilla en el orden de lectura y no se anidan. No se adopta la condición de que la etiqueta exprese un beneficio (CDS-T46; contrastado con GOV.UK, Polaris y WCAG 1.3.2).
+- 16/12/2026 · **Sin marcar y pulsada, el contorno en `border.selected`** (CDS-T76). Desde el 15/12/2026, el cursor usa el gris de más contraste, el mismo que el pulsado, y la diferencia quedaba solo en el halo, que en Coppel Dark casi no se ve. Ahora el azul frente al gris del cursor da 1,94:1 en Coppel Light y 1,90:1 en Coppel Dark, y anuncia lo que va a pasar, como en el Radio, el Switch y el Tag. Contrato 0.3.3.
 
 ## Preguntas abiertas
 
@@ -454,7 +455,7 @@ Ninguna.
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/checkbox/checkbox.contrato.json`, con SHA-1 `c480df8852c63fcdd8a3fad462d8571a3b9ec62b`.
+Contenido íntegro de `componentes/checkbox/checkbox.contrato.json`, con SHA-1 `deaa9506c520e12545e2636a13efb4816edaff78`.
 
 ```json
 {
@@ -462,7 +463,7 @@ Contenido íntegro de `componentes/checkbox/checkbox.contrato.json`, con SHA-1 `
   "schemaVersion": "1.0.0",
   "id": "checkbox",
   "name": "Checkbox",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "category": "inputs",
   "description": "Permite marcar o desmarcar una opción independiente de las demás, con su etiqueta, su texto de ayuda y su error.",
   "owner": "Equipo DSDD",
@@ -702,7 +703,7 @@ Contenido íntegro de `componentes/checkbox/checkbox.contrato.json`, con SHA-1 `
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/checkbox/checkbox.contrato.json` | `c480df8852c63fcdd8a3fad462d8571a3b9ec62b` |
-| `componentes/checkbox/checkbox.guia.md` | `bfca6ba289154aaa1d25e007e22cde8b3dc67d54` |
+| `componentes/checkbox/checkbox.contrato.json` | `deaa9506c520e12545e2636a13efb4816edaff78` |
+| `componentes/checkbox/checkbox.guia.md` | `c348048b132f4d57265d5c61bebd7ecfc636d6e7` |
 | `componentes/checkbox/checkbox.android.md` | `6814e8ea83cab22ea94fbaef161e8cc3c220d8f2` |
-| `tokens/componentes/checkbox.tokens.json` | `f53fd34fd1d01b636b6dcfbb10c2c2571236edc6` |
+| `tokens/componentes/checkbox.tokens.json` | `993fcec87a2784ae880d37504847edcbdc3f2435` |

@@ -3,7 +3,7 @@
   "schemaVersion": "1.0.0",
   "id": "checkbox",
   "name": "Checkbox",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "category": "inputs",
   "description": "Permite marcar o desmarcar una opción independiente de las demás, con su etiqueta, su texto de ayuda y su error.",
   "owner": "Equipo DSDD",

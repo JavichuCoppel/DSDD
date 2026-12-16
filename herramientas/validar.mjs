@@ -11,7 +11,9 @@
 // lo que dice este comando es lo que dirá la página «Validación» del site.
 // ============================================================
 
-import { leerFuenteLocal } from './entorno.mjs'
+import fs from 'node:fs'
+import path from 'node:path'
+import { leerFuenteLocal, RAIZ } from './entorno.mjs'
 
 const { ctx, lectura } = leerFuenteLocal()
 if (lectura.estado !== 'ok') { console.error('✗ No se pudo leer fuente/: ' + (lectura.mensaje || lectura.estado)); process.exit(1) }
@@ -21,6 +23,23 @@ function resumen(m) {
   const porCodigo = {}
   for (const a of m.avisos) porCodigo[a.codigo] = (porCodigo[a.codigo] || 0) + 1
   return porCodigo
+}
+
+// --------------------------------------------------------------- el nombre del sistema anterior (CDS-T83, 16/12/2026)
+// No sale en nada de lo que se publica. Se busca también pegado a otra palabra (el nombre de una clase): la comprobación de antes,
+// `grep -w`, no lo veía, y cuatro ficheros lo llevaron desde el 13/11/2026. Partido en dos para que este fichero no lo contenga.
+const ANTERIOR = new RegExp('colt' + 'rane|bubb' + 'le(?!s)', 'i')
+function nombrarAnterior(textos) {
+  const fallos = []
+  for (const [ruta, texto] of textos) texto.split('\n').forEach((l, i) => { if (ANTERIOR.test(l)) fallos.push(`${ruta}:${i + 1}`) })
+  return fallos
+}
+function textosPublicados() {
+  const salida = []
+  const andar = (dir) => { for (const e of fs.readdirSync(dir, { withFileTypes: true })) { const p = path.join(dir, e.name)
+    if (e.isDirectory()) andar(p); else if (/\.(md|json|gs|html|css|js|mjs|ts|kt|xml|swift|txt)$/.test(e.name)) salida.push([path.relative(RAIZ, p), fs.readFileSync(p, 'utf8')]) } }
+  for (const d of ['fuente', 'generado', 'apps-script']) if (fs.existsSync(path.join(RAIZ, d))) andar(path.join(RAIZ, d))
+  return salida
 }
 
 // --------------------------------------------------------------- contraste de los componentes (WCAG 2.2 AA)
@@ -90,6 +109,33 @@ function revisarContraste(m) {
   return { fallos, medidas }
 }
 
+// --------------------------------------------------------------- el pulsado no se ve como el cursor (CDS-T76, 16/12/2026)
+// Al subir el gris del cursor en un semántico, el Checkbox, el Radio, el Switch y el Tag se quedaron con el mismo contorno en los dos
+// estados y nada lo acusó: cada color, por separado, cumplía su contraste. En cada grupo con los dos estados, alguna parte cambia.
+// Los que no cambian a propósito, con su motivo; si uno empieza a cambiar, sobra de la lista y también falla
+const MISMO_PULSADO = {
+  'bottom-nav-item.unselected.label': 'cambia el fondo de la píldora',
+  'checkbox.unchecked-invalid': 'cambia el halo', 'checkbox.checked-invalid': 'cambia el halo',
+  'radio.unchecked-invalid': 'cambia el halo', 'radio.checked-invalid': 'cambia el halo',
+  'segmented-button-item.selected': 'el elegido ya lo está: pulsarlo no hace nada',
+  'table-row.default': 'la fila no se pulsa',
+}
+function revisarPulsado(m) {
+  const grupos = {}, fallos = []
+  for (const k of Object.keys(m.tokens)) {
+    const x = m.tokens[k].nivel === 'componente' && k.match(/^(.+)\.([^.]+)\.hover$/), h = x && m.tokens[k].final, a = x && m.tokens[`${x[1]}.${x[2]}.active`]
+    if (!h || !h.hex || !a || !a.final) continue
+    const g = (grupos[x[1]] = grupos[x[1]] || { distinta: false })
+    if (h.hex !== a.final.hex || (h.alpha ?? 1) !== (a.final.alpha ?? 1)) g.distinta = true
+  }
+  for (const [g, { distinta }] of Object.entries(grupos)) {
+    if (!distinta && !MISMO_PULSADO[g]) fallos.push(`${g}: el pulsado es igual que el cursor en todas sus partes`)
+    if (distinta && MISMO_PULSADO[g]) fallos.push(`${g}: está en MISMO_PULSADO y su pulsado ya cambia`)
+  }
+  for (const g of Object.keys(MISMO_PULSADO)) if (!grupos[g]) fallos.push(`${g}: está en MISMO_PULSADO y no existe`)
+  return { fallos, medidas: Object.keys(grupos).length }
+}
+
 // Roles que ningún componente tiene por qué usar: texto e iconos sobre las superficies del tema
 const TEXTOS_ROL = ['text.heading.default', 'text.body.default', 'text.body.secondary', 'text.link.default', 'text.link.hover', 'text.placeholder',
   ...['success', 'error', 'warning', 'information'].flatMap((t) => [`text.states.${t}.default`, `text.states.${t}.deep`])]
@@ -124,9 +170,19 @@ if (!process.argv.includes('--control')) {
     console.log(`${t.nombre}: ${t.aplicados} de ${t.esperados} semánticos · contraste ${ct.medidas - ct.fallos.length} de ${ct.medidas} · roles ${rt.medidas - rt.fallos.length} de ${rt.medidas}`)
     console.log(`Coppel Light, los mismos roles: ${rl.medidas - rl.fallos.length} de ${rl.medidas} (informativo)`)
   }
+  let pulsadoMal = 0
+  for (const [n, t] of [['Coppel Light', m], ...Object.values(m.temas).map((x) => [x.nombre, x])]) {
+    const p = revisarPulsado(t)
+    for (const f of p.fallos) console.log(`  ✗ PULSADO ${n}  ${f}`)
+    pulsadoMal += p.fallos.length + (p.medidas ? 0 : 1)
+    console.log(`${n}: pulsado distinto del cursor en ${p.medidas - Object.keys(MISMO_PULSADO).length - p.fallos.length} grupos de ${p.medidas}, y ${Object.keys(MISMO_PULSADO).length} iguales a propósito`)
+  }
+  const textos = textosPublicados(), anterior = nombrarAnterior(textos)
+  for (const f of anterior) console.log(`  ✗ NOMBRE-ANTERIOR  ${f}`)
+  console.log(`nombre del sistema anterior: ${anterior.length} en ${textos.length} ficheros`)
   const avisosMandan = process.argv.includes('--estricto') && m.advertencias > 0
   if (avisosMandan) console.log(`✗ --estricto: ${m.advertencias} aviso(s); la puerta exige cero`)
-  process.exit(m.errores || avisosMandan || c.fallos.length || !c.medidas || temasMal || !Object.keys(m.temas).length ? 1 : 0)
+  process.exit(m.errores || avisosMandan || anterior.length || !textos.length || pulsadoMal || c.fallos.length || !c.medidas || temasMal || !Object.keys(m.temas).length ? 1 : 0)
 }
 
 // --------------------------------------------------------------- control positivo
@@ -465,6 +521,17 @@ if (!acusaTR) fallos++
 const navBien = limpio, navAcusada = limpio.avisos.some((a) => (a.codigo === 'C-NAVEGACION' || a.codigo === 'W-SECCION') && /bottom-nav/.test(a.archivo))
 console.log(`  ${navAcusada ? '✗' : '✓'} «barra de navegación con sus convenciones» → ${navAcusada ? 'acusado sin motivo: ' + navBien.avisos.filter((a) => a.codigo === 'C-NAVEGACION' || a.codigo === 'W-SECCION').map((a) => a.codigo + ' ' + a.archivo).join(', ') : 'aceptado'} (C-NAVEGACION)`)
 if (navAcusada) fallos++
-const total = roturas.length + 9
+// El nombre del sistema anterior, suelto y pegado a otra palabra; «bubbles», la opción de un evento del navegador, no se acusa
+const nAnterior = nombrarAnterior([['a', 'Colt' + 'raneText(text = 1)'], ['b', 'el de Bubb' + 'le'], ['c', '{ bubbles: true }']])
+const acusaNombre = nAnterior.join() === 'a:1,b:1'
+console.log(`  ${acusaNombre ? '✓' : '✗'} «nombre del sistema anterior pegado a otra palabra» → ${acusaNombre ? 'acusado' : 'NO acusado'} (NOMBRE-ANTERIOR)`)
+if (!acusaNombre) fallos++
+// El pulsado igual que el cursor: el Switch, con el gris que tenía hasta la v11.5.0, en los dos temas; y limpio sin la rotura
+const mutPulsado = cargar(conJson('tokens/componentes/switch.tokens.json', (d) => { for (const p of ['border', 'thumb']) { if (d.switch.unchecked[p].active.$value !== '{border.selected}') throw new Error('control muerto: switch.unchecked ya no usa border.selected'); d.switch.unchecked[p].active.$value = '{border.contrast}' } }))
+const soloSwitch = (x) => { const f = revisarPulsado(x).fallos; return f.length === 1 && f[0].startsWith('switch.unchecked:') }
+const acusaPulsado = !revisarPulsado(limpio).fallos.length && soloSwitch(mutPulsado) && soloSwitch(mutPulsado.temas['coppel-dark'])
+console.log(`  ${acusaPulsado ? '✓' : '✗'} «pulsado igual que el cursor» → ${acusaPulsado ? 'acusado' : 'NO acusado'} (PULSADO)`)
+if (!acusaPulsado) fallos++
+const total = roturas.length + 11
 console.log(`\n${total - fallos}/${total} roturas acusadas`)
 process.exit(fallos ? 1 : 0)

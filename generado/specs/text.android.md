@@ -176,7 +176,7 @@ Estado en Android según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Jetpack Compose | beta | 0.1.0 | 13/11/2026 | ColtraneText de la librería de Android |
+| Jetpack Compose | beta | 0.2.1 | 16/12/2026 | Texto de la librería de Android |
 
 #### Cómo se llama cada parte del contrato
 
@@ -184,15 +184,15 @@ Estado en Android según el contrato: `beta`.
 |---|---|
 | `componentId` | `Modifier.testTag` |
 | `data.text` | Parámetro `text` (texto plano, texto anotado o HTML) |
-| `config.textStyle` | Parámetro `typography` (`ColtraneTypography`; sus valores, por confirmar) |
+| `config.textStyle` | Parámetro `typography`, con el estilo `typography.body.*` (sus valores, por confirmar) |
 | `config.color` | Parámetro `color`, desde el token `text.*` (por confirmar) |
-| `config.align` | `config.textAlign` de `ColtraneTextConfig` |
+| `config.align` | `config.textAlign` |
 | `config.maxLines` | `config.maxLines`, con `overflow` en elipsis |
 | `events.onLinkPress` | Enlace del texto anotado (por confirmar: el nombre del evento) |
 
 #### Solo en esta plataforma
 
-- `ColtraneTextConfig` trae además `textDecoration` y `minLines`: no son del contrato.
+- La configuración del texto de la librería trae además `textDecoration` y `minLines`: no son del contrato.
 
 #### Área táctil y texto
 
@@ -210,7 +210,7 @@ Estado en Android según el contrato: `beta`.
 
 ```kotlin
 // Sin compilar: no hay repositorio del DSDD todavía.
-ColtraneText(text = "Al continuar aceptas los términos.", modifier = Modifier.testTag("checkout-legal-note"))
+DsText(text = "Al continuar aceptas los términos.", modifier = Modifier.testTag("checkout-legal-note"))
 ```
 
 ## Traducción a Figma
@@ -240,6 +240,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 |---|---|---|---|
 | 0.1.0 | 13/11/2026 | Beta | Primera versión, desde el contrato tipográfico |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.2.1 | 16/12/2026 | Beta | El documento nombra las clases del DSDD, `DsText`, y no las de la librería anterior (CDS-T83) |
 
 ## Contrato completo · JSON
 
@@ -403,4 +404,4 @@ Contenido íntegro de `componentes/text/text.contrato.json`, con SHA-1 `ba29494a
 |---|---|
 | `componentes/text/text.contrato.json` | `ba29494a13dfe945df2305055f08df63ead0ec90` |
 | `componentes/text/text.guia.md` | `0a04f6746bb9a82ca8ad66156a37712b3b9bdef4` |
-| `componentes/text/text.android.md` | `b113027c5da7832dd22ebd754373259a1c760e85` |
+| `componentes/text/text.android.md` | `616e7574cf61884890792f49cde58c4a44321d5f` |

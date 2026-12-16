@@ -4,6 +4,16 @@ Lo escribe `npm run semver -- --escribir vX.Y.Z` antes de cada tag: qué cambió
 componente y subrutas del paquete) y qué versión exigía. La historia contada de cada versión está en Novedades
 (`fuente/paginas/empezar/novedades.md`).
 
+## v11.5.1 (16/12/2026)
+
+Desde v11.5.0; exigía PATCH.
+
+- PATCH · valor cambiado: `checkbox.unchecked.border.active`
+- PATCH · valor cambiado: `radio.unchecked.border.active`
+- PATCH · valor cambiado: `switch.unchecked.border.active`
+- PATCH · valor cambiado: `switch.unchecked.thumb.active`
+- PATCH · valor cambiado: `tag.unselected.border.active`
+
 ## v11.5.0 (16/12/2026)
 
 Desde v11.4.0; exigía MINOR.

@@ -33,7 +33,7 @@
         },
         "active": {
           "$type": "color",
-          "$value": "{border.contrast}"
+          "$value": "{border.selected}"
         },
         "disabled": {
           "$type": "color",

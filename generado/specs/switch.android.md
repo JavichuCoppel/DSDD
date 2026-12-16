@@ -1,6 +1,6 @@
 # Switch · Android
 
-**Versión del contrato:** 0.2.2 · **Categoría:** inputs · **Responsable:** Equipo DSDD · **Estado en Android:** beta · **Tecnologías:** Jetpack Compose
+**Versión del contrato:** 0.2.3 · **Categoría:** inputs · **Responsable:** Equipo DSDD · **Estado en Android:** beta · **Tecnologías:** Jetpack Compose
 
 ## Propósito y alcance
 
@@ -169,7 +169,7 @@ checked disabled: Compartir datos
 | Desactivado | `bindings.checked` en `false`: el carril con contorno `switch.unchecked.border.default` y el pulgar gris a la izquierda. |
 | Activado | `bindings.checked` en `true`: el carril relleno y el pulgar claro a la derecha. Al pulsar la fila se emite `onCheckedChange` con el valor nuevo, y el ajuste surte efecto en ese momento. |
 | Deshabilitado | `state.disabled`: gris, sin interacciones ni `onCheckedChange`. Conserva la posición del pulgar. Gana a todos los demás. |
-| Hover y pulsado | En toda la fila. Apagado, el contorno y el pulgar oscurecen; activado, el relleno cambia de tono. |
+| Hover y pulsado | En toda la fila. Apagado, el contorno y el pulgar ganan contraste con el cursor y pasan al azul de activado al pulsar; activado, el relleno cambia de tono. |
 | Foco de teclado | El anillo `switch.<situación>.focus-ring` alrededor del carril. |
 
 ## Tokens autorizados
@@ -182,11 +182,11 @@ checked disabled: Compartir datos
 | `switch.unchecked.bg.disabled` | color | `field.bg.disabled` | #C9C9C9 | #4A4A4A | — |
 | `switch.unchecked.border.default` | color | `field.border.strong` | #6B6B6B | #8C8C8C | — |
 | `switch.unchecked.border.hover` | color | `field.border.hover` | #2E2E2E | #C9C9C9 | — |
-| `switch.unchecked.border.active` | color | `border.contrast` | #2E2E2E | #C9C9C9 | — |
+| `switch.unchecked.border.active` | color | `border.selected` | #1C42E8 | #758BEC | — |
 | `switch.unchecked.border.disabled` | color | `field.border.disabled` | #B5B5B5 | #4A4A4A | — |
 | `switch.unchecked.thumb.default` | color | `field.border.strong` | #6B6B6B | #8C8C8C | — |
 | `switch.unchecked.thumb.hover` | color | `field.border.hover` | #2E2E2E | #C9C9C9 | — |
-| `switch.unchecked.thumb.active` | color | `border.contrast` | #2E2E2E | #C9C9C9 | — |
+| `switch.unchecked.thumb.active` | color | `border.selected` | #1C42E8 | #758BEC | — |
 | `switch.unchecked.thumb.disabled` | color | `text.disabled` | #A0A0A0 | #6B6B6B | — |
 | `switch.unchecked.focus-ring` | color | `focus.color.default` | #1C42E8 | #758BEC | Anillo de foco de teclado alrededor del carril. |
 | `switch.checked.bg.default` | color | `border.selected` | #1C42E8 | #758BEC | — |
@@ -396,6 +396,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 14/11/2026 · El texto de la documentación de Android que hablaba de «Text Fields», de «Checkbox», de ribbons y de rango de precios es de otras plantillas y no se migra.
 - 14/11/2026 · Todas estas decisiones son propuesta de /dsdd, a petición del responsable del sistema de diseño. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
 - 15/12/2026 · **Es de marca en las dos apps, no el interruptor del sistema** (CDS-T76), como todo componente desde el 29/11/2026: al sistema solo va lo que pinta el sistema operativo.
+- 16/12/2026 · **Apagado y pulsado, el contorno y el pulgar en `border.selected`** (CDS-T76). Desde el 15/12/2026, el cursor usa el gris de más contraste, el mismo que el pulsado, y los dos estados se veían igual: el Switch no lleva halo. Ahora el azul frente al gris del cursor da 1,94:1 en Coppel Light y 1,90:1 en Coppel Dark, y anuncia lo que va a pasar, como en el Checkbox, el Radio y el Tag. Contrato 0.2.3.
 
 ## Preguntas abiertas
 
@@ -410,7 +411,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/switch/switch.contrato.json`, con SHA-1 `c67660632777733acc64fed48652e5a06711d8ed`.
+Contenido íntegro de `componentes/switch/switch.contrato.json`, con SHA-1 `a41889e205904cf4ec110cf382cb2f6e6e340afb`.
 
 ```json
 {
@@ -418,7 +419,7 @@ Contenido íntegro de `componentes/switch/switch.contrato.json`, con SHA-1 `c676
   "schemaVersion": "1.0.0",
   "id": "switch",
   "name": "Switch",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "category": "inputs",
   "description": "Activa o desactiva un ajuste que surte efecto al momento, con su etiqueta y su texto de ayuda.",
   "owner": "Equipo DSDD",
@@ -587,7 +588,7 @@ Contenido íntegro de `componentes/switch/switch.contrato.json`, con SHA-1 `c676
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/switch/switch.contrato.json` | `c67660632777733acc64fed48652e5a06711d8ed` |
-| `componentes/switch/switch.guia.md` | `559c4742fa6fad0267a3c913dc7eddae17a35eeb` |
+| `componentes/switch/switch.contrato.json` | `a41889e205904cf4ec110cf382cb2f6e6e340afb` |
+| `componentes/switch/switch.guia.md` | `969e5d5434f0a90f45fa488544c4a6caa3a9d76a` |
 | `componentes/switch/switch.android.md` | `e019236289829ae526780ca1b04ddc0b13813b8f` |
-| `tokens/componentes/switch.tokens.json` | `b375b375145b26b2037110e77223974c4a1f981c` |
+| `tokens/componentes/switch.tokens.json` | `571c6636e281db8faa36e431b7ec890ff4a99ebc` |

@@ -258,7 +258,7 @@ function normal(tipo, v) {
 // ------------------------------------------------------------------ 7. Contraste en los dos temas (lo mide validar.mjs sobre la fuente)
 {
   const v = spawnSync(process.execPath, [path.join(RAIZ, 'herramientas', 'validar.mjs')], { cwd: RAIZ, encoding: 'utf8' })
-  const lineas = v.stdout.split('\n').filter((l) => /^contraste: |^Coppel Dark: /.test(l))
+  const lineas = v.stdout.split('\n').filter((l) => /^contraste: |^Coppel Dark: .* · contraste /.test(l))
   informe('validar.mjs en verde, con contraste del tema claro y del oscuro', v.status === 0 && lineas.length === 2 ? 1 : 0, 1, lineas)
 }
 

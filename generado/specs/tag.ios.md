@@ -1,6 +1,6 @@
 # Tag · iOS
 
-**Versión del contrato:** 0.4.0 · **Categoría:** inputs · **Responsable:** Equipo DSDD · **Estado en iOS:** beta · **Tecnologías:** UIKit, SwiftUI
+**Versión del contrato:** 0.4.1 · **Categoría:** inputs · **Responsable:** Equipo DSDD · **Estado en iOS:** beta · **Tecnologías:** UIKit, SwiftUI
 
 ## Propósito y alcance
 
@@ -196,7 +196,7 @@ unselected disabled: Café
 | Se quita | `config.removable`: el aspecto de sin marcar, con la X al final. Al pulsar el Tag se emite `onRemove`. |
 | Deshabilitado | `state.disabled`: gris, sin interacciones ni eventos. Conserva la marca si estaba marcado. Las dos muestras, que no tienen color de deshabilitado porque son un dato, se atenúan con `tag.swatch.disabled-opacity`. Gana a todos los demás. |
 | Imagen sin cargar | Con `data.swatchImage`, mientras la imagen llega o si falla: el círculo con `tag.swatch.placeholder` y su contorno. El Tag funciona igual, porque la etiqueta nombra el valor. |
-| Hover y pulsado | En todo el Tag. Sin marcar, el fondo toma `surface.states.hover-subtle` y `active-subtle`; marcado, el relleno oscurece un paso. |
+| Hover y pulsado | En todo el Tag. Sin marcar, el fondo toma `surface.states.hover-subtle` y `active-subtle`, y el contorno gana contraste con el cursor y pasa al azul de marcado al pulsar; marcado, el relleno oscurece un paso. |
 | Foco de teclado | El anillo `tag.<situación>.focus-ring` alrededor de la píldora, separado `tag.focus-ring.offset`. |
 
 ## Tokens autorizados
@@ -213,7 +213,7 @@ unselected disabled: Café
 | `tag.unselected.text.disabled` | color | `field.text.disabled` | #8C8C8C | #6B6B6B | — |
 | `tag.unselected.border.default` | color | `field.border.strong` | #6B6B6B | #8C8C8C | — |
 | `tag.unselected.border.hover` | color | `field.border.hover` | #2E2E2E | #C9C9C9 | — |
-| `tag.unselected.border.active` | color | `border.contrast` | #2E2E2E | #C9C9C9 | — |
+| `tag.unselected.border.active` | color | `border.selected` | #1C42E8 | #758BEC | — |
 | `tag.unselected.border.disabled` | color | `field.border.disabled` | #B5B5B5 | #4A4A4A | — |
 | `tag.unselected.icon.default` | color | `icon.default` | #081754 | #E3E3E3 | — |
 | `tag.unselected.icon.disabled` | color | `text.disabled` | #A0A0A0 | #6B6B6B | — |
@@ -486,6 +486,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 13/12/2026 · **El SegmentedButton, en la frontera de la Definición** (CDS-T126; frontera decidida por el responsable del DSDD el 13/12/2026): elegir un solo valor entre dos y cinco opciones cortas y homogéneas, todas a la vista, es un SegmentedButton. Marcar valores de un conjunto para filtrar sigue siendo del Tag, y el SegmentedButton no filtra. Cambian el párrafo de la frontera y «Cuándo no usarlo», en su sitio. Contrato 0.3.3.
 - 13/12/2026 · **El Tag también elige sin filtrar** (CDS-T129; decisión del responsable del DSDD, 13/12/2026, frente a un ToggleButton propio): varias opciones cortas y del mismo tipo, a la vista y fuera de un formulario, aunque no filtren, como el «Toggle Button» del árbol de Lyft, que su guía anterior llama «Choice Chips». Material 3 presenta sus filter chips como alternativa a los toggle buttons y Carbon usa un mismo Tag para filtrar y para elegir; en web los dos serían el mismo botón con `aria-pressed`, así que un segundo componente repetiría el contrato. Dentro de un formulario, o con opciones largas, es un CheckboxGroup. Contrato 0.4.0.
 - 15/12/2026 · **Cómo se cambia la muestra de color** (CDS-T76): con `data.swatch` en código y con el relleno de `color-swatch` en Figma. Sin una variante por color: son los del catálogo, y no tienen lista cerrada. Un grupo de Tags no tiene un máximo: se envuelve en filas.
+- 16/12/2026 · **Sin marcar y pulsado, el contorno en `border.selected`** (CDS-T76). Desde el 15/12/2026, el cursor usa el gris de más contraste, el mismo que el pulsado, y la diferencia quedaba solo en el fondo. Ahora el azul frente al gris del cursor da 1,94:1 en Coppel Light y 1,90:1 en Coppel Dark, y anuncia lo que va a pasar, como en el Checkbox, el Radio y el Switch. Contrato 0.4.1.
 
 ## Preguntas abiertas
 
@@ -504,7 +505,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/tag/tag.contrato.json`, con SHA-1 `c512a1e9ac7dbfac1c51dce5323583f45e277570`.
+Contenido íntegro de `componentes/tag/tag.contrato.json`, con SHA-1 `7a629fd3dfb3b30844e8d55866e675157f815f74`.
 
 ```json
 {
@@ -512,7 +513,7 @@ Contenido íntegro de `componentes/tag/tag.contrato.json`, con SHA-1 `c512a1e9ac
   "schemaVersion": "1.0.0",
   "id": "tag",
   "name": "Tag",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "category": "inputs",
   "description": "Marca o quita un valor de un conjunto, como un filtro de búsqueda o una opción corta que se elige sin filtrar, con una etiqueta corta en forma de píldora.",
   "owner": "Equipo DSDD",
@@ -775,7 +776,7 @@ Contenido íntegro de `componentes/tag/tag.contrato.json`, con SHA-1 `c512a1e9ac
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/tag/tag.contrato.json` | `c512a1e9ac7dbfac1c51dce5323583f45e277570` |
-| `componentes/tag/tag.guia.md` | `2cc408a693854bfe840a29a9ed3a5cf0e5fd1b9b` |
+| `componentes/tag/tag.contrato.json` | `7a629fd3dfb3b30844e8d55866e675157f815f74` |
+| `componentes/tag/tag.guia.md` | `227793b8a6b998b5cdb76073fe91f8732a87f5b5` |
 | `componentes/tag/tag.ios.md` | `e714640ddfc647a16eb0b55f839e116c55aa9ebe` |
-| `tokens/componentes/tag.tokens.json` | `cc0e6c70f0ffeacf7bd92a4bbb9be4fd0a920aaa` |
+| `tokens/componentes/tag.tokens.json` | `0ebf44fb557843f8add344e4da4e4327318b022f` |

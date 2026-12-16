@@ -3,7 +3,7 @@
   "schemaVersion": "1.6.0",
   "id": "stories",
   "name": "Stories",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "category": "containers",
   "description": "Enseña en una fila las historias que Coppel publica en Storyly (promociones, novedades de producto, servicios) y las abre a pantalla completa al pulsar un grupo. Es el widget de Storyly: se configura en su panel, no se dibuja con los tokens del DSDD.",
   "owner": "Equipo DSDD",
@@ -79,7 +79,6 @@
   },
   "openQuestions": [
     "¿Cuál es la configuración real del widget de Storyly en la web de Coppel (Desktop)? El documento de Web lleva los valores por defecto de Storyly y los del original de las apps, pendientes de confirmar en el panel.",
-    "¿Qué valores tiene el widget en modo oscuro? Storyly admite colores para el modo oscuro y el original de Coppel no los define.",
     "¿Qué anuncian los SDK de Storyly a TalkBack, a VoiceOver y al lector de pantalla de la web (rol de lista, nombre de cada grupo, si está visto), y se llega a los grupos con teclado en la web? Hay que comprobarlo en dispositivo: el DSDD no lo controla.",
     "¿Se oculta la barra cuando Storyly no carga o no tiene grupos que enseñar, para que no quede un hueco en la pantalla?",
     "¿Está activado «Animate» en el panel de Storyly, y respeta el movimiento reducido del sistema?"

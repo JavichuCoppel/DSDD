@@ -275,7 +275,7 @@ checked disabled: Deshabilitada
 | Elegida | `state.checked` en `true`: contorno y punto en `radio.checked.*`. Lo pone el grupo con su `bindings.value`. |
 | Error | `state.invalid`, que pone el grupo: contorno, y punto si es la elegida, en los tokens de error. El texto de error es del grupo. |
 | Deshabilitada | `state.disabled`: gris y sin interacciones, y el foco la salta. Gana al error. |
-| Hover y pulsado | En toda la fila. El control oscurece su contorno, y detrás aparece el halo, `radio.halo.bg.*`. |
+| Hover y pulsado | En toda la fila. Sin elegir, el contorno gana contraste con el cursor y pasa al azul de elegido al pulsar. Detrás aparece el halo, `radio.halo.bg.*`. |
 | Foco de teclado | El anillo `radio.<situación>.focus-ring` alrededor del control. |
 
 #### Accesibilidad
@@ -313,7 +313,7 @@ checked disabled: Deshabilitada
 | `radio.unchecked.bg.disabled` | color | `field.bg.disabled` | #C9C9C9 | #4A4A4A | — |
 | `radio.unchecked.border.default` | color | `field.border.strong` | #6B6B6B | #8C8C8C | — |
 | `radio.unchecked.border.hover` | color | `field.border.hover` | #2E2E2E | #C9C9C9 | — |
-| `radio.unchecked.border.active` | color | `border.contrast` | #2E2E2E | #C9C9C9 | — |
+| `radio.unchecked.border.active` | color | `border.selected` | #1C42E8 | #758BEC | — |
 | `radio.unchecked.border.disabled` | color | `field.border.disabled` | #B5B5B5 | #4A4A4A | — |
 | `radio.unchecked.focus-ring` | color | `focus.color.default` | #1C42E8 | #758BEC | Anillo de foco de teclado. |
 | `radio.checked.bg.default` | color | `field.bg.default` | #FFFFFF | #2E2E2E | — |
@@ -502,6 +502,7 @@ Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variable
 - 13/11/2026 · El valor que identifica cada opción es `data.value`, obligatorio y sin `part`: no se pinta. No cabía en la norma, que definía `data` como lo que el componente muestra, y el responsable del sistema de diseño la amplió: `data` es lo que el componente muestra o lleva. Es el `value` de React Aria y de Chakra.
 - 13/11/2026 · Todas estas decisiones son propuesta de /dsdd, a petición del responsable del sistema de diseño. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
 - 13/11/2026 · El Radio es parte del RadioGroup (`"partOf": "radio-group"`): no tiene página ni spec propias, y su guía no lleva Uso. Lo hacen así los sistemas que tienen grupo (Chakra, Radix, Spectrum, Fluent). Lo decidió el responsable del sistema de diseño.
+- 16/12/2026 · **Sin elegir y pulsado, el contorno en `border.selected`** (CDS-T76). Desde el 15/12/2026, el cursor usa el gris de más contraste, el mismo que el pulsado, y la diferencia quedaba solo en el halo, que en Coppel Dark casi no se ve. Ahora el azul frente al gris del cursor da 1,94:1 en Coppel Light y 1,90:1 en Coppel Dark, y anuncia lo que va a pasar, como en el Checkbox, el Switch y el Tag. Contrato 0.3.2.
 
 #### Preguntas abiertas
 
@@ -519,7 +520,7 @@ Ninguna.
 
 #### Contrato completo · JSON
 
-Contenido íntegro de `componentes/radio/radio.contrato.json`, con SHA-1 `88a65aa888f38786fdd89639f49778f1817a482f`.
+Contenido íntegro de `componentes/radio/radio.contrato.json`, con SHA-1 `867eecd2ca409c69312cbd0c4b65687f8a719c3e`.
 
 ```json
 {
@@ -527,7 +528,7 @@ Contenido íntegro de `componentes/radio/radio.contrato.json`, con SHA-1 `88a65a
   "schemaVersion": "1.0.0",
   "id": "radio",
   "name": "Radio",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "category": "inputs",
   "description": "Una opción de un RadioGroup, con su etiqueta y su texto de ayuda. Nunca se usa suelto: vive dentro de un grupo, que es quien guarda la opción elegida.",
   "partOf": "radio-group",
@@ -1202,7 +1203,7 @@ Contenido íntegro de `componentes/radio-group/radio-group.contrato.json`, con S
 | `componentes/radio-group/radio-group.guia.md` | `f92210351d919e9f4a03a645e7412a6aedb0e171` |
 | `componentes/radio-group/radio-group.web.md` | `8d2fb6956b720da243c33c5bbe0c3a4e64b25a1e` |
 | `tokens/componentes/radio-group.tokens.json` | `c02fdbac07ac9e0ef54103b0b3ada5c22c420990` |
-| `componentes/radio/radio.contrato.json` | `88a65aa888f38786fdd89639f49778f1817a482f` |
-| `componentes/radio/radio.guia.md` | `b68d6726c55a33e9faa9b0f67e999def66003bb4` |
+| `componentes/radio/radio.contrato.json` | `867eecd2ca409c69312cbd0c4b65687f8a719c3e` |
+| `componentes/radio/radio.guia.md` | `1b9c5132381d386586381bc0d9c553949f448a8d` |
 | `componentes/radio/radio.web.md` | `068d863fca8d18a16162bd10e0fc3434307f2510` |
-| `tokens/componentes/radio.tokens.json` | `d34a0614f92fc067cf82944e645b0866931968e7` |
+| `tokens/componentes/radio.tokens.json` | `8737313461cc806dad9926b19dc7ba2f73661333` |

@@ -10078,8 +10078,8 @@ export const dsddConfig = {
             "border": {
               "active": {
                 "value": {
-                  "base": "#2E2E2E",
-                  "_dark": "#C9C9C9"
+                  "base": "#1C42E8",
+                  "_dark": "#758BEC"
                 }
               },
               "default": {
@@ -12959,8 +12959,8 @@ export const dsddConfig = {
             "border": {
               "active": {
                 "value": {
-                  "base": "#2E2E2E",
-                  "_dark": "#C9C9C9"
+                  "base": "#1C42E8",
+                  "_dark": "#758BEC"
                 }
               },
               "default": {
@@ -15108,8 +15108,8 @@ export const dsddConfig = {
             "border": {
               "active": {
                 "value": {
-                  "base": "#2E2E2E",
-                  "_dark": "#C9C9C9"
+                  "base": "#1C42E8",
+                  "_dark": "#758BEC"
                 }
               },
               "default": {
@@ -15141,8 +15141,8 @@ export const dsddConfig = {
             "thumb": {
               "active": {
                 "value": {
-                  "base": "#2E2E2E",
-                  "_dark": "#C9C9C9"
+                  "base": "#1C42E8",
+                  "_dark": "#758BEC"
                 }
               },
               "default": {
@@ -15741,8 +15741,8 @@ export const dsddConfig = {
             "border": {
               "active": {
                 "value": {
-                  "base": "#2E2E2E",
-                  "_dark": "#C9C9C9"
+                  "base": "#1C42E8",
+                  "_dark": "#758BEC"
                 }
               },
               "default": {

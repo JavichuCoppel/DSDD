@@ -1340,7 +1340,7 @@ object DsTokens {
     val CheckboxUncheckedBgHover: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF2E2E2E) else Color(0xFFFFFFFF)
     val CheckboxUncheckedBorderActive: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFC9C9C9) else Color(0xFF2E2E2E)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
     val CheckboxUncheckedBorderDefault: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF8C8C8C) else Color(0xFF6B6B6B)
     val CheckboxUncheckedBorderDisabled: Color
@@ -3344,7 +3344,7 @@ object DsTokens {
     val RadioUncheckedBgHover: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF2E2E2E) else Color(0xFFFFFFFF)
     val RadioUncheckedBorderActive: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFC9C9C9) else Color(0xFF2E2E2E)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
     val RadioUncheckedBorderDefault: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF8C8C8C) else Color(0xFF6B6B6B)
     val RadioUncheckedBorderDisabled: Color
@@ -4654,7 +4654,7 @@ object DsTokens {
     val SwitchUncheckedBgHover: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF2E2E2E) else Color(0xFFFFFFFF)
     val SwitchUncheckedBorderActive: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFC9C9C9) else Color(0xFF2E2E2E)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
     val SwitchUncheckedBorderDefault: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF8C8C8C) else Color(0xFF6B6B6B)
     val SwitchUncheckedBorderDisabled: Color
@@ -4665,7 +4665,7 @@ object DsTokens {
     val SwitchUncheckedFocusRing: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
     val SwitchUncheckedThumbActive: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFC9C9C9) else Color(0xFF2E2E2E)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
     val SwitchUncheckedThumbDefault: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF8C8C8C) else Color(0xFF6B6B6B)
     val SwitchUncheckedThumbDisabled: Color
@@ -5023,7 +5023,7 @@ object DsTokens {
     val TagUnselectedBgHover: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF0B1542) else Color(0xFFCAD2F3)
     val TagUnselectedBorderActive: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFC9C9C9) else Color(0xFF2E2E2E)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
     val TagUnselectedBorderDefault: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF8C8C8C) else Color(0xFF6B6B6B)
     val TagUnselectedBorderDisabled: Color

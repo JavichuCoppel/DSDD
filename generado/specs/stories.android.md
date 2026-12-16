@@ -1,6 +1,6 @@
 # Stories · Android
 
-**Versión del contrato:** 0.2.0 · **Categoría:** containers · **Responsable:** Equipo DSDD · **Estado en Android:** beta · **Tecnologías:** XML (Views), Jetpack Compose
+**Versión del contrato:** 0.2.1 · **Categoría:** containers · **Responsable:** Equipo DSDD · **Estado en Android:** beta · **Tecnologías:** XML (Views), Jetpack Compose
 
 ## Propósito y alcance
 
@@ -735,11 +735,12 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
   nombre que no es su contenido, la estrella en coordenadas a mano y el relleno lateral de la barra enlazado a una variable de tamaño de
   letra. Los valores son los de la tabla, sin variables.
 - 09/12/2026 · Todas estas decisiones son propuesta de /dsdd. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
+- 16/12/2026 · **El modo oscuro del widget, cerrado** (decisión del responsable del DSDD): Stories es un widget externo, y sus colores en modo oscuro se fijan en el
+  panel de Storyly. El DSDD no los define ni los deja como pregunta abierta. Contrato 0.2.1.
 
 ## Preguntas abiertas
 
 - ¿Cuál es la configuración real del widget de Storyly en la web de Coppel (Desktop)? El documento de Web lleva los valores por defecto de Storyly y los del original de las apps, pendientes de confirmar en el panel.
-- ¿Qué valores tiene el widget en modo oscuro? Storyly admite colores para el modo oscuro y el original de Coppel no los define.
 - ¿Qué anuncian los SDK de Storyly a TalkBack, a VoiceOver y al lector de pantalla de la web (rol de lista, nombre de cada grupo, si está visto), y se llega a los grupos con teclado en la web? Hay que comprobarlo en dispositivo: el DSDD no lo controla.
 - ¿Se oculta la barra cuando Storyly no carga o no tiene grupos que enseñar, para que no quede un hueco en la pantalla?
 - ¿Está activado «Animate» en el panel de Storyly, y respeta el movimiento reducido del sistema?
@@ -753,7 +754,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/stories/stories.contrato.json`, con SHA-1 `ed014930c23cd6e4a44ffd7a77de5fb0cc02d4bd`.
+Contenido íntegro de `componentes/stories/stories.contrato.json`, con SHA-1 `a421663e0069be516fd065f248d5d879ef0420b1`.
 
 ```json
 {
@@ -761,7 +762,7 @@ Contenido íntegro de `componentes/stories/stories.contrato.json`, con SHA-1 `ed
   "schemaVersion": "1.6.0",
   "id": "stories",
   "name": "Stories",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "category": "containers",
   "description": "Enseña en una fila las historias que Coppel publica en Storyly (promociones, novedades de producto, servicios) y las abre a pantalla completa al pulsar un grupo. Es el widget de Storyly: se configura en su panel, no se dibuja con los tokens del DSDD.",
   "owner": "Equipo DSDD",
@@ -837,7 +838,6 @@ Contenido íntegro de `componentes/stories/stories.contrato.json`, con SHA-1 `ed
   },
   "openQuestions": [
     "¿Cuál es la configuración real del widget de Storyly en la web de Coppel (Desktop)? El documento de Web lleva los valores por defecto de Storyly y los del original de las apps, pendientes de confirmar en el panel.",
-    "¿Qué valores tiene el widget en modo oscuro? Storyly admite colores para el modo oscuro y el original de Coppel no los define.",
     "¿Qué anuncian los SDK de Storyly a TalkBack, a VoiceOver y al lector de pantalla de la web (rol de lista, nombre de cada grupo, si está visto), y se llega a los grupos con teclado en la web? Hay que comprobarlo en dispositivo: el DSDD no lo controla.",
     "¿Se oculta la barra cuando Storyly no carga o no tiene grupos que enseñar, para que no quede un hueco en la pantalla?",
     "¿Está activado «Animate» en el panel de Storyly, y respeta el movimiento reducido del sistema?"
@@ -849,8 +849,8 @@ Contenido íntegro de `componentes/stories/stories.contrato.json`, con SHA-1 `ed
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/stories/stories.contrato.json` | `ed014930c23cd6e4a44ffd7a77de5fb0cc02d4bd` |
-| `componentes/stories/stories.guia.md` | `ea9a2416d49bd2f8c8831215572f923d5027e2e9` |
+| `componentes/stories/stories.contrato.json` | `a421663e0069be516fd065f248d5d879ef0420b1` |
+| `componentes/stories/stories.guia.md` | `dad9ae47126d2612ff1ff901e46efda8c5f62835` |
 | `componentes/stories/stories.android.md` | `04b278ac5cbbb3480dbb76785a9dce427ee3840a` |
 | `componentes/story-item/story-item.contrato.json` | `6f18c2fe6beba6addc87a8af382286bd1ce0325f` |
 | `componentes/story-item/story-item.guia.md` | `f6477e25b80824ec4549ac06c922bfaa634b8036` |

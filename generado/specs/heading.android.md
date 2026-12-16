@@ -160,7 +160,7 @@ Estado en Android según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Jetpack Compose | beta | 0.1.0 | 13/11/2026 | ColtraneText con semántica de titular |
+| Jetpack Compose | beta | 0.2.1 | 16/12/2026 | Texto de la librería de Android, con semántica de titular |
 
 #### Cómo se llama cada parte del contrato
 
@@ -168,7 +168,7 @@ Estado en Android según el contrato: `beta`.
 |---|---|
 | `componentId` | `Modifier.testTag` |
 | `data.text` | Parámetro `text` |
-| `config.level` | Parámetro `typography` (`ColtraneTypography`; sus valores, por confirmar) |
+| `config.level` | Parámetro `typography`, con el estilo `typography.*` de su nivel (sus valores, por confirmar) |
 | `config.color` | Parámetro `color`, desde el token `text.heading.*` (por confirmar) |
 | `config.align` | `config.textAlign` |
 
@@ -182,7 +182,7 @@ Estado en Android según el contrato: `beta`.
 
 ```kotlin
 // Sin compilar: no hay repositorio del DSDD todavía.
-ColtraneText(text = "Resumen de tu compra", modifier = Modifier.semantics { heading() }.testTag("cart-summary-title"))
+DsHeading(text = "Resumen de tu compra", modifier = Modifier.semantics { heading() }.testTag("cart-summary-title"))
 ```
 
 ## Traducción a Figma
@@ -214,6 +214,7 @@ Ninguna.
 |---|---|---|---|
 | 0.1.0 | 13/11/2026 | Beta | Primera versión, desde el contrato tipográfico |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.2.1 | 16/12/2026 | Beta | El documento nombra las clases del DSDD, `DsHeading`, y no las de la librería anterior (CDS-T83) |
 
 ## Contrato completo · JSON
 
@@ -338,4 +339,4 @@ Contenido íntegro de `componentes/heading/heading.contrato.json`, con SHA-1 `32
 |---|---|
 | `componentes/heading/heading.contrato.json` | `328199fb8efa897233b924b8b7a0946e349bcc1a` |
 | `componentes/heading/heading.guia.md` | `3a6cb22aa21cb3feee0cd4f7adf2be857293615e` |
-| `componentes/heading/heading.android.md` | `484323a57296cb2636d8fe93f658371c0d1448bd` |
+| `componentes/heading/heading.android.md` | `8ef30760edc63e53a1090489367f91b5a9ccea35` |

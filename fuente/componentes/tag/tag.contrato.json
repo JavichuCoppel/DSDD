@@ -3,7 +3,7 @@
   "schemaVersion": "1.0.0",
   "id": "tag",
   "name": "Tag",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "category": "inputs",
   "description": "Marca o quita un valor de un conjunto, como un filtro de búsqueda o una opción corta que se elige sin filtrar, con una etiqueta corta en forma de píldora.",
   "owner": "Equipo DSDD",

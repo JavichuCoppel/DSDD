@@ -11,6 +11,7 @@ Lo anterior al 03/11/2026, en el [historial del site anterior](#/empezar/histori
 
 ## 16 de diciembre de 2026
 
+- **v11.5.1** · Pulsado visible en Checkbox, RadioGroup, Switch y Tag.
 - **v11.5.0** · Evaluación de componentes: contenedores.
 - **v11.4.0** · Navegación, feedback y estado (CDS-T76).
 

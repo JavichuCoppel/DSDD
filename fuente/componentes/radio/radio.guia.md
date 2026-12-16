@@ -66,7 +66,7 @@ checked disabled: Deshabilitada
 | Elegida | `state.checked` en `true`: contorno y punto en `radio.checked.*`. Lo pone el grupo con su `bindings.value`. |
 | Error | `state.invalid`, que pone el grupo: contorno, y punto si es la elegida, en los tokens de error. El texto de error es del grupo. |
 | Deshabilitada | `state.disabled`: gris y sin interacciones, y el foco la salta. Gana al error. |
-| Hover y pulsado | En toda la fila. El control oscurece su contorno, y detrás aparece el halo, `radio.halo.bg.*`. |
+| Hover y pulsado | En toda la fila. Sin elegir, el contorno gana contraste con el cursor y pasa al azul de elegido al pulsar. Detrás aparece el halo, `radio.halo.bg.*`. |
 | Foco de teclado | El anillo `radio.<situación>.focus-ring` alrededor del control. |
 
 ## Accesibilidad
@@ -90,3 +90,4 @@ checked disabled: Deshabilitada
 - 13/11/2026 · El valor que identifica cada opción es `data.value`, obligatorio y sin `part`: no se pinta. No cabía en la norma, que definía `data` como lo que el componente muestra, y el responsable del sistema de diseño la amplió: `data` es lo que el componente muestra o lleva. Es el `value` de React Aria y de Chakra.
 - 13/11/2026 · Todas estas decisiones son propuesta de /dsdd, a petición del responsable del sistema de diseño. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
 - 13/11/2026 · El Radio es parte del RadioGroup (`"partOf": "radio-group"`): no tiene página ni spec propias, y su guía no lleva Uso. Lo hacen así los sistemas que tienen grupo (Chakra, Radix, Spectrum, Fluent). Lo decidió el responsable del sistema de diseño.
+- 16/12/2026 · **Sin elegir y pulsado, el contorno en `border.selected`** (CDS-T76). Desde el 15/12/2026, el cursor usa el gris de más contraste, el mismo que el pulsado, y la diferencia quedaba solo en el halo, que en Coppel Dark casi no se ve. Ahora el azul frente al gris del cursor da 1,94:1 en Coppel Light y 1,90:1 en Coppel Dark, y anuncia lo que va a pasar, como en el Checkbox, el Switch y el Tag. Contrato 0.3.2.

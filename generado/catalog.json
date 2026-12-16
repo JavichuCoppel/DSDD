@@ -263,7 +263,7 @@
     {
       "id": "checkbox",
       "nombre": "Checkbox",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "categoria": "inputs",
       "descripcion": "Permite marcar o desmarcar una opción independiente de las demás, con su etiqueta, su texto de ayuda y su error.",
       "plataformas": {
@@ -757,7 +757,7 @@
     {
       "id": "radio",
       "nombre": "Radio",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "categoria": "inputs",
       "descripcion": "Una opción de un RadioGroup, con su etiqueta y su texto de ayuda. Nunca se usa suelto: vive dentro de un grupo, que es quien guarda la opción elegida.",
       "plataformas": {
@@ -1042,7 +1042,7 @@
     {
       "id": "stories",
       "nombre": "Stories",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "categoria": "containers",
       "descripcion": "Enseña en una fila las historias que Coppel publica en Storyly (promociones, novedades de producto, servicios) y las abre a pantalla completa al pulsar un grupo. Es el widget de Storyly: se configura en su panel, no se dibuja con los tokens del DSDD.",
       "plataformas": {
@@ -1083,7 +1083,7 @@
     {
       "id": "switch",
       "nombre": "Switch",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "categoria": "inputs",
       "descripcion": "Activa o desactiva un ajuste que surte efecto al momento, con su etiqueta y su texto de ayuda.",
       "plataformas": {
@@ -1200,7 +1200,7 @@
     {
       "id": "tag",
       "nombre": "Tag",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "categoria": "inputs",
       "descripcion": "Marca o quita un valor de un conjunto, como un filtro de búsqueda o una opción corta que se elige sin filtrar, con una etiqueta corta en forma de píldora.",
       "plataformas": {
