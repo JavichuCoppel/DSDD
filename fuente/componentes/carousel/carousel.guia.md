@@ -59,6 +59,12 @@ qué agrupa cada fila.
 
 Las dos tienen las mismas partes y los mismos tokens; cambia cuántas diapositivas se ven y qué hace al llegar al final.
 
+**Piezas redondas.** No son una variante: son el contenido. Las marcas en círculo con su nombre van en `multiple`, y el texto de cada pieza
+(el nombre de la marca, la descripción del producto) es de la pieza, no del Carousel.
+
+**Cuántas.** Las que enseñan los ejemplos no son el límite: de 2 a 6 en `single` y hasta 12 en `multiple`. Con más, «Ver todo» lleva al
+listado completo.
+
 ## Anatomía
 
 ```ejemplo
@@ -189,3 +195,4 @@ guía no certifica el contenido de las diapositivas: el contraste de un banner y
 - 29/11/2026 · **Sin flechas en un `multiple` de las apps también con teclado externo y control por botón**: el foco recorre las
   diapositivas y la fila se desplaza hasta la que lo tiene, como en cualquier lista del sistema (CDS-T84).
 - 28/11/2026 · Todas estas decisiones son propuesta de /dsdd. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
+- 16/12/2026 · **Las flechas y la pausa se quedan, también en las apps** (CDS-T76, evaluación de Iván). Deslizar necesita una alternativa con un solo toque (WCAG 2.5.7), y lo que avanza solo tiene que poder pararse (WCAG 2.2.2). La pausa solo sale con `config.autoplay`.

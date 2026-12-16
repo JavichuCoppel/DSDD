@@ -21,7 +21,7 @@
         "default": {
           "$type": "color",
           "$value": "{text.body.default}",
-          "$description": "Texto de la descripción."
+          "$description": "Texto escrito directamente en el contenido."
         }
       }
     },
@@ -45,7 +45,7 @@
         "default": {
           "$type": "color",
           "$value": "{text.body.default}",
-          "$description": "Texto de la descripción."
+          "$description": "Texto escrito directamente en el contenido."
         }
       },
       "icon": {
@@ -76,7 +76,7 @@
         "default": {
           "$type": "color",
           "$value": "{text.body.default}",
-          "$description": "Texto de la descripción."
+          "$description": "Texto escrito directamente en el contenido."
         }
       },
       "icon": {
@@ -107,7 +107,7 @@
         "default": {
           "$type": "color",
           "$value": "{text.body.default}",
-          "$description": "Texto de la descripción."
+          "$description": "Texto escrito directamente en el contenido."
         }
       },
       "icon": {
@@ -138,7 +138,7 @@
         "default": {
           "$type": "color",
           "$value": "{text.body.default}",
-          "$description": "Texto de la descripción."
+          "$description": "Texto escrito directamente en el contenido."
         }
       },
       "icon": {
@@ -166,6 +166,13 @@
     },
     "description": {
       "$description": "La descripción.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.secondary}",
+          "$description": "Color de la descripción: más claro que el título, para que se lean como dos niveles."
+        }
+      },
       "typography": {
         "$type": "typography",
         "$value": "{typography.body.md}",

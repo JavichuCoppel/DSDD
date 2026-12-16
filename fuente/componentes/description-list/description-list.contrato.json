@@ -3,7 +3,7 @@
   "schemaVersion": "1.3.0",
   "id": "description-list",
   "name": "DescriptionList",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "category": "containers",
   "description": "Presenta los datos de una sola cosa en pares de término y valor, uno por fila: las especificaciones de un producto, el detalle de un pedido, los datos de Mi cuenta o el resumen de una compra.",
   "owner": "Equipo DSDD",

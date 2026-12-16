@@ -70,3 +70,4 @@ technologies:
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 19/11/2026 | Beta | Propuesta de /dsdd. Sustituye a la celda `.row` (`Type=.rowCell`) de la Table de producción |
+| 0.2.0 | 16/12/2026 | Beta | El relleno de la celda de acciones, en `table-row.actions.padding-vertical` (CDS-T76) |

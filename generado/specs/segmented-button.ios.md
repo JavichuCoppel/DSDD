@@ -374,7 +374,7 @@ Estado en iOS según el contrato: `beta`.
 
 #### Ejemplos de uso
 
-> **Ejemplo de referencia, sin compilar.** Los colores salen de los tokens (`segmented-button-item.selected.bg.default` → `DSTokens.segmentedButtonItemSelectedBgDefault`).
+> **Ejemplo de referencia, sin compilar.** Los colores salen de los tokens (`segmented-button-item.selected.bg.default` → `DsTokens.segmentedButtonItemSelectedBgDefault`).
 
 ##### SwiftUI · Segmento deshabilitado
 
@@ -840,7 +840,7 @@ Estado en iOS según el contrato: `beta`.
 
 ## Ejemplos de uso
 
-> **Ejemplos de referencia, sin compilar.** Los colores y medidas salen de los tokens (`segmented-button-item.selected.border.default` → `DSTokens.segmentedButtonItemSelectedBorderDefault`).
+> **Ejemplos de referencia, sin compilar.** Los colores y medidas salen de los tokens (`segmented-button-item.selected.border.default` → `DsTokens.segmentedButtonItemSelectedBorderDefault`).
 
 #### SwiftUI · Plazo, con texto de detalle
 
@@ -1145,9 +1145,9 @@ Contenido íntegro de `componentes/segmented-button/segmented-button.contrato.js
 |---|---|
 | `componentes/segmented-button/segmented-button.contrato.json` | `d0cafa97d877d14e3753e0ff81a228dd15f23278` |
 | `componentes/segmented-button/segmented-button.guia.md` | `cf0f8f66d4f31f9c701aa34b73d03d1029055aa0` |
-| `componentes/segmented-button/segmented-button.ios.md` | `146709ef02fbb0e928db735db2b730391454678f` |
+| `componentes/segmented-button/segmented-button.ios.md` | `67c007488b3dcb81405375b22907cf0055a57294` |
 | `tokens/componentes/segmented-button.tokens.json` | `e992fe581f9e66556b7d13923a36affbebc4455a` |
 | `componentes/segmented-button-item/segmented-button-item.contrato.json` | `15fca4bf463b4b4552d3cc4ad6f37575776f8cdc` |
 | `componentes/segmented-button-item/segmented-button-item.guia.md` | `c421748458ad98fb9dec9da622b3a7e78b0f52f8` |
-| `componentes/segmented-button-item/segmented-button-item.ios.md` | `820ffa25c0ae4b54c39369a706eef6201f07eb4f` |
+| `componentes/segmented-button-item/segmented-button-item.ios.md` | `37b6300a238c327e91ae6b862ac892e33d5f058b` |
 | `tokens/componentes/segmented-button-item.tokens.json` | `947d32d8886e87b90e8a83e38b6cd836b31e9da0` |

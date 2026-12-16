@@ -95,7 +95,7 @@ export function DsListItem({ size = 'md', leading = 'none', leadingIcon, leading
   trailing = 'none', checked = false, onCheckedChange, onPress, href, divider = false, disabled = false, ...resto }) {
   const textos = (
     <Box flex="1" minW="0">
-      {overline && <Text textStyle="listItemSecondary">{overline}</Text>}
+      {overline && <Text textStyle="listItemOverline">{overline}</Text>}
       <Text textStyle="listItemLabel">{label}</Text>
       {description && <Text textStyle="listItemSecondary">{description}</Text>}
     </Box>
@@ -126,3 +126,4 @@ export function DsListItem({ size = 'md', leading = 'none', leadingIcon, leading
 | 0.1.0 | 16/11/2026 | Beta | Primera versión, desde el inventario de los Figma de producción |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.3.0 | 08/12/2026 | Beta | Dentro de una Card, la lista va a sangre y la fila toma el tamaño del relleno de la tarjeta (CDS-T111) |
+| 0.4.0 | 16/12/2026 | Beta | El texto superior, más pequeño y en seminegrita, para distinguirlo de la descripción (CDS-T76) |

@@ -100,10 +100,10 @@ final class DSBottomSheetViewController: UIViewController {
         view.accessibilityViewIsModal = true
         guard let hoja = sheetPresentationController else { return }
         hoja.detents = [.custom(identifier: .init("contenido")) { [weak self] contexto in
-            min(self?.altoDelContenido ?? 0, contexto.maximumDetentValue - DSTokens.bottomSheetTopMargin)   // una sola altura, con su tope
+            min(self?.altoDelContenido ?? 0, contexto.maximumDetentValue - DsTokens.bottomSheetTopMargin)   // una sola altura, con su tope
         }]
         hoja.prefersGrabberVisible = dismissible
-        hoja.preferredCornerRadius = DSTokens.bottomSheetRadius
+        hoja.preferredCornerRadius = DsTokens.bottomSheetRadius
         isModalInPresentation = !dismissible
     }
 }
@@ -136,20 +136,21 @@ struct DSBottomSheet<Contenido: View, Acciones: View>: View {
     @State private var altoResto: CGFloat = 0                                  // cabecera, acciones, rellenos y separaciones, medidos igual (se omite)
 
     var body: some View {
-        VStack(spacing: DSTokens.bottomSheetGap) {
+        VStack(spacing: DsTokens.bottomSheetGap) {
             Cabecera(title: title, dismissible: dismissible, closeLabel: closeLabel, onClose: onClose)   // título .isHeader y DSIconButton tertiary-neutral md
             ScrollView {
                 // Se mide DENTRO del ScrollView: el ScrollView ocupa todo el alto que se le ofrece y medido desde fuera daría siempre el máximo
                 contenido.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { altoContenido = $0 }
             }
-            VStack(spacing: DSTokens.bottomSheetActionsGap) { actions }
+            VStack(spacing: DsTokens.bottomSheetActionsGap) { actions }
         }
-        .padding(.horizontal, DSTokens.bottomSheetPaddingHorizontal)
-        .padding(.bottom, DSTokens.bottomSheetPaddingBottom)
+        .padding(.horizontal, DsTokens.bottomSheetPaddingHorizontal)
+        .padding(.top, dismissible ? 0 : DsTokens.bottomSheetPaddingTopWithoutHandle)
+        .padding(.bottom, DsTokens.bottomSheetPaddingBottom)
         // Una sola altura, la del contenido más el resto; mientras no hay medida, .large para no abrirse a altura cero. Por confirmar
         .presentationDetents(altoContenido > 0 ? [.height(altoContenido + altoResto)] : [.large])
         .presentationDragIndicator(dismissible ? .visible : .hidden)
-        .presentationCornerRadius(DSTokens.bottomSheetRadius)
+        .presentationCornerRadius(DsTokens.bottomSheetRadius)
         .presentationBackground(Color("bottom-sheet.bg.default"))
         .interactiveDismissDisabled(!dismissible)
     }
@@ -163,3 +164,4 @@ struct DSBottomSheet<Contenido: View, Acciones: View>: View {
 | 0.1.0 | 16/11/2026 | Beta | Primera versión, desde el BottomSheet de producción |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.2.1 | 09/12/2026 | Beta | Nombres de token del código de ejemplo, los que genera `herramientas/tokens` (CDS-T116, F3) |
+| 0.4.0 | 16/12/2026 | Beta | Sin asa, el relleno de arriba es `bottom-sheet.padding-top-without-handle` (CDS-T76) |

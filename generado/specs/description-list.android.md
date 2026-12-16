@@ -1,6 +1,6 @@
 # DescriptionList · Android
 
-**Versión del contrato:** 0.1.0 · **Categoría:** containers · **Responsable:** Equipo DSDD · **Estado en Android:** beta · **Tecnologías:** XML (Views), Jetpack Compose
+**Versión del contrato:** 0.1.1 · **Categoría:** containers · **Responsable:** Equipo DSDD · **Estado en Android:** beta · **Tecnologías:** XML (Views), Jetpack Compose
 
 ## Propósito y alcance
 
@@ -749,6 +749,10 @@ order vertical title link action divider: Detalle del pedido
 
 Dentro de la lista, una fila puede ir **destacada** (`config.emphasized` de su DescriptionListItem): el total de un resumen, una por lista como mucho.
 
+**Qué filas lleva.** Las que tenga esa cosa: ninguna es obligatoria ni hay un número fijo, y los datos de los ejemplos son un caso. El orden lo decide quien la usa, del dato que más se busca al que menos, y es el mismo en todas las pantallas que enseñan lo mismo.
+
+**Dentro de otro componente.** No lleva fondo ni borde: para agruparla, va en el cuerpo de una Card, en un Accordion o en un BottomSheet.
+
 ## Estados
 
 | Estado | Qué pasa |
@@ -964,6 +968,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
   («Marca, Adidas») y dejar la acción aparte, que es lo que hacen `mergeDescendants` en Compose y `.combine` en SwiftUI (revisión del hilo
   principal, 20/11/2026).
 - 20/11/2026 · Todas estas decisiones son propuesta de /dsdd. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
+- 16/12/2026 · **Se aclara cómo se combina y qué cambia cada propiedad** (CDS-T76, evaluación de Iván): las filas, su orden y el contenedor los pone quien la usa. Horizontal y vertical no son dos aspectos del mismo caso: una es para valores cortos y la otra para los que pasan de una línea.
 
 ## Preguntas abiertas
 
@@ -977,7 +982,7 @@ Ninguna.
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/description-list/description-list.contrato.json`, con SHA-1 `3386043d291c24b1813eb8ffb5c04fa36b18097d`.
+Contenido íntegro de `componentes/description-list/description-list.contrato.json`, con SHA-1 `9d85357deebd5cc80bc774c2e9acc9cc9d581547`.
 
 ```json
 {
@@ -985,7 +990,7 @@ Contenido íntegro de `componentes/description-list/description-list.contrato.js
   "schemaVersion": "1.3.0",
   "id": "description-list",
   "name": "DescriptionList",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "category": "containers",
   "description": "Presenta los datos de una sola cosa en pares de término y valor, uno por fila: las especificaciones de un producto, el detalle de un pedido, los datos de Mi cuenta o el resumen de una compra.",
   "owner": "Equipo DSDD",
@@ -1125,8 +1130,8 @@ Contenido íntegro de `componentes/description-list/description-list.contrato.js
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/description-list/description-list.contrato.json` | `3386043d291c24b1813eb8ffb5c04fa36b18097d` |
-| `componentes/description-list/description-list.guia.md` | `f8a9cc6aff3bb5ec1aa7f1c85e5974687b8a5522` |
+| `componentes/description-list/description-list.contrato.json` | `9d85357deebd5cc80bc774c2e9acc9cc9d581547` |
+| `componentes/description-list/description-list.guia.md` | `bb2b6e250a0fd1cab78e3120e7a1ebeb3fa62869` |
 | `componentes/description-list/description-list.android.md` | `3553d081b58e37db186f35b93b625e8a1be62b96` |
 | `tokens/componentes/description-list.tokens.json` | `48c9c70fe28b3e64a8975719b672f11f7ad59150` |
 | `componentes/description-list-item/description-list-item.contrato.json` | `a1d446c792781f38dcecbfd63d0b276da9c9aa12` |

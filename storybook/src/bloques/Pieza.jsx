@@ -7,7 +7,7 @@
 import React, { useLayoutEffect, useRef } from 'react'
 import motorDatos from '../../generado/motor.json'
 import datos from '../../generado/componentes.json'
-import { useTema, TEMA_CLARO, fondo } from '../referencia/tokens.js'
+import { useTema, TEMA_CLARO, fondo, token } from '../referencia/tokens.js'
 import '../generado/vista-previa.css'
 
 export const { componentes, patterns } = datos
@@ -63,7 +63,7 @@ export function Juego({ id, args = {}, app = '' }) {
     raiz.append(vp, form)
     motor(id, tema).pintar(vp)
   })
-  return <div ref={ref} className="dsdd-vp sb-unstyled" style={{ '--dsdd-fondo': fondo(tema) }} />
+  return <div ref={ref} className="dsdd-vp sb-unstyled" style={{ '--dsdd-fondo': fondo(tema), '--dsdd-rotulo': token('text.body.secondary', tema) }} />
 }
 
 export function Fijo({ id, items, marcas, clase = '' }) {

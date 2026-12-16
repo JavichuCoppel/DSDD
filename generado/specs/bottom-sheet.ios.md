@@ -1,6 +1,6 @@
 # BottomSheet · iOS
 
-**Versión del contrato:** 0.3.1 · **Categoría:** containers · **Responsable:** Equipo DSDD · **Estado en iOS:** beta · **Tecnologías:** UIKit, SwiftUI
+**Versión del contrato:** 0.4.0 · **Categoría:** containers · **Responsable:** Equipo DSDD · **Estado en iOS:** beta · **Tecnologías:** UIKit, SwiftUI
 
 ## Propósito y alcance
 
@@ -59,11 +59,11 @@ default title close actions: Filtrar
 ```
 
 1. **Velo** (`scrim`): cubre la pantalla por encima de la hoja con `bottom-sheet.scrim.bg`, en la capa `bottom-sheet.scrim.layer`. Con `config.dismissible`, pulsarlo cierra.
-2. **Contenedor** (`container`): la hoja, pegada al borde inferior, con `bottom-sheet.bg`, el borde `bottom-sheet.border` de `bottom-sheet.border-width`, `bottom-sheet.radius` en las dos esquinas de arriba y la sombra `bottom-sheet.shadow`, en la capa `bottom-sheet.layer`. Ocupa el ancho de la pantalla hasta `bottom-sheet.max-width`. Su alto se ajusta al contenido y crece hasta dejar `bottom-sheet.top-margin` libre arriba; a partir de ahí, solo se desplaza el contenido. Relleno: `bottom-sheet.padding-top`, `bottom-sheet.padding-horizontal` y `bottom-sheet.padding-bottom`, más la zona segura del sistema; cabecera, contenido y acciones se separan `bottom-sheet.gap`.
+2. **Contenedor** (`container`): la hoja, pegada al borde inferior, con `bottom-sheet.bg`, el borde `bottom-sheet.border` de `bottom-sheet.border-width`, `bottom-sheet.radius` en las dos esquinas de arriba y la sombra `bottom-sheet.shadow`, en la capa `bottom-sheet.layer`. Ocupa el ancho de la pantalla hasta `bottom-sheet.max-width`. Su alto se ajusta al contenido y crece hasta dejar `bottom-sheet.top-margin` libre arriba; a partir de ahí, solo se desplaza el contenido. Relleno: `bottom-sheet.padding-top`, que sin asa pasa a `bottom-sheet.padding-top-without-handle`, `bottom-sheet.padding-horizontal` y `bottom-sheet.padding-bottom`, más la zona segura del sistema; cabecera, contenido y acciones se separan `bottom-sheet.gap`.
 3. **Asa** (`handle`): con `config.dismissible`, una barra de `bottom-sheet.handle.width` por `bottom-sheet.handle.height`, con `bottom-sheet.handle.bg` y `bottom-sheet.handle.radius`, centrada arriba y separada de la cabecera `bottom-sheet.handle-gap`. Dice que la hoja se arrastra; no se pulsa.
 4. **Título** (`title`): `data.title`, alineado al inicio, con `bottom-sheet.title.typography` y `bottom-sheet.title.text`. Es el nombre accesible.
 5. **Cerrar** (`close`): con `config.dismissible`, a la derecha del título y separado de él `bottom-sheet.header-gap`. Es un IconButton `tertiary-neutral` de tamaño `md`, con sus tokens.
-6. **Contenido** (`content`): lo que pone quien usa el componente. Es lo único que se desplaza si la hoja no cabe.
+6. **Contenido** (`content`): lo que pone quien usa el componente: una lista, un formulario, un texto, un resumen. Si hace falta una explicación bajo el título, es un Text al principio del contenido. Es lo único que se desplaza si la hoja no cabe.
 7. **Acciones** (`actions`): los Button de la decisión, de tamaño `lg`, apilados a todo el ancho y separados `bottom-sheet.actions-gap`. Se quedan fijos al pie mientras el contenido se desplaza.
 
 ## API
@@ -170,6 +170,7 @@ Con movimiento reducido del sistema, la hoja aparece y desaparece sin desplazars
 | `bottom-sheet.max-width` | dimension | `size.dialog.lg` | 640px | 640px | Ancho máximo de la hoja: con el teléfono en horizontal queda centrada. |
 | `bottom-sheet.top-margin` | dimension | `spacing.56` | 56px | 56px | Distancia mínima de la hoja al borde de arriba de la pantalla cuando el contenido la llena: lo de detrás se sigue viendo. |
 | `bottom-sheet.padding-top` | dimension | `spacing.8` | 8px | 8px | Relleno de arriba, encima del asa. |
+| `bottom-sheet.padding-top-without-handle` | dimension | `spacing.24` | 24px | 24px | Relleno de arriba cuando la hoja no lleva asa: el mismo que abajo. |
 | `bottom-sheet.padding-horizontal` | dimension | `spacing.16` | 16px | 16px | Relleno a izquierda y derecha. |
 | `bottom-sheet.padding-bottom` | dimension | `spacing.24` | 24px | 24px | Relleno de abajo, que se suma a la zona segura del sistema. |
 | `bottom-sheet.handle-gap` | dimension | `spacing.8` | 8px | 8px | Separación entre el asa y la cabecera. |
@@ -325,10 +326,10 @@ final class DSBottomSheetViewController: UIViewController {
         view.accessibilityViewIsModal = true
         guard let hoja = sheetPresentationController else { return }
         hoja.detents = [.custom(identifier: .init("contenido")) { [weak self] contexto in
-            min(self?.altoDelContenido ?? 0, contexto.maximumDetentValue - DSTokens.bottomSheetTopMargin)   // una sola altura, con su tope
+            min(self?.altoDelContenido ?? 0, contexto.maximumDetentValue - DsTokens.bottomSheetTopMargin)   // una sola altura, con su tope
         }]
         hoja.prefersGrabberVisible = dismissible
-        hoja.preferredCornerRadius = DSTokens.bottomSheetRadius
+        hoja.preferredCornerRadius = DsTokens.bottomSheetRadius
         isModalInPresentation = !dismissible
     }
 }
@@ -361,20 +362,21 @@ struct DSBottomSheet<Contenido: View, Acciones: View>: View {
     @State private var altoResto: CGFloat = 0                                  // cabecera, acciones, rellenos y separaciones, medidos igual (se omite)
 
     var body: some View {
-        VStack(spacing: DSTokens.bottomSheetGap) {
+        VStack(spacing: DsTokens.bottomSheetGap) {
             Cabecera(title: title, dismissible: dismissible, closeLabel: closeLabel, onClose: onClose)   // título .isHeader y DSIconButton tertiary-neutral md
             ScrollView {
                 // Se mide DENTRO del ScrollView: el ScrollView ocupa todo el alto que se le ofrece y medido desde fuera daría siempre el máximo
                 contenido.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { altoContenido = $0 }
             }
-            VStack(spacing: DSTokens.bottomSheetActionsGap) { actions }
+            VStack(spacing: DsTokens.bottomSheetActionsGap) { actions }
         }
-        .padding(.horizontal, DSTokens.bottomSheetPaddingHorizontal)
-        .padding(.bottom, DSTokens.bottomSheetPaddingBottom)
+        .padding(.horizontal, DsTokens.bottomSheetPaddingHorizontal)
+        .padding(.top, dismissible ? 0 : DsTokens.bottomSheetPaddingTopWithoutHandle)
+        .padding(.bottom, DsTokens.bottomSheetPaddingBottom)
         // Una sola altura, la del contenido más el resto; mientras no hay medida, .large para no abrirse a altura cero. Por confirmar
         .presentationDetents(altoContenido > 0 ? [.height(altoContenido + altoResto)] : [.large])
         .presentationDragIndicator(dismissible ? .visible : .hidden)
-        .presentationCornerRadius(DSTokens.bottomSheetRadius)
+        .presentationCornerRadius(DsTokens.bottomSheetRadius)
         .presentationBackground(Color("bottom-sheet.bg.default"))
         .interactiveDismissDisabled(!dismissible)
     }
@@ -401,7 +403,7 @@ Sus propiedades salen del contrato con las reglas de `scripts/dsdd-figma-spec-co
 
 Si el máster se aparta de estas reglas, la diferencia se declara en el `informe-figma.md` del componente: manda el máster, y esta tabla no se corrige a mano.
 
-Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `bottom-sheet`: 24 variables, una por token de «Tokens autorizados» salvo los 2 que son sombra o tipografía compuesta, que en Figma son estilos de Foundations. Nunca a un semántico ni a un valor suelto.
+Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `bottom-sheet`: 25 variables, una por token de «Tokens autorizados» salvo los 2 que son sombra o tipografía compuesta, que en Figma son estilos de Foundations. Nunca a un semántico ni a un valor suelto.
 
 ## Pruebas
 
@@ -426,6 +428,9 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 17/11/2026 · **El título, de seis palabras como mucho (`data.title`, `maxWords`).** Dice de qué trata la hoja en una línea; lo demás va en el contenido.
 - 18/11/2026 · **La hoja de acciones no es un componente** (CDS-T22). En Android, la lista de opciones que sube desde abajo es este BottomSheet con ListItem dentro, una composición. En iOS se usa la del sistema (`.confirmationDialog`), que la pinta iOS y no se personaliza.
 - 04/12/2026 · **El título nombra la tarea del botón que la abrió** (UX Movement, «Tarjeta de acción del panel de control», 02/12/2026; contrastado con Carbon y Atlassian). Carbon pide la etiqueta del botón como título del modal; Atlassian, que el botón principal refleje el título. Se pide el mismo verbo y el mismo objeto, no las mismas palabras: el título se conjuga o nombra el elemento. Igual en el Modal, el Drawer y el BottomSheet, que son la misma familia de superficies.
+- 16/12/2026 · **Sin asa, más relleno arriba** (CDS-T76): `padding-top` son 8 porque encima de la cabecera va el asa. Sin `config.dismissible` no hay asa y el título quedaba a 8 del borde, pegado al radio. Ahora son 24, los de abajo (`bottom-sheet.padding-top-without-handle`).
+- 16/12/2026 · **Los ejemplos enseñan contenidos distintos** (CDS-T76, evaluación de Iván): en Figma todas las hojas llevaban un grupo de radios, y parecía que el componente fuera eso. El contenido es un hueco, también en Figma.
+- 16/12/2026 · **Sin una parte de descripción** (CDS-T76): el contenido empieza justo debajo del título, y un Text ahí hace lo mismo sin otra propiedad.
 
 ## Preguntas abiertas
 
@@ -438,10 +443,11 @@ Ninguna.
 | 0.1.0 | 16/11/2026 | Beta | Primera versión, desde el BottomSheet de producción |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.2.1 | 09/12/2026 | Beta | Nombres de token del código de ejemplo, los que genera `herramientas/tokens` (CDS-T116, F3) |
+| 0.4.0 | 16/12/2026 | Beta | Sin asa, el relleno de arriba es `bottom-sheet.padding-top-without-handle` (CDS-T76) |
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/bottom-sheet/bottom-sheet.contrato.json`, con SHA-1 `52f25a810c66a9cf3e3b09031bb958a6f87dda91`.
+Contenido íntegro de `componentes/bottom-sheet/bottom-sheet.contrato.json`, con SHA-1 `0429b225aaaf49d67275ef4bd12287f3f3b66cc3`.
 
 ```json
 {
@@ -449,7 +455,7 @@ Contenido íntegro de `componentes/bottom-sheet/bottom-sheet.contrato.json`, con
   "schemaVersion": "1.1.0",
   "id": "bottom-sheet",
   "name": "BottomSheet",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "category": "containers",
   "description": "Muestra opciones, un formulario corto o el detalle de algo sin salir de la pantalla, en una hoja que sube desde el borde inferior y bloquea lo de detrás hasta que se cierra.",
   "owner": "Equipo DSDD",
@@ -619,7 +625,7 @@ Contenido íntegro de `componentes/bottom-sheet/bottom-sheet.contrato.json`, con
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/bottom-sheet/bottom-sheet.contrato.json` | `52f25a810c66a9cf3e3b09031bb958a6f87dda91` |
-| `componentes/bottom-sheet/bottom-sheet.guia.md` | `febd031c27ccdbf815e6592b627503fcb8787e52` |
-| `componentes/bottom-sheet/bottom-sheet.ios.md` | `00df118aedf176b882ca7ebb0965f99d71e1a0ea` |
-| `tokens/componentes/bottom-sheet.tokens.json` | `74b9d886021c380613fe1100caad36f20cc4a952` |
+| `componentes/bottom-sheet/bottom-sheet.contrato.json` | `0429b225aaaf49d67275ef4bd12287f3f3b66cc3` |
+| `componentes/bottom-sheet/bottom-sheet.guia.md` | `9db6ebfb2df1c0c3bd9689feca4d44ca1bc4b016` |
+| `componentes/bottom-sheet/bottom-sheet.ios.md` | `3571257716efe7e0f853debaa12a4af567016bae` |
+| `tokens/componentes/bottom-sheet.tokens.json` | `c23d3331085525994f9aadc101ad21b0ef488515` |

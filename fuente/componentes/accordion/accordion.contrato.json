@@ -3,7 +3,7 @@
   "schemaVersion": "1.0.0",
   "id": "accordion",
   "name": "Accordion",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "category": "containers",
   "description": "Agrupa contenido largo en secciones apiladas que la persona abre y cierra desde su cabecera, para ver solo lo que le interesa.",
   "owner": "Equipo DSDD",

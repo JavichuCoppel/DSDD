@@ -3,7 +3,7 @@
   "schemaVersion": "1.1.0",
   "id": "drawer",
   "name": "Drawer",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "category": "containers",
   "description": "Muestra los filtros de un listado, lo que se acaba de agregar al carrito o un formulario corto sin salir de la página, en un panel que entra desde el borde derecho, o desde abajo en una pantalla estrecha, y bloquea lo de detrás hasta que se cierra.",
   "owner": "Equipo DSDD",

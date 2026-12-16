@@ -3,7 +3,7 @@
   "schemaVersion": "1.0.0",
   "id": "modal",
   "name": "Modal",
-  "version": "0.5.4",
+  "version": "0.6.0",
   "category": "containers",
   "description": "Detiene lo que se está haciendo para pedir una decisión, enseñar algo que no puede esperar o dar una ayuda que la persona pide y no cabe en la pantalla, en una caja encima de la pantalla que bloquea lo de detrás hasta que se cierra.",
   "owner": "Equipo DSDD",

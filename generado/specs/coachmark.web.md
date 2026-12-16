@@ -1,6 +1,6 @@
 # Coachmark · Web
 
-**Versión del contrato:** 0.3.0 · **Categoría:** containers · **Responsable:** Equipo DSDD · **Estado en Web:** beta · **Tecnologías:** Chakra UI + Popover
+**Versión del contrato:** 0.3.1 · **Categoría:** containers · **Responsable:** Equipo DSDD · **Estado en Web:** beta · **Tecnologías:** Chakra UI + Popover
 
 ## Propósito y alcance
 
@@ -208,7 +208,7 @@ Con movimiento reducido del sistema, la tarjeta aparece sin animación de entrad
 | `coachmark.counter.typography` | typography | `typography.body.sm` | Sharp Sans Disp No2 · 12px / 1.5 · 400 | Sharp Sans Disp No2 · 12px / 1.5 · 400 | Tipografía del contador. |
 | `coachmark.title.text` | color | `text.heading.default` | #081754 | #E3E3E3 | Color del título del paso. |
 | `coachmark.title.typography` | typography | `typography.subheader.2` | Sharp Sans Disp No2 · 18px / 1.3 · 600 | Sharp Sans Disp No2 · 18px / 1.3 · 600 | Tipografía del título. subheader.2 (semibold, 18 px en escritorio y 16 en móvil) equilibra jerarquía y compacidad en una tarjeta de 288 px. |
-| `coachmark.description.text` | color | `text.body.default` | #081754 | #E3E3E3 | Color del texto de apoyo. |
+| `coachmark.description.text` | color | `text.body.secondary` | #4A4A4A | #B5B5B5 | Color del texto de apoyo: más claro que el título, para que se lean como dos niveles. |
 | `coachmark.description.typography` | typography | `typography.body.md` | Sharp Sans Disp No2 · 14px / 1.5 · 400 | Sharp Sans Disp No2 · 14px / 1.5 · 400 | Tipografía del texto de apoyo. |
 | `coachmark.transition-duration` | duration | `motion.duration.base` | 200ms | 200ms | Duración de la animación de entrada y salida. |
 | `coachmark.transition-easing-enter` | cubicBezier | `motion.easing.enter` | cubic-bezier(0, 0, 0.58, 1) | cubic-bezier(0, 0, 0.58, 1) | Curva de aceleración al entrar. |
@@ -233,7 +233,7 @@ Guía de voz: contenido/escritura.
 | Pareja | Coppel Light | Coppel Dark | Mínimo |
 |---|---|---|---|
 | Título (`text.heading.default`) | 16,65:1 | 10,58:1 | 4,5:1 |
-| Descripción (`text.body.default`) | 16,65:1 | 10,58:1 | 4,5:1 |
+| Descripción (`text.body.secondary`) | 8,86:1 | 6,62:1 | 4,5:1 |
 | Contador (`text.body.secondary`) | 8,86:1 | 6,62:1 | 4,5:1 |
 | Icono de cerrar (`icon.default`) | 16,65:1 | 10,58:1 | 3:1 |
 | «Anterior» texto (`action.neutral.text.default`; su fondo es transparente) | 8,86:1 | 8,20:1 | 4,5:1 |
@@ -388,6 +388,8 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 17/11/2026 · **Se admite un recorrido de un paso.** Sin anterior, y el siguiente dice «Entendido» desde el principio.
 - 17/11/2026 · **`coachmark.max-width` se queda en 288 px.** Sigue en `size.message.min-width`: cabe en el teléfono más estrecho, 360 dp menos dos márgenes de 16, y no hace falta un primitivo nuevo.
 - 17/11/2026 · **Sin tokens propios en cerrar, anterior y siguiente** (fuente v6.0.0, CDS-T41). Se pintan con los del componente que componen (regla 31): ningún archivo de Figma enlazaba los suyos, que repetían los mismos semánticos. Se borraron `coachmark.close.*`, `coachmark.previous.*` y `coachmark.next.*`.
+- 16/12/2026 · **La descripción, en `text.body.secondary`** (CDS-T76, evaluación de Iván): con el color del título, los dos niveles se leían igual. Cambia el valor de `coachmark.description.text`, no su nombre.
+- 16/12/2026 · **Lo que son variantes solo en Figma** (CDS-T76). «Cerrado» (`open=false`) está para que el prototipo pueda cerrar la tarjeta: no es un aspecto que se elija. El último paso no es una variante: cambia la etiqueta del botón. Y el cursor y el pulsado de los botones son los del Button y el IconButton que lleva dentro: ningún componente repite las variantes de otro.
 
 ## Preguntas abiertas
 
@@ -399,10 +401,11 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 |---|---|---|---|
 | 0.1.0 | 15/11/2026 | Beta | Primera propuesta del componente |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.3.1 | 16/12/2026 | Beta | La descripción, más clara que el título (CDS-T76) |
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/coachmark/coachmark.contrato.json`, con SHA-1 `b54997394a901964ebec43050f7688b6175e18a8`.
+Contenido íntegro de `componentes/coachmark/coachmark.contrato.json`, con SHA-1 `41e4745ed59b9436137d287a394a1d6b789db148`.
 
 ```json
 {
@@ -410,7 +413,7 @@ Contenido íntegro de `componentes/coachmark/coachmark.contrato.json`, con SHA-1
   "schemaVersion": "1.0.0",
   "id": "coachmark",
   "name": "Coachmark",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "category": "containers",
   "description": "Tarjeta flotante anclada a un elemento de la pantalla que guía a quien lo usa por una función nueva, paso a paso. No bloquea la pantalla ni requiere una decisión; se cierra cuando se completa el recorrido o se descarta.",
   "owner": "Equipo DSDD",
@@ -651,7 +654,7 @@ Contenido íntegro de `componentes/coachmark/coachmark.contrato.json`, con SHA-1
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/coachmark/coachmark.contrato.json` | `b54997394a901964ebec43050f7688b6175e18a8` |
-| `componentes/coachmark/coachmark.guia.md` | `cb01c438cbcd8abca39acfc9e66e62b2c741313c` |
-| `componentes/coachmark/coachmark.web.md` | `ad8c9bac6c505edad398cafefd463fcd6eaa54f1` |
-| `tokens/componentes/coachmark.tokens.json` | `456f56eff93aae40a3bddeb44a067e652bff69be` |
+| `componentes/coachmark/coachmark.contrato.json` | `41e4745ed59b9436137d287a394a1d6b789db148` |
+| `componentes/coachmark/coachmark.guia.md` | `9a6fae4d76168dad5a6d72dc3f9cadd0776d8c0d` |
+| `componentes/coachmark/coachmark.web.md` | `96c981778045177c726a756cab50ecf41f6c2a28` |
+| `tokens/componentes/coachmark.tokens.json` | `d57a4420f008f1f46121c7cbedff12cedb7ef17e` |

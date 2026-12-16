@@ -515,7 +515,7 @@ PINTORES['divider'] = { pintar: pintarDivisor, leer: function(form) { return { v
   }
   // El AccordionItem (14/11/2026): f = { variant (closed u open, de GRUPOS_VISTA), size, estado, texto, cuerpo, ultima }. La cabecera
   // responde en todo su ancho (sombreado de accordion-item.header.bg); el icono chevron-down gira media vuelta abierta; el panel lleva un
-  // texto de ejemplo con los semánticos de Text, porque su contenido es un hueco. El separador es el borde inferior, de accordion.*
+  // texto de ejemplo en accordion-item.panel.text, con la letra de Text, porque su contenido es un hueco. El separador es el borde inferior, de accordion.*
 PINTORES['spinner'] = { pintar: pintarSpinner, leer: function(form) { return { variant: form.variant.value, size: form.size.value, appearance: form.appearance && form.appearance.value }; } };
 // @pintor:spinner:fin
 
@@ -545,7 +545,7 @@ PINTORES['spinner'] = { pintar: pintarSpinner, leer: function(form) { return { v
     h.appendChild(t); h.appendChild(ic); s.appendChild(h);
     if (abierta) {
       var pn = document.createElement('div'); pn.className = 'vp-parte'; pn.setAttribute('data-parte', 'panel'); pn.setAttribute('role', 'region');
-      pn.style.padding = '0 ' + (ph || 0) + 'px ' + (bajo || 0) + 'px'; pn.style.color = color(tk('text.body.default')) || '';
+      pn.style.padding = '0 ' + (ph || 0) + 'px ' + (bajo || 0) + 'px'; pn.style.color = color(tk(id + '.panel.text.' + (f.estado === 'disabled' ? 'disabled' : 'default'))) || '';
       if (num(tk('font-size.body.md')) !== null) pn.style.fontSize = tk('font-size.body.md') + 'px'; if (num(tk('line-height.body')) !== null) pn.style.lineHeight = tk('line-height.body');
       if (typeof tk('typeface.body') === 'string') pn.style.fontFamily = tk('typeface.body');
       pn.textContent = f.cuerpo || 'El contenido de la sección: un texto, una tabla, una lista de casillas o de chips.'; s.appendChild(pn);
@@ -871,6 +871,10 @@ PINTORES['tag'] = { pintar: pintarTag, leer: function(form) { return { variant: 
     var g = comp.grupos[f.variant] || '', tk = function (n) { return T[n]; }, px = function (n) { var v = num(tk(n)); return v === null ? null : v + 'px'; };
     var tipo = function (el, base) { if (typeof tk(base + '.font-family') === 'string') el.style.fontFamily = tk(base + '.font-family'); if (px(base + '.font-size')) el.style.fontSize = px(base + '.font-size');
       if (num(tk(base + '.font-weight')) !== null) el.style.fontWeight = tk(base + '.font-weight'); if (num(tk(base + '.line-height')) !== null) el.style.lineHeight = tk(base + '.line-height'); };
+    // Cada tipo, su caso: la descripción y las dos acciones. El botón rojo, solo si el título dice que se borra (16/12/2026, CDS-T76)
+    var borra = /elimin|vaciar|borrar/i.test(f.texto || '');
+    var caso = borra ? ['No podrás recuperarlo.', 'Cancelar', 'Sí, eliminar'] : { info: ['Llegará en dos entregas porque sale de tiendas distintas.', 'Ver entregas', 'Entendido'], success: ['Ya tienes 2 productos en tu carrito.', 'Seguir comprando', 'Ir al carrito'],
+      warning: ['Se cerrará en 2 minutos. Tu carrito se guarda.', 'Cerrar sesión', 'Mantener sesión'], error: ['No se hizo ningún cargo. Revisa los datos de tu tarjeta.', 'Cambiar tarjeta', 'Intentar de nuevo'] }[f.variant] || ['Texto que explica la decisión o el aviso.', 'Cancelar', 'Confirmar'];
     var velo = document.createElement('div'); velo.className = 'vp-modal-velo'; velo.setAttribute('data-parte', 'scrim');
     velo.style.background = color(tk(id + '.scrim.bg.default')) || 'transparent'; if (px(id + '.margin')) velo.style.padding = px(id + '.margin');
     var c = document.createElement('div'); c.className = 'vp-modal'; c.setAttribute('data-parte', 'container');
@@ -887,10 +891,10 @@ PINTORES['tag'] = { pintar: pintarTag, leer: function(form) { return { variant: 
     cab.appendChild(ti);
     if (f.close) { var x = compuesta(pintarBotonIcono('icon-button', { variant: 'tertiary-neutral', size: 'md', estado: 'default', texto: 'Cerrar' }), 'close'); if (x) cab.appendChild(x); }
     if (cab.childNodes.length > 1 || f.title) c.appendChild(cab);
-    var d = document.createElement('span'); d.className = 'vp-parte'; d.setAttribute('data-parte', 'description'); d.textContent = 'Texto que explica la decisión o el aviso.'; tipo(d, id + '.description.typography'); c.appendChild(d);
+    var d = document.createElement('span'); d.className = 'vp-parte'; d.setAttribute('data-parte', 'description'); d.textContent = caso[0]; d.style.color = color(tk(id + '.description.text.default')) || ''; tipo(d, id + '.description.typography'); c.appendChild(d);
     var h = document.createElement('div'); h.className = 'vp-parte vp-modal-hueco'; h.setAttribute('data-parte', 'content'); var ht = document.createElement('span'); ht.textContent = 'Contenido'; h.appendChild(ht); c.appendChild(h);
     var ac = document.createElement('div'); ac.className = 'vp-parte vp-modal-acciones'; ac.setAttribute('data-parte', 'actions'); if (px(id + '.actions-gap')) ac.style.gap = px(id + '.actions-gap');
-    [['secondary', 'Cancelar'], ['primary', 'Confirmar']].forEach(function (a) {
+    [['secondary', caso[1]], [borra ? 'danger' : 'primary', caso[2]]].forEach(function (a) {
       var bt = pintarBoton('button', { variant: a[0], size: 'md', estado: 'default', texto: a[1] }); if (!bt) return;
       // Son Button, no partes del Modal: sin data-parte, para que la anatomía no los confunda con las suyas
       bt.removeAttribute('data-parte'); [].forEach.call(bt.querySelectorAll('[data-parte]'), function (n) { n.removeAttribute('data-parte'); }); ac.appendChild(bt);
@@ -1503,10 +1507,12 @@ PINTORES['price'] = { pintar: pintarPrecio, leer: function(form) { return { vari
     if (ph !== null && pv !== null) fila.style.padding = pv + 'px ' + ph + 'px'; if (sep !== null) fila.style.gap = sep + 'px'; if (alto !== null) fila.style.minHeight = alto + 'px';
     if (pulsable && f.estado === 'focus') { var anillo = color(tk(id + '.focus-ring')), ancho = num(tk(id + '.focus-ring-width')); if (anillo && ancho !== null) { fila.style.outline = ancho + 'px solid ' + anillo; fila.style.outlineOffset = (-ancho) + 'px'; } }
     var ico = num(tk(pre + 'icon')) || 24, letra = num(tk(pre + 'font-size')), letra2 = num(tk(pre + 'secondary-font-size')), lh = num(tk(id + '.line-height'));
+    // El texto superior va en su tamaño y su peso (overline-*): con el de la descripción, los dos niveles se leían igual
     var texto = function (clave, contenido, segundo) {
+      var sup = clave === 'overline';
       var s = document.createElement('span'); s.className = 'vp-parte'; s.setAttribute('data-parte', clave); s.textContent = contenido;
-      s.style.color = col(segundo ? 'secondary.text' : 'text', est); var t = segundo ? letra2 : letra; if (t !== null) s.style.fontSize = t + 'px'; if (lh !== null) s.style.lineHeight = lh;
-      var w = num(tk(id + (segundo ? '.secondary-font-weight' : '.font-weight'))); if (w !== null) s.style.fontWeight = w; return s;
+      s.style.color = col(segundo ? 'secondary.text' : 'text', est); var t = sup ? num(tk(pre + 'overline-font-size')) : segundo ? letra2 : letra; if (t !== null) s.style.fontSize = t + 'px'; if (lh !== null) s.style.lineHeight = lh;
+      var w = num(tk(id + (sup ? '.overline-font-weight' : segundo ? '.secondary-font-weight' : '.font-weight'))); if (w !== null) s.style.fontWeight = w; return s;
     };
     var titulo = f.texto && f.texto !== f.variant ? f.texto : 'Mis pedidos', lead = f.avatar ? 'avatar' : f.image ? 'image' : f.icon ? 'icon' : '';
     if (lead) {
@@ -1556,7 +1562,7 @@ PINTORES['list-item'] = { pintar: pintarFila, leer: function(form) { return { va
     if (tk(id + '.border.default')) c.style.border = (px(id + '.border-width') || '1px') + ' solid ' + color(tk(id + '.border.default'));
     if (px(id + '.radius')) c.style.borderRadius = px(id + '.radius') + ' ' + px(id + '.radius') + ' 0 0';
     if (px(id + '.max-width')) c.style.maxWidth = px(id + '.max-width');
-    c.style.padding = [px(id + '.padding-top'), px(id + '.padding-horizontal'), px(id + '.padding-bottom'), px(id + '.padding-horizontal')].map(function (x) { return x || '0'; }).join(' ');
+    c.style.padding = [px(id + (f.close ? '.padding-top' : '.padding-top-without-handle')), px(id + '.padding-horizontal'), px(id + '.padding-bottom'), px(id + '.padding-horizontal')].map(function (x) { return x || '0'; }).join(' ');
     if (px(id + '.gap')) c.style.gap = px(id + '.gap');
     var sombra = tk(id + '.shadow'); if (typeof sombra === 'string' && /^[0-9a-z#(),. -]+$/i.test(sombra)) c.style.boxShadow = sombra;
     if (f.close) {
@@ -1611,7 +1617,7 @@ PINTORES['bottom-sheet'] = { pintar: pintarHoja, leer: function(form) { return {
     c.style.background = color(tk(id + '.bg.default')) || ''; c.style.color = color(tk(id + '.title.text.default')) || '';
     if (tk(id + '.border.default')) c.style.border = (px(id + '.border-width') || '1px') + ' solid ' + color(tk(id + '.border.default'));
     if (hoja) { c.style.borderBottomWidth = '0'; c.style.borderRadius = r + ' ' + r + ' 0 0'; c.style.width = '100%'; if (ancho) c.style.maxWidth = ancho;
-      c.style.padding = [px(id + '.bottom.padding-top'), px(id + '.bottom.padding-horizontal'), px(id + '.bottom.padding-bottom'), px(id + '.bottom.padding-horizontal')].map(function (x) { return x || '0'; }).join(' '); }
+      c.style.padding = [px(id + (f.close ? '.bottom.padding-top' : '.bottom.padding-top-without-handle')), px(id + '.bottom.padding-horizontal'), px(id + '.bottom.padding-bottom'), px(id + '.bottom.padding-horizontal')].map(function (x) { return x || '0'; }).join(' '); }
     else { c.style.borderRightWidth = '0'; c.style.borderRadius = r + ' 0 0 ' + r; if (ancho) c.style.width = ancho; c.style.maxWidth = '100%'; c.style.padding = px(id + '.side.padding') || '0'; }
     if (px(id + '.gap')) c.style.gap = px(id + '.gap');
     var sombra = tk(id + '.shadow'); if (typeof sombra === 'string' && /^[0-9a-z#(),. -]+$/i.test(sombra)) c.style.boxShadow = sombra;
@@ -1992,7 +1998,7 @@ PINTORES['pagination-item'] = { pintar: pintarNumeroPag, leer: function(form) { 
     if (compacta) c.setAttribute('data-compacta', '');
   }
   // Una celda de cabecera (19/11/2026): f = { variant (none, ascending o descending: el orden), size, estado (hover, press, focus o disabled),
-  // texto, align (start o end), sortable, compact, oculto (el título solo para el lector de pantalla), vacia (la de la casilla) }.
+  // texto, align (start o end), sortable, compact, vacia (la de la casilla) }.
 // @pintor:helpers-tabla:fin
 
 // @pintor:table
@@ -2034,7 +2040,7 @@ PINTORES['pagination-item'] = { pintar: pintarNumeroPag, leer: function(form) { 
     t.appendChild(cap);
     // Las columnas: el folio, la fecha (ordenada), el estado, el importe (a la derecha, con su plazo debajo) y las acciones
     var cols = juego ? juego.cols : [{ t: 'Pedido' }, { t: 'Fecha', sortable: true, compact: true, orden: f.orden || 'descending' }, { t: 'Estado' }, { t: 'Importe', align: 'end', compact: true, sortable: true }];
-    if (f.actions) cols.push({ t: 'Acciones', oculto: true, align: 'end' });
+    if (f.actions) cols.push({ t: 'Acciones', align: 'end', compact: true });
     var thead = document.createElement('thead'); thead.setAttribute('data-parte', 'header'); var trh = document.createElement('tr');
     var bc = color(tk(id + '.header.border.default')), bw = num(tk(id + '.header.border-width'));
     if (f.selection) {
@@ -2042,7 +2048,7 @@ PINTORES['pagination-item'] = { pintar: pintarNumeroPag, leer: function(form) { 
       if (thc) { var ca = casillaTabla('select-all', 'indeterminate', talla, 'Seleccionar todo'); if (ca) thc.appendChild(ca); thc.removeAttribute('data-parte'); thc.setAttribute('data-tabla-todo', ''); trh.appendChild(thc); }
     }
     cols.forEach(function (c) {
-      var th = pintarCabeceraTabla('table-header-cell', { variant: c.sortable ? (c.orden || 'none') : 'none', size: talla, texto: c.t, align: c.align, sortable: !!c.sortable, compact: !!c.compact, oculto: !!c.oculto, estado: v === 'loading' && c.sortable ? 'disabled' : 'default' });
+      var th = pintarCabeceraTabla('table-header-cell', { variant: c.sortable ? (c.orden || 'none') : 'none', size: talla, texto: c.t, align: c.align, sortable: !!c.sortable, compact: !!c.compact, estado: v === 'loading' && c.sortable ? 'disabled' : 'default' });
       if (!th) return;
       th.removeAttribute('data-parte');
       if (c.sortable && v !== 'loading') th.setAttribute('data-tabla-cab', c.orden || 'none');
@@ -2123,7 +2129,6 @@ PINTORES['table'] = { pintar: pintarTabla, leer: function(form) { return { varia
     var cont = document.createElement('span'); cont.className = 'vp-tabla-cab';
     if (num(tk(id + '.gap')) !== null) cont.style.gap = tk(id + '.gap') + 'px';
     var et = document.createElement('span'); et.className = 'vp-parte'; et.setAttribute('data-parte', 'label'); et.textContent = f.texto || 'Fecha';
-    if (f.oculto) et.className = 'vp-tabla-oculto';
     cont.appendChild(et);
     if (f.sortable) {
       th.setAttribute('role', 'columnheader'); th.style.cursor = est === 'disabled' ? 'default' : 'pointer';
@@ -2204,6 +2209,7 @@ PINTORES['table-header-cell'] = { pintar: pintarCabeceraTabla, leer: function(fo
     dob.appendChild(se); ci.appendChild(dob);
     if (f.actions) {
       var ac = td('actions', 'end', true), caja = document.createElement('span'); caja.className = 'vp-tabla-acciones';
+      var pa = num(tk(id + '.actions.padding-vertical')); if (pa !== null) { ac.style.paddingTop = pa + 'px'; ac.style.paddingBottom = pa + 'px'; }
       var b = pintarBotonIcono('icon-button', { variant: 'tertiary-neutral', size: talla, estado: 'default', texto: 'Eliminar pedido ' + d[0] });
       if (b) { b.removeAttribute('data-parte'); [].forEach.call(b.querySelectorAll('[data-parte]'), function (x) { x.removeAttribute('data-parte'); }); b.setAttribute('data-tabla-accion', ''); caja.appendChild(b); }
       ac.appendChild(caja);

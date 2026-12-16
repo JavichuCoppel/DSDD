@@ -3,7 +3,7 @@
   "schemaVersion": "1.3.0",
   "id": "table",
   "name": "Table",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "category": "containers",
   "description": "Ordena registros en filas y columnas para que se puedan leer, comparar, ordenar y seleccionar: cada fila es un registro y cada columna, un dato de todos ellos.",
   "owner": "Equipo DSDD",

@@ -1,6 +1,6 @@
 # Carousel · iOS
 
-**Versión del contrato:** 0.2.0 · **Categoría:** containers · **Responsable:** Equipo DSDD · **Estado en iOS:** beta · **Tecnologías:** UIKit, SwiftUI
+**Versión del contrato:** 0.2.1 · **Categoría:** containers · **Responsable:** Equipo DSDD · **Estado en iOS:** beta · **Tecnologías:** UIKit, SwiftUI
 
 ## Propósito y alcance
 
@@ -169,6 +169,10 @@ No aplica: solo se validan los campos.
 | `multiple` | De apoyo: una fila de piezas que se recorre | Tarjetas de producto y marcas. Caben varias a la vez y se desplaza de página en página; no lleva indicador, porque cuántas páginas hay depende del ancho. No da la vuelta: en la primera y en la última página la flecha de ese lado se deshabilita. |
 
 Las dos tienen las mismas partes y los mismos tokens; cambia cuántas diapositivas se ven y qué hace al llegar al final.
+
+**Piezas redondas.** No son una variante: son el contenido. Las marcas en círculo con su nombre van en `multiple`, y el texto de cada pieza (el nombre de la marca, la descripción del producto) es de la pieza, no del Carousel.
+
+**Cuántas.** Las que enseñan los ejemplos no son el límite: de 2 a 6 en `single` y hasta 12 en `multiple`. Con más, «Ver todo» lleva al listado completo.
 
 ## Estados
 
@@ -523,6 +527,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 29/11/2026 · **Sin flechas en un `multiple` de las apps también con teclado externo y control por botón**: el foco recorre las
   diapositivas y la fila se desplaza hasta la que lo tiene, como en cualquier lista del sistema (CDS-T84).
 - 28/11/2026 · Todas estas decisiones son propuesta de /dsdd. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
+- 16/12/2026 · **Las flechas y la pausa se quedan, también en las apps** (CDS-T76, evaluación de Iván). Deslizar necesita una alternativa con un solo toque (WCAG 2.5.7), y lo que avanza solo tiene que poder pararse (WCAG 2.2.2). La pausa solo sale con `config.autoplay`.
 
 ## Preguntas abiertas
 
@@ -538,7 +543,7 @@ Ninguna.
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/carousel/carousel.contrato.json`, con SHA-1 `cafe9db3e7719f9621a8128ef2d55e754dc81ede`.
+Contenido íntegro de `componentes/carousel/carousel.contrato.json`, con SHA-1 `b836282a5c11d13f291693caaf4253e55739368e`.
 
 ```json
 {
@@ -546,7 +551,7 @@ Contenido íntegro de `componentes/carousel/carousel.contrato.json`, con SHA-1 `
   "schemaVersion": "1.3.0",
   "id": "carousel",
   "name": "Carousel",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "category": "containers",
   "description": "Enseña en el espacio de una sola pieza varias del mismo tipo (los banners de una campaña, las tarjetas de una selección de productos, las marcas de una categoría) y deja pasar de unas a otras con las flechas, con el gesto de deslizar o con el teclado.",
   "owner": "Equipo DSDD",
@@ -831,7 +836,7 @@ Contenido íntegro de `componentes/carousel/carousel.contrato.json`, con SHA-1 `
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/carousel/carousel.contrato.json` | `cafe9db3e7719f9621a8128ef2d55e754dc81ede` |
-| `componentes/carousel/carousel.guia.md` | `774e1d867854eda507650cb28c86c013f9f0915c` |
+| `componentes/carousel/carousel.contrato.json` | `b836282a5c11d13f291693caaf4253e55739368e` |
+| `componentes/carousel/carousel.guia.md` | `12cbf1570d061343cbcfcf238a1ea923e5be246a` |
 | `componentes/carousel/carousel.ios.md` | `8d44a2779ee5209afbdd3ec73f4e079058fc27a7` |
 | `tokens/componentes/carousel.tokens.json` | `864055a67cdc6e3d269cff3567be64ee3c445b19` |

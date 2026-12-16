@@ -66,6 +66,12 @@ En los ejemplos pintados de esta guía, la primera palabra es la situación del 
 | `md` | `accordion-item.size.md.min-height` | `font-size.body.lg` | Por defecto en web. |
 | `lg` | `accordion-item.size.lg.min-height` | `font-size.body.lg` | Por defecto en Android e iOS: la cabecera mide su área táctil. |
 
+**Cuántas secciones.** Sin un máximo fijo: con más de diez, se reparten en varios Accordion, cada uno con su título. Para que entren todas
+abiertas, `config.multiple` y sus valores en `bindings.value`: no hace falta una variante.
+
+**Para qué sirve deshabilitar.** Para una sección que existe y todavía no toca, como «Forma de pago» antes de elegir la entrega: se ve que
+está, y la pantalla dice qué falta para abrirla. Si no se va a poder abrir nunca, no se enseña.
+
 ## Anatomía
 
 ```ejemplo
@@ -91,7 +97,7 @@ single disabled: Deshabilitado
 | Varias abiertas | Con `config.multiple`, cada sección se abre y se cierra sola. |
 | Todas cerradas | Cualquier sección abierta se puede cerrar: `bindings.value` vacío. |
 | Hover, pulsado y foco | Son de cada cabecera: los describe el AccordionItem. |
-| Deshabilitado | `state.disabled`: ninguna sección se abre ni se cierra, y el foco las salta; las abiertas siguen abiertas. Para una sola, `state.disabled` del AccordionItem. |
+| Deshabilitado | `state.disabled`: ninguna sección se abre ni se cierra, y el foco las salta; las abiertas siguen abiertas, con su texto en gris. Para una sola, `state.disabled` del AccordionItem. |
 
 Al abrir o cerrar, el panel se despliega en `accordion-item.transition-duration`; con «reducir movimiento», al momento.
 
@@ -121,3 +127,6 @@ Al abrir o cerrar, el panel se despliega en `accordion-item.transition-duration`
 - 14/11/2026 · Tamaños `sm`, `md` y `lg`, como la familia de controles: `md` por defecto en web y `lg` en las apps, donde la cabecera mide su área táctil.
 - 14/11/2026 · Las secciones se separan con una línea, `border.subtle`, también debajo de la última, como en producción. Es decorativa: la estructura la dicen las cabeceras.
 - 14/11/2026 · Todas estas decisiones son propuesta de /dsdd. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
+- 16/12/2026 · **El título y el texto de cada sección se distinguen por el color** (CDS-T76, evaluación de Iván): el texto del panel va en `accordion-item.panel.text`, más claro que el título.
+- 16/12/2026 · **El separador se queda** (CDS-T76): sin él, con varias secciones cerradas, los títulos se leen como un párrafo. Es la línea `border.subtle`, la más suave del sistema.
+- 16/12/2026 · **Sin variante con todo desplegado** (CDS-T76): es `config.multiple` con todas las secciones en `bindings.value`. Si siempre va a estar todo abierto, no es un Accordion.

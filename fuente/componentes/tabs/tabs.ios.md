@@ -62,7 +62,7 @@ technologies:
 
 ## Código
 
-> **Ejemplos de referencia, sin compilar.** Los colores y medidas salen de los tokens (`tab.selected.indicator.default` → `DSTokens.tabSelectedIndicatorDefault`).
+> **Ejemplos de referencia, sin compilar.** Los colores y medidas salen de los tokens (`tab.selected.indicator.default` → `DsTokens.tabSelectedIndicatorDefault`).
 
 ### SwiftUI · Ficha de producto
 

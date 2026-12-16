@@ -245,6 +245,8 @@ function normal(tipo, v) {
     // «DsTokens.ProgressBarSize<Tamaño>Height» es una plantilla: se salta. «DsTheme.…» no existe: lo genera todo DsTokens.
     for (const x of txt.matchAll(/DsTokens\.([A-Za-z0-9_.]+)(<)?/g)) { if (x[2]) continue; const n = x[1].replace(/\.$/, ''); pedir('DsTokens.' + n, !/\./.test(n) && (ios ? swift.has(n) : kotlin.has(n))) }
     for (const x of txt.matchAll(/DsTheme\.[A-Za-z0-9_.]+/g)) pedir(x[0], false)
+    // El enum generado es DsTokens: con «DSTokens» el código no compila y sus nombres se quedaban sin mirar (16/12/2026, 14 guías de iOS)
+    for (const x of txt.matchAll(/\bds_?tokens\.[A-Za-z0-9_.]+/gi)) if (!x[0].startsWith('DsTokens.')) pedir(x[0], false)
     // «@dimen/progress_bar_size_<tamaño>_height» es una plantilla, no un nombre: se salta. «@color/x</item>» sí es un nombre.
     for (const x of txt.matchAll(/(?:@color\/|@dimen\/|R\.color\.|R\.dimen\.)([a-z0-9_]+)(<)?/g)) if (!(x[2] && x[1].endsWith('_'))) pedir(x[0], xmlN.has(x[1]), x[1])
     for (const x of txt.matchAll(/Color\("([^"]+)"\)|UIColor\(named: *"([^"]+)"\)/g)) pedir(x[0], idSet.has(x[1] ?? x[2]))

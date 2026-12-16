@@ -1,6 +1,6 @@
 # Card · Web
 
-**Versión del contrato:** 0.3.0 · **Categoría:** containers · **Responsable:** Equipo DSDD · **Estado en Web:** beta · **Tecnologías:** Chakra UI
+**Versión del contrato:** 0.3.1 · **Categoría:** containers · **Responsable:** Equipo DSDD · **Estado en Web:** beta · **Tecnologías:** Chakra UI
 
 ## Propósito y alcance
 
@@ -150,6 +150,10 @@ Las dos variantes (`config.variant`) tienen la misma jerarquía: cambia cómo se
 | `elevated` | La sombra `card.elevated.shadow`, sin borde. | Para agrupar contenido que no se pulsa, sobre el fondo de la página. |
 
 El relleno (`config.padding`) cambia la densidad: `sm` para listas densas, `md` por defecto y `lg` para una tarjeta destacada. Fija `card.padding.<relleno>` y la separación entre las partes, `card.gap.<relleno>`.
+
+**Card o SelectionCard.** La Card agrupa contenido; si se pulsa, lleva a lo que describe. La [SelectionCard](#/componentes/selection-card) es la respuesta a una pregunta: se elige, se queda marcada y puede dar error. Por eso la Card no tiene estado elegido ni de error. Comparten el radio y el borde.
+
+**Qué cabe dentro.** Cualquier componente: texto, una Image, un icono, un Avatar, un Price, una lista, un Accordion. El «Pedido 4521» de los ejemplos es un caso, no su contenido fijo.
 
 ## Estados
 
@@ -384,6 +388,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
   - Descartado: quitar el relleno a la tarjeta y ponérselo a cada hermano de la lista, como hacen ahora los componentes web de Polaris («padding none» y un `s-box` alrededor de lo que no va a todo el ancho). Obliga a envolver cada texto, aviso o DescriptionList del cuerpo, y el que se olvida queda pegado al borde, peor que hoy. Con la lista a sangre, lo que se olvida es la lista, y vuelve el relleno doble de antes.
   - Solo las listas de filas ListItem van a sangre. La imagen sigue con el relleno de la tarjeta, como decidió el 14/11/2026: si una tarjeta de producto la necesita de borde a borde, usará el mismo mecanismo.
   - Si la fila no tiene el tamaño del relleno, su contenido queda desalineado la diferencia: una fila `lg` en una tarjeta `md` lo deja 8 más adentro, y una `sm`, 4 más afuera. Por eso la regla pide el mismo tamaño.
+- 16/12/2026 · **El borde se queda en 3:1 y las dos variantes en el mismo fondo** (CDS-T76, evaluación de Iván, que pedía un borde más claro y un fondo por variante). Una tarjeta que se pulsa se reconoce por su borde, y más claro no llega a 3:1 (WCAG 1.4.11). Un fondo de color diría que una tarjeta importa más que otra, y las dos variantes tienen la misma jerarquía. Deshabilitada, se atenúa entera, también sus imágenes, y no solo los textos.
 
 ## Preguntas abiertas
 
@@ -399,7 +404,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/card/card.contrato.json`, con SHA-1 `8243b700ac171c4daf370e0bad76b31d71354c60`.
+Contenido íntegro de `componentes/card/card.contrato.json`, con SHA-1 `0d1ca751d1ec95b1a5e1050b384730be1a7a698b`.
 
 ```json
 {
@@ -407,7 +412,7 @@ Contenido íntegro de `componentes/card/card.contrato.json`, con SHA-1 `8243b700
   "schemaVersion": "1.0.0",
   "id": "card",
   "name": "Card",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "category": "containers",
   "description": "Agrupa en una superficie el contenido que trata de una sola cosa, con cabecera, cuerpo y acciones que pone quien la usa, y puede llevar a esa cosa si se pulsa entera.",
   "owner": "Equipo DSDD",
@@ -579,7 +584,7 @@ Contenido íntegro de `componentes/card/card.contrato.json`, con SHA-1 `8243b700
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/card/card.contrato.json` | `8243b700ac171c4daf370e0bad76b31d71354c60` |
-| `componentes/card/card.guia.md` | `14f6c1ee3c10a1fc3b6bf1a7130c09da26fde0d8` |
+| `componentes/card/card.contrato.json` | `0d1ca751d1ec95b1a5e1050b384730be1a7a698b` |
+| `componentes/card/card.guia.md` | `75b0b92eb1e1cda684e6e4f09fbbebb78de855c4` |
 | `componentes/card/card.web.md` | `cb624dc0856778a6043a4c2d0164b7e2567f2f74` |
 | `tokens/componentes/card.tokens.json` | `df836b8a4a7cbc5ee5be0e042a8173105863a72a` |

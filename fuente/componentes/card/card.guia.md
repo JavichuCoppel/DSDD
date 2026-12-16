@@ -66,6 +66,13 @@ Las dos variantes (`config.variant`) tienen la misma jerarquía: cambia cómo se
 El relleno (`config.padding`) cambia la densidad: `sm` para listas densas, `md` por defecto y `lg` para una tarjeta destacada. Fija
 `card.padding.<relleno>` y la separación entre las partes, `card.gap.<relleno>`.
 
+**Card o SelectionCard.** La Card agrupa contenido; si se pulsa, lleva a lo que describe. La [SelectionCard](#/componentes/selection-card) es
+la respuesta a una pregunta: se elige, se queda marcada y puede dar error. Por eso la Card no tiene estado elegido ni de error. Comparten el
+radio y el borde.
+
+**Qué cabe dentro.** Cualquier componente: texto, una Image, un icono, un Avatar, un Price, una lista, un Accordion. El «Pedido 4521» de los
+ejemplos es un caso, no su contenido fijo.
+
 ## Anatomía
 
 ```ejemplo
@@ -132,3 +139,4 @@ outline header pressable disabled: Deshabilitada
   - Descartado: quitar el relleno a la tarjeta y ponérselo a cada hermano de la lista, como hacen ahora los componentes web de Polaris («padding none» y un `s-box` alrededor de lo que no va a todo el ancho). Obliga a envolver cada texto, aviso o DescriptionList del cuerpo, y el que se olvida queda pegado al borde, peor que hoy. Con la lista a sangre, lo que se olvida es la lista, y vuelve el relleno doble de antes.
   - Solo las listas de filas ListItem van a sangre. La imagen sigue con el relleno de la tarjeta, como decidió el 14/11/2026: si una tarjeta de producto la necesita de borde a borde, usará el mismo mecanismo.
   - Si la fila no tiene el tamaño del relleno, su contenido queda desalineado la diferencia: una fila `lg` en una tarjeta `md` lo deja 8 más adentro, y una `sm`, 4 más afuera. Por eso la regla pide el mismo tamaño.
+- 16/12/2026 · **El borde se queda en 3:1 y las dos variantes en el mismo fondo** (CDS-T76, evaluación de Iván, que pedía un borde más claro y un fondo por variante). Una tarjeta que se pulsa se reconoce por su borde, y más claro no llega a 3:1 (WCAG 1.4.11). Un fondo de color diría que una tarjeta importa más que otra, y las dos variantes tienen la misma jerarquía. Deshabilitada, se atenúa entera, también sus imágenes, y no solo los textos.

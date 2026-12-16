@@ -153,7 +153,7 @@ struct DSModal<Acciones: View>: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Tokens.modalGap) {
                 Cabecera(title: title, variant: variant, dismissible: dismissible, closeLabel: closeLabel, onClose: onClose)
-                ScrollView { if let description { Text(description).font(DSFont.bodyMd) } }
+                ScrollView { if let description { Text(description).font(DSFont.bodyMd).foregroundStyle(Color("modal.description.text.default")) } }
                 VStack(spacing: Tokens.modalActionsGap) { actions() }
             }
             .padding(Tokens.modalPadding)
@@ -174,3 +174,4 @@ struct DSModal<Acciones: View>: View {
 |---|---|---|---|
 | 0.1.0 | 14/11/2026 | Beta | Primera versión, desde el Modal y el Alert iOS de producción |
 | 0.3.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.6.0 | 16/12/2026 | Beta | La descripción, en su token `modal.description.text`, más clara que el título (CDS-T76) |

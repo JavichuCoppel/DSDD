@@ -96,6 +96,7 @@
     <dimen name="bottom_sheet_padding_bottom">24dp</dimen>
     <dimen name="bottom_sheet_padding_horizontal">16dp</dimen>
     <dimen name="bottom_sheet_padding_top">8dp</dimen>
+    <dimen name="bottom_sheet_padding_top_without_handle">24dp</dimen>
     <dimen name="bottom_sheet_radius">16dp</dimen>
     <dimen name="bottom_sheet_top_margin">56dp</dimen>
     <dimen name="breadcrumb_gap">4dp</dimen>
@@ -260,6 +261,7 @@
     <dimen name="drawer_bottom_padding_bottom">24dp</dimen>
     <dimen name="drawer_bottom_padding_horizontal">16dp</dimen>
     <dimen name="drawer_bottom_padding_top">8dp</dimen>
+    <dimen name="drawer_bottom_padding_top_without_handle">24dp</dimen>
     <dimen name="drawer_gap">16dp</dimen>
     <dimen name="drawer_handle_gap">8dp</dimen>
     <dimen name="drawer_handle_height">4dp</dimen>
@@ -367,6 +369,7 @@
     <dimen name="list_item_size_lg_height">56dp</dimen>
     <dimen name="list_item_size_lg_icon">24dp</dimen>
     <dimen name="list_item_size_lg_media">56dp</dimen>
+    <dimen name="list_item_size_lg_overline_font_size">12sp</dimen>
     <dimen name="list_item_size_lg_padding_horizontal">24dp</dimen>
     <dimen name="list_item_size_lg_padding_vertical">16dp</dimen>
     <dimen name="list_item_size_lg_secondary_font_size">14sp</dimen>
@@ -375,6 +378,7 @@
     <dimen name="list_item_size_md_height">56dp</dimen>
     <dimen name="list_item_size_md_icon">24dp</dimen>
     <dimen name="list_item_size_md_media">48dp</dimen>
+    <dimen name="list_item_size_md_overline_font_size">12sp</dimen>
     <dimen name="list_item_size_md_padding_horizontal">16dp</dimen>
     <dimen name="list_item_size_md_padding_vertical">12dp</dimen>
     <dimen name="list_item_size_md_secondary_font_size">14sp</dimen>
@@ -383,6 +387,7 @@
     <dimen name="list_item_size_sm_height">48dp</dimen>
     <dimen name="list_item_size_sm_icon">20dp</dimen>
     <dimen name="list_item_size_sm_media">40dp</dimen>
+    <dimen name="list_item_size_sm_overline_font_size">12sp</dimen>
     <dimen name="list_item_size_sm_padding_horizontal">12dp</dimen>
     <dimen name="list_item_size_sm_padding_vertical">8dp</dimen>
     <dimen name="list_item_size_sm_secondary_font_size">12sp</dimen>
@@ -786,6 +791,7 @@
     <dimen name="table_header_cell_size_sm_font_size">14sp</dimen>
     <dimen name="table_header_cell_size_sm_height">40dp</dimen>
     <dimen name="table_header_cell_size_sm_icon_size">16dp</dimen>
+    <dimen name="table_row_actions_padding_vertical">4dp</dimen>
     <dimen name="table_row_border_width">1dp</dimen>
     <dimen name="table_row_description_gap">2dp</dimen>
     <dimen name="table_row_indicator_width">3dp</dimen>

@@ -59,6 +59,12 @@ object DsTokens {
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFE3E3E3) else Color(0xFF081754)
     /// Interlineado del título, que puede ocupar varias líneas.
     val AccordionItemLineHeight: Float = 1.3f
+    /// Color del texto del panel: más claro que el título, para que se lean como dos niveles.
+    val AccordionItemPanelTextDefault: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFB5B5B5) else Color(0xFF4A4A4A)
+    /// Color del texto del panel de una sección abierta y deshabilitada.
+    val AccordionItemPanelTextDisabled: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF6B6B6B) else Color(0xFFA0A0A0)
     /// Radio de las esquinas del sombreado y del anillo de foco de la cabecera.
     val AccordionItemRadius = 4.dp
     /// Tamaño del título.
@@ -778,6 +784,8 @@ object DsTokens {
     val BottomSheetPaddingHorizontal = 16.dp
     /// Relleno de arriba, encima del asa.
     val BottomSheetPaddingTop = 8.dp
+    /// Relleno de arriba cuando la hoja no lleva asa: el mismo que abajo.
+    val BottomSheetPaddingTopWithoutHandle = 24.dp
     /// Radio de las dos esquinas de arriba de la hoja; las de abajo van a escuadra.
     val BottomSheetRadius = 16.dp
     /// Color del velo.
@@ -1365,9 +1373,9 @@ object DsTokens {
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFB5B5B5) else Color(0xFF4A4A4A)
     /// Tipografía del contador.
     val CoachmarkCounterTypography: TextStyle = TextStyle(fontSize = 12.sp, fontWeight = FontWeight(400), lineHeight = 18.sp, letterSpacing = 0.sp)
-    /// Color del texto de apoyo.
+    /// Color del texto de apoyo: más claro que el título, para que se lean como dos niveles.
     val CoachmarkDescriptionText: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFE3E3E3) else Color(0xFF081754)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFB5B5B5) else Color(0xFF4A4A4A)
     /// Tipografía del texto de apoyo.
     val CoachmarkDescriptionTypography: TextStyle = TextStyle(fontSize = 14.sp, fontWeight = FontWeight(400), lineHeight = 21.sp, letterSpacing = 0.sp)
     /// Espacio entre la cabecera, la descripción y las acciones.
@@ -1860,6 +1868,8 @@ object DsTokens {
     val DrawerBottomPaddingHorizontal = 16.dp
     /// Relleno de arriba, encima del asa.
     val DrawerBottomPaddingTop = 8.dp
+    /// Relleno de arriba cuando la hoja no lleva asa: el mismo que abajo.
+    val DrawerBottomPaddingTopWithoutHandle = 24.dp
     /// Separación entre la cabecera, el contenido y las acciones.
     val DrawerGap = 16.dp
     /// Separación entre el asa y la cabecera, en la hoja inferior.
@@ -2641,9 +2651,11 @@ object DsTokens {
     val ListItemIconDisabled: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF6B6B6B) else Color(0xFFA0A0A0)
     val ListItemLineHeight: Float = 1.5f
+    /// El texto superior, en seminegrita: con su tamaño, lo distingue de la descripción, que va en el mismo color.
+    val ListItemOverlineFontWeight: FontWeight = FontWeight(600)
     /// Sin radio: la fila ocupa el ancho de su lista, y el radio, si lo hay, es el de la lista o el de la Card que la contiene.
     val ListItemRadius = 0.dp
-    /// El texto superior, la descripción y el dato final.
+    /// La descripción y el dato final.
     val ListItemSecondaryFontWeight: FontWeight = FontWeight(400)
     /// Mientras se pulsa, el texto secundario pasa al color del título: sobre surface.states.active-subtle, text.body.secondary se queda por debajo de 4,5:1 en Coppel Light.
     val ListItemSecondaryTextActive: Color
@@ -2660,6 +2672,7 @@ object DsTokens {
     val ListItemSizeLgHeight = 56.dp
     val ListItemSizeLgIcon = 24.dp
     val ListItemSizeLgMedia = 56.dp
+    val ListItemSizeLgOverlineFontSize = 12.sp
     val ListItemSizeLgPaddingHorizontal = 24.dp
     val ListItemSizeLgPaddingVertical = 16.dp
     val ListItemSizeLgSecondaryFontSize = 14.sp
@@ -2669,6 +2682,7 @@ object DsTokens {
     val ListItemSizeMdHeight = 56.dp
     val ListItemSizeMdIcon = 24.dp
     val ListItemSizeMdMedia = 48.dp
+    val ListItemSizeMdOverlineFontSize = 12.sp
     val ListItemSizeMdPaddingHorizontal = 16.dp
     val ListItemSizeMdPaddingVertical = 12.dp
     val ListItemSizeMdSecondaryFontSize = 14.sp
@@ -2682,9 +2696,11 @@ object DsTokens {
     val ListItemSizeSmIcon = 20.dp
     /// Lado de la Image cuadrada del inicio.
     val ListItemSizeSmMedia = 40.dp
+    /// El texto superior: el tamaño más pequeño de la fila.
+    val ListItemSizeSmOverlineFontSize = 12.sp
     val ListItemSizeSmPaddingHorizontal = 12.dp
     val ListItemSizeSmPaddingVertical = 8.dp
-    /// El texto superior, la descripción y el dato final.
+    /// La descripción y el dato final.
     val ListItemSizeSmSecondaryFontSize = 12.sp
     val ListItemTextActive: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFE3E3E3) else Color(0xFF081754)
@@ -2706,9 +2722,12 @@ object DsTokens {
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF2E2E2E) else Color(0xFFFFFFFF)
     /// Borde de la caja. En Coppel Dark es lo que la separa del velo: la caja da 1,43:1 contra el fondo velado y el borde, 5,78:1.
     val ModalDefaultBorderDefault: Color = Color(0xFF8C8C8C)
-    /// Texto de la descripción.
+    /// Texto escrito directamente en el contenido.
     val ModalDefaultTextDefault: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFE3E3E3) else Color(0xFF081754)
+    /// Color de la descripción: más claro que el título, para que se lean como dos niveles.
+    val ModalDescriptionTextDefault: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFB5B5B5) else Color(0xFF4A4A4A)
     /// Estilo de la descripción.
     val ModalDescriptionTypography: TextStyle = TextStyle(fontSize = 14.sp, fontWeight = FontWeight(400), lineHeight = 21.sp, letterSpacing = 0.sp)
     /// Fondo de la caja.
@@ -2719,7 +2738,7 @@ object DsTokens {
     /// Icono del tipo, delante del título.
     val ModalErrorIconDefault: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFFF8E85) else Color(0xFFD43328)
-    /// Texto de la descripción.
+    /// Texto escrito directamente en el contenido.
     val ModalErrorTextDefault: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFE3E3E3) else Color(0xFF081754)
     /// Separación entre la cabecera, la descripción, el contenido y las acciones.
@@ -2736,7 +2755,7 @@ object DsTokens {
     /// Icono del tipo, delante del título.
     val ModalInfoIconDefault: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF6AC2F6) else Color(0xFF0778BB)
-    /// Texto de la descripción.
+    /// Texto escrito directamente en el contenido.
     val ModalInfoTextDefault: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFE3E3E3) else Color(0xFF081754)
     /// Orden de apilado de la caja, encima del velo.
@@ -2769,7 +2788,7 @@ object DsTokens {
     /// Icono del tipo, delante del título.
     val ModalSuccessIconDefault: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF6DE99C) else Color(0xFF079E41)
-    /// Texto de la descripción.
+    /// Texto escrito directamente en el contenido.
     val ModalSuccessTextDefault: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFE3E3E3) else Color(0xFF081754)
     /// Color del título.
@@ -2791,7 +2810,7 @@ object DsTokens {
     /// Icono del tipo, delante del título.
     val ModalWarningIconDefault: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFFFC06B) else Color(0xFFCA7B12)
-    /// Texto de la descripción.
+    /// Texto escrito directamente en el contenido.
     val ModalWarningTextDefault: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFE3E3E3) else Color(0xFF081754)
     /// Por defecto: cambios de color, fondo y borde.
@@ -4784,6 +4803,8 @@ object DsTokens {
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFE3E3E3) else Color(0xFF081754)
     val TableHeaderCellTransitionDurationMs: Int = 100
     val TableHeaderCellTransitionEasing: Easing = CubicBezierEasing(0.25f, 0.1f, 0.25f, 1f)
+    /// Relleno arriba y abajo de las acciones: los IconButton ya miden casi el alto de la fila.
+    val TableRowActionsPaddingVertical = 4.dp
     val TableRowBorderWidth = 1.dp
     val TableRowDefaultBgActive: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF1A1A1A) else Color(0xFFE3E3E3)
@@ -4884,7 +4905,7 @@ object DsTokens {
     val TableFontWeight: FontWeight = FontWeight(400)
     /// Entre el rango y el Pagination.
     val TableFooterGap = 16.dp
-    /// Entre el título y la tabla, y entre la tabla y el pie.
+    /// Entre el título y la tabla, entre la tabla y el pie, y entre las líneas de carga.
     val TableGap = 16.dp
     val TableHeaderBorderWidth = 1.dp
     /// Línea bajo la cabecera: separa los títulos de las columnas de los datos, más marcada que la de entre filas.

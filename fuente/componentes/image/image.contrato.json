@@ -3,7 +3,7 @@
   "schemaVersion": "1.0.0",
   "id": "image",
   "name": "Image",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "category": "containers",
   "description": "Muestra una foto o una ilustración en un marco de proporción fija, con su texto alternativo, y guarda su sitio mientras carga o si no llega.",
   "owner": "Equipo DSDD",

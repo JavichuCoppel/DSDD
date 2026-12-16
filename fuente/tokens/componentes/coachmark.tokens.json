@@ -104,8 +104,8 @@
     "description": {
       "text": {
         "$type": "color",
-        "$value": "{text.body.default}",
-        "$description": "Color del texto de apoyo."
+        "$value": "{text.body.secondary}",
+        "$description": "Color del texto de apoyo: más claro que el título, para que se lean como dos niveles."
       },
       "typography": {
         "$type": "typography",

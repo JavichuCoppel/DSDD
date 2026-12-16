@@ -150,7 +150,7 @@
     "gap": {
       "$type": "dimension",
       "$value": "{spacing.16}",
-      "$description": "Entre el título y la tabla, y entre la tabla y el pie."
+      "$description": "Entre el título y la tabla, entre la tabla y el pie, y entre las líneas de carga."
     },
     "footer": {
       "$description": "El pie: el rango a un lado y el Pagination al otro.",

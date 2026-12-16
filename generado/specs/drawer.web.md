@@ -1,6 +1,6 @@
 # Drawer · Web
 
-**Versión del contrato:** 0.1.1 · **Categoría:** containers · **Responsable:** Equipo DSDD · **Estado en Web:** beta · **Tecnologías:** Chakra UI
+**Versión del contrato:** 0.2.0 · **Categoría:** containers · **Responsable:** Equipo DSDD · **Estado en Web:** beta · **Tecnologías:** Chakra UI
 
 ## Propósito y alcance
 
@@ -61,11 +61,11 @@ side title close actions: Filtrar
 ```
 
 1. **Velo** (`scrim`): cubre la página detrás del panel con `drawer.scrim.bg`, en la capa `drawer.scrim.layer`. Con `config.dismissible`, pulsarlo cierra.
-2. **Contenedor** (`container`): el panel, con `drawer.bg`, el borde `drawer.border` de `drawer.border-width`, `drawer.radius` en las dos esquinas que no tocan el borde de la pantalla y la sombra `drawer.shadow`, en la capa `drawer.layer`. En el panel lateral mide `drawer.width` de ancho y todo el alto, deja libre `drawer.margin` a su izquierda si la pantalla no da para más, y lleva `drawer.side.padding` en los cuatro lados. En la hoja inferior ocupa el ancho hasta `drawer.width`; su alto se ajusta al contenido y crece hasta dejar `drawer.margin` libre arriba, con `drawer.bottom.padding-top`, `drawer.bottom.padding-horizontal` y `drawer.bottom.padding-bottom`. En las dos formas, cabecera, contenido y acciones se separan `drawer.gap`.
+2. **Contenedor** (`container`): el panel, con `drawer.bg`, el borde `drawer.border` de `drawer.border-width`, `drawer.radius` en las dos esquinas que no tocan el borde de la pantalla y la sombra `drawer.shadow`, en la capa `drawer.layer`. En el panel lateral mide `drawer.width` de ancho y todo el alto, deja libre `drawer.margin` a su izquierda si la pantalla no da para más, y lleva `drawer.side.padding` en los cuatro lados. En la hoja inferior ocupa el ancho hasta `drawer.width`; su alto se ajusta al contenido y crece hasta dejar `drawer.margin` libre arriba, con `drawer.bottom.padding-top`, que sin asa pasa a `drawer.bottom.padding-top-without-handle`, `drawer.bottom.padding-horizontal` y `drawer.bottom.padding-bottom`. En las dos formas, cabecera, contenido y acciones se separan `drawer.gap`.
 3. **Asa** (`handle`): solo en la hoja inferior y con `config.dismissible`, una barra de `drawer.handle.width` por `drawer.handle.height`, con `drawer.handle.bg` y `drawer.handle.radius`, centrada arriba y separada de la cabecera `drawer.handle-gap`. Dice que la hoja se arrastra; no se pulsa.
 4. **Título** (`title`): `data.title`, alineado al inicio, con `drawer.title.typography` y `drawer.title.text`. Es el nombre accesible.
 5. **Cerrar** (`close`): con `config.dismissible`, a la derecha del título. Es un IconButton `tertiary-neutral` de tamaño `md` con el icono `close`, con sus tokens. Título y cerrar se separan `drawer.header-gap`.
-6. **Contenido** (`content`): lo que pone quien usa el componente. Es lo único que se desplaza si el panel no cabe.
+6. **Contenido** (`content`): lo que pone quien usa el componente: filtros, un formulario, un texto, un resumen. Si hace falta una explicación bajo el título, es un Text al principio del contenido. Es lo único que se desplaza si el panel no cabe.
 7. **Acciones** (`actions`): los Button de la decisión, de tamaño `lg`, apilados a todo el ancho con el `primary` arriba y separados `drawer.actions-gap`. Se quedan fijos al pie mientras el contenido se desplaza.
 
 ## API
@@ -185,6 +185,7 @@ Si la pantalla cambia de ancho con el panel abierto (al girar la tableta o al re
 | `drawer.margin` | dimension | `spacing.56` | 56px | 56px | Lo que queda libre de pantalla al otro lado del panel: a la izquierda del lateral y encima de la hoja inferior cuando el contenido la llena. Lo de detrás se sigue viendo y el velo se puede pulsar. |
 | `drawer.side.padding` | dimension | `spacing.24` | 24px | 24px | Relleno del panel lateral, en los cuatro lados, como el del Modal. |
 | `drawer.bottom.padding-top` | dimension | `spacing.8` | 8px | 8px | Relleno de arriba, encima del asa. |
+| `drawer.bottom.padding-top-without-handle` | dimension | `spacing.24` | 24px | 24px | Relleno de arriba cuando la hoja no lleva asa: el mismo que abajo. |
 | `drawer.bottom.padding-horizontal` | dimension | `spacing.16` | 16px | 16px | Relleno a izquierda y derecha. |
 | `drawer.bottom.padding-bottom` | dimension | `spacing.24` | 24px | 24px | Relleno de abajo. |
 | `drawer.handle-gap` | dimension | `spacing.8` | 8px | 8px | Separación entre el asa y la cabecera, en la hoja inferior. |
@@ -325,7 +326,7 @@ No tiene. La forma sale del ancho de la ventana, con el punto de corte `breakpoi
 - Los colores, el radio y la sombra salen de la receta del DS, que lee los tokens `drawer.*`; nunca un valor suelto.
 - `Drawer.Backdrop` lleva `drawer.scrim.bg` y el `z-index` de `drawer.scrim.layer`; `Drawer.Positioner`, el de `drawer.layer`.
 - **Panel lateral** (desde `breakpoint.md`): `Drawer.Content` mide `drawer.width` de ancho, con un máximo del ancho de la ventana menos `drawer.margin`, y todo el alto de la ventana (`100dvh`). Lleva `drawer.radius` en las esquinas de la izquierda (`border-start-start-radius` y `border-end-start-radius`) y `drawer.side.padding`.
-- **Hoja inferior** (por debajo de `breakpoint.md`): `Drawer.Content` ocupa el ancho de la ventana hasta `drawer.width`, centrado; su alto es el del contenido, con un máximo del alto de la ventana menos `drawer.margin`. Lleva `drawer.radius` en las esquinas de arriba, `drawer.bottom.padding-top`, `drawer.bottom.padding-horizontal` y `drawer.bottom.padding-bottom`, más `env(safe-area-inset-bottom)` en un teléfono con barra de inicio.
+- **Hoja inferior** (por debajo de `breakpoint.md`): `Drawer.Content` ocupa el ancho de la ventana hasta `drawer.width`, centrado; su alto es el del contenido, con un máximo del alto de la ventana menos `drawer.margin`. Lleva `drawer.radius` en las esquinas de arriba, `drawer.bottom.padding-top` (sin `config.dismissible` no hay asa y es `drawer.bottom.padding-top-without-handle`), `drawer.bottom.padding-horizontal` y `drawer.bottom.padding-bottom`, más `env(safe-area-inset-bottom)` en un teléfono con barra de inicio.
 - `Drawer.Header` y `Drawer.Footer` no se desplazan; solo `Drawer.Body` (`overflow-y: auto`).
 - Las acciones van en `Drawer.Footer`, en columna, a todo el ancho y con el `primary` arriba, en las dos formas.
 - `Drawer.Content` lleva el borde `drawer.border` de `drawer.border-width`: en Coppel Dark es lo que separa el panel del velo.
@@ -413,7 +414,7 @@ Sus propiedades salen del contrato con las reglas de `scripts/dsdd-figma-spec-co
 
 Si el máster se aparta de estas reglas, la diferencia se declara en el `informe-figma.md` del componente: manda el máster, y esta tabla no se corrige a mano.
 
-Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `drawer`: 25 variables, una por token de «Tokens autorizados» salvo los 2 que son sombra o tipografía compuesta, que en Figma son estilos de Foundations. Nunca a un semántico ni a un valor suelto.
+Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `drawer`: 26 variables, una por token de «Tokens autorizados» salvo los 2 que son sombra o tipografía compuesta, que en Figma son estilos de Foundations. Nunca a un semántico ni a un valor suelto.
 
 ## Pruebas
 
@@ -441,6 +442,9 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 25/11/2026 · **`motion.duration.slow` para entrar y salir, desde su borde**, como el BottomSheet: el panel recorre más pantalla que la caja del Modal. Con movimiento reducido, sin desplazamiento.
 - 25/11/2026 · **Los tokens se parecen a los del Modal y el BottomSheet a propósito**: fondo, borde, título, velo y sombra salen de los mismos semánticos porque es la misma familia de superficies. Es parecido de semánticos, no composición: el Drawer no contiene un Modal ni un BottomSheet.
 - 04/12/2026 · **El título nombra la tarea del botón que lo abrió** (UX Movement, «Tarjeta de acción del panel de control», 02/12/2026; contrastado con Carbon y Atlassian). Carbon pide la etiqueta del botón como título del modal; Atlassian, que el botón principal refleje el título. Se pide el mismo verbo y el mismo objeto, no las mismas palabras: el título se conjuga o nombra el elemento. Igual en el Modal, el Drawer y el BottomSheet, que son la misma familia de superficies.
+- 16/12/2026 · **La hoja inferior sin asa lleva más relleno arriba** (CDS-T76), como el BottomSheet: 24 en vez de 8, con `drawer.bottom.padding-top-without-handle`. El panel lateral no cambia.
+- 16/12/2026 · **Los ejemplos enseñan contenidos distintos** (CDS-T76, evaluación de Iván): en Figma todos llevaban un grupo de casillas, también «Agregaste 2 productos a tu carrito de compras». El contenido es un hueco, también en Figma.
+- 16/12/2026 · **El cursor y el pulsado de los botones no son variantes del Drawer** (CDS-T76): son los del Button y el IconButton que lleva dentro. Es la regla de todo componente que compone otro.
 
 ## Preguntas abiertas
 
@@ -451,10 +455,11 @@ Ninguna.
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 25/11/2026 | Beta | Primera versión, desde el Drawer de Web (versiones 1.0, 2.0 y 3.0 de producción) |
+| 0.2.0 | 16/12/2026 | Beta | La hoja inferior sin asa, con `drawer.bottom.padding-top-without-handle` arriba (CDS-T76) |
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/drawer/drawer.contrato.json`, con SHA-1 `9fd93ed289705c3b6a46db871bd34496b73175f6`.
+Contenido íntegro de `componentes/drawer/drawer.contrato.json`, con SHA-1 `34a62de2e296f23a10724a155085c4981d47ff91`.
 
 ```json
 {
@@ -462,7 +467,7 @@ Contenido íntegro de `componentes/drawer/drawer.contrato.json`, con SHA-1 `9fd9
   "schemaVersion": "1.1.0",
   "id": "drawer",
   "name": "Drawer",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "category": "containers",
   "description": "Muestra los filtros de un listado, lo que se acaba de agregar al carrito o un formulario corto sin salir de la página, en un panel que entra desde el borde derecho, o desde abajo en una pantalla estrecha, y bloquea lo de detrás hasta que se cierra.",
   "owner": "Equipo DSDD",
@@ -633,7 +638,7 @@ Contenido íntegro de `componentes/drawer/drawer.contrato.json`, con SHA-1 `9fd9
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/drawer/drawer.contrato.json` | `9fd93ed289705c3b6a46db871bd34496b73175f6` |
-| `componentes/drawer/drawer.guia.md` | `176445ebad5c0acbe323c711172c6ed2732b4bd2` |
-| `componentes/drawer/drawer.web.md` | `3b9acc1bd8c7381999b4b438bbffcd47a4ff338f` |
-| `tokens/componentes/drawer.tokens.json` | `45a2059831e0bab8f972258192bf8f87e2cee2d7` |
+| `componentes/drawer/drawer.contrato.json` | `34a62de2e296f23a10724a155085c4981d47ff91` |
+| `componentes/drawer/drawer.guia.md` | `b4f2e1433cd960c61c4ddd7d10d7a71fc5ccfef1` |
+| `componentes/drawer/drawer.web.md` | `bd7c736211b6783628a49e046fd166a8e406ca8e` |
+| `tokens/componentes/drawer.tokens.json` | `fcded2b736eaf45ca0a984ef69b308e065dd4b57` |

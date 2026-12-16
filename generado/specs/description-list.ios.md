@@ -1,6 +1,6 @@
 # DescriptionList · iOS
 
-**Versión del contrato:** 0.1.0 · **Categoría:** containers · **Responsable:** Equipo DSDD · **Estado en iOS:** beta · **Tecnologías:** UIKit, SwiftUI
+**Versión del contrato:** 0.1.1 · **Categoría:** containers · **Responsable:** Equipo DSDD · **Estado en iOS:** beta · **Tecnologías:** UIKit, SwiftUI
 
 ## Propósito y alcance
 
@@ -347,19 +347,19 @@ struct DSDescriptionListItem: View {
     @Environment(\.descriptionListLayout) private var l
 
     var body: some View {
-        HStack(alignment: .top, spacing: DSTokens.descriptionListItemColumnGap) {
+        HStack(alignment: .top, spacing: DsTokens.descriptionListItemColumnGap) {
             LabeledContent {
                 if let amount {
-                    HStack(alignment: .firstTextBaseline, spacing: DSTokens.priceGap) {
+                    HStack(alignment: .firstTextBaseline, spacing: DsTokens.priceGap) {
                         DSPrice(value: amount, size: emphasized ? .md : .sm, negative: negative)
-                        if let value { Text(value).foregroundStyle(DSTokens.descriptionListItemValueTextDefault) }   // el periodo de un abono
+                        if let value { Text(value).foregroundStyle(DsTokens.descriptionListItemValueTextDefault) }   // el periodo de un abono
                     }
                 }
-                else { Text(value ?? "").foregroundStyle(DSTokens.descriptionListItemValueTextDefault) }
+                else { Text(value ?? "").foregroundStyle(DsTokens.descriptionListItemValueTextDefault) }
             } label: {
-                Text(term).foregroundStyle(emphasized ? DSTokens.descriptionListItemEmphasizedTextDefault : DSTokens.descriptionListItemTermTextDefault)
+                Text(term).foregroundStyle(emphasized ? DsTokens.descriptionListItemEmphasizedTextDefault : DsTokens.descriptionListItemTermTextDefault)
             }
-            .fontWeight(emphasized ? DSTokens.descriptionListItemEmphasizedFontWeight : DSTokens.descriptionListItemFontWeight)
+            .fontWeight(emphasized ? DsTokens.descriptionListItemEmphasizedFontWeight : DsTokens.descriptionListItemFontWeight)
             .labeledContentStyle(DSDescriptionListStyle(orientation: l.orientation, valueAlign: l.valueAlign))
             .accessibilityElement(children: .combine)
             switch action {
@@ -749,6 +749,10 @@ order vertical title link action divider: Detalle del pedido
 
 Dentro de la lista, una fila puede ir **destacada** (`config.emphasized` de su DescriptionListItem): el total de un resumen, una por lista como mucho.
 
+**Qué filas lleva.** Las que tenga esa cosa: ninguna es obligatoria ni hay un número fijo, y los datos de los ejemplos son un caso. El orden lo decide quien la usa, del dato que más se busca al que menos, y es el mismo en todas las pantallas que enseñan lo mismo.
+
+**Dentro de otro componente.** No lleva fondo ni borde: para agruparla, va en el cuerpo de una Card, en un Accordion o en un BottomSheet.
+
 ## Estados
 
 | Estado | Qué pasa |
@@ -856,7 +860,7 @@ Estado en iOS según el contrato: `beta`.
 ## Ejemplos de uso
 
 > **Ejemplos de referencia, sin compilar.** Los nombres de recurso salen de los tokens
-> (`description-list-item.term.text.default` → `DSTokens.descriptionListItemTermTextDefault`).
+> (`description-list-item.term.text.default` → `DsTokens.descriptionListItemTermTextDefault`).
 
 #### SwiftUI · Uso
 
@@ -882,9 +886,9 @@ struct DSDescriptionList<Content: View>: View {
     @ViewBuilder var content: Content
 
     var body: some View {
-        VStack(alignment: .leading, spacing: DSTokens.descriptionListGap) {
+        VStack(alignment: .leading, spacing: DsTokens.descriptionListGap) {
             if let title {
-                Text(title).font(DSTypography.descriptionListTitle).foregroundStyle(DSTokens.descriptionListTitleTextDefault)
+                Text(title).font(DSTypography.descriptionListTitle).foregroundStyle(DsTokens.descriptionListTitleTextDefault)
                     .accessibilityAddTraits(.isHeader)
             }
             Group(subviews: content) { filas in
@@ -958,6 +962,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
   («Marca, Adidas») y dejar la acción aparte, que es lo que hacen `mergeDescendants` en Compose y `.combine` en SwiftUI (revisión del hilo
   principal, 20/11/2026).
 - 20/11/2026 · Todas estas decisiones son propuesta de /dsdd. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
+- 16/12/2026 · **Se aclara cómo se combina y qué cambia cada propiedad** (CDS-T76, evaluación de Iván): las filas, su orden y el contenedor los pone quien la usa. Horizontal y vertical no son dos aspectos del mismo caso: una es para valores cortos y la otra para los que pasan de una línea.
 
 ## Preguntas abiertas
 
@@ -971,7 +976,7 @@ Ninguna.
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/description-list/description-list.contrato.json`, con SHA-1 `3386043d291c24b1813eb8ffb5c04fa36b18097d`.
+Contenido íntegro de `componentes/description-list/description-list.contrato.json`, con SHA-1 `9d85357deebd5cc80bc774c2e9acc9cc9d581547`.
 
 ```json
 {
@@ -979,7 +984,7 @@ Contenido íntegro de `componentes/description-list/description-list.contrato.js
   "schemaVersion": "1.3.0",
   "id": "description-list",
   "name": "DescriptionList",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "category": "containers",
   "description": "Presenta los datos de una sola cosa en pares de término y valor, uno por fila: las especificaciones de un producto, el detalle de un pedido, los datos de Mi cuenta o el resumen de una compra.",
   "owner": "Equipo DSDD",
@@ -1119,11 +1124,11 @@ Contenido íntegro de `componentes/description-list/description-list.contrato.js
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/description-list/description-list.contrato.json` | `3386043d291c24b1813eb8ffb5c04fa36b18097d` |
-| `componentes/description-list/description-list.guia.md` | `f8a9cc6aff3bb5ec1aa7f1c85e5974687b8a5522` |
-| `componentes/description-list/description-list.ios.md` | `ff15084c1ae83362b9dac81a281020e15179eb74` |
+| `componentes/description-list/description-list.contrato.json` | `9d85357deebd5cc80bc774c2e9acc9cc9d581547` |
+| `componentes/description-list/description-list.guia.md` | `bb2b6e250a0fd1cab78e3120e7a1ebeb3fa62869` |
+| `componentes/description-list/description-list.ios.md` | `682372c3a0fab4cf4489862d7ec5d0ec6b8396e4` |
 | `tokens/componentes/description-list.tokens.json` | `48c9c70fe28b3e64a8975719b672f11f7ad59150` |
 | `componentes/description-list-item/description-list-item.contrato.json` | `a1d446c792781f38dcecbfd63d0b276da9c9aa12` |
 | `componentes/description-list-item/description-list-item.guia.md` | `58b805f8ba3f2ecf17e668dbdf3060712e7eaa92` |
-| `componentes/description-list-item/description-list-item.ios.md` | `39acac11e80916862f1d96af8b0cf5186f7e2d10` |
+| `componentes/description-list-item/description-list-item.ios.md` | `b3b430e853f7cc542c2e1eb0f1d029aaf1e40b3d` |
 | `tokens/componentes/description-list-item.tokens.json` | `9f234d8a768de732a51bf54b7b3f67d0a0f69c9a` |

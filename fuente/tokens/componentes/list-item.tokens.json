@@ -109,10 +109,15 @@
           "$value": "{font-size.body.md}",
           "$description": "El título."
         },
+        "overline-font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.label.sm}",
+          "$description": "El texto superior: el tamaño más pequeño de la fila."
+        },
         "secondary-font-size": {
           "$type": "dimension",
           "$value": "{font-size.body.sm}",
-          "$description": "El texto superior, la descripción y el dato final."
+          "$description": "La descripción y el dato final."
         },
         "icon": {
           "$type": "dimension",
@@ -146,6 +151,10 @@
         "font-size": {
           "$type": "dimension",
           "$value": "{font-size.body.lg}"
+        },
+        "overline-font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.label.sm}"
         },
         "secondary-font-size": {
           "$type": "dimension",
@@ -182,6 +191,10 @@
           "$type": "dimension",
           "$value": "{font-size.body.lg}"
         },
+        "overline-font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.label.sm}"
+        },
         "secondary-font-size": {
           "$type": "dimension",
           "$value": "{font-size.body.md}"
@@ -210,10 +223,15 @@
       "$value": "{font-weight.label}",
       "$description": "El título, en seminegrita, como las etiquetas del Checkbox, del Radio y de la SelectionCard."
     },
+    "overline-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.label}",
+      "$description": "El texto superior, en seminegrita: con su tamaño, lo distingue de la descripción, que va en el mismo color."
+    },
     "secondary-font-weight": {
       "$type": "fontWeight",
       "$value": "{font-weight.body}",
-      "$description": "El texto superior, la descripción y el dato final."
+      "$description": "La descripción y el dato final."
     },
     "line-height": {
       "$type": "number",

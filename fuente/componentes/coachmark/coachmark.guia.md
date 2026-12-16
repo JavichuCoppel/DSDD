@@ -112,7 +112,7 @@ Con movimiento reducido del sistema, la tarjeta aparece sin animación de entrad
 | Pareja | Coppel Light | Coppel Dark | Mínimo |
 |---|---|---|---|
 | Título (`text.heading.default`) | 16,65:1 | 10,58:1 | 4,5:1 |
-| Descripción (`text.body.default`) | 16,65:1 | 10,58:1 | 4,5:1 |
+| Descripción (`text.body.secondary`) | 8,86:1 | 6,62:1 | 4,5:1 |
 | Contador (`text.body.secondary`) | 8,86:1 | 6,62:1 | 4,5:1 |
 | Icono de cerrar (`icon.default`) | 16,65:1 | 10,58:1 | 3:1 |
 | «Anterior» texto (`action.neutral.text.default`; su fondo es transparente) | 8,86:1 | 8,20:1 | 4,5:1 |
@@ -141,3 +141,5 @@ Con movimiento reducido del sistema, la tarjeta aparece sin animación de entrad
 - 17/11/2026 · **Se admite un recorrido de un paso.** Sin anterior, y el siguiente dice «Entendido» desde el principio.
 - 17/11/2026 · **`coachmark.max-width` se queda en 288 px.** Sigue en `size.message.min-width`: cabe en el teléfono más estrecho, 360 dp menos dos márgenes de 16, y no hace falta un primitivo nuevo.
 - 17/11/2026 · **Sin tokens propios en cerrar, anterior y siguiente** (fuente v6.0.0, CDS-T41). Se pintan con los del componente que componen (regla 31): ningún archivo de Figma enlazaba los suyos, que repetían los mismos semánticos. Se borraron `coachmark.close.*`, `coachmark.previous.*` y `coachmark.next.*`.
+- 16/12/2026 · **La descripción, en `text.body.secondary`** (CDS-T76, evaluación de Iván): con el color del título, los dos niveles se leían igual. Cambia el valor de `coachmark.description.text`, no su nombre.
+- 16/12/2026 · **Lo que son variantes solo en Figma** (CDS-T76). «Cerrado» (`open=false`) está para que el prototipo pueda cerrar la tarjeta: no es un aspecto que se elija. El último paso no es una variante: cambia la etiqueta del botón. Y el cursor y el pulsado de los botones son los del Button y el IconButton que lleva dentro: ningún componente repite las variantes de otro.

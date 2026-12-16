@@ -1,6 +1,6 @@
 # Accordion · Android
 
-**Versión del contrato:** 0.2.1 · **Categoría:** containers · **Responsable:** Equipo DSDD · **Estado en Android:** beta · **Tecnologías:** Jetpack Compose
+**Versión del contrato:** 0.3.0 · **Categoría:** containers · **Responsable:** Equipo DSDD · **Estado en Android:** beta · **Tecnologías:** Jetpack Compose
 
 ## Propósito y alcance
 
@@ -149,7 +149,7 @@ open: Acerca de este producto
 1. **Cabecera** (`header`): la fila que se pulsa, en todo su ancho, con `accordion-item.header.bg`, `accordion-item.radius` y un alto mínimo de `accordion-item.size.<tamaño>.min-height`.
 2. **Título** (`title`): `data.title`, en `accordion-item.header.text`, `accordion-item.font-weight` y `accordion-item.size.<tamaño>.font-size`. Crece hacia abajo si no cabe en una línea; el icono se queda arriba.
 3. **Icono de desplegar** (`expand-icon`): `chevron-down` de la librería, en `accordion-item.header.icon` y del tamaño `accordion-item.size.<tamaño>.icon-size`, separado del título `accordion-item.gap`. Gira media vuelta con la sección abierta.
-4. **Panel** (`panel`): con `state.open`, el contenido de la sección, debajo de la cabecera, con el relleno `accordion-item.size.<tamaño>.padding-horizontal` a los lados y `panel-padding-bottom` debajo. El contenido lo pone quien usa el componente.
+4. **Panel** (`panel`): con `state.open`, el contenido de la sección, debajo de la cabecera, con el relleno `accordion-item.size.<tamaño>.padding-horizontal` a los lados y `panel-padding-bottom` debajo. El contenido lo pone quien usa el componente: el texto escrito directamente en el panel va en `accordion-item.panel.text`, y los componentes que van dentro conservan sus colores.
 
 **Otros tokens del componente.** Tipografía: `accordion-item.font-family`, `accordion-item.line-height`. Movimiento: `accordion-item.transition-easing`. Medidas: `accordion-item.border-width`. Qué pinta cada uno lo dice su descripción en `accordion-item.tokens.json`.
 
@@ -251,7 +251,7 @@ closed disabled: Deshabilitada
 | Abierta | `state.open` en `true`: el panel se despliega debajo y el icono gira media vuelta. Lo pone el Accordion con su `bindings.value`. |
 | Hover y pulsado | En toda la cabecera: se sombrea con `accordion-item.header.bg.hover` y `active`. El título y el icono no cambian de color. |
 | Foco de teclado | El anillo `accordion-item.header.focus-ring`, por dentro de la cabecera, del grosor `accordion-item.focus-ring-width`. |
-| Deshabilitada | `state.disabled`: título e icono en `text.disabled`, sin interacciones, y el foco la salta. Si estaba abierta, sigue abierta. Gana al cursor y al pulsado. |
+| Deshabilitada | `state.disabled`: título, icono y texto del panel en `text.disabled`, sin interacciones, y el foco la salta. Si estaba abierta, sigue abierta; como su texto pierde contraste, va cerrada salvo que no haya otra opción. Gana al cursor y al pulsado. |
 
 #### Accesibilidad
 
@@ -260,7 +260,8 @@ closed disabled: Deshabilitada
 - Intro o Espacio abren y cierran la sección (`toggle`). Moverse entre cabeceras es del Accordion.
 - El icono no se anuncia: el estado lo dice la plataforma.
 - Contraste medido con la fórmula de WCAG 2.2: el título y el icono llegan a 7,85:1 como mínimo sobre el sombreado de la cabecera, en Coppel Light y en Coppel Dark, y a 10,06:1 sobre las tres superficies. El anillo de foco, `focus.color.default`, llega a 3:1 sobre las tres superficies (`surface.raised`, `surface.background.subtle` y `surface.background.primary`) en los dos temas: 4,24:1 como mínimo en Coppel Light.
-- Lo deshabilitado está exento de contraste (WCAG 1.4.3), y por eso se explica en la pantalla.
+- El texto del panel (`text.body.secondary`) da 8,86:1 sobre `surface.raised`, 6,91:1 sobre `surface.background.subtle` y 5,35:1 sobre `surface.background.primary` en Coppel Light; 6,62:1, 8,49:1 y 6,62:1 en Coppel Dark.
+- Lo deshabilitado está exento de contraste (WCAG 1.4.3), y por eso se explica en la pantalla. El texto de un panel abierto y deshabilitado da 2,61:1 sobre `surface.raised` en Coppel Light y 2,55:1 en Dark: si hace falta leerlo, la sección no se deshabilita.
 - No se ha probado con lector de pantalla ni en dispositivo: esta guía no lo certifica.
 
 ##### En Android
@@ -293,6 +294,8 @@ closed disabled: Deshabilitada
 | `accordion-item.header.icon.active` | color | `icon.default` | #081754 | #E3E3E3 | — |
 | `accordion-item.header.icon.disabled` | color | `text.disabled` | #A0A0A0 | #6B6B6B | — |
 | `accordion-item.header.focus-ring` | color | `focus.color.default` | #1C42E8 | #758BEC | Anillo de foco de teclado, por dentro de la cabecera. |
+| `accordion-item.panel.text.default` | color | `text.body.secondary` | #4A4A4A | #B5B5B5 | Color del texto del panel: más claro que el título, para que se lean como dos niveles. |
+| `accordion-item.panel.text.disabled` | color | `text.disabled` | #A0A0A0 | #6B6B6B | Color del texto del panel de una sección abierta y deshabilitada. |
 | `accordion-item.focus-ring-width` | dimension | `focus.width` | 2px | 2px | Grosor del anillo de foco. |
 | `accordion-item.radius` | dimension | `rounded.xs` | 4px | 4px | Radio de las esquinas del sombreado y del anillo de foco de la cabecera. |
 | `accordion-item.border-width` | dimension | `border-width.none` | 0px | 0px | La cabecera no lleva contorno. |
@@ -382,7 +385,9 @@ fun AccordionScope.DsAccordionItem(
             DsText(title, Modifier.weight(1f), style = AccordionItemTokens.title(size), color = AccordionItemTokens.headerText(enabled))
             Icon(DsIcons.ChevronDown, contentDescription = null, Modifier.size(medidas.iconSize).rotate(giro), tint = AccordionItemTokens.headerIcon(enabled))
         }
-        AnimatedVisibility(abierta) { Box(Modifier.padding(start = medidas.paddingHorizontal, end = medidas.paddingHorizontal, bottom = medidas.panelPaddingBottom)) { content() } }
+        AnimatedVisibility(abierta) { Box(Modifier.padding(start = medidas.paddingHorizontal, end = medidas.paddingHorizontal, bottom = medidas.panelPaddingBottom)) {
+            CompositionLocalProvider(LocalContentColor provides AccordionItemTokens.panelText(enabled)) { content() } // los componentes de dentro conservan su color
+        } }
         HorizontalDivider(thickness = Size.accordion.borderWidth, color = AccordionTokens.border)
     }
 }
@@ -412,7 +417,7 @@ Sus propiedades salen del contrato con las reglas de `scripts/dsdd-figma-spec-co
 
 Si el máster se aparta de estas reglas, la diferencia se declara en el `informe-figma.md` del componente: manda el máster, y esta tabla no se corrige a mano.
 
-Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `accordion-item`: 44 variables, una por token de «Tokens autorizados». Nunca a un semántico ni a un valor suelto.
+Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `accordion-item`: 46 variables, una por token de «Tokens autorizados». Nunca a un semántico ni a un valor suelto.
 
 #### Reglas: siempre y nunca
 
@@ -434,6 +439,7 @@ Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variable
 - 14/11/2026 · El anillo de foco va por dentro de la cabecera: por fuera pisaría el separador y la sección vecina.
 - 14/11/2026 · El panel no tiene tokens de texto: su contenido son otros componentes (Text, una tabla, un CheckboxGroup, chips) con los suyos. El AccordionItem solo pone su relleno.
 - 14/11/2026 · Todas estas decisiones son propuesta de /dsdd. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
+- 16/12/2026 · **El texto del panel lleva su token, `accordion-item.panel.text`** (CDS-T76, evaluación de Iván). Sustituye a la decisión del 14/11/2026, «el panel no tiene tokens de texto»: sin token, el texto heredaba el color del título y los dos niveles se leían igual, también al deshabilitar. Va en `text.body.secondary`, y en `text.disabled` con la sección deshabilitada. Solo da color al texto escrito en el panel: un componente que va dentro conserva los suyos.
 
 #### Preguntas abiertas
 
@@ -445,10 +451,11 @@ Ninguna.
 |---|---|---|---|
 | 0.1.0 | 14/11/2026 | Beta | Primera versión, desde el inventario de los Figma de producción |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.3.0 | 16/12/2026 | Beta | El texto del panel, en su token `accordion-item.panel.text`: más claro que el título, y en gris al deshabilitar (CDS-T76) |
 
 #### Contrato completo · JSON
 
-Contenido íntegro de `componentes/accordion-item/accordion-item.contrato.json`, con SHA-1 `3b0c192288081aec1c224fb02946815336dd6ba3`.
+Contenido íntegro de `componentes/accordion-item/accordion-item.contrato.json`, con SHA-1 `5421b2046ecc94dddb1330d68dbfb971e644e3ba`.
 
 ```json
 {
@@ -456,7 +463,7 @@ Contenido íntegro de `componentes/accordion-item/accordion-item.contrato.json`,
   "schemaVersion": "1.0.0",
   "id": "accordion-item",
   "name": "AccordionItem",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "category": "containers",
   "description": "Muestra una sección de un Accordion: una cabecera que se pulsa para abrirla o cerrarla y el panel con su contenido.",
   "partOf": "accordion",
@@ -598,6 +605,10 @@ En los ejemplos pintados de esta guía, la primera palabra es la situación del 
 | `md` | `accordion-item.size.md.min-height` | `font-size.body.lg` | Por defecto en web. |
 | `lg` | `accordion-item.size.lg.min-height` | `font-size.body.lg` | Por defecto en Android e iOS: la cabecera mide su área táctil. |
 
+**Cuántas secciones.** Sin un máximo fijo: con más de diez, se reparten en varios Accordion, cada uno con su título. Para que entren todas abiertas, `config.multiple` y sus valores en `bindings.value`: no hace falta una variante.
+
+**Para qué sirve deshabilitar.** Para una sección que existe y todavía no toca, como «Forma de pago» antes de elegir la entrega: se ve que está, y la pantalla dice qué falta para abrirla. Si no se va a poder abrir nunca, no se enseña.
+
 ## Estados
 
 ```ejemplo
@@ -613,7 +624,7 @@ single disabled: Deshabilitado
 | Varias abiertas | Con `config.multiple`, cada sección se abre y se cierra sola. |
 | Todas cerradas | Cualquier sección abierta se puede cerrar: `bindings.value` vacío. |
 | Hover, pulsado y foco | Son de cada cabecera: los describe el AccordionItem. |
-| Deshabilitado | `state.disabled`: ninguna sección se abre ni se cierra, y el foco las salta; las abiertas siguen abiertas. Para una sola, `state.disabled` del AccordionItem. |
+| Deshabilitado | `state.disabled`: ninguna sección se abre ni se cierra, y el foco las salta; las abiertas siguen abiertas, con su texto en gris. Para una sola, `state.disabled` del AccordionItem. |
 
 Al abrir o cerrar, el panel se despliega en `accordion-item.transition-duration`; con «reducir movimiento», al momento.
 
@@ -782,6 +793,9 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 14/11/2026 · Tamaños `sm`, `md` y `lg`, como la familia de controles: `md` por defecto en web y `lg` en las apps, donde la cabecera mide su área táctil.
 - 14/11/2026 · Las secciones se separan con una línea, `border.subtle`, también debajo de la última, como en producción. Es decorativa: la estructura la dicen las cabeceras.
 - 14/11/2026 · Todas estas decisiones son propuesta de /dsdd. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
+- 16/12/2026 · **El título y el texto de cada sección se distinguen por el color** (CDS-T76, evaluación de Iván): el texto del panel va en `accordion-item.panel.text`, más claro que el título.
+- 16/12/2026 · **El separador se queda** (CDS-T76): sin él, con varias secciones cerradas, los títulos se leen como un párrafo. Es la línea `border.subtle`, la más suave del sistema.
+- 16/12/2026 · **Sin variante con todo desplegado** (CDS-T76): es `config.multiple` con todas las secciones en `bindings.value`. Si siempre va a estar todo abierto, no es un Accordion.
 
 ## Preguntas abiertas
 
@@ -793,10 +807,11 @@ Ninguna.
 |---|---|---|---|
 | 0.1.0 | 14/11/2026 | Beta | Primera versión, desde el inventario de los Figma de producción |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.3.0 | 16/12/2026 | Beta | El texto de las secciones, más claro que el título (CDS-T76) |
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/accordion/accordion.contrato.json`, con SHA-1 `ae479817811daf628824c43e5ac21737f6fca8b1`.
+Contenido íntegro de `componentes/accordion/accordion.contrato.json`, con SHA-1 `4f493c8928861925661e106ca74ca63534c397ad`.
 
 ```json
 {
@@ -804,7 +819,7 @@ Contenido íntegro de `componentes/accordion/accordion.contrato.json`, con SHA-1
   "schemaVersion": "1.0.0",
   "id": "accordion",
   "name": "Accordion",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "category": "containers",
   "description": "Agrupa contenido largo en secciones apiladas que la persona abre y cierra desde su cabecera, para ver solo lo que le interesa.",
   "owner": "Equipo DSDD",
@@ -929,11 +944,11 @@ Contenido íntegro de `componentes/accordion/accordion.contrato.json`, con SHA-1
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/accordion/accordion.contrato.json` | `ae479817811daf628824c43e5ac21737f6fca8b1` |
-| `componentes/accordion/accordion.guia.md` | `f66aede9605f07c3dd4171aecc62bcedcfec6f09` |
-| `componentes/accordion/accordion.android.md` | `f957cd1e130ad92e02801dedf590dd45828fde25` |
+| `componentes/accordion/accordion.contrato.json` | `4f493c8928861925661e106ca74ca63534c397ad` |
+| `componentes/accordion/accordion.guia.md` | `c03515ec66927ba269320e33cf251feed89d1767` |
+| `componentes/accordion/accordion.android.md` | `200dc826c99409a8c86ef861ee2cb33baf29e448` |
 | `tokens/componentes/accordion.tokens.json` | `27a6b4842c9bbbd665b921dccb45b95170b85102` |
-| `componentes/accordion-item/accordion-item.contrato.json` | `3b0c192288081aec1c224fb02946815336dd6ba3` |
-| `componentes/accordion-item/accordion-item.guia.md` | `950b0412bbe9829ea5709539675dddde38c200cd` |
-| `componentes/accordion-item/accordion-item.android.md` | `230aee31d3c3e85256b06435fbb974f5d5751504` |
-| `tokens/componentes/accordion-item.tokens.json` | `672a148a24672f63801ad46eef8969a5cd56e03f` |
+| `componentes/accordion-item/accordion-item.contrato.json` | `5421b2046ecc94dddb1330d68dbfb971e644e3ba` |
+| `componentes/accordion-item/accordion-item.guia.md` | `ec94d458d85610a61d369eebf79fda90e468fc88` |
+| `componentes/accordion-item/accordion-item.android.md` | `0ecf26cdadc2d1c62fd609b1cd9441e5e44c574a` |
+| `tokens/componentes/accordion-item.tokens.json` | `f93f691947893bb8120aeaf553faaa6bbfd8c512` |

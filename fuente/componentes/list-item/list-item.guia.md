@@ -78,6 +78,11 @@ Dentro de una Card, la fila toma el tamaño de su relleno (`config.padding` de l
 
 La jerarquía entre listas la dan su encabezado y su orden en la pantalla, no el aspecto de la fila.
 
+**ListItem o SelectionCard.** El ListItem es una fila de una lista: lleva a otra pantalla, enciende un ajuste o se marca junto a otras. La
+[SelectionCard](#/componentes/selection-card) es una pregunta con sus opciones a la vista: se responde eligiendo, con su leyenda y su error.
+
+**Sin contenedor propio.** La lista va directamente en la pantalla o dentro de una Card, según lo que la rodee: la fila es la misma.
+
 ## Anatomía
 
 ```ejemplo
@@ -86,9 +91,9 @@ chevron icon overline description trailingText divider: Mis pedidos
 
 1. **Contenedor** (`container`): la fila entera, a todo el ancho de su lista. Mide al menos su alto mínimo y crece hacia abajo con el contenido. Si se pulsa, se pulsa en cualquier punto.
 2. **Inicio** (`leading`): un icono de la librería, un Avatar o una Image cuadrada, según `config.leading`. El Avatar y la Image son los componentes del DSDD, con sus tokens: la fila no los repite.
-3. **Texto superior** (`overline`): una línea corta de contexto encima del título. Opcional.
+3. **Texto superior** (`overline`): una línea corta de contexto encima del título, pequeña y en seminegrita (`list-item.size.<tamaño>.overline-font-size` y `list-item.overline-font-weight`). Opcional.
 4. **Título** (`title`): lo que es la fila, en seminegrita. Es su nombre accesible.
-5. **Descripción** (`description`): el detalle, debajo del título, en el color secundario. Opcional.
+5. **Descripción** (`description`): el detalle, debajo del título, en peso normal y en el color secundario. Opcional.
 6. **Texto final** (`trailing-text`): un dato corto al final, en el color secundario. Opcional, y nunca al lado de una casilla o un interruptor.
 7. **Flecha** (`trailing-icon`): el icono chevron-right, con `config.trailing` chevron. Es un icono, no un IconButton: lo que se pulsa es la fila.
 8. **Control** (`trailing-control`): un Checkbox o un Switch del DSDD con `config.labelHidden`, con `config.trailing` checkbox o switch. Toma el tamaño de la fila (el Switch de Android e iOS, siempre `lg`: ver Decisiones), y su nombre accesible es el título.
@@ -161,3 +166,5 @@ Está comprobado con `validar.mjs` (contraste del título sobre la fila y del te
 - 08/12/2026 · **Dentro de una Card, la lista va a sangre y la fila toma el tamaño del relleno de la tarjeta** (CDS-T111). La fila sumaba su relleno al de la tarjeta, y su contenido empezaba más adentro que el resto: 16 en los patterns de Web y 24 en los de las apps (12 de 12 filas dentro de una Card en cada archivo), con títulos de HelpCard partidos en dos líneas a 328 de ancho en las apps (3 de 6). La decisión, las alternativas descartadas y los sistemas de referencia están en la guía de la Card (`card.guia.md`, Decisiones del 08/12/2026), porque la sangre la pone la tarjeta. Aquí cambia lo de la fila: conserva su relleno (`list-item.size.<tamaño>.padding-horizontal`), que mide lo mismo que `card.padding.<relleno>` en cada tamaño, y por eso el tamaño de la fila es el del relleno de la tarjeta. Con eso, el fondo de cursor y de pulsado de una fila que se pulsa llega al borde de la tarjeta, y el título no queda pegado a él.
 - 08/12/2026 · **Los tres tamaños también en Android e iOS** (CDS-T111). Los documentos de las dos plataformas ya decían `sm`, `md` y `lg`, con `md` por defecto, pero las librerías de Figma de las apps solo tenían `lg`, y los patterns que piden `md` salían con `lg`. Se quedan los tres: una fila dentro de una Card `md` (la de los patterns de las apps) necesita el `md` para alinearse, y una Card `sm`, el `sm`. Ningún tamaño baja del área de la plataforma: el alto mínimo de `sm` es `list-item.size.sm.height`, el área táctil de Android y más que la de iOS.
 - 08/12/2026 · **El Switch de las apps es `lg` en todos los tamaños de la fila** (CDS-T111). El contrato decía que el Switch toma el tamaño de la fila, y el Switch de Android e iOS dice que las apps solo usan `lg` (`switch.android.md` y `switch.ios.md`, tabla de nombres). Las dos no podían cumplirse con una fila `sm` o `md`; manda la del Switch, porque es su componente (regla 4 de /dsdd), y la fila lo dice en su contrato. Cabe: el carril `lg` mide `switch.size.lg.height`, lo mismo que deja libre una fila `sm` o `md` (su alto mínimo menos dos veces su `padding-vertical`). El Avatar y el Checkbox sí tienen los tres tamaños en las apps.
+- 16/12/2026 · **El texto superior se distingue de la descripción** (CDS-T76, evaluación de Iván): iban con el mismo tamaño, peso y color en los tres tamaños de fila. El superior pasa a 12 y en seminegrita, `font-size.label.sm` y `font-weight.label`; la descripción se queda en peso normal, a 12 en `sm` y a 14 en `md` y `lg`. En `sm` miden lo mismo y los separa el peso. El color no cambia: más claro no llegaría a 4,5:1 con el cursor encima. Es lo que hace Material 3, con el texto superior en un estilo de etiqueta.
+- 16/12/2026 · **La flecha no es una variante de más** (CDS-T76): `config.trailing` dice qué hace la fila, y la flecha es su señal. Tampoco lo son el icono, el Avatar y la imagen: es un hueco al inicio, `config.leading`, con tres contenidos.

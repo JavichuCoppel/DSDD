@@ -112,3 +112,4 @@ Está comprobado el contraste de la tabla, calculado desde los semánticos `bord
 - 14/11/2026 · Categoría `containers`: organiza la pantalla en secciones. La lista de la norma no tiene una categoría de contenido.
 - 14/11/2026 · Ocupa todo el largo de su contenedor. En Figma los másters de producción miden 200 o 320 de ancho fijo: es la medida del máster, no la del componente.
 - 18/11/2026 · **Sin divisor junto a un borde ni entre un título y sus controles** (CDS-T46; contrastado con Material 3). Donde ya separan el borde de un elemento o el espacio, la línea sobra.
+- 16/12/2026 · **La diferencia entre `subtle` y `strong` es de agrupación** (CDS-T76, evaluación de Iván): `subtle` separa lo que va junto, y `strong`, lo que no. Ya lo decían la tabla de variantes y «Cuándo usarlo»; se repite aquí porque en Figma solo se ve que una línea es más oscura.

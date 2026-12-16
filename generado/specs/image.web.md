@@ -1,6 +1,6 @@
 # Image · Web
 
-**Versión del contrato:** 0.2.1 · **Categoría:** containers · **Responsable:** Equipo DSDD · **Estado en Web:** beta · **Tecnologías:** Chakra UI
+**Versión del contrato:** 0.2.2 · **Categoría:** containers · **Responsable:** Equipo DSDD · **Estado en Web:** beta · **Tecnologías:** Chakra UI
 
 ## Propósito y alcance
 
@@ -135,6 +135,10 @@ El Image no tiene variantes ni jerarquías: tiene una proporción (`config.aspec
 |---|---|---|
 | `cover` | Recorta la imagen para llenar el marco | Fotos de ambiente y banners, donde perder un borde no importa |
 | `contain` | Enseña la imagen entera; donde no llega, se ve el fondo del marco | Fotos de producto, donde recortar quita parte de lo que se vende |
+
+**Se adapta a su sitio.** No tiene tamaños: ocupa el ancho que le dan y el alto sale de la proporción. Los 184 del máster de Figma son los de su ejemplo.
+
+**Cargando o Skeleton.** Cargando no se elige: es lo que se ve mientras llega una foto que ya se sabe que va ahí. El Skeleton es para cuando aún no se sabe qué contenido llega, y cubre la región entera.
 
 ## Estados
 
@@ -334,6 +338,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 14/11/2026 · **Esquinas `rounded.sm`**, las de producción (8, enlazadas a `size/8`). Producción enlazaba también un borde de 1 sin color: no se lleva, porque un borde gris alrededor de cada foto compite con ella.
 - 14/11/2026 · **Categoría `containers`**, la del Divider: el Image enseña contenido y no es una acción, un control ni un estado. La lista de Spectrum que usa la norma no tiene categoría de medios.
 - 14/11/2026 · **`image` es de tipo `container`.** La norma no tiene un tipo de parte para una foto (`media`): de los seis que admite, es el más cercano. Va al informe.
+- 16/12/2026 · **Se aclaran el tamaño y la diferencia con el Skeleton** (CDS-T76, evaluación de Iván), que estaban repartidos entre la definición y las decisiones.
 
 ## Preguntas abiertas
 
@@ -350,7 +355,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/image/image.contrato.json`, con SHA-1 `648279c9f23d7bf1eaca857f3dce63c1389b430f`.
+Contenido íntegro de `componentes/image/image.contrato.json`, con SHA-1 `9c1886056ae5582bb27af03a90e58a2a19459b84`.
 
 ```json
 {
@@ -358,7 +363,7 @@ Contenido íntegro de `componentes/image/image.contrato.json`, con SHA-1 `648279
   "schemaVersion": "1.0.0",
   "id": "image",
   "name": "Image",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "category": "containers",
   "description": "Muestra una foto o una ilustración en un marco de proporción fija, con su texto alternativo, y guarda su sitio mientras carga o si no llega.",
   "owner": "Equipo DSDD",
@@ -495,7 +500,7 @@ Contenido íntegro de `componentes/image/image.contrato.json`, con SHA-1 `648279
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/image/image.contrato.json` | `648279c9f23d7bf1eaca857f3dce63c1389b430f` |
-| `componentes/image/image.guia.md` | `6fd7c0e4a47175108fabe6b48389624e4edb2df0` |
+| `componentes/image/image.contrato.json` | `9c1886056ae5582bb27af03a90e58a2a19459b84` |
+| `componentes/image/image.guia.md` | `9026ca90463f26148431bc844b90c721d3a4487d` |
 | `componentes/image/image.web.md` | `6f6d79bfa4311248863fc9ba938e29a7fde399b9` |
 | `tokens/componentes/image.tokens.json` | `5d4123d99a8d44a0376ffa1403e5f55cb1b3958a` |

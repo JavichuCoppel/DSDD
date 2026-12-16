@@ -3,7 +3,7 @@
   "schemaVersion": "1.3.0",
   "id": "table-row",
   "name": "TableRow",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "category": "containers",
   "description": "Muestra un registro de la Table en una fila, con un dato por columna. Nunca se usa suelta: vive en el cuerpo de la Table.",
   "partOf": "table",

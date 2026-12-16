@@ -274,7 +274,7 @@ h2.sec-tarjetas { font-size:19px; margin:8px 0 4px }
 .movil-titulo { padding:10px 16px; font-weight:600; color:#161616; border-bottom:1px solid #EEEEEE; font-size:14px }
 .movil .vp-lienzo { min-height:300px; padding:16px }
 .movil-nav { display:flex; justify-content:space-around; border-top:1px solid #EEEEEE; padding:10px 0 14px; font-size:11px; color:#646980 }
-.vp .nota { text-align:center; margin:12px 0 0 }
+.vp .nota { text-align:center; margin:12px 0 0; color:#646980 }   /* fijo: el panel es claro también con el chasis en oscuro */
 .controles { background:var(--superficie); border:1px solid var(--linea); border-radius:14px; padding:16px 18px; margin-top:14px; display:flex; flex-wrap:wrap; gap:12px 22px; align-items:center }
 .controles label { display:flex; align-items:center; gap:8px; font-size:13.5px; color:var(--tinta-suave) }
 .controles select { font:inherit; font-size:14px; border:1px solid var(--linea); border-radius:8px; padding:6px 10px; background:var(--superficie); color:var(--tinta) }
@@ -727,7 +727,7 @@ section[data-plataforma^="ios/"] .vp-topbar-titulo { text-align:center }
 .vp-coachmark-acciones { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center }
 .vp-coachmark .vp-parte[data-parte="previous"], .vp-coachmark .vp-parte[data-parte="next"] { display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; white-space:nowrap }
 .vp-coachmark > .vp-parte[data-parte="arrow"] { position:absolute; width:0; height:0 }
-.vp-coachmark-pico { position:absolute; box-sizing:border-box; transform:translate(-50%, -50%) rotate(45deg) }
+.vp-coachmark-pico { position:absolute; top:0; left:0; box-sizing:border-box; transform:translate(-50%, -50%) rotate(45deg) }
 .vp-anatomia .vp-coachmark { margin:0 48px 48px 48px }
 .vp-coachmark [data-parte="description"] > .vp-marca { top:50%; left:auto; right:-40px; transform:translateY(-50%) }
 .vp-coachmark > .vp-parte[data-parte="arrow"] > .vp-marca { top:auto; bottom:-40px }

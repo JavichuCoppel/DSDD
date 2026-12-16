@@ -78,19 +78,19 @@ struct DSDescriptionListItem: View {
     @Environment(\.descriptionListLayout) private var l
 
     var body: some View {
-        HStack(alignment: .top, spacing: DSTokens.descriptionListItemColumnGap) {
+        HStack(alignment: .top, spacing: DsTokens.descriptionListItemColumnGap) {
             LabeledContent {
                 if let amount {
-                    HStack(alignment: .firstTextBaseline, spacing: DSTokens.priceGap) {
+                    HStack(alignment: .firstTextBaseline, spacing: DsTokens.priceGap) {
                         DSPrice(value: amount, size: emphasized ? .md : .sm, negative: negative)
-                        if let value { Text(value).foregroundStyle(DSTokens.descriptionListItemValueTextDefault) }   // el periodo de un abono
+                        if let value { Text(value).foregroundStyle(DsTokens.descriptionListItemValueTextDefault) }   // el periodo de un abono
                     }
                 }
-                else { Text(value ?? "").foregroundStyle(DSTokens.descriptionListItemValueTextDefault) }
+                else { Text(value ?? "").foregroundStyle(DsTokens.descriptionListItemValueTextDefault) }
             } label: {
-                Text(term).foregroundStyle(emphasized ? DSTokens.descriptionListItemEmphasizedTextDefault : DSTokens.descriptionListItemTermTextDefault)
+                Text(term).foregroundStyle(emphasized ? DsTokens.descriptionListItemEmphasizedTextDefault : DsTokens.descriptionListItemTermTextDefault)
             }
-            .fontWeight(emphasized ? DSTokens.descriptionListItemEmphasizedFontWeight : DSTokens.descriptionListItemFontWeight)
+            .fontWeight(emphasized ? DsTokens.descriptionListItemEmphasizedFontWeight : DsTokens.descriptionListItemFontWeight)
             .labeledContentStyle(DSDescriptionListStyle(orientation: l.orientation, valueAlign: l.valueAlign))
             .accessibilityElement(children: .combine)
             switch action {

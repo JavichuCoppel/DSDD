@@ -158,7 +158,8 @@ fun DsBottomSheet(
         modifier = modifier.border(DsTokens.BottomSheetBorderWidth, DsTokens.BottomSheetBorderDefault, RoundedCornerShape(topStart = DsTokens.BottomSheetRadius, topEnd = DsTokens.BottomSheetRadius))
             .semantics { paneTitle = title ?: label.orEmpty() },
     ) {
-        Column(Modifier.padding(horizontal = DsTokens.BottomSheetPaddingHorizontal).padding(bottom = DsTokens.BottomSheetPaddingBottom)
+        Column(Modifier.padding(horizontal = DsTokens.BottomSheetPaddingHorizontal)
+            .padding(top = if (dismissible) 0.dp else DsTokens.BottomSheetPaddingTopWithoutHandle, bottom = DsTokens.BottomSheetPaddingBottom) // con asa, el de arriba lo pone DsAsa
             .windowInsetsPadding(WindowInsets.navigationBars), verticalArrangement = Arrangement.spacedBy(DsTokens.BottomSheetGap)) {
             Cabecera(title, dismissible, closeLabel, onClose)                  // título (encabezado) y DsIconButton tertiary-neutral md
             Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()), content = content)
@@ -175,3 +176,4 @@ fun DsBottomSheet(
 | 0.1.0 | 16/11/2026 | Beta | Primera versión, desde el BottomSheet de producción |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.2.1 | 09/12/2026 | Beta | Nombres de token del código de ejemplo, los que genera `herramientas/tokens` (CDS-T116, F3) |
+| 0.4.0 | 16/12/2026 | Beta | Sin asa, el relleno de arriba es `bottom-sheet.padding-top-without-handle` (CDS-T76) |

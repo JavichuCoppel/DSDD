@@ -56,7 +56,7 @@ technologies:
 
 ## Código
 
-> **Ejemplos de referencia, sin compilar.** Los nombres salen de los tokens (`card.outline.border.default` → `DSTokens.cardOutlineBorderDefault`).
+> **Ejemplos de referencia, sin compilar.** Los nombres salen de los tokens (`card.outline.border.default` → `DsTokens.cardOutlineBorderDefault`).
 
 ### SwiftUI · Uso
 
@@ -107,9 +107,9 @@ struct DSCard<Header: View, Content: View, Actions: View>: View {
         VStack(alignment: .leading, spacing: padding.separacion) { header; content; if conAcciones { actions } }
             .padding(padding.relleno)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(RoundedRectangle(cornerRadius: DSTokens.cardRadius).fill(DSTokens.cardOutlineBgDefault))
-            .overlay(variant == .outline ? RoundedRectangle(cornerRadius: DSTokens.cardRadius).stroke(DSTokens.cardOutlineBorderDefault, lineWidth: DSTokens.cardBorderWidth) : nil)
-            .shadow(variant == .elevated ? DSTokens.cardElevatedShadow : .none)
+            .background(RoundedRectangle(cornerRadius: DsTokens.cardRadius).fill(DsTokens.cardOutlineBgDefault))
+            .overlay(variant == .outline ? RoundedRectangle(cornerRadius: DsTokens.cardRadius).stroke(DsTokens.cardOutlineBorderDefault, lineWidth: DsTokens.cardBorderWidth) : nil)
+            .shadow(variant == .elevated ? DsTokens.cardElevatedShadow : .none)
             .environment(\.cardPadding, padding.relleno)
     }
 }

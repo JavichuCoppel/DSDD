@@ -642,7 +642,7 @@ Estado en iOS según el contrato: `beta`.
 
 ## Ejemplos de uso
 
-> **Ejemplos de referencia, sin compilar.** Los colores y medidas salen de los tokens (`tab.selected.indicator.default` → `DSTokens.tabSelectedIndicatorDefault`).
+> **Ejemplos de referencia, sin compilar.** Los colores y medidas salen de los tokens (`tab.selected.indicator.default` → `DsTokens.tabSelectedIndicatorDefault`).
 
 #### SwiftUI · Ficha de producto
 
@@ -831,7 +831,7 @@ Contenido íntegro de `componentes/tabs/tabs.contrato.json`, con SHA-1 `cf87081a
 |---|---|
 | `componentes/tabs/tabs.contrato.json` | `cf87081af254b04bed17f0592e385dccfe64b716` |
 | `componentes/tabs/tabs.guia.md` | `23b0579b2c9f095fa193008e9fdc252457733c96` |
-| `componentes/tabs/tabs.ios.md` | `aca31730b59e12ebbee1db5323de346a84d29d72` |
+| `componentes/tabs/tabs.ios.md` | `edf58210ce0934df81bba9ef50d9488d342c54e1` |
 | `tokens/componentes/tabs.tokens.json` | `d45482f726db6a91087e46ab110537fbe1dce624` |
 | `componentes/tab/tab.contrato.json` | `6ff2418aaa45b35da7f4873955b9368a436b5be7` |
 | `componentes/tab/tab.guia.md` | `5dc4d4b67240c2005c42191b4171d50e3ad5a120` |

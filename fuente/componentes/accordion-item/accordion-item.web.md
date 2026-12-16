@@ -79,3 +79,4 @@ export function DsAccordionItem({ value, title, disabled = false, children, ...r
 |---|---|---|---|
 | 0.1.0 | 14/11/2026 | Beta | Primera versión, desde el inventario de los Figma de producción |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.3.0 | 16/12/2026 | Beta | El texto del panel, en su token `accordion-item.panel.text`: más claro que el título, y en gris al deshabilitar (CDS-T76) |

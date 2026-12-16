@@ -1,6 +1,6 @@
 # Modal · Web
 
-**Versión del contrato:** 0.5.4 · **Categoría:** containers · **Responsable:** Equipo DSDD · **Estado en Web:** beta · **Tecnologías:** Chakra UI
+**Versión del contrato:** 0.6.0 · **Categoría:** containers · **Responsable:** Equipo DSDD · **Estado en Web:** beta · **Tecnologías:** Chakra UI
 
 ## Propósito y alcance
 
@@ -67,8 +67,8 @@ success icon title close: Agregado al carrito
 3. **Icono** (`status-icon`): solo en `info`, `success`, `warning` y `error`, delante del título, de `modal.icon-size` y con `modal.<variante>.icon`.
 4. **Título** (`title`): `data.title`, con `modal.title.typography` y `modal.title.text`. Es el nombre accesible.
 5. **Cerrar** (`close`): con `config.dismissible`, arriba a la derecha. Es un IconButton `tertiary-neutral` de tamaño `md`, con sus tokens (`icon-button.tertiary-neutral.*`). Icono, título y cerrar se separan `modal.header-gap`.
-6. **Descripción** (`description`): `data.description`, con `modal.description.typography` y `modal.<variante>.text`.
-7. **Contenido** (`content`): lo que pone quien usa el componente. Es lo único que se desplaza si la caja no cabe en la pantalla.
+6. **Descripción** (`description`): `data.description`, con `modal.description.typography` y `modal.description.text`, más clara que el título.
+7. **Contenido** (`content`): lo que pone quien usa el componente. El texto escrito directamente en él va en `modal.<variante>.text`. Es lo único que se desplaza si la caja no cabe en la pantalla.
 8. **Acciones** (`actions`): los Button de la decisión, separados `modal.actions-gap`.
 
 ## API
@@ -165,7 +165,7 @@ error icon title close: Error
 | `warning` | `alert-warning` | Algo puede salir mal si se sigue. |
 | `error` | `alert-info` | Algo falló y hay que decidir qué hacer. |
 
-Los tamaños (`config.size`) no son jerarquía: `sm` para una confirmación, `md` para un aviso o un formulario corto y `lg` para un resumen con imagen. Las acciones llevan su jerarquía en sus Button.
+Los tamaños (`config.size`) no son jerarquía: `sm` para una confirmación, `md` para un aviso o un formulario corto y `lg` para un resumen con imagen. Las acciones llevan su jerarquía en sus Button: la principal es `primary` en los cinco tipos, y `danger` solo si borra algo. Que el tipo sea `error` o `warning` no la pone en rojo: «Intentar de nuevo» no borra nada. La secundaria es `secondary`.
 
 ## Estados
 
@@ -184,25 +184,26 @@ Con movimiento reducido del sistema, la caja aparece sin desplazarse.
 |---|---|---|---|---|---|
 | `modal.default.bg.default` | color | `surface.raised` | #FFFFFF | #2E2E2E | Fondo de la caja. |
 | `modal.default.border.default` | color | `border.default` | #8C8C8C | #8C8C8C | Borde de la caja. En Coppel Dark es lo que la separa del velo: la caja da 1,43:1 contra el fondo velado y el borde, 5,78:1. |
-| `modal.default.text.default` | color | `text.body.default` | #081754 | #E3E3E3 | Texto de la descripción. |
+| `modal.default.text.default` | color | `text.body.default` | #081754 | #E3E3E3 | Texto escrito directamente en el contenido. |
 | `modal.info.bg.default` | color | `surface.raised` | #FFFFFF | #2E2E2E | Fondo de la caja. |
 | `modal.info.border.default` | color | `border.default` | #8C8C8C | #8C8C8C | Borde de la caja. En Coppel Dark es lo que la separa del velo: la caja da 1,43:1 contra el fondo velado y el borde, 5,78:1. |
-| `modal.info.text.default` | color | `text.body.default` | #081754 | #E3E3E3 | Texto de la descripción. |
+| `modal.info.text.default` | color | `text.body.default` | #081754 | #E3E3E3 | Texto escrito directamente en el contenido. |
 | `modal.info.icon.default` | color | `icon.states.information.strong` | #0778BB | #6AC2F6 | Icono del tipo, delante del título. |
 | `modal.success.bg.default` | color | `surface.raised` | #FFFFFF | #2E2E2E | Fondo de la caja. |
 | `modal.success.border.default` | color | `border.default` | #8C8C8C | #8C8C8C | Borde de la caja. En Coppel Dark es lo que la separa del velo: la caja da 1,43:1 contra el fondo velado y el borde, 5,78:1. |
-| `modal.success.text.default` | color | `text.body.default` | #081754 | #E3E3E3 | Texto de la descripción. |
+| `modal.success.text.default` | color | `text.body.default` | #081754 | #E3E3E3 | Texto escrito directamente en el contenido. |
 | `modal.success.icon.default` | color | `icon.states.success.strong` | #079E41 | #6DE99C | Icono del tipo, delante del título. |
 | `modal.warning.bg.default` | color | `surface.raised` | #FFFFFF | #2E2E2E | Fondo de la caja. |
 | `modal.warning.border.default` | color | `border.default` | #8C8C8C | #8C8C8C | Borde de la caja. En Coppel Dark es lo que la separa del velo: la caja da 1,43:1 contra el fondo velado y el borde, 5,78:1. |
-| `modal.warning.text.default` | color | `text.body.default` | #081754 | #E3E3E3 | Texto de la descripción. |
+| `modal.warning.text.default` | color | `text.body.default` | #081754 | #E3E3E3 | Texto escrito directamente en el contenido. |
 | `modal.warning.icon.default` | color | `icon.states.warning.strong` | #CA7B12 | #FFC06B | Icono del tipo, delante del título. |
 | `modal.error.bg.default` | color | `surface.raised` | #FFFFFF | #2E2E2E | Fondo de la caja. |
 | `modal.error.border.default` | color | `border.default` | #8C8C8C | #8C8C8C | Borde de la caja. En Coppel Dark es lo que la separa del velo: la caja da 1,43:1 contra el fondo velado y el borde, 5,78:1. |
-| `modal.error.text.default` | color | `text.body.default` | #081754 | #E3E3E3 | Texto de la descripción. |
+| `modal.error.text.default` | color | `text.body.default` | #081754 | #E3E3E3 | Texto escrito directamente en el contenido. |
 | `modal.error.icon.default` | color | `icon.states.error.strong` | #D43328 | #FF8E85 | Icono del tipo, delante del título. |
 | `modal.title.text.default` | color | `text.heading.default` | #081754 | #E3E3E3 | Color del título. |
 | `modal.title.typography` | typography | `typography.subheader.1` | Sharp Sans Disp No2 · 20px / 1.3 · 600 | Sharp Sans Disp No2 · 20px / 1.3 · 600 | Estilo del título: subheader 1, que en el móvil baja de tamaño. |
+| `modal.description.text.default` | color | `text.body.secondary` | #4A4A4A | #B5B5B5 | Color de la descripción: más claro que el título, para que se lean como dos niveles. |
 | `modal.description.typography` | typography | `typography.body.md` | Sharp Sans Disp No2 · 14px / 1.5 · 400 | Sharp Sans Disp No2 · 14px / 1.5 · 400 | Estilo de la descripción. |
 | `modal.scrim.bg.default` | color | `surface.overlay` | #000000 · 50 % | #000000 · 50 % | Color del velo. |
 | `modal.scrim.layer` | number | `layer.overlay` | 1300 | 1300 | Orden de apilado del velo. |
@@ -243,7 +244,8 @@ Guía de voz: contenido/escritura. Límites: `title`, como mucho 6 palabras.
 | Pareja | Coppel Light | Coppel Dark | Mínimo |
 |---|---|---|---|
 | Título (`text.heading.default`) | 16,65:1 | 10,58:1 | 4,5:1 |
-| Descripción (`text.body.default`) | 16,65:1 | 10,58:1 | 4,5:1 |
+| Descripción (`text.body.secondary`) | 8,86:1 | 6,62:1 | 4,5:1 |
+| Texto del contenido (`text.body.default`) | 16,65:1 | 10,58:1 | 4,5:1 |
 | Icono `info` | 4,76:1 | 6,89:1 | 3:1 |
 | Icono `success` | 3,51:1 | 8,91:1 | 3:1 |
 | Icono `warning` | 3,31:1 | 8,41:1 | 3:1 |
@@ -446,7 +448,7 @@ Sus propiedades salen del contrato con las reglas de `scripts/dsdd-figma-spec-co
 
 Si el máster se aparta de estas reglas, la diferencia se declara en el `informe-figma.md` del componente: manda el máster, y esta tabla no se corrige a mano.
 
-Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `modal`: 38 variables, una por token de «Tokens autorizados» salvo los 3 que son sombra o tipografía compuesta, que en Figma son estilos de Foundations. Nunca a un semántico ni a un valor suelto.
+Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `modal`: 39 variables, una por token de «Tokens autorizados» salvo los 3 que son sombra o tipografía compuesta, que en Figma son estilos de Foundations. Nunca a un semántico ni a un valor suelto.
 
 ## Pruebas
 
@@ -476,6 +478,9 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 18/11/2026 · **El ejemplo nombra el elemento**: «¿Eliminar “Sala Oslo”?»; «este producto» queda para cuando no hay un nombre corto que dar (CDS-T47; decisión del responsable del DSDD).
 - 25/11/2026 · **En la web móvil, elegir entre opciones o filtrar es un Drawer** (CDS-T57). El Drawer es el panel de web, que por debajo del punto de corte `md` sube desde abajo como el BottomSheet de las apps. En las apps sigue siendo el BottomSheet.
 - 04/12/2026 · **El título nombra la tarea del botón que lo abrió** (UX Movement, «Tarjeta de acción del panel de control», 02/12/2026; contrastado con Carbon y Atlassian). Carbon pide la etiqueta del botón como título del modal; Atlassian, que el botón principal refleje el título. Se pide el mismo verbo y el mismo objeto, no las mismas palabras: el título se conjuga o nombra el elemento. Igual en el Modal, el Drawer y el BottomSheet, que son la misma familia de superficies.
+- 16/12/2026 · **La descripción, en `text.body.secondary`** (CDS-T76, evaluación de Iván), con su token `modal.description.text`: con el color del título, los dos niveles se leían igual. El contenido conserva `modal.<variante>.text`.
+- 16/12/2026 · **El botón rojo, solo para borrar, y un ejemplo propio por tipo** (CDS-T76, evaluación de Iván). En Figma los cinco tipos enseñaban «Sí, eliminar» en `danger`, y parecía que el Modal lo llevara siempre. Ahora cada tipo enseña su caso, con la principal en `primary` y la secundaria en `secondary`, que en Figma era `secondary-neutral`.
+- 16/12/2026 · **El icono, delante del título y solo el de su tipo** (CDS-T76): encima y centrado pediría centrar también el texto, que ya se descartó el 14/11/2026. No se elige otro, para que cada color e icono signifiquen siempre lo mismo.
 
 ## Preguntas abiertas
 
@@ -487,10 +492,11 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 |---|---|---|---|
 | 0.1.0 | 14/11/2026 | Beta | Primera versión, desde el Modal de Web y los de las apps |
 | 0.3.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.6.0 | 16/12/2026 | Beta | La descripción, en su token `modal.description.text`, más clara que el título (CDS-T76) |
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/modal/modal.contrato.json`, con SHA-1 `c4c460da922e88474a2d1c77fe34cb7ef28cc263`.
+Contenido íntegro de `componentes/modal/modal.contrato.json`, con SHA-1 `06800f3cef799143d11e18b2865a5859bedfab65`.
 
 ```json
 {
@@ -498,7 +504,7 @@ Contenido íntegro de `componentes/modal/modal.contrato.json`, con SHA-1 `c4c460
   "schemaVersion": "1.0.0",
   "id": "modal",
   "name": "Modal",
-  "version": "0.5.4",
+  "version": "0.6.0",
   "category": "containers",
   "description": "Detiene lo que se está haciendo para pedir una decisión, enseñar algo que no puede esperar o dar una ayuda que la persona pide y no cabe en la pantalla, en una caja encima de la pantalla que bloquea lo de detrás hasta que se cierra.",
   "owner": "Equipo DSDD",
@@ -732,7 +738,7 @@ Contenido íntegro de `componentes/modal/modal.contrato.json`, con SHA-1 `c4c460
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/modal/modal.contrato.json` | `c4c460da922e88474a2d1c77fe34cb7ef28cc263` |
-| `componentes/modal/modal.guia.md` | `1ebf2b48592c776c022a93aad1d405727fab50b3` |
-| `componentes/modal/modal.web.md` | `681d6df5c561e5f56db9f8c6535eb46e495854d0` |
-| `tokens/componentes/modal.tokens.json` | `6e67e852e3cff2625b54b513a88430bc86262446` |
+| `componentes/modal/modal.contrato.json` | `06800f3cef799143d11e18b2865a5859bedfab65` |
+| `componentes/modal/modal.guia.md` | `f08652b787ba9bccb00b38cf1df29a0a8ebaa532` |
+| `componentes/modal/modal.web.md` | `95e66b9119dceca2105da64ed76ec544e4bcaec0` |
+| `tokens/componentes/modal.tokens.json` | `6abb98042e2bad643d618099023f4add9609d531` |

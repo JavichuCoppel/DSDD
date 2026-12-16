@@ -126,7 +126,7 @@ import { IconChevronUp, IconChevronDown, IconDownload } from './iconos'
         </button>
       </Table.ColumnHeader>
       <Table.ColumnHeader scope="col" textAlign="end">Importe</Table.ColumnHeader>
-      <Table.ColumnHeader scope="col"><span className="sr-only">Acciones</span></Table.ColumnHeader>
+      <Table.ColumnHeader scope="col" textAlign="end">Acciones</Table.ColumnHeader>
     </Table.Row>
   </Table.Header>
   <Table.Body>
@@ -154,3 +154,4 @@ import { IconChevronUp, IconChevronDown, IconDownload } from './iconos'
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 19/11/2026 | Beta | Primera versión, desde la Table de producción como inventario de casos: semántica nativa, orden, selección con Checkbox, acciones con IconButton, carga con Skeleton, pie con Pagination y vista apilada en el teléfono |
+| 0.2.0 | 16/12/2026 | Beta | La columna de acciones, con su título a la vista (CDS-T76) |

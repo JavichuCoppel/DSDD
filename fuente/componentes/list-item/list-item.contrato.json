@@ -3,7 +3,7 @@
   "schemaVersion": "1.0.0",
   "id": "list-item",
   "name": "ListItem",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "category": "containers",
   "description": "Presenta una fila de una lista con su título y su texto de apoyo, y si hace falta un icono, un Avatar o una Image al inicio y una flecha, una casilla o un interruptor al final; si se pulsa, se pulsa entera.",
   "owner": "Equipo DSDD",

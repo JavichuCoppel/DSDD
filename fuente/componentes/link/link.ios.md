@@ -77,7 +77,7 @@ technologies:
 
 ```swift
 Link(destination: URL(string: "coppel://marcas")!) {
-    HStack(spacing: DSTokens.Link.gap) {
+    HStack(spacing: DsTokens.linkGap) {
         Text("Descubre todas las marcas").underline()
         Image(dsIcon: .chevronRight).accessibilityHidden(true)
     }

@@ -66,7 +66,7 @@ error icon title close: Error
 | `warning` | `alert-warning` | Algo puede salir mal si se sigue. |
 | `error` | `alert-info` | Algo falló y hay que decidir qué hacer. |
 
-Los tamaños (`config.size`) no son jerarquía: `sm` para una confirmación, `md` para un aviso o un formulario corto y `lg` para un resumen con imagen. Las acciones llevan su jerarquía en sus Button.
+Los tamaños (`config.size`) no son jerarquía: `sm` para una confirmación, `md` para un aviso o un formulario corto y `lg` para un resumen con imagen. Las acciones llevan su jerarquía en sus Button: la principal es `primary` en los cinco tipos, y `danger` solo si borra algo. Que el tipo sea `error` o `warning` no la pone en rojo: «Intentar de nuevo» no borra nada. La secundaria es `secondary`.
 
 ## Anatomía
 
@@ -79,8 +79,8 @@ success icon title close: Agregado al carrito
 3. **Icono** (`status-icon`): solo en `info`, `success`, `warning` y `error`, delante del título, de `modal.icon-size` y con `modal.<variante>.icon`.
 4. **Título** (`title`): `data.title`, con `modal.title.typography` y `modal.title.text`. Es el nombre accesible.
 5. **Cerrar** (`close`): con `config.dismissible`, arriba a la derecha. Es un IconButton `tertiary-neutral` de tamaño `md`, con sus tokens (`icon-button.tertiary-neutral.*`). Icono, título y cerrar se separan `modal.header-gap`.
-6. **Descripción** (`description`): `data.description`, con `modal.description.typography` y `modal.<variante>.text`.
-7. **Contenido** (`content`): lo que pone quien usa el componente. Es lo único que se desplaza si la caja no cabe en la pantalla.
+6. **Descripción** (`description`): `data.description`, con `modal.description.typography` y `modal.description.text`, más clara que el título.
+7. **Contenido** (`content`): lo que pone quien usa el componente. El texto escrito directamente en él va en `modal.<variante>.text`. Es lo único que se desplaza si la caja no cabe en la pantalla.
 8. **Acciones** (`actions`): los Button de la decisión, separados `modal.actions-gap`.
 
 ## Estados
@@ -109,7 +109,8 @@ Con movimiento reducido del sistema, la caja aparece sin desplazarse.
 | Pareja | Coppel Light | Coppel Dark | Mínimo |
 |---|---|---|---|
 | Título (`text.heading.default`) | 16,65:1 | 10,58:1 | 4,5:1 |
-| Descripción (`text.body.default`) | 16,65:1 | 10,58:1 | 4,5:1 |
+| Descripción (`text.body.secondary`) | 8,86:1 | 6,62:1 | 4,5:1 |
+| Texto del contenido (`text.body.default`) | 16,65:1 | 10,58:1 | 4,5:1 |
 | Icono `info` | 4,76:1 | 6,89:1 | 3:1 |
 | Icono `success` | 3,51:1 | 8,91:1 | 3:1 |
 | Icono `warning` | 3,31:1 | 8,41:1 | 3:1 |
@@ -144,3 +145,6 @@ Con movimiento reducido del sistema, la caja aparece sin desplazarse.
 - 18/11/2026 · **El ejemplo nombra el elemento**: «¿Eliminar “Sala Oslo”?»; «este producto» queda para cuando no hay un nombre corto que dar (CDS-T47; decisión del responsable del DSDD).
 - 25/11/2026 · **En la web móvil, elegir entre opciones o filtrar es un Drawer** (CDS-T57). El Drawer es el panel de web, que por debajo del punto de corte `md` sube desde abajo como el BottomSheet de las apps. En las apps sigue siendo el BottomSheet.
 - 04/12/2026 · **El título nombra la tarea del botón que lo abrió** (UX Movement, «Tarjeta de acción del panel de control», 02/12/2026; contrastado con Carbon y Atlassian). Carbon pide la etiqueta del botón como título del modal; Atlassian, que el botón principal refleje el título. Se pide el mismo verbo y el mismo objeto, no las mismas palabras: el título se conjuga o nombra el elemento. Igual en el Modal, el Drawer y el BottomSheet, que son la misma familia de superficies.
+- 16/12/2026 · **La descripción, en `text.body.secondary`** (CDS-T76, evaluación de Iván), con su token `modal.description.text`: con el color del título, los dos niveles se leían igual. El contenido conserva `modal.<variante>.text`.
+- 16/12/2026 · **El botón rojo, solo para borrar, y un ejemplo propio por tipo** (CDS-T76, evaluación de Iván). En Figma los cinco tipos enseñaban «Sí, eliminar» en `danger`, y parecía que el Modal lo llevara siempre. Ahora cada tipo enseña su caso, con la principal en `primary` y la secundaria en `secondary`, que en Figma era `secondary-neutral`.
+- 16/12/2026 · **El icono, delante del título y solo el de su tipo** (CDS-T76): encima y centrado pediría centrar también el texto, que ya se descartó el 14/11/2026. No se elige otro, para que cada color e icono signifiquen siempre lo mismo.

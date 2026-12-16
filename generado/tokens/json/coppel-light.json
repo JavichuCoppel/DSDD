@@ -304,6 +304,36 @@
     "alias": "font.line-height.130",
     "descripcion": "Interlineado del título, que puede ocupar varias líneas."
   },
+  "accordion-item.panel.text.default": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.2902,
+        0.2902,
+        0.2902
+      ],
+      "hex": "#4A4A4A",
+      "alpha": 1
+    },
+    "alias": "color.grey.700",
+    "descripcion": "Color del texto del panel: más claro que el título, para que se lean como dos niveles."
+  },
+  "accordion-item.panel.text.disabled": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.6275,
+        0.6275,
+        0.6275
+      ],
+      "hex": "#A0A0A0",
+      "alpha": 1
+    },
+    "alias": "color.grey.400",
+    "descripcion": "Color del texto del panel de una sección abierta y deshabilitada."
+  },
   "accordion-item.radius": {
     "tipo": "dimension",
     "valor": {
@@ -4120,6 +4150,15 @@
     "alias": "space.8",
     "descripcion": "Relleno de arriba, encima del asa."
   },
+  "bottom-sheet.padding-top-without-handle": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 24,
+      "unit": "px"
+    },
+    "alias": "space.24",
+    "descripcion": "Relleno de arriba cuando la hoja no lleva asa: el mismo que abajo."
+  },
   "bottom-sheet.radius": {
     "tipo": "dimension",
     "valor": {
@@ -7571,15 +7610,15 @@
     "valor": {
       "colorSpace": "srgb",
       "components": [
-        0.0314,
-        0.0902,
-        0.3294
+        0.2902,
+        0.2902,
+        0.2902
       ],
-      "hex": "#081754",
+      "hex": "#4A4A4A",
       "alpha": 1
     },
-    "alias": "color.navy.600",
-    "descripcion": "Color del texto de apoyo."
+    "alias": "color.grey.700",
+    "descripcion": "Color del texto de apoyo: más claro que el título, para que se lean como dos niveles."
   },
   "coachmark.description.typography": {
     "tipo": "typography",
@@ -11915,6 +11954,15 @@
     },
     "alias": "space.8",
     "descripcion": "Relleno de arriba, encima del asa."
+  },
+  "drawer.bottom.padding-top-without-handle": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 24,
+      "unit": "px"
+    },
+    "alias": "space.24",
+    "descripcion": "Relleno de arriba cuando la hoja no lleva asa: el mismo que abajo."
   },
   "drawer.gap": {
     "tipo": "dimension",
@@ -16439,6 +16487,12 @@
     "alias": "font.line-height.150",
     "descripcion": ""
   },
+  "list-item.overline-font-weight": {
+    "tipo": "fontWeight",
+    "valor": 600,
+    "alias": "font.weight.semibold",
+    "descripcion": "El texto superior, en seminegrita: con su tamaño, lo distingue de la descripción, que va en el mismo color."
+  },
   "list-item.radius": {
     "tipo": "dimension",
     "valor": {
@@ -16452,7 +16506,7 @@
     "tipo": "fontWeight",
     "valor": 400,
     "alias": "font.weight.regular",
-    "descripcion": "El texto superior, la descripción y el dato final."
+    "descripcion": "La descripción y el dato final."
   },
   "list-item.secondary.text.active": {
     "tipo": "color",
@@ -16559,6 +16613,15 @@
     "alias": "space.56",
     "descripcion": ""
   },
+  "list-item.size.lg.overline-font-size": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 12,
+      "unit": "px"
+    },
+    "alias": "font.size.12",
+    "descripcion": ""
+  },
   "list-item.size.lg.padding-horizontal": {
     "tipo": "dimension",
     "valor": {
@@ -16629,6 +16692,15 @@
       "unit": "px"
     },
     "alias": "space.48",
+    "descripcion": ""
+  },
+  "list-item.size.md.overline-font-size": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 12,
+      "unit": "px"
+    },
+    "alias": "font.size.12",
     "descripcion": ""
   },
   "list-item.size.md.padding-horizontal": {
@@ -16703,6 +16775,15 @@
     "alias": "space.40",
     "descripcion": "Lado de la Image cuadrada del inicio."
   },
+  "list-item.size.sm.overline-font-size": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 12,
+      "unit": "px"
+    },
+    "alias": "font.size.12",
+    "descripcion": "El texto superior: el tamaño más pequeño de la fila."
+  },
   "list-item.size.sm.padding-horizontal": {
     "tipo": "dimension",
     "valor": {
@@ -16728,7 +16809,7 @@
       "unit": "px"
     },
     "alias": "font.size.12",
-    "descripcion": "El texto superior, la descripción y el dato final."
+    "descripcion": "La descripción y el dato final."
   },
   "list-item.text.active": {
     "tipo": "color",
@@ -16871,7 +16952,22 @@
       "alpha": 1
     },
     "alias": "color.navy.600",
-    "descripcion": "Texto de la descripción."
+    "descripcion": "Texto escrito directamente en el contenido."
+  },
+  "modal.description.text.default": {
+    "tipo": "color",
+    "valor": {
+      "colorSpace": "srgb",
+      "components": [
+        0.2902,
+        0.2902,
+        0.2902
+      ],
+      "hex": "#4A4A4A",
+      "alpha": 1
+    },
+    "alias": "color.grey.700",
+    "descripcion": "Color de la descripción: más claro que el título, para que se lean como dos niveles."
   },
   "modal.description.typography": {
     "tipo": "typography",
@@ -16954,7 +17050,7 @@
       "alpha": 1
     },
     "alias": "color.navy.600",
-    "descripcion": "Texto de la descripción."
+    "descripcion": "Texto escrito directamente en el contenido."
   },
   "modal.gap": {
     "tipo": "dimension",
@@ -17041,7 +17137,7 @@
       "alpha": 1
     },
     "alias": "color.navy.600",
-    "descripcion": "Texto de la descripción."
+    "descripcion": "Texto escrito directamente en el contenido."
   },
   "modal.layer": {
     "tipo": "number",
@@ -17227,7 +17323,7 @@
       "alpha": 1
     },
     "alias": "color.navy.600",
-    "descripcion": "Texto de la descripción."
+    "descripcion": "Texto escrito directamente en el contenido."
   },
   "modal.title.text.default": {
     "tipo": "color",
@@ -17356,7 +17452,7 @@
       "alpha": 1
     },
     "alias": "color.navy.600",
-    "descripcion": "Texto de la descripción."
+    "descripcion": "Texto escrito directamente en el contenido."
   },
   "motion.duration.base": {
     "tipo": "duration",
@@ -29354,6 +29450,15 @@
     "alias": "easing.ease",
     "descripcion": ""
   },
+  "table-row.actions.padding-vertical": {
+    "tipo": "dimension",
+    "valor": {
+      "value": 4,
+      "unit": "px"
+    },
+    "alias": "space.4",
+    "descripcion": "Relleno arriba y abajo de las acciones: los IconButton ya miden casi el alto de la fila."
+  },
   "table-row.border-width": {
     "tipo": "dimension",
     "valor": {
@@ -30003,7 +30108,7 @@
       "unit": "px"
     },
     "alias": "space.16",
-    "descripcion": "Entre el título y la tabla, y entre la tabla y el pie."
+    "descripcion": "Entre el título y la tabla, entre la tabla y el pie, y entre las líneas de carga."
   },
   "table.header.border-width": {
     "tipo": "dimension",

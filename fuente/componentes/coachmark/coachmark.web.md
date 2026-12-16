@@ -87,3 +87,4 @@ Coppel Dark se activa con `data-theme="dark"` en el elemento raíz del documento
 |---|---|---|---|
 | 0.1.0 | 15/11/2026 | Beta | Primera propuesta del componente |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.3.1 | 16/12/2026 | Beta | La descripción, más clara que el título (CDS-T76) |

@@ -158,7 +158,7 @@ fun DsModal(
                 Column(Modifier.padding(DsTokens.ModalPadding), verticalArrangement = Arrangement.spacedBy(DsTokens.ModalGap)) {
                     Cabecera(title, variant, dismissible, closeLabel, onClose)       // icono, título y DsIconButton de cerrar
                     Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
-                        description?.let { Text(it, style = DsType.bodyMd, color = variant.text) }
+                        description?.let { Text(it, style = DsType.bodyMd, color = DsTokens.ModalDescriptionTextDefault) }
                         content()
                     }
                     Column(verticalArrangement = Arrangement.spacedBy(DsTokens.ModalActionsGap), content = actions)
@@ -176,3 +176,4 @@ fun DsModal(
 | 0.1.0 | 14/11/2026 | Beta | Primera versión, desde el Modal y el Dialog de producción |
 | 0.3.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.3.1 | 09/12/2026 | Beta | Nombres de token del código de ejemplo, los que genera `herramientas/tokens` (CDS-T116, F3) |
+| 0.6.0 | 16/12/2026 | Beta | La descripción, en su token `modal.description.text`, más clara que el título (CDS-T76) |

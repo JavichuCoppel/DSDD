@@ -401,7 +401,7 @@ struct DSTag: View {
                 if let swatch { muestra(Circle().fill(swatch)) }
                 else if let swatchImage {
                     muestra(AsyncImage(url: swatchImage) { fase in
-                        if let imagen = fase.image { imagen.resizable().scaledToFill() } else { DSTokens.tagSwatchPlaceholder }
+                        if let imagen = fase.image { imagen.resizable().scaledToFill() } else { DsTokens.tagSwatchPlaceholder }
                     })
                 }
                 else if let icon, !(isSelected && !removable) { icon.accessibilityHidden(true) }
@@ -416,8 +416,8 @@ struct DSTag: View {
 
     private func muestra(_ relleno: some View) -> some View {
         relleno.frame(width: size.iconSize, height: size.iconSize).clipShape(Circle())
-            .overlay(Circle().stroke(DSTokens.tagSwatchBorder, lineWidth: DSTokens.tagBorderWidth))
-            .opacity(isEnabled ? 1 : DSTokens.tagSwatchDisabledOpacity)
+            .overlay(Circle().stroke(DsTokens.tagSwatchBorder, lineWidth: DsTokens.tagBorderWidth))
+            .opacity(isEnabled ? 1 : DsTokens.tagSwatchDisabledOpacity)
             .accessibilityHidden(true)
     }
 }
@@ -777,5 +777,5 @@ Contenido íntegro de `componentes/tag/tag.contrato.json`, con SHA-1 `c512a1e9ac
 |---|---|
 | `componentes/tag/tag.contrato.json` | `c512a1e9ac7dbfac1c51dce5323583f45e277570` |
 | `componentes/tag/tag.guia.md` | `2cc408a693854bfe840a29a9ed3a5cf0e5fd1b9b` |
-| `componentes/tag/tag.ios.md` | `ed81c8cceef693f202a270e695a6f7b7de05a1f3` |
+| `componentes/tag/tag.ios.md` | `e714640ddfc647a16eb0b55f839e116c55aa9ebe` |
 | `tokens/componentes/tag.tokens.json` | `cc0e6c70f0ffeacf7bd92a4bbb9be4fd0a920aaa` |

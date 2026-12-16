@@ -345,13 +345,13 @@ struct DSBadge: View {
     var body: some View {
         // Sin caja: sin fondo, sin relleno lateral y con los colores de badge.plain.<variante>
         let plain = appearance == .plain
-        HStack(spacing: DSTokens.badgeGap) {
-            icon?.resizable().frame(width: DSTokens.badgeIconSize, height: DSTokens.badgeIconSize).foregroundStyle(plain ? variant.plainIcon : variant.icon).accessibilityHidden(true)
+        HStack(spacing: DsTokens.badgeGap) {
+            icon?.resizable().frame(width: DsTokens.badgeIconSize, height: DsTokens.badgeIconSize).foregroundStyle(plain ? variant.plainIcon : variant.icon).accessibilityHidden(true)
             Text(label).lineLimit(1).foregroundStyle(plain ? variant.plainText : variant.text)
         }
-        .padding(.horizontal, plain ? DSTokens.badgePlainPaddingHorizontal : DSTokens.badgePaddingHorizontal)
-        .padding(.vertical, DSTokens.badgePaddingVertical)
-        .background(plain ? Color.clear : variant.bg, in: RoundedRectangle(cornerRadius: DSTokens.badgeRadius))
+        .padding(.horizontal, plain ? DsTokens.badgePlainPaddingHorizontal : DsTokens.badgePaddingHorizontal)
+        .padding(.vertical, DsTokens.badgePaddingVertical)
+        .background(plain ? Color.clear : variant.bg, in: RoundedRectangle(cornerRadius: DsTokens.badgeRadius))
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isStaticText)
     }
@@ -601,5 +601,5 @@ Contenido íntegro de `componentes/badge/badge.contrato.json`, con SHA-1 `4f5716
 |---|---|
 | `componentes/badge/badge.contrato.json` | `4f5716185f0a811c6c4e52fcb2044062e6128b07` |
 | `componentes/badge/badge.guia.md` | `8c5365d935341b5a36375baae77053a8ffc9d87d` |
-| `componentes/badge/badge.ios.md` | `7d905322ccdc157f7429b25e64bc8ca1896dc64c` |
+| `componentes/badge/badge.ios.md` | `fd6518087b69f4c65e55ad85abf3477389dab720` |
 | `tokens/componentes/badge.tokens.json` | `ad3502599265891814b577e7762014bddd690518` |

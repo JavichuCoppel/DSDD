@@ -4,6 +4,22 @@ Lo escribe `npm run semver -- --escribir vX.Y.Z` antes de cada tag: qué cambió
 componente y subrutas del paquete) y qué versión exigía. La historia contada de cada versión está en Novedades
 (`fuente/paginas/empezar/novedades.md`).
 
+## v11.5.0 (16/12/2026)
+
+Desde v11.4.0; exigía MINOR.
+
+- MINOR · token nuevo: `accordion-item.panel.text.default`
+- MINOR · token nuevo: `accordion-item.panel.text.disabled`
+- MINOR · token nuevo: `bottom-sheet.padding-top-without-handle`
+- MINOR · token nuevo: `drawer.bottom.padding-top-without-handle`
+- MINOR · token nuevo: `list-item.size.sm.overline-font-size`
+- MINOR · token nuevo: `list-item.size.md.overline-font-size`
+- MINOR · token nuevo: `list-item.size.lg.overline-font-size`
+- MINOR · token nuevo: `list-item.overline-font-weight`
+- MINOR · token nuevo: `modal.description.text.default`
+- MINOR · token nuevo: `table-row.actions.padding-vertical`
+- PATCH · valor cambiado: `coachmark.description.text`
+
 ## v11.4.0 (16/12/2026)
 
 Desde v11.3.0; exigía MINOR.

@@ -281,7 +281,7 @@ Estado en iOS según el contrato: `beta`.
 
 ## Ejemplos de uso
 
-> **Ejemplos de referencia, sin compilar.** Los nombres salen de los tokens (`avatar.bg.default` → `DSTokens.avatarBgDefault`).
+> **Ejemplos de referencia, sin compilar.** Los nombres salen de los tokens (`avatar.bg.default` → `DsTokens.avatarBgDefault`).
 
 #### SwiftUI · Uso
 
@@ -307,11 +307,11 @@ struct DSAvatar: View {
         ZStack(alignment: .bottomTrailing) {
             AsyncImage(url: src) { foto in foto.resizable().scaledToFill() } placeholder: { respaldo }
                 .frame(width: size.box, height: size.box)
-                .background(DSTokens.avatarBgDefault)
+                .background(DsTokens.avatarBgDefault)
                 .clipShape(Circle())
             if status != .none {
                 Circle().fill(status.relleno)
-                    .overlay(Circle().stroke(DSTokens.avatarStatusRing, lineWidth: DSTokens.avatarStatusRingWidth))
+                    .overlay(Circle().stroke(DsTokens.avatarStatusRing, lineWidth: DsTokens.avatarStatusRingWidth))
                     .frame(width: size.punto, height: size.punto)
             }
         }
@@ -322,8 +322,8 @@ struct DSAvatar: View {
     }
 
     @ViewBuilder private var respaldo: some View {
-        if let name { Text(iniciales(name)).font(size.fuenteIniciales).foregroundStyle(DSTokens.avatarTextDefault) }
-        else { Image("user-profile").foregroundStyle(DSTokens.avatarIconDefault).frame(width: size.icono, height: size.icono) }
+        if let name { Text(iniciales(name)).font(size.fuenteIniciales).foregroundStyle(DsTokens.avatarTextDefault) }
+        else { Image("user-profile").foregroundStyle(DsTokens.avatarIconDefault).frame(width: size.icono, height: size.icono) }
     }
 }
 ```
@@ -553,5 +553,5 @@ Contenido íntegro de `componentes/avatar/avatar.contrato.json`, con SHA-1 `2ad5
 |---|---|
 | `componentes/avatar/avatar.contrato.json` | `2ad5f15afe29c0de3ec93a458da200255c1b2ee5` |
 | `componentes/avatar/avatar.guia.md` | `08dcbaeeeb0092a15c4e88157a3adffe9e43d8d8` |
-| `componentes/avatar/avatar.ios.md` | `2faacfad7ae79ed1bd74f4312a33dc82145a4b7a` |
+| `componentes/avatar/avatar.ios.md` | `a4752940adc047012b16021b534125b93ff67892` |
 | `tokens/componentes/avatar.tokens.json` | `af6368d5ddd8a6fb7a8cf8f142eea0868fef6062` |

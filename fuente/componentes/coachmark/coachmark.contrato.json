@@ -3,7 +3,7 @@
   "schemaVersion": "1.0.0",
   "id": "coachmark",
   "name": "Coachmark",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "category": "containers",
   "description": "Tarjeta flotante anclada a un elemento de la pantalla que guía a quien lo usa por una función nueva, paso a paso. No bloquea la pantalla ni requiere una decisión; se cierra cuando se completa el recorrido o se descarta.",
   "owner": "Equipo DSDD",

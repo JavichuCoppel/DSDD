@@ -4,7 +4,7 @@
     {
       "id": "accordion",
       "nombre": "Accordion",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "categoria": "containers",
       "descripcion": "Agrupa contenido largo en secciones apiladas que la persona abre y cierra desde su cabecera, para ver solo lo que le interesa.",
       "plataformas": {
@@ -24,7 +24,7 @@
     {
       "id": "accordion-item",
       "nombre": "AccordionItem",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "categoria": "containers",
       "descripcion": "Muestra una sección de un Accordion: una cabecera que se pulsa para abrirla o cerrarla y el panel con su contenido.",
       "plataformas": {
@@ -164,7 +164,7 @@
     {
       "id": "bottom-sheet",
       "nombre": "BottomSheet",
-      "version": "0.3.1",
+      "version": "0.4.0",
       "categoria": "containers",
       "descripcion": "Muestra opciones, un formulario corto o el detalle de algo sin salir de la pantalla, en una hoja que sube desde el borde inferior y bloquea lo de detrás hasta que se cierra.",
       "plataformas": {
@@ -223,7 +223,7 @@
     {
       "id": "card",
       "nombre": "Card",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "categoria": "containers",
       "descripcion": "Agrupa en una superficie el contenido que trata de una sola cosa, con cabecera, cuerpo y acciones que pone quien la usa, y puede llevar a esa cosa si se pulsa entera.",
       "plataformas": {
@@ -243,7 +243,7 @@
     {
       "id": "carousel",
       "nombre": "Carousel",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "categoria": "containers",
       "descripcion": "Enseña en el espacio de una sola pieza varias del mismo tipo (los banners de una campaña, las tarjetas de una selección de productos, las marcas de una categoría) y deja pasar de unas a otras con las flechas, con el gesto de deslizar o con el teclado.",
       "plataformas": {
@@ -303,7 +303,7 @@
     {
       "id": "coachmark",
       "nombre": "Coachmark",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "categoria": "containers",
       "descripcion": "Tarjeta flotante anclada a un elemento de la pantalla que guía a quien lo usa por una función nueva, paso a paso. No bloquea la pantalla ni requiere una decisión; se cierra cuando se completa el recorrido o se descarta.",
       "plataformas": {
@@ -383,7 +383,7 @@
     {
       "id": "description-list",
       "nombre": "DescriptionList",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "categoria": "containers",
       "descripcion": "Presenta los datos de una sola cosa en pares de término y valor, uno por fila: las especificaciones de un producto, el detalle de un pedido, los datos de Mi cuenta o el resumen de una compra.",
       "plataformas": {
@@ -444,7 +444,7 @@
     {
       "id": "divider",
       "nombre": "Divider",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "categoria": "containers",
       "descripcion": "Separa con una línea dos bloques de contenido o dos grupos de una misma pantalla.",
       "plataformas": {
@@ -464,7 +464,7 @@
     {
       "id": "drawer",
       "nombre": "Drawer",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "categoria": "containers",
       "descripcion": "Muestra los filtros de un listado, lo que se acaba de agregar al carrito o un formulario corto sin salir de la página, en un panel que entra desde el borde derecho, o desde abajo en una pantalla estrecha, y bloquea lo de detrás hasta que se cierra.",
       "plataformas": {
@@ -560,7 +560,7 @@
     {
       "id": "image",
       "nombre": "Image",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "categoria": "containers",
       "descripcion": "Muestra una foto o una ilustración en un marco de proporción fija, con su texto alternativo, y guarda su sitio mientras carga o si no llega.",
       "plataformas": {
@@ -600,7 +600,7 @@
     {
       "id": "list-item",
       "nombre": "ListItem",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "categoria": "containers",
       "descripcion": "Presenta una fila de una lista con su título y su texto de apoyo, y si hace falta un icono, un Avatar o una Image al inicio y una flecha, una casilla o un interruptor al final; si se pulsa, se pulsa entera.",
       "plataformas": {
@@ -620,7 +620,7 @@
     {
       "id": "modal",
       "nombre": "Modal",
-      "version": "0.5.4",
+      "version": "0.6.0",
       "categoria": "containers",
       "descripcion": "Detiene lo que se está haciendo para pedir una decisión, enseñar algo que no puede esperar o dar una ayuda que la persona pide y no cabe en la pantalla, en una caja encima de la pantalla que bloquea lo de detrás hasta que se cierra.",
       "plataformas": {
@@ -1124,7 +1124,7 @@
     {
       "id": "table",
       "nombre": "Table",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "categoria": "containers",
       "descripcion": "Ordena registros en filas y columnas para que se puedan leer, comparar, ordenar y seleccionar: cada fila es un registro y cada columna, un dato de todos ellos.",
       "plataformas": {
@@ -1161,7 +1161,7 @@
     {
       "id": "table-row",
       "nombre": "TableRow",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "categoria": "containers",
       "descripcion": "Muestra un registro de la Table en una fila, con un dato por columna. Nunca se usa suelta: vive en el cuerpo de la Table.",
       "plataformas": {

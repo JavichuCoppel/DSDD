@@ -85,6 +85,21 @@
         "$description": "Anillo de foco de teclado, por dentro de la cabecera."
       }
     },
+    "panel": {
+      "$description": "Panel: el texto que se escribe directamente en él. Los componentes que van dentro conservan sus tokens.",
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.body.secondary}",
+          "$description": "Color del texto del panel: más claro que el título, para que se lean como dos niveles."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.disabled}",
+          "$description": "Color del texto del panel de una sección abierta y deshabilitada."
+        }
+      }
+    },
     "focus-ring-width": {
       "$type": "dimension",
       "$value": "{focus.width}",

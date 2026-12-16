@@ -65,6 +65,11 @@ order vertical title link action divider: Detalle del pedido
 Dentro de la lista, una fila puede ir **destacada** (`config.emphasized` de su DescriptionListItem): el total de un resumen, una por
 lista como mucho.
 
+**Qué filas lleva.** Las que tenga esa cosa: ninguna es obligatoria ni hay un número fijo, y los datos de los ejemplos son un caso. El orden lo
+decide quien la usa, del dato que más se busca al que menos, y es el mismo en todas las pantallas que enseñan lo mismo.
+
+**Dentro de otro componente.** No lleva fondo ni borde: para agruparla, va en el cuerpo de una Card, en un Accordion o en un BottomSheet.
+
 ## Anatomía
 
 ```ejemplo
@@ -142,3 +147,4 @@ certifica.
   («Marca, Adidas») y dejar la acción aparte, que es lo que hacen `mergeDescendants` en Compose y `.combine` en SwiftUI (revisión del hilo
   principal, 20/11/2026).
 - 20/11/2026 · Todas estas decisiones son propuesta de /dsdd. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
+- 16/12/2026 · **Se aclara cómo se combina y qué cambia cada propiedad** (CDS-T76, evaluación de Iván): las filas, su orden y el contenedor los pone quien la usa. Horizontal y vertical no son dos aspectos del mismo caso: una es para valores cortos y la otra para los que pasan de una línea.

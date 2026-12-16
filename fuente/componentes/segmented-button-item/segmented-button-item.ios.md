@@ -57,7 +57,7 @@ technologies:
 
 ## Código
 
-> **Ejemplo de referencia, sin compilar.** Los colores salen de los tokens (`segmented-button-item.selected.bg.default` → `DSTokens.segmentedButtonItemSelectedBgDefault`).
+> **Ejemplo de referencia, sin compilar.** Los colores salen de los tokens (`segmented-button-item.selected.bg.default` → `DsTokens.segmentedButtonItemSelectedBgDefault`).
 
 ### SwiftUI · Segmento deshabilitado
 

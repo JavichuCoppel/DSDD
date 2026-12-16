@@ -87,13 +87,13 @@ struct DSBadge: View {
     var body: some View {
         // Sin caja: sin fondo, sin relleno lateral y con los colores de badge.plain.<variante>
         let plain = appearance == .plain
-        HStack(spacing: DSTokens.badgeGap) {
-            icon?.resizable().frame(width: DSTokens.badgeIconSize, height: DSTokens.badgeIconSize).foregroundStyle(plain ? variant.plainIcon : variant.icon).accessibilityHidden(true)
+        HStack(spacing: DsTokens.badgeGap) {
+            icon?.resizable().frame(width: DsTokens.badgeIconSize, height: DsTokens.badgeIconSize).foregroundStyle(plain ? variant.plainIcon : variant.icon).accessibilityHidden(true)
             Text(label).lineLimit(1).foregroundStyle(plain ? variant.plainText : variant.text)
         }
-        .padding(.horizontal, plain ? DSTokens.badgePlainPaddingHorizontal : DSTokens.badgePaddingHorizontal)
-        .padding(.vertical, DSTokens.badgePaddingVertical)
-        .background(plain ? Color.clear : variant.bg, in: RoundedRectangle(cornerRadius: DSTokens.badgeRadius))
+        .padding(.horizontal, plain ? DsTokens.badgePlainPaddingHorizontal : DsTokens.badgePaddingHorizontal)
+        .padding(.vertical, DsTokens.badgePaddingVertical)
+        .background(plain ? Color.clear : variant.bg, in: RoundedRectangle(cornerRadius: DsTokens.badgeRadius))
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isStaticText)
     }

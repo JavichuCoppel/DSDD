@@ -321,13 +321,13 @@ struct DSPrice: View {
     var discountPercent: Int? = nil
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: variant == .range ? DSTokens.priceRangeGap : DSTokens.priceGap) {
-            if variant == .pending { Text("Precio por confirmar").font(size.pendingFont).foregroundStyle(DSTokens.pricePendingTextDefault) }
+        HStack(alignment: .firstTextBaseline, spacing: variant == .range ? DsTokens.priceRangeGap : DsTokens.priceGap) {
+            if variant == .pending { Text("Precio por confirmar").font(size.pendingFont).foregroundStyle(DsTokens.pricePendingTextDefault) }
             else if let value { Text((negative && variant == .regular ? "-" : "") + value.formatted(mxn)).font(size.font).foregroundStyle(variant.color).lineLimit(1) }
             if variant == .range, let maxValue { Text("– \(maxValue.formatted(mxn))").font(size.font).foregroundStyle(variant.color).lineLimit(1) }
             if variant == .sale, let previousValue {
-                Text(previousValue, format: mxn).font(size.previousFont).strikethrough().foregroundStyle(DSTokens.pricePreviousTextDefault).lineLimit(1)
-                if let discountPercent { Text("-\(discountPercent)%").font(size.previousFont.weight(DSTokens.priceDiscountFontWeight)).foregroundStyle(DSTokens.priceDiscountTextDefault) }
+                Text(previousValue, format: mxn).font(size.previousFont).strikethrough().foregroundStyle(DsTokens.pricePreviousTextDefault).lineLimit(1)
+                if let discountPercent { Text("-\(discountPercent)%").font(size.previousFont.weight(DsTokens.priceDiscountFontWeight)).foregroundStyle(DsTokens.priceDiscountTextDefault) }
             }
         }
         .accessibilityElement(children: .ignore)
@@ -672,5 +672,5 @@ Contenido íntegro de `componentes/price/price.contrato.json`, con SHA-1 `5fae3c
 |---|---|
 | `componentes/price/price.contrato.json` | `5fae3c24747031c50d7c3e7936d150b34e23c065` |
 | `componentes/price/price.guia.md` | `c62c1d75efa138a348f9380bb633b2ded5d5093f` |
-| `componentes/price/price.ios.md` | `a09908e0a2e5cd4a8f3b1556f9bf902bb1920867` |
+| `componentes/price/price.ios.md` | `169aff6f21a1c3de286517de1bd16dd560f7448d` |
 | `tokens/componentes/price.tokens.json` | `a0efe037cdf5b5e93623a327ca8f8eb16dbc9b9a` |

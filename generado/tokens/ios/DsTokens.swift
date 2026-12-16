@@ -57,6 +57,10 @@ public enum DsTokens {
     public static var accordionItemHeaderTextHover: Color { Color("accordion-item.header.text.hover") }
     /// Interlineado del título, que puede ocupar varias líneas.
     public static let accordionItemLineHeight: Double = 1.3
+    /// Color del texto del panel: más claro que el título, para que se lean como dos niveles.
+    public static var accordionItemPanelTextDefault: Color { Color("accordion-item.panel.text.default") }
+    /// Color del texto del panel de una sección abierta y deshabilitada.
+    public static var accordionItemPanelTextDisabled: Color { Color("accordion-item.panel.text.disabled") }
     /// Radio de las esquinas del sombreado y del anillo de foco de la cabecera.
     public static let accordionItemRadius: CGFloat = 4
     /// Tamaño del título.
@@ -641,6 +645,8 @@ public enum DsTokens {
     public static let bottomSheetPaddingHorizontal: CGFloat = 16
     /// Relleno de arriba, encima del asa.
     public static let bottomSheetPaddingTop: CGFloat = 8
+    /// Relleno de arriba cuando la hoja no lleva asa: el mismo que abajo.
+    public static let bottomSheetPaddingTopWithoutHandle: CGFloat = 24
     /// Radio de las dos esquinas de arriba de la hoja; las de abajo van a escuadra.
     public static let bottomSheetRadius: CGFloat = 16
     /// Color del velo.
@@ -1105,7 +1111,7 @@ public enum DsTokens {
     public static var coachmarkCounterText: Color { Color("coachmark.counter.text") }
     /// Tipografía del contador.
     public static let coachmarkCounterTypography: DsTextStyle = DsTextStyle(size: 12, weight: .regular, lineHeight: 18, letterSpacing: 0, family: ["Sharp Sans Disp No2", "Poppins", "Arial", "sans-serif"])
-    /// Color del texto de apoyo.
+    /// Color del texto de apoyo: más claro que el título, para que se lean como dos niveles.
     public static var coachmarkDescriptionText: Color { Color("coachmark.description.text") }
     /// Tipografía del texto de apoyo.
     public static let coachmarkDescriptionTypography: DsTextStyle = DsTextStyle(size: 14, weight: .regular, lineHeight: 21, letterSpacing: 0, family: ["Sharp Sans Disp No2", "Poppins", "Arial", "sans-serif"])
@@ -1526,6 +1532,8 @@ public enum DsTokens {
     public static let drawerBottomPaddingHorizontal: CGFloat = 16
     /// Relleno de arriba, encima del asa.
     public static let drawerBottomPaddingTop: CGFloat = 8
+    /// Relleno de arriba cuando la hoja no lleva asa: el mismo que abajo.
+    public static let drawerBottomPaddingTopWithoutHandle: CGFloat = 24
     /// Separación entre la cabecera, el contenido y las acciones.
     public static let drawerGap: CGFloat = 16
     /// Separación entre el asa y la cabecera, en la hoja inferior.
@@ -2178,9 +2186,11 @@ public enum DsTokens {
     public static var listItemIconDefault: Color { Color("list-item.icon.default") }
     public static var listItemIconDisabled: Color { Color("list-item.icon.disabled") }
     public static let listItemLineHeight: Double = 1.5
+    /// El texto superior, en seminegrita: con su tamaño, lo distingue de la descripción, que va en el mismo color.
+    public static let listItemOverlineFontWeight: Font.Weight = .semibold
     /// Sin radio: la fila ocupa el ancho de su lista, y el radio, si lo hay, es el de la lista o el de la Card que la contiene.
     public static let listItemRadius: CGFloat = 0
-    /// El texto superior, la descripción y el dato final.
+    /// La descripción y el dato final.
     public static let listItemSecondaryFontWeight: Font.Weight = .regular
     /// Mientras se pulsa, el texto secundario pasa al color del título: sobre surface.states.active-subtle, text.body.secondary se queda por debajo de 4,5:1 en Coppel Light.
     public static var listItemSecondaryTextActive: Color { Color("list-item.secondary.text.active") }
@@ -2193,6 +2203,7 @@ public enum DsTokens {
     public static let listItemSizeLgHeight: CGFloat = 56
     public static let listItemSizeLgIcon: CGFloat = 24
     public static let listItemSizeLgMedia: CGFloat = 56
+    public static let listItemSizeLgOverlineFontSize: CGFloat = 12
     public static let listItemSizeLgPaddingHorizontal: CGFloat = 24
     public static let listItemSizeLgPaddingVertical: CGFloat = 16
     public static let listItemSizeLgSecondaryFontSize: CGFloat = 14
@@ -2202,6 +2213,7 @@ public enum DsTokens {
     public static let listItemSizeMdHeight: CGFloat = 56
     public static let listItemSizeMdIcon: CGFloat = 24
     public static let listItemSizeMdMedia: CGFloat = 48
+    public static let listItemSizeMdOverlineFontSize: CGFloat = 12
     public static let listItemSizeMdPaddingHorizontal: CGFloat = 16
     public static let listItemSizeMdPaddingVertical: CGFloat = 12
     public static let listItemSizeMdSecondaryFontSize: CGFloat = 14
@@ -2215,9 +2227,11 @@ public enum DsTokens {
     public static let listItemSizeSmIcon: CGFloat = 20
     /// Lado de la Image cuadrada del inicio.
     public static let listItemSizeSmMedia: CGFloat = 40
+    /// El texto superior: el tamaño más pequeño de la fila.
+    public static let listItemSizeSmOverlineFontSize: CGFloat = 12
     public static let listItemSizeSmPaddingHorizontal: CGFloat = 12
     public static let listItemSizeSmPaddingVertical: CGFloat = 8
-    /// El texto superior, la descripción y el dato final.
+    /// La descripción y el dato final.
     public static let listItemSizeSmSecondaryFontSize: CGFloat = 12
     public static var listItemTextActive: Color { Color("list-item.text.active") }
     /// El título.
@@ -2234,8 +2248,10 @@ public enum DsTokens {
     public static var modalDefaultBgDefault: Color { Color("modal.default.bg.default") }
     /// Borde de la caja. En Coppel Dark es lo que la separa del velo: la caja da 1,43:1 contra el fondo velado y el borde, 5,78:1.
     public static var modalDefaultBorderDefault: Color { Color("modal.default.border.default") }
-    /// Texto de la descripción.
+    /// Texto escrito directamente en el contenido.
     public static var modalDefaultTextDefault: Color { Color("modal.default.text.default") }
+    /// Color de la descripción: más claro que el título, para que se lean como dos niveles.
+    public static var modalDescriptionTextDefault: Color { Color("modal.description.text.default") }
     /// Estilo de la descripción.
     public static let modalDescriptionTypography: DsTextStyle = DsTextStyle(size: 14, weight: .regular, lineHeight: 21, letterSpacing: 0, family: ["Sharp Sans Disp No2", "Poppins", "Arial", "sans-serif"])
     /// Fondo de la caja.
@@ -2244,7 +2260,7 @@ public enum DsTokens {
     public static var modalErrorBorderDefault: Color { Color("modal.error.border.default") }
     /// Icono del tipo, delante del título.
     public static var modalErrorIconDefault: Color { Color("modal.error.icon.default") }
-    /// Texto de la descripción.
+    /// Texto escrito directamente en el contenido.
     public static var modalErrorTextDefault: Color { Color("modal.error.text.default") }
     /// Separación entre la cabecera, la descripción, el contenido y las acciones.
     public static let modalGap: CGFloat = 16
@@ -2258,7 +2274,7 @@ public enum DsTokens {
     public static var modalInfoBorderDefault: Color { Color("modal.info.border.default") }
     /// Icono del tipo, delante del título.
     public static var modalInfoIconDefault: Color { Color("modal.info.icon.default") }
-    /// Texto de la descripción.
+    /// Texto escrito directamente en el contenido.
     public static var modalInfoTextDefault: Color { Color("modal.info.text.default") }
     /// Orden de apilado de la caja, encima del velo.
     public static let modalLayer: Double = 1400
@@ -2288,7 +2304,7 @@ public enum DsTokens {
     public static var modalSuccessBorderDefault: Color { Color("modal.success.border.default") }
     /// Icono del tipo, delante del título.
     public static var modalSuccessIconDefault: Color { Color("modal.success.icon.default") }
-    /// Texto de la descripción.
+    /// Texto escrito directamente en el contenido.
     public static var modalSuccessTextDefault: Color { Color("modal.success.text.default") }
     /// Color del título.
     public static var modalTitleTextDefault: Color { Color("modal.title.text.default") }
@@ -2306,7 +2322,7 @@ public enum DsTokens {
     public static var modalWarningBorderDefault: Color { Color("modal.warning.border.default") }
     /// Icono del tipo, delante del título.
     public static var modalWarningIconDefault: Color { Color("modal.warning.icon.default") }
-    /// Texto de la descripción.
+    /// Texto escrito directamente en el contenido.
     public static var modalWarningTextDefault: Color { Color("modal.warning.text.default") }
     /// Por defecto: cambios de color, fondo y borde.
     public static let motionDurationBase: TimeInterval = 0.2
@@ -3857,6 +3873,8 @@ public enum DsTokens {
     public static var tableHeaderCellTextHover: Color { Color("table-header-cell.text.hover") }
     public static let tableHeaderCellTransitionDuration: TimeInterval = 0.1
     public static let tableHeaderCellTransitionEasing: DsEasing = DsEasing(0.25, 0.1, 0.25, 1)
+    /// Relleno arriba y abajo de las acciones: los IconButton ya miden casi el alto de la fila.
+    public static let tableRowActionsPaddingVertical: CGFloat = 4
     public static let tableRowBorderWidth: CGFloat = 1
     public static var tableRowDefaultBgActive: Color { Color("table-row.default.bg.active") }
     public static var tableRowDefaultBgDefault: Color { Color("table-row.default.bg.default") }
@@ -3931,7 +3949,7 @@ public enum DsTokens {
     public static let tableFontWeight: Font.Weight = .regular
     /// Entre el rango y el Pagination.
     public static let tableFooterGap: CGFloat = 16
-    /// Entre el título y la tabla, y entre la tabla y el pie.
+    /// Entre el título y la tabla, entre la tabla y el pie, y entre las líneas de carga.
     public static let tableGap: CGFloat = 16
     public static let tableHeaderBorderWidth: CGFloat = 1
     /// Línea bajo la cabecera: separa los títulos de las columnas de los datos, más marcada que la de entre filas.

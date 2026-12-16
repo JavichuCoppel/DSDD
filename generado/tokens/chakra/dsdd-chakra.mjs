@@ -891,9 +891,13 @@ export const dsddConfig = {
             "value": 600,
             "description": "El título, en seminegrita, como las etiquetas del Checkbox, del Radio y de la SelectionCard."
           },
+          "overline-font-weight": {
+            "value": 600,
+            "description": "El texto superior, en seminegrita: con su tamaño, lo distingue de la descripción, que va en el mismo color."
+          },
           "secondary-font-weight": {
             "value": 400,
-            "description": "El texto superior, la descripción y el dato final."
+            "description": "La descripción y el dato final."
           }
         },
         "number-field": {
@@ -1465,6 +1469,10 @@ export const dsddConfig = {
             "value": "0.5rem",
             "description": "Relleno de arriba, encima del asa."
           },
+          "padding-top-without-handle": {
+            "value": "1.5rem",
+            "description": "Relleno de arriba cuando la hoja no lleva asa: el mismo que abajo."
+          },
           "top-margin": {
             "value": "3.5rem",
             "description": "Distancia mínima de la hoja al borde de arriba de la pantalla cuando el contenido la llena: lo de detrás se sigue viendo."
@@ -1976,6 +1984,10 @@ export const dsddConfig = {
             "padding-top": {
               "value": "0.5rem",
               "description": "Relleno de arriba, encima del asa."
+            },
+            "padding-top-without-handle": {
+              "value": "1.5rem",
+              "description": "Relleno de arriba cuando la hoja no lleva asa: el mismo que abajo."
             }
           },
           "gap": {
@@ -3595,6 +3607,12 @@ export const dsddConfig = {
           }
         },
         "table-row": {
+          "actions": {
+            "padding-vertical": {
+              "value": "0.25rem",
+              "description": "Relleno arriba y abajo de las acciones: los IconButton ya miden casi el alto de la fila."
+            }
+          },
           "description-gap": {
             "value": "0.125rem",
             "description": "Entre el dato principal y el secundario de una celda combinada."
@@ -3654,7 +3672,7 @@ export const dsddConfig = {
           },
           "gap": {
             "value": "1rem",
-            "description": "Entre el título y la tabla, y entre la tabla y el pie."
+            "description": "Entre el título y la tabla, entre la tabla y el pie, y entre las líneas de carga."
           },
           "size": {
             "md": {
@@ -6505,6 +6523,9 @@ export const dsddConfig = {
               "font-size": {
                 "value": "1rem"
               },
+              "overline-font-size": {
+                "value": "0.75rem"
+              },
               "secondary-font-size": {
                 "value": "0.875rem"
               }
@@ -6512,6 +6533,9 @@ export const dsddConfig = {
             "md": {
               "font-size": {
                 "value": "1rem"
+              },
+              "overline-font-size": {
+                "value": "0.75rem"
               },
               "secondary-font-size": {
                 "value": "0.875rem"
@@ -6522,9 +6546,13 @@ export const dsddConfig = {
                 "value": "0.875rem",
                 "description": "El título."
               },
+              "overline-font-size": {
+                "value": "0.75rem",
+                "description": "El texto superior: el tamaño más pequeño de la fila."
+              },
               "secondary-font-size": {
                 "value": "0.75rem",
-                "description": "El texto superior, la descripción y el dato final."
+                "description": "La descripción y el dato final."
               }
             }
           }
@@ -7981,6 +8009,24 @@ export const dsddConfig = {
                   "base": "#081754",
                   "_dark": "#E3E3E3"
                 }
+              }
+            }
+          },
+          "panel": {
+            "text": {
+              "default": {
+                "value": {
+                  "base": "#4A4A4A",
+                  "_dark": "#B5B5B5"
+                },
+                "description": "Color del texto del panel: más claro que el título, para que se lean como dos niveles."
+              },
+              "disabled": {
+                "value": {
+                  "base": "#A0A0A0",
+                  "_dark": "#6B6B6B"
+                },
+                "description": "Color del texto del panel de una sección abierta y deshabilitada."
               }
             }
           }
@@ -10111,10 +10157,10 @@ export const dsddConfig = {
           "description": {
             "text": {
               "value": {
-                "base": "#081754",
-                "_dark": "#E3E3E3"
+                "base": "#4A4A4A",
+                "_dark": "#B5B5B5"
               },
-              "description": "Color del texto de apoyo."
+              "description": "Color del texto de apoyo: más claro que el título, para que se lean como dos niveles."
             }
           },
           "title": {
@@ -11794,7 +11840,18 @@ export const dsddConfig = {
                   "base": "#081754",
                   "_dark": "#E3E3E3"
                 },
-                "description": "Texto de la descripción."
+                "description": "Texto escrito directamente en el contenido."
+              }
+            }
+          },
+          "description": {
+            "text": {
+              "default": {
+                "value": {
+                  "base": "#4A4A4A",
+                  "_dark": "#B5B5B5"
+                },
+                "description": "Color de la descripción: más claro que el título, para que se lean como dos niveles."
               }
             }
           },
@@ -11823,7 +11880,7 @@ export const dsddConfig = {
                   "base": "#081754",
                   "_dark": "#E3E3E3"
                 },
-                "description": "Texto de la descripción."
+                "description": "Texto escrito directamente en el contenido."
               }
             }
           },
@@ -11852,7 +11909,7 @@ export const dsddConfig = {
                   "base": "#081754",
                   "_dark": "#E3E3E3"
                 },
-                "description": "Texto de la descripción."
+                "description": "Texto escrito directamente en el contenido."
               }
             }
           },
@@ -11881,7 +11938,7 @@ export const dsddConfig = {
                   "base": "#081754",
                   "_dark": "#E3E3E3"
                 },
-                "description": "Texto de la descripción."
+                "description": "Texto escrito directamente en el contenido."
               }
             }
           },
@@ -11921,7 +11978,7 @@ export const dsddConfig = {
                   "base": "#081754",
                   "_dark": "#E3E3E3"
                 },
-                "description": "Texto de la descripción."
+                "description": "Texto escrito directamente en el contenido."
               }
             }
           }

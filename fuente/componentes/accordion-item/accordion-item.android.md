@@ -75,7 +75,9 @@ fun AccordionScope.DsAccordionItem(
             DsText(title, Modifier.weight(1f), style = AccordionItemTokens.title(size), color = AccordionItemTokens.headerText(enabled))
             Icon(DsIcons.ChevronDown, contentDescription = null, Modifier.size(medidas.iconSize).rotate(giro), tint = AccordionItemTokens.headerIcon(enabled))
         }
-        AnimatedVisibility(abierta) { Box(Modifier.padding(start = medidas.paddingHorizontal, end = medidas.paddingHorizontal, bottom = medidas.panelPaddingBottom)) { content() } }
+        AnimatedVisibility(abierta) { Box(Modifier.padding(start = medidas.paddingHorizontal, end = medidas.paddingHorizontal, bottom = medidas.panelPaddingBottom)) {
+            CompositionLocalProvider(LocalContentColor provides AccordionItemTokens.panelText(enabled)) { content() } // los componentes de dentro conservan su color
+        } }
         HorizontalDivider(thickness = Size.accordion.borderWidth, color = AccordionTokens.border)
     }
 }
@@ -87,3 +89,4 @@ fun AccordionScope.DsAccordionItem(
 |---|---|---|---|
 | 0.1.0 | 14/11/2026 | Beta | Primera versión, desde el inventario de los Figma de producción |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.3.0 | 16/12/2026 | Beta | El texto del panel, en su token `accordion-item.panel.text`: más claro que el título, y en gris al deshabilitar (CDS-T76) |

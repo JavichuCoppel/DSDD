@@ -1,6 +1,6 @@
 # Divider · Web
 
-**Versión del contrato:** 0.2.2 · **Categoría:** containers · **Responsable:** Equipo DSDD · **Estado en Web:** beta · **Tecnologías:** Chakra UI
+**Versión del contrato:** 0.2.3 · **Categoría:** containers · **Responsable:** Equipo DSDD · **Estado en Web:** beta · **Tecnologías:** Chakra UI
 
 ## Propósito y alcance
 
@@ -318,6 +318,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 14/11/2026 · Categoría `containers`: organiza la pantalla en secciones. La lista de la norma no tiene una categoría de contenido.
 - 14/11/2026 · Ocupa todo el largo de su contenedor. En Figma los másters de producción miden 200 o 320 de ancho fijo: es la medida del máster, no la del componente.
 - 18/11/2026 · **Sin divisor junto a un borde ni entre un título y sus controles** (CDS-T46; contrastado con Material 3). Donde ya separan el borde de un elemento o el espacio, la línea sobra.
+- 16/12/2026 · **La diferencia entre `subtle` y `strong` es de agrupación** (CDS-T76, evaluación de Iván): `subtle` separa lo que va junto, y `strong`, lo que no. Ya lo decían la tabla de variantes y «Cuándo usarlo»; se repite aquí porque en Figma solo se ve que una línea es más oscura.
 
 ## Preguntas abiertas
 
@@ -332,7 +333,7 @@ Ninguna.
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/divider/divider.contrato.json`, con SHA-1 `3257df4e3c8ad679e12f1aed61da02153cb3c23f`.
+Contenido íntegro de `componentes/divider/divider.contrato.json`, con SHA-1 `5e6a59818e0578669488099a0cff224afc0468f8`.
 
 ```json
 {
@@ -340,7 +341,7 @@ Contenido íntegro de `componentes/divider/divider.contrato.json`, con SHA-1 `32
   "schemaVersion": "1.0.0",
   "id": "divider",
   "name": "Divider",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "category": "containers",
   "description": "Separa con una línea dos bloques de contenido o dos grupos de una misma pantalla.",
   "owner": "Equipo DSDD",
@@ -449,7 +450,7 @@ Contenido íntegro de `componentes/divider/divider.contrato.json`, con SHA-1 `32
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/divider/divider.contrato.json` | `3257df4e3c8ad679e12f1aed61da02153cb3c23f` |
-| `componentes/divider/divider.guia.md` | `f566752276523eb57a4879051d7f624c809dc949` |
+| `componentes/divider/divider.contrato.json` | `5e6a59818e0578669488099a0cff224afc0468f8` |
+| `componentes/divider/divider.guia.md` | `967b37fee65497c01177e51b41c4407e8a6b0be1` |
 | `componentes/divider/divider.web.md` | `d9aab1fa9948434f6e815e4b77bdba511aff8dbc` |
 | `tokens/componentes/divider.tokens.json` | `8c8ae69c16ce091cf3ab8c5aa3399c9631a58ed5` |

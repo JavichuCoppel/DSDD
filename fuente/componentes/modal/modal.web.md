@@ -152,3 +152,4 @@ export function DsModal({ open, onClose, variant = 'default', size = 'md', dismi
 |---|---|---|---|
 | 0.1.0 | 14/11/2026 | Beta | Primera versión, desde el Modal de Web y los de las apps |
 | 0.3.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.6.0 | 16/12/2026 | Beta | La descripción, en su token `modal.description.text`, más clara que el título (CDS-T76) |

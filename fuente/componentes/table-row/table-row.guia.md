@@ -28,7 +28,7 @@ La TableRow no tiene variantes. Su tamaño es el `config.size` de la Table, y su
 6. **Dato secundario** (`description`): en una celda combinada, debajo del principal (que va en `table-row.emphasis-font-weight`), a `table-row.description-gap`, en `table-row.description.text` y `table-row.size.<tamaño>.secondary-font-size`.
 7. **Icono de sí o no** (`icon`): un ✓ (check, en `table-row.included.icon`) o un ✗ (close, en `table-row.excluded.icon`), de `table-row.size.<tamaño>.icon-size`, siempre con su texto oculto a la vista: «Incluido» o «No incluido».
 8. **Enlace** (`link`): si el registro tiene página propia, su dato principal es un Link `md`, con sus tokens.
-9. **Acciones** (`actions`): en la última columna, hasta tres IconButton tertiary-neutral del `config.size` de la Table, con sus tokens.
+9. **Acciones** (`actions`): en la última columna, hasta tres IconButton tertiary-neutral del `config.size` de la Table, con sus tokens. Su celda lleva `table-row.actions.padding-vertical` arriba y abajo, menos que las demás: los botones ya miden casi el alto de la fila.
 
 **Otros tokens del componente.** Tipografía: `table-row.font-family`, `table-row.line-height`. Movimiento: `table-row.transition-duration`, `table-row.transition-easing`. Qué pinta cada uno lo dice su descripción en `table-row.tokens.json`.
 
@@ -59,3 +59,4 @@ La TableRow no tiene variantes. Su tamaño es el `config.size` de la Table, y su
 - 19/11/2026 · La franja de la fila seleccionada (R-B-032) va en `border.selected`, el rol del borde de lo elegido, a 4,68:1 en Light y 5,55:1 en Dark sobre su fondo.
 - 19/11/2026 · Cabecera de fila (`config.rowHeader`, lo pone la Table) y celda de sí o no con su texto: los casos de la comparación de beneficios de Coppel.com. Las celdas se alinean arriba, para el texto largo de las garantías.
 - 19/11/2026 · Todas estas decisiones son propuesta de /dsdd. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
+- 16/12/2026 · **El relleno de la celda de acciones, a token** (CDS-T76): `table-row.actions.padding-vertical`, 4. En Figma era una medida suelta y en el site, el relleno de una celda de texto, que hacía la fila con acciones más alta que las demás.

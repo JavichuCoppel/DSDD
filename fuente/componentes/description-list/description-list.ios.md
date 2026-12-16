@@ -52,7 +52,7 @@ technologies:
 ## Código
 
 > **Ejemplos de referencia, sin compilar.** Los nombres de recurso salen de los tokens
-> (`description-list-item.term.text.default` → `DSTokens.descriptionListItemTermTextDefault`).
+> (`description-list-item.term.text.default` → `DsTokens.descriptionListItemTermTextDefault`).
 
 ### SwiftUI · Uso
 
@@ -78,9 +78,9 @@ struct DSDescriptionList<Content: View>: View {
     @ViewBuilder var content: Content
 
     var body: some View {
-        VStack(alignment: .leading, spacing: DSTokens.descriptionListGap) {
+        VStack(alignment: .leading, spacing: DsTokens.descriptionListGap) {
             if let title {
-                Text(title).font(DSTypography.descriptionListTitle).foregroundStyle(DSTokens.descriptionListTitleTextDefault)
+                Text(title).font(DSTypography.descriptionListTitle).foregroundStyle(DsTokens.descriptionListTitleTextDefault)
                     .accessibilityAddTraits(.isHeader)
             }
             Group(subviews: content) { filas in

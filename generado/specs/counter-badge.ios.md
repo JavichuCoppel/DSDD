@@ -268,7 +268,7 @@ Estado en iOS según el contrato: `beta`.
 ## Ejemplos de uso
 
 > **Ejemplos de referencia, sin compilar.** Los colores salen de los tokens (`counter-badge.number.bg.default` →
-> `DSTokens.counterBadgeNumberBgDefault`).
+> `DsTokens.counterBadgeNumberBgDefault`).
 
 #### SwiftUI · Uso
 
@@ -533,5 +533,5 @@ Contenido íntegro de `componentes/counter-badge/counter-badge.contrato.json`, c
 |---|---|
 | `componentes/counter-badge/counter-badge.contrato.json` | `ea10aba6e82fba01d3e010cf5bbff04f035d4ec1` |
 | `componentes/counter-badge/counter-badge.guia.md` | `0c026f1039f56bb1548055081c0de9d20802b85b` |
-| `componentes/counter-badge/counter-badge.ios.md` | `4516af1efd2b1e21733943860ea0ab94e1eb931a` |
+| `componentes/counter-badge/counter-badge.ios.md` | `d91d38f322c255b4ba32bea45f8dab7a31f9c1b8` |
 | `tokens/componentes/counter-badge.tokens.json` | `e0f049499156979e6e43ea6fa5c5c6ae65dd65c9` |

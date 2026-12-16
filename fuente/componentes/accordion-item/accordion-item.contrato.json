@@ -3,7 +3,7 @@
   "schemaVersion": "1.0.0",
   "id": "accordion-item",
   "name": "AccordionItem",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "category": "containers",
   "description": "Muestra una sección de un Accordion: una cabecera que se pulsa para abrirla o cerrarla y el panel con su contenido.",
   "partOf": "accordion",

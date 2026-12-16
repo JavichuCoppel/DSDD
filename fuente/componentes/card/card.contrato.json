@@ -3,7 +3,7 @@
   "schemaVersion": "1.0.0",
   "id": "card",
   "name": "Card",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "category": "containers",
   "description": "Agrupa en una superficie el contenido que trata de una sola cosa, con cabecera, cuerpo y acciones que pone quien la usa, y puede llevar a esa cosa si se pulsa entera.",
   "owner": "Equipo DSDD",

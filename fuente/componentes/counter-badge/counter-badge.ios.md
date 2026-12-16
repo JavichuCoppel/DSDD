@@ -61,7 +61,7 @@ technologies:
 ## Código
 
 > **Ejemplos de referencia, sin compilar.** Los colores salen de los tokens (`counter-badge.number.bg.default` →
-> `DSTokens.counterBadgeNumberBgDefault`).
+> `DsTokens.counterBadgeNumberBgDefault`).
 
 ### SwiftUI · Uso
 

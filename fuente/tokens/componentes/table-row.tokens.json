@@ -202,6 +202,14 @@
         }
       }
     },
+    "actions": {
+      "$description": "La celda de las acciones.",
+      "padding-vertical": {
+        "$type": "dimension",
+        "$value": "{spacing.4}",
+        "$description": "Relleno arriba y abajo de las acciones: los IconButton ya miden casi el alto de la fila."
+      }
+    },
     "description-gap": {
       "$type": "dimension",
       "$value": "{spacing.2}",

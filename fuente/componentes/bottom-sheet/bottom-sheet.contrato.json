@@ -3,7 +3,7 @@
   "schemaVersion": "1.1.0",
   "id": "bottom-sheet",
   "name": "BottomSheet",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "category": "containers",
   "description": "Muestra opciones, un formulario corto o el detalle de algo sin salir de la pantalla, en una hoja que sube desde el borde inferior y bloquea lo de detrás hasta que se cierra.",
   "owner": "Equipo DSDD",

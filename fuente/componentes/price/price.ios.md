@@ -94,13 +94,13 @@ struct DSPrice: View {
     var discountPercent: Int? = nil
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: variant == .range ? DSTokens.priceRangeGap : DSTokens.priceGap) {
-            if variant == .pending { Text("Precio por confirmar").font(size.pendingFont).foregroundStyle(DSTokens.pricePendingTextDefault) }
+        HStack(alignment: .firstTextBaseline, spacing: variant == .range ? DsTokens.priceRangeGap : DsTokens.priceGap) {
+            if variant == .pending { Text("Precio por confirmar").font(size.pendingFont).foregroundStyle(DsTokens.pricePendingTextDefault) }
             else if let value { Text((negative && variant == .regular ? "-" : "") + value.formatted(mxn)).font(size.font).foregroundStyle(variant.color).lineLimit(1) }
             if variant == .range, let maxValue { Text("– \(maxValue.formatted(mxn))").font(size.font).foregroundStyle(variant.color).lineLimit(1) }
             if variant == .sale, let previousValue {
-                Text(previousValue, format: mxn).font(size.previousFont).strikethrough().foregroundStyle(DSTokens.pricePreviousTextDefault).lineLimit(1)
-                if let discountPercent { Text("-\(discountPercent)%").font(size.previousFont.weight(DSTokens.priceDiscountFontWeight)).foregroundStyle(DSTokens.priceDiscountTextDefault) }
+                Text(previousValue, format: mxn).font(size.previousFont).strikethrough().foregroundStyle(DsTokens.pricePreviousTextDefault).lineLimit(1)
+                if let discountPercent { Text("-\(discountPercent)%").font(size.previousFont.weight(DsTokens.priceDiscountFontWeight)).foregroundStyle(DsTokens.priceDiscountTextDefault) }
             }
         }
         .accessibilityElement(children: .ignore)

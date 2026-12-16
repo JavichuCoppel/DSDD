@@ -10,6 +10,8 @@
 .dsdd-meta { font-size: 13px; color: #4a5568; margin-bottom: 16px; }
 .dsdd-lienzo { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding: 24px; border-radius: 12px; margin: 12px 0 24px; }
 .dsdd-nota { font-size: 13px; color: #4a5568; border-left: 3px solid #8a94a6; padding: 4px 12px; margin: 16px 0 32px; }
+/* La nota bajo el teléfono de ejemplo: con el color del tema; sin él, en Coppel Dark no se leía (CDS-T76 F4) */
+.dsdd-vp .vp .nota { font-size: 13px; color: var(--dsdd-rotulo); }
 .dsdd-giro { animation: dsdd-giro 0.8s linear infinite; }
 @keyframes dsdd-giro { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .dsdd-giro { animation: none; } }

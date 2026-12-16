@@ -115,7 +115,7 @@ struct DSTag: View {
                 if let swatch { muestra(Circle().fill(swatch)) }
                 else if let swatchImage {
                     muestra(AsyncImage(url: swatchImage) { fase in
-                        if let imagen = fase.image { imagen.resizable().scaledToFill() } else { DSTokens.tagSwatchPlaceholder }
+                        if let imagen = fase.image { imagen.resizable().scaledToFill() } else { DsTokens.tagSwatchPlaceholder }
                     })
                 }
                 else if let icon, !(isSelected && !removable) { icon.accessibilityHidden(true) }
@@ -130,8 +130,8 @@ struct DSTag: View {
 
     private func muestra(_ relleno: some View) -> some View {
         relleno.frame(width: size.iconSize, height: size.iconSize).clipShape(Circle())
-            .overlay(Circle().stroke(DSTokens.tagSwatchBorder, lineWidth: DSTokens.tagBorderWidth))
-            .opacity(isEnabled ? 1 : DSTokens.tagSwatchDisabledOpacity)
+            .overlay(Circle().stroke(DsTokens.tagSwatchBorder, lineWidth: DsTokens.tagBorderWidth))
+            .opacity(isEnabled ? 1 : DsTokens.tagSwatchDisabledOpacity)
             .accessibilityHidden(true)
     }
 }

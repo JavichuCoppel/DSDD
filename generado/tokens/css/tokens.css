@@ -37,6 +37,10 @@
   --accordion-item-header-text-hover: var(--text-heading-default);
   /* Interlineado del título, que puede ocupar varias líneas. */
   --accordion-item-line-height: var(--line-height-heading);
+  /* Color del texto del panel: más claro que el título, para que se lean como dos niveles. */
+  --accordion-item-panel-text-default: var(--text-body-secondary);
+  /* Color del texto del panel de una sección abierta y deshabilitada. */
+  --accordion-item-panel-text-disabled: var(--text-disabled);
   /* Radio de las esquinas del sombreado y del anillo de foco de la cabecera. */
   --accordion-item-radius: var(--rounded-xs);
   /* Tamaño del título. */
@@ -624,6 +628,8 @@
   --bottom-sheet-padding-horizontal: var(--spacing-16);
   /* Relleno de arriba, encima del asa. */
   --bottom-sheet-padding-top: var(--spacing-8);
+  /* Relleno de arriba cuando la hoja no lleva asa: el mismo que abajo. */
+  --bottom-sheet-padding-top-without-handle: var(--spacing-24);
   /* Radio de las dos esquinas de arriba de la hoja; las de abajo van a escuadra. */
   --bottom-sheet-radius: var(--rounded-lg);
   /* Color del velo. */
@@ -1142,8 +1148,8 @@
   --coachmark-counter-typography-letter-spacing: var(--typography-body-sm-letter-spacing);
   /* Tipografía del contador. */
   --coachmark-counter-typography-line-height: var(--typography-body-sm-line-height);
-  /* Color del texto de apoyo. */
-  --coachmark-description-text: var(--text-body-default);
+  /* Color del texto de apoyo: más claro que el título, para que se lean como dos niveles. */
+  --coachmark-description-text: var(--text-body-secondary);
   /* Tipografía del texto de apoyo. */
   --coachmark-description-typography: var(--coachmark-description-typography-font-weight) var(--coachmark-description-typography-font-size)/var(--coachmark-description-typography-line-height) var(--coachmark-description-typography-font-family);
   /* Tipografía del texto de apoyo. */
@@ -1647,6 +1653,8 @@
   --drawer-bottom-padding-horizontal: var(--spacing-16);
   /* Relleno de arriba, encima del asa. */
   --drawer-bottom-padding-top: var(--spacing-8);
+  /* Relleno de arriba cuando la hoja no lleva asa: el mismo que abajo. */
+  --drawer-bottom-padding-top-without-handle: var(--spacing-24);
   /* Separación entre la cabecera, el contenido y las acciones. */
   --drawer-gap: var(--spacing-16);
   /* Borde de campos y controles: 3,36:1 sobre blanco, por encima del 3:1 de WCAG 1.4.11. */
@@ -2277,6 +2285,8 @@
   --list-item-icon-default: var(--icon-default);
   --list-item-icon-disabled: var(--text-disabled);
   --list-item-line-height: var(--line-height-body);
+  /* Texto de controles. */
+  --list-item-overline-font-weight: var(--font-weight-label);
   /* Sin radio: la fila ocupa el ancho de su lista, y el radio, si lo hay, es el de la lista o el de la Card que la contiene. */
   --list-item-radius: var(--rounded-none);
   /* Texto corrido. */
@@ -2292,6 +2302,8 @@
   --list-item-size-lg-height: var(--spacing-56);
   --list-item-size-lg-icon: var(--size-icon-lg);
   --list-item-size-lg-media: var(--spacing-56);
+  /* Control pequeño. */
+  --list-item-size-lg-overline-font-size: var(--font-size-label-sm);
   --list-item-size-lg-padding-horizontal: var(--spacing-24);
   --list-item-size-lg-padding-vertical: var(--spacing-16);
   /* Igual que typography.body.md. */
@@ -2303,6 +2315,8 @@
   --list-item-size-md-height: var(--spacing-56);
   --list-item-size-md-icon: var(--size-icon-lg);
   --list-item-size-md-media: var(--size-control-lg);
+  /* Control pequeño. */
+  --list-item-size-md-overline-font-size: var(--font-size-label-sm);
   --list-item-size-md-padding-horizontal: var(--spacing-16);
   --list-item-size-md-padding-vertical: var(--spacing-12);
   /* Igual que typography.body.md. */
@@ -2317,6 +2331,8 @@
   --list-item-size-sm-icon: var(--size-icon-md);
   /* Lado de la Image cuadrada del inicio. */
   --list-item-size-sm-media: var(--size-control-md);
+  /* Control pequeño. */
+  --list-item-size-sm-overline-font-size: var(--font-size-label-sm);
   --list-item-size-sm-padding-horizontal: var(--spacing-12);
   --list-item-size-sm-padding-vertical: var(--spacing-8);
   /* Igual que typography.body.sm. */
@@ -2336,6 +2352,7 @@
   /* Borde de campos y controles: 3,36:1 sobre blanco, por encima del 3:1 de WCAG 1.4.11. */
   --modal-default-border-default: var(--border-default);
   --modal-default-text-default: var(--text-body-default);
+  --modal-description-text-default: var(--text-body-secondary);
   /* Estilo de la descripción. */
   --modal-description-typography: var(--modal-description-typography-font-weight) var(--modal-description-typography-font-size)/var(--modal-description-typography-line-height) var(--modal-description-typography-font-family);
   /* Estilo de la descripción. */
@@ -3994,6 +4011,7 @@
   /* Igual que typography.body.md. */
   --table-range-font-size: var(--font-size-body-md);
   --table-range-text-default: var(--text-body-secondary);
+  --table-row-actions-padding-vertical: var(--spacing-4);
   /* Grosor de borde de 1 px */
   --table-row-border-width: var(--border-width-1);
   --table-row-default-bg-active: var(--surface-background-subtle);
@@ -4742,6 +4760,10 @@
   --accordion-item-header-text-hover: var(--text-heading-default);
   /* Interlineado del título, que puede ocupar varias líneas. */
   --accordion-item-line-height: var(--line-height-heading);
+  /* Color del texto del panel: más claro que el título, para que se lean como dos niveles. */
+  --accordion-item-panel-text-default: var(--text-body-secondary);
+  /* Color del texto del panel de una sección abierta y deshabilitada. */
+  --accordion-item-panel-text-disabled: var(--text-disabled);
   /* Radio de las esquinas del sombreado y del anillo de foco de la cabecera. */
   --accordion-item-radius: var(--rounded-xs);
   /* Tamaño del título. */
@@ -5329,6 +5351,8 @@
   --bottom-sheet-padding-horizontal: var(--spacing-16);
   /* Relleno de arriba, encima del asa. */
   --bottom-sheet-padding-top: var(--spacing-8);
+  /* Relleno de arriba cuando la hoja no lleva asa: el mismo que abajo. */
+  --bottom-sheet-padding-top-without-handle: var(--spacing-24);
   /* Radio de las dos esquinas de arriba de la hoja; las de abajo van a escuadra. */
   --bottom-sheet-radius: var(--rounded-lg);
   /* Color del velo. */
@@ -5847,8 +5871,8 @@
   --coachmark-counter-typography-letter-spacing: var(--typography-body-sm-letter-spacing);
   /* Tipografía del contador. */
   --coachmark-counter-typography-line-height: var(--typography-body-sm-line-height);
-  /* Color del texto de apoyo. */
-  --coachmark-description-text: var(--text-body-default);
+  /* Color del texto de apoyo: más claro que el título, para que se lean como dos niveles. */
+  --coachmark-description-text: var(--text-body-secondary);
   /* Tipografía del texto de apoyo. */
   --coachmark-description-typography: var(--coachmark-description-typography-font-weight) var(--coachmark-description-typography-font-size)/var(--coachmark-description-typography-line-height) var(--coachmark-description-typography-font-family);
   /* Tipografía del texto de apoyo. */
@@ -6352,6 +6376,8 @@
   --drawer-bottom-padding-horizontal: var(--spacing-16);
   /* Relleno de arriba, encima del asa. */
   --drawer-bottom-padding-top: var(--spacing-8);
+  /* Relleno de arriba cuando la hoja no lleva asa: el mismo que abajo. */
+  --drawer-bottom-padding-top-without-handle: var(--spacing-24);
   /* Separación entre la cabecera, el contenido y las acciones. */
   --drawer-gap: var(--spacing-16);
   /* Borde de campos y controles: 3,36:1 sobre blanco, por encima del 3:1 de WCAG 1.4.11. */
@@ -6982,6 +7008,8 @@
   --list-item-icon-default: var(--icon-default);
   --list-item-icon-disabled: var(--text-disabled);
   --list-item-line-height: var(--line-height-body);
+  /* Texto de controles. */
+  --list-item-overline-font-weight: var(--font-weight-label);
   /* Sin radio: la fila ocupa el ancho de su lista, y el radio, si lo hay, es el de la lista o el de la Card que la contiene. */
   --list-item-radius: var(--rounded-none);
   /* Texto corrido. */
@@ -6997,6 +7025,8 @@
   --list-item-size-lg-height: var(--spacing-56);
   --list-item-size-lg-icon: var(--size-icon-lg);
   --list-item-size-lg-media: var(--spacing-56);
+  /* Control pequeño. */
+  --list-item-size-lg-overline-font-size: var(--font-size-label-sm);
   --list-item-size-lg-padding-horizontal: var(--spacing-24);
   --list-item-size-lg-padding-vertical: var(--spacing-16);
   /* Igual que typography.body.md. */
@@ -7008,6 +7038,8 @@
   --list-item-size-md-height: var(--spacing-56);
   --list-item-size-md-icon: var(--size-icon-lg);
   --list-item-size-md-media: var(--size-control-lg);
+  /* Control pequeño. */
+  --list-item-size-md-overline-font-size: var(--font-size-label-sm);
   --list-item-size-md-padding-horizontal: var(--spacing-16);
   --list-item-size-md-padding-vertical: var(--spacing-12);
   /* Igual que typography.body.md. */
@@ -7022,6 +7054,8 @@
   --list-item-size-sm-icon: var(--size-icon-md);
   /* Lado de la Image cuadrada del inicio. */
   --list-item-size-sm-media: var(--size-control-md);
+  /* Control pequeño. */
+  --list-item-size-sm-overline-font-size: var(--font-size-label-sm);
   --list-item-size-sm-padding-horizontal: var(--spacing-12);
   --list-item-size-sm-padding-vertical: var(--spacing-8);
   /* Igual que typography.body.sm. */
@@ -7041,6 +7075,7 @@
   /* Borde de campos y controles: 3,36:1 sobre blanco, por encima del 3:1 de WCAG 1.4.11. */
   --modal-default-border-default: var(--border-default);
   --modal-default-text-default: var(--text-body-default);
+  --modal-description-text-default: var(--text-body-secondary);
   /* Estilo de la descripción. */
   --modal-description-typography: var(--modal-description-typography-font-weight) var(--modal-description-typography-font-size)/var(--modal-description-typography-line-height) var(--modal-description-typography-font-family);
   /* Estilo de la descripción. */
@@ -8699,6 +8734,7 @@
   /* Igual que typography.body.md. */
   --table-range-font-size: var(--font-size-body-md);
   --table-range-text-default: var(--text-body-secondary);
+  --table-row-actions-padding-vertical: var(--spacing-4);
   /* Grosor de borde de 1 px */
   --table-row-border-width: var(--border-width-1);
   --table-row-default-bg-active: var(--surface-background-subtle);

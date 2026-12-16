@@ -54,6 +54,12 @@ El Image no tiene variantes ni jerarquías: tiene una proporción (`config.aspec
 | `cover` | Recorta la imagen para llenar el marco | Fotos de ambiente y banners, donde perder un borde no importa |
 | `contain` | Enseña la imagen entera; donde no llega, se ve el fondo del marco | Fotos de producto, donde recortar quita parte de lo que se vende |
 
+**Se adapta a su sitio.** No tiene tamaños: ocupa el ancho que le dan y el alto sale de la proporción. Los 184 del máster de Figma son los de
+su ejemplo.
+
+**Cargando o Skeleton.** Cargando no se elige: es lo que se ve mientras llega una foto que ya se sabe que va ahí. El Skeleton es para cuando
+aún no se sabe qué contenido llega, y cubre la región entera.
+
 ## Anatomía
 
 ```ejemplo
@@ -111,3 +117,4 @@ Está comprobado el contraste de la tabla, calculado desde `surface.disabled`, `
 - 14/11/2026 · **Esquinas `rounded.sm`**, las de producción (8, enlazadas a `size/8`). Producción enlazaba también un borde de 1 sin color: no se lleva, porque un borde gris alrededor de cada foto compite con ella.
 - 14/11/2026 · **Categoría `containers`**, la del Divider: el Image enseña contenido y no es una acción, un control ni un estado. La lista de Spectrum que usa la norma no tiene categoría de medios.
 - 14/11/2026 · **`image` es de tipo `container`.** La norma no tiene un tipo de parte para una foto (`media`): de los seis que admite, es el más cercano. Va al informe.
+- 16/12/2026 · **Se aclaran el tamaño y la diferencia con el Skeleton** (CDS-T76, evaluación de Iván), que estaban repartidos entre la definición y las decisiones.

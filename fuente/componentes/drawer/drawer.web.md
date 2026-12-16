@@ -57,7 +57,7 @@ No tiene. La forma sale del ancho de la ventana, con el punto de corte `breakpoi
 - Los colores, el radio y la sombra salen de la receta del DS, que lee los tokens `drawer.*`; nunca un valor suelto.
 - `Drawer.Backdrop` lleva `drawer.scrim.bg` y el `z-index` de `drawer.scrim.layer`; `Drawer.Positioner`, el de `drawer.layer`.
 - **Panel lateral** (desde `breakpoint.md`): `Drawer.Content` mide `drawer.width` de ancho, con un máximo del ancho de la ventana menos `drawer.margin`, y todo el alto de la ventana (`100dvh`). Lleva `drawer.radius` en las esquinas de la izquierda (`border-start-start-radius` y `border-end-start-radius`) y `drawer.side.padding`.
-- **Hoja inferior** (por debajo de `breakpoint.md`): `Drawer.Content` ocupa el ancho de la ventana hasta `drawer.width`, centrado; su alto es el del contenido, con un máximo del alto de la ventana menos `drawer.margin`. Lleva `drawer.radius` en las esquinas de arriba, `drawer.bottom.padding-top`, `drawer.bottom.padding-horizontal` y `drawer.bottom.padding-bottom`, más `env(safe-area-inset-bottom)` en un teléfono con barra de inicio.
+- **Hoja inferior** (por debajo de `breakpoint.md`): `Drawer.Content` ocupa el ancho de la ventana hasta `drawer.width`, centrado; su alto es el del contenido, con un máximo del alto de la ventana menos `drawer.margin`. Lleva `drawer.radius` en las esquinas de arriba, `drawer.bottom.padding-top` (sin `config.dismissible` no hay asa y es `drawer.bottom.padding-top-without-handle`), `drawer.bottom.padding-horizontal` y `drawer.bottom.padding-bottom`, más `env(safe-area-inset-bottom)` en un teléfono con barra de inicio.
 - `Drawer.Header` y `Drawer.Footer` no se desplazan; solo `Drawer.Body` (`overflow-y: auto`).
 - Las acciones van en `Drawer.Footer`, en columna, a todo el ancho y con el `primary` arriba, en las dos formas.
 - `Drawer.Content` lleva el borde `drawer.border` de `drawer.border-width`: en Coppel Dark es lo que separa el panel del velo.
@@ -152,3 +152,4 @@ export function DsDrawer({ open, onClose, title, label, dismissible = true, clos
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 25/11/2026 | Beta | Primera versión, desde el Drawer de Web (versiones 1.0, 2.0 y 3.0 de producción) |
+| 0.2.0 | 16/12/2026 | Beta | La hoja inferior sin asa, con `drawer.bottom.padding-top-without-handle` arriba (CDS-T76) |

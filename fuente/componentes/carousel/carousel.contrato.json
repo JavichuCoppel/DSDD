@@ -3,7 +3,7 @@
   "schemaVersion": "1.3.0",
   "id": "carousel",
   "name": "Carousel",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "category": "containers",
   "description": "Enseña en el espacio de una sola pieza varias del mismo tipo (los banners de una campaña, las tarjetas de una selección de productos, las marcas de una categoría) y deja pasar de unas a otras con las flechas, con el gesto de deslizar o con el teclado.",
   "owner": "Equipo DSDD",

@@ -293,7 +293,7 @@ Estado en iOS según el contrato: `beta`.
 
 ```swift
 Link(destination: URL(string: "coppel://marcas")!) {
-    HStack(spacing: DSTokens.Link.gap) {
+    HStack(spacing: DsTokens.linkGap) {
         Text("Descubre todas las marcas").underline()
         Image(dsIcon: .chevronRight).accessibilityHidden(true)
     }
@@ -555,5 +555,5 @@ Contenido íntegro de `componentes/link/link.contrato.json`, con SHA-1 `3b622706
 |---|---|
 | `componentes/link/link.contrato.json` | `3b62270689c2372cd670934c918e6c698e2b569d` |
 | `componentes/link/link.guia.md` | `425e944a6572b765dee3560202493956ef4a572e` |
-| `componentes/link/link.ios.md` | `ae5d3b03f39eb2b8a1f43896e1811ecc3af2d84f` |
+| `componentes/link/link.ios.md` | `7e52adae4eba09359e8cbf37014bd457b2f0e28f` |
 | `tokens/componentes/link.tokens.json` | `7a6152e8d1b93dc1d99400987df50dce6827c5c2` |

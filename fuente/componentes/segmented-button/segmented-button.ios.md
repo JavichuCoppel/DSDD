@@ -59,7 +59,7 @@ technologies:
 
 ## Código
 
-> **Ejemplos de referencia, sin compilar.** Los colores y medidas salen de los tokens (`segmented-button-item.selected.border.default` → `DSTokens.segmentedButtonItemSelectedBorderDefault`).
+> **Ejemplos de referencia, sin compilar.** Los colores y medidas salen de los tokens (`segmented-button-item.selected.border.default` → `DsTokens.segmentedButtonItemSelectedBorderDefault`).
 
 ### SwiftUI · Plazo, con texto de detalle
 

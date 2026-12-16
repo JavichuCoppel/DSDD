@@ -1,6 +1,6 @@
 # Table · Web
 
-**Versión del contrato:** 0.1.0 · **Categoría:** containers · **Responsable:** Equipo DSDD · **Estado en Web:** beta · **Tecnologías:** Chakra UI
+**Versión del contrato:** 0.2.0 · **Categoría:** containers · **Responsable:** Equipo DSDD · **Estado en Web:** beta · **Tecnologías:** Chakra UI
 
 ## Propósito y alcance
 
@@ -74,7 +74,7 @@ simple description selection link actions pagination: Pedidos recientes
 1. **Contenedor** (`container`): la tabla entera, sobre `table.bg`. Con `config.mobileLayout` en `scroll`, se desplaza a lo ancho dentro de su contenedor con la primera columna fija.
 2. **Título** (`caption`): `data.title`, en `table.caption.text`, con `table.caption.font-size` y `table.caption.font-weight`. Es el nombre accesible de la tabla.
 3. **Descripción** (`description`): `data.description`, en `table.description.text`, a `table.caption.gap` del título.
-4. **Cabecera** (`header`): una TableHeaderCell por columna, con la línea `table.header.border` de `table.header.border-width` debajo. Con `config.stickyHeader`, fija en `table.header.layer`.
+4. **Cabecera** (`header`): una TableHeaderCell por columna, también la de las acciones («Acciones»), con la línea `table.header.border` de `table.header.border-width` debajo. Con `config.stickyHeader`, fija en `table.header.layer`.
 5. **Seleccionar todo** (`select-all`): solo con `config.selectionMode` en `multiple`. Es un Checkbox con la etiqueta oculta, del `config.size` de la tabla, en la primera celda de la cabecera; indeterminado si solo hay algunas filas marcadas.
 6. **Cuerpo** (`body`): las filas, cada una una TableRow con sus tokens `table-row.*`.
 7. **Carga** (`loading-indicator`): con `state.loading`, filas de Skeleton text en lugar de los datos, una por fila esperada (cinco si no se sabe).
@@ -83,7 +83,7 @@ simple description selection link actions pagination: Pedidos recientes
 10. **Rango** (`range`): «1–20 de 240», en `table.range.text` y `table.range.font-size`, calculado de `bindings.page`, `config.pageSize` y `data.totalRows`.
 11. **Paginación** (`pagination`): es un Pagination numbered del `config.size` de la tabla, con sus tokens.
 
-Entre el título y la tabla, y entre la tabla y el pie, `table.gap`. El relleno lateral de cada celda es `table.size.<tamaño>.padding-horizontal`, el mismo en la cabecera y en las filas para que las columnas casen.
+Entre el título y la tabla, entre la tabla y el pie, y entre las líneas de carga, `table.gap`. El relleno lateral de cada celda es `table.size.<tamaño>.padding-horizontal`, el mismo en la cabecera y en las filas para que las columnas casen.
 
 **Otros tokens del componente.** Tipografía: `table.font-family`, `table.font-weight`, `table.line-height`. Vista apilada del teléfono: `table.stacked.label.text`, `table.stacked.gap`, `table.stacked.padding`, `table.stacked.pair-gap`. Qué pinta cada uno lo dice su descripción en `table.tokens.json`.
 
@@ -648,7 +648,7 @@ Es **parte de la Table** (`partOf`): no tiene página ni spec propias, y cuándo
 6. **Dato secundario** (`description`): en una celda combinada, debajo del principal (que va en `table-row.emphasis-font-weight`), a `table-row.description-gap`, en `table-row.description.text` y `table-row.size.<tamaño>.secondary-font-size`.
 7. **Icono de sí o no** (`icon`): un ✓ (check, en `table-row.included.icon`) o un ✗ (close, en `table-row.excluded.icon`), de `table-row.size.<tamaño>.icon-size`, siempre con su texto oculto a la vista: «Incluido» o «No incluido».
 8. **Enlace** (`link`): si el registro tiene página propia, su dato principal es un Link `md`, con sus tokens.
-9. **Acciones** (`actions`): en la última columna, hasta tres IconButton tertiary-neutral del `config.size` de la Table, con sus tokens.
+9. **Acciones** (`actions`): en la última columna, hasta tres IconButton tertiary-neutral del `config.size` de la Table, con sus tokens. Su celda lleva `table-row.actions.padding-vertical` arriba y abajo, menos que las demás: los botones ya miden casi el alto de la fila.
 
 **Otros tokens del componente.** Tipografía: `table-row.font-family`, `table-row.line-height`. Movimiento: `table-row.transition-duration`, `table-row.transition-easing`. Qué pinta cada uno lo dice su descripción en `table-row.tokens.json`.
 
@@ -797,6 +797,7 @@ No aplica: solo se validan los campos.
 | `table-row.size.md.font-size` | dimension | `font-size.body.md` | 14px | 14px | — |
 | `table-row.size.md.secondary-font-size` | dimension | `font-size.body.sm` | 12px | 12px | — |
 | `table-row.size.md.icon-size` | dimension | `size.icon.md` | 20px | 20px | Lado del ✓ o el ✗. |
+| `table-row.actions.padding-vertical` | dimension | `spacing.4` | 4px | 4px | Relleno arriba y abajo de las acciones: los IconButton ya miden casi el alto de la fila. |
 | `table-row.description-gap` | dimension | `spacing.2` | 2px | 2px | Entre el dato principal y el secundario de una celda combinada. |
 | `table-row.radius` | dimension | `rounded.none` | 0px | 0px | Sin redondeo: la fila ocupa el ancho de la tabla. |
 | `table-row.font-family` | fontFamily | `typeface.body` | Sharp Sans Disp No2, Poppins, Arial, sans-serif | Sharp Sans Disp No2, Poppins, Arial, sans-serif | — |
@@ -883,7 +884,7 @@ Sus propiedades salen del contrato con las reglas de `scripts/dsdd-figma-spec-co
 
 Si el máster se aparta de estas reglas, la diferencia se declara en el `informe-figma.md` del componente: manda el máster, y esta tabla no se corrige a mano.
 
-Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `table-row`: 42 variables, una por token de «Tokens autorizados». Nunca a un semántico ni a un valor suelto.
+Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `table-row`: 43 variables, una por token de «Tokens autorizados». Nunca a un semántico ni a un valor suelto.
 
 #### Reglas: siempre y nunca
 
@@ -908,6 +909,7 @@ Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variable
 - 19/11/2026 · La franja de la fila seleccionada (R-B-032) va en `border.selected`, el rol del borde de lo elegido, a 4,68:1 en Light y 5,55:1 en Dark sobre su fondo.
 - 19/11/2026 · Cabecera de fila (`config.rowHeader`, lo pone la Table) y celda de sí o no con su texto: los casos de la comparación de beneficios de Coppel.com. Las celdas se alinean arriba, para el texto largo de las garantías.
 - 19/11/2026 · Todas estas decisiones son propuesta de /dsdd. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
+- 16/12/2026 · **El relleno de la celda de acciones, a token** (CDS-T76): `table-row.actions.padding-vertical`, 4. En Figma era una medida suelta y en el site, el relleno de una celda de texto, que hacía la fila con acciones más alta que las demás.
 
 #### Preguntas abiertas
 
@@ -918,10 +920,11 @@ Ninguna.
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 19/11/2026 | Beta | Propuesta de /dsdd. Sustituye a la celda `.row` (`Type=.rowCell`) de la Table de producción |
+| 0.2.0 | 16/12/2026 | Beta | El relleno de la celda de acciones, en `table-row.actions.padding-vertical` (CDS-T76) |
 
 #### Contrato completo · JSON
 
-Contenido íntegro de `componentes/table-row/table-row.contrato.json`, con SHA-1 `adabf97d68b41db4a1694c89e1753056a3731fc3`.
+Contenido íntegro de `componentes/table-row/table-row.contrato.json`, con SHA-1 `a8a5883348e66351b95a87c777a9de4ea6f4d85e`.
 
 ```json
 {
@@ -929,7 +932,7 @@ Contenido íntegro de `componentes/table-row/table-row.contrato.json`, con SHA-1
   "schemaVersion": "1.3.0",
   "id": "table-row",
   "name": "TableRow",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "category": "containers",
   "description": "Muestra un registro de la Table en una fila, con un dato por columna. Nunca se usa suelta: vive en el cuerpo de la Table.",
   "partOf": "table",
@@ -1148,6 +1151,12 @@ La Table no tiene variantes de aspecto: tiene uno, con una línea entre filas, y
 
 **Celdas.** Cada columna se alinea con el `config.align` de su TableHeaderCell: `start` para texto, fechas y ✓/✗, `end` para números e importes; nunca al centro. El texto largo pasa a varias líneas y todas las celdas se alinean arriba, para que cada fila se lea desde su primera línea. Una celda de sí o no lleva un ✓ o un ✗ con su texto oculto a la vista (el `icon` de la TableRow). Una columna de datos de largo fijo puede ir `config.compact`, con menos relleno lateral. Dos datos que se leen a la vez comparten celda (la `description` de la TableRow); los que se consultan por separado, como el nombre y el número de cliente, van en columnas distintas. Cada fila destaca el dato que más ayuda a decidir.
 
+**Cualquier dato.** Los pedidos de los ejemplos son un caso: las columnas, sus títulos y sus datos los pone quien usa la tabla. Que en el ejemplo se ordene por «Fecha» y por «Importe» y no por las demás es por el dato, no por la columna: cada una decide si ordena (`config.sortable` de su TableHeaderCell).
+
+**Más columnas.** La tabla ocupa el ancho de su contenedor, sin máximo propio. Si no caben, por este orden: columnas compactas, dos datos en una celda combinada, quitar las que no ayudan a decidir y, para comparar, `config.mobileLayout` en `scroll`.
+
+**Dentro de una Card o sola.** La Table no lleva contenedor propio: va en la página o en el cuerpo de una Card.
+
 ## Estados
 
 ```ejemplo
@@ -1193,7 +1202,7 @@ empty: Pedidos recientes
 | `table.size.sm.padding-horizontal-compact` | dimension | `spacing.8` | 8px | 8px | Relleno de una columna compacta (config.compact de su TableHeaderCell): datos de largo fijo, como fechas, importes o estados. |
 | `table.size.md.padding-horizontal` | dimension | `spacing.16` | 16px | 16px | Relleno a cada lado de una celda. |
 | `table.size.md.padding-horizontal-compact` | dimension | `spacing.8` | 8px | 8px | Relleno de una columna compacta (config.compact de su TableHeaderCell). |
-| `table.gap` | dimension | `spacing.16` | 16px | 16px | Entre el título y la tabla, y entre la tabla y el pie. |
+| `table.gap` | dimension | `spacing.16` | 16px | 16px | Entre el título y la tabla, entre la tabla y el pie, y entre las líneas de carga. |
 | `table.footer.gap` | dimension | `spacing.16` | 16px | 16px | Entre el rango y el Pagination. |
 | `table.font-family` | fontFamily | `typeface.body` | Sharp Sans Disp No2, Poppins, Arial, sans-serif | Sharp Sans Disp No2, Poppins, Arial, sans-serif | — |
 | `table.font-weight` | fontWeight | `font-weight.body` | 400 | 400 | Peso del rango, del mensaje de vacía y de la descripción. |
@@ -1360,7 +1369,7 @@ import { IconChevronUp, IconChevronDown, IconDownload } from './iconos'
         </button>
       </Table.ColumnHeader>
       <Table.ColumnHeader scope="col" textAlign="end">Importe</Table.ColumnHeader>
-      <Table.ColumnHeader scope="col"><span className="sr-only">Acciones</span></Table.ColumnHeader>
+      <Table.ColumnHeader scope="col" textAlign="end">Acciones</Table.ColumnHeader>
     </Table.Row>
   </Table.Header>
   <Table.Body>
@@ -1454,6 +1463,8 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 19/11/2026 · Sin alineación centrada: solo inicio y fin según el dato. Un valor centrado deja los dos bordes irregulares y no se lee de arriba abajo; las tarifas centradas de producción pasan a rangos al inicio y porcentajes al final.
 - 19/11/2026 · Dos hijos con contrato propio (`partOf`): la TableHeaderCell (orden y cursor) y la TableRow (selección y celdas). Producción dibuja por columnas (`.colum`); aquí se construye por filas, como en HTML.
 - 19/11/2026 · Todas estas decisiones son propuesta de /dsdd. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
+- 16/12/2026 · **La columna de acciones lleva su título a la vista, «Acciones»** (CDS-T76, evaluación de Iván). Estaba solo para el lector de pantalla: una cabecera vacía entre las demás parece un olvido, y el título ya existía.
+- 16/12/2026 · **Cargando es un estado, no una variante con nombre de componente** (CDS-T76): es `state.loading`, y dentro compone el Skeleton.
 
 ## Preguntas abiertas
 
@@ -1464,10 +1475,11 @@ Ninguna.
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 19/11/2026 | Beta | Primera versión, desde la Table de producción como inventario de casos: semántica nativa, orden, selección con Checkbox, acciones con IconButton, carga con Skeleton, pie con Pagination y vista apilada en el teléfono |
+| 0.2.0 | 16/12/2026 | Beta | La columna de acciones, con su título a la vista (CDS-T76) |
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/table/table.contrato.json`, con SHA-1 `e92830b089eb44a5352525f99d1e0cbabd905f03`.
+Contenido íntegro de `componentes/table/table.contrato.json`, con SHA-1 `f794ca6cc8200fb0743ee929af27d894c28a002d`.
 
 ```json
 {
@@ -1475,7 +1487,7 @@ Contenido íntegro de `componentes/table/table.contrato.json`, con SHA-1 `e92830
   "schemaVersion": "1.3.0",
   "id": "table",
   "name": "Table",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "category": "containers",
   "description": "Ordena registros en filas y columnas para que se puedan leer, comparar, ordenar y seleccionar: cada fila es un registro y cada columna, un dato de todos ellos.",
   "owner": "Equipo DSDD",
@@ -1817,15 +1829,15 @@ Contenido íntegro de `componentes/table/table.contrato.json`, con SHA-1 `e92830
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/table/table.contrato.json` | `e92830b089eb44a5352525f99d1e0cbabd905f03` |
-| `componentes/table/table.guia.md` | `6800bb793b11a43436585f8d32310abcf32a20b4` |
-| `componentes/table/table.web.md` | `7862444407ed91866b07b7a36f33efebf4ac7e2e` |
-| `tokens/componentes/table.tokens.json` | `34446cb1580d82480cd6ef2c48fe9fb8fb422513` |
+| `componentes/table/table.contrato.json` | `f794ca6cc8200fb0743ee929af27d894c28a002d` |
+| `componentes/table/table.guia.md` | `170d683cea5adc3aa2ec014def2b22e7c53193a1` |
+| `componentes/table/table.web.md` | `7e3d673dc15f405e69c202dbdbf778129d74b2bf` |
+| `tokens/componentes/table.tokens.json` | `5394c5a5cf6ceafbccfb1af74cc375591306f19b` |
 | `componentes/table-header-cell/table-header-cell.contrato.json` | `719b3ecbd0823404158f05fd2e87b7fbde91c659` |
 | `componentes/table-header-cell/table-header-cell.guia.md` | `12e0d44ff0a7c9cf5c52640c772e19839164e3ca` |
 | `componentes/table-header-cell/table-header-cell.web.md` | `d43989e0718bc63420a7fbc71dd4394beeb42448` |
 | `tokens/componentes/table-header-cell.tokens.json` | `77ad8ae0ec09c1c9c07e1af293d5f5ea06728be6` |
-| `componentes/table-row/table-row.contrato.json` | `adabf97d68b41db4a1694c89e1753056a3731fc3` |
-| `componentes/table-row/table-row.guia.md` | `fe5605d27db5ba3ddf06da178f9450ddba62a4b0` |
-| `componentes/table-row/table-row.web.md` | `1e1e2c96a5b57e855dc46aed3c3907024d7d8936` |
-| `tokens/componentes/table-row.tokens.json` | `6a3874e039ea7e28125a663ea8f39abc39bd110f` |
+| `componentes/table-row/table-row.contrato.json` | `a8a5883348e66351b95a87c777a9de4ea6f4d85e` |
+| `componentes/table-row/table-row.guia.md` | `e292f8247acc827578c6441f0b878abb52ad4e11` |
+| `componentes/table-row/table-row.web.md` | `ce83a8adb369758e1977e438ee6bc46b07ba16a0` |
+| `tokens/componentes/table-row.tokens.json` | `1c9bc02ec60fe4d1474a3fb57173a3f9c94ed4da` |

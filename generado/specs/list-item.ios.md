@@ -1,6 +1,6 @@
 # ListItem · iOS
 
-**Versión del contrato:** 0.3.0 · **Categoría:** containers · **Responsable:** Equipo DSDD · **Estado en iOS:** beta · **Tecnologías:** UIKit, SwiftUI
+**Versión del contrato:** 0.4.0 · **Categoría:** containers · **Responsable:** Equipo DSDD · **Estado en iOS:** beta · **Tecnologías:** UIKit, SwiftUI
 
 ## Propósito y alcance
 
@@ -66,9 +66,9 @@ chevron icon overline description trailingText divider: Mis pedidos
 
 1. **Contenedor** (`container`): la fila entera, a todo el ancho de su lista. Mide al menos su alto mínimo y crece hacia abajo con el contenido. Si se pulsa, se pulsa en cualquier punto.
 2. **Inicio** (`leading`): un icono de la librería, un Avatar o una Image cuadrada, según `config.leading`. El Avatar y la Image son los componentes del DSDD, con sus tokens: la fila no los repite.
-3. **Texto superior** (`overline`): una línea corta de contexto encima del título. Opcional.
+3. **Texto superior** (`overline`): una línea corta de contexto encima del título, pequeña y en seminegrita (`list-item.size.<tamaño>.overline-font-size` y `list-item.overline-font-weight`). Opcional.
 4. **Título** (`title`): lo que es la fila, en seminegrita. Es su nombre accesible.
-5. **Descripción** (`description`): el detalle, debajo del título, en el color secundario. Opcional.
+5. **Descripción** (`description`): el detalle, debajo del título, en peso normal y en el color secundario. Opcional.
 6. **Texto final** (`trailing-text`): un dato corto al final, en el color secundario. Opcional, y nunca al lado de una casilla o un interruptor.
 7. **Flecha** (`trailing-icon`): el icono chevron-right, con `config.trailing` chevron. Es un icono, no un IconButton: lo que se pulsa es la fila.
 8. **Control** (`trailing-control`): un Checkbox o un Switch del DSDD con `config.labelHidden`, con `config.trailing` checkbox o switch. Toma el tamaño de la fila (el Switch de Android e iOS, siempre `lg`: ver Decisiones), y su nombre accesible es el título.
@@ -188,6 +188,10 @@ Dentro de una Card, la fila toma el tamaño de su relleno (`config.padding` de l
 
 La jerarquía entre listas la dan su encabezado y su orden en la pantalla, no el aspecto de la fila.
 
+**ListItem o SelectionCard.** El ListItem es una fila de una lista: lleva a otra pantalla, enciende un ajuste o se marca junto a otras. La [SelectionCard](#/componentes/selection-card) es una pregunta con sus opciones a la vista: se responde eligiendo, con su leyenda y su error.
+
+**Sin contenedor propio.** La lista va directamente en la pantalla o dentro de una Card, según lo que la rodee: la fila es la misma.
+
 ## Estados
 
 | Estado | De dónde sale | Qué pasa |
@@ -226,7 +230,8 @@ Una fila con `config.trailing` none no tiene hover, pulsado ni foco: no se pulsa
 | `list-item.size.sm.padding-vertical` | dimension | `spacing.8` | 8px | 8px | — |
 | `list-item.size.sm.gap` | dimension | `spacing.12` | 12px | 12px | Entre el inicio, los textos, el dato final y el control. |
 | `list-item.size.sm.font-size` | dimension | `font-size.body.md` | 14px | 14px | El título. |
-| `list-item.size.sm.secondary-font-size` | dimension | `font-size.body.sm` | 12px | 12px | El texto superior, la descripción y el dato final. |
+| `list-item.size.sm.overline-font-size` | dimension | `font-size.label.sm` | 12px | 12px | El texto superior: el tamaño más pequeño de la fila. |
+| `list-item.size.sm.secondary-font-size` | dimension | `font-size.body.sm` | 12px | 12px | La descripción y el dato final. |
 | `list-item.size.sm.icon` | dimension | `size.icon.md` | 20px | 20px | El icono del inicio y la flecha del final. |
 | `list-item.size.sm.media` | dimension | `size.control.md` | 40px | 40px | Lado de la Image cuadrada del inicio. |
 | `list-item.size.md.height` | dimension | `spacing.56` | 56px | 56px | Alto mínimo de la fila: el de una línea. |
@@ -234,6 +239,7 @@ Una fila con `config.trailing` none no tiene hover, pulsado ni foco: no se pulsa
 | `list-item.size.md.padding-vertical` | dimension | `spacing.12` | 12px | 12px | — |
 | `list-item.size.md.gap` | dimension | `spacing.16` | 16px | 16px | — |
 | `list-item.size.md.font-size` | dimension | `font-size.body.lg` | 16px | 16px | — |
+| `list-item.size.md.overline-font-size` | dimension | `font-size.label.sm` | 12px | 12px | — |
 | `list-item.size.md.secondary-font-size` | dimension | `font-size.body.md` | 14px | 14px | — |
 | `list-item.size.md.icon` | dimension | `size.icon.lg` | 24px | 24px | — |
 | `list-item.size.md.media` | dimension | `size.control.lg` | 48px | 48px | — |
@@ -242,13 +248,15 @@ Una fila con `config.trailing` none no tiene hover, pulsado ni foco: no se pulsa
 | `list-item.size.lg.padding-vertical` | dimension | `spacing.16` | 16px | 16px | — |
 | `list-item.size.lg.gap` | dimension | `spacing.16` | 16px | 16px | — |
 | `list-item.size.lg.font-size` | dimension | `font-size.body.lg` | 16px | 16px | — |
+| `list-item.size.lg.overline-font-size` | dimension | `font-size.label.sm` | 12px | 12px | — |
 | `list-item.size.lg.secondary-font-size` | dimension | `font-size.body.md` | 14px | 14px | — |
 | `list-item.size.lg.icon` | dimension | `size.icon.lg` | 24px | 24px | — |
 | `list-item.size.lg.media` | dimension | `spacing.56` | 56px | 56px | — |
 | `list-item.radius` | dimension | `rounded.none` | 0px | 0px | Sin radio: la fila ocupa el ancho de su lista, y el radio, si lo hay, es el de la lista o el de la Card que la contiene. |
 | `list-item.font-family` | fontFamily | `typeface.body` | Sharp Sans Disp No2, Poppins, Arial, sans-serif | Sharp Sans Disp No2, Poppins, Arial, sans-serif | — |
 | `list-item.font-weight` | fontWeight | `font-weight.label` | 600 | 600 | El título, en seminegrita, como las etiquetas del Checkbox, del Radio y de la SelectionCard. |
-| `list-item.secondary-font-weight` | fontWeight | `font-weight.body` | 400 | 400 | El texto superior, la descripción y el dato final. |
+| `list-item.overline-font-weight` | fontWeight | `font-weight.label` | 600 | 600 | El texto superior, en seminegrita: con su tamaño, lo distingue de la descripción, que va en el mismo color. |
+| `list-item.secondary-font-weight` | fontWeight | `font-weight.body` | 400 | 400 | La descripción y el dato final. |
 | `list-item.line-height` | number | `line-height.body` | 1.5 | 1.5 | — |
 | `list-item.transition-duration` | duration | `motion.duration.fast` | 100ms | 100ms | — |
 | `list-item.transition-easing` | cubicBezier | `motion.easing.default` | cubic-bezier(0.25, 0.1, 0.25, 1) | cubic-bezier(0.25, 0.1, 0.25, 1) | — |
@@ -387,7 +395,7 @@ struct DsListItem<Leading: View>: View {
 
     private var textos: some View {
         VStack(alignment: .leading, spacing: 0) {
-            if let overline { Text(overline).font(size.secundario).foregroundStyle(DsTokens.listItemSecondaryTextDefault) }
+            if let overline { Text(overline).font(size.superior).foregroundStyle(DsTokens.listItemSecondaryTextDefault) }
             Text(label).font(size.titulo).foregroundStyle(DsTokens.listItemTextDefault)
             if let description { Text(description).font(size.secundario).foregroundStyle(DsTokens.listItemSecondaryTextDefault) }
         }
@@ -468,7 +476,7 @@ Sus propiedades salen del contrato con las reglas de `scripts/dsdd-figma-spec-co
 
 Si el máster se aparta de estas reglas, la diferencia se declara en el `informe-figma.md` del componente: manda el máster, y esta tabla no se corrige a mano.
 
-Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `list-item`: 47 variables, una por token de «Tokens autorizados». Nunca a un semántico ni a un valor suelto.
+Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `list-item`: 51 variables, una por token de «Tokens autorizados». Nunca a un semántico ni a un valor suelto.
 
 ## Pruebas
 
@@ -514,6 +522,8 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 08/12/2026 · **Dentro de una Card, la lista va a sangre y la fila toma el tamaño del relleno de la tarjeta** (CDS-T111). La fila sumaba su relleno al de la tarjeta, y su contenido empezaba más adentro que el resto: 16 en los patterns de Web y 24 en los de las apps (12 de 12 filas dentro de una Card en cada archivo), con títulos de HelpCard partidos en dos líneas a 328 de ancho en las apps (3 de 6). La decisión, las alternativas descartadas y los sistemas de referencia están en la guía de la Card (`card.guia.md`, Decisiones del 08/12/2026), porque la sangre la pone la tarjeta. Aquí cambia lo de la fila: conserva su relleno (`list-item.size.<tamaño>.padding-horizontal`), que mide lo mismo que `card.padding.<relleno>` en cada tamaño, y por eso el tamaño de la fila es el del relleno de la tarjeta. Con eso, el fondo de cursor y de pulsado de una fila que se pulsa llega al borde de la tarjeta, y el título no queda pegado a él.
 - 08/12/2026 · **Los tres tamaños también en Android e iOS** (CDS-T111). Los documentos de las dos plataformas ya decían `sm`, `md` y `lg`, con `md` por defecto, pero las librerías de Figma de las apps solo tenían `lg`, y los patterns que piden `md` salían con `lg`. Se quedan los tres: una fila dentro de una Card `md` (la de los patterns de las apps) necesita el `md` para alinearse, y una Card `sm`, el `sm`. Ningún tamaño baja del área de la plataforma: el alto mínimo de `sm` es `list-item.size.sm.height`, el área táctil de Android y más que la de iOS.
 - 08/12/2026 · **El Switch de las apps es `lg` en todos los tamaños de la fila** (CDS-T111). El contrato decía que el Switch toma el tamaño de la fila, y el Switch de Android e iOS dice que las apps solo usan `lg` (`switch.android.md` y `switch.ios.md`, tabla de nombres). Las dos no podían cumplirse con una fila `sm` o `md`; manda la del Switch, porque es su componente (regla 4 de /dsdd), y la fila lo dice en su contrato. Cabe: el carril `lg` mide `switch.size.lg.height`, lo mismo que deja libre una fila `sm` o `md` (su alto mínimo menos dos veces su `padding-vertical`). El Avatar y el Checkbox sí tienen los tres tamaños en las apps.
+- 16/12/2026 · **El texto superior se distingue de la descripción** (CDS-T76, evaluación de Iván): iban con el mismo tamaño, peso y color en los tres tamaños de fila. El superior pasa a 12 y en seminegrita, `font-size.label.sm` y `font-weight.label`; la descripción se queda en peso normal, a 12 en `sm` y a 14 en `md` y `lg`. En `sm` miden lo mismo y los separa el peso. El color no cambia: más claro no llegaría a 4,5:1 con el cursor encima. Es lo que hace Material 3, con el texto superior en un estilo de etiqueta.
+- 16/12/2026 · **La flecha no es una variante de más** (CDS-T76): `config.trailing` dice qué hace la fila, y la flecha es su señal. Tampoco lo son el icono, el Avatar y la imagen: es un hueco al inicio, `config.leading`, con tres contenidos.
 
 ## Preguntas abiertas
 
@@ -528,10 +538,11 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 | 0.1.0 | 16/11/2026 | Beta | Primera versión, desde el inventario de los Figma de producción |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.3.0 | 08/12/2026 | Beta | Dentro de una Card, la lista va a sangre y la fila toma el tamaño del relleno de la tarjeta (CDS-T111) |
+| 0.4.0 | 16/12/2026 | Beta | El texto superior, más pequeño y en seminegrita, para distinguirlo de la descripción (CDS-T76) |
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/list-item/list-item.contrato.json`, con SHA-1 `b88a43111d983a76262c82fa164e102ab7e4c511`.
+Contenido íntegro de `componentes/list-item/list-item.contrato.json`, con SHA-1 `c225c04d2fa1814a345b913a6c34c93b85e99563`.
 
 ```json
 {
@@ -539,7 +550,7 @@ Contenido íntegro de `componentes/list-item/list-item.contrato.json`, con SHA-1
   "schemaVersion": "1.0.0",
   "id": "list-item",
   "name": "ListItem",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "category": "containers",
   "description": "Presenta una fila de una lista con su título y su texto de apoyo, y si hace falta un icono, un Avatar o una Image al inicio y una flecha, una casilla o un interruptor al final; si se pulsa, se pulsa entera.",
   "owner": "Equipo DSDD",
@@ -820,7 +831,7 @@ Contenido íntegro de `componentes/list-item/list-item.contrato.json`, con SHA-1
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/list-item/list-item.contrato.json` | `b88a43111d983a76262c82fa164e102ab7e4c511` |
-| `componentes/list-item/list-item.guia.md` | `bcc9e6cb01cf24951e77e22f3ce1f97e97965b7a` |
-| `componentes/list-item/list-item.ios.md` | `d952d1b85539b75649aefb59d87b0a47694ed1bf` |
-| `tokens/componentes/list-item.tokens.json` | `ee15a9f5f9218e5c9ecf2eed8aff01cfc0cb1bd1` |
+| `componentes/list-item/list-item.contrato.json` | `c225c04d2fa1814a345b913a6c34c93b85e99563` |
+| `componentes/list-item/list-item.guia.md` | `106bc5c89b723cad602e25ee6970e227c96ce4f8` |
+| `componentes/list-item/list-item.ios.md` | `38b8d58da0a411f439ea85d1d1afeab67169473c` |
+| `tokens/componentes/list-item.tokens.json` | `c91d7eb7c234b2ecb0565d1bab4b067a9426d770` |

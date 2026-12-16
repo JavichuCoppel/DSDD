@@ -95,6 +95,11 @@
         "$value": "{spacing.8}",
         "$description": "Relleno de arriba, encima del asa."
       },
+      "padding-top-without-handle": {
+        "$type": "dimension",
+        "$value": "{spacing.24}",
+        "$description": "Relleno de arriba cuando la hoja no lleva asa: el mismo que abajo."
+      },
       "padding-horizontal": {
         "$type": "dimension",
         "$value": "{spacing.16}",

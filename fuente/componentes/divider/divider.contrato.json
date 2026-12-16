@@ -3,7 +3,7 @@
   "schemaVersion": "1.0.0",
   "id": "divider",
   "name": "Divider",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "category": "containers",
   "description": "Separa con una línea dos bloques de contenido o dos grupos de una misma pantalla.",
   "owner": "Equipo DSDD",

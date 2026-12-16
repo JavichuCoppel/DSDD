@@ -83,6 +83,15 @@ primera línea. Una celda de sí o no lleva un ✓ o un ✗ con su texto oculto 
 comparten celda (la `description` de la TableRow); los que se consultan por separado, como el nombre y el número de cliente, van en
 columnas distintas. Cada fila destaca el dato que más ayuda a decidir.
 
+**Cualquier dato.** Los pedidos de los ejemplos son un caso: las columnas, sus títulos y sus datos los pone quien usa la tabla. Que en el
+ejemplo se ordene por «Fecha» y por «Importe» y no por las demás es por el dato, no por la columna: cada una decide si ordena
+(`config.sortable` de su TableHeaderCell).
+
+**Más columnas.** La tabla ocupa el ancho de su contenedor, sin máximo propio. Si no caben, por este orden: columnas compactas, dos datos en
+una celda combinada, quitar las que no ayudan a decidir y, para comparar, `config.mobileLayout` en `scroll`.
+
+**Dentro de una Card o sola.** La Table no lleva contenedor propio: va en la página o en el cuerpo de una Card.
+
 ## Anatomía
 
 ```ejemplo
@@ -92,7 +101,7 @@ simple description selection link actions pagination: Pedidos recientes
 1. **Contenedor** (`container`): la tabla entera, sobre `table.bg`. Con `config.mobileLayout` en `scroll`, se desplaza a lo ancho dentro de su contenedor con la primera columna fija.
 2. **Título** (`caption`): `data.title`, en `table.caption.text`, con `table.caption.font-size` y `table.caption.font-weight`. Es el nombre accesible de la tabla.
 3. **Descripción** (`description`): `data.description`, en `table.description.text`, a `table.caption.gap` del título.
-4. **Cabecera** (`header`): una TableHeaderCell por columna, con la línea `table.header.border` de `table.header.border-width` debajo. Con `config.stickyHeader`, fija en `table.header.layer`.
+4. **Cabecera** (`header`): una TableHeaderCell por columna, también la de las acciones («Acciones»), con la línea `table.header.border` de `table.header.border-width` debajo. Con `config.stickyHeader`, fija en `table.header.layer`.
 5. **Seleccionar todo** (`select-all`): solo con `config.selectionMode` en `multiple`. Es un Checkbox con la etiqueta oculta, del `config.size` de la tabla, en la primera celda de la cabecera; indeterminado si solo hay algunas filas marcadas.
 6. **Cuerpo** (`body`): las filas, cada una una TableRow con sus tokens `table-row.*`.
 7. **Carga** (`loading-indicator`): con `state.loading`, filas de Skeleton text en lugar de los datos, una por fila esperada (cinco si no se sabe).
@@ -101,7 +110,7 @@ simple description selection link actions pagination: Pedidos recientes
 10. **Rango** (`range`): «1–20 de 240», en `table.range.text` y `table.range.font-size`, calculado de `bindings.page`, `config.pageSize` y `data.totalRows`.
 11. **Paginación** (`pagination`): es un Pagination numbered del `config.size` de la tabla, con sus tokens.
 
-Entre el título y la tabla, y entre la tabla y el pie, `table.gap`. El relleno lateral de cada celda es `table.size.<tamaño>.padding-horizontal`, el mismo en la cabecera y en las filas para que las columnas casen.
+Entre el título y la tabla, entre la tabla y el pie, y entre las líneas de carga, `table.gap`. El relleno lateral de cada celda es `table.size.<tamaño>.padding-horizontal`, el mismo en la cabecera y en las filas para que las columnas casen.
 
 **Otros tokens del componente.** Tipografía: `table.font-family`, `table.font-weight`, `table.line-height`. Vista apilada del teléfono: `table.stacked.label.text`, `table.stacked.gap`, `table.stacked.padding`, `table.stacked.pair-gap`. Qué pinta cada uno lo dice su descripción en `table.tokens.json`.
 
@@ -167,3 +176,5 @@ empty: Pedidos recientes
 - 19/11/2026 · Sin alineación centrada: solo inicio y fin según el dato. Un valor centrado deja los dos bordes irregulares y no se lee de arriba abajo; las tarifas centradas de producción pasan a rangos al inicio y porcentajes al final.
 - 19/11/2026 · Dos hijos con contrato propio (`partOf`): la TableHeaderCell (orden y cursor) y la TableRow (selección y celdas). Producción dibuja por columnas (`.colum`); aquí se construye por filas, como en HTML.
 - 19/11/2026 · Todas estas decisiones son propuesta de /dsdd. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
+- 16/12/2026 · **La columna de acciones lleva su título a la vista, «Acciones»** (CDS-T76, evaluación de Iván). Estaba solo para el lector de pantalla: una cabecera vacía entre las demás parece un olvido, y el título ya existía.
+- 16/12/2026 · **Cargando es un estado, no una variante con nombre de componente** (CDS-T76): es `state.loading`, y dentro compone el Skeleton.
