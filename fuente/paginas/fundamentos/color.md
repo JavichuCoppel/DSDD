@@ -37,13 +37,15 @@ prefijo: [surface.]
 
 El hover nunca iguala a lo elegido. En Coppel Light `surface.selected` vale lo mismo que `surface.states.hover-subtle` (en Coppel
 Dark, desde la v6.10.0, es un azul más oscuro), así que un componente que tiene los dos marca el hover en el borde y no en el fondo, como la opción de la
-[SelectionCard](#/componentes/selection-card).
+[SelectionCard](#/componentes/selection-card), o usa otro fondo, como el gris del [BottomNav](#/componentes/bottom-nav).
 
 El borde de un campo con el cursor encima, `field.border.hover`, es el gris de más contraste, `border.contrast`: se distingue del reposo,
 `field.border.strong` (2,55:1 entre los dos en Coppel Light y 2,03:1 en Coppel Dark), sin parecerse al azul del foco. Lo comparten los campos, la casilla, el radio, el
 interruptor, el Tag y el SegmentedButton.
 
-Colores de texto para encabezados, cuerpo, enlaces y estados.
+Colores de texto para encabezados, cuerpo, enlaces y estados. `text.selected` es el azul de lo elegido cuando va sin relleno, como la
+etiqueta de una pestaña: llega a 4,5:1 sobre todas las superficies y sobre el sombreado del cursor y del pulsado, donde el azul de
+acción se queda corto en Coppel Light.
 
 ```tokens
 vista: muestras
@@ -67,7 +69,7 @@ titulo: Border
 prefijo: [border.]
 ```
 
-Colores de los controles que ejecutan una acción: `action.<variante>.<propiedad>.<estado>`. El Button usa estos, y cualquier control nuevo con las mismas variantes también. Un fondo o un borde transparente significa que esa variante no lo pinta.
+Colores de los controles que ejecutan una acción: `action.<variante>.<propiedad>.<estado>`. El Button usa estos, y cualquier control nuevo con las mismas variantes también. Un fondo o un borde transparente significa que esa variante no lo pinta. `action.inverse.*` es solo para lo que va sobre la superficie invertida, `surface.inverse.default`, como la acción del [Toast](#/componentes/toast).
 
 ```tokens
 vista: muestras
@@ -91,7 +93,7 @@ titulo: Indicator
 prefijo: [indicator.]
 ```
 
-Anillo de foco de cualquier elemento interactivo. El grosor y la separación están en `focus.width` y `focus.offset`.
+Anillo de foco de cualquier elemento interactivo. El grosor y la separación están en `focus.width` y `focus.offset`. Sobre la superficie invertida, el anillo es `focus.color.inverse`.
 
 ```tokens
 vista: muestras

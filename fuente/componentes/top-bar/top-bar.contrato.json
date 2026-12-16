@@ -3,7 +3,7 @@
   "schemaVersion": "1.3.0",
   "id": "top-bar",
   "name": "TopBar",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "category": "navigation",
   "description": "Dice en qué pantalla de la app se está y da las salidas de esa pantalla: volver, buscar y el carrito, desde una barra fija arriba.",
   "owner": "Equipo DSDD",

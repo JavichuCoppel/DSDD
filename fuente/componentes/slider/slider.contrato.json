@@ -3,7 +3,7 @@
   "schemaVersion": "1.5.0",
   "id": "slider",
   "name": "Slider",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "category": "inputs",
   "description": "Elige un valor, o un rango con dos extremos, dentro de unos límites conocidos, arrastrando un pulgar sobre una pista o tocando en ella.",
   "owner": "Equipo DSDD",

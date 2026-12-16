@@ -1,6 +1,6 @@
 # Stepper · Web
 
-**Versión del contrato:** 0.3.2 · **Categoría:** status · **Responsable:** Equipo DSDD · **Estado en Web:** beta · **Tecnologías:** Chakra UI
+**Versión del contrato:** 0.4.0 · **Categoría:** status · **Responsable:** Equipo DSDD · **Estado en Web:** beta · **Tecnologías:** Chakra UI
 
 ## Propósito y alcance
 
@@ -65,7 +65,7 @@ medio description: Entrega · Pago · Confirmación
 ```
 
 1. **Lista** (`container`): la lista ordenada de pasos, en fila o en columna (`config.orientation`). Se anuncia como una lista con su nombre (`accessibility.label`).
-2. **Pasos** (`steps`): de dos a seis StepperStep, en el orden del proceso, separados por `stepper.gap.horizontal` en fila y `stepper.gap.vertical` en columna. Cada uno lleva su indicador, su etiqueta y el conector hasta el siguiente, con el avance del paso actual si lo tiene; sus partes están en la guía del StepperStep.
+2. **Pasos** (`steps`): de dos a seis StepperStep, en el orden del proceso, separados por `stepper.gap.horizontal` en fila, el mismo hueco que deja la línea a cada lado, y `stepper.gap.vertical` en columna. Cada uno lleva su indicador, su etiqueta y el conector hasta el siguiente, con el avance del paso actual si lo tiene; sus partes están en la guía del StepperStep.
 
 ## API
 
@@ -143,12 +143,12 @@ Un paso de un Stepper: su indicador, su etiqueta, su descripción si la tiene y 
 3. **Número** (`number`): la posición del paso, en `stepper-step.<estado>.text.default`, con `stepper-step.size.<tamaño>.number-font-size` y `stepper-step.number-font-weight`. En el actual y en los pendientes.
 4. **Icono** (`icon`): `data.icon`, en lugar del número, en `stepper-step.<estado>.icon.default` y de `stepper-step.size.<tamaño>.icon`.
 5. **Marca** (`checkmark`): el icono `check`, en `stepper-step.complete.icon.default`, dentro del indicador de un paso completado.
-6. **Etiqueta** (`label`): `data.label`, en `stepper-step.<estado>.label.text.default`, con `stepper-step.size.<tamaño>.font-size`; en el paso actual, con `stepper-step.current-font-weight`. Separada del indicador por `stepper-step.size.<tamaño>.gap`.
-7. **Descripción** (`description`): `data.description`, debajo de la etiqueta, en `stepper-step.description.text.default` y con `stepper-step.size.<tamaño>.description-font-size`.
-8. **Conector** (`connector`): la línea hasta el indicador siguiente, de `stepper-step.connector-width`, en `stepper-step.<estado>.connector` y separada de cada indicador por `stepper-step.connector-gap`. El último paso no la lleva; en el actual con avance, lo que queda tras el punto es pista.
+6. **Etiqueta** (`label`): `data.label`, en `stepper-step.<estado>.label.text.default`, con `stepper-step.size.<tamaño>.font-size` y en seminegrita (`stepper-step.font-weight`, y `stepper-step.current-font-weight` en el actual). Separada del indicador por `stepper-step.size.<tamaño>.gap`; en columna baja `stepper-step.size.<tamaño>.content-offset`, para que su primera línea quede a la altura del círculo.
+7. **Descripción** (`description`): `data.description`, debajo de la etiqueta, en `stepper-step.description.text.default`, con `stepper-step.size.<tamaño>.description-font-size` y en peso normal (`stepper-step.description-font-weight`).
+8. **Conector** (`connector`): la línea hasta el indicador siguiente, de `stepper-step.connector-width`, en `stepper-step.<estado>.connector`. Deja el mismo hueco con los dos indicadores: `stepper.gap.horizontal` en fila y `stepper-step.connector-gap` en columna. El último paso no la lleva; en el actual con avance, lo que queda tras el punto es pista.
 9. **Avance** (`progress`): el tramo recorrido del conector del paso actual, en `stepper-step.current.progress`, hasta el porcentaje de `state.progress`, con un punto final de `stepper-step.size.<tamaño>.progress-dot` en `stepper-step.current.progress-dot`. Solo en el paso actual que no es el último.
 
-**Otros tokens del componente.** Tipografía: `stepper-step.font-family`, `stepper-step.font-weight`, `stepper-step.line-height`. Qué pinta cada uno lo dice su descripción en `stepper-step.tokens.json`.
+**Otros tokens del componente.** Tipografía: `stepper-step.font-family`, `stepper-step.line-height`. Qué pinta cada uno lo dice su descripción en `stepper-step.tokens.json`.
 
 #### Variantes y jerarquías
 
@@ -165,7 +165,7 @@ Sin variantes. Su tamaño (`config.size`) lo fija el Stepper, y su aspecto lo de
 | `number` | text | Opcional | No | La posición del paso, desde 1, dentro del indicador del paso actual y de los pendientes. Sin data.icon. |
 | `icon` | icon | Con `data.icon` | No | Un icono de la librería en lugar del número, en el paso actual y en los pendientes. Si un paso lo lleva, lo llevan todos. |
 | `checkmark` | icon | Con `state.status` | No | El icono check de la librería, dentro del indicador de un paso completado, en lugar del número o del icono. Con él, completado no depende del color. |
-| `label` | text | Siempre | No | El nombre del paso, de una a tres palabras. En el paso actual, en seminegrita. |
+| `label` | text | Siempre | No | El nombre del paso, de una a tres palabras, en seminegrita. |
 | `description` | text | Con `data.description` | No | Una línea de apoyo debajo de la etiqueta: qué se hace en el paso, si es opcional o cuándo se completó. |
 | `connector` | indicator | Opcional | No | La línea que une el indicador con el del paso siguiente. Rellena si este paso está completado; en el actual con avance, rellena hasta su punto y el resto, por recorrer. El último paso no la lleva. |
 | `progress` | indicator | Con `state.progress` | No | El tramo recorrido del conector del paso actual, desde su indicador hasta el porcentaje de state.progress, con un punto al final que marca dónde va la tarea del paso. |
@@ -229,7 +229,7 @@ No aplica: solo se validan los campos.
 | Estado | Qué pasa |
 |---|---|
 | Completado (`complete`) | Indicador relleno en `stepper-step.complete.bg.default` con la marca check en lugar del número o del icono, etiqueta en el texto principal y conector relleno (`stepper-step.complete.connector`). |
-| Actual (`current`) | Indicador relleno con su número o su icono en `stepper-step.current.text.default`, etiqueta en seminegrita y conector por recorrer (`stepper-step.current.connector`). Lleva `aria-current="step"`. |
+| Actual (`current`) | Indicador relleno con su número o su icono en `stepper-step.current.text.default`, etiqueta en el texto principal y conector por recorrer (`stepper-step.current.connector`). Lleva `aria-current="step"`. |
 | Actual con avance (`current` y `state.progress`) | Como el actual, y el conector se rellena con `stepper-step.current.progress` hasta el porcentaje y termina en el punto (`stepper-step.current.progress-dot`); el resto queda en `stepper-step.current.connector`. Su texto oculto dice «en curso» y el porcentaje. |
 | Pendiente (`pending`) | Indicador en `stepper-step.pending.bg.default` con contorno en `stepper-step.pending.border.default`, número y etiqueta en el texto secundario. |
 
@@ -282,6 +282,7 @@ No responde al cursor ni al pulsar, y no tiene deshabilitado: un paso que no apl
 | `stepper-step.size.sm.description-font-size` | dimension | `font-size.body.sm` | 12px | 12px | — |
 | `stepper-step.size.sm.icon` | dimension | `size.icon.sm` | 16px | 16px | La marca y el icono dentro del indicador. |
 | `stepper-step.size.sm.gap` | dimension | `spacing.8` | 8px | 8px | Entre el indicador y la etiqueta. |
+| `stepper-step.size.sm.content-offset` | dimension | `spacing.2` | 2px | 2px | En columna: lo que baja el texto para alinear su primera línea con el indicador. |
 | `stepper-step.size.sm.progress-dot` | dimension | `spacing.6` | 6px | 6px | Diámetro del punto del avance: mayor que el grosor del conector, para que se vea. |
 | `stepper-step.size.md.box` | dimension | `size.icon.xl` | 32px | 32px | — |
 | `stepper-step.size.md.font-size` | dimension | `font-size.body.lg` | 16px | 16px | — |
@@ -289,14 +290,16 @@ No responde al cursor ni al pulsar, y no tiene deshabilitado: un paso que no apl
 | `stepper-step.size.md.description-font-size` | dimension | `font-size.body.md` | 14px | 14px | — |
 | `stepper-step.size.md.icon` | dimension | `size.icon.md` | 20px | 20px | — |
 | `stepper-step.size.md.gap` | dimension | `spacing.8` | 8px | 8px | — |
+| `stepper-step.size.md.content-offset` | dimension | `spacing.4` | 4px | 4px | — |
 | `stepper-step.size.md.progress-dot` | dimension | `spacing.8` | 8px | 8px | — |
 | `stepper-step.radius` | dimension | `rounded.full` | 999px | 999px | El indicador es un círculo. |
 | `stepper-step.border-width` | dimension | `border-width.2` | 2px | 2px | Contorno del indicador. |
 | `stepper-step.connector-width` | dimension | `border-width.2` | 2px | 2px | Grosor del conector. |
-| `stepper-step.connector-gap` | dimension | `spacing.4` | 4px | 4px | Hueco entre el conector y cada indicador. |
+| `stepper-step.connector-gap` | dimension | `spacing.4` | 4px | 4px | En columna: hueco entre el conector y cada indicador. En fila es stepper.gap.horizontal. |
 | `stepper-step.font-family` | fontFamily | `typeface.body` | Sharp Sans Disp No2, Poppins, Arial, sans-serif | Sharp Sans Disp No2, Poppins, Arial, sans-serif | — |
-| `stepper-step.font-weight` | fontWeight | `font-weight.body` | 400 | 400 | Etiqueta de los pasos completados y pendientes, y descripción. |
-| `stepper-step.current-font-weight` | fontWeight | `font-weight.label` | 600 | 600 | Etiqueta del paso actual, en seminegrita: no depende del color. |
+| `stepper-step.font-weight` | fontWeight | `font-weight.label` | 600 | 600 | Etiqueta de los pasos completados y pendientes: el nombre del paso pesa más que su descripción. |
+| `stepper-step.current-font-weight` | fontWeight | `font-weight.label` | 600 | 600 | Etiqueta del paso actual, con el mismo peso que las demás: lo distinguen su relleno y su número. |
+| `stepper-step.description-font-weight` | fontWeight | `font-weight.body` | 400 | 400 | La descripción. |
 | `stepper-step.number-font-weight` | fontWeight | `font-weight.label` | 600 | 600 | El número dentro del indicador. |
 | `stepper-step.line-height` | number | `line-height.body` | 1.5 | 1.5 | — |
 
@@ -306,7 +309,7 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.4.0 | 15/12/2026 | DsStepper.Step de @coppel/dsdd/componentes, un chakra.li dentro de DsStepper, con la receta del DS (dsddStepper) |
+| Chakra UI | beta | 0.5.0 | 15/12/2026 | DsStepper.Step de @coppel/dsdd/componentes, un chakra.li dentro de DsStepper, con la receta del DS (dsddStepper) |
 
 ##### Cómo se llama cada parte del contrato
 
@@ -365,7 +368,7 @@ Sus propiedades salen del contrato con las reglas de `scripts/dsdd-figma-spec-co
 
 Si el máster se aparta de estas reglas, la diferencia se declara en el `informe-figma.md` del componente: manda el máster, y esta tabla no se corrige a mano.
 
-Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `stepper-step`: 43 variables, una por token de «Tokens autorizados». Nunca a un semántico ni a un valor suelto.
+Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `stepper-step`: 46 variables, una por token de «Tokens autorizados». Nunca a un semántico ni a un valor suelto.
 
 #### Reglas: siempre y nunca
 
@@ -389,6 +392,7 @@ Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variable
 - 15/11/2026 · **El avance es del paso** (`state.progress`), y lo pone el Stepper desde su `state.stepProgress`, como el estado: solo el paso actual lo lleva, y un completado o un pendiente no (`constraints`). Es una parte propia, `progress`, para que el tramo y el punto se nombren y se señalen en la anatomía. Ver las decisiones del Stepper.
 - 14/11/2026 · **Sin estado de error ni de éxito, y sin variante Mini.** Ver las decisiones del Stepper.
 - 14/11/2026 · Todas estas decisiones son propuesta de /dsdd, a petición del responsable del sistema de diseño. Quedan PENDIENTES de revisar con Diseño y con el equipo de desarrollo.
+- 15/12/2026 · **Nombre en seminegrita en todos los pasos, descripción en normal y el mismo hueco a los dos lados del conector** (CDS-T76). Ver las decisiones del Stepper.
 
 #### Preguntas abiertas
 
@@ -402,10 +406,11 @@ Ninguna.
 | 0.2.0 | 15/11/2026 | Beta | Avance dentro del paso (`state.progress`), solo en el paso actual |
 | 0.3.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.4.0 | 15/12/2026 | Beta | Describe el componente del paquete, `DsStepper.Step` de `@coppel/dsdd/componentes`: tabla, reglas, lector y código |
+| 0.5.0 | 15/12/2026 | Beta | Nombre en seminegrita en todos los pasos y descripción en normal; texto al inicio de su círculo en fila y a su altura en columna (CDS-T76) |
 
 #### Contrato completo · JSON
 
-Contenido íntegro de `componentes/stepper-step/stepper-step.contrato.json`, con SHA-1 `1956799cb8d05a831d56a585e370e9ad69396bd4`.
+Contenido íntegro de `componentes/stepper-step/stepper-step.contrato.json`, con SHA-1 `a787950d7a02b5e022576649a5fc84df58028b6d`.
 
 ```json
 {
@@ -413,7 +418,7 @@ Contenido íntegro de `componentes/stepper-step/stepper-step.contrato.json`, con
   "schemaVersion": "1.0.0",
   "id": "stepper-step",
   "name": "StepperStep",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "category": "status",
   "description": "Un paso de un Stepper: su indicador, su etiqueta y el conector hasta el siguiente. Nunca se usa suelto: vive dentro de un Stepper, que le dice si está completado, es el actual o está pendiente.",
   "partOf": "stepper",
@@ -457,7 +462,7 @@ Contenido íntegro de `componentes/stepper-step/stepper-step.contrato.json`, con
       "name": "label",
       "kind": "text",
       "required": true,
-      "description": "El nombre del paso, de una a tres palabras. En el paso actual, en seminegrita."
+      "description": "El nombre del paso, de una a tres palabras, en seminegrita."
     },
     {
       "name": "description",
@@ -622,7 +627,7 @@ El Stepper no tiene variantes de jerarquía. Cambian la orientación (`config.or
 
 Un paso puede llevar un icono (`data.icon` del StepperStep) en lugar del número, como el camión de la entrega. Si lo lleva uno, lo llevan todos.
 
-**Cuántos pasos caben en fila.** Cada paso necesita a la vez el ancho de la palabra más larga de su etiqueta y el de su indicador con un conector mínimo de 24 (56 en `sm` y 64 en `md`, con `stepper-step.connector-gap` a cada lado del conector). Si el contenedor no se lo da, el Stepper va en columna. En un teléfono, con 16 de margen a cada lado, quedan 380 de ancho útil en Android Compact y 388 en iPhone Air: 6 pasos en `md` no caben nunca (6 × 64 + 5 × 8 = 424), y en `sm` solo con palabras de hasta unos 56 de ancho («Entrega» mide 53 en `sm`; «Resumen», 62; «Confirmación», 93; medido en Figma con Sharp Sans, el corte más ancho de los dos). Por eso, con 5 o 6 pasos en un teléfono, columna. El texto más grande del sistema solo empeora la cuenta.
+**Cuántos pasos caben en fila.** Cada paso necesita a la vez el ancho de la palabra más larga de su etiqueta y el de su indicador con una línea de al menos 24 (60 en `sm` y 68 en `md`, con `stepper.gap.horizontal` entre los dos), y entre paso y paso va otra vez `stepper.gap.horizontal`. Si el contenedor no se lo da, el Stepper va en columna. En un teléfono, con 16 de margen a cada lado, quedan 380 de ancho útil en Android Compact y 388 en iPhone Air: 6 pasos no caben ni en `sm` (6 × 60 + 5 × 12 = 420), y 5, solo en `sm` y con palabras de hasta 66 («Entrega» mide 51; «Resumen», 59; «Confirmación», 89; medido en Figma con Sharp Sans en seminegrita). Por eso, con 5 o 6 pasos en un teléfono, columna. El texto más grande del sistema solo empeora la cuenta.
 
 ## Estados
 
@@ -638,7 +643,7 @@ final: Entrega · Pago · Confirmación
 | Estado del paso | Cuándo | Cómo se ve | Sin color |
 |---|---|---|---|
 | Completado (`complete`) | Antes del actual | Indicador relleno en `stepper-step.complete.bg.default` con la marca check; conector relleno hasta el siguiente | La marca check, y «completado» para el lector de pantalla |
-| Actual (`current`) | El de `state.currentStep` | Indicador relleno con su número, y la etiqueta en seminegrita (`stepper-step.current-font-weight`) | El número sobre relleno, la seminegrita, y `aria-current="step"` |
+| Actual (`current`) | El de `state.currentStep` | Indicador relleno con su número | El número sobre relleno, y `aria-current="step"` |
 | Actual con avance (`current` y `state.stepProgress`) | El de `state.currentStep`, con su tarea en curso | Como el actual, y además el conector que sale de él se rellena con `stepper-step.current.progress` hasta el porcentaje y termina en un punto de `stepper-step.size.<tamaño>.progress-dot` en `stepper-step.current.progress-dot`; el resto, en `stepper-step.current.connector` | El porcentaje para el lector de pantalla: «en curso, 50%» |
 | Pendiente (`pending`) | Después del actual | Indicador con contorno de `stepper-step.border-width` en `stepper-step.pending.border.default`, número y etiqueta en el texto secundario | Contorno sin relleno, y «pendiente» para el lector de pantalla |
 
@@ -648,7 +653,7 @@ El Stepper no tiene hover, foco, pulsado ni deshabilitado: no se pulsa. Tampoco 
 
 | **Token** | **Tipo** | **Apunta a** | **Coppel Light** | **Coppel Dark** | **Descripción** |
 |---|---|---|---|---|---|
-| `stepper.gap.horizontal` | dimension | `spacing.8` | 8px | 8px | En fila: entre la etiqueta de un paso y la del siguiente. |
+| `stepper.gap.horizontal` | dimension | `spacing.12` | 12px | 12px | En fila: entre la etiqueta de un paso y la del siguiente, y a cada lado de la línea, entre ella y los dos círculos. |
 | `stepper.gap.vertical` | dimension | `spacing.24` | 24px | 24px | En columna: entre el final de un paso (su etiqueta o su descripción) y el siguiente. El conector lo cruza. |
 
 ## Contenido
@@ -660,7 +665,7 @@ El contrato no fija límites de texto.
 - Es una lista ordenada: en Web, `ol` con cada paso en un `li`, y con nombre (`accessibility.label`, «Pasos de la compra»). El lector de pantalla anuncia cuántos pasos hay y en cuál está cada uno.
 - El paso actual lleva `aria-current="step"`. Los completados y los pendientes llevan su estado en texto oculto («completado», «pendiente»), porque `aria-current` solo marca el actual.
 - El avance del paso actual se dice con palabras junto a `aria-current="step"`, en un texto oculto dentro del `li`: «Pago, paso actual, en curso, 50%». WAI-ARIA no tiene una propiedad de avance para un elemento de lista: `aria-current="step"` dice cuál es el paso, y `aria-valuenow` solo vale con un rol de rango como `progressbar`, que añadiría un segundo widget por paso a una lista que no se maneja. Como en el ProgressBar, lo que se anuncia es el porcentaje; el tramo y el punto son decorativos (`aria-hidden`).
-- Ningún estado depende solo del color (WCAG 1.4.1): completado lleva la marca check, el actual lleva relleno, número y seminegrita, y el pendiente, solo contorno.
+- Ningún estado depende solo del color (WCAG 1.4.1): completado lleva la marca check, el actual lleva relleno y número, y el pendiente, solo contorno.
 - No es interactivo: no recibe el foco ni tiene teclado. Si un proceso permite volver atrás, lo hace un botón o un enlace de la página, con su propio nombre y su foco.
 - Contraste, medido con los semánticos en Coppel Light y Coppel Dark: el número sobre el relleno del actual, 7,01:1 y 5,28:1; la marca sobre el relleno del completado, 7,01:1 y 5,28:1; las etiquetas y la descripción, al menos 5,35:1 sobre las tres superficies. El relleno (`indicator.fill`) y el contorno del pendiente (`field.border.strong`) llegan a 3:1 sobre las tres superficies en los dos temas (WCAG 1.4.11). El tramo recorrido y el punto del avance usan también `indicator.fill`; lo que queda, `indicator.track`, decorativo como el resto del conector. El conector es decorativo: el estado ya lo dice el indicador.
 - Lo comprobado: el contraste, con `validar.mjs` y con la fórmula de WCAG 2.2 sobre los semánticos. No se ha probado con lector de pantalla ni en un dispositivo, así que esta guía no lo certifica.
@@ -711,7 +716,7 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.4.0 | 10/12/2026 | DsStepper de @coppel/dsdd/componentes, sobre chakra.ol y chakra.li con una slotRecipe propia del DS |
+| Chakra UI | beta | 0.5.0 | 10/12/2026 | DsStepper de @coppel/dsdd/componentes, sobre chakra.ol y chakra.li con una slotRecipe propia del DS |
 
 #### Cómo se llama cada parte del contrato
 
@@ -826,6 +831,10 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 14/11/2026 · Todas estas decisiones son propuesta de /dsdd, a petición del responsable del sistema de diseño. Quedan PENDIENTES de revisar con Diseño y con el equipo de desarrollo.
 - 17/11/2026 · **`state.currentStep`.** El paso actual lo fija el flujo que usa el Stepper, no la persona tocándolo, así que va en `state`. En el Coachmark va en `bindings`, porque la persona lo cambia con anterior y siguiente.
 - 18/11/2026 · **Un formulario largo de una sola página se divide con encabezados, no con un Stepper** (CDS-T46; contrastado con GOV.UK, Material Design y WCAG 1.3.1 y 2.4.6). El Stepper va encima del contenido de un proceso de varias páginas; los bloques de una página son encabezados (Heading), numerados si ayuda.
+- 15/12/2026 · **Jerarquía y separación** (CDS-T76). El nombre de cada paso va en seminegrita y la descripción en normal: las dos iban en el mismo peso y no se
+  distinguían. Todos los nombres pesan lo mismo, así que el paso actual lo dicen su relleno y su número. En fila, `stepper.gap.horizontal` pasa de 8 a 12 y es
+  el mismo a los dos lados de la línea, que antes dejaba menos junto al círculo. La marca del completado sigue en azul: el verde del sistema da 2,45:1. Y el
+  texto sigue al inicio de su círculo, no centrado: así los textos largos se leen igual en todos los pasos y la fila y la columna son la misma lectura.
 
 ## Preguntas abiertas
 
@@ -839,10 +848,11 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 | 0.2.0 | 15/11/2026 | Beta | De 2 a 6 pasos y avance dentro del paso actual (`state.stepProgress`) |
 | 0.3.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.4.0 | 10/12/2026 | Beta | El componente React del paquete, `DsStepper` de `@coppel/dsdd/componentes` (CDS-T116 F5): usa `chakra.ol`/`chakra.li` con slotRecipe propia (resuelto «por confirmar» de Steps.Root) |
+| 0.5.0 | 15/12/2026 | Beta | En fila, `stepper.gap.horizontal` a cada lado del conector; el punto del avance se ve entero (CDS-T76) |
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/stepper/stepper.contrato.json`, con SHA-1 `fe9c0437d906cdff1f0b7ed86a180c72bcef2ae0`.
+Contenido íntegro de `componentes/stepper/stepper.contrato.json`, con SHA-1 `59684a166ec164cb6c48718caa9201165b71cf11`.
 
 ```json
 {
@@ -850,7 +860,7 @@ Contenido íntegro de `componentes/stepper/stepper.contrato.json`, con SHA-1 `fe
   "schemaVersion": "1.0.0",
   "id": "stepper",
   "name": "Stepper",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "category": "status",
   "description": "Indica en qué paso de un proceso de varios pasos está la persona, cuáles ha completado y cuáles le faltan. No se pulsa: informa.",
   "owner": "Equipo DSDD",
@@ -967,11 +977,11 @@ Contenido íntegro de `componentes/stepper/stepper.contrato.json`, con SHA-1 `fe
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/stepper/stepper.contrato.json` | `fe9c0437d906cdff1f0b7ed86a180c72bcef2ae0` |
-| `componentes/stepper/stepper.guia.md` | `d893415e1edd0ce79a8d6fbafe1939a6e693bc33` |
-| `componentes/stepper/stepper.web.md` | `f340987a286facdf71b81affa8b2dbcf6cdfdb08` |
-| `tokens/componentes/stepper.tokens.json` | `f433643cc64fa60debe275a8e5377e496eb6978b` |
-| `componentes/stepper-step/stepper-step.contrato.json` | `1956799cb8d05a831d56a585e370e9ad69396bd4` |
-| `componentes/stepper-step/stepper-step.guia.md` | `0693c8cbd35f26f5c1af9737511ddd3566da879f` |
-| `componentes/stepper-step/stepper-step.web.md` | `eecba22dfe3a5ceb17bca87a2d7bad2fe2684ed1` |
-| `tokens/componentes/stepper-step.tokens.json` | `1e0326103a14535b7aa49ba7f406c09cdfeffa07` |
+| `componentes/stepper/stepper.contrato.json` | `59684a166ec164cb6c48718caa9201165b71cf11` |
+| `componentes/stepper/stepper.guia.md` | `5dffc94aeec13446edf9511be2e990366f23949c` |
+| `componentes/stepper/stepper.web.md` | `f8cd2ffbd2252a1cb77c6e4353fbd8d9233b8568` |
+| `tokens/componentes/stepper.tokens.json` | `55dd271c8ae191693aede1f3be92268391333dd3` |
+| `componentes/stepper-step/stepper-step.contrato.json` | `a787950d7a02b5e022576649a5fc84df58028b6d` |
+| `componentes/stepper-step/stepper-step.guia.md` | `f1b1acd1e486994435dfb29dc30e7e462289e28c` |
+| `componentes/stepper-step/stepper-step.web.md` | `056ca332b9eea999173b8e2e2fe3507a182f4e50` |
+| `tokens/componentes/stepper-step.tokens.json` | `05eb2c84ff332a3d9a8e90736a8dedc46a8b54d7` |

@@ -1,22 +1,25 @@
 // Lo común de las historias de los componentes VIVOS (CDS-T116 F5): los que ya existen en React en @coppel/dsdd/componentes y que el
 // Storybook importa del paquete compilado, como lo importaría un producto. El resto se dibuja con el motor del site (bloques/Pieza.jsx).
 import React from 'react'
+import { chakra } from '@chakra-ui/react'
 import { DsProvider } from '@coppel/dsdd/componentes'
-import { useTema, TEMA_CLARO, fondo } from '../referencia/tokens.js'
+import { useTema, TEMA_CLARO, fondo, token } from '../referencia/tokens.js'
 import iconos from '../generado/iconos.json'
 // El marco del lienzo (.dsdd-vp .vp): todas sus reglas van con clases del site (.vp-boton, .vp-campo…), así que no tocan a Chakra
 import '../generado/vista-previa.css'
 
 // El tema de la barra de arriba pasa a Chakra como la clase `dark` (Coppel Dark): sus tokens semánticos llevan `_dark`.
 // El lienzo es el mismo que el de los componentes que aún dibuja el motor del site (.vp > .vp-lienzo, con el fondo del tema),
-// para que los 53 se vean igual en el Storybook y la sonda los mida con la misma vara.
+// para que los 53 se vean igual en el Storybook y la sonda los mida con la misma vara. El texto que pone la historia (el contenido de
+// una pestaña, los rótulos de cada variante) toma también el color del tema: sin él, en Coppel Dark salía azul marino sobre gris oscuro.
 export function ConSistema({ children }) {
   const tema = useTema()
   return (
     <DsProvider>
       <div className="dsdd-vp sb-unstyled" style={{ '--dsdd-fondo': fondo(tema) }}>
         <div className="vp vp-juego"><div className="vp-lienzo">
-          <div className={tema === TEMA_CLARO ? 'light' : 'dark'} data-dsdd-vivo="" style={{ display: 'contents' }}>{children}</div>
+          <div className={tema === TEMA_CLARO ? 'light' : 'dark'} data-dsdd-vivo=""
+            style={{ display: 'contents', color: token('text.body.default', tema), '--dsdd-rotulo': token('text.body.secondary', tema) }}>{children}</div>
         </div></div>
       </div>
     </DsProvider>
@@ -65,6 +68,10 @@ export function Antes() {
     </button>
   )
 }
+
+// Una variante `*-inverse` solo se ve sobre la superficie invertida: la historia se la pone debajo, como la pondría el Toast (CDS-T76)
+export const sobreInvertida = (variante, el) => /-inverse$/.test(variante || '')
+  ? <chakra.div css={{ display: 'inline-flex', padding: '16px', borderRadius: '8px', background: '{colors.surface.inverse.default}' }}>{el}</chakra.div> : el
 
 // Una rejilla con un ejemplar por valor, con el valor debajo
 export function Rejilla({ items }) {

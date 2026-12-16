@@ -2,125 +2,125 @@
   "$description": "Tokens del Toast. Todos apuntan a semánticos.",
   "toast": {
     "info": {
-      "$description": "Información: superficie elevada, borde e icono del color del estado.",
+      "$description": "Información: superficie invertida, con el icono del color del estado.",
       "bg": {
         "default": {
           "$type": "color",
-          "$value": "{surface.raised}",
-          "$description": "Fondo."
+          "$value": "{surface.inverse.default}",
+          "$description": "Fondo: azul marino en Coppel Light y azul claro en Coppel Dark."
         }
       },
       "border": {
         "default": {
           "$type": "color",
-          "$value": "{border.states.information.default}",
-          "$description": "Borde."
+          "$value": "{surface.inverse.default}",
+          "$description": "Borde, del color del fondo: no se ve, y con los colores forzados del sistema dibuja el contorno."
         }
       },
       "icon": {
         "default": {
           "$type": "color",
-          "$value": "{icon.states.information.strong}",
+          "$value": "{icon.states.information.inverse}",
           "$description": "Icono del estado."
         }
       },
       "text": {
         "default": {
           "$type": "color",
-          "$value": "{text.body.default}",
+          "$value": "{text.body.inverse}",
           "$description": "Mensaje."
         }
       }
     },
     "success": {
-      "$description": "Éxito: superficie elevada, borde e icono del color del estado.",
+      "$description": "Éxito: superficie invertida, con el icono del color del estado.",
       "bg": {
         "default": {
           "$type": "color",
-          "$value": "{surface.raised}",
-          "$description": "Fondo."
+          "$value": "{surface.inverse.default}",
+          "$description": "Fondo: azul marino en Coppel Light y azul claro en Coppel Dark."
         }
       },
       "border": {
         "default": {
           "$type": "color",
-          "$value": "{border.states.success.default}",
-          "$description": "Borde."
+          "$value": "{surface.inverse.default}",
+          "$description": "Borde, del color del fondo: no se ve, y con los colores forzados del sistema dibuja el contorno."
         }
       },
       "icon": {
         "default": {
           "$type": "color",
-          "$value": "{icon.states.success.strong}",
+          "$value": "{icon.states.success.inverse}",
           "$description": "Icono del estado."
         }
       },
       "text": {
         "default": {
           "$type": "color",
-          "$value": "{text.body.default}",
+          "$value": "{text.body.inverse}",
           "$description": "Mensaje."
         }
       }
     },
     "error": {
-      "$description": "Error: superficie elevada, borde e icono del color del estado.",
+      "$description": "Error: superficie invertida, con el icono del color del estado.",
       "bg": {
         "default": {
           "$type": "color",
-          "$value": "{surface.raised}",
-          "$description": "Fondo."
+          "$value": "{surface.inverse.default}",
+          "$description": "Fondo: azul marino en Coppel Light y azul claro en Coppel Dark."
         }
       },
       "border": {
         "default": {
           "$type": "color",
-          "$value": "{border.states.error.default}",
-          "$description": "Borde."
+          "$value": "{surface.inverse.default}",
+          "$description": "Borde, del color del fondo: no se ve, y con los colores forzados del sistema dibuja el contorno."
         }
       },
       "icon": {
         "default": {
           "$type": "color",
-          "$value": "{icon.states.error.strong}",
+          "$value": "{icon.states.error.inverse}",
           "$description": "Icono del estado."
         }
       },
       "text": {
         "default": {
           "$type": "color",
-          "$value": "{text.body.default}",
+          "$value": "{text.body.inverse}",
           "$description": "Mensaje."
         }
       }
     },
     "warning": {
-      "$description": "Advertencia: superficie elevada, borde e icono del color del estado.",
+      "$description": "Advertencia: superficie invertida, con el icono del color del estado.",
       "bg": {
         "default": {
           "$type": "color",
-          "$value": "{surface.raised}",
-          "$description": "Fondo."
+          "$value": "{surface.inverse.default}",
+          "$description": "Fondo: azul marino en Coppel Light y azul claro en Coppel Dark."
         }
       },
       "border": {
         "default": {
           "$type": "color",
-          "$value": "{border.states.warning.default}",
-          "$description": "Borde."
+          "$value": "{surface.inverse.default}",
+          "$description": "Borde, del color del fondo: no se ve, y con los colores forzados del sistema dibuja el contorno."
         }
       },
       "icon": {
         "default": {
           "$type": "color",
-          "$value": "{icon.states.warning.strong}",
+          "$value": "{icon.states.warning.inverse}",
           "$description": "Icono del estado."
         }
       },
       "text": {
         "default": {
           "$type": "color",
-          "$value": "{text.body.default}",
+          "$value": "{text.body.inverse}",
           "$description": "Mensaje."
         }
       }
@@ -130,7 +130,7 @@
       "text": {
         "default": {
           "$type": "color",
-          "$value": "{text.heading.default}",
+          "$value": "{text.heading.inverse}",
           "$description": "Título."
         }
       },

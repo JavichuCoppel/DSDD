@@ -113,7 +113,7 @@ export const historias = {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
         {orientation.values.map((o) => (
           <div key={o}>
-            <p style={{ marginBottom: 8, fontSize: 12, color: '#666' }}>{o}</p>
+            <p style={{ marginBottom: 8, fontSize: 12, color: 'var(--dsdd-rotulo)' }}>{o}</p>
             {pintar({ ...a, orientation: o })}
           </div>
         ))}
@@ -126,7 +126,7 @@ export const historias = {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
         {size.values.map((s) => (
           <div key={s}>
-            <p style={{ marginBottom: 8, fontSize: 12, color: '#666' }}>{s}</p>
+            <p style={{ marginBottom: 8, fontSize: 12, color: 'var(--dsdd-rotulo)' }}>{s}</p>
             {pintar({ ...a, size: s })}
           </div>
         ))}
@@ -139,7 +139,7 @@ export const historias = {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
         {layout.values.map((l) => (
           <div key={l}>
-            <p style={{ marginBottom: 8, fontSize: 12, color: '#666' }}>{l}</p>
+            <p style={{ marginBottom: 8, fontSize: 12, color: 'var(--dsdd-rotulo)' }}>{l}</p>
             {pintar({ ...a, layout: l, orientation: 'horizontal', conIcono: true })}
           </div>
         ))}

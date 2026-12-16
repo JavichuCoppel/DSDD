@@ -1,6 +1,6 @@
 # Tabs · iOS
 
-**Versión del contrato:** 0.3.1 · **Categoría:** navigation · **Responsable:** Equipo DSDD · **Estado en iOS:** beta · **Tecnologías:** UIKit, SwiftUI
+**Versión del contrato:** 0.3.2 · **Categoría:** navigation · **Responsable:** Equipo DSDD · **Estado en iOS:** beta · **Tecnologías:** UIKit, SwiftUI
 
 ## Propósito y alcance
 
@@ -155,7 +155,7 @@ El Tab no tiene variantes. Su situación la da el Tabs: elegida (`state.selected
 | **Parte** | **Clase** | **Está** | **Interactiva** | **Descripción** |
 |---|---|---|---|---|
 | `container` | container | Siempre | Sí | La pestaña entera: la etiqueta y, si lo hay, el contador, centrados en una línea, con el indicador abajo. Tan alta como tab.height y tan ancha como su texto más tab.padding-horizontal a cada lado, salvo con config.fullWidth del Tabs. Se pulsa en cualquier punto. |
-| `label` | text | Siempre | No | El nombre de la vista, en una línea y nunca recortado. Más oscuro en la pestaña elegida. |
+| `label` | text | Siempre | No | El nombre de la vista, en una línea y nunca recortado. En azul en la pestaña elegida. |
 | `counter` | indicator | Con `data.count` | No | Es un CounterBadge number en línea (config.placement inline), con config.max 999, detrás de la etiqueta y separado de ella por tab.gap. Solo aparece con data.count mayor que 0. |
 | `indicator` | indicator | Con `state.selected` | No | La línea de abajo, de todo el ancho de la pestaña, del color de acción. Solo en la pestaña elegida: es la señal que no depende del color del texto. |
 
@@ -183,7 +183,7 @@ Sin propiedades en esta parte.
 
 | **Propiedad** | **Tipo** | **Valores** | **Por defecto** | **Obligatoria** | **Parte** | **Tokens** | **Descripción** |
 |---|---|---|---|---|---|---|---|
-| `selected` | boolean | — | `false` | No | `container` | `tab.selected.*` | Si es la pestaña de la vista que se ve: su data.value es el bindings.value del Tabs. Lo pone el Tabs, no se cambia pestaña por pestaña. Se ve en dos señales a la vez: la línea del indicador y la etiqueta más oscura. |
+| `selected` | boolean | — | `false` | No | `container` | `tab.selected.*` | Si es la pestaña de la vista que se ve: su data.value es el bindings.value del Tabs. Lo pone el Tabs, no se cambia pestaña por pestaña. Se ve en dos señales a la vez: la línea del indicador y la etiqueta en azul. |
 
 ##### interactions · lo que pone la plataforma
 
@@ -217,7 +217,7 @@ Ninguna.
 | Estado | Qué pasa |
 |---|---|
 | Sin elegir | `state.selected` en `false`: la etiqueta en `text.body.secondary`, sin fondo y sin indicador. |
-| Elegida | `state.selected` en `true`: la etiqueta en `text.body.default` y la línea del indicador debajo, del color de acción. Lo pone el Tabs con su `bindings.value`. |
+| Elegida | `state.selected` en `true`: la etiqueta en azul, en `text.selected`, y la línea del indicador debajo, del color de acción. Lo pone el Tabs con su `bindings.value`. |
 | Hover y pulsado | En toda la pestaña: aparece el sombreado (`tab.<situación>.bg.hover` y `.active`), la etiqueta sin elegir se oscurece y el indicador de la elegida se oscurece en Coppel Light y se aclara en Coppel Dark. |
 | Foco de teclado | El anillo `tab.<situación>.focus-ring`, de `tab.focus-ring.width`, por dentro de la pestaña, para que no lo corte la fila al desplazarse. |
 
@@ -258,9 +258,9 @@ No hay estado deshabilitado: si la vista no tiene nada, la pestaña sigue activa
 | `tab.selected.bg.default` | color | `action.tertiary.bg.default` | #000000 · 0 % | #000000 · 0 % | Fondo de la pestaña: transparente en reposo y sombreado al interactuar. En reposo. |
 | `tab.selected.bg.hover` | color | `surface.states.hover-subtle` | #CAD2F3 | #0B1542 | Fondo de la pestaña: transparente en reposo y sombreado al interactuar. Con el cursor encima. |
 | `tab.selected.bg.active` | color | `surface.states.active-subtle` | #A1AFEF | #102375 | Fondo de la pestaña: transparente en reposo y sombreado al interactuar. Al pulsar. |
-| `tab.selected.text.default` | color | `text.body.default` | #081754 | #E3E3E3 | Etiqueta. En reposo. |
-| `tab.selected.text.hover` | color | `text.body.default` | #081754 | #E3E3E3 | Etiqueta. Con el cursor encima. |
-| `tab.selected.text.active` | color | `text.body.default` | #081754 | #E3E3E3 | Etiqueta. Al pulsar. |
+| `tab.selected.text.default` | color | `text.selected` | #1430A9 | #A1AFEF | Etiqueta. En reposo. |
+| `tab.selected.text.hover` | color | `text.selected` | #1430A9 | #A1AFEF | Etiqueta. Con el cursor encima. |
+| `tab.selected.text.active` | color | `text.selected` | #1430A9 | #A1AFEF | Etiqueta. Al pulsar. |
 | `tab.selected.indicator.default` | color | `action.secondary.border.default` | #1C42E8 | #758BEC | Línea del indicador. Del color de acción. En reposo. |
 | `tab.selected.indicator.hover` | color | `action.secondary.border.hover` | #1430A9 | #A1AFEF | Línea del indicador. Del color de acción. Con el cursor encima. |
 | `tab.selected.indicator.active` | color | `action.secondary.border.active` | #102375 | #CAD2F3 | Línea del indicador. Del color de acción. Al pulsar. |
@@ -370,12 +370,15 @@ Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variable
 #### Decisiones
 
 - 20/11/2026 · Sale del `.Tab` de producción (`status=Active`, con el texto y la línea en `Colors/Interactive/Primary`, y `status=Default`, en `Colors/Text/Text-soft`), sin cursor, pulsado ni foco: aquí se añaden los tres.
-- 20/11/2026 · **La etiqueta elegida, más oscura y no azul; el azul, en la línea** (como Spectrum). Producción la pintaba en el azul de acción, y `action.secondary.text.default` se queda en 4,24:1 sobre `surface.background.primary` en Coppel Light: no llega al 4,5:1. Con `text.body.default` no baja de 7,85:1 en ningún fondo ni tema, y la línea del indicador, en `action.secondary.border.*`, da 3:1 o más contra las tres superficies (la regla del relleno de selección de /dsdd).
+- ~~20/11/2026 · **La etiqueta elegida, más oscura y no azul; el azul, en la línea** (como Spectrum). Producción la pintaba en el azul de acción, y `action.secondary.text.default` se queda en 4,24:1 sobre `surface.background.primary` en Coppel Light: no llega al 4,5:1. Con `text.body.default` no baja de 7,85:1 en ningún fondo ni tema, y la línea del indicador, en `action.secondary.border.*`, da 3:1 o más contra las tres superficies (la regla del relleno de selección de /dsdd).~~ Sustituida el 15/12/2026 por la última de esta lista.
 - 20/11/2026 · **El mismo peso elegida o no** (`font-weight.label`). Cambiar a seminegrita al elegir ensancha la pestaña y mueve las vecinas; la elegida ya tiene dos señales, el color y la línea.
 - 20/11/2026 · **Sin icono** (decisión del responsable del DSDD): la etiqueta ya nombra la vista. Web lo tenía en la v2.0 de producción.
 - 20/11/2026 · **El contador es un CounterBadge en línea** (decisión del responsable del DSDD, regla 31 de /dsdd): se pinta con sus tokens y la pestaña no los repite. Lleva `config.max` 999, para que «Opiniones 128» no se quede en «99+».
 - 20/11/2026 · **Se parece al PaginationItem sin elegir, y no es composición.** `dsdd-composicion-fuente.mjs` acerca `tab.selected` (7 de 7) y `tab.unselected` (6 de 7) a `pagination-item.unselected`: comparten el fondo transparente con el sombreado del cursor y del pulsado y el anillo de foco, que son los semánticos de cualquier pieza que se pulsa sin relleno. El PaginationItem es parte del Pagination (`partOf`), no una variante pública, y la regla 31 de /dsdd no cuenta como composición el parecido de semánticos entre familias.
 - 29/11/2026 · **También en iOS** (decisión del responsable del DSDD, CDS-T72): el Tabs de iOS deja de ser el control segmentado del sistema y la pestaña es la misma que en Android, con sus tokens y el CounterBadge en línea. Hasta hoy iOS iba en `not-applicable`.
+- 15/12/2026 · **La etiqueta elegida, en azul** (CDS-T76), como el destino elegido del BottomNav y como en producción. El problema del 20/11 era el tono, no el
+  azul: `text.selected` es un paso más oscuro que el azul de acción en Coppel Light y no baja de 4,88:1 en ningún fondo ni estado (6,40:1 en Coppel Dark).
+  Con la etiqueta sin elegir solo se llevan 1,17:1 y 1,04:1: lo que distingue a la elegida sin depender del color sigue siendo la línea.
 
 #### Preguntas abiertas
 
@@ -386,10 +389,11 @@ Ninguna.
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 29/11/2026 | Beta | Primera versión: la pestaña de marca del Tabs de iOS, igual que la de Android, con el CounterBadge en línea (decisión del responsable del DSDD). Hasta hoy el Tab no aplicaba en iOS porque la pestaña era un segmento del control del sistema |
+| 0.1.1 | 15/12/2026 | Beta | La etiqueta de la pestaña elegida, en `text.selected` (CDS-T76). Cambia el token, no el código |
 
 #### Contrato completo · JSON
 
-Contenido íntegro de `componentes/tab/tab.contrato.json`, con SHA-1 `1c48fbcf2f50eb21faaf2658c5d2d29fb0a2a751`.
+Contenido íntegro de `componentes/tab/tab.contrato.json`, con SHA-1 `6ff2418aaa45b35da7f4873955b9368a436b5be7`.
 
 ```json
 {
@@ -397,7 +401,7 @@ Contenido íntegro de `componentes/tab/tab.contrato.json`, con SHA-1 `1c48fbcf2f
   "schemaVersion": "1.3.0",
   "id": "tab",
   "name": "Tab",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "category": "navigation",
   "description": "Lleva a una de las vistas de un Tabs, con su nombre y, si hace falta, cuántos elementos tiene. Nunca se usa suelta: vive dentro del Tabs, que es quien guarda la vista que se ve.",
   "partOf": "tabs",
@@ -419,7 +423,7 @@ Contenido íntegro de `componentes/tab/tab.contrato.json`, con SHA-1 `1c48fbcf2f
       "name": "label",
       "kind": "text",
       "required": true,
-      "description": "El nombre de la vista, en una línea y nunca recortado. Más oscuro en la pestaña elegida."
+      "description": "El nombre de la vista, en una línea y nunca recortado. En azul en la pestaña elegida."
     },
     {
       "name": "counter",
@@ -471,7 +475,7 @@ Contenido íntegro de `componentes/tab/tab.contrato.json`, con SHA-1 `1c48fbcf2f
       "tokens": [
         "tab.selected.*"
       ],
-      "description": "Si es la pestaña de la vista que se ve: su data.value es el bindings.value del Tabs. Lo pone el Tabs, no se cambia pestaña por pestaña. Se ve en dos señales a la vez: la línea del indicador y la etiqueta más oscura."
+      "description": "Si es la pestaña de la vista que se ve: su data.value es el bindings.value del Tabs. Lo pone el Tabs, no se cambia pestaña por pestaña. Se ve en dos señales a la vez: la línea del indicador y la etiqueta en azul."
     }
   ],
   "interactions": {
@@ -561,7 +565,7 @@ El contrato no fija límites de texto.
 
 - Rol `tablist`, con nombre accesible (`accessibility.label`): «Información del producto». Cada pestaña es un `tab`, y la vista que enseña, un `tabpanel` con el nombre de su pestaña.
 - Teclado (patrón Tabs de WAI-ARIA APG): Tab entra en la fila por la pestaña elegida y sale a la vista; las flechas izquierda y derecha pasan de una pestaña a otra y la eligen (`navigate`, activación automática: la vista ya está cargada o carga al momento); Inicio y Fin van a la primera y a la última. Si una vista tarda en cargar, las flechas solo mueven el foco y la elige Intro o Espacio (`activate`).
-- La pestaña elegida no depende solo del color: lleva la línea del indicador. La etiqueta sin elegir, en `text.body.secondary`, da al menos 5,35:1 en Coppel Light y 6,62:1 en Coppel Dark sobre las tres superficies donde va; la elegida, en `text.body.default`, al menos 7,85:1 y 10,58:1, también sobre el sombreado del cursor y del pulsado. La línea del indicador (`action.secondary.border.*`) da 3:1 o más contra `surface.raised`, `surface.background.subtle` y `surface.background.primary` en los dos temas.
+- La pestaña elegida no depende solo del color: lleva la línea del indicador. La etiqueta sin elegir, en `text.body.secondary`, da al menos 5,35:1 en Coppel Light y 6,62:1 en Coppel Dark sobre las tres superficies donde va; la elegida, en `text.selected`, al menos 4,88:1 y 6,40:1, también sobre el sombreado del cursor y del pulsado. La línea del indicador (`action.secondary.border.*`) da 3:1 o más contra `surface.raised`, `surface.background.subtle` y `surface.background.primary` en los dos temas.
 - El texto nunca se recorta: crece con el tamaño de letra de la persona y la fila se desplaza.
 - Comprobado con `validar.mjs` (cada etiqueta sobre su fondo, en los tres estados y en los dos temas) y con una sonda aparte, con la misma fórmula, para el indicador y para las etiquetas frente a las tres superficies, con un control positivo que da la cifra ya conocida del CounterBadge (7,61:1). No se ha probado con lector de pantalla ni en dispositivo: esta guía no lo certifica.
 
@@ -701,6 +705,8 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 29/11/2026 · **En iOS, el Tabs es de marca, igual que en Android** (decisión del responsable del DSDD, CDS-T72). Sustituye la parte de iOS de las decisiones del 20/11 sobre el componente en las tres plataformas (el control segmentado y el Tab en `not-applicable`), el límite de dos a cuatro y el selector de menú con más de cuatro vistas, la frase de iOS de «Cambiar de vista no es elegir un valor», y la del 23/11 sobre `systemRendered`. Producción ya usa en iOS una pestaña propia igual a la de Android (el TabList `3:4`, con su subrayado, los rasgos `.button` y `.selected` y 44 × 44 pt), y casi toda la app es igual en las dos plataformas. En iOS rigen las mismas reglas que en Android: de dos a cinco pestañas que se desplazan y nunca se recortan, con el contador en línea, y el Tab aplica en iOS. Desaparece el selector de menú, que solo existía por el límite de cuatro del control segmentado. Es el criterio general del DSDD desde este día: todo componente es de marca e igual en las dos apps, y al sistema solo va lo que pinta el sistema operativo (teclados, barras del sistema, alertas, hojas de acciones, la hoja de compartir). El contrato deja de llevar `systemRendered`, que se queda en la norma sin ningún componente que lo use.
 - 20/11/2026 · Todas estas decisiones son propuesta de /dsdd, a petición del responsable del sistema de diseño. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
 - 13/12/2026 · **Elegir un valor también puede ser un SegmentedButton** (CDS-T126; frontera decidida por el responsable del DSDD el 13/12/2026, como la de Lyft): elige un valor entre dos y cinco opciones cortas y homogéneas, todas a la vista. No filtra, no navega ni cambia el contenido de la pantalla: eso sigue siendo del Tabs, y la decisión del 20/11/2026 «Cambiar de vista no es elegir un valor» sigue valiendo. Se añade donde la Definición dice qué es elegir un valor y en «Cuándo no usarlo», en su sitio y sin mover ninguna línea. Contrato 0.3.1.
+- 15/12/2026 · **La pestaña elegida, en azul** (CDS-T76): su etiqueta pasa a `text.selected`. Por qué, en las decisiones del Tab. El contador sigue neutro,
+  porque cuenta lo que hay y no avisa, y la línea de debajo de la fila se queda en todas: marca dónde acaban las pestañas y empieza la vista.
 
 ## Preguntas abiertas
 
@@ -713,10 +719,11 @@ Ninguna.
 | 0.1.0 | 20/11/2026 | Beta | Primera versión, desde el TabList de iOS de producción como inventario de casos: es el control segmentado del sistema, de dos a cuatro segmentos y sin contador, y con más de cuatro vistas, el selector de menú (decisión del responsable del DSDD) |
 | 0.2.0 | 29/11/2026 | Beta | El Tabs de iOS es de marca, igual que el de Android (decisión del responsable del DSDD): la fila de pestañas con el indicador, el contador en línea y los tokens `tabs.*` y `tab.*`, de dos a cinco pestañas que se desplazan. Se retiran el control segmentado y el selector de menú |
 | 0.2.1 | 13/12/2026 | Beta | El SegmentedButton, en «Cuándo no usarlo» como forma de elegir un valor, en la guía y el contrato 0.3.1 (CDS-T126). Sin cambios en esta plataforma |
+| 0.2.2 | 15/12/2026 | Beta | La etiqueta de la pestaña elegida, en `text.selected` (CDS-T76). Cambia el token, no el código |
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/tabs/tabs.contrato.json`, con SHA-1 `35cd347e9f53d416215351cd7bff84f5212752eb`.
+Contenido íntegro de `componentes/tabs/tabs.contrato.json`, con SHA-1 `cf87081af254b04bed17f0592e385dccfe64b716`.
 
 ```json
 {
@@ -724,7 +731,7 @@ Contenido íntegro de `componentes/tabs/tabs.contrato.json`, con SHA-1 `35cd347e
   "schemaVersion": "1.4.0",
   "id": "tabs",
   "name": "Tabs",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "category": "navigation",
   "description": "Cambia entre vistas del mismo contenido dentro de una pantalla, como la descripción, las especificaciones y las opiniones de un producto, sin salir de ella: enseña una sola vista a la vez y dice cuál es.",
   "owner": "Equipo DSDD",
@@ -822,11 +829,11 @@ Contenido íntegro de `componentes/tabs/tabs.contrato.json`, con SHA-1 `35cd347e
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/tabs/tabs.contrato.json` | `35cd347e9f53d416215351cd7bff84f5212752eb` |
-| `componentes/tabs/tabs.guia.md` | `87625476937671927941f8b647b9647df420db82` |
-| `componentes/tabs/tabs.ios.md` | `d4fc0eff736b3ba8311217fea385a1a9226965ce` |
+| `componentes/tabs/tabs.contrato.json` | `cf87081af254b04bed17f0592e385dccfe64b716` |
+| `componentes/tabs/tabs.guia.md` | `23b0579b2c9f095fa193008e9fdc252457733c96` |
+| `componentes/tabs/tabs.ios.md` | `aca31730b59e12ebbee1db5323de346a84d29d72` |
 | `tokens/componentes/tabs.tokens.json` | `d45482f726db6a91087e46ab110537fbe1dce624` |
-| `componentes/tab/tab.contrato.json` | `1c48fbcf2f50eb21faaf2658c5d2d29fb0a2a751` |
-| `componentes/tab/tab.guia.md` | `29f29dc1cc61a55282d7664ccccce228a6339ec3` |
-| `componentes/tab/tab.ios.md` | `cfb84b37eecaf25f2574f5151630f6e356b0e735` |
-| `tokens/componentes/tab.tokens.json` | `851cc8744e0790358dad52367b7f499ff9b5f28b` |
+| `componentes/tab/tab.contrato.json` | `6ff2418aaa45b35da7f4873955b9368a436b5be7` |
+| `componentes/tab/tab.guia.md` | `5dc4d4b67240c2005c42191b4171d50e3ad5a120` |
+| `componentes/tab/tab.ios.md` | `fea89b33759ce27b7d4064d3ab44f06d325519ce` |
+| `tokens/componentes/tab.tokens.json` | `aca4ec1076b2fdf1f419a4e981b065e0ffdfa94b` |

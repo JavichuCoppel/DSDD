@@ -41,6 +41,26 @@ export default async function ({ contrato, de, medir, comprobar, cubre, token, i
   const cero = await medir(h, { variant: 'number', placement: 'anchored', count: 0 }, '', leerCero)
   comprobar('CounterBadge: count=0 no pinta el indicador', cero === 'ausente', cero)
 
+  // ---- Posición (CDS-T76): el borde inicial queda a offset-x del borde final del ICONO, sea cual sea el largo de la cifra, y crece
+  // hacia fuera; por arriba sobresale offset-y. Antes se centraba en la esquina de la caja del botón y tapaba el icono ----
+  const leerPos = `function(v){
+    var cb = v.querySelector('[data-dsdd-counter-badge]'), ind = cb && cb.querySelector('[data-placement=anchored]'), ico = cb && cb.querySelector('button svg')
+    if (!ind || !ico) return null
+    var a = ico.getBoundingClientRect(), b = ind.getBoundingClientRect()
+    return { x: Math.round((a.right - b.left) * 100) / 100, y: Math.round((a.top - b.top) * 100) / 100, ancho: b.width, alto: b.height, pulsa: getComputedStyle(ind).pointerEvents }
+  }`
+  const n = (id) => parseFloat(px(token(id)))
+  const anchos = []
+  for (const [variante, args] of [['number', { count: 3 }], ['number', { count: 12 }], ['number', { count: 150, max: 99 }], ['dot', { count: 1 }]]) {
+    const p = await medir(h, { variant: variante, placement: 'anchored', ...args }, '', leerPos)
+    const dx = n(`counter-badge.${variante}.offset-x`), dy = n(`counter-badge.${variante}.offset-y`)
+    comprobar(`CounterBadge ${variante} ${args.count}: empieza a offset-x (${dx}) del final del icono`, p && Math.abs(p.x - dx) < 0.6, p && JSON.stringify(p))
+    comprobar(`CounterBadge ${variante} ${args.count}: sobresale offset-y (${dy}) por arriba`, p && Math.abs(p.y - dy) < 0.6, p && JSON.stringify(p))
+    if (variante === 'number' && p) anchos.push(p.ancho)
+    if (args.count === 3) comprobar('CounterBadge: el indicador no se come el clic del botón', p && p.pulsa === 'none', p && p.pulsa)
+  }
+  comprobar('CounterBadge: la píldora crece con la cifra (3 < 12 < 99+)', anchos.length === 3 && anchos[0] < anchos[1] && anchos[1] < anchos[2], anchos.join(' · '))
+
   // ---- placement=inline: colores neutros; siempre la cifra (aunque variant=dot) ----
   const leerInline = `function(v){
     var cb = v.querySelector('[data-dsdd-counter-badge]')

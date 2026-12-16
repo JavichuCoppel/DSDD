@@ -70,7 +70,7 @@ checked helper: Etiqueta
 ```
 
 1. **Contenedor** (`container`): la fila entera. Se pulsa en cualquier punto, no solo en el carril.
-2. **Etiqueta** (`label`): `data.label`, en `switch.label.text`, al principio de la fila. Con `config.labelHidden` no se ve.
+2. **Etiqueta** (`label`): `data.label`, en `switch.label.text`, al principio de la fila. Con `config.labelHidden` no se ve. Baja `switch.size.<tamaño>.content-offset`, para que su primera línea quede a la altura del carril.
 3. **Carril** (`track`): la píldora, con `switch.<situación>.bg`, `switch.<situación>.border`, `switch.radius` y `switch.border-width`, separada de la etiqueta por `switch.size.<tamaño>.gap`.
 4. **Pulgar** (`thumb`): el círculo, en `switch.<situación>.thumb`, a `switch.thumb-inset` del borde. A la izquierda apagado y a la derecha activado.
 5. **Texto de ayuda** (`helper-text`): opcional, con `data.helperText`. Va debajo de la etiqueta, alineado con ella.
@@ -123,3 +123,4 @@ checked disabled: Compartir datos
 - 14/11/2026 · Sin halo detrás del pulgar: el cambio de color del contorno, del pulgar y del relleno se ve en los dos temas, y el halo del Checkbox casi no se ve en Coppel Dark.
 - 14/11/2026 · El texto de la documentación de Android que hablaba de «Text Fields», de «Checkbox», de ribbons y de rango de precios es de otras plantillas y no se migra.
 - 14/11/2026 · Todas estas decisiones son propuesta de /dsdd, a petición del responsable del sistema de diseño. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
+- 15/12/2026 · **Es de marca en las dos apps, no el interruptor del sistema** (CDS-T76), como todo componente desde el 29/11/2026: al sistema solo va lo que pinta el sistema operativo.

@@ -82,17 +82,17 @@
       "text": {
         "default": {
           "$type": "color",
-          "$value": "{text.body.default}",
+          "$value": "{text.selected}",
           "$description": "Etiqueta. En reposo."
         },
         "hover": {
           "$type": "color",
-          "$value": "{text.body.default}",
+          "$value": "{text.selected}",
           "$description": "Etiqueta. Con el cursor encima."
         },
         "active": {
           "$type": "color",
-          "$value": "{text.body.default}",
+          "$value": "{text.selected}",
           "$description": "Etiqueta. Al pulsar."
         }
       },

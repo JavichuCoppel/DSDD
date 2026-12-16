@@ -92,8 +92,8 @@ export const DsToast = forwardRef(function DsToast(props, ref) {
   return null
 })
 
-// Un aviso en la región: Toast.Root con las partes del contrato. La acción es un DsButton secondary sm y cerrar un DsIconButton
-// tertiary-neutral sm (regla 31: sin tokens propios para esas partes)
+// Un aviso en la región: Toast.Root con las partes del contrato. La acción es un DsButton secondary-inverse sm y cerrar un
+// DsIconButton tertiary-inverse sm (regla 31: sin tokens propios para esas partes)
 function Aviso({ aviso }) {
   const m = aviso.meta
   const estilos = useSlotRecipe({ key: 'dsddToast' })({ variant: m.variant })
@@ -117,9 +117,9 @@ function Aviso({ aviso }) {
         {aviso.title ? <Toast.Title css={estilos.titulo}>{aviso.title}</Toast.Title> : null}
         <Toast.Description css={estilos.mensaje}>{aviso.description}</Toast.Description>
       </chakra.div>
-      {m.actionLabel ? <DsButton variant="secondary" size="sm" onClick={m.alAccion} data-dsdd-toast-accion="">{m.actionLabel}</DsButton> : null}
+      {m.actionLabel ? <DsButton variant="secondary-inverse" size="sm" onClick={m.alAccion} data-dsdd-toast-accion="">{m.actionLabel}</DsButton> : null}
       {m.cerrable ? (
-        <DsIconButton variant="tertiary-neutral" size="sm" aria-label={m.closeLabel} onClick={m.alCerrar} data-dsdd-toast-cerrar="">
+        <DsIconButton variant="tertiary-inverse" size="sm" aria-label={m.closeLabel} onClick={m.alCerrar} data-dsdd-toast-cerrar="">
           <Icono nombre="borrar" />
         </DsIconButton>
       ) : null}

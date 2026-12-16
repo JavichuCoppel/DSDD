@@ -91,6 +91,7 @@ import { DsButton } from '@coppel/dsdd/componentes'
 <DsButton variant="primary">Guardar</DsButton>
 <DsButton variant="secondary">Cancelar</DsButton>
 <DsButton variant="secondary-neutral">Opciones</DsButton>
+<DsButton variant="secondary-inverse">Deshacer</DsButton>   {/* solo sobre surface.inverse.default */}
 <DsButton variant="tertiary">Más info</DsButton>
 <DsButton variant="danger">Eliminar</DsButton>
 ```

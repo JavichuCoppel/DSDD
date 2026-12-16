@@ -43,6 +43,12 @@ colors:
   action-neutral-text-active: "#4A4A4A"
   action-neutral-bg-active: "#C9C9C9"
   action-neutral-text-disabled: "#A0A0A0"
+  action-inverse-text-default: "#FFFFFF"
+  action-inverse-text-hover: "#FFFFFF"
+  action-inverse-bg-hover: "#1430A9"
+  action-inverse-text-active: "#FFFFFF"
+  action-inverse-bg-active: "#1C42E8"
+  action-inverse-text-disabled: "#6B6B6B"
   action-tertiary-text-default: "#1C42E8"
   action-tertiary-text-hover: "#1430A9"
   action-tertiary-text-active: "#102375"
@@ -57,6 +63,8 @@ colors:
   action-danger-bg-disabled: "#A0A0A0"
   text-notification-default: "#FFFFFF"
   surface-notification-default: "#A1221A"
+  text-body-inverse: "#FFFFFF"
+  surface-inverse-default: "#081754"
 typography:
   display:
     fontFamily: "Reckless Neue, Playfair Display, Times New Roman, serif"
@@ -361,12 +369,12 @@ typography:
   stepper-step-label-sm:
     fontFamily: "Sharp Sans Disp No2, Poppins, Arial, sans-serif"
     fontSize: "14px"
-    fontWeight: 400
+    fontWeight: 600
     lineHeight: 1.5
   stepper-step-label-md:
     fontFamily: "Sharp Sans Disp No2, Poppins, Arial, sans-serif"
     fontSize: "16px"
-    fontWeight: 400
+    fontWeight: 600
     lineHeight: 1.5
   switch-label-sm:
     fontFamily: "Sharp Sans Disp No2, Poppins, Arial, sans-serif"
@@ -588,6 +596,16 @@ components:
     backgroundColor: "{colors.action-neutral-bg-active}"
   button-secondary-neutral-disabled:
     textColor: "{colors.action-neutral-text-disabled}"
+  button-secondary-inverse:
+    textColor: "{colors.action-inverse-text-default}"
+  button-secondary-inverse-hover:
+    textColor: "{colors.action-inverse-text-hover}"
+    backgroundColor: "{colors.action-inverse-bg-hover}"
+  button-secondary-inverse-active:
+    textColor: "{colors.action-inverse-text-active}"
+    backgroundColor: "{colors.action-inverse-bg-active}"
+  button-secondary-inverse-disabled:
+    textColor: "{colors.action-inverse-text-disabled}"
   button-tertiary:
     textColor: "{colors.action-tertiary-text-default}"
   button-tertiary-hover:
@@ -919,17 +937,17 @@ components:
     padding: "16px"
     rounded: "{rounded.sm}"
   toast-info:
-    textColor: "{colors.text-body-default}"
-    backgroundColor: "{colors.surface-raised}"
+    textColor: "{colors.text-body-inverse}"
+    backgroundColor: "{colors.surface-inverse-default}"
   toast-success:
-    textColor: "{colors.text-body-default}"
-    backgroundColor: "{colors.surface-raised}"
+    textColor: "{colors.text-body-inverse}"
+    backgroundColor: "{colors.surface-inverse-default}"
   toast-error:
-    textColor: "{colors.text-body-default}"
-    backgroundColor: "{colors.surface-raised}"
+    textColor: "{colors.text-body-inverse}"
+    backgroundColor: "{colors.surface-inverse-default}"
   toast-warning:
-    textColor: "{colors.text-body-default}"
-    backgroundColor: "{colors.surface-raised}"
+    textColor: "{colors.text-body-inverse}"
+    backgroundColor: "{colors.surface-inverse-default}"
 ---
 
 <!-- Generado por herramientas/generar-design-md.mjs. No se edita a mano: se cambia la fuente y se vuelve a generar. -->
@@ -999,6 +1017,7 @@ Cada componente hereda su aspecto de estos tokens. Las variantes de estado se ll
 - **Button:** Elemento interactivo que ejecuta una acción al pulsarlo. Soporta variantes, tamaños y estados. Su contrato está en `componentes/button/button.contrato.json` y su guía, en `componentes/button/button.guia.md`.
 - **Button secondary:** sin relleno; borde #1C42E8.
 - **Button secondary-neutral:** sin relleno; borde #8C8C8C.
+- **Button secondary-inverse:** sin relleno; borde #FFFFFF.
 - **Button tertiary:** sin relleno; sin borde.
 - **Card:** Agrupa en una superficie el contenido que trata de una sola cosa, con cabecera, cuerpo y acciones que pone quien la usa, y puede llevar a esa cosa si se pulsa entera. Su contrato está en `componentes/card/card.contrato.json` y su guía, en `componentes/card/card.guia.md`.
 - **Carousel:** Enseña en el espacio de una sola pieza varias del mismo tipo (los banners de una campaña, las tarjetas de una selección de productos, las marcas de una categoría) y deja pasar de unas a otras con las flechas, con el gesto de deslizar o con el teclado. Su contrato está en `componentes/carousel/carousel.contrato.json` y su guía, en `componentes/carousel/carousel.guia.md`.
@@ -1022,6 +1041,7 @@ Cada componente hereda su aspecto de estos tokens. Las variantes de estado se ll
 - **IconButton secondary:** sin relleno; borde #1C42E8.
 - **IconButton secondary-neutral:** sin relleno; borde #8C8C8C.
 - **IconButton tertiary-neutral:** sin relleno; sin borde.
+- **IconButton tertiary-inverse:** sin relleno; sin borde.
 - **Image:** Muestra una foto o una ilustración en un marco de proporción fija, con su texto alternativo, y guarda su sitio mientras carga o si no llega. Su contrato está en `componentes/image/image.contrato.json` y su guía, en `componentes/image/image.guia.md`.
 - **Link:** Lleva a otra página, a otra pantalla de la app, a otra parte de la misma página o a un archivo, con un texto subrayado. Su contrato está en `componentes/link/link.contrato.json` y su guía, en `componentes/link/link.guia.md`.
 - **ListItem:** Presenta una fila de una lista con su título y su texto de apoyo, y si hace falta un icono, un Avatar o una Image al inicio y una flecha, una casilla o un interruptor al final; si se pulsa, se pulsa entera. Su contrato está en `componentes/list-item/list-item.contrato.json` y su guía, en `componentes/list-item/list-item.guia.md`.
@@ -1171,6 +1191,7 @@ Cada componente hereda su aspecto de estos tokens. Las variantes de estado se ll
 - Do (Button): Para copiar un dato, como un número de pedido, quien lo usa cambia un momento data.label por «Copiado» y lo anuncia como mensaje de estado, sin Toast.
 - Don't (Button): Más de un botón primary en la misma sección.
 - Don't (Button): danger para acciones que no son destructivas.
+- Don't (Button): secondary-inverse fuera de una superficie invertida: en un fondo claro no se ve.
 - Don't (Button): Un botón solo con icono: para eso está el IconButton, con su nombre accesible obligatorio.
 - Don't (Button): disabled sin explicar a la persona por qué.
 - Don't (Button): Cortar el texto con puntos suspensivos o encoger la letra para que quepa.
@@ -1357,7 +1378,8 @@ Cada componente hereda su aspecto de estos tokens. Las variantes de estado se ll
 - Don't (IconButton): Más de un IconButton primary en la misma sección.
 - Don't (IconButton): El color como única señal de que está activado: cambia también el icono.
 - Don't (IconButton): disabled sin explicar a la persona por qué.
-- Don't (IconButton): config.toggleable en primary, secondary, secondary-neutral o danger: activar y desactivar es una acción de apoyo, en tertiary-neutral o en elevated.
+- Don't (IconButton): tertiary-inverse fuera de una superficie invertida: en un fondo claro no se ve.
+- Don't (IconButton): config.toggleable en primary, secondary, secondary-neutral, tertiary-inverse o danger: activar y desactivar es una acción de apoyo, en tertiary-neutral o en elevated.
 - Do (Image): Con texto alternativo que diga lo que la imagen aporta en su contexto: «Sofá de tres plazas gris», no «imagen» ni el nombre del fichero.
 - Do (Image): Con config.decorative, y sin texto alternativo, cuando la imagen solo adorna o repite lo que ya dice el texto de al lado.
 - Do (Image): Con la proporción de su sitio, para que la página no salte cuando llega la imagen.

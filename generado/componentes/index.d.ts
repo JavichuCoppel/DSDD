@@ -71,7 +71,7 @@ export interface DsBreadcrumbProps extends Omit<HTMLAttributes<HTMLElement>, 'ch
 export declare const DsBreadcrumb: ForwardRefExoticComponent<DsBreadcrumbProps & RefAttributes<HTMLElement>>
 
 export interface DsButtonProps extends Nativos {
-  /** config.variant */ variant?: "primary" | "secondary" | "secondary-neutral" | "tertiary" | "danger"
+  /** config.variant */ variant?: "primary" | "secondary" | "secondary-neutral" | "secondary-inverse" | "tertiary" | "danger"
   /** config.size */ size?: "sm" | "md" | "lg"
   /** data.label y, antes y después, data.startIcon y data.endIcon */ children?: ReactNode
   /** state.loading */ loading?: boolean
@@ -222,7 +222,7 @@ export interface DsIconButtonProps extends Omit<Nativos, 'aria-label'> {
   /** data.label: el nombre accesible y el texto del Tooltip. Obligatorio. */ 'aria-label': string
   /** data.icon */ children: ReactNode
   /** data.selectedIcon: el icono mientras está activado */ selectedIcon?: ReactNode
-  /** config.variant */ variant?: "primary" | "secondary" | "secondary-neutral" | "tertiary-neutral" | "danger" | "elevated"
+  /** config.variant */ variant?: "primary" | "secondary" | "secondary-neutral" | "tertiary-neutral" | "tertiary-inverse" | "danger" | "elevated"
   /** config.size */ size?: "sm" | "md" | "lg"
   /** config.toggleable: solo en tertiary-neutral y elevated */ toggleable?: boolean
   /** bindings.selected */ selected?: boolean

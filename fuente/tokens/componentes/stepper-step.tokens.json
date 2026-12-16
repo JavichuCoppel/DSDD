@@ -76,6 +76,7 @@
         "description-font-size": { "$type": "dimension", "$value": "{font-size.body.sm}" },
         "icon": { "$type": "dimension", "$value": "{size.icon.sm}", "$description": "La marca y el icono dentro del indicador." },
         "gap": { "$type": "dimension", "$value": "{spacing.8}", "$description": "Entre el indicador y la etiqueta." },
+        "content-offset": { "$type": "dimension", "$value": "{spacing.2}", "$description": "En columna: lo que baja el texto para alinear su primera línea con el indicador." },
         "progress-dot": { "$type": "dimension", "$value": "{spacing.6}", "$description": "Diámetro del punto del avance: mayor que el grosor del conector, para que se vea." }
       },
       "md": {
@@ -85,16 +86,18 @@
         "description-font-size": { "$type": "dimension", "$value": "{font-size.body.md}" },
         "icon": { "$type": "dimension", "$value": "{size.icon.md}" },
         "gap": { "$type": "dimension", "$value": "{spacing.8}" },
+        "content-offset": { "$type": "dimension", "$value": "{spacing.4}" },
         "progress-dot": { "$type": "dimension", "$value": "{spacing.8}" }
       }
     },
     "radius": { "$type": "dimension", "$value": "{rounded.full}", "$description": "El indicador es un círculo." },
     "border-width": { "$type": "dimension", "$value": "{border-width.2}", "$description": "Contorno del indicador." },
     "connector-width": { "$type": "dimension", "$value": "{border-width.2}", "$description": "Grosor del conector." },
-    "connector-gap": { "$type": "dimension", "$value": "{spacing.4}", "$description": "Hueco entre el conector y cada indicador." },
+    "connector-gap": { "$type": "dimension", "$value": "{spacing.4}", "$description": "En columna: hueco entre el conector y cada indicador. En fila es stepper.gap.horizontal." },
     "font-family": { "$type": "fontFamily", "$value": "{typeface.body}" },
-    "font-weight": { "$type": "fontWeight", "$value": "{font-weight.body}", "$description": "Etiqueta de los pasos completados y pendientes, y descripción." },
-    "current-font-weight": { "$type": "fontWeight", "$value": "{font-weight.label}", "$description": "Etiqueta del paso actual, en seminegrita: no depende del color." },
+    "font-weight": { "$type": "fontWeight", "$value": "{font-weight.label}", "$description": "Etiqueta de los pasos completados y pendientes: el nombre del paso pesa más que su descripción." },
+    "current-font-weight": { "$type": "fontWeight", "$value": "{font-weight.label}", "$description": "Etiqueta del paso actual, con el mismo peso que las demás: lo distinguen su relleno y su número." },
+    "description-font-weight": { "$type": "fontWeight", "$value": "{font-weight.body}", "$description": "La descripción." },
     "number-font-weight": { "$type": "fontWeight", "$value": "{font-weight.label}", "$description": "El número dentro del indicador." },
     "line-height": { "$type": "number", "$value": "{line-height.body}" }
   }

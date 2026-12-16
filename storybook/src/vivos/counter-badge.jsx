@@ -15,7 +15,7 @@ const IcoCarrito = () => <Icono nombre="cart" />
 // Wrapper para ejemplos anclados
 const Anclado = (props) => (
   <DsCounterBadge {...props} placement="anchored">
-    <DsIconButton aria-label="Carrito"><Icono nombre="cart" /></DsIconButton>
+    <DsIconButton size="lg" aria-label="Carrito"><Icono nombre="cart" /></DsIconButton>
   </DsCounterBadge>
 )
 
@@ -27,7 +27,7 @@ export const historias = {
       a.placement === 'inline'
         ? <DsCounterBadge {...a}>{undefined}</DsCounterBadge>
         : <DsCounterBadge {...a}>
-            <DsIconButton aria-label="Carrito"><Icono nombre="cart" /></DsIconButton>
+            <DsIconButton size="lg" aria-label="Carrito"><Icono nombre="cart" /></DsIconButton>
           </DsCounterBadge>
     ),
     argTypes: {
@@ -47,7 +47,7 @@ export const historias = {
         items={variant.values.map((v) => [
           v,
           <DsCounterBadge key={v} {...a} variant={v} placement="anchored">
-            <DsIconButton aria-label="Notificaciones"><Icono nombre="notifications" /></DsIconButton>
+            <DsIconButton size="lg" aria-label="Notificaciones"><Icono nombre="notifications" /></DsIconButton>
           </DsCounterBadge>,
         ])}
       />

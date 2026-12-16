@@ -87,11 +87,11 @@ qué hay que llevar a Figma y a los repositorios.
 
 | Grupo | Para qué | Forma | Lo usan |
 |---|---|---|---|
-| `action` | Controles que ejecutan algo | `action.<variante>.<bg/text/border>.<estado>`, con las variantes `primary`, `secondary`, `tertiary`, `danger` y `neutral` | Button, botón de icono, chip, paginación, menú de acciones |
-| `focus` | Anillo de foco | `focus.color.<default/danger/neutral>`, `focus.width`, `focus.offset` | Todo elemento interactivo |
+| `action` | Controles que ejecutan algo | `action.<variante>.<bg/text/border>.<estado>`, con las variantes `primary`, `secondary`, `tertiary`, `danger`, `neutral` e `inverse` (sobre `surface.inverse.default`) | Button, botón de icono, chip, paginación, menú de acciones |
+| `focus` | Anillo de foco | `focus.color.<default/danger/neutral/inverse>`, `focus.width`, `focus.offset` | Todo elemento interactivo |
 | `field` | Campos donde se escribe o se elige un valor | `field.<bg/border/text>.<estado>` | Input, select, textarea, buscador, selector de fecha |
 | `surface` | Capas | `background.*`, `raised`, `overlay`, `selected`, `disabled`, `states.<tipo>.<subtle/strong>` | Card, menú, popover, modal y su velo, fila seleccionada, alerta, toast, badge |
-| `text` · `icon` · `border` | Contenido y contornos | Los de Figma, más `text.placeholder`, `border.default`, `border.subtle` y `border.selected` | Todos |
+| `text` · `icon` · `border` | Contenido y contornos | Los de Figma, más `text.placeholder`, `text.selected`, `border.default`, `border.subtle` y `border.selected` | Todos |
 | `spot` | Color de marca de un spot | `spot.accent.<coppel/bancoppel/max>` | Spots |
 | `size` | Medidas de un elemento | `size.control.<sm/md/lg>`, `size.icon.<xs…xl>` | Button, input, select, icono |
 | `spacing` · `rounded` · `border-width` · `elevation` | Espacio, radio, grosor y sombra | Ya existían; `spacing.6` es nuevo (Button sm), y `spacing.2` también (Alert: ajuste óptico) | Todos |

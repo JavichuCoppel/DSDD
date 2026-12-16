@@ -33,7 +33,7 @@
     var m = document.createElement('span'); m.className = 'vp-parte'; m.setAttribute('data-parte', 'message'); m.textContent = f.texto || 'Mensaje de la alerta'; c.appendChild(m);
     if (f.link) { var l = compuesta(pintarEnlace('link', { variant: 'default', size: 'md', estado: 'default', texto: 'Ver detalles' }), 'link'); if (l) { l.style.alignSelf = 'flex-start'; c.appendChild(l); } }
     a.appendChild(c);
-    if (f.close) { var x = compuesta(pintarBotonIcono('icon-button', { variant: 'tertiary-neutral', size: 'sm', estado: 'default', texto: 'Cerrar' }), 'close'); if (x) a.appendChild(x); }
+    if (f.close) { var x = compuesta(pintarBotonIcono('icon-button', { variant: f.cerrar || 'tertiary-neutral', size: 'sm', estado: 'default', texto: 'Cerrar' }), 'close'); if (x) a.appendChild(x); }
     return a;
   }
   // Un campo de texto pintado con sus tokens (13/11/2026): f = { variant (situación de GRUPOS_VISTA), size, estado, required, icon,
@@ -296,6 +296,8 @@ PINTORES['checkbox'] = { pintar: pintarCasilla, leer: function(form) { return { 
     if (num(tk(id + '.font-weight')) !== null) r.style.fontWeight = tk(id + '.font-weight');
     if (sep !== null) r.style.gap = sep + 'px';
     var textos = document.createElement('div'); textos.className = 'vp-interruptor-textos';
+    // La primera línea de la etiqueta, a la altura del carril
+    var baja = num(tk(pre + 'content-offset')); if (baja) textos.style.paddingTop = baja + 'px';
     var et = document.createElement('span'); et.className = 'vp-parte'; et.setAttribute('data-parte', 'label'); et.textContent = f.texto || 'Etiqueta';
     et.style.color = color(tk(id + '.label.text.' + (apagado ? 'disabled' : 'default'))) || ''; if (letra !== null) et.style.fontSize = letra + 'px'; if (lh !== null) et.style.lineHeight = lh;
     textos.appendChild(et);
@@ -307,9 +309,8 @@ PINTORES['checkbox'] = { pintar: pintarCasilla, leer: function(form) { return { 
       textos.appendChild(t);
     }
     r.appendChild(textos);
-    var linea = letra !== null && lh !== null ? letra * lh : alto;
     var b = document.createElement('span'); b.setAttribute('data-parte', 'track'); b.className = 'vp-parte';
-    b.style.width = ancho + 'px'; b.style.height = alto + 'px'; b.style.marginTop = Math.max(0, (linea - alto) / 2) + 'px';
+    b.style.width = ancho + 'px'; b.style.height = alto + 'px'; b.style.margin = Math.max(0, (24 - alto) / 2) + 'px 0'; // el carril sm, centrado en el área mínima de web (24 px)
     b.style.background = c('bg') || 'transparent'; b.style.borderColor = c('border') || 'transparent'; b.style.borderWidth = grosor + 'px';
     if (num(tk(id + '.radius')) !== null) b.style.borderRadius = tk(id + '.radius') + 'px';
     if (f.estado === 'focus') { var anillo = color(tk(g + '.focus-ring')), aro = num(tk(id + '.focus-ring.width')), sepa = num(tk(id + '.focus-ring.offset')); if (anillo && aro !== null) { b.style.outline = aro + 'px solid ' + anillo; b.style.outlineOffset = (sepa || 0) + 'px'; } }
@@ -622,20 +623,20 @@ PINTORES['accordion'] = { pintar: pintarAcordeon, leer: function(form) { return 
     if (apagado) r.setAttribute('aria-disabled', 'true');
     return r;
   }
-  // Un toast pintado con sus tokens (14/11/2026): f = { variant, texto, icon, title, action, close }. Es un Alert que flota: la misma
-  // superficie con su sombra (toast.shadow), y una acción en botón de texto entre los textos y cerrar.
+  // Un toast pintado con sus tokens (14/11/2026): f = { variant, texto, icon, title, action, close }. Tiene la estructura del Alert,
+  // sobre la superficie invertida y con su sombra (toast.shadow), y una acción en botón entre los textos y cerrar.
 PINTORES['pin-field'] = { pintar: pintarPin, leer: function(form) { return { variant: form.variant.value, size: form.size.value, estado: form.estado.value, helper: form.helper.checked }; } };
 // @pintor:pin-field:fin
 
 // @pintor:toast
   function pintarToast(id, f) {
-    var a = pintarAlerta(id, { variant: f.variant, texto: f.texto || 'Mensaje del toast', icon: f.icon, title: f.title, close: f.close, link: false });
+    var a = pintarAlerta(id, { variant: f.variant, texto: f.texto || 'Mensaje del toast', icon: f.icon, title: f.title, close: f.close, cerrar: 'tertiary-inverse', link: false });
     if (!a) return null;
     a.classList.add('vp-toast');
     var tk = function (n) { return T[n]; };
     if (typeof tk(id + '.shadow') === 'string') a.style.boxShadow = tk(id + '.shadow');
     if (f.action) {
-      var b = compuesta(pintarBoton('button', { variant: 'secondary', size: 'sm', estado: 'default', texto: 'Deshacer' }), 'action');
+      var b = compuesta(pintarBoton('button', { variant: 'secondary-inverse', size: 'sm', estado: 'default', texto: 'Deshacer' }), 'action');
       if (b) a.insertBefore(b, a.querySelector('[data-parte="close"]'));
     }
     return a;
@@ -1052,7 +1053,7 @@ PINTORES['breadcrumb'] = { pintar: pintarMigas, leer: function(form) { return { 
         var con = document.createElement('span'); con.className = 'vp-parte vp-paso-con'; con.setAttribute('data-parte', 'connector'); con.setAttribute('aria-hidden', 'true');
         con.style.background = color(tk(g + '.connector')) || 'transparent';
         if (f.vertical) { con.style.width = grosor + 'px'; con.style.minHeight = (gap || 24) + 'px'; con.style.margin = hueco + 'px 0'; }
-        else { con.style.height = grosor + 'px'; con.style.margin = '0 ' + hueco + 'px'; }
+        else { con.style.height = grosor + 'px'; con.style.marginLeft = (gap || 0) + 'px'; } // a la derecha, el hueco es el columnGap: el mismo a los dos lados
         if (est === 'current' && avance !== null) {
           var av = document.createElement('span'); av.className = 'vp-parte vp-paso-avance'; av.setAttribute('data-parte', 'progress'); av.setAttribute('aria-hidden', 'true');
           av.style.background = color(tk(h + '.current.progress')) || ''; if (f.vertical) { av.style.width = '100%'; av.style.height = avance + '%'; } else { av.style.height = '100%'; av.style.width = avance + '%'; }
@@ -1064,18 +1065,17 @@ PINTORES['breadcrumb'] = { pintar: pintarMigas, leer: function(form) { return { 
       }
       li.appendChild(cab);
       var txt = document.createElement('span'); txt.className = 'vp-paso-txt';
-      if (sep !== null) { if (f.vertical) { txt.style.marginLeft = sep + 'px'; txt.style.paddingBottom = (ultimo ? 0 : (gap || 0)) + 'px'; } else txt.style.marginTop = sep + 'px'; }
+      if (sep !== null) { if (f.vertical) { txt.style.marginLeft = sep + 'px'; txt.style.paddingTop = (num(tk(pre + 'content-offset')) || 0) + 'px'; txt.style.paddingBottom = (ultimo ? 0 : (gap || 0)) + 'px'; } else txt.style.marginTop = sep + 'px'; }
       var et = document.createElement('span'); et.className = 'vp-parte'; et.setAttribute('data-parte', 'label'); et.textContent = p.label;
       et.style.color = color(tk(g + '.label.text.default')) || ''; if (num(tk(pre + 'font-size')) !== null) et.style.fontSize = tk(pre + 'font-size') + 'px';
       var peso = num(tk(h + (est === 'current' ? '.current-font-weight' : '.font-weight'))); if (peso !== null) et.style.fontWeight = peso; if (lh !== null) et.style.lineHeight = lh;
-      if (f.vertical) et.style.minHeight = lado + 'px', et.style.display = 'flex', et.style.alignItems = 'center';
       if (est !== 'current' || (avance !== null && !ultimo)) { var so = document.createElement('span'); so.className = 'vp-solo-lector'; so.textContent = est === 'complete' ? ', completado' : est === 'pending' ? ', pendiente' : ', en curso, ' + avance + '%'; et.appendChild(so); }
       txt.appendChild(et);
       var de = p.desc || (f.description ? DESC[p.label] || nDesc[i] || '' : '');
       if (de && (f.description || p.desc)) {
         var ds = document.createElement('span'); ds.className = 'vp-parte'; ds.setAttribute('data-parte', 'description'); ds.textContent = de;
         ds.style.color = color(tk(h + '.description.text.default')) || ''; if (num(tk(pre + 'description-font-size')) !== null) ds.style.fontSize = tk(pre + 'description-font-size') + 'px';
-        if (num(tk(h + '.font-weight')) !== null) ds.style.fontWeight = tk(h + '.font-weight'); if (lh !== null) ds.style.lineHeight = lh; txt.appendChild(ds);
+        if (num(tk(h + '.description-font-weight')) !== null) ds.style.fontWeight = tk(h + '.description-font-weight'); if (lh !== null) ds.style.lineHeight = lh; txt.appendChild(ds);
       }
       li.appendChild(txt);
       r.appendChild(li);
@@ -1729,7 +1729,7 @@ PINTORES['bottom-nav-item'] = { pintar: pintarDestino, leer: function(form) { re
 
 // @pintor:top-bar
   // El TopBar (25/11/2026, CDS-T59): f = { variant (default, large, home o search), back (volver; por defecto sí, salvo en home),
-  // search (el buscador en la segunda fila), location (la ciudad de entrega, solo con la segunda fila), estado (hover, press o focus de
+  // search (el buscador en la segunda fila), filled (el buscador con texto), three-actions (Notificaciones entre Buscar y el carrito), location (la ciudad de entrega, solo con la segunda fila), estado (hover, press o focus de
   // la ciudad), texto (el título) }. La fila de la barra: volver, el título o el logo y las acciones; volver y las acciones son
   // IconButton tertiary-neutral lg (pintarBotonIcono), y el carrito lleva su contador con los tokens counter-badge.number.*, anclado al
   // icono como en pintarDestino. El buscador es un SearchField lg (pintarCampo), en la segunda fila o, en search, en la barra.
@@ -1770,7 +1770,7 @@ PINTORES['bottom-nav-item'] = { pintar: pintarDestino, leer: function(form) { re
       w.appendChild(e); return b;
     };
     var buscador = function (enBarra) {
-      var c = pintarCampo('search-field', { variant: 'empty', size: 'lg', estado: enBarra ? 'focus' : 'default', label: false }); if (!c) return null;
+      var c = pintarCampo('search-field', { variant: f.filled ? 'filled' : 'empty', size: 'lg', estado: enBarra ? 'focus' : 'default', label: false }); if (!c) return null;
       if (!enBarra) { var cc = c.querySelector('[data-parte="cancel-button"]'); if (cc) cc.parentNode.removeChild(cc); }
       c = compuesta(c, 'search'); c.classList.add('vp-topbar-busca'); return c;
     };
@@ -1789,6 +1789,7 @@ PINTORES['bottom-nav-item'] = { pintar: pintarDestino, leer: function(form) { re
     }
     var ac = document.createElement('div'); ac.className = 'vp-parte vp-topbar-acciones'; ac.setAttribute('data-parte', 'actions');
     if ((v === 'default' || v === 'large') && !fila2) { var bb = boton('Buscar', 'loupe-search'); if (bb) ac.appendChild(compuesta(bb, 'action')); }
+    if (f['three-actions']) { var bn = boton('Notificaciones', 'notifications'); if (bn) ac.appendChild(compuesta(bn, 'action')); }
     var bc = carrito(); if (bc) ac.appendChild(compuesta(bc, 'action'));
     fila.appendChild(ac); r.appendChild(fila);
     if (v === 'large') {
@@ -1818,7 +1819,7 @@ PINTORES['bottom-nav-item'] = { pintar: pintarDestino, leer: function(form) { re
     }
     return r;
   }
-PINTORES['top-bar'] = { pintar: pintarBarraSup, leer: function(form) { var e = form.elements; return { variant: e.variant.value, estado: e.estado.value, back: e.back.checked, search: e.search.checked, location: e.location.checked, texto: 'Hogar y muebles' }; } };
+PINTORES['top-bar'] = { pintar: pintarBarraSup, leer: function(form) { var e = form.elements; return { variant: e.variant.value, estado: e.estado.value, back: e.back.checked, search: e.search.checked, location: e.location.checked, filled: e.filled.checked, 'three-actions': e['three-actions'].checked, texto: 'Hogar y muebles' }; } };
 // @pintor:top-bar:fin
 
 // @pintor:tabs

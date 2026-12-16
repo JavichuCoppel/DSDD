@@ -1,6 +1,6 @@
 # IconButton · Android
 
-**Versión del contrato:** 0.7.0 · **Categoría:** actions · **Responsable:** Equipo DSDD · **Estado en Android:** beta · **Tecnologías:** XML, Jetpack Compose
+**Versión del contrato:** 0.8.0 · **Categoría:** actions · **Responsable:** Equipo DSDD · **Estado en Android:** beta · **Tecnologías:** XML, Jetpack Compose
 
 ## Propósito y alcance
 
@@ -55,7 +55,8 @@ primary: Enviar
 - Más de un IconButton `primary` en la misma sección.
 - El color como única señal de que está activado: cambia también el icono.
 - `disabled` sin explicar a la persona por qué.
-- `config.toggleable` en `primary`, `secondary`, `secondary-neutral` o `danger`: activar y desactivar es una acción de apoyo, en `tertiary-neutral` o en `elevated`.
+- `tertiary-inverse` fuera de una superficie invertida: en un fondo claro no se ve.
+- `config.toggleable` en `primary`, `secondary`, `secondary-neutral`, `tertiary-inverse` o `danger`: activar y desactivar es una acción de apoyo, en `tertiary-neutral` o en `elevated`.
 
 ## Anatomía
 
@@ -101,7 +102,7 @@ Obligatorio. Identificador de la instancia para los tests (por ejemplo, product-
 
 | **Propiedad** | **Tipo** | **Valores** | **Por defecto** | **Obligatoria** | **Parte** | **Tokens** | **Descripción** |
 |---|---|---|---|---|---|---|---|
-| `variant` | enum | `primary` · `secondary` · `secondary-neutral` · `tertiary-neutral` · `danger` · `elevated` | `tertiary-neutral` | No | `container` | `icon-button.primary.*` · `icon-button.secondary.*` · `icon-button.secondary-neutral.*` · `icon-button.tertiary-neutral.*` · `icon-button.danger.*` · `icon-button.elevated.*` | Jerarquía visual. Las cuatro que comparte con el Button (primary, secondary, secondary-neutral y danger) pesan lo mismo que en él; tertiary-neutral es la acción de apoyo sin color de marca (cerrar, una barra de herramientas) y elevated, la que va sobre una imagen. |
+| `variant` | enum | `primary` · `secondary` · `secondary-neutral` · `tertiary-neutral` · `tertiary-inverse` · `danger` · `elevated` | `tertiary-neutral` | No | `container` | `icon-button.primary.*` · `icon-button.secondary.*` · `icon-button.secondary-neutral.*` · `icon-button.tertiary-neutral.*` · `icon-button.tertiary-inverse.*` · `icon-button.danger.*` · `icon-button.elevated.*` | Jerarquía visual. Las cuatro que comparte con el Button (primary, secondary, secondary-neutral y danger) pesan lo mismo que en él; tertiary-neutral es la acción de apoyo sin color de marca (cerrar, una barra de herramientas), tertiary-inverse, la misma sobre una superficie invertida, como cerrar un Toast, y elevated, la que va sobre una imagen. |
 | `size` | enum | `sm` · `md` · `lg` | `md` | No | `container` | `icon-button.size.*` | Lado del círculo y tamaño del icono. Las medidas salen de los tokens icon-button.size.\*; el área que se pulsa la fija cada plataforma. |
 | `toggleable` | boolean | — | `false` | No | — | — | Se activa y se desactiva al pulsarlo, como marcar un favorito o mostrar una contraseña: guarda bindings.selected y se anuncia como botón de alternar. Solo en tertiary-neutral y elevated. |
 
@@ -145,6 +146,7 @@ No aplica: solo se validan los campos.
 | `config.variant` = `primary` | que no esté `config.toggleable` | error | Activar y desactivar es una acción de apoyo: solo en tertiary-neutral y elevated, no en primary. |
 | `config.variant` = `secondary` | que no esté `config.toggleable` | error | Activar y desactivar es una acción de apoyo: solo en tertiary-neutral y elevated, no en secondary. |
 | `config.variant` = `secondary-neutral` | que no esté `config.toggleable` | error | Activar y desactivar es una acción de apoyo: solo en tertiary-neutral y elevated, no en secondary-neutral. |
+| `config.variant` = `tertiary-inverse` | que no esté `config.toggleable` | error | Activar y desactivar es una acción de apoyo: solo en tertiary-neutral y elevated, no en tertiary-inverse. |
 | `config.variant` = `danger` | que no esté `config.toggleable` | error | Activar y desactivar es una acción de apoyo: solo en tertiary-neutral y elevated, no en danger. |
 
 ## Variantes y jerarquías
@@ -154,6 +156,7 @@ primary: Agregar
 secondary: Compartir
 secondary-neutral: Filtrar
 tertiary-neutral: Cerrar
+tertiary-inverse: Cerrar
 danger: Eliminar
 elevated: Imagen siguiente
 ```
@@ -164,6 +167,7 @@ elevated: Imagen siguiente
 | `secondary` | 2 · Secundaria | Una alternativa con color de marca: compartir, editar. |
 | `secondary-neutral` | 2 · Secundaria neutra | Como `secondary`, cuando el color de marca compite con el contenido: filtros, ordenar. |
 | `tertiary-neutral` | 3 · Terciaria neutra | Cerrar un Alert o un Modal, las barras de herramientas: el icono, del color de los iconos, y sin fondo en reposo. Es la variante por defecto. |
+| `tertiary-inverse` | 3 · Terciaria invertida | Cerrar algo que va sobre `surface.inverse.default`, como el [Toast](#/componentes/toast): el icono, claro en Coppel Light y oscuro en Coppel Dark. No se activa ni se desactiva. |
 | `danger` | Destructiva | Borrar algo que no se puede deshacer, como la papelera de una fila. Pide confirmación. |
 | `elevated` | Sobre imagen | Encima de una foto o un carrusel: superficie elevada que flota con la sombra `elevation.low`, sin borde, para que se vea sobre cualquier imagen. |
 
@@ -264,6 +268,19 @@ primary loading: Agregar
 | `icon-button.tertiary-neutral.selected.icon.hover` | color | `action.primary.text.hover` | #FFFFFF | #FFFFFF | Icono activado con el cursor encima. |
 | `icon-button.tertiary-neutral.selected.icon.active` | color | `action.primary.text.active` | #FFFFFF | #FFFFFF | Icono activado y pulsado. |
 | `icon-button.tertiary-neutral.selected.border.default` | color | `action.primary.border.default` | #000000 · 0 % | #000000 · 0 % | Borde activado. |
+| `icon-button.tertiary-inverse.bg.default` | color | `action.inverse.bg.default` | #000000 · 0 % | #000000 · 0 % | Fondo en reposo. |
+| `icon-button.tertiary-inverse.bg.hover` | color | `action.inverse.bg.hover` | #1430A9 | #A1AFEF | Fondo con el cursor encima. |
+| `icon-button.tertiary-inverse.bg.active` | color | `action.inverse.bg.active` | #1C42E8 | #758BEC | Fondo pulsado. |
+| `icon-button.tertiary-inverse.bg.disabled` | color | `action.inverse.bg.disabled` | #000000 · 0 % | #000000 · 0 % | Fondo deshabilitado. |
+| `icon-button.tertiary-inverse.icon.default` | color | `action.inverse.text.default` | #FFFFFF | #081754 | Icono en reposo. |
+| `icon-button.tertiary-inverse.icon.hover` | color | `action.inverse.text.hover` | #FFFFFF | #081754 | Icono con el cursor encima. |
+| `icon-button.tertiary-inverse.icon.active` | color | `action.inverse.text.active` | #FFFFFF | #081754 | Icono pulsado. |
+| `icon-button.tertiary-inverse.icon.disabled` | color | `action.inverse.text.disabled` | #6B6B6B | #8C8C8C | Icono deshabilitado. |
+| `icon-button.tertiary-inverse.border.default` | color | `action.tertiary.border.default` | #000000 · 0 % | #000000 · 0 % | Borde en reposo. |
+| `icon-button.tertiary-inverse.border.hover` | color | `action.tertiary.border.hover` | #000000 · 0 % | #000000 · 0 % | Borde con el cursor encima. |
+| `icon-button.tertiary-inverse.border.active` | color | `action.tertiary.border.active` | #000000 · 0 % | #000000 · 0 % | Borde pulsado. |
+| `icon-button.tertiary-inverse.border.disabled` | color | `action.tertiary.border.disabled` | #000000 · 0 % | #000000 · 0 % | Borde deshabilitado. |
+| `icon-button.tertiary-inverse.focus-ring` | color | `focus.color.inverse` | #758BEC | #1C42E8 | Anillo de foco con teclado. |
 | `icon-button.danger.bg.default` | color | `action.danger.bg.default` | #D43328 | #D43328 | Fondo en reposo. |
 | `icon-button.danger.bg.hover` | color | `action.danger.bg.hover` | #A1221A | #A1221A | Fondo con el cursor encima. |
 | `icon-button.danger.bg.active` | color | `action.danger.bg.active` | #70150F | #70150F | Fondo pulsado. |
@@ -329,10 +346,11 @@ Guía de voz: contenido/escritura. Límites: `label`, como mucho 4 palabras.
 | `secondary` | 4,24:1 | 6,40:1 |
 | `secondary-neutral` | 5,35:1 | 5,35:1 |
 | `tertiary-neutral` | 7,85:1 | 10,58:1 |
+| `tertiary-inverse`, sobre `surface.inverse.default` | 7,01:1 | 5,28:1 |
 | `danger` | 4,88:1 | 4,88:1 |
 | `elevated` | 7,85:1 | 10,58:1 |
 
-- **Anillo de foco:** el peor, 4,24:1 en Coppel Light (sobre `surface.background.primary`) y 4,31:1 en Coppel Dark, sobre las tres superficies.
+- **Anillo de foco:** el peor, 4,24:1 en Coppel Light (sobre `surface.background.primary`) y 4,31:1 en Coppel Dark, sobre las tres superficies. El de `tertiary-inverse`, sobre la invertida, 5,28:1 y 4,86:1.
 - `elevated` se mide sobre su propia superficie: sobre una foto, lo que lo separa es la sombra, y el contraste con la imagen no se puede medir de antemano.
 - Comprobado con `validar.mjs` (el icono sobre los sombreados de hover y pulsado, y el anillo) y con una medida aparte para el resto, desde los semánticos de la fuente. No se ha probado con lector de pantalla: esta guía no certifica el componente.
 
@@ -380,7 +398,8 @@ Guía de voz: contenido/escritura. Límites: `label`, como mucho 4 palabras.
 - Más de un IconButton primary en la misma sección.
 - El color como única señal de que está activado: cambia también el icono.
 - disabled sin explicar a la persona por qué.
-- config.toggleable en primary, secondary, secondary-neutral o danger: activar y desactivar es una acción de apoyo, en tertiary-neutral o en elevated.
+- tertiary-inverse fuera de una superficie invertida: en un fondo claro no se ve.
+- config.toggleable en primary, secondary, secondary-neutral, tertiary-inverse o danger: activar y desactivar es una acción de apoyo, en tertiary-neutral o en elevated.
 
 ## Implementación por plataforma
 
@@ -419,6 +438,7 @@ Estado en Android según el contrato: `beta`.
 | `secondary` | Con contorno, borde e icono `icon-button.secondary.*` | `OutlinedIconButton` con borde e icono `icon-button.secondary.*` |
 | `secondary-neutral` | Con contorno, borde e icono `icon-button.secondary-neutral.*` | `OutlinedIconButton` con borde e icono `icon-button.secondary-neutral.*` |
 | `tertiary-neutral` | Sin fondo ni borde: icono `icon-button.tertiary-neutral.*` y sombreado al pulsar | `IconButton` con icono `icon-button.tertiary-neutral.*` |
+| `tertiary-inverse` | Sin fondo ni borde: icono `icon-button.tertiary-inverse.*` y sombreado al pulsar | `IconButton` con icono `icon-button.tertiary-inverse.*` |
 | `danger` | Relleno, con los colores `icon-button.danger.*` | `FilledIconButton` con los colores `icon-button.danger.*` |
 | `elevated` | Relleno de superficie y la elevación `icon-button.elevated.shadow`, sin borde | `FilledIconButton` dentro de una `Surface` con `shadowElevation`, por confirmar |
 
@@ -542,7 +562,7 @@ Sus propiedades salen del contrato con las reglas de `scripts/dsdd-figma-spec-co
 
 | **Propiedad** | **Tipo** | **Valores** | **Sale de** |
 |---|---|---|---|
-| `variant` | variante | `primary` · `secondary` · `secondary-neutral` · `tertiary-neutral` · `danger` · `elevated` | `config.variant` |
+| `variant` | variante | `primary` · `secondary` · `secondary-neutral` · `tertiary-neutral` · `tertiary-inverse` · `danger` · `elevated` | `config.variant` |
 | `size` | variante | `sm` · `md` · `lg` | `config.size` |
 | `selected` | variante | `false` · `true` | `bindings.selected` |
 | `state` | variante | los estados de la plataforma | interactions |
@@ -562,7 +582,7 @@ Sus propiedades salen del contrato con las reglas de `scripts/dsdd-figma-spec-co
 
 Si el máster se aparta de estas reglas, la diferencia se declara en el `informe-figma.md` del componente: manda el máster, y esta tabla no se corrige a mano.
 
-Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `icon-button`: 105 variables, una por token de «Tokens autorizados» salvo el que es sombra o tipografía compuesta, que en Figma es un estilo de Foundations, más `icon-button/touch-target`, que no es token: su valor sale de `icon-button.android.md`. Nunca a un semántico ni a un valor suelto.
+Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `icon-button`: 118 variables, una por token de «Tokens autorizados» salvo el que es sombra o tipografía compuesta, que en Figma es un estilo de Foundations, más `icon-button/touch-target`, que no es token: su valor sale de `icon-button.android.md`. Nunca a un semántico ni a un valor suelto.
 
 ## Pruebas
 
@@ -605,6 +625,8 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
   una tarjeta, `tertiary-neutral`; sobre una foto, `elevated`. En `primary` el activado no se distinguía del reposo (los dos rellenos de
   marca) y en `danger` no tenía sentido: un favorito no es destructivo. Cuatro restricciones lo comprueban, y las variantes de esas cuatro
   pierden sus tokens `selected`. Sustituye, para ellas, a la decisión del 18/11/2026 («`primary` y `danger` conservan su relleno»).
+- 15/12/2026 · **Variante `tertiary-inverse`** (decisión del responsable del DSDD, CDS-T76): cerrar un Toast, que pasa a la superficie invertida, donde
+  `tertiary-neutral` no se ve. Es `tertiary-neutral` con los semánticos `action.inverse.*`: sin borde y con sombreado al responder.
 
 ## Preguntas abiertas
 
@@ -620,7 +642,7 @@ Ninguna.
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/icon-button/icon-button.contrato.json`, con SHA-1 `6e11eb527d5f1a034b306daaf98396e78629da16`.
+Contenido íntegro de `componentes/icon-button/icon-button.contrato.json`, con SHA-1 `efe8cbaf1c6ad21de27b29584d81280267c54d6c`.
 
 ```json
 {
@@ -628,7 +650,7 @@ Contenido íntegro de `componentes/icon-button/icon-button.contrato.json`, con S
   "schemaVersion": "1.0.0",
   "id": "icon-button",
   "name": "IconButton",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "category": "actions",
   "description": "Ejecuta una acción con un solo icono, sin texto visible, cuando el icono basta para entenderla: cerrar, compartir, marcar como favorito o pasar de imagen.",
   "owner": "Equipo DSDD",
@@ -703,16 +725,18 @@ Contenido íntegro de `componentes/icon-button/icon-button.contrato.json`, con S
         "secondary",
         "secondary-neutral",
         "tertiary-neutral",
+        "tertiary-inverse",
         "danger",
         "elevated"
       ],
       "default": "tertiary-neutral",
-      "description": "Jerarquía visual. Las cuatro que comparte con el Button (primary, secondary, secondary-neutral y danger) pesan lo mismo que en él; tertiary-neutral es la acción de apoyo sin color de marca (cerrar, una barra de herramientas) y elevated, la que va sobre una imagen.",
+      "description": "Jerarquía visual. Las cuatro que comparte con el Button (primary, secondary, secondary-neutral y danger) pesan lo mismo que en él; tertiary-neutral es la acción de apoyo sin color de marca (cerrar, una barra de herramientas), tertiary-inverse, la misma sobre una superficie invertida, como cerrar un Toast, y elevated, la que va sobre una imagen.",
       "tokens": [
         "icon-button.primary.*",
         "icon-button.secondary.*",
         "icon-button.secondary-neutral.*",
         "icon-button.tertiary-neutral.*",
+        "icon-button.tertiary-inverse.*",
         "icon-button.danger.*",
         "icon-button.elevated.*"
       ],
@@ -721,6 +745,7 @@ Contenido íntegro de `componentes/icon-button/icon-button.contrato.json`, con S
         "secondary": "icon-button.secondary",
         "secondary-neutral": "icon-button.secondary-neutral",
         "tertiary-neutral": "icon-button.tertiary-neutral",
+        "tertiary-inverse": "icon-button.tertiary-inverse",
         "danger": "icon-button.danger",
         "elevated": "icon-button.elevated"
       },
@@ -849,6 +874,16 @@ Contenido íntegro de `componentes/icon-button/icon-button.contrato.json`, con S
     },
     {
       "when": {
+        "config.variant": "tertiary-inverse"
+      },
+      "require": {
+        "absent": "config.toggleable"
+      },
+      "severity": "error",
+      "message": "Activar y desactivar es una acción de apoyo: solo en tertiary-neutral y elevated, no en tertiary-inverse."
+    },
+    {
+      "when": {
         "config.variant": "danger"
       },
       "require": {
@@ -879,7 +914,8 @@ Contenido íntegro de `componentes/icon-button/icon-button.contrato.json`, con S
       "Más de un IconButton primary en la misma sección.",
       "El color como única señal de que está activado: cambia también el icono.",
       "disabled sin explicar a la persona por qué.",
-      "config.toggleable en primary, secondary, secondary-neutral o danger: activar y desactivar es una acción de apoyo, en tertiary-neutral o en elevated."
+      "tertiary-inverse fuera de una superficie invertida: en un fondo claro no se ve.",
+      "config.toggleable en primary, secondary, secondary-neutral, tertiary-inverse o danger: activar y desactivar es una acción de apoyo, en tertiary-neutral o en elevated."
     ]
   }
 }
@@ -889,7 +925,7 @@ Contenido íntegro de `componentes/icon-button/icon-button.contrato.json`, con S
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/icon-button/icon-button.contrato.json` | `6e11eb527d5f1a034b306daaf98396e78629da16` |
-| `componentes/icon-button/icon-button.guia.md` | `45792fa59733e0c8b61dd5451c3db6240ec66f00` |
-| `componentes/icon-button/icon-button.android.md` | `ed4fe5cb2120b4edcba79207685e4ce84bf97453` |
-| `tokens/componentes/icon-button.tokens.json` | `b3710a599e872a78d23822da121ae4dc8e6271db` |
+| `componentes/icon-button/icon-button.contrato.json` | `efe8cbaf1c6ad21de27b29584d81280267c54d6c` |
+| `componentes/icon-button/icon-button.guia.md` | `4151a6cbe5abf5e1770e8c1f0cc459cc7b1c7714` |
+| `componentes/icon-button/icon-button.android.md` | `b44cf70616bd92e189ea38c29773a219d13c9205` |
+| `tokens/componentes/icon-button.tokens.json` | `25b154a28f9cb31038bc2fc080a68d7214267a0a` |

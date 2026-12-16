@@ -2,7 +2,7 @@
 import React, { useState } from 'react'
 import { DsIconButton } from '@coppel/dsdd/componentes'
 import contrato from '@fuente/componentes/icon-button/icon-button.contrato.json'
-import { decoradores, Icono, control, de, Rejilla, anotar } from './comun.jsx'
+import { decoradores, Icono, control, de, Rejilla, anotar, sobreInvertida } from './comun.jsx'
 
 const variant = de(contrato, 'config', 'variant'), size = de(contrato, 'config', 'size')
 
@@ -13,9 +13,9 @@ function Conmutable({ selected: inicial = false, ...a }) {
 }
 const pintar = ({ label, toggleable, selected, onClick, ...a }) => {
   const alPulsar = (e) => { anotar('onPress'); onClick?.(e) }
-  return toggleable
+  return sobreInvertida(a.variant, toggleable
     ? <Conmutable key={String(selected)} aria-label={label} toggleable selected={selected} onClick={alPulsar} {...a} />
-    : <DsIconButton aria-label={label} onClick={alPulsar} {...a}><Icono nombre="close" /></DsIconButton>
+    : <DsIconButton aria-label={label} onClick={alPulsar} {...a}><Icono nombre="close" /></DsIconButton>)
 }
 
 export const historias = {

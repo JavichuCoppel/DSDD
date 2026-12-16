@@ -84,6 +84,31 @@ export default async function ({ contrato, de, medir, tras, comprobar, cubre, to
   const conProg = await medir(h, { currentStep: 2, stepProgress: 60 }, '', progLeer)
   comprobar('Stepper state.stepProgress=60: barra visible al 60 %', conProg && conProg.tiene && (conProg.ancho === '60%' || conProg.alto === '60%'), conProg && JSON.stringify(conProg))
 
+  // ── Medidas y jerarquía (CDS-T76) ─────────────────────────────────────────
+  const n = (id) => parseFloat(px(token(id)))
+  const leerMedidas = `function(v){
+    var ps = Array.prototype.slice.call(v.querySelectorAll('[data-dsdd-stepper-step]')); if (ps.length < 2) return null
+    var q = function(p, s){ return p.querySelector('[data-dsdd-step-' + s + ']') }, c = function(p, s){ var e = q(p, s); return e ? e.getBoundingClientRect() : null }
+    var i1 = c(ps[0],'indicator'), l1 = c(ps[0],'connector'), i2 = c(ps[1],'indicator'), t1 = c(ps[0],'text'), e1 = c(ps[0],'label')
+    var pesos = ps.map(function(p){ return getComputedStyle(q(p,'label')).fontWeight }), d = q(ps[0],'description')
+    var dot = q(ps[1],'dot'), av = q(ps[1],'progress'), r = function(x){ return Math.round(x * 100) / 100 }, o = { pesos: pesos, desc: d ? getComputedStyle(d).fontWeight : null }
+    o.antes = r(l1.left - i1.right); o.despues = r(i2.left - l1.right); o.inicio = r(t1.left - i1.left); o.alinea = getComputedStyle(q(ps[0],'text')).textAlign
+    o.baja = r(e1.top - i1.top); o.encima = r(l1.top - i1.bottom); o.debajo = r(i2.top - l1.bottom)
+    if (dot) { var D = dot.getBoundingClientRect(), A = av.getBoundingClientRect(); o.puntoX = r(D.left + D.width / 2 - A.right); o.puntoY = r(D.top + D.height / 2 - A.bottom); o.recorta = getComputedStyle(q(ps[1],'connector')).overflow; o.lado = D.width }
+    return o
+  }`
+  for (const s of size.values) {
+    const f = await medir(h, { size: s, currentStep: 2, stepProgress: 60 }, '', leerMedidas), gh = n('stepper.gap.horizontal')
+    comprobar(`Stepper fila ${s}: la línea deja ${gh} a cada lado`, f && Math.abs(f.antes - gh) < 0.6 && Math.abs(f.despues - gh) < 0.6, f && `${f.antes} · ${f.despues}`)
+    comprobar(`Stepper fila ${s}: el texto empieza donde su círculo`, f && Math.abs(f.inicio) < 0.6 && f.alinea === 'start', f && `${f.inicio} ${f.alinea}`)
+    comprobar(`Stepper fila ${s}: el punto, entero y al final del avance`, f && f.recorta === 'visible' && Math.abs(f.puntoX) < 0.6 && Math.abs(f.lado - n(`stepper-step.size.${s}.progress-dot`)) < 0.1, f && JSON.stringify(f))
+    const v = await medir(h, { size: s, orientation: 'vertical', currentStep: 2, stepProgress: 60 }, '', leerMedidas), g = n('stepper-step.connector-gap')
+    comprobar(`Stepper columna ${s}: el texto baja content-offset`, v && Math.abs(v.baja - n(`stepper-step.size.${s}.content-offset`)) < 0.6, v && v.baja)
+    comprobar(`Stepper columna ${s}: la línea deja ${g} arriba y abajo`, v && Math.abs(v.encima - g) < 0.6 && Math.abs(v.debajo - g) < 0.6, v && `${v.encima} · ${v.debajo}`)
+    comprobar(`Stepper columna ${s}: el punto, al final del avance`, v && Math.abs(v.puntoY) < 0.6, v && v.puntoY)
+    if (s === size.default) comprobar('Stepper: las etiquetas pesan más que la descripción', f && f.pesos.every((x) => x === String(token('stepper-step.font-weight'))) && f.desc === String(token('stepper-step.description-font-weight')) && Number(f.pesos[0]) > Number(f.desc), f && `${f.pesos} / ${f.desc}`)
+  }
+
   // ── Accesibilidad: role=list, aria-label, VisuallyHidden en pasos ─────────
   const a11yLeer = `function(v){
     var ol = v.querySelector('ol[data-dsdd-stepper]');

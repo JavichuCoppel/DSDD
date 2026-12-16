@@ -6,7 +6,7 @@ technologies:
   chakra-ui:
     name: Chakra UI
     status: beta
-    version: 0.4.0
+    version: 0.5.0
     updated: 15/12/2026
     base: DsToast y DsToastRegion de @coppel/dsdd/componentes, sobre Toaster, Toast y createToaster de Chakra UI v3 con receta propia del DS
 ---
@@ -20,12 +20,12 @@ technologies:
 | `componentId` | `data-testid`, en `Toast.Root` |
 | `data.title` | `title`, que pinta `Toast.Title` |
 | `data.message` | `message`, que pinta `Toast.Description` |
-| `data.actionLabel` | `actionLabel`: pinta la acción, un `DsButton` `secondary` `sm` |
+| `data.actionLabel` | `actionLabel`: pinta la acción, un `DsButton` `secondary-inverse` `sm` |
 | `bindings.open` | `open`, controlado; sin él, `defaultOpen` (solo en web, `true` por defecto) y el componente lo guarda |
 | `config.variant` | `variant`: `info`, `success`, `error` o `warning` (receta del DS) |
 | `config.persistent` | `persistent`: el aviso se crea con `duration: Infinity` |
 | `config.showIcon` | `showIcon` |
-| `config.dismissible` | `dismissible`: pinta cerrar, un `DsIconButton` `tertiary-neutral` `sm` |
+| `config.dismissible` | `dismissible`: pinta cerrar, un `DsIconButton` `tertiary-inverse` `sm` |
 | `accessibility.closeLabel` | `closeLabel`, el `aria-label` de cerrar (por defecto «Cerrar») |
 | `events.onClose` | `onClose`: lo emite el componente al cerrarse por sí mismo (cerrar, la acción, su tiempo o Escape), no cuando `open` pasa a `false` desde fuera |
 | `events.onActionPress` | `onActionPress`: se emite al pulsar la acción, antes de cerrarse y de `onClose` |
@@ -43,8 +43,8 @@ technologies:
 
 ## Área táctil y texto
 
-- La acción es un Button secondary `sm`: su área de pulsación es el propio botón, de `button.size.sm.height` de alto, por encima de 24 × 24 px.
-- Cerrar es un IconButton tertiary-neutral `sm`: su área de pulsación es el propio botón, de `icon-button.size.sm.height` de lado, y su icono mide el del IconButton `sm`, `icon-button.size.sm.icon-size`.
+- La acción es un Button secondary-inverse `sm`: su área de pulsación es el propio botón, de `button.size.sm.height` de alto, por encima de 24 × 24 px.
+- Cerrar es un IconButton tertiary-inverse `sm`: su área de pulsación es el propio botón, de `icon-button.size.sm.height` de lado, y su icono mide el del IconButton `sm`, `icon-button.size.sm.icon-size`.
 - El mensaje crece hacia abajo si aumenta el tamaño de letra del navegador.
 - El bloque de textos baja `toast.content-offset` para alinear su primera línea con el icono.
 
@@ -116,3 +116,4 @@ const [agregado, setAgregado] = useState(false)
 | 0.2.0 | 16/11/2026 | Beta | Cerrar es un IconButton y la acción un Button secondary (regla 31) |
 | 0.3.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.4.0 | 15/12/2026 | Beta | El componente React del paquete, `DsToast` con su región `DsToastRegion` (CDS-T116 F5, T4): declarativo sobre el toaster de Chakra, uno a la vez, la duración por defecto de la plataforma igual en los cuatro tipos, `error` anunciado con prioridad, la acción y cerrar con `DsButton` y `DsIconButton`, y las restricciones del contrato aplicadas |
+| 0.5.0 | 15/12/2026 | Beta | Superficie invertida, con la acción en `secondary-inverse` y cerrar en `tertiary-inverse` (CDS-T76) |

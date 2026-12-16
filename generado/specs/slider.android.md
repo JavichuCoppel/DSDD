@@ -1,6 +1,6 @@
 # Slider · Android
 
-**Versión del contrato:** 0.1.0 · **Categoría:** inputs · **Responsable:** Equipo DSDD · **Estado en Android:** beta · **Tecnologías:** Jetpack Compose, Views (XML)
+**Versión del contrato:** 0.1.1 · **Categoría:** inputs · **Responsable:** Equipo DSDD · **Estado en Android:** beta · **Tecnologías:** Jetpack Compose, Views (XML)
 
 ## Propósito y alcance
 
@@ -68,7 +68,7 @@ range showValue showMarks showLimits: Precio
 1. **Contenedor** (`container`): ocupa el ancho de su contenedor. Arriba va la línea de la etiqueta y el valor; debajo, a `slider.label-gap`, la pista con sus pulgares, y debajo de ella los límites, a `slider.limit-gap`.
 2. **Etiqueta** (`label`): opcional, con `data.label`. Qué se elige, a la izquierda, en `slider.label.text.default`.
 3. **Valor** (`value`): con `config.showValue`, a la derecha de la etiqueta, separados `slider.value-gap`, en `slider.value.text.default`. El valor de `bindings.value` escrito con `config.format`; en el rango, los dos extremos unidos por un guion largo («$1,299 – $5,000»). Cambia mientras se arrastra.
-4. **Pista** (`track`): la escala de `config.min` a `config.max`, en `slider.track.bg.default`, con el grosor de `slider.size.<tamaño>.height` y las esquinas de `slider.radius`. Se corta a `slider.track-gap` de cada pulgar. Tocar en ella lleva hasta ahí el pulgar más cercano.
+4. **Pista** (`track`): la escala de `config.min` a `config.max`, en `slider.track.bg.default`, con el grosor de `slider.size.<tamaño>.height` y las esquinas de `slider.radius`. Empieza y acaba medio pulgar hacia dentro: así el pulgar, en el mínimo y en el máximo, queda alineado con los textos y no se sale del contenedor. Se corta a `slider.track-gap` de cada pulgar. Tocar en ella lleva hasta ahí el pulgar más cercano.
 5. **Relleno** (`fill`): lo elegido, en `slider.fill.bg.default`: del inicio de la pista al pulgar, o entre los dos pulgares en el rango.
 6. **Marcas de paso** (`tick-marks`): con `config.showMarks`, un punto de `slider.mark-size` por cada paso, o por cada valor de `config.values`, en `slider.mark.track.default` sobre la pista y en `slider.mark.fill.default` sobre el relleno.
 7. **Puntos de fin** (`stop-indicator`): un punto en cada extremo de la pista que no cubre el relleno, en `slider.stop.bg.default`, con el diámetro del grosor de la pista. En el valor único, solo al final; en el rango, en los dos extremos. No se pintan bajo un pulgar.
@@ -199,6 +199,8 @@ No tiene variantes de color. `config.size` elige el grosor y el texto: `md` en w
 | Pulsado y arrastre (`press`) | Mientras se pulsa o se arrastra un pulgar, `slider.thumb.bg.active`. El valor de arriba cambia con cada paso y se emite `onValueChange` (o `onEndValueChange`); al soltar, `onChangeEnd`. Pulsar en la pista lleva hasta ahí el pulgar más cercano, en `slider.transition-duration`. |
 | Foco de teclado (`keyboard-focus`) | Anillo de `slider.thumb.focus-ring` alrededor del pulgar enfocado, de `slider.focus-ring.width`, separado `slider.focus-ring.offset`. En el rango, cada pulgar se enfoca por separado. |
 | Deshabilitado (`state.disabled`) | No se mueve ni se enfoca: el relleno, los puntos de fin y los pulgares pasan a `slider.fill.bg.disabled` y `slider.thumb.bg.disabled`, y los textos a sus tokens `disabled`. Gana a todo lo anterior. Debe explicarse por qué en la pantalla. |
+
+El rango tiene dos pulgares, y cada uno, sus estados: en Figma, `thumb-hover`, `thumb-press` y `thumb-focus` son los del primero, y `end-thumb-hover`, `end-thumb-press` y `end-thumb-focus`, los del segundo.
 
 Con «reducir movimiento», el pulgar salta a su sitio sin transición.
 
@@ -501,7 +503,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/slider/slider.contrato.json`, con SHA-1 `191520e2342eaf651c788892f43b84cb2c14079d`.
+Contenido íntegro de `componentes/slider/slider.contrato.json`, con SHA-1 `f455eb520bbf670d0e21ff07321b1dd5fca23fa5`.
 
 ```json
 {
@@ -509,7 +511,7 @@ Contenido íntegro de `componentes/slider/slider.contrato.json`, con SHA-1 `1915
   "schemaVersion": "1.5.0",
   "id": "slider",
   "name": "Slider",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "category": "inputs",
   "description": "Elige un valor, o un rango con dos extremos, dentro de unos límites conocidos, arrastrando un pulgar sobre una pista o tocando en ella.",
   "owner": "Equipo DSDD",
@@ -877,7 +879,7 @@ Contenido íntegro de `componentes/slider/slider.contrato.json`, con SHA-1 `1915
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/slider/slider.contrato.json` | `191520e2342eaf651c788892f43b84cb2c14079d` |
-| `componentes/slider/slider.guia.md` | `b6c011947914292a311dca72c8e16957cb8ea6be` |
+| `componentes/slider/slider.contrato.json` | `f455eb520bbf670d0e21ff07321b1dd5fca23fa5` |
+| `componentes/slider/slider.guia.md` | `98e105ad1a8439d2262c33989e6420b53a574f70` |
 | `componentes/slider/slider.android.md` | `5bc32d9b79b6db48759a5e7b37c4f1a11db2b008` |
 | `tokens/componentes/slider.tokens.json` | `37adf2badaf7ef9665c5f70a9bccc5583de9688a` |

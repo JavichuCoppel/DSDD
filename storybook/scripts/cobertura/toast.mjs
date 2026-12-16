@@ -119,11 +119,11 @@ export default async function ({ contrato, de, medir, tras, comprobar, cubre, to
   const f2 = await ahora()
   comprobar('Toast: al salir el foco, el tiempo vuelve a correr y se cierra', f2.hay === false, String(f2.hay))
 
-  // ── La acción ES un DsButton secondary sm y emite onActionPress, antes de cerrarse con onClose ─────────────────────────────────────
+  // ── La acción ES un DsButton secondary-inverse sm y emite onActionPress, antes de cerrarse con onClose ─────────────────────────────────────
   const a0 = await medir(h, { actionLabel: 'Deshacer', persistent: true }, '', leer())
   const ac = a0 && a0.accion
-  comprobar('Toast: la acción es un DsButton secondary (borde y texto de button.secondary)', !!ac && igualColor(ac.borde, token('button.secondary.border.default')) && igualColor(ac.texto, token('button.secondary.text.default'))
-    && igualColor(ac.fondo, token('button.secondary.bg.default')), ac && `${ac.borde} ${ac.texto} ${ac.fondo}`)
+  comprobar('Toast: la acción es un DsButton secondary-inverse (borde y texto de button.secondary-inverse)', !!ac && igualColor(ac.borde, token('button.secondary-inverse.border.default')) && igualColor(ac.texto, token('button.secondary-inverse.text.default'))
+    && igualColor(ac.fondo, token('button.secondary-inverse.bg.default')), ac && `${ac.borde} ${ac.texto} ${ac.fondo}`)
   comprobar('Toast: la acción es un DsButton sm (alto y relleno de button.size.sm)', !!ac && ac.alto === token('button.size.sm.height') && parseFloat(ac.relleno) === token('button.size.sm.padding-horizontal'), ac && `${ac.alto} ${ac.relleno}`)
   comprobar('Toast: la acción lleva data.actionLabel', !!ac && ac.texto2 === 'Deshacer', ac && ac.texto2)
   comprobar('Toast: sin actionLabel, no hay acción', !!r0 && r0.accion === null, r0 && JSON.stringify(r0.accion))
@@ -140,10 +140,10 @@ export default async function ({ contrato, de, medir, tras, comprobar, cubre, to
   comprobar('Toast: onActionPress se emite antes que onClose', a1.eventos.indexOf('onActionPress') >= 0 && a1.eventos.indexOf('onActionPress') < a1.eventos.indexOf('onClose'), a1.eventos)
   cubre('toast', 'data.actionLabel', 'events.onActionPress', 'data.title', 'data.message')
 
-  // ── Cerrar ES un DsIconButton tertiary-neutral sm, con accessibility.closeLabel ────────────────────────────────────────────────────
+  // ── Cerrar ES un DsIconButton tertiary-inverse sm, con accessibility.closeLabel ────────────────────────────────────────────────────
   const x = r0 && r0.cerrar
-  comprobar('Toast: cerrar es un DsIconButton tertiary-neutral (fondo e icono de icon-button.tertiary-neutral)', !!x && igualColor(x.fondo, token('icon-button.tertiary-neutral.bg.default'))
-    && igualColor(r0.cerrarIcono, token('icon-button.tertiary-neutral.icon.default')), x && `${x.fondo} ${r0.cerrarIcono}`)
+  comprobar('Toast: cerrar es un DsIconButton tertiary-inverse (fondo e icono de icon-button.tertiary-inverse)', !!x && igualColor(x.fondo, token('icon-button.tertiary-inverse.bg.default'))
+    && igualColor(r0.cerrarIcono, token('icon-button.tertiary-inverse.icon.default')), x && `${x.fondo} ${r0.cerrarIcono}`)
   comprobar('Toast: cerrar es un DsIconButton sm (icon-button.size.sm)', !!x && x.alto === token('icon-button.size.sm.height') && x.ancho === token('icon-button.size.sm.height'), x && `${x.ancho}×${x.alto}`)
   comprobar('Toast: cerrar se llama «Cerrar» por defecto', !!x && x.nombre === c.accessibility.properties.find((p) => p.name === 'closeLabel').default, x && x.nombre)
   await porAccesible('Toast', h, 'closeLabel', { args: { persistent: true } })

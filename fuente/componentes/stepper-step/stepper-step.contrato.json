@@ -3,7 +3,7 @@
   "schemaVersion": "1.0.0",
   "id": "stepper-step",
   "name": "StepperStep",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "category": "status",
   "description": "Un paso de un Stepper: su indicador, su etiqueta y el conector hasta el siguiente. Nunca se usa suelto: vive dentro de un Stepper, que le dice si está completado, es el actual o está pendiente.",
   "partOf": "stepper",
@@ -47,7 +47,7 @@
       "name": "label",
       "kind": "text",
       "required": true,
-      "description": "El nombre del paso, de una a tres palabras. En el paso actual, en seminegrita."
+      "description": "El nombre del paso, de una a tres palabras, en seminegrita."
     },
     {
       "name": "description",

@@ -127,7 +127,7 @@ const DsStepperStep = forwardRef(function DsStepperStep(props, ref) {
                   ? { width: `${progresoConector}%`, height: '100%' }
                   : { width: '100%', height: `${progresoConector}%` }}
               >
-                <chakra.span css={estilos.progressDot} />
+                <chakra.span css={estilos.progressDot} data-dsdd-step-dot="" />
               </chakra.div>
             )}
           </chakra.div>
@@ -135,14 +135,14 @@ const DsStepperStep = forwardRef(function DsStepperStep(props, ref) {
       </chakra.div>
 
       {/* Texto: etiqueta + descripción */}
-      <chakra.div css={textCss}>
+      <chakra.div css={textCss} data-dsdd-step-text="">
         <chakra.span css={estilos.label} data-dsdd-step-label="">
           {label}
           {/* Texto oculto para el lector de pantalla */}
           <VisuallyHidden>{`, ${estadoLector}${progresoLector}`}</VisuallyHidden>
         </chakra.span>
         {description && (
-          <chakra.span css={estilos.description}>{description}</chakra.span>
+          <chakra.span css={estilos.description} data-dsdd-step-description="">{description}</chakra.span>
         )}
       </chakra.div>
     </chakra.li>

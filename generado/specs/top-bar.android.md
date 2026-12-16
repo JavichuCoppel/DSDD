@@ -1,6 +1,6 @@
 # TopBar · Android
 
-**Versión del contrato:** 0.1.3 · **Categoría:** navigation · **Responsable:** Equipo DSDD · **Estado en Android:** beta · **Tecnologías:** XML (Views), Jetpack Compose
+**Versión del contrato:** 0.1.4 · **Categoría:** navigation · **Responsable:** Equipo DSDD · **Estado en Android:** beta · **Tecnologías:** XML (Views), Jetpack Compose
 
 ## Propósito y alcance
 
@@ -172,8 +172,10 @@ No aplica: solo se validan los campos.
 
 ```ejemplo
 default: Hogar y muebles
+default three-actions: Mi cuenta
 large: Hogar y muebles
 home search location: Inicio
+home search filled location: Inicio
 search: Busca tus productos
 ```
 
@@ -501,6 +503,9 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 25/11/2026 · **En `search`, el buscador se separa de volver con `top-bar.title.padding-horizontal` en iOS** (0.1.2; el responsable del DSDD pidió arreglarlo el 25/11/2026). Medido en Figma: en Android, de la flecha a la caja quedaban 12, el área de 48 del IconButton menos su icono de 24, y en iOS, de «Atrás» a la caja, 0. Con el relleno del título delante, iOS deja los mismos 12, sin token nuevo: es el mismo relleno que ya separa de volver el título y el logo. La diferencia entre plataformas es la de la convención «Volver» de la norma 1.3.0 (texto en iOS, flecha en Android), no una nueva.
 - 25/11/2026 · **Las cuatro preguntas de negocio, respondidas** (responsable del DSDD, 25/11/2026; 0.1.3, sin `openQuestions`): (1) ninguna pantalla lleva hoy una tercera acción, que sigue apagada en Figma y deja sitio al título centrado de iOS; (2) el buscador va en la segunda fila en el inicio, las categorías y los listados, y en el resto de las interiores, Buscar como acción; (3) el título grande, en las categorías y los listados, con el buscador debajo; (4) la ciudad abre un BottomSheet con la lista de ciudades y se enseña también sin sesión, con la ciudad guardada en el dispositivo.
 - 25/11/2026 · Todas estas decisiones son propuesta de /dsdd. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
+- 15/12/2026 · **Ejemplos con tres acciones y con el buscador relleno** (CDS-T76): el componente ya los admitía, pero la documentación no los enseñaba. La tercera
+  acción sigue apagada en el máster, como decidió el responsable del DSDD el 25/11/2026. La hora y la batería no son parte de la barra: las pinta el sistema; y el cintillo
+  va encima, aparte.
 
 ## Preguntas abiertas
 
@@ -514,7 +519,7 @@ Ninguna.
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/top-bar/top-bar.contrato.json`, con SHA-1 `2311691a23f5406cf52738161395b329bd6258b6`.
+Contenido íntegro de `componentes/top-bar/top-bar.contrato.json`, con SHA-1 `15c9f21bf537c696486eb20002a9ee881c82d05c`.
 
 ```json
 {
@@ -522,7 +527,7 @@ Contenido íntegro de `componentes/top-bar/top-bar.contrato.json`, con SHA-1 `23
   "schemaVersion": "1.3.0",
   "id": "top-bar",
   "name": "TopBar",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "category": "navigation",
   "description": "Dice en qué pantalla de la app se está y da las salidas de esa pantalla: volver, buscar y el carrito, desde una barra fija arriba.",
   "owner": "Equipo DSDD",
@@ -800,7 +805,7 @@ Contenido íntegro de `componentes/top-bar/top-bar.contrato.json`, con SHA-1 `23
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/top-bar/top-bar.contrato.json` | `2311691a23f5406cf52738161395b329bd6258b6` |
-| `componentes/top-bar/top-bar.guia.md` | `95439e5d2a4678ae37dc1e8343848d6d9ef8bbb3` |
+| `componentes/top-bar/top-bar.contrato.json` | `15c9f21bf537c696486eb20002a9ee881c82d05c` |
+| `componentes/top-bar/top-bar.guia.md` | `99f20ced94ac5a00aa37cb0d54ccbd33c439e28a` |
 | `componentes/top-bar/top-bar.android.md` | `3577e61334556fd4f0a26a842e3704f820ce2f7d` |
 | `tokens/componentes/top-bar.tokens.json` | `c7cf8c4efe5a5c94f0370e12219f742375d082e2` |

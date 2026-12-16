@@ -31,6 +31,9 @@ function resumen(m) {
 // El anillo <grupo>.focus-ring, ≥ 3:1 sobre esos dos fondos y sobre el fondo primario (surface.background.primary), donde también
 // puede estar (1.4.11 y 2.4.13); y los tres focus.color.*, sobre las tres. Hasta la v6.18.0 el anillo no se medía sobre el primario y
 // en Coppel Light daba 2,91:1 sin que nada lo acusara (CDS-T69, 22/11/2026).
+// Los grupos que van sobre la superficie invertida (las variantes `*-inverse` y el título del Toast) se miden solo sobre ella
+// (surface.inverse.default), texto, icono y anillo: nunca se pintan sobre las claras (CDS-T76, 15/12/2026).
+const SOBRE_INVERTIDA = /^(?:[a-z-]+\.[a-z-]+-inverse|toast\.title)$/
 function luminancia(hex) {
   const c = [1, 3, 5].map((i) => parseInt(hex.substr(i, 2), 16) / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4))
   return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
@@ -43,12 +46,21 @@ function revisarContraste(m) {
   const primario = col('surface.background.primary')
   if (!primario) return { fallos: ['no encuentro surface.background.primary'], medidas: 0 }
   const fondosAnillo = [...fondos, ['surface.background.primary', primario.hex]]
+  const invertida = col('surface.inverse.default')
+  if (!invertida) return { fallos: ['no encuentro surface.inverse.default'], medidas: 0 }
+  const INV = [['surface.inverse.default', invertida.hex]]
+  const bajo = (g) => (SOBRE_INVERTIDA.test(g) ? INV : fondos), bajoAnillo = (g) => (SOBRE_INVERTIDA.test(g) ? INV : fondosAnillo)
   let medidas = 0
   for (const k of ['focus.color.default', 'focus.color.danger', 'focus.color.neutral']) {
     const a = col(k)
     if (!a) { fallos.push(`${k} no existe`); continue }
     for (const [n, h] of fondosAnillo) { medidas++; const r = contraste(a.hex, h); if (r < 3) fallos.push(`${k} sobre ${n}: ${r.toFixed(2)}:1 (mín. 3)`) }
   }
+  // Lo elegido sin relleno (la etiqueta de una pestaña), sobre las superficies y los dos sombreados, donde el azul de acción no llega; y lo
+  // que va sobre la superficie invertida (CDS-T76). Aquí y no en los roles, que en Coppel Light solo informan
+  const pareja = (a, b, min) => { if (!col(a) || !col(b)) { fallos.push(`${a} o ${b} no existe`); return } medidas++; const r = contraste(col(a).hex, col(b).hex); if (r < min) fallos.push(`${a} sobre ${b}: ${r.toFixed(2)}:1 (mín. ${min})`) }
+  for (const s of [...fondosAnillo.map((x) => x[0]), 'surface.states.hover-subtle', 'surface.states.active-subtle']) pareja('text.selected', s, 4.5)
+  for (const k of ['focus.color.inverse', ...['success', 'error', 'warning', 'information'].map((e) => `icon.states.${e}.inverse`)]) pareja(k, 'surface.inverse.default', 3)
   const grupos = new Set(Object.keys(m.tokens).filter((k) => m.tokens[k].nivel === 'componente' && /\.text\.default$/.test(k)).map((k) => k.replace(/\.text\.default$/, '')))
   for (const g of grupos) {
     // Un grupo sin hover, como las variantes del Alert, no es interactivo: solo se mide su reposo
@@ -56,11 +68,11 @@ function revisarContraste(m) {
     for (const e of interactivo ? ['default', 'hover', 'active'] : ['default']) {
       const tx = col(`${g}.text.${e}`), bg = col(`${g}.bg.${e}`)
       if (!tx) { fallos.push(`${g}.text.${e} no existe`); continue }
-      const sobre = bg && !(bg.alpha < 1) ? [[`${g}.bg.${e}`, bg.hex]] : fondos
+      const sobre = bg && !(bg.alpha < 1) ? [[`${g}.bg.${e}`, bg.hex]] : bajo(g)
       for (const [n, h] of sobre) { medidas++; const r = contraste(tx.hex, h); if (r < 4.5) fallos.push(`${g}.text.${e} sobre ${n}: ${r.toFixed(2)}:1 (mín. 4,5)`) }
     }
     const anillo = col(`${g}.focus-ring`)
-    if (anillo) for (const [n, h] of fondosAnillo) { medidas++; const r = contraste(anillo.hex, h); if (r < 3) fallos.push(`${g}.focus-ring sobre ${n}: ${r.toFixed(2)}:1 (mín. 3)`) }
+    if (anillo) for (const [n, h] of bajoAnillo(g)) { medidas++; const r = contraste(anillo.hex, h); if (r < 3) fallos.push(`${g}.focus-ring sobre ${n}: ${r.toFixed(2)}:1 (mín. 3)`) }
   }
   // Un icono con sombreado propio pide 3:1 sobre él en cada estado
   for (const k of Object.keys(m.tokens).filter((x) => m.tokens[x].nivel === 'componente' && /\.bg\.(hover|active)$/.test(x))) {
@@ -71,9 +83,9 @@ function revisarContraste(m) {
   // Un icono que informa pide 3:1 sobre su fondo. Un grupo sin texto, como cerrar, mide además su anillo
   for (const k of Object.keys(m.tokens).filter((x) => m.tokens[x].nivel === 'componente' && /\.icon\.default$/.test(x))) {
     const g = k.replace(/\.icon\.default$/, ''), ic = col(k), bg = col(`${g}.bg.default`), anillo = !grupos.has(g) && col(`${g}.focus-ring`)
-    const sobre = bg && !(bg.alpha < 1) ? [[`${g}.bg.default`, bg.hex]] : fondos
+    const sobre = bg && !(bg.alpha < 1) ? [[`${g}.bg.default`, bg.hex]] : bajo(g)
     for (const [n, h] of sobre) { medidas++; const r = contraste(ic.hex, h); if (r < 3) fallos.push(`${k} sobre ${n}: ${r.toFixed(2)}:1 (mín. 3)`) }
-    if (anillo) for (const [n, h] of fondosAnillo) { medidas++; const r = contraste(anillo.hex, h); if (r < 3) fallos.push(`${g}.focus-ring sobre ${n}: ${r.toFixed(2)}:1 (mín. 3)`) }
+    if (anillo) for (const [n, h] of bajoAnillo(g)) { medidas++; const r = contraste(anillo.hex, h); if (r < 3) fallos.push(`${g}.focus-ring sobre ${n}: ${r.toFixed(2)}:1 (mín. 3)`) }
   }
   return { fallos, medidas }
 }
@@ -434,6 +446,11 @@ const cAnillo = revisarContraste(cargar(conJson(S, (d) => { if (d.focus.color.de
 const acusaAnillo = cAnillo.fallos.some((f) => f.startsWith('focus.color.default sobre surface.background.primary')) && cAnillo.fallos.some((f) => /\.focus-ring sobre surface\.background\.primary/.test(f))
 console.log(`  ${acusaAnillo ? '✓' : '✗'} «anillo de foco sin contraste sobre el fondo primario» → ${acusaAnillo ? 'acusado' : 'NO acusado'} (CONTRASTE, ${cAnillo.fallos.length} fallos)`)
 if (!acusaAnillo) fallos++
+// Lo elegido y lo invertido (CDS-T76): con el azul de acción (4,24:1 sobre el fondo primario) y con el anillo de las superficies claras (2,37:1)
+const cElegido = revisarContraste(cargar(conJson(S, (d) => { d.text.selected.$value = '{color.blue.500}'; d.focus.color.inverse.$value = '{color.blue.500}' }))).fallos
+const acusaElegido = cElegido.some((f) => f.startsWith('text.selected sobre surface.background.primary')) && cElegido.some((f) => f.startsWith('button.secondary-inverse.focus-ring sobre surface.inverse.default')) && cElegido.some((f) => f.startsWith('icon-button.tertiary-inverse.focus-ring sobre surface.inverse.default'))
+console.log(`  ${acusaElegido ? '✓' : '✗'} «texto elegido y anillo invertido sin contraste» → ${acusaElegido ? 'acusado' : 'NO acusado'} (CONTRASTE, ${cElegido.length} fallos)`)
+if (!acusaElegido) fallos++
 // El contraste de un tema: con el texto y el fondo casi iguales tienen que saltar las dos comprobaciones
 const temaRoto = cargar(conJson(TE, (d) => { d.text.body.default.$value = '{color.grey.700}' })).temas['coppel-dark']
 const tLimpio = limpio.temas['coppel-dark'], cT = revisarContraste(tLimpio), rT = revisarRoles(tLimpio)
@@ -448,6 +465,6 @@ if (!acusaTR) fallos++
 const navBien = limpio, navAcusada = limpio.avisos.some((a) => (a.codigo === 'C-NAVEGACION' || a.codigo === 'W-SECCION') && /bottom-nav/.test(a.archivo))
 console.log(`  ${navAcusada ? '✗' : '✓'} «barra de navegación con sus convenciones» → ${navAcusada ? 'acusado sin motivo: ' + navBien.avisos.filter((a) => a.codigo === 'C-NAVEGACION' || a.codigo === 'W-SECCION').map((a) => a.codigo + ' ' + a.archivo).join(', ') : 'aceptado'} (C-NAVEGACION)`)
 if (navAcusada) fallos++
-const total = roturas.length + 8
+const total = roturas.length + 9
 console.log(`\n${total - fallos}/${total} roturas acusadas`)
 process.exit(fallos ? 1 : 0)

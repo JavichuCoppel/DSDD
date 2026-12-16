@@ -77,3 +77,4 @@ opiniones.accessibilityIdentifier = "product-detail-tab-reviews"
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 29/11/2026 | Beta | Primera versión: la pestaña de marca del Tabs de iOS, igual que la de Android, con el CounterBadge en línea (decisión del responsable del DSDD). Hasta hoy el Tab no aplicaba en iOS porque la pestaña era un segmento del control del sistema |
+| 0.1.1 | 15/12/2026 | Beta | La etiqueta de la pestaña elegida, en `text.selected` (CDS-T76). Cambia el token, no el código |

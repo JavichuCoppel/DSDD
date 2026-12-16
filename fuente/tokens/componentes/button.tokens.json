@@ -371,6 +371,80 @@
         "$description": "Color del anillo de foco."
       }
     },
+    "secondary-inverse": {
+      "$description": "Acción secundaria sobre una superficie invertida (surface.inverse.default), como la del Toast: borde y texto claros en Coppel Light y oscuros en Coppel Dark, sin relleno en reposo.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.inverse.bg.default}",
+          "$description": "Fondo en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.inverse.bg.hover}",
+          "$description": "Fondo con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.inverse.bg.active}",
+          "$description": "Fondo pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.inverse.bg.disabled}",
+          "$description": "Fondo deshabilitado."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.inverse.text.default}",
+          "$description": "Texto e icono en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.inverse.text.hover}",
+          "$description": "Texto e icono con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.inverse.text.active}",
+          "$description": "Texto e icono pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.inverse.text.disabled}",
+          "$description": "Texto e icono deshabilitado."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.inverse.border.default}",
+          "$description": "Borde en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.inverse.border.hover}",
+          "$description": "Borde con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.inverse.border.active}",
+          "$description": "Borde pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.inverse.border.disabled}",
+          "$description": "Borde deshabilitado."
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.inverse}",
+        "$description": "Color del anillo de foco."
+      }
+    },
     "size": {
       "sm": {
         "$description": "Pequeño",

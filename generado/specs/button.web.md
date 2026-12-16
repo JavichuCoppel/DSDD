@@ -1,6 +1,6 @@
 # Button · Web
 
-**Versión del contrato:** 0.8.0 · **Categoría:** actions · **Responsable:** Equipo DSDD · **Estado en Web:** beta · **Tecnologías:** Chakra UI
+**Versión del contrato:** 0.9.0 · **Categoría:** actions · **Responsable:** Equipo DSDD · **Estado en Web:** beta · **Tecnologías:** Chakra UI
 
 ## Propósito y alcance
 
@@ -50,6 +50,7 @@ primary: Enviar
 
 - Más de un botón `primary` en la misma sección.
 - `danger` para acciones que no son destructivas.
+- `secondary-inverse` fuera de una superficie invertida: en un fondo claro no se ve.
 - Un botón solo con icono: para eso está el IconButton, con su nombre accesible obligatorio.
 - `disabled` sin explicar a la persona por qué.
 - Cortar el texto con puntos suspensivos o encoger la letra para que quepa.
@@ -102,7 +103,7 @@ Ninguno: la persona no cambia ningún valor que guarde quien lo usa.
 
 | **Propiedad** | **Tipo** | **Valores** | **Por defecto** | **Obligatoria** | **Parte** | **Tokens** | **Descripción** |
 |---|---|---|---|---|---|---|---|
-| `variant` | enum | `primary` · `secondary` · `secondary-neutral` · `tertiary` · `danger` | `primary` | No | `container` | `button.primary.*` · `button.secondary.*` · `button.secondary-neutral.*` · `button.tertiary.*` · `button.danger.*` | Jerarquía visual del botón. |
+| `variant` | enum | `primary` · `secondary` · `secondary-neutral` · `secondary-inverse` · `tertiary` · `danger` | `primary` | No | `container` | `button.primary.*` · `button.secondary.*` · `button.secondary-neutral.*` · `button.secondary-inverse.*` · `button.tertiary.*` · `button.danger.*` | Jerarquía visual del botón. |
 | `size` | enum | `sm` · `md` · `lg` | `md` | No | `container` | `button.size.*` | Tamaño. Las medidas salen de los tokens button.size.\* y el site las pinta en cada plataforma con su unidad. |
 
 ### state · en qué situación está
@@ -147,6 +148,7 @@ Ninguna.
 primary: Primary
 secondary: Secondary
 secondary-neutral: Secondary neutral
+secondary-inverse: Secondary inverse
 tertiary: Tertiary
 danger: Danger
 ```
@@ -156,6 +158,7 @@ danger: Danger
 | `primary` | 1 · Principal | La acción principal de la pantalla. Una por sección. |
 | `secondary` | 2 · Secundaria | La alternativa a la principal: cancelar, volver, guardar borrador. |
 | `secondary-neutral` | 2 · Secundaria neutra | Como `secondary`, cuando el color de marca compite con el contenido: barras de herramientas, filtros. |
+| `secondary-inverse` | 2 · Secundaria invertida | La acción de algo que va sobre `surface.inverse.default`, como el [Toast](#/componentes/toast): borde y texto claros en Coppel Light y oscuros en Coppel Dark. |
 | `tertiary` | 3 · Terciaria | Acciones de poco peso o que se repiten: «Ver más», «Editar» en cada fila de una lista. |
 | `danger` | Destructiva | Acciones que borran o que no se pueden deshacer. Piden confirmación. |
 
@@ -249,6 +252,19 @@ primary loading: Cargando
 | `button.secondary-neutral.border.active` | color | `action.neutral.border.active` | #4A4A4A | #B5B5B5 | Borde pulsado. |
 | `button.secondary-neutral.border.disabled` | color | `action.neutral.border.disabled` | #B5B5B5 | #4A4A4A | Borde deshabilitado. |
 | `button.secondary-neutral.focus-ring` | color | `focus.color.neutral` | #6B6B6B | #B5B5B5 | Color del anillo de foco. |
+| `button.secondary-inverse.bg.default` | color | `action.inverse.bg.default` | #000000 · 0 % | #000000 · 0 % | Fondo en reposo. |
+| `button.secondary-inverse.bg.hover` | color | `action.inverse.bg.hover` | #1430A9 | #A1AFEF | Fondo con el cursor encima. |
+| `button.secondary-inverse.bg.active` | color | `action.inverse.bg.active` | #1C42E8 | #758BEC | Fondo pulsado. |
+| `button.secondary-inverse.bg.disabled` | color | `action.inverse.bg.disabled` | #000000 · 0 % | #000000 · 0 % | Fondo deshabilitado. |
+| `button.secondary-inverse.text.default` | color | `action.inverse.text.default` | #FFFFFF | #081754 | Texto e icono en reposo. |
+| `button.secondary-inverse.text.hover` | color | `action.inverse.text.hover` | #FFFFFF | #081754 | Texto e icono con el cursor encima. |
+| `button.secondary-inverse.text.active` | color | `action.inverse.text.active` | #FFFFFF | #081754 | Texto e icono pulsado. |
+| `button.secondary-inverse.text.disabled` | color | `action.inverse.text.disabled` | #6B6B6B | #8C8C8C | Texto e icono deshabilitado. |
+| `button.secondary-inverse.border.default` | color | `action.inverse.border.default` | #FFFFFF | #081754 | Borde en reposo. |
+| `button.secondary-inverse.border.hover` | color | `action.inverse.border.hover` | #FFFFFF | #081754 | Borde con el cursor encima. |
+| `button.secondary-inverse.border.active` | color | `action.inverse.border.active` | #FFFFFF | #081754 | Borde pulsado. |
+| `button.secondary-inverse.border.disabled` | color | `action.inverse.border.disabled` | #4A4A4A | #A0A0A0 | Borde deshabilitado. |
+| `button.secondary-inverse.focus-ring` | color | `focus.color.inverse` | #758BEC | #1C42E8 | Color del anillo de foco. |
 | `button.size.sm.height` | dimension | `size.control.sm` | 32px | 32px | Alto del botón. |
 | `button.size.sm.padding-horizontal` | dimension | `spacing.16` | 16px | 16px | Relleno a izquierda y derecha. |
 | `button.size.sm.gap` | dimension | `spacing.6` | 6px | 6px | Separación entre icono y texto. |
@@ -323,6 +339,7 @@ Guía de voz: contenido/escritura. Límites: `label`, como mucho 4 palabras; `lo
 
 - Más de un botón primary en la misma sección.
 - danger para acciones que no son destructivas.
+- secondary-inverse fuera de una superficie invertida: en un fondo claro no se ve.
 - Un botón solo con icono: para eso está el IconButton, con su nombre accesible obligatorio.
 - disabled sin explicar a la persona por qué.
 - Cortar el texto con puntos suspensivos o encoger la letra para que quepa.
@@ -393,6 +410,7 @@ import { DsButton } from '@coppel/dsdd/componentes'
 <DsButton variant="primary">Guardar</DsButton>
 <DsButton variant="secondary">Cancelar</DsButton>
 <DsButton variant="secondary-neutral">Opciones</DsButton>
+<DsButton variant="secondary-inverse">Deshacer</DsButton>   {/* solo sobre surface.inverse.default */}
 <DsButton variant="tertiary">Más info</DsButton>
 <DsButton variant="danger">Eliminar</DsButton>
 ```
@@ -436,7 +454,7 @@ Sus propiedades salen del contrato con las reglas de `scripts/dsdd-figma-spec-co
 
 | **Propiedad** | **Tipo** | **Valores** | **Sale de** |
 |---|---|---|---|
-| `variant` | variante | `primary` · `secondary` · `secondary-neutral` · `tertiary` · `danger` | `config.variant` |
+| `variant` | variante | `primary` · `secondary` · `secondary-neutral` · `secondary-inverse` · `tertiary` · `danger` | `config.variant` |
 | `size` | variante | `sm` · `md` · `lg` | `config.size` |
 | `state` | variante | los estados de la plataforma | interactions |
 | `startIcon` | booleano | — | `data.startIcon`: enseña `leading-icon` |
@@ -457,7 +475,7 @@ Sus propiedades salen del contrato con las reglas de `scripts/dsdd-figma-spec-co
 
 Si el máster se aparta de estas reglas, la diferencia se declara en el `informe-figma.md` del componente: manda el máster, y esta tabla no se corrige a mano.
 
-Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `button`: 89 variables, una por token de «Tokens autorizados». Nunca a un semántico ni a un valor suelto.
+Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `button`: 102 variables, una por token de «Tokens autorizados». Nunca a un semántico ni a un valor suelto.
 
 ## Pruebas
 
@@ -500,6 +518,10 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
   en su descripción y en las reglas, porque la norma no tiene campo para ellos. Si el texto no cabe (ampliado al 200 %, Tipo dinámico o
   tamaño de letra del sistema), el botón crece en alto y el texto baja de línea; nunca se corta (WCAG 1.4.4 y 1.4.10), como ya hacían
   Android e iOS.
+- 15/12/2026 · **Variante `secondary-inverse`** (decisión del responsable del DSDD, CDS-T76). El Toast pasa a la superficie invertida, y ahí `secondary` se queda
+  en 2,37:1 en Coppel Light. Lleva los semánticos `action.inverse.*`: el texto da 16,65:1 en Coppel Light y 11,53:1 en Coppel Dark en reposo,
+  y 7,01:1 y 5,28:1 en el peor de sus estados, el pulsado; el anillo, `focus.color.inverse`, 5,28:1 y 4,86:1. Es una variante y no un cambio
+  de tema en el contenedor, porque en Figma el tema queda fijado en el máster y no sigue al de la pantalla.
 
 ## Preguntas abiertas
 
@@ -523,7 +545,7 @@ Ninguna.
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/button/button.contrato.json`, con SHA-1 `ec3d37913d3fc4f4f7530edd20ef81628b5590cc`.
+Contenido íntegro de `componentes/button/button.contrato.json`, con SHA-1 `e3c4db8d54ca25995e02cba5c0a3ed93a4f38079`.
 
 ```json
 {
@@ -531,7 +553,7 @@ Contenido íntegro de `componentes/button/button.contrato.json`, con SHA-1 `ec3d
   "schemaVersion": "1.0.0",
   "id": "button",
   "name": "Button",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "category": "actions",
   "description": "Elemento interactivo que ejecuta una acción al pulsarlo. Soporta variantes, tamaños y estados.",
   "owner": "Equipo DSDD",
@@ -615,6 +637,7 @@ Contenido íntegro de `componentes/button/button.contrato.json`, con SHA-1 `ec3d
         "primary",
         "secondary",
         "secondary-neutral",
+        "secondary-inverse",
         "tertiary",
         "danger"
       ],
@@ -624,6 +647,7 @@ Contenido íntegro de `componentes/button/button.contrato.json`, con SHA-1 `ec3d
         "button.primary.*",
         "button.secondary.*",
         "button.secondary-neutral.*",
+        "button.secondary-inverse.*",
         "button.tertiary.*",
         "button.danger.*"
       ],
@@ -631,6 +655,7 @@ Contenido íntegro de `componentes/button/button.contrato.json`, con SHA-1 `ec3d
         "primary": "button.primary",
         "secondary": "button.secondary",
         "secondary-neutral": "button.secondary-neutral",
+        "secondary-inverse": "button.secondary-inverse",
         "tertiary": "button.tertiary",
         "danger": "button.danger"
       },
@@ -723,6 +748,7 @@ Contenido íntegro de `componentes/button/button.contrato.json`, con SHA-1 `ec3d
     "never": [
       "Más de un botón primary en la misma sección.",
       "danger para acciones que no son destructivas.",
+      "secondary-inverse fuera de una superficie invertida: en un fondo claro no se ve.",
       "Un botón solo con icono: para eso está el IconButton, con su nombre accesible obligatorio.",
       "disabled sin explicar a la persona por qué.",
       "Cortar el texto con puntos suspensivos o encoger la letra para que quepa."
@@ -735,7 +761,7 @@ Contenido íntegro de `componentes/button/button.contrato.json`, con SHA-1 `ec3d
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/button/button.contrato.json` | `ec3d37913d3fc4f4f7530edd20ef81628b5590cc` |
-| `componentes/button/button.guia.md` | `007415ebd0f4f89b6361b50e35ca778305ac7322` |
-| `componentes/button/button.web.md` | `f20e69d5e64a3f94ac60105b751e9a01ee7cb827` |
-| `tokens/componentes/button.tokens.json` | `5e8176dfbe4a44676e873d7060a86eca804acdda` |
+| `componentes/button/button.contrato.json` | `e3c4db8d54ca25995e02cba5c0a3ed93a4f38079` |
+| `componentes/button/button.guia.md` | `443ff023239ce0d263e67699b826eb4d1e4b702d` |
+| `componentes/button/button.web.md` | `fc3a4b79e677dc55543dcae8a63e4d67e3899cff` |
+| `tokens/componentes/button.tokens.json` | `acd99202c18afde6854257f4020a59241c7f40fc` |

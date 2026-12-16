@@ -6,9 +6,9 @@ technologies:
   chakra-ui:
     name: Chakra UI
     status: beta
-    version: 0.4.0
-    updated: 10/12/2026
-    base: DsCounterBadge de @coppel/dsdd/componentes, con Float de Chakra UI v3 para el modo anchored; receta slotRecipes dsddCounterBadge
+    version: 0.5.0
+    updated: 15/12/2026
+    base: DsCounterBadge de @coppel/dsdd/componentes, sobre chakra.span, con la receta slotRecipes dsddCounterBadge
 ---
 
 # CounterBadge · Web
@@ -20,15 +20,16 @@ technologies:
 | `componentId` | `data-testid` del indicador |
 | `data.count` | Prop `count` (número entero) |
 | `config.variant` | Prop `variant` (`number`, `dot`) |
-| `config.placement` | Prop `placement` (`anchored`, `inline`): con `inline` no usa `Float` y va en la línea del texto |
+| `config.placement` | Prop `placement` (`anchored`, `inline`): con `inline` va en la línea del texto |
 | `config.max` | Prop `max`, por defecto 99 |
 | `accessibility.label` | Prop `accessibilityLabel`: texto en un `VisuallyHidden` dentro del elemento que recibe el foco (el botón del ancla) |
 
 ## Solo en esta plataforma
 
-- El ancla son los `children` de `DsCounterBadge`: un icono o un `DsIconButton`. El indicador se coloca con `Float` (`placement="top-end"`) y el desplazamiento de los tokens `counter-badge.<variante>.offset-x` y `offset-y`, medidos desde la caja del icono y no desde la del botón.
-- Con `dir="rtl"`, `top-end` pasa a la izquierda sin cambiar nada.
-- En línea (`placement="inline"`), el indicador es un `span` en el flujo del texto, detrás de la etiqueta, con `verticalAlign: middle`; sin `children` ni `Float`, y el `accessibilityLabel` va en un `VisuallyHidden` dentro del elemento que recibe el foco (la pestaña).
+- El ancla son los `children` de `DsCounterBadge`: un icono o un `DsIconButton`. El componente mide el icono que lleva dentro (el primer `svg` o `img`), no la caja del botón, y coloca el indicador en absoluto: empieza `counter-badge.<variante>.offset-x` antes del final del icono, sobresale `offset-y` por arriba y crece hacia fuera. Vuelve a medir si el ancla o el icono cambian de tamaño; sin icono, usa la caja del ancla.
+- El indicador no recibe el clic (`pointer-events: none`): pulsar sobre él pulsa el ancla.
+- Con `dir="rtl"`, la esquina final es la izquierda y la píldora crece hacia ese lado, sin cambiar nada.
+- En línea (`placement="inline"`), el indicador es un `span` en el flujo del texto, detrás de la etiqueta, con `verticalAlign: middle`; sin `children`, y el `accessibilityLabel` va en un `VisuallyHidden` dentro del elemento que recibe el foco (la pestaña).
 
 ## Área táctil y texto
 
@@ -96,3 +97,4 @@ import { DsCounterBadge } from '@coppel/dsdd/componentes'
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.3.0 | 20/11/2026 | Beta | En línea detrás de una etiqueta (`config.placement` `inline`, prop `placement`), con la píldora neutra `counter-badge.inline.*`, para el Tab (CDS-T54) |
 | 0.4.0 | 10/12/2026 | Beta | Componente React DsCounterBadge (CDS-T116 F5): receta slotRecipes, Float para modo anchored, offset dinámico con useToken, forwardRef, historias Storybook y cobertura Chrome |
+| 0.5.0 | 15/12/2026 | Beta | El indicador se ancla al icono y crece hacia fuera; antes se centraba en la esquina del botón y tapaba el icono (CDS-T76). Deja de usar `Float` |

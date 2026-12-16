@@ -1,6 +1,6 @@
 # Toast · Web
 
-**Versión del contrato:** 0.5.1 · **Categoría:** feedback · **Responsable:** Equipo DSDD · **Estado en Web:** beta · **Tecnologías:** Chakra UI
+**Versión del contrato:** 0.6.0 · **Categoría:** feedback · **Responsable:** Equipo DSDD · **Estado en Web:** beta · **Tecnologías:** Chakra UI
 
 ## Propósito y alcance
 
@@ -10,7 +10,7 @@ Confirma el resultado de una acción con un mensaje breve que flota sobre la pan
 
 El Toast confirma a quien usa la pantalla el resultado de algo que acaba de hacer: «Agregaste el producto a tu carrito», «Guardamos tu dirección». Aparece flotando en la región de avisos de la pantalla, no mueve el foco ni detiene a nadie, y se va solo al cabo de un tiempo, salvo que lleve una acción.
 
-Lo que lo separa del Alert no es el aspecto, que comparten, sino dónde vive y cuánto dura. El Alert va dentro del contenido, junto a lo que explica, y se queda mientras sea verdad. El Toast flota sobre todo, responde a una acción y desaparece. Si hay que detenerse a decidir, es un modal; si el mensaje nombra un control, es un tooltip.
+Lo que lo separa del Alert es dónde vive, cuánto dura y cómo se ve. El Alert va dentro del contenido, junto a lo que explica, y se queda mientras sea verdad. El Toast flota sobre todo, en una superficie invertida (azul marino en Coppel Light y azul claro en Coppel Dark), responde a una acción y desaparece. Si hay que detenerse a decidir, es un modal; si el mensaje nombra un control, es un tooltip.
 
 ```ejemplo
 success icon close: Agregaste el producto a tu carrito
@@ -53,12 +53,12 @@ error icon: No pudimos procesar tu pago
 success icon title action close: Mensaje del toast
 ```
 
-1. **Contenedor** (`container`): la superficie elevada, con `toast.<variante>.bg`, `toast.<variante>.border`, `toast.radius`, `toast.border-width` y la sombra `toast.shadow`. Su ancho va de `toast.min-width` a `toast.max-width`.
+1. **Contenedor** (`container`): la superficie invertida, con `toast.<variante>.bg`, `toast.<variante>.border` (del color del fondo: no se ve, y con los colores forzados del sistema dibuja el contorno), `toast.radius`, `toast.border-width` y la sombra `toast.shadow`. Su ancho va de `toast.min-width` a `toast.max-width`.
 2. **Icono** (`status-icon`): opcional (`config.showIcon`). Sale de la variante, no se elige.
 3. **Título** (`title`): opcional, con `data.title`, con `toast.title.*`. Es texto, no un encabezado.
 4. **Mensaje** (`message`): `data.message`, en una o dos líneas.
-5. **Acción** (`action`): opcional, con `data.actionLabel`. Es un Button secondary `sm` (con sus tokens, `button.secondary.*`): se distingue del mensaje por su contorno, no solo por el color. Al pulsarlo, se emite `onActionPress` y el toast se cierra.
-6. **Cerrar** (`close`): opcional (`config.dismissible`). Es un IconButton tertiary-neutral `sm`, a la derecha.
+5. **Acción** (`action`): opcional, con `data.actionLabel`. Es un Button secondary-inverse `sm` (con sus tokens, `button.secondary-inverse.*`): se distingue del mensaje por su contorno, no solo por el color. Al pulsarlo, se emite `onActionPress` y el toast se cierra.
+6. **Cerrar** (`close`): opcional (`config.dismissible`). Es un IconButton tertiary-inverse `sm`, a la derecha.
 
 Icono, textos, acción y cerrar se separan `toast.gap`; título y mensaje, `toast.content-gap`. El toast queda en la capa `toast.layer`, a `toast.edge-offset` del borde de la pantalla, y entra y sale con `toast.transition-duration`.
 
@@ -70,12 +70,12 @@ Icono, textos, acción y cerrar se separan `toast.gap`; título y mensaje, `toas
 
 | **Parte** | **Clase** | **Está** | **Interactiva** | **Descripción** |
 |---|---|---|---|---|
-| `container` | container | Siempre | No | La superficie elevada, con sombra y el borde del tipo. Flota sobre el contenido, en la región de avisos de la pantalla. |
+| `container` | container | Siempre | No | La superficie invertida, con sombra. Flota sobre el contenido, en la región de avisos de la pantalla. |
 | `status-icon` | icon | Con `config.showIcon` | No | El icono del tipo de mensaje. Sale de la variante, no se elige. |
 | `title` | text | Con `data.title` | No | El título, encima del mensaje. Es texto, no un encabezado de la página. |
 | `message` | text | Siempre | No | El texto del mensaje, en una o dos líneas. |
-| `action` | control | Con `data.actionLabel` | Sí | Es un Button secondary sm con una acción rápida, como «Deshacer» o «Ver carrito». Al pulsarlo, el toast se cierra. |
-| `close` | control | Con `config.dismissible` | Sí | Es un IconButton tertiary-neutral sm con el icono close, a la derecha: cierra el toast. |
+| `action` | control | Con `data.actionLabel` | Sí | Es un Button secondary-inverse sm con una acción rápida, como «Deshacer» o «Ver carrito». Al pulsarlo, el toast se cierra. |
+| `close` | control | Con `config.dismissible` | Sí | Es un IconButton tertiary-inverse sm con el icono close, a la derecha: cierra el toast. |
 
 ### componentId · lo da quien lo usa
 
@@ -99,7 +99,7 @@ Obligatorio. Identificador de la instancia para los tests (por ejemplo, cart-ite
 
 | **Propiedad** | **Tipo** | **Valores** | **Por defecto** | **Obligatoria** | **Parte** | **Tokens** | **Descripción** |
 |---|---|---|---|---|---|---|---|
-| `variant` | enum | `info` · `success` · `error` · `warning` | `info` | No | `container` | `toast.info.*` · `toast.success.*` · `toast.error.*` · `toast.warning.*` | Tipo de mensaje. Fija el icono y el color del borde. |
+| `variant` | enum | `info` · `success` · `error` · `warning` | `info` | No | `container` | `toast.info.*` · `toast.success.*` · `toast.error.*` · `toast.warning.*` | Tipo de mensaje. Fija el icono y su color. |
 | `persistent` | boolean | — | `false` | No | — | — | Si es true, no se cierra solo: se queda hasta que la persona lo cierra o pulsa la acción. Con false se cierra al acabar su tiempo, que se detiene con el cursor encima o con el foco dentro. |
 | `showIcon` | boolean | — | `true` | No | `status-icon` | — | Pinta el icono del tipo de mensaje. |
 | `dismissible` | boolean | — | `true` | No | `close` | — | Pinta el botón de cerrar. |
@@ -144,10 +144,10 @@ No aplica: solo se validan los campos.
 ## Variantes y jerarquías
 
 ```ejemplo
-info icon: Información
-success icon: Éxito
-error icon: Error
-warning icon: Advertencia
+info icon: Tu pedido ya va en camino
+success icon: Guardamos tu dirección
+error icon: No pudimos guardar tu dirección
+warning icon: Agregaste la última pieza
 ```
 
 | Variante | Icono | Cuándo |
@@ -157,7 +157,7 @@ warning icon: Advertencia
 | `error` | `alert-info` | La acción no salió, y se puede volver a intentar. Un error que impide seguir va en un Alert junto al campo o en un modal. |
 | `warning` | `alert-warning` | La acción salió, con una salvedad que conviene saber. |
 
-Los cuatro tipos y sus iconos son los del Alert: el mismo tipo se reconoce igual en los dos.
+Los cuatro tipos y sus iconos son los del Alert: el mismo tipo se reconoce igual en los dos. El fondo es el mismo en los cuatro; el tipo lo dicen el icono, su color y el texto.
 
 ## Estados
 
@@ -166,29 +166,29 @@ Los cuatro tipos y sus iconos son los del Alert: el mismo tipo se reconoce igual
 | Abierto | `bindings.open` en `true`: se ve en la región de avisos y se anuncia. |
 | Con el cursor encima o el foco dentro | Si no es persistente, su tiempo se detiene, y vuelve a correr al salir. |
 | Cerrado | Al pulsar cerrar, al pulsar la acción o, sin `config.persistent`, al acabar su tiempo: `bindings.open` pasa a `false` y se emite `onClose`. Si hay otro en cola, entra entonces. |
-| Hover, pulsado y foco | Solo en la acción y en cerrar, con los de su componente: la acción es un Button secondary (`button.secondary.*`) y cerrar, un IconButton tertiary-neutral (`icon-button.tertiary-neutral.*`), cada uno con su anillo de foco. |
+| Hover, pulsado y foco | Solo en la acción y en cerrar, con los de su componente: la acción es un Button secondary-inverse (`button.secondary-inverse.*`) y cerrar, un IconButton tertiary-inverse (`icon-button.tertiary-inverse.*`), cada uno con su anillo de foco. |
 
 ## Tokens autorizados
 
 | **Token** | **Tipo** | **Apunta a** | **Coppel Light** | **Coppel Dark** | **Descripción** |
 |---|---|---|---|---|---|
-| `toast.info.bg.default` | color | `surface.raised` | #FFFFFF | #2E2E2E | Fondo. |
-| `toast.info.border.default` | color | `border.states.information.default` | #0594E8 | #1CA8F7 | Borde. |
-| `toast.info.icon.default` | color | `icon.states.information.strong` | #0778BB | #6AC2F6 | Icono del estado. |
-| `toast.info.text.default` | color | `text.body.default` | #081754 | #E3E3E3 | Mensaje. |
-| `toast.success.bg.default` | color | `surface.raised` | #FFFFFF | #2E2E2E | Fondo. |
-| `toast.success.border.default` | color | `border.states.success.default` | #0ABF4F | #25E970 | Borde. |
-| `toast.success.icon.default` | color | `icon.states.success.strong` | #079E41 | #6DE99C | Icono del estado. |
-| `toast.success.text.default` | color | `text.body.default` | #081754 | #E3E3E3 | Mensaje. |
-| `toast.error.bg.default` | color | `surface.raised` | #FFFFFF | #2E2E2E | Fondo. |
-| `toast.error.border.default` | color | `border.states.error.default` | #FF594D | #FF7269 | Borde. |
-| `toast.error.icon.default` | color | `icon.states.error.strong` | #D43328 | #FF8E85 | Icono del estado. |
-| `toast.error.text.default` | color | `text.body.default` | #081754 | #E3E3E3 | Mensaje. |
-| `toast.warning.bg.default` | color | `surface.raised` | #FFFFFF | #2E2E2E | Fondo. |
-| `toast.warning.border.default` | color | `border.states.warning.default` | #F3971B | #FFAE43 | Borde. |
-| `toast.warning.icon.default` | color | `icon.states.warning.strong` | #CA7B12 | #FFC06B | Icono del estado. |
-| `toast.warning.text.default` | color | `text.body.default` | #081754 | #E3E3E3 | Mensaje. |
-| `toast.title.text.default` | color | `text.heading.default` | #081754 | #E3E3E3 | Título. |
+| `toast.info.bg.default` | color | `surface.inverse.default` | #081754 | #CDD7ED | Fondo: azul marino en Coppel Light y azul claro en Coppel Dark. |
+| `toast.info.border.default` | color | `surface.inverse.default` | #081754 | #CDD7ED | Borde, del color del fondo: no se ve, y con los colores forzados del sistema dibuja el contorno. |
+| `toast.info.icon.default` | color | `icon.states.information.inverse` | #6AC2F6 | #075E8F | Icono del estado. |
+| `toast.info.text.default` | color | `text.body.inverse` | #FFFFFF | #081754 | Mensaje. |
+| `toast.success.bg.default` | color | `surface.inverse.default` | #081754 | #CDD7ED | Fondo: azul marino en Coppel Light y azul claro en Coppel Dark. |
+| `toast.success.border.default` | color | `surface.inverse.default` | #081754 | #CDD7ED | Borde, del color del fondo: no se ve, y con los colores forzados del sistema dibuja el contorno. |
+| `toast.success.icon.default` | color | `icon.states.success.inverse` | #6DE99C | #037F32 | Icono del estado. |
+| `toast.success.text.default` | color | `text.body.inverse` | #FFFFFF | #081754 | Mensaje. |
+| `toast.error.bg.default` | color | `surface.inverse.default` | #081754 | #CDD7ED | Fondo: azul marino en Coppel Light y azul claro en Coppel Dark. |
+| `toast.error.border.default` | color | `surface.inverse.default` | #081754 | #CDD7ED | Borde, del color del fondo: no se ve, y con los colores forzados del sistema dibuja el contorno. |
+| `toast.error.icon.default` | color | `icon.states.error.inverse` | #FF8E85 | #A1221A | Icono del estado. |
+| `toast.error.text.default` | color | `text.body.inverse` | #FFFFFF | #081754 | Mensaje. |
+| `toast.warning.bg.default` | color | `surface.inverse.default` | #081754 | #CDD7ED | Fondo: azul marino en Coppel Light y azul claro en Coppel Dark. |
+| `toast.warning.border.default` | color | `surface.inverse.default` | #081754 | #CDD7ED | Borde, del color del fondo: no se ve, y con los colores forzados del sistema dibuja el contorno. |
+| `toast.warning.icon.default` | color | `icon.states.warning.inverse` | #FFC06B | #9D5F0C | Icono del estado. |
+| `toast.warning.text.default` | color | `text.body.inverse` | #FFFFFF | #081754 | Mensaje. |
+| `toast.title.text.default` | color | `text.heading.inverse` | #FFFFFF | #081754 | Título. |
 | `toast.title.font-size` | dimension | `font-size.body.lg` | 16px | 16px | Tamaño del título. |
 | `toast.title.font-family` | fontFamily | `typeface.heading` | Sharp Sans Disp No2, Poppins, Arial, sans-serif | Sharp Sans Disp No2, Poppins, Arial, sans-serif | Familia del título. |
 | `toast.title.font-weight` | fontWeight | `font-weight.emphasis` | 700 | 700 | Peso del título, el mismo que el del título del Alert. |
@@ -225,7 +225,7 @@ Guía de voz: contenido/escritura. Límites: `title`, como mucho 4 palabras; `me
 - El tipo no depende solo del color: lleva icono y el mensaje lo dice con palabras.
 - La acción se distingue del mensaje por el color y por su contorno.
 - Cerrar solo lleva icono: su nombre accesible es `accessibility.closeLabel`.
-- Cumple el contraste en Coppel Light y en Coppel Dark: el mensaje llega a 16,65:1 y 10,58:1; el icono del estado, al menos a 3,31:1; la acción, al menos a 6,40:1. El tema lo ponen los tokens: el componente no tiene propiedad de tema.
+- Cumple el contraste en Coppel Light y en Coppel Dark: el mensaje llega a 16,65:1 y 11,53:1; el icono del estado, al menos a 7,50:1 y 3,56:1; la acción y cerrar, al menos a 7,01:1 y 5,28:1, también con el cursor y al pulsar; y el toast se distingue del fondo de la pantalla con 16,65:1 y 12,05:1. El tema lo ponen los tokens: el componente no tiene propiedad de tema.
 
 Comprobado: el contraste de cada pareja, con `validar.mjs` y con la fórmula de WCAG 2.2 sobre los semánticos, en los dos temas. No se ha probado con NVDA, JAWS, TalkBack ni VoiceOver, y esta guía no certifica el anuncio de cada plataforma.
 
@@ -275,7 +275,7 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.4.0 | 15/12/2026 | DsToast y DsToastRegion de @coppel/dsdd/componentes, sobre Toaster, Toast y createToaster de Chakra UI v3 con receta propia del DS |
+| Chakra UI | beta | 0.5.0 | 15/12/2026 | DsToast y DsToastRegion de @coppel/dsdd/componentes, sobre Toaster, Toast y createToaster de Chakra UI v3 con receta propia del DS |
 
 #### Cómo se llama cada parte del contrato
 
@@ -284,12 +284,12 @@ Estado en Web según el contrato: `beta`.
 | `componentId` | `data-testid`, en `Toast.Root` |
 | `data.title` | `title`, que pinta `Toast.Title` |
 | `data.message` | `message`, que pinta `Toast.Description` |
-| `data.actionLabel` | `actionLabel`: pinta la acción, un `DsButton` `secondary` `sm` |
+| `data.actionLabel` | `actionLabel`: pinta la acción, un `DsButton` `secondary-inverse` `sm` |
 | `bindings.open` | `open`, controlado; sin él, `defaultOpen` (solo en web, `true` por defecto) y el componente lo guarda |
 | `config.variant` | `variant`: `info`, `success`, `error` o `warning` (receta del DS) |
 | `config.persistent` | `persistent`: el aviso se crea con `duration: Infinity` |
 | `config.showIcon` | `showIcon` |
-| `config.dismissible` | `dismissible`: pinta cerrar, un `DsIconButton` `tertiary-neutral` `sm` |
+| `config.dismissible` | `dismissible`: pinta cerrar, un `DsIconButton` `tertiary-inverse` `sm` |
 | `accessibility.closeLabel` | `closeLabel`, el `aria-label` de cerrar (por defecto «Cerrar») |
 | `events.onClose` | `onClose`: lo emite el componente al cerrarse por sí mismo (cerrar, la acción, su tiempo o Escape), no cuando `open` pasa a `false` desde fuera |
 | `events.onActionPress` | `onActionPress`: se emite al pulsar la acción, antes de cerrarse y de `onClose` |
@@ -307,8 +307,8 @@ Estado en Web según el contrato: `beta`.
 
 #### Área táctil y texto
 
-- La acción es un Button secondary `sm`: su área de pulsación es el propio botón, de `button.size.sm.height` de alto, por encima de 24 × 24 px.
-- Cerrar es un IconButton tertiary-neutral `sm`: su área de pulsación es el propio botón, de `icon-button.size.sm.height` de lado, y su icono mide el del IconButton `sm`, `icon-button.size.sm.icon-size`.
+- La acción es un Button secondary-inverse `sm`: su área de pulsación es el propio botón, de `button.size.sm.height` de alto, por encima de 24 × 24 px.
+- Cerrar es un IconButton tertiary-inverse `sm`: su área de pulsación es el propio botón, de `icon-button.size.sm.height` de lado, y su icono mide el del IconButton `sm`, `icon-button.size.sm.icon-size`.
 - El mensaje crece hacia abajo si aumenta el tamaño de letra del navegador.
 - El bloque de textos baja `toast.content-offset` para alinear su primera línea con el icono.
 
@@ -385,9 +385,9 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 14/11/2026 · Sale del Toast v2.0.0 de Figma de Web y del Snackbar de Android y de iOS, que solo eran inventario. Un componente en las tres plataformas, con un nombre: Toast, el de Web, Chakra y Spectrum. En Android y en iOS se llama Snackbar en el código nativo, y lo dice su documento.
 - 15/11/2026 · **Un solo componente, la barra, en las tres plataformas** (decisión del responsable del DSDD). La píldora que Android saca con `android.widget.Toast` no entra en el DSDD: es del sistema, solo texto, sin acción y, desde Android 11, sin vista propia ni posición, así que no puede llevar los tokens; en Web e iOS no existe. Una confirmación corta («Copiado», «Agregado a favoritos») es este Toast con solo el mensaje, sin una variante compacta aparte. La regla de cuándo se usa la píldora, en `toast.android.md`.
 - 18/11/2026 · **Al copiar, la confirmación sale en el propio botón, no en un Toast** (aprobado por el responsable del DSDD el 18/11/2026, como excepción a la decisión anterior; CDS-T46; contrastado con Carbon y GOV.UK). El botón de copiar sigue a la vista y la pantalla no cambia: un Toast en la región de avisos confirmaría lejos de donde se miró. El Button o el IconButton pasa un momento a «Copiado» y lo anuncia como mensaje de estado (WCAG 4.1.3). Las demás confirmaciones cortas, como «Añadido a favoritos», siguen siendo este Toast.
-- 14/11/2026 · Superficie elevada (`surface.raised`) con el borde del tipo y sombra, no la superficie oscura de producción. Medido: sobre la superficie invertida (`surface.background.secondary`) ningún icono de estado llega a 3:1 en Coppel Dark (el mejor, 2,55:1) y la acción no llega a 4,5:1 en ninguno de los dos temas (2,48:1 en Coppel Light). Con la superficie elevada, todo cumple con semánticos que ya existen. Es la práctica de Fluent, Carbon y Atlassian.
+- 14/11/2026 · **Sustituida el 15/12/2026.** Superficie elevada (`surface.raised`) con el borde del tipo y sombra, no la superficie oscura de producción. Medido: sobre la superficie invertida (`surface.background.secondary`) ningún icono de estado llega a 3:1 en Coppel Dark (el mejor, 2,55:1) y la acción no llega a 4,5:1 en ninguno de los dos temas (2,48:1 en Coppel Light). Con la superficie elevada, todo cumple con semánticos que ya existen. Es la práctica de Fluent, Carbon y Atlassian.
 - 14/11/2026 · Con iconos de tipo, como Web, y no sin ellos, como pedía la documentación de las apps. La contradicción se resuelve con WCAG 1.4.1: el tipo se reconoce por el icono y no solo por el color del borde, y son los mismos iconos del Alert.
-- 14/11/2026 · Lo que separa al Toast del Alert: dónde vive (flota en la región de avisos, con `toast.shadow` y `toast.layer`; el Alert va dentro del contenido), cuánto dura (se va solo; el Alert se queda), qué lleva (una acción en botón; el Alert, un enlace) y cuántos hay (uno a la vez). El aspecto y los tipos se comparten a propósito.
+- 14/11/2026 · Lo que separa al Toast del Alert: dónde vive (flota en la región de avisos, con `toast.shadow` y `toast.layer`; el Alert va dentro del contenido), cuánto dura (se va solo; el Alert se queda), qué lleva (una acción en botón; el Alert, un enlace) y cuántos hay (uno a la vez). Los tipos y sus iconos se comparten a propósito; el aspecto, desde el 15/12/2026, no.
 - 14/11/2026 · Un toast con acción no se cierra solo (`config.persistent`), como piden Spectrum y Material por accesibilidad (por confirmar en su documentación): con un lector de pantalla, la acción tiene que dar tiempo a llegar a ella. Lo exige la primera restricción del contrato.
 - 14/11/2026 · El tiempo en pantalla de un toast no persistente no tiene token: el sistema no tiene un rol para él y no se escribe un valor suelto. Se propone al equipo en el informe, con el mínimo de 5 segundos que usa Spectrum (por confirmar en su documentación). Mientras tanto, cada plataforma usa el suyo largo.
 - 14/11/2026 · Rol `status` en el contrato, y `error` anunciado con prioridad en cada plataforma. El contrato admite un solo rol, y que dependa de la variante es un hueco de la norma: va al informe.
@@ -399,6 +399,12 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 16/11/2026 · **Cerrar y acción componen el IconButton y el Button** (regla 31 de `/dsdd`, decisión del responsable del DSDD): cerrar es un IconButton tertiary-neutral `sm` y la acción, un Button secondary `sm`. La acción iba en 700 para no distinguirse solo por el color; como Button tertiary quedaba en 600, igual que el mensaje, así que pasa al secondary, que se distingue por su contorno (WCAG 1.4.1). Sustituye a la decisión del peso 700 del 14/11/2026. El área de cerrar en Web pasa a ser la del IconButton `sm`.
 - 17/11/2026 · **Título de cuatro palabras y mensaje de doce como mucho (`maxWords`).** El toast desaparece solo: lo que no se lee en dos líneas antes de que se vaya no se ha dicho.
 - 17/11/2026 · **Sin tokens propios en la acción y cerrar** (fuente v6.0.0, CDS-T41). Se pintan con los del componente que componen (regla 31): ningún archivo de Figma enlazaba los suyos, que repetían los mismos semánticos. Se borraron `toast.action.*`, `toast.close.*` y `toast.close-size`.
+- 15/12/2026 · **Superficie invertida, `surface.inverse.default`** (decisión del responsable del DSDD, CDS-T76; sale de la revisión de Iván: «parece un alert»).
+  Sustituye a la superficie elevada del 14/11/2026: con la misma superficie, el mismo borde y los mismos iconos, el Toast y el Alert solo se
+  distinguían por la sombra. Lo que aquel día lo impedía ya está resuelto: hay un color de icono de cada tipo para esta superficie
+  (`icon.states.<tipo>.inverse`) y los controles tienen su variante, Button secondary-inverse e IconButton tertiary-inverse. Es la práctica de
+  Material 3 (`inverse-surface`) y de Polaris. El borde del tipo se va: sobre azul marino no añade nada al icono.
+- 15/12/2026 · **Un mensaje propio por tipo en los ejemplos.** Los cuatro enseñaban el de éxito, y el de error decía que el producto se agregó.
 
 ## Preguntas abiertas
 
@@ -412,10 +418,11 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 | 0.2.0 | 16/11/2026 | Beta | Cerrar es un IconButton y la acción un Button secondary (regla 31) |
 | 0.3.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.4.0 | 15/12/2026 | Beta | El componente React del paquete, `DsToast` con su región `DsToastRegion` (CDS-T116 F5, T4): declarativo sobre el toaster de Chakra, uno a la vez, la duración por defecto de la plataforma igual en los cuatro tipos, `error` anunciado con prioridad, la acción y cerrar con `DsButton` y `DsIconButton`, y las restricciones del contrato aplicadas |
+| 0.5.0 | 15/12/2026 | Beta | Superficie invertida, con la acción en `secondary-inverse` y cerrar en `tertiary-inverse` (CDS-T76) |
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/toast/toast.contrato.json`, con SHA-1 `82fd55e6dc0f52e15aa396e54c7f6c5e180bb8c9`.
+Contenido íntegro de `componentes/toast/toast.contrato.json`, con SHA-1 `a1168e0a26ad71a1e834e76c4f3dd5d802d61ddf`.
 
 ```json
 {
@@ -423,7 +430,7 @@ Contenido íntegro de `componentes/toast/toast.contrato.json`, con SHA-1 `82fd55
   "schemaVersion": "1.0.0",
   "id": "toast",
   "name": "Toast",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "category": "feedback",
   "description": "Confirma el resultado de una acción con un mensaje breve que flota sobre la pantalla, sin interrumpir ni mover el foco.",
   "owner": "Equipo DSDD",
@@ -437,7 +444,7 @@ Contenido íntegro de `componentes/toast/toast.contrato.json`, con SHA-1 `82fd55
       "name": "container",
       "kind": "container",
       "required": true,
-      "description": "La superficie elevada, con sombra y el borde del tipo. Flota sobre el contenido, en la región de avisos de la pantalla."
+      "description": "La superficie invertida, con sombra. Flota sobre el contenido, en la región de avisos de la pantalla."
     },
     {
       "name": "status-icon",
@@ -462,14 +469,14 @@ Contenido íntegro de `componentes/toast/toast.contrato.json`, con SHA-1 `82fd55
       "kind": "control",
       "interactive": true,
       "presentWhen": "data.actionLabel",
-      "description": "Es un Button secondary sm con una acción rápida, como «Deshacer» o «Ver carrito». Al pulsarlo, el toast se cierra."
+      "description": "Es un Button secondary-inverse sm con una acción rápida, como «Deshacer» o «Ver carrito». Al pulsarlo, el toast se cierra."
     },
     {
       "name": "close",
       "kind": "control",
       "interactive": true,
       "presentWhen": "config.dismissible",
-      "description": "Es un IconButton tertiary-neutral sm con el icono close, a la derecha: cierra el toast."
+      "description": "Es un IconButton tertiary-inverse sm con el icono close, a la derecha: cierra el toast."
     }
   ],
   "componentId": {
@@ -520,7 +527,7 @@ Contenido íntegro de `componentes/toast/toast.contrato.json`, con SHA-1 `82fd55
         "warning"
       ],
       "default": "info",
-      "description": "Tipo de mensaje. Fija el icono y el color del borde.",
+      "description": "Tipo de mensaje. Fija el icono y su color.",
       "tokens": [
         "toast.info.*",
         "toast.success.*",
@@ -650,7 +657,7 @@ Contenido íntegro de `componentes/toast/toast.contrato.json`, con SHA-1 `82fd55
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/toast/toast.contrato.json` | `82fd55e6dc0f52e15aa396e54c7f6c5e180bb8c9` |
-| `componentes/toast/toast.guia.md` | `c765b9b8f8b38f0d7f106295300f109f32681dc7` |
-| `componentes/toast/toast.web.md` | `a784263fa7fde7cf62a79edf57249884c06501c7` |
-| `tokens/componentes/toast.tokens.json` | `1be61f24a6229ada5c2e40e5d0d471ce6b9ee81c` |
+| `componentes/toast/toast.contrato.json` | `a1168e0a26ad71a1e834e76c4f3dd5d802d61ddf` |
+| `componentes/toast/toast.guia.md` | `dd742ff8e8a1e240ac2f8bb3604e98e3a5f98aa6` |
+| `componentes/toast/toast.web.md` | `92180e27244f7afcc2dc14d00253cb396ba890da` |
+| `tokens/componentes/toast.tokens.json` | `409a1ca2a1e82a800b9d2443ca1e83d93e408f18` |

@@ -45,8 +45,8 @@ technologies:
 
 ## Área táctil y texto
 
-- La acción es un Button secondary `sm`, con un área táctil de 44 × 44 pt como mínimo, aunque su contorno mida el alto del Button `sm`, `button.size.sm.height`.
-- Cerrar es un IconButton tertiary-neutral, con su área táctil de 44 × 44 pt; su icono mide el del IconButton `sm`, `icon-button.size.sm.icon-size`.
+- La acción es un Button secondary-inverse `sm`, con un área táctil de 44 × 44 pt como mínimo, aunque su contorno mida el alto del Button `sm`, `button.size.sm.height`.
+- Cerrar es un IconButton tertiary-inverse, con su área táctil de 44 × 44 pt; su icono mide el del IconButton `sm`, `icon-button.size.sm.icon-size`.
 - El mensaje sigue Dynamic Type, y el toast crece hacia abajo. Si la acción no cabe al lado, baja a su propia línea.
 
 ## Reglas de la plataforma
@@ -119,10 +119,10 @@ struct DSToast: View {
             .padding(.top, Size.toast.contentOffset)
             Spacer(minLength: 0)
             if let actionLabel {
-                Button(actionLabel) { onActionPress(); onClose() }.buttonStyle(DSButtonStyle(variant: .secondary, size: .sm))
+                Button(actionLabel) { onActionPress(); onClose() }.buttonStyle(DSButtonStyle(variant: .secondaryInverse, size: .sm))
             }
             if dismissible {
-                Button(action: onClose) { iconoCerrar }.accessibilityLabel(closeLabel)
+                Button(action: onClose) { iconoCerrar }.buttonStyle(DSIconButtonStyle(variant: .tertiaryInverse, size: .sm)).accessibilityLabel(closeLabel)
             }
         }
         .padding(.horizontal, Size.toast.paddingHorizontal)
@@ -142,3 +142,4 @@ struct DSToast: View {
 | 0.1.0 | 14/11/2026 | Beta | Primera versión, desde el inventario del Snackbar de iOS y del Toast de Web |
 | 0.2.0 | 16/11/2026 | Beta | Cerrar es un IconButton y la acción un Button secondary (regla 31) |
 | 0.3.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.4.0 | 15/12/2026 | Beta | Superficie invertida, con la acción en `secondary-inverse` y cerrar en `tertiary-inverse` (CDS-T76) |

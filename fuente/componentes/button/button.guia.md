@@ -44,6 +44,7 @@ primary: Enviar
 
 - Más de un botón `primary` en la misma sección.
 - `danger` para acciones que no son destructivas.
+- `secondary-inverse` fuera de una superficie invertida: en un fondo claro no se ve.
 - Un botón solo con icono: para eso está el IconButton, con su nombre accesible obligatorio.
 - `disabled` sin explicar a la persona por qué.
 - Cortar el texto con puntos suspensivos o encoger la letra para que quepa.
@@ -54,6 +55,7 @@ primary: Enviar
 primary: Primary
 secondary: Secondary
 secondary-neutral: Secondary neutral
+secondary-inverse: Secondary inverse
 tertiary: Tertiary
 danger: Danger
 ```
@@ -63,6 +65,7 @@ danger: Danger
 | `primary` | 1 · Principal | La acción principal de la pantalla. Una por sección. |
 | `secondary` | 2 · Secundaria | La alternativa a la principal: cancelar, volver, guardar borrador. |
 | `secondary-neutral` | 2 · Secundaria neutra | Como `secondary`, cuando el color de marca compite con el contenido: barras de herramientas, filtros. |
+| `secondary-inverse` | 2 · Secundaria invertida | La acción de algo que va sobre `surface.inverse.default`, como el [Toast](#/componentes/toast): borde y texto claros en Coppel Light y oscuros en Coppel Dark. |
 | `tertiary` | 3 · Terciaria | Acciones de poco peso o que se repiten: «Ver más», «Editar» en cada fila de una lista. |
 | `danger` | Destructiva | Acciones que borran o que no se pueden deshacer. Piden confirmación. |
 
@@ -146,3 +149,7 @@ primary loading: Cargando
   en su descripción y en las reglas, porque la norma no tiene campo para ellos. Si el texto no cabe (ampliado al 200 %, Tipo dinámico o
   tamaño de letra del sistema), el botón crece en alto y el texto baja de línea; nunca se corta (WCAG 1.4.4 y 1.4.10), como ya hacían
   Android e iOS.
+- 15/12/2026 · **Variante `secondary-inverse`** (decisión del responsable del DSDD, CDS-T76). El Toast pasa a la superficie invertida, y ahí `secondary` se queda
+  en 2,37:1 en Coppel Light. Lleva los semánticos `action.inverse.*`: el texto da 16,65:1 en Coppel Light y 11,53:1 en Coppel Dark en reposo,
+  y 7,01:1 y 5,28:1 en el peor de sus estados, el pulsado; el anillo, `focus.color.inverse`, 5,28:1 y 4,86:1. Es una variante y no un cambio
+  de tema en el contenedor, porque en Figma el tema queda fijado en el máster y no sigue al de la pantalla.

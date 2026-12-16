@@ -47,7 +47,8 @@ primary: Enviar
 - Más de un IconButton `primary` en la misma sección.
 - El color como única señal de que está activado: cambia también el icono.
 - `disabled` sin explicar a la persona por qué.
-- `config.toggleable` en `primary`, `secondary`, `secondary-neutral` o `danger`: activar y desactivar es una acción de apoyo, en `tertiary-neutral` o en `elevated`.
+- `tertiary-inverse` fuera de una superficie invertida: en un fondo claro no se ve.
+- `config.toggleable` en `primary`, `secondary`, `secondary-neutral`, `tertiary-inverse` o `danger`: activar y desactivar es una acción de apoyo, en `tertiary-neutral` o en `elevated`.
 
 ## Variantes y jerarquías
 
@@ -56,6 +57,7 @@ primary: Agregar
 secondary: Compartir
 secondary-neutral: Filtrar
 tertiary-neutral: Cerrar
+tertiary-inverse: Cerrar
 danger: Eliminar
 elevated: Imagen siguiente
 ```
@@ -66,6 +68,7 @@ elevated: Imagen siguiente
 | `secondary` | 2 · Secundaria | Una alternativa con color de marca: compartir, editar. |
 | `secondary-neutral` | 2 · Secundaria neutra | Como `secondary`, cuando el color de marca compite con el contenido: filtros, ordenar. |
 | `tertiary-neutral` | 3 · Terciaria neutra | Cerrar un Alert o un Modal, las barras de herramientas: el icono, del color de los iconos, y sin fondo en reposo. Es la variante por defecto. |
+| `tertiary-inverse` | 3 · Terciaria invertida | Cerrar algo que va sobre `surface.inverse.default`, como el [Toast](#/componentes/toast): el icono, claro en Coppel Light y oscuro en Coppel Dark. No se activa ni se desactiva. |
 | `danger` | Destructiva | Borrar algo que no se puede deshacer, como la papelera de una fila. Pide confirmación. |
 | `elevated` | Sobre imagen | Encima de una foto o un carrusel: superficie elevada que flota con la sombra `elevation.low`, sin borde, para que se vea sobre cualquier imagen. |
 
@@ -117,10 +120,11 @@ primary loading: Agregar
 | `secondary` | 4,24:1 | 6,40:1 |
 | `secondary-neutral` | 5,35:1 | 5,35:1 |
 | `tertiary-neutral` | 7,85:1 | 10,58:1 |
+| `tertiary-inverse`, sobre `surface.inverse.default` | 7,01:1 | 5,28:1 |
 | `danger` | 4,88:1 | 4,88:1 |
 | `elevated` | 7,85:1 | 10,58:1 |
 
-- **Anillo de foco:** el peor, 4,24:1 en Coppel Light (sobre `surface.background.primary`) y 4,31:1 en Coppel Dark, sobre las tres superficies.
+- **Anillo de foco:** el peor, 4,24:1 en Coppel Light (sobre `surface.background.primary`) y 4,31:1 en Coppel Dark, sobre las tres superficies. El de `tertiary-inverse`, sobre la invertida, 5,28:1 y 4,86:1.
 - `elevated` se mide sobre su propia superficie: sobre una foto, lo que lo separa es la sombra, y el contraste con la imagen no se puede medir de antemano.
 - Comprobado con `validar.mjs` (el icono sobre los sombreados de hover y pulsado, y el anillo) y con una medida aparte para el resto, desde los semánticos de la fuente. No se ha probado con lector de pantalla: esta guía no certifica el componente.
 
@@ -161,3 +165,5 @@ primary loading: Agregar
   una tarjeta, `tertiary-neutral`; sobre una foto, `elevated`. En `primary` el activado no se distinguía del reposo (los dos rellenos de
   marca) y en `danger` no tenía sentido: un favorito no es destructivo. Cuatro restricciones lo comprueban, y las variantes de esas cuatro
   pierden sus tokens `selected`. Sustituye, para ellas, a la decisión del 18/11/2026 («`primary` y `danger` conservan su relleno»).
+- 15/12/2026 · **Variante `tertiary-inverse`** (decisión del responsable del DSDD, CDS-T76): cerrar un Toast, que pasa a la superficie invertida, donde
+  `tertiary-neutral` no se ve. Es `tertiary-neutral` con los semánticos `action.inverse.*`: sin borde y con sombreado al responder.

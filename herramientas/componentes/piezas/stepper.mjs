@@ -22,26 +22,26 @@ export function receta(c, ref) {
   for (const o of orientacion.values) {
     if (o === 'horizontal') {
       orientationVar[o] = {
-        container: { flexDirection: 'row' },
-        item: { flexDirection: 'column', alignItems: 'center', flex: '1 1 0', minWidth: 0 },
+        container: { flexDirection: 'row', columnGap: ref(`${idStepper}.gap.horizontal`) },
+        item: { flexDirection: 'column', alignItems: 'flex-start', flex: '1 1 0', minWidth: 0 },
         head: { flexDirection: 'row', width: '100%', alignItems: 'center' },
-        connector: { flex: '1 1 0', height: ref(`${idStep}.connector-width`), marginInline: ref(`${idStep}.connector-gap`), minWidth: 0 },
-        progress: { height: '100%', top: 0, left: 0 },
-        progressDot: { top: '50%', right: 0, transform: 'translate(50%, -50%)' },
-        text: { textAlign: 'center' },
-        label: { textAlign: 'center' },
+        // La línea llega al borde de su paso y el columnGap hace el hueco con el círculo siguiente: el mismo a los dos lados
+        connector: { flex: '1 1 0', height: ref(`${idStep}.connector-width`), marginInlineStart: ref(`${idStepper}.gap.horizontal`), minWidth: 0 },
+        progress: { height: '100%', top: 0, insetInlineStart: 0 },
+        progressDot: { top: '50%', transform: 'translateY(-50%)' },
+        text: { textAlign: 'start', maxWidth: '100%', overflowWrap: 'break-word' },
       }
     } else {
       // vertical
       orientationVar[o] = {
         container: { flexDirection: 'column' },
         item: { flexDirection: 'row', alignItems: 'flex-start' },
-        head: { flexDirection: 'column', alignItems: 'center' },
-        connector: { width: ref(`${idStep}.connector-width`), minHeight: ref(`${idStepper}.gap.vertical`), marginBlock: ref(`${idStep}.connector-gap`) },
-        progress: { width: '100%', top: 0, left: 0 },
-        progressDot: { left: '50%', bottom: 0, transform: 'translate(-50%, 50%)' },
-        text: { textAlign: 'left' },
-        label: { textAlign: 'left' },
+        // Estirada: la línea llega hasta el paso siguiente aunque el texto sea más alto
+        head: { flexDirection: 'column', alignItems: 'center', alignSelf: 'stretch' },
+        connector: { flex: '1 1 auto', width: ref(`${idStep}.connector-width`), minHeight: ref(`${idStepper}.gap.vertical`), marginBlock: ref(`${idStep}.connector-gap`) },
+        progress: { width: '100%', top: 0, insetInlineStart: 0 },
+        progressDot: { left: '50%', transform: 'translateX(-50%)' },
+        text: { textAlign: 'start' },
       }
     }
   }
@@ -83,6 +83,7 @@ export function receta(c, ref) {
       connector: { bg: connector },
       label: { color: labelColor },
     }
+    if (st === 'current') statusVar[st].label.fontWeight = ref(`${idStep}.current-font-weight`)
     if (st === 'complete') {
       statusVar[st].indicator['& svg'] = { color: ref(`${idStep}.complete.icon.default`) }
     }
@@ -104,12 +105,20 @@ export function receta(c, ref) {
     // horizontal: texto debajo del indicador (marginTop)
     compoundVariants.push({
       orientation: 'horizontal', size: s,
-      css: { text: { marginTop: ref(`${idStep}.size.${s}.gap`) } },
+      css: {
+        text: { marginTop: ref(`${idStep}.size.${s}.gap`) },
+        // El punto, centrado en el final del avance
+        progressDot: { insetInlineEnd: `calc(${ref(`${idStep}.size.${s}.progress-dot`)} / -2)` },
+      },
     })
-    // vertical: texto a la derecha del indicador (marginLeft); paddingBottom lo gestiona el JSX (no en el último paso)
+    // vertical: texto al lado del indicador, bajado content-offset para alinear su primera línea con él; paddingBottom lo gestiona el JSX
+    // (no en el último paso)
     compoundVariants.push({
       orientation: 'vertical', size: s,
-      css: { text: { marginLeft: ref(`${idStep}.size.${s}.gap`), paddingBottom: ref(`${idStepper}.gap.vertical`) } },
+      css: {
+        text: { marginInlineStart: ref(`${idStep}.size.${s}.gap`), paddingTop: ref(`${idStep}.size.${s}.content-offset`), paddingBottom: ref(`${idStepper}.gap.vertical`) },
+        progressDot: { bottom: `calc(${ref(`${idStep}.size.${s}.progress-dot`)} / -2)` },
+      },
     })
   }
 
@@ -139,7 +148,6 @@ export function receta(c, ref) {
       connector: {
         position: 'relative',
         flexShrink: 0,
-        overflow: 'hidden',
       },
       progress: {
         position: 'absolute',
@@ -155,6 +163,7 @@ export function receta(c, ref) {
       label: {},
       description: {
         color: ref(`${idStep}.description.text.default`),
+        fontWeight: ref(`${idStep}.description-font-weight`),
       },
     },
     variants: {

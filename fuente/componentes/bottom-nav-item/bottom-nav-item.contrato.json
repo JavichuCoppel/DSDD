@@ -3,7 +3,7 @@
   "schemaVersion": "1.1.0",
   "id": "bottom-nav-item",
   "name": "BottomNavItem",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "category": "navigation",
   "description": "Lleva a una sección principal de la app desde el BottomNav, con su icono y su etiqueta. Nunca se usa suelto: vive dentro de la barra, que es quien guarda el destino elegido.",
   "partOf": "bottom-nav",
@@ -28,7 +28,7 @@
       "name": "indicator",
       "kind": "indicator",
       "required": true,
-      "description": "La píldora detrás del icono. Rellena del color de acción en el destino elegido; en los demás es transparente y solo se ve con el cursor encima o al pulsar."
+      "description": "La píldora detrás del icono. De un azul claro en el destino elegido; en los demás es transparente y solo se ve con el cursor encima o al pulsar."
     },
     {
       "name": "icon",
@@ -109,7 +109,7 @@
       "tokens": [
         "bottom-nav-item.selected.*"
       ],
-      "description": "Si es el destino de la sección que se ve: su data.value es el bindings.value del BottomNav. Lo pone la barra: no se cambia destino por destino. Se ve en tres señales a la vez: la píldora rellena, el icono y la etiqueta del color de acción y la etiqueta en seminegrita."
+      "description": "Si es el destino de la sección que se ve: su data.value es el bindings.value del BottomNav. Lo pone la barra: no se cambia destino por destino. Se ve en tres señales a la vez: la etiqueta en seminegrita, el icono y la etiqueta del color de acción y la píldora de azul claro."
     }
   ],
   "interactions": {

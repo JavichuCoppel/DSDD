@@ -128,6 +128,30 @@ public enum DsTokens {
     /// Texto e icono con el cursor encima.
     public static var actionDangerTextHover: Color { Color("action.danger.text.hover") }
     /// Fondo pulsado.
+    public static var actionInverseBgActive: Color { Color("action.inverse.bg.active") }
+    /// Fondo en reposo. Transparente: esta variante no lo pinta.
+    public static var actionInverseBgDefault: Color { Color("action.inverse.bg.default") }
+    /// Fondo deshabilitado. Transparente: esta variante no lo pinta.
+    public static var actionInverseBgDisabled: Color { Color("action.inverse.bg.disabled") }
+    /// Fondo con el cursor encima.
+    public static var actionInverseBgHover: Color { Color("action.inverse.bg.hover") }
+    /// Borde pulsado.
+    public static var actionInverseBorderActive: Color { Color("action.inverse.border.active") }
+    /// Borde en reposo.
+    public static var actionInverseBorderDefault: Color { Color("action.inverse.border.default") }
+    /// Borde deshabilitado.
+    public static var actionInverseBorderDisabled: Color { Color("action.inverse.border.disabled") }
+    /// Borde con el cursor encima.
+    public static var actionInverseBorderHover: Color { Color("action.inverse.border.hover") }
+    /// Texto e icono pulsado.
+    public static var actionInverseTextActive: Color { Color("action.inverse.text.active") }
+    /// Texto e icono en reposo.
+    public static var actionInverseTextDefault: Color { Color("action.inverse.text.default") }
+    /// Texto e icono deshabilitado.
+    public static var actionInverseTextDisabled: Color { Color("action.inverse.text.disabled") }
+    /// Texto e icono con el cursor encima.
+    public static var actionInverseTextHover: Color { Color("action.inverse.text.hover") }
+    /// Fondo pulsado.
     public static var actionNeutralBgActive: Color { Color("action.neutral.bg.active") }
     /// Fondo en reposo. Transparente: esta variante no lo pinta.
     public static var actionNeutralBgDefault: Color { Color("action.neutral.bg.default") }
@@ -732,6 +756,32 @@ public enum DsTokens {
     public static var buttonPrimaryTextHover: Color { Color("button.primary.text.hover") }
     /// Esquinas: forma de píldora en los tres tamaños.
     public static let buttonRadius: CGFloat = 999
+    /// Fondo pulsado.
+    public static var buttonSecondaryInverseBgActive: Color { Color("button.secondary-inverse.bg.active") }
+    /// Fondo en reposo.
+    public static var buttonSecondaryInverseBgDefault: Color { Color("button.secondary-inverse.bg.default") }
+    /// Fondo deshabilitado.
+    public static var buttonSecondaryInverseBgDisabled: Color { Color("button.secondary-inverse.bg.disabled") }
+    /// Fondo con el cursor encima.
+    public static var buttonSecondaryInverseBgHover: Color { Color("button.secondary-inverse.bg.hover") }
+    /// Borde pulsado.
+    public static var buttonSecondaryInverseBorderActive: Color { Color("button.secondary-inverse.border.active") }
+    /// Borde en reposo.
+    public static var buttonSecondaryInverseBorderDefault: Color { Color("button.secondary-inverse.border.default") }
+    /// Borde deshabilitado.
+    public static var buttonSecondaryInverseBorderDisabled: Color { Color("button.secondary-inverse.border.disabled") }
+    /// Borde con el cursor encima.
+    public static var buttonSecondaryInverseBorderHover: Color { Color("button.secondary-inverse.border.hover") }
+    /// Color del anillo de foco.
+    public static var buttonSecondaryInverseFocusRing: Color { Color("button.secondary-inverse.focus-ring") }
+    /// Texto e icono pulsado.
+    public static var buttonSecondaryInverseTextActive: Color { Color("button.secondary-inverse.text.active") }
+    /// Texto e icono en reposo.
+    public static var buttonSecondaryInverseTextDefault: Color { Color("button.secondary-inverse.text.default") }
+    /// Texto e icono deshabilitado.
+    public static var buttonSecondaryInverseTextDisabled: Color { Color("button.secondary-inverse.text.disabled") }
+    /// Texto e icono con el cursor encima.
+    public static var buttonSecondaryInverseTextHover: Color { Color("button.secondary-inverse.text.hover") }
     /// Fondo pulsado.
     public static var buttonSecondaryNeutralBgActive: Color { Color("button.secondary-neutral.bg.active") }
     /// Fondo en reposo.
@@ -1651,6 +1701,8 @@ public enum DsTokens {
     public static var focusColorDanger: Color { Color("focus.color.danger") }
     /// Anillo de foco de los controles de marca: 7,01:1 sobre blanco, 5,47:1 sobre el fondo de página y 4,24:1 sobre el fondo primario.
     public static var focusColorDefault: Color { Color("focus.color.default") }
+    /// Anillo de foco sobre una superficie invertida (surface.inverse.default): 5,28:1 en Coppel Light y 4,86:1 en Coppel Dark.
+    public static var focusColorInverse: Color { Color("focus.color.inverse") }
     /// Anillo de foco de los controles neutros: 5,33:1 sobre blanco, 4,15:1 sobre el fondo de página y 3,22:1 sobre el fondo primario.
     public static var focusColorNeutral: Color { Color("focus.color.neutral") }
     /// Separación entre el control y su anillo de foco.
@@ -1902,6 +1954,32 @@ public enum DsTokens {
     public static let iconButtonSizeSmHeight: CGFloat = 32
     /// Lado del icono.
     public static let iconButtonSizeSmIconSize: CGFloat = 16
+    /// Fondo pulsado.
+    public static var iconButtonTertiaryInverseBgActive: Color { Color("icon-button.tertiary-inverse.bg.active") }
+    /// Fondo en reposo.
+    public static var iconButtonTertiaryInverseBgDefault: Color { Color("icon-button.tertiary-inverse.bg.default") }
+    /// Fondo deshabilitado.
+    public static var iconButtonTertiaryInverseBgDisabled: Color { Color("icon-button.tertiary-inverse.bg.disabled") }
+    /// Fondo con el cursor encima.
+    public static var iconButtonTertiaryInverseBgHover: Color { Color("icon-button.tertiary-inverse.bg.hover") }
+    /// Borde pulsado.
+    public static var iconButtonTertiaryInverseBorderActive: Color { Color("icon-button.tertiary-inverse.border.active") }
+    /// Borde en reposo.
+    public static var iconButtonTertiaryInverseBorderDefault: Color { Color("icon-button.tertiary-inverse.border.default") }
+    /// Borde deshabilitado.
+    public static var iconButtonTertiaryInverseBorderDisabled: Color { Color("icon-button.tertiary-inverse.border.disabled") }
+    /// Borde con el cursor encima.
+    public static var iconButtonTertiaryInverseBorderHover: Color { Color("icon-button.tertiary-inverse.border.hover") }
+    /// Anillo de foco con teclado.
+    public static var iconButtonTertiaryInverseFocusRing: Color { Color("icon-button.tertiary-inverse.focus-ring") }
+    /// Icono pulsado.
+    public static var iconButtonTertiaryInverseIconActive: Color { Color("icon-button.tertiary-inverse.icon.active") }
+    /// Icono en reposo.
+    public static var iconButtonTertiaryInverseIconDefault: Color { Color("icon-button.tertiary-inverse.icon.default") }
+    /// Icono deshabilitado.
+    public static var iconButtonTertiaryInverseIconDisabled: Color { Color("icon-button.tertiary-inverse.icon.disabled") }
+    /// Icono con el cursor encima.
+    public static var iconButtonTertiaryInverseIconHover: Color { Color("icon-button.tertiary-inverse.icon.hover") }
     /// Fondo pulsado.
     public static var iconButtonTertiaryNeutralBgActive: Color { Color("icon-button.tertiary-neutral.bg.active") }
     /// Fondo en reposo.
@@ -3484,11 +3562,11 @@ public enum DsTokens {
     /// La marca check sobre el relleno.
     public static var stepperStepCompleteIconDefault: Color { Color("stepper-step.complete.icon.default") }
     public static var stepperStepCompleteLabelTextDefault: Color { Color("stepper-step.complete.label.text.default") }
-    /// Hueco entre el conector y cada indicador.
+    /// En columna: hueco entre el conector y cada indicador. En fila es stepper.gap.horizontal.
     public static let stepperStepConnectorGap: CGFloat = 4
     /// Grosor del conector.
     public static let stepperStepConnectorWidth: CGFloat = 2
-    /// Etiqueta del paso actual, en seminegrita: no depende del color.
+    /// Etiqueta del paso actual, con el mismo peso que las demás: lo distinguen su relleno y su número.
     public static let stepperStepCurrentFontWeight: Font.Weight = .semibold
     public static var stepperStepCurrentBgDefault: Color { Color("stepper-step.current.bg.default") }
     public static var stepperStepCurrentBorderDefault: Color { Color("stepper-step.current.border.default") }
@@ -3503,11 +3581,13 @@ public enum DsTokens {
     public static var stepperStepCurrentProgressDot: Color { Color("stepper-step.current.progress-dot") }
     /// El número sobre el relleno.
     public static var stepperStepCurrentTextDefault: Color { Color("stepper-step.current.text.default") }
+    /// La descripción.
+    public static let stepperStepDescriptionFontWeight: Font.Weight = .regular
     /// La descripción del paso, en cualquier estado.
     public static var stepperStepDescriptionTextDefault: Color { Color("stepper-step.description.text.default") }
     public static let stepperStepFontFamily: [String] = ["Sharp Sans Disp No2", "Poppins", "Arial", "sans-serif"]
-    /// Etiqueta de los pasos completados y pendientes, y descripción.
-    public static let stepperStepFontWeight: Font.Weight = .regular
+    /// Etiqueta de los pasos completados y pendientes: el nombre del paso pesa más que su descripción.
+    public static let stepperStepFontWeight: Font.Weight = .semibold
     public static let stepperStepLineHeight: Double = 1.5
     /// El número dentro del indicador.
     public static let stepperStepNumberFontWeight: Font.Weight = .semibold
@@ -3523,6 +3603,7 @@ public enum DsTokens {
     /// El indicador es un círculo.
     public static let stepperStepRadius: CGFloat = 999
     public static let stepperStepSizeMdBox: CGFloat = 32
+    public static let stepperStepSizeMdContentOffset: CGFloat = 4
     public static let stepperStepSizeMdDescriptionFontSize: CGFloat = 14
     public static let stepperStepSizeMdFontSize: CGFloat = 16
     public static let stepperStepSizeMdGap: CGFloat = 8
@@ -3531,6 +3612,8 @@ public enum DsTokens {
     public static let stepperStepSizeMdProgressDot: CGFloat = 8
     /// Diámetro del indicador.
     public static let stepperStepSizeSmBox: CGFloat = 24
+    /// En columna: lo que baja el texto para alinear su primera línea con el indicador.
+    public static let stepperStepSizeSmContentOffset: CGFloat = 2
     public static let stepperStepSizeSmDescriptionFontSize: CGFloat = 12
     /// La etiqueta.
     public static let stepperStepSizeSmFontSize: CGFloat = 14
@@ -3542,8 +3625,8 @@ public enum DsTokens {
     public static let stepperStepSizeSmNumberFontSize: CGFloat = 12
     /// Diámetro del punto del avance: mayor que el grosor del conector, para que se vea.
     public static let stepperStepSizeSmProgressDot: CGFloat = 6
-    /// En fila: entre la etiqueta de un paso y la del siguiente.
-    public static let stepperGapHorizontal: CGFloat = 8
+    /// En fila: entre la etiqueta de un paso y la del siguiente, y a cada lado de la línea, entre ella y los dos círculos.
+    public static let stepperGapHorizontal: CGFloat = 12
     /// En columna: entre el final de un paso (su etiqueta o su descripción) y el siguiente. El conector lo cruza.
     public static let stepperGapVertical: CGFloat = 24
     public static let stroke0: CGFloat = 0
@@ -3626,16 +3709,20 @@ public enum DsTokens {
     public static let switchLineHeight: Double = 1.5
     /// Radio del carril y del pulgar: píldora y círculo.
     public static let switchRadius: CGFloat = 999
+    public static let switchSizeLgContentOffset: CGFloat = 4
     public static let switchSizeLgFontSize: CGFloat = 16
     public static let switchSizeLgGap: CGFloat = 16
     public static let switchSizeLgHeight: CGFloat = 32
     public static let switchSizeLgThumb: CGFloat = 24
     public static let switchSizeLgWidth: CGFloat = 56
+    public static let switchSizeMdContentOffset: CGFloat = 0
     public static let switchSizeMdFontSize: CGFloat = 16
     public static let switchSizeMdGap: CGFloat = 12
     public static let switchSizeMdHeight: CGFloat = 24
     public static let switchSizeMdThumb: CGFloat = 16
     public static let switchSizeMdWidth: CGFloat = 40
+    /// Lo que baja el texto para alinear su primera línea con el carril.
+    public static let switchSizeSmContentOffset: CGFloat = 2
     /// Etiqueta.
     public static let switchSizeSmFontSize: CGFloat = 14
     /// Separación entre la etiqueta y el carril.
@@ -4122,6 +4209,8 @@ public enum DsTokens {
     public static var textPromotionDeep: Color { Color("text.promotion.deep") }
     /// Texto sobre surface.promotion.default: 4,88:1.
     public static var textPromotionDefault: Color { Color("text.promotion.default") }
+    /// Etiqueta de lo elegido cuando va sin relleno, como una pestaña: 4,5:1 o más sobre las tres superficies y sobre el sombreado del cursor y del pulsado, en los dos temas.
+    public static var textSelected: Color { Color("text.selected") }
     /// Texto en estado active
     public static var textStatesActive: Color { Color("text.states.active") }
     /// Texto de error profundo
@@ -4158,9 +4247,9 @@ public enum DsTokens {
     public static let toastContentOffset: CGFloat = 2
     /// Separación entre el toast y el borde de la pantalla o de la barra que tenga al lado.
     public static let toastEdgeOffset: CGFloat = 16
-    /// Fondo.
+    /// Fondo: azul marino en Coppel Light y azul claro en Coppel Dark.
     public static var toastErrorBgDefault: Color { Color("toast.error.bg.default") }
-    /// Borde.
+    /// Borde, del color del fondo: no se ve, y con los colores forzados del sistema dibuja el contorno.
     public static var toastErrorBorderDefault: Color { Color("toast.error.border.default") }
     /// Icono del estado.
     public static var toastErrorIconDefault: Color { Color("toast.error.icon.default") }
@@ -4176,9 +4265,9 @@ public enum DsTokens {
     public static let toastGap: CGFloat = 8
     /// Tamaño del icono del estado.
     public static let toastIconSize: CGFloat = 24
-    /// Fondo.
+    /// Fondo: azul marino en Coppel Light y azul claro en Coppel Dark.
     public static var toastInfoBgDefault: Color { Color("toast.info.bg.default") }
-    /// Borde.
+    /// Borde, del color del fondo: no se ve, y con los colores forzados del sistema dibuja el contorno.
     public static var toastInfoBorderDefault: Color { Color("toast.info.border.default") }
     /// Icono del estado.
     public static var toastInfoIconDefault: Color { Color("toast.info.icon.default") }
@@ -4200,9 +4289,9 @@ public enum DsTokens {
     public static let toastRadius: CGFloat = 8
     /// Sombra: el toast flota sobre el contenido.
     public static var toastShadow: [DsShadow] { [DsShadow(color: Color(dsClaro: 0x000000, alfa: 0.3, oscuro: 0x000000, alfaOscuro: 0.3), x: 0, y: 8, blur: 16, spread: 0, inset: false)] }
-    /// Fondo.
+    /// Fondo: azul marino en Coppel Light y azul claro en Coppel Dark.
     public static var toastSuccessBgDefault: Color { Color("toast.success.bg.default") }
-    /// Borde.
+    /// Borde, del color del fondo: no se ve, y con los colores forzados del sistema dibuja el contorno.
     public static var toastSuccessBorderDefault: Color { Color("toast.success.border.default") }
     /// Icono del estado.
     public static var toastSuccessIconDefault: Color { Color("toast.success.icon.default") }
@@ -4222,9 +4311,9 @@ public enum DsTokens {
     public static let toastTransitionDuration: TimeInterval = 0.2
     /// Curva de la entrada y la salida.
     public static let toastTransitionEasing: DsEasing = DsEasing(0, 0, 0.58, 1)
-    /// Fondo.
+    /// Fondo: azul marino en Coppel Light y azul claro en Coppel Dark.
     public static var toastWarningBgDefault: Color { Color("toast.warning.bg.default") }
-    /// Borde.
+    /// Borde, del color del fondo: no se ve, y con los colores forzados del sistema dibuja el contorno.
     public static var toastWarningBorderDefault: Color { Color("toast.warning.border.default") }
     /// Icono del estado.
     public static var toastWarningIconDefault: Color { Color("toast.warning.icon.default") }

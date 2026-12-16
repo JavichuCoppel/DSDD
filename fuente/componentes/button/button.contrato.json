@@ -3,7 +3,7 @@
   "schemaVersion": "1.0.0",
   "id": "button",
   "name": "Button",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "category": "actions",
   "description": "Elemento interactivo que ejecuta una acción al pulsarlo. Soporta variantes, tamaños y estados.",
   "owner": "Equipo DSDD",
@@ -87,6 +87,7 @@
         "primary",
         "secondary",
         "secondary-neutral",
+        "secondary-inverse",
         "tertiary",
         "danger"
       ],
@@ -96,6 +97,7 @@
         "button.primary.*",
         "button.secondary.*",
         "button.secondary-neutral.*",
+        "button.secondary-inverse.*",
         "button.tertiary.*",
         "button.danger.*"
       ],
@@ -103,6 +105,7 @@
         "primary": "button.primary",
         "secondary": "button.secondary",
         "secondary-neutral": "button.secondary-neutral",
+        "secondary-inverse": "button.secondary-inverse",
         "tertiary": "button.tertiary",
         "danger": "button.danger"
       },
@@ -195,6 +198,7 @@
     "never": [
       "Más de un botón primary en la misma sección.",
       "danger para acciones que no son destructivas.",
+      "secondary-inverse fuera de una superficie invertida: en un fondo claro no se ve.",
       "Un botón solo con icono: para eso está el IconButton, con su nombre accesible obligatorio.",
       "disabled sin explicar a la persona por qué.",
       "Cortar el texto con puntos suspensivos o encoger la letra para que quepa."

@@ -60,7 +60,7 @@ export const historias = {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
         {variant.values.map((v) => (
           <div key={v}>
-            <p style={{ marginBottom: 8, fontSize: 12, color: '#666' }}>{v}</p>
+            <p style={{ marginBottom: 8, fontSize: 12, color: 'var(--dsdd-rotulo)' }}>{v}</p>
             <PintaContador {...a} variant={v} />
           </div>
         ))}
@@ -73,7 +73,7 @@ export const historias = {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
         {size.values.map((s) => (
           <div key={s}>
-            <p style={{ marginBottom: 8, fontSize: 12, color: '#666' }}>{s}</p>
+            <p style={{ marginBottom: 8, fontSize: 12, color: 'var(--dsdd-rotulo)' }}>{s}</p>
             <PintaContador {...a} size={s} />
           </div>
         ))}

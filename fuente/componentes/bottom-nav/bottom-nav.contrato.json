@@ -3,7 +3,7 @@
   "schemaVersion": "1.3.0",
   "id": "bottom-nav",
   "name": "BottomNav",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "category": "navigation",
   "description": "Lleva de una sección principal de la app a otra con un toque, desde una barra fija abajo de la pantalla que dice en qué sección se está.",
   "owner": "Equipo DSDD",
@@ -96,8 +96,6 @@
     ]
   },
   "openQuestions": [
-    "¿Cuáles son los destinos y sus nombres definitivos? Producción mezcla «Mi cuenta» con «Mi perfil» y «Crédito Coppel» con «Mi crédito».",
-    "¿Qué etiqueta corta sustituye a «Departamentos» con cinco destinos? En un teléfono de 360 dp cada destino deja 64 dp para el texto, y «Departamentos» mide 95 a 12 px en Poppins (sin medir en la familia de marca).",
     "¿Cuándo hay cuatro destinos y cuándo cinco? Producción añade «Mi crédito» sin decir a quién.",
     "¿Qué destinos llevan CounterBadge, y con número o con punto?"
   ]

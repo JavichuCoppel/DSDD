@@ -3,7 +3,7 @@
   "schemaVersion": "1.0.0",
   "id": "switch",
   "name": "Switch",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "category": "inputs",
   "description": "Activa o desactiva un ajuste que surte efecto al momento, con su etiqueta y su texto de ayuda.",
   "owner": "Equipo DSDD",

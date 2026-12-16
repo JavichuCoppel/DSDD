@@ -116,3 +116,4 @@ pasos.accessibilityIdentifier = "checkout-steps"
 | 0.1.0 | 14/11/2026 | Beta | Propuesta de /dsdd. Sustituye al Stepper de producción (verde, de 2 a 5 pasos) |
 | 0.2.0 | 15/11/2026 | Beta | De 2 a 6 pasos y avance dentro del paso actual (`state.stepProgress`) |
 | 0.3.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.4.0 | 15/12/2026 | Beta | `stepper.gap.horizontal` pasa a 12 y es el hueco a cada lado del conector (CDS-T76) |

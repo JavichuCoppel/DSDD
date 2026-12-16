@@ -3,7 +3,7 @@
   "schemaVersion": "1.4.0",
   "id": "tabs",
   "name": "Tabs",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "category": "navigation",
   "description": "Cambia entre vistas del mismo contenido dentro de una pantalla, como la descripción, las especificaciones y las opiniones de un producto, sin salir de ella: enseña una sola vista a la vez y dice cuál es.",
   "owner": "Equipo DSDD",

@@ -43,6 +43,7 @@ technologies:
 | `primary` | MaterialButton relleno, con los colores `button.primary.*` | `Button` con los colores `button.primary.*` |
 | `secondary` | MaterialButton con contorno, borde y texto `button.secondary.*` | `Button` con fondo transparente, borde y texto `button.secondary.*` |
 | `secondary-neutral` | MaterialButton con contorno, borde y texto `button.secondary-neutral.*` | `Button` con fondo transparente, borde y texto `button.secondary-neutral.*` |
+| `secondary-inverse` | MaterialButton con contorno, borde y texto `button.secondary-inverse.*` | `Button` con fondo transparente, borde y texto `button.secondary-inverse.*` |
 | `tertiary` | MaterialButton de texto, sin fondo ni borde: solo el texto `button.tertiary.*` | `Button` con fondo y borde transparentes: solo se ve el texto `button.tertiary.*` |
 | `danger` | MaterialButton relleno, con los colores `button.danger.*` | `Button` con los colores `button.danger.*` |
 
@@ -108,7 +109,7 @@ technologies:
     android:layout_height="wrap_content"
     android:text="@string/guardar" />
 
-<!-- Secondary, SecondaryNeutral, Tertiary y Danger: el mismo botón con su estilo -->
+<!-- Secondary, SecondaryNeutral, SecondaryInverse, Tertiary y Danger: el mismo botón con su estilo -->
 <com.google.android.material.button.MaterialButton
     style="@style/Widget.DSDD.Button.Secondary"
     android:layout_width="wrap_content"

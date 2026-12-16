@@ -115,7 +115,7 @@ export const historias = {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
         {type.values.map((t) => (
           <div key={t}>
-            <p style={{ marginBottom: 8, fontSize: 12, color: '#666' }}>{t}</p>
+            <p style={{ marginBottom: 8, fontSize: 12, color: 'var(--dsdd-rotulo)' }}>{t}</p>
             {pintar({ ...a, type: t })}
           </div>
         ))}

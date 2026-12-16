@@ -1043,11 +1043,15 @@ export const dsddConfig = {
         "stepper-step": {
           "current-font-weight": {
             "value": 600,
-            "description": "Etiqueta del paso actual, en seminegrita: no depende del color."
+            "description": "Etiqueta del paso actual, con el mismo peso que las demás: lo distinguen su relleno y su número."
+          },
+          "description-font-weight": {
+            "value": 400,
+            "description": "La descripción."
           },
           "font-weight": {
-            "value": 400,
-            "description": "Etiqueta de los pasos completados y pendientes, y descripción."
+            "value": 600,
+            "description": "Etiqueta de los pasos completados y pendientes: el nombre del paso pesa más que su descripción."
           },
           "number-font-weight": {
             "value": 600,
@@ -3400,12 +3404,15 @@ export const dsddConfig = {
         "stepper-step": {
           "connector-gap": {
             "value": "0.25rem",
-            "description": "Hueco entre el conector y cada indicador."
+            "description": "En columna: hueco entre el conector y cada indicador. En fila es stepper.gap.horizontal."
           },
           "size": {
             "md": {
               "box": {
                 "value": "2rem"
+              },
+              "content-offset": {
+                "value": "0.25rem"
               },
               "gap": {
                 "value": "0.5rem"
@@ -3421,6 +3428,10 @@ export const dsddConfig = {
               "box": {
                 "value": "1.5rem",
                 "description": "Diámetro del indicador."
+              },
+              "content-offset": {
+                "value": "0.125rem",
+                "description": "En columna: lo que baja el texto para alinear su primera línea con el indicador."
               },
               "gap": {
                 "value": "0.5rem",
@@ -3440,8 +3451,8 @@ export const dsddConfig = {
         "stepper": {
           "gap": {
             "horizontal": {
-              "value": "0.5rem",
-              "description": "En fila: entre la etiqueta de un paso y la del siguiente."
+              "value": "0.75rem",
+              "description": "En fila: entre la etiqueta de un paso y la del siguiente, y a cada lado de la línea, entre ella y los dos círculos."
             },
             "vertical": {
               "value": "1.5rem",
@@ -3460,6 +3471,9 @@ export const dsddConfig = {
           },
           "size": {
             "lg": {
+              "content-offset": {
+                "value": "0.25rem"
+              },
               "gap": {
                 "value": "1rem"
               },
@@ -3474,6 +3488,9 @@ export const dsddConfig = {
               }
             },
             "md": {
+              "content-offset": {
+                "value": "0rem"
+              },
               "gap": {
                 "value": "0.75rem"
               },
@@ -3488,6 +3505,10 @@ export const dsddConfig = {
               }
             },
             "sm": {
+              "content-offset": {
+                "value": "0.125rem",
+                "description": "Lo que baja el texto para alinear su primera línea con el carril."
+              },
               "gap": {
                 "value": "0.5rem",
                 "description": "Separación entre la etiqueta y el carril."
@@ -4114,6 +4135,18 @@ export const dsddConfig = {
               }
             }
           },
+          "inverse": {
+            "bg": {
+              "default": {
+                "value": "rgba(0, 0, 0, 0)",
+                "description": "Fondo en reposo. Transparente: esta variante no lo pinta."
+              },
+              "disabled": {
+                "value": "rgba(0, 0, 0, 0)",
+                "description": "Fondo deshabilitado. Transparente: esta variante no lo pinta."
+              }
+            }
+          },
           "neutral": {
             "bg": {
               "default": {
@@ -4416,6 +4449,18 @@ export const dsddConfig = {
               "hover": {
                 "value": "#FFFFFF",
                 "description": "Texto e icono con el cursor encima."
+              }
+            }
+          },
+          "secondary-inverse": {
+            "bg": {
+              "default": {
+                "value": "rgba(0, 0, 0, 0)",
+                "description": "Fondo en reposo."
+              },
+              "disabled": {
+                "value": "rgba(0, 0, 0, 0)",
+                "description": "Fondo deshabilitado."
               }
             }
           },
@@ -5148,6 +5193,36 @@ export const dsddConfig = {
               "disabled": {
                 "value": "rgba(0, 0, 0, 0)",
                 "description": "Fondo deshabilitado."
+              }
+            }
+          },
+          "tertiary-inverse": {
+            "bg": {
+              "default": {
+                "value": "rgba(0, 0, 0, 0)",
+                "description": "Fondo en reposo."
+              },
+              "disabled": {
+                "value": "rgba(0, 0, 0, 0)",
+                "description": "Fondo deshabilitado."
+              }
+            },
+            "border": {
+              "active": {
+                "value": "rgba(0, 0, 0, 0)",
+                "description": "Borde pulsado."
+              },
+              "default": {
+                "value": "rgba(0, 0, 0, 0)",
+                "description": "Borde en reposo."
+              },
+              "disabled": {
+                "value": "rgba(0, 0, 0, 0)",
+                "description": "Borde deshabilitado."
+              },
+              "hover": {
+                "value": "rgba(0, 0, 0, 0)",
+                "description": "Borde con el cursor encima."
               }
             }
           },
@@ -7942,6 +8017,84 @@ export const dsddConfig = {
               }
             }
           },
+          "inverse": {
+            "bg": {
+              "active": {
+                "value": {
+                  "base": "#1C42E8",
+                  "_dark": "#758BEC"
+                },
+                "description": "Fondo pulsado."
+              },
+              "hover": {
+                "value": {
+                  "base": "#1430A9",
+                  "_dark": "#A1AFEF"
+                },
+                "description": "Fondo con el cursor encima."
+              }
+            },
+            "border": {
+              "active": {
+                "value": {
+                  "base": "#FFFFFF",
+                  "_dark": "#081754"
+                },
+                "description": "Borde pulsado."
+              },
+              "default": {
+                "value": {
+                  "base": "#FFFFFF",
+                  "_dark": "#081754"
+                },
+                "description": "Borde en reposo."
+              },
+              "disabled": {
+                "value": {
+                  "base": "#4A4A4A",
+                  "_dark": "#A0A0A0"
+                },
+                "description": "Borde deshabilitado."
+              },
+              "hover": {
+                "value": {
+                  "base": "#FFFFFF",
+                  "_dark": "#081754"
+                },
+                "description": "Borde con el cursor encima."
+              }
+            },
+            "text": {
+              "active": {
+                "value": {
+                  "base": "#FFFFFF",
+                  "_dark": "#081754"
+                },
+                "description": "Texto e icono pulsado."
+              },
+              "default": {
+                "value": {
+                  "base": "#FFFFFF",
+                  "_dark": "#081754"
+                },
+                "description": "Texto e icono en reposo."
+              },
+              "disabled": {
+                "value": {
+                  "base": "#6B6B6B",
+                  "_dark": "#8C8C8C"
+                },
+                "description": "Texto e icono deshabilitado."
+              },
+              "hover": {
+                "value": {
+                  "base": "#FFFFFF",
+                  "_dark": "#081754"
+                },
+                "description": "Texto e icono con el cursor encima."
+              }
+            }
+          },
           "neutral": {
             "bg": {
               "active": {
@@ -8836,40 +8989,40 @@ export const dsddConfig = {
               "bg": {
                 "active": {
                   "value": {
-                    "base": "#102375",
-                    "_dark": "#CAD2F3"
+                    "base": "#A1AFEF",
+                    "_dark": "#102375"
                   }
                 },
                 "default": {
                   "value": {
-                    "base": "#1C42E8",
-                    "_dark": "#758BEC"
+                    "base": "#CAD2F3",
+                    "_dark": "#060A1E"
                   }
                 },
                 "hover": {
                   "value": {
-                    "base": "#1430A9",
-                    "_dark": "#A1AFEF"
+                    "base": "#CAD2F3",
+                    "_dark": "#060A1E"
                   }
                 }
               },
               "icon": {
                 "active": {
                   "value": {
-                    "base": "#FFFFFF",
-                    "_dark": "#081754"
+                    "base": "#102375",
+                    "_dark": "#EBEEF9"
                   }
                 },
                 "default": {
                   "value": {
-                    "base": "#FFFFFF",
-                    "_dark": "#081754"
+                    "base": "#1C42E8",
+                    "_dark": "#A1AFEF"
                   }
                 },
                 "hover": {
                   "value": {
-                    "base": "#FFFFFF",
-                    "_dark": "#081754"
+                    "base": "#1430A9",
+                    "_dark": "#CAD2F3"
                   }
                 }
               }
@@ -8915,8 +9068,8 @@ export const dsddConfig = {
                 },
                 "hover": {
                   "value": {
-                    "base": "#CAD2F3",
-                    "_dark": "#0B1542"
+                    "base": "#E3E3E3",
+                    "_dark": "#1A1A1A"
                   }
                 }
               },
@@ -9100,6 +9253,91 @@ export const dsddConfig = {
                   "_dark": "#8C8C8C"
                 },
                 "description": "Texto e icono deshabilitado."
+              }
+            }
+          },
+          "secondary-inverse": {
+            "bg": {
+              "active": {
+                "value": {
+                  "base": "#1C42E8",
+                  "_dark": "#758BEC"
+                },
+                "description": "Fondo pulsado."
+              },
+              "hover": {
+                "value": {
+                  "base": "#1430A9",
+                  "_dark": "#A1AFEF"
+                },
+                "description": "Fondo con el cursor encima."
+              }
+            },
+            "border": {
+              "active": {
+                "value": {
+                  "base": "#FFFFFF",
+                  "_dark": "#081754"
+                },
+                "description": "Borde pulsado."
+              },
+              "default": {
+                "value": {
+                  "base": "#FFFFFF",
+                  "_dark": "#081754"
+                },
+                "description": "Borde en reposo."
+              },
+              "disabled": {
+                "value": {
+                  "base": "#4A4A4A",
+                  "_dark": "#A0A0A0"
+                },
+                "description": "Borde deshabilitado."
+              },
+              "hover": {
+                "value": {
+                  "base": "#FFFFFF",
+                  "_dark": "#081754"
+                },
+                "description": "Borde con el cursor encima."
+              }
+            },
+            "focus-ring": {
+              "value": {
+                "base": "#758BEC",
+                "_dark": "#1C42E8"
+              },
+              "description": "Color del anillo de foco."
+            },
+            "text": {
+              "active": {
+                "value": {
+                  "base": "#FFFFFF",
+                  "_dark": "#081754"
+                },
+                "description": "Texto e icono pulsado."
+              },
+              "default": {
+                "value": {
+                  "base": "#FFFFFF",
+                  "_dark": "#081754"
+                },
+                "description": "Texto e icono en reposo."
+              },
+              "disabled": {
+                "value": {
+                  "base": "#6B6B6B",
+                  "_dark": "#8C8C8C"
+                },
+                "description": "Texto e icono deshabilitado."
+              },
+              "hover": {
+                "value": {
+                  "base": "#FFFFFF",
+                  "_dark": "#081754"
+                },
+                "description": "Texto e icono con el cursor encima."
               }
             }
           },
@@ -10673,6 +10911,13 @@ export const dsddConfig = {
               },
               "description": "Anillo de foco de los controles de marca: 7,01:1 sobre blanco, 5,47:1 sobre el fondo de página y 4,24:1 sobre el fondo primario."
             },
+            "inverse": {
+              "value": {
+                "base": "#758BEC",
+                "_dark": "#1C42E8"
+              },
+              "description": "Anillo de foco sobre una superficie invertida (surface.inverse.default): 5,28:1 en Coppel Light y 4,86:1 en Coppel Dark."
+            },
             "neutral": {
               "value": {
                 "base": "#6B6B6B",
@@ -11010,6 +11255,61 @@ export const dsddConfig = {
                 "value": {
                   "base": "#1430A9",
                   "_dark": "#CAD2F3"
+                },
+                "description": "Icono con el cursor encima."
+              }
+            }
+          },
+          "tertiary-inverse": {
+            "bg": {
+              "active": {
+                "value": {
+                  "base": "#1C42E8",
+                  "_dark": "#758BEC"
+                },
+                "description": "Fondo pulsado."
+              },
+              "hover": {
+                "value": {
+                  "base": "#1430A9",
+                  "_dark": "#A1AFEF"
+                },
+                "description": "Fondo con el cursor encima."
+              }
+            },
+            "focus-ring": {
+              "value": {
+                "base": "#758BEC",
+                "_dark": "#1C42E8"
+              },
+              "description": "Anillo de foco con teclado."
+            },
+            "icon": {
+              "active": {
+                "value": {
+                  "base": "#FFFFFF",
+                  "_dark": "#081754"
+                },
+                "description": "Icono pulsado."
+              },
+              "default": {
+                "value": {
+                  "base": "#FFFFFF",
+                  "_dark": "#081754"
+                },
+                "description": "Icono en reposo."
+              },
+              "disabled": {
+                "value": {
+                  "base": "#6B6B6B",
+                  "_dark": "#8C8C8C"
+                },
+                "description": "Icono deshabilitado."
+              },
+              "hover": {
+                "value": {
+                  "base": "#FFFFFF",
+                  "_dark": "#081754"
                 },
                 "description": "Icono con el cursor encima."
               }
@@ -14860,22 +15160,22 @@ export const dsddConfig = {
             "text": {
               "active": {
                 "value": {
-                  "base": "#081754",
-                  "_dark": "#E3E3E3"
+                  "base": "#1430A9",
+                  "_dark": "#A1AFEF"
                 },
                 "description": "Etiqueta. Al pulsar."
               },
               "default": {
                 "value": {
-                  "base": "#081754",
-                  "_dark": "#E3E3E3"
+                  "base": "#1430A9",
+                  "_dark": "#A1AFEF"
                 },
                 "description": "Etiqueta. En reposo."
               },
               "hover": {
                 "value": {
-                  "base": "#081754",
-                  "_dark": "#E3E3E3"
+                  "base": "#1430A9",
+                  "_dark": "#A1AFEF"
                 },
                 "description": "Etiqueta. Con el cursor encima."
               }
@@ -15935,6 +16235,13 @@ export const dsddConfig = {
               "description": "El precio de una oferta sobre una superficie: 4,5:1 sobre surface.raised, surface.background.subtle y surface.background.primary."
             }
           },
+          "selected": {
+            "value": {
+              "base": "#1430A9",
+              "_dark": "#A1AFEF"
+            },
+            "description": "Etiqueta de lo elegido cuando va sin relleno, como una pestaña: 4,5:1 o más sobre las tres superficies y sobre el sombreado del cursor y del pulsado, en los dos temas."
+          },
           "states": {
             "active": {
               "value": {
@@ -16049,26 +16356,26 @@ export const dsddConfig = {
             "bg": {
               "default": {
                 "value": {
-                  "base": "#FFFFFF",
-                  "_dark": "#2E2E2E"
+                  "base": "#081754",
+                  "_dark": "#CDD7ED"
                 },
-                "description": "Fondo."
+                "description": "Fondo: azul marino en Coppel Light y azul claro en Coppel Dark."
               }
             },
             "border": {
               "default": {
                 "value": {
-                  "base": "#FF594D",
-                  "_dark": "#FF7269"
+                  "base": "#081754",
+                  "_dark": "#CDD7ED"
                 },
-                "description": "Borde."
+                "description": "Borde, del color del fondo: no se ve, y con los colores forzados del sistema dibuja el contorno."
               }
             },
             "icon": {
               "default": {
                 "value": {
-                  "base": "#D43328",
-                  "_dark": "#FF8E85"
+                  "base": "#FF8E85",
+                  "_dark": "#A1221A"
                 },
                 "description": "Icono del estado."
               }
@@ -16076,8 +16383,8 @@ export const dsddConfig = {
             "text": {
               "default": {
                 "value": {
-                  "base": "#081754",
-                  "_dark": "#E3E3E3"
+                  "base": "#FFFFFF",
+                  "_dark": "#081754"
                 },
                 "description": "Mensaje."
               }
@@ -16087,26 +16394,26 @@ export const dsddConfig = {
             "bg": {
               "default": {
                 "value": {
-                  "base": "#FFFFFF",
-                  "_dark": "#2E2E2E"
+                  "base": "#081754",
+                  "_dark": "#CDD7ED"
                 },
-                "description": "Fondo."
+                "description": "Fondo: azul marino en Coppel Light y azul claro en Coppel Dark."
               }
             },
             "border": {
               "default": {
                 "value": {
-                  "base": "#0594E8",
-                  "_dark": "#1CA8F7"
+                  "base": "#081754",
+                  "_dark": "#CDD7ED"
                 },
-                "description": "Borde."
+                "description": "Borde, del color del fondo: no se ve, y con los colores forzados del sistema dibuja el contorno."
               }
             },
             "icon": {
               "default": {
                 "value": {
-                  "base": "#0778BB",
-                  "_dark": "#6AC2F6"
+                  "base": "#6AC2F6",
+                  "_dark": "#075E8F"
                 },
                 "description": "Icono del estado."
               }
@@ -16114,8 +16421,8 @@ export const dsddConfig = {
             "text": {
               "default": {
                 "value": {
-                  "base": "#081754",
-                  "_dark": "#E3E3E3"
+                  "base": "#FFFFFF",
+                  "_dark": "#081754"
                 },
                 "description": "Mensaje."
               }
@@ -16125,26 +16432,26 @@ export const dsddConfig = {
             "bg": {
               "default": {
                 "value": {
-                  "base": "#FFFFFF",
-                  "_dark": "#2E2E2E"
+                  "base": "#081754",
+                  "_dark": "#CDD7ED"
                 },
-                "description": "Fondo."
+                "description": "Fondo: azul marino en Coppel Light y azul claro en Coppel Dark."
               }
             },
             "border": {
               "default": {
                 "value": {
-                  "base": "#0ABF4F",
-                  "_dark": "#25E970"
+                  "base": "#081754",
+                  "_dark": "#CDD7ED"
                 },
-                "description": "Borde."
+                "description": "Borde, del color del fondo: no se ve, y con los colores forzados del sistema dibuja el contorno."
               }
             },
             "icon": {
               "default": {
                 "value": {
-                  "base": "#079E41",
-                  "_dark": "#6DE99C"
+                  "base": "#6DE99C",
+                  "_dark": "#037F32"
                 },
                 "description": "Icono del estado."
               }
@@ -16152,8 +16459,8 @@ export const dsddConfig = {
             "text": {
               "default": {
                 "value": {
-                  "base": "#081754",
-                  "_dark": "#E3E3E3"
+                  "base": "#FFFFFF",
+                  "_dark": "#081754"
                 },
                 "description": "Mensaje."
               }
@@ -16163,8 +16470,8 @@ export const dsddConfig = {
             "text": {
               "default": {
                 "value": {
-                  "base": "#081754",
-                  "_dark": "#E3E3E3"
+                  "base": "#FFFFFF",
+                  "_dark": "#081754"
                 },
                 "description": "Título."
               }
@@ -16174,26 +16481,26 @@ export const dsddConfig = {
             "bg": {
               "default": {
                 "value": {
-                  "base": "#FFFFFF",
-                  "_dark": "#2E2E2E"
+                  "base": "#081754",
+                  "_dark": "#CDD7ED"
                 },
-                "description": "Fondo."
+                "description": "Fondo: azul marino en Coppel Light y azul claro en Coppel Dark."
               }
             },
             "border": {
               "default": {
                 "value": {
-                  "base": "#F3971B",
-                  "_dark": "#FFAE43"
+                  "base": "#081754",
+                  "_dark": "#CDD7ED"
                 },
-                "description": "Borde."
+                "description": "Borde, del color del fondo: no se ve, y con los colores forzados del sistema dibuja el contorno."
               }
             },
             "icon": {
               "default": {
                 "value": {
-                  "base": "#CA7B12",
-                  "_dark": "#FFC06B"
+                  "base": "#FFC06B",
+                  "_dark": "#9D5F0C"
                 },
                 "description": "Icono del estado."
               }
@@ -16201,8 +16508,8 @@ export const dsddConfig = {
             "text": {
               "default": {
                 "value": {
-                  "base": "#081754",
-                  "_dark": "#E3E3E3"
+                  "base": "#FFFFFF",
+                  "_dark": "#081754"
                 },
                 "description": "Mensaje."
               }

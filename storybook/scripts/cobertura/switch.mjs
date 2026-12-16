@@ -32,6 +32,13 @@ export default async function ({ contrato, de, medir, tras, comprobar, cubre, to
     comprobar(`Switch ${s} unchecked: borde del carril`, r2 && igualColor(r2.carrilBorde, token('switch.unchecked.border.default')), r2 && r2.carrilBorde)
   }
 
+  // --- La primera línea de la etiqueta, centrada con el carril (switch.size.<tamaño>.content-offset, CDS-T76) ---
+  for (const s of size.values) {
+    const r = await medir(h, { size: s }, '', `function(v){ var k = v.querySelector('[data-part=control]'), e = v.querySelector('[data-part=label]'); if (!k || !e) return null; var a = k.getBoundingClientRect(), b = e.getBoundingClientRect(); return { d: Math.round((a.top + a.height / 2 - b.top - parseFloat(getComputedStyle(e).lineHeight) / 2) * 100) / 100, alto: v.querySelector('[data-dsdd-switch]').getBoundingClientRect().height } }`)
+    comprobar(`Switch ${s}: la etiqueta, a la altura del carril`, r && Math.abs(r.d) <= 1, r && r.d)
+    comprobar(`Switch ${s}: la fila llega al área mínima de 24 px`, r && r.alto >= 24, r && r.alto)
+  }
+
   // --- Estado checked: colores del carril y del pulgar ---
   const rOff = await medir(h, { checked: false }, '', leer)
   comprobar('Switch unchecked: fondo carril', rOff && igualColor(rOff.carrilBg, token('switch.unchecked.bg.default')), rOff && rOff.carrilBg)

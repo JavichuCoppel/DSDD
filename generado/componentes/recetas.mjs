@@ -670,6 +670,32 @@ export const recetas = {
             "borderColor": "{colors.button.secondary-neutral.border.default}"
           }
         },
+        "secondary-inverse": {
+          "bg": "{colors.button.secondary-inverse.bg.default}",
+          "color": "{colors.button.secondary-inverse.text.default}",
+          "borderColor": "{colors.button.secondary-inverse.border.default}",
+          "outlineColor": "{colors.button.secondary-inverse.focus-ring}",
+          "&:is(:hover, [data-hover]):not(:disabled, [data-disabled], [data-loading])": {
+            "bg": "{colors.button.secondary-inverse.bg.hover}",
+            "color": "{colors.button.secondary-inverse.text.hover}",
+            "borderColor": "{colors.button.secondary-inverse.border.hover}"
+          },
+          "&:is(:active, [data-active]):not(:disabled, [data-disabled], [data-loading])": {
+            "bg": "{colors.button.secondary-inverse.bg.active}",
+            "color": "{colors.button.secondary-inverse.text.active}",
+            "borderColor": "{colors.button.secondary-inverse.border.active}"
+          },
+          "&:is(:disabled, [disabled], [data-disabled]):not([data-loading])": {
+            "bg": "{colors.button.secondary-inverse.bg.disabled}",
+            "color": "{colors.button.secondary-inverse.text.disabled}",
+            "borderColor": "{colors.button.secondary-inverse.border.disabled}"
+          },
+          "&[data-loading], &[data-loading]:is(:disabled, [disabled], [data-disabled])": {
+            "bg": "{colors.button.secondary-inverse.bg.default}",
+            "color": "{colors.button.secondary-inverse.text.default}",
+            "borderColor": "{colors.button.secondary-inverse.border.default}"
+          }
+        },
         "tertiary": {
           "bg": "{colors.button.tertiary.bg.default}",
           "color": "{colors.button.tertiary.text.default}",
@@ -1349,6 +1375,32 @@ export const recetas = {
       }
     },
     "compoundVariants": [
+      {
+        "variant": "number",
+        "placement": "anchored",
+        "css": {
+          "indicator": {
+            "position": "absolute",
+            "insetInlineStart": "calc(var(--dsdd-cb-fin, 100%) - {spacing.counter-badge.number.offset-x})",
+            "top": "calc(var(--dsdd-cb-arriba, 0px) - {spacing.counter-badge.number.offset-y})",
+            "boxSizing": "border-box",
+            "pointerEvents": "none"
+          }
+        }
+      },
+      {
+        "variant": "dot",
+        "placement": "anchored",
+        "css": {
+          "indicator": {
+            "position": "absolute",
+            "insetInlineStart": "calc(var(--dsdd-cb-fin, 100%) - {spacing.counter-badge.dot.offset-x})",
+            "top": "calc(var(--dsdd-cb-arriba, 0px) - {spacing.counter-badge.dot.offset-y})",
+            "boxSizing": "border-box",
+            "pointerEvents": "none"
+          }
+        }
+      },
       {
         "variant": "number",
         "placement": "inline",
@@ -2135,6 +2187,32 @@ export const recetas = {
           "&[aria-pressed=true]:is(:active, [data-active]):not(:disabled, [data-disabled], [data-loading])": {
             "bg": "{colors.icon-button.tertiary-neutral.selected.bg.active}",
             "color": "{colors.icon-button.tertiary-neutral.selected.icon.active}"
+          }
+        },
+        "tertiary-inverse": {
+          "bg": "{colors.icon-button.tertiary-inverse.bg.default}",
+          "color": "{colors.icon-button.tertiary-inverse.icon.default}",
+          "borderColor": "{colors.icon-button.tertiary-inverse.border.default}",
+          "outlineColor": "{colors.icon-button.tertiary-inverse.focus-ring}",
+          "&:is(:hover, [data-hover]):not(:disabled, [data-disabled], [data-loading])": {
+            "bg": "{colors.icon-button.tertiary-inverse.bg.hover}",
+            "color": "{colors.icon-button.tertiary-inverse.icon.hover}",
+            "borderColor": "{colors.icon-button.tertiary-inverse.border.hover}"
+          },
+          "&:is(:active, [data-active]):not(:disabled, [data-disabled], [data-loading])": {
+            "bg": "{colors.icon-button.tertiary-inverse.bg.active}",
+            "color": "{colors.icon-button.tertiary-inverse.icon.active}",
+            "borderColor": "{colors.icon-button.tertiary-inverse.border.active}"
+          },
+          "&:is(:disabled, [disabled], [data-disabled]):not([data-loading])": {
+            "bg": "{colors.icon-button.tertiary-inverse.bg.disabled}",
+            "color": "{colors.icon-button.tertiary-inverse.icon.disabled}",
+            "borderColor": "{colors.icon-button.tertiary-inverse.border.disabled}"
+          },
+          "&[data-loading], &[data-loading]:is(:disabled, [disabled], [data-disabled])": {
+            "bg": "{colors.icon-button.tertiary-inverse.bg.default}",
+            "color": "{colors.icon-button.tertiary-inverse.icon.default}",
+            "borderColor": "{colors.icon-button.tertiary-inverse.border.default}"
           }
         },
         "danger": {
@@ -5191,8 +5269,7 @@ export const recetas = {
       },
       "connector": {
         "position": "relative",
-        "flexShrink": 0,
-        "overflow": "hidden"
+        "flexShrink": 0
       },
       "progress": {
         "position": "absolute"
@@ -5208,18 +5285,20 @@ export const recetas = {
       },
       "label": {},
       "description": {
-        "color": "{colors.stepper-step.description.text.default}"
+        "color": "{colors.stepper-step.description.text.default}",
+        "fontWeight": "{fontWeights.stepper-step.description-font-weight}"
       }
     },
     "variants": {
       "orientation": {
         "horizontal": {
           "container": {
-            "flexDirection": "row"
+            "flexDirection": "row",
+            "columnGap": "{spacing.stepper.gap.horizontal}"
           },
           "item": {
             "flexDirection": "column",
-            "alignItems": "center",
+            "alignItems": "flex-start",
             "flex": "1 1 0",
             "minWidth": 0
           },
@@ -5231,24 +5310,22 @@ export const recetas = {
           "connector": {
             "flex": "1 1 0",
             "height": "{borderWidths.stepper-step.connector-width}",
-            "marginInline": "{spacing.stepper-step.connector-gap}",
+            "marginInlineStart": "{spacing.stepper.gap.horizontal}",
             "minWidth": 0
           },
           "progress": {
             "height": "100%",
             "top": 0,
-            "left": 0
+            "insetInlineStart": 0
           },
           "progressDot": {
             "top": "50%",
-            "right": 0,
-            "transform": "translate(50%, -50%)"
+            "transform": "translateY(-50%)"
           },
           "text": {
-            "textAlign": "center"
-          },
-          "label": {
-            "textAlign": "center"
+            "textAlign": "start",
+            "maxWidth": "100%",
+            "overflowWrap": "break-word"
           }
         },
         "vertical": {
@@ -5261,9 +5338,11 @@ export const recetas = {
           },
           "head": {
             "flexDirection": "column",
-            "alignItems": "center"
+            "alignItems": "center",
+            "alignSelf": "stretch"
           },
           "connector": {
+            "flex": "1 1 auto",
             "width": "{borderWidths.stepper-step.connector-width}",
             "minHeight": "{spacing.stepper.gap.vertical}",
             "marginBlock": "{spacing.stepper-step.connector-gap}"
@@ -5271,18 +5350,14 @@ export const recetas = {
           "progress": {
             "width": "100%",
             "top": 0,
-            "left": 0
+            "insetInlineStart": 0
           },
           "progressDot": {
             "left": "50%",
-            "bottom": 0,
-            "transform": "translate(-50%, 50%)"
+            "transform": "translateX(-50%)"
           },
           "text": {
-            "textAlign": "left"
-          },
-          "label": {
-            "textAlign": "left"
+            "textAlign": "start"
           }
         }
       },
@@ -5362,7 +5437,8 @@ export const recetas = {
             "bg": "{colors.stepper-step.current.connector}"
           },
           "label": {
-            "color": "{colors.stepper-step.current.label.text.default}"
+            "color": "{colors.stepper-step.current.label.text.default}",
+            "fontWeight": "{fontWeights.stepper-step.current-font-weight}"
           },
           "number": {
             "color": "{colors.stepper-step.current.text.default}"
@@ -5401,6 +5477,9 @@ export const recetas = {
         "css": {
           "text": {
             "marginTop": "{spacing.stepper-step.size.sm.gap}"
+          },
+          "progressDot": {
+            "insetInlineEnd": "calc({spacing.stepper-step.size.sm.progress-dot} / -2)"
           }
         }
       },
@@ -5409,8 +5488,12 @@ export const recetas = {
         "size": "sm",
         "css": {
           "text": {
-            "marginLeft": "{spacing.stepper-step.size.sm.gap}",
+            "marginInlineStart": "{spacing.stepper-step.size.sm.gap}",
+            "paddingTop": "{spacing.stepper-step.size.sm.content-offset}",
             "paddingBottom": "{spacing.stepper.gap.vertical}"
+          },
+          "progressDot": {
+            "bottom": "calc({spacing.stepper-step.size.sm.progress-dot} / -2)"
           }
         }
       },
@@ -5420,6 +5503,9 @@ export const recetas = {
         "css": {
           "text": {
             "marginTop": "{spacing.stepper-step.size.md.gap}"
+          },
+          "progressDot": {
+            "insetInlineEnd": "calc({spacing.stepper-step.size.md.progress-dot} / -2)"
           }
         }
       },
@@ -5428,8 +5514,12 @@ export const recetas = {
         "size": "md",
         "css": {
           "text": {
-            "marginLeft": "{spacing.stepper-step.size.md.gap}",
+            "marginInlineStart": "{spacing.stepper-step.size.md.gap}",
+            "paddingTop": "{spacing.stepper-step.size.md.content-offset}",
             "paddingBottom": "{spacing.stepper.gap.vertical}"
+          },
+          "progressDot": {
+            "bottom": "calc({spacing.stepper-step.size.md.progress-dot} / -2)"
           }
         }
       }
@@ -5578,12 +5668,16 @@ export const recetas = {
           "root": {
             "gap": "{spacing.switch.size.sm.gap}"
           },
+          "textos": {
+            "paddingTop": "{spacing.switch.size.sm.content-offset}"
+          },
           "label": {
             "fontSize": "{fontSizes.switch.size.sm.font-size}"
           },
           "carril": {
             "width": "{spacing.switch.size.sm.width}",
-            "height": "{spacing.switch.size.sm.height}"
+            "height": "{spacing.switch.size.sm.height}",
+            "marginBlock": "max(0px, calc((24px - {spacing.switch.size.sm.height}) / 2))"
           },
           "pulgar": {
             "width": "{spacing.switch.size.sm.thumb}",
@@ -5597,12 +5691,16 @@ export const recetas = {
           "root": {
             "gap": "{spacing.switch.size.md.gap}"
           },
+          "textos": {
+            "paddingTop": "{spacing.switch.size.md.content-offset}"
+          },
           "label": {
             "fontSize": "{fontSizes.switch.size.md.font-size}"
           },
           "carril": {
             "width": "{spacing.switch.size.md.width}",
-            "height": "{spacing.switch.size.md.height}"
+            "height": "{spacing.switch.size.md.height}",
+            "marginBlock": "max(0px, calc((24px - {spacing.switch.size.md.height}) / 2))"
           },
           "pulgar": {
             "width": "{spacing.switch.size.md.thumb}",
@@ -5616,12 +5714,16 @@ export const recetas = {
           "root": {
             "gap": "{spacing.switch.size.lg.gap}"
           },
+          "textos": {
+            "paddingTop": "{spacing.switch.size.lg.content-offset}"
+          },
           "label": {
             "fontSize": "{fontSizes.switch.size.lg.font-size}"
           },
           "carril": {
             "width": "{spacing.switch.size.lg.width}",
-            "height": "{spacing.switch.size.lg.height}"
+            "height": "{spacing.switch.size.lg.height}",
+            "marginBlock": "max(0px, calc((24px - {spacing.switch.size.lg.height}) / 2))"
           },
           "pulgar": {
             "width": "{spacing.switch.size.lg.thumb}",

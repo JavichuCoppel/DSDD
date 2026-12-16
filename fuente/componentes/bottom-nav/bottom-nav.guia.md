@@ -24,8 +24,9 @@ Es **exclusivo de las apps**: en web, la navegación principal va en la cabecera
 
 La barra principal de la app de Coppel, en las pantallas de primer nivel de cada sección:
 
-- **Cinco destinos:** Inicio, Departamentos, Mi crédito, Mi cuenta y Menú. Producción la documenta como variante (`items=5`), sin decir a quién se enseña.
-- **Cuatro destinos:** Inicio, Departamentos, Mi cuenta y Menú.
+- **Cinco destinos:** Inicio, Tienda, Mi crédito, Mi cuenta y Menú. Producción la documenta como variante (`items=5`), sin decir a quién se enseña, y llama
+  «Departamentos» al segundo, que con cinco destinos no cabe en una línea.
+- **Cuatro destinos:** Inicio, Tienda, Mi cuenta y Menú.
 - **Sin sesión iniciada:** el destino de la cuenta se llama «Iniciar sesión» y lleva a entrar; con la sesión, «Mi cuenta». Es la misma
   sección con otra etiqueta, que pone quien usa el componente (`data.label` del destino): no es una propiedad de la barra.
 - **Novedades en una sección:** su destino lleva un CounterBadge en el icono, el punto si basta con saber que hay algo nuevo.
@@ -39,6 +40,8 @@ volver a la principal, tenerlas siempre visibles abajo y al alcance del pulgar, 
 - La etiqueta dice la sección, clara y en lenguaje de la persona («Inicio», «Mi cuenta»), sin tecnicismos ni abreviaturas.
 - Una o dos palabras (`data.label` lleva `maxWords: 2`), solo la primera letra en mayúscula salvo los nombres de marca («Crédito Coppel»).
 - Nada genérico como «Más» u «Otras», ni en negativo.
+- La misma palabra en Android y en iOS, y la misma que el título de su pantalla: quien pulsa «Mi cuenta» llega a «Mi cuenta». Los nombres
+  los decide el equipo de producto; los de esta guía son ejemplos.
 - El icono acompaña a la etiqueta y es reconocible: la misma idea en las dos.
 - Lo más importante, en el centro o al principio; «Menú», al final.
 
@@ -93,7 +96,7 @@ five-destinations focus: Con el foco de teclado en otro destino
 
 | Estado | Qué pasa |
 |---|---|
-| Un destino elegido | El de `bindings.value`: su indicador se rellena con `bottom-nav-item.selected.indicator.bg`, el icono va en `bottom-nav-item.selected.indicator.icon` encima, la etiqueta toma el color de acción y la etiqueta pasa a seminegrita. |
+| Un destino elegido | El de `bindings.value`: su indicador toma `bottom-nav-item.selected.indicator.bg`, un azul claro, con el icono encima en `bottom-nav-item.selected.indicator.icon`, y la etiqueta pasa al color de acción y a seminegrita. |
 | Cambiar de destino | Pulsar otro destino emite `onValueChange` con su `data.value`; quien usa la barra cambia de sección y guarda el valor nuevo. La píldora aparece en `bottom-nav-item.transition-duration`. |
 | Volver a pulsar el elegido | Emite `onReselect`: la sección vuelve a su principio. No cambia `bindings.value`. |
 | Hover y pulsado | En cada destino, el indicador se sombrea (`bottom-nav-item.<situación>.indicator.bg.hover` y `.active`). |
@@ -105,17 +108,16 @@ La barra no tiene estado deshabilitado: una sección a la que no se puede ir no 
 
 - La barra se anuncia como un grupo de pestañas (rol `tablist`) con su nombre, `accessibility.label`: «Navegación principal» por defecto. Cada destino es una pestaña (`tab`) con su posición («2 de 5») y su estado, elegido o no.
 - El nombre de cada destino es su etiqueta; el icono es decorativo. Con CounterBadge, su `accessibility.countLabel` se lee detrás («Mi cuenta, 2 avisos nuevos»).
-- El destino elegido se distingue por tres señales y no solo por el color: la píldora rellena, que da 3:1 o más contra la barra en Coppel Light y en Coppel Dark, en reposo, con el cursor y al pulsar (WCAG 1.4.11, tabla de abajo); el icono encima, y la etiqueta en seminegrita (600 frente a 400). La píldora cumple sola: las otras dos señales se suman, no la sostienen. El color de la etiqueta elegida y el de las demás dan 1,26:1 entre sí: solo por el color no se distinguirían.
+- El destino elegido se distingue por tres señales, y una no es de color: la etiqueta en seminegrita (600 frente a 400), el icono y la etiqueta en azul, y la píldora detrás del icono. La píldora es un fondo suave que no llega a 3:1 contra la barra (tabla de abajo): no basta para decir cuál es el elegido, y por eso nunca va sola. El icono y la etiqueta, que son lo que hay que leer, dan 4,5:1 o más. El color de la etiqueta elegida y el de las demás dan 1,26:1 entre sí: solo por el color no se distinguirían.
 - Contraste, con la fórmula de WCAG 2.2 (control: #767676 sobre blanco da 4,54:1), sobre `bottom-nav.bg`:
 
 | Texto o gráfico | Coppel Light | Coppel Dark |
 |---|---|---|
 | Etiqueta e icono sin elegir (`text.body.secondary`) | 8,86 | 6,62 |
 | Etiqueta elegida (`action.secondary.text.default`) | 7,01 | 6,40 |
-| Píldora elegida contra la barra, en reposo (`action.secondary.border.default`) | 7,01 | 4,31 |
-| Píldora elegida contra la barra, con el cursor (`action.secondary.border.hover`) | 10,37 | 6,40 |
-| Píldora elegida contra la barra, al pulsar (`action.secondary.border.active`) | 13,82 | 9,07 |
-| Icono elegido sobre la píldora (`icon.inverse`), en reposo, con el cursor y al pulsar | 7,01 · 10,37 · 13,82 | 5,28 · 7,85 · 11,12 |
+| Píldora elegida contra la barra (`surface.selected`) | 1,50 | 1,45 |
+| Icono elegido sobre la píldora, en reposo, con el cursor y al pulsar | 4,68 · 6,92 · 6,51 | 9,25 · 13,11 · 11,93 |
+| Contador sobre la píldora, en reposo y al pulsar (`surface.notification.default`) | 5,08 · 3,59 | 7,35 · 5,18 |
 | Icono sin elegir sobre el sombreado pulsado (`surface.states.active-subtle`) | 4,18 | 6,74 |
 | Anillo de foco (`focus.color.default`) | 7,01 | 4,31 |
 
@@ -129,9 +131,9 @@ La barra no tiene estado deshabilitado: una sección a la que no se puede ir no 
 - 16/11/2026 · **Barra y destino, dos contratos.** Cada destino lleva icono, etiqueta, contador y su estado elegido, y la norma no tiene listas de objetos en `data`: el destino es un hijo con `partOf`, como el Radio del RadioGroup y el NavigationBarItem de Compose. La barra guarda el destino elegido en `bindings.value`, como el RadioGroup.
 - 16/11/2026 · **Una sola anatomía en Android y en iOS: la píldora de Material 3 también en iOS.** El mismo nombre promete el mismo aspecto, y la barra de pestañas clásica de iOS marca el destino solo con el tinte: el color de la etiqueta elegida y el de las demás dan 1,26:1, y eso es depender del color (WCAG 1.4.1). La píldora rellena es una señal de forma, y la barra de pestañas de iOS 26 ya enseña una cápsula detrás del elegido. Lo que cambia por sistema (zona segura, texto grande, cómo se pinta la barra) está en el documento de cada plataforma.
 - ~~16/11/2026 · La píldora, rellena de `action.primary.bg`: 7,01:1 en Light y 2,82:1 en Dark, apoyada en Dark en el icono y en la seminegrita.~~ Sustituida el mismo día por la siguiente: el responsable del sistema de diseño no la aceptó, porque un indicador de estado necesita 3:1 contra la barra él solo (WCAG 1.4.11) y la seminegrita no lo suple.
-- 16/11/2026 · **La píldora, rellena de `action.secondary.border` (decisión del responsable del sistema de diseño: 3:1 o más en los dos temas y en los tres estados).** Material 3 la pinta tonal, y el gris de producción (#F3F3F3) también lo era: `surface.selected` sobre la barra da 1,50:1 en Coppel Light y 1,29:1 en Coppel Dark. `action.primary.bg` da 2,82:1 en Dark en reposo, y aún menos con el cursor (1,94) y al pulsar (1,31), porque en Dark oscurece contra una barra oscura. `action.secondary.border` es el mismo azul de acción en Light (7,01, 10,37 y 13,82) y en Dark aclara en vez de oscurecer (4,31, 6,40 y 9,07): cumple en los seis casos sin un semántico nuevo. El icono, `icon.inverse`, el mismo en los tres estados: blanco en Light y azul marino en Dark, con 5,28:1 o más.
-- 16/11/2026 · **La píldora no es un IconButton.** No se compone, por la regla 31 leída al revés: lo que se pulsa es el destino entero, con su rol de pestaña y su foco, y un IconButton dentro sería un segundo control con su propio rol y su propio foco. Además no tiene su forma (una píldora más ancha que alta frente al círculo de `size.control.*`) y solo existe en el destino elegido. Con `action.primary.bg`, `dsdd-composicion-fuente.mjs` la emparejaba con `icon-button.primary` (6 de 6).
-- 16/11/2026 · **`action.secondary.border` y no `indicator.fill`, el relleno del paso actual del Stepper.** Los dos valen lo mismo en reposo (7,01 en Light y 4,31 en Dark), pero `indicator` no tiene cursor ni pulsado. El destino es un control, y sus tres estados salen de una sola familia de acción.
+- ~~16/11/2026 · **La píldora, rellena de `action.secondary.border` (decisión del responsable del sistema de diseño: 3:1 o más en los dos temas y en los tres estados).** Material 3 la pinta tonal, y el gris de producción (#F3F3F3) también lo era: `surface.selected` sobre la barra da 1,50:1 en Coppel Light y 1,29:1 en Coppel Dark. `action.primary.bg` da 2,82:1 en Dark en reposo, y aún menos con el cursor (1,94) y al pulsar (1,31), porque en Dark oscurece contra una barra oscura. `action.secondary.border` es el mismo azul de acción en Light (7,01, 10,37 y 13,82) y en Dark aclara en vez de oscurecer (4,31, 6,40 y 9,07): cumple en los seis casos sin un semántico nuevo. El icono, `icon.inverse`, el mismo en los tres estados: blanco en Light y azul marino en Dark, con 5,28:1 o más.~~ Sustituida el 15/12/2026: la píldora pasa a un azul claro.
+- 16/11/2026 · **La píldora no es un IconButton.** No se compone, por la regla 31 leída al revés: lo que se pulsa es el destino entero, con su rol de pestaña y su foco, y un IconButton dentro sería un segundo control con su propio rol y su propio foco. Además no tiene su forma (una píldora más ancha que alta frente al círculo de `size.control.*`) y solo existe en el destino elegido.
+- ~~16/11/2026 · **`action.secondary.border` y no `indicator.fill`, el relleno del paso actual del Stepper.** Los dos valen lo mismo en reposo (7,01 en Light y 4,31 en Dark), pero `indicator` no tiene cursor ni pulsado. El destino es un control, y sus tres estados salen de una sola familia de acción.~~ Sin objeto desde el 15/12/2026: la píldora ya no lleva un color de acción.
 - 16/11/2026 · **La etiqueta, a 12 (`font-size.label.sm`) y no a 8.** Producción la bajó a 8 px «para poder leer completa la palabra»: a ese tamaño no se lee en un teléfono. Se sube al tamaño de etiqueta del sistema, y el texto que no cabe se resuelve acortando la etiqueta, no encogiéndola (`openQuestions`).
 - 16/11/2026 · **La etiqueta elegida, en seminegrita (`font-weight.label`, 600), y las demás en 400.** Es la señal del estado que no depende del color.
 - 16/11/2026 · **El mismo icono en reposo y elegido.** La librería del DSDD no tiene la versión rellena de cada icono de los destinos, y el cambio ya lo dicen la píldora, el color y el peso.
@@ -142,3 +144,10 @@ La barra no tiene estado deshabilitado: una sección a la que no se puede ir no 
 - 16/11/2026 · **Las barras del sistema no son partes del componente.** La barra de navegación de Android y el indicador de inicio de iOS, que producción dibujaba dentro del componente, los pinta el sistema: el BottomNav se alarga por detrás y respeta su zona segura.
 - 16/11/2026 · Todas estas decisiones son propuesta de /dsdd. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
 - 17/11/2026 · **Norma 1.3.0 y convenciones de navegación** (CDS-T33). Los documentos de Android e iOS declaran sus cuatro convenciones: sin título, cómo se vuelve (y qué hace pulsar el destino elegido), sin título grande y sin menú. En iOS 26 la píldora se queda: lo que cambia por plataforma es el comportamiento, no el aspecto.
+- 15/12/2026 · **La píldora del elegido, en azul claro (`surface.selected`)** (decisión del responsable del DSDD, CDS-T76). Rellena de azul de acción pesaba más que el
+  resto de la barra, y el contador rojo se perdía encima, a 1,09:1 en Coppel Light; ahora da 5,08:1. Sustituye a la regla de los 3:1 del 16/11/2026: la
+  píldora baja a 1,50:1 y 1,45:1 contra la barra, y el elegido lo dicen el icono y la etiqueta en azul y la etiqueta en seminegrita. Se descarta quitarla:
+  el cambio de color solo, como en producción, deja la diferencia en 1,26:1.
+- 15/12/2026 · **Los nombres de los destinos los decide el producto** (decisión del responsable del DSDD, CDS-T76); la guía da la regla: una o dos palabras, en una línea,
+  iguales en las dos apps y en el título de su pantalla. Con cinco destinos, cada uno deja 64 dp a su nombre en un teléfono de 360.
+- 15/12/2026 · **Con el cursor, un destino sin elegir va en gris (`surface.background.subtle`)** (CDS-T76): el azul claro que llevaba es ahora el del elegido.

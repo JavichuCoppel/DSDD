@@ -104,6 +104,30 @@
   /* Texto e icono con el cursor encima. */
   --action-danger-text-hover: var(--color-base-white);
   /* Fondo pulsado. */
+  --action-inverse-bg-active: var(--color-blue-500);
+  /* Fondo en reposo. Transparente: esta variante no lo pinta. */
+  --action-inverse-bg-default: var(--color-base-transparent);
+  /* Fondo deshabilitado. Transparente: esta variante no lo pinta. */
+  --action-inverse-bg-disabled: var(--color-base-transparent);
+  /* Fondo con el cursor encima. */
+  --action-inverse-bg-hover: var(--color-blue-600);
+  /* Borde pulsado. */
+  --action-inverse-border-active: var(--color-base-white);
+  /* Borde en reposo. */
+  --action-inverse-border-default: var(--color-base-white);
+  /* Borde deshabilitado. */
+  --action-inverse-border-disabled: var(--color-grey-700);
+  /* Borde con el cursor encima. */
+  --action-inverse-border-hover: var(--color-base-white);
+  /* Texto e icono pulsado. */
+  --action-inverse-text-active: var(--color-base-white);
+  /* Texto e icono en reposo. */
+  --action-inverse-text-default: var(--color-base-white);
+  /* Texto e icono deshabilitado. */
+  --action-inverse-text-disabled: var(--color-grey-600);
+  /* Texto e icono con el cursor encima. */
+  --action-inverse-text-hover: var(--color-base-white);
+  /* Fondo pulsado. */
   --action-neutral-bg-active: var(--color-grey-200);
   /* Fondo en reposo. Transparente: esta variante no lo pinta. */
   --action-neutral-bg-default: var(--color-base-transparent);
@@ -538,15 +562,15 @@
   --bottom-nav-item-selected-focus-ring: var(--focus-color-default);
   /* Peso de la etiqueta del destino elegido: la señal que no depende del color. */
   --bottom-nav-item-selected-font-weight: var(--font-weight-label);
-  /* Borde pulsado. */
-  --bottom-nav-item-selected-indicator-bg-active: var(--action-secondary-border-active);
-  /* Borde en reposo. */
-  --bottom-nav-item-selected-indicator-bg-default: var(--action-secondary-border-default);
-  /* Borde con el cursor encima. */
-  --bottom-nav-item-selected-indicator-bg-hover: var(--action-secondary-border-hover);
-  --bottom-nav-item-selected-indicator-icon-active: var(--icon-inverse);
-  --bottom-nav-item-selected-indicator-icon-default: var(--icon-inverse);
-  --bottom-nav-item-selected-indicator-icon-hover: var(--icon-inverse);
+  --bottom-nav-item-selected-indicator-bg-active: var(--surface-states-active-subtle);
+  --bottom-nav-item-selected-indicator-bg-default: var(--surface-selected);
+  --bottom-nav-item-selected-indicator-bg-hover: var(--surface-selected);
+  /* Texto e icono pulsado. */
+  --bottom-nav-item-selected-indicator-icon-active: var(--action-secondary-text-active);
+  /* Texto e icono en reposo. */
+  --bottom-nav-item-selected-indicator-icon-default: var(--action-secondary-text-default);
+  /* Texto e icono con el cursor encima. */
+  --bottom-nav-item-selected-indicator-icon-hover: var(--action-secondary-text-hover);
   /* Texto e icono pulsado. */
   --bottom-nav-item-selected-label-text-active: var(--action-secondary-text-active);
   /* Texto e icono en reposo. */
@@ -561,7 +585,7 @@
   --bottom-nav-item-unselected-indicator-bg-active: var(--surface-states-active-subtle);
   /* Fondo en reposo. Transparente: esta variante no lo pinta. */
   --bottom-nav-item-unselected-indicator-bg-default: var(--action-tertiary-bg-default);
-  --bottom-nav-item-unselected-indicator-bg-hover: var(--surface-states-hover-subtle);
+  --bottom-nav-item-unselected-indicator-bg-hover: var(--surface-background-subtle);
   --bottom-nav-item-unselected-indicator-icon-active: var(--text-body-secondary);
   --bottom-nav-item-unselected-indicator-icon-default: var(--text-body-secondary);
   --bottom-nav-item-unselected-indicator-icon-hover: var(--text-body-secondary);
@@ -743,6 +767,32 @@
   --button-secondary-border-hover: var(--action-secondary-border-hover);
   /* Color del anillo de foco. */
   --button-secondary-focus-ring: var(--focus-color-default);
+  /* Fondo pulsado. */
+  --button-secondary-inverse-bg-active: var(--action-inverse-bg-active);
+  /* Fondo en reposo. Transparente: esta variante no lo pinta. */
+  --button-secondary-inverse-bg-default: var(--action-inverse-bg-default);
+  /* Fondo deshabilitado. Transparente: esta variante no lo pinta. */
+  --button-secondary-inverse-bg-disabled: var(--action-inverse-bg-disabled);
+  /* Fondo con el cursor encima. */
+  --button-secondary-inverse-bg-hover: var(--action-inverse-bg-hover);
+  /* Borde pulsado. */
+  --button-secondary-inverse-border-active: var(--action-inverse-border-active);
+  /* Borde en reposo. */
+  --button-secondary-inverse-border-default: var(--action-inverse-border-default);
+  /* Borde deshabilitado. */
+  --button-secondary-inverse-border-disabled: var(--action-inverse-border-disabled);
+  /* Borde con el cursor encima. */
+  --button-secondary-inverse-border-hover: var(--action-inverse-border-hover);
+  /* Color del anillo de foco. */
+  --button-secondary-inverse-focus-ring: var(--focus-color-inverse);
+  /* Texto e icono pulsado. */
+  --button-secondary-inverse-text-active: var(--action-inverse-text-active);
+  /* Texto e icono en reposo. */
+  --button-secondary-inverse-text-default: var(--action-inverse-text-default);
+  /* Texto e icono deshabilitado. */
+  --button-secondary-inverse-text-disabled: var(--action-inverse-text-disabled);
+  /* Texto e icono con el cursor encima. */
+  --button-secondary-inverse-text-hover: var(--action-inverse-text-hover);
   /* Fondo pulsado. */
   --button-secondary-neutral-bg-active: var(--action-neutral-bg-active);
   /* Fondo en reposo. Transparente: esta variante no lo pinta. */
@@ -1817,6 +1867,7 @@
   --floating-action-button-transition-easing: var(--motion-easing-default);
   --focus-color-danger: var(--color-red-700);
   --focus-color-default: var(--color-blue-500);
+  --focus-color-inverse: var(--color-blue-300);
   --focus-color-neutral: var(--color-grey-600);
   /* Separación entre el control y su anillo de foco. */
   --focus-offset: 2px;
@@ -2056,6 +2107,31 @@
   --icon-button-size-sm-height: var(--size-control-sm);
   /* Lado del icono. */
   --icon-button-size-sm-icon-size: var(--size-icon-sm);
+  /* Fondo pulsado. */
+  --icon-button-tertiary-inverse-bg-active: var(--action-inverse-bg-active);
+  /* Fondo en reposo. Transparente: esta variante no lo pinta. */
+  --icon-button-tertiary-inverse-bg-default: var(--action-inverse-bg-default);
+  /* Fondo deshabilitado. Transparente: esta variante no lo pinta. */
+  --icon-button-tertiary-inverse-bg-disabled: var(--action-inverse-bg-disabled);
+  /* Fondo con el cursor encima. */
+  --icon-button-tertiary-inverse-bg-hover: var(--action-inverse-bg-hover);
+  /* Borde pulsado. Transparente: esta variante no lo pinta. */
+  --icon-button-tertiary-inverse-border-active: var(--action-tertiary-border-active);
+  /* Borde en reposo. Transparente: esta variante no lo pinta. */
+  --icon-button-tertiary-inverse-border-default: var(--action-tertiary-border-default);
+  /* Borde deshabilitado. Transparente: esta variante no lo pinta. */
+  --icon-button-tertiary-inverse-border-disabled: var(--action-tertiary-border-disabled);
+  /* Borde con el cursor encima. Transparente: esta variante no lo pinta. */
+  --icon-button-tertiary-inverse-border-hover: var(--action-tertiary-border-hover);
+  --icon-button-tertiary-inverse-focus-ring: var(--focus-color-inverse);
+  /* Texto e icono pulsado. */
+  --icon-button-tertiary-inverse-icon-active: var(--action-inverse-text-active);
+  /* Texto e icono en reposo. */
+  --icon-button-tertiary-inverse-icon-default: var(--action-inverse-text-default);
+  /* Texto e icono deshabilitado. */
+  --icon-button-tertiary-inverse-icon-disabled: var(--action-inverse-text-disabled);
+  /* Texto e icono con el cursor encima. */
+  --icon-button-tertiary-inverse-icon-hover: var(--action-inverse-text-hover);
   --icon-button-tertiary-neutral-bg-active: var(--surface-states-active-subtle);
   /* Fondo en reposo. Transparente: esta variante no lo pinta. */
   --icon-button-tertiary-neutral-bg-default: var(--action-tertiary-bg-default);
@@ -3608,7 +3684,7 @@
   --spot-accent-bancoppel: var(--color-sky-400);
   --spot-accent-coppel: var(--color-yellow-500);
   --spot-accent-max: var(--color-purple-500);
-  --stepper-gap-horizontal: var(--spacing-8);
+  --stepper-gap-horizontal: var(--spacing-12);
   --stepper-gap-vertical: var(--spacing-24);
   /* Grosor de borde de 2 px */
   --stepper-step-border-width: var(--border-width-2);
@@ -3633,10 +3709,12 @@
   --stepper-step-current-progress-dot: var(--indicator-fill);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --stepper-step-current-text-default: var(--text-body-inverse);
+  /* Texto corrido. */
+  --stepper-step-description-font-weight: var(--font-weight-body);
   --stepper-step-description-text-default: var(--text-body-secondary);
   --stepper-step-font-family: var(--typeface-body);
-  /* Texto corrido. */
-  --stepper-step-font-weight: var(--font-weight-body);
+  /* Texto de controles. */
+  --stepper-step-font-weight: var(--font-weight-label);
   --stepper-step-line-height: var(--line-height-body);
   /* Texto de controles. */
   --stepper-step-number-font-weight: var(--font-weight-label);
@@ -3651,6 +3729,7 @@
   --stepper-step-radius: var(--rounded-full);
   /* Cabeceras, estados vacíos, destacados. */
   --stepper-step-size-md-box: var(--size-icon-xl);
+  --stepper-step-size-md-content-offset: var(--spacing-4);
   /* Igual que typography.body.md. */
   --stepper-step-size-md-description-font-size: var(--font-size-body-md);
   /* Igual que typography.body.lg. */
@@ -3663,6 +3742,7 @@
   --stepper-step-size-md-progress-dot: var(--spacing-8);
   /* Por defecto: botones y navegación. */
   --stepper-step-size-sm-box: var(--size-icon-lg);
+  --stepper-step-size-sm-content-offset: var(--spacing-2);
   /* Igual que typography.body.sm. */
   --stepper-step-size-sm-description-font-size: var(--font-size-body-sm);
   /* Igual que typography.body.md. */
@@ -3747,18 +3827,21 @@
   --switch-line-height: var(--line-height-body);
   /* 999 px es una convención para «píldora»: más que la mitad de cualquier alto, así que las esquinas quedan redondas del todo. No es una medida. */
   --switch-radius: var(--rounded-full);
+  --switch-size-lg-content-offset: var(--spacing-4);
   /* Igual que typography.body.lg. */
   --switch-size-lg-font-size: var(--font-size-body-lg);
   --switch-size-lg-gap: var(--spacing-16);
   --switch-size-lg-height: var(--spacing-32);
   --switch-size-lg-thumb: var(--spacing-24);
   --switch-size-lg-width: var(--spacing-56);
+  --switch-size-md-content-offset: var(--spacing-none);
   /* Igual que typography.body.lg. */
   --switch-size-md-font-size: var(--font-size-body-lg);
   --switch-size-md-gap: var(--spacing-12);
   --switch-size-md-height: var(--spacing-24);
   --switch-size-md-thumb: var(--spacing-16);
   --switch-size-md-width: var(--spacing-40);
+  --switch-size-sm-content-offset: var(--spacing-2);
   /* Igual que typography.body.md. */
   --switch-size-sm-font-size: var(--font-size-body-md);
   --switch-size-sm-gap: var(--spacing-8);
@@ -3816,9 +3899,9 @@
   --tab-selected-indicator-default: var(--action-secondary-border-default);
   /* Borde con el cursor encima. */
   --tab-selected-indicator-hover: var(--action-secondary-border-hover);
-  --tab-selected-text-active: var(--text-body-default);
-  --tab-selected-text-default: var(--text-body-default);
-  --tab-selected-text-hover: var(--text-body-default);
+  --tab-selected-text-active: var(--text-selected);
+  --tab-selected-text-default: var(--text-selected);
+  --tab-selected-text-hover: var(--text-selected);
   --tab-transition-duration: var(--motion-duration-fast);
   --tab-transition-easing: var(--motion-easing-default);
   --tab-unselected-bg-active: var(--surface-states-active-subtle);
@@ -4237,6 +4320,7 @@
   --text-promotion-deep: var(--color-red-700);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --text-promotion-default: var(--color-base-white);
+  --text-selected: var(--color-blue-600);
   --text-states-active: var(--color-blue-400);
   --text-states-error-deep: var(--color-red-700);
   --text-states-error-default: var(--color-red-500);
@@ -4256,12 +4340,11 @@
   --toast-content-gap: var(--spacing-4);
   --toast-content-offset: var(--spacing-2);
   --toast-edge-offset: var(--spacing-16);
+  --toast-error-bg-default: var(--surface-inverse-default);
+  --toast-error-border-default: var(--surface-inverse-default);
+  --toast-error-icon-default: var(--icon-states-error-inverse);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
-  --toast-error-bg-default: var(--surface-raised);
-  /* Borde de error */
-  --toast-error-border-default: var(--border-states-error-default);
-  --toast-error-icon-default: var(--icon-states-error-strong);
-  --toast-error-text-default: var(--text-body-default);
+  --toast-error-text-default: var(--text-body-inverse);
   --toast-font-family: var(--typeface-body);
   /* Igual que typography.body.md. */
   --toast-font-size: var(--font-size-body-md);
@@ -4270,12 +4353,11 @@
   --toast-gap: var(--spacing-8);
   /* Por defecto: botones y navegación. */
   --toast-icon-size: var(--size-icon-lg);
+  --toast-info-bg-default: var(--surface-inverse-default);
+  --toast-info-border-default: var(--surface-inverse-default);
+  --toast-info-icon-default: var(--icon-states-information-inverse);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
-  --toast-info-bg-default: var(--surface-raised);
-  /* Borde informativo */
-  --toast-info-border-default: var(--border-states-information-default);
-  --toast-info-icon-default: var(--icon-states-information-strong);
-  --toast-info-text-default: var(--text-body-default);
+  --toast-info-text-default: var(--text-body-inverse);
   /* Toast y notificación. */
   --toast-layer: var(--layer-toast);
   --toast-line-height: var(--line-height-body);
@@ -4287,27 +4369,26 @@
   --toast-padding-vertical: var(--spacing-12);
   --toast-radius: var(--rounded-sm);
   --toast-shadow: var(--elevation-high);
+  --toast-success-bg-default: var(--surface-inverse-default);
+  --toast-success-border-default: var(--surface-inverse-default);
+  --toast-success-icon-default: var(--icon-states-success-inverse);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
-  --toast-success-bg-default: var(--surface-raised);
-  /* Borde de éxito */
-  --toast-success-border-default: var(--border-states-success-default);
-  --toast-success-icon-default: var(--icon-states-success-strong);
-  --toast-success-text-default: var(--text-body-default);
+  --toast-success-text-default: var(--text-body-inverse);
   --toast-title-font-family: var(--typeface-heading);
   /* Igual que typography.body.lg. */
   --toast-title-font-size: var(--font-size-body-lg);
   /* Énfasis dentro del texto. */
   --toast-title-font-weight: var(--font-weight-emphasis);
   --toast-title-line-height: var(--line-height-heading);
-  --toast-title-text-default: var(--text-heading-default);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
+  --toast-title-text-default: var(--text-heading-inverse);
   --toast-transition-duration: var(--motion-duration-base);
   --toast-transition-easing: var(--motion-easing-enter);
+  --toast-warning-bg-default: var(--surface-inverse-default);
+  --toast-warning-border-default: var(--surface-inverse-default);
+  --toast-warning-icon-default: var(--icon-states-warning-inverse);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
-  --toast-warning-bg-default: var(--surface-raised);
-  /* Borde de advertencia */
-  --toast-warning-border-default: var(--border-states-warning-default);
-  --toast-warning-icon-default: var(--icon-states-warning-strong);
-  --toast-warning-text-default: var(--text-body-default);
+  --toast-warning-text-default: var(--text-body-inverse);
   --tooltip-arrow-size: var(--spacing-8);
   --tooltip-bg-default: var(--surface-inverse-default);
   --tooltip-font-family: var(--typeface-body);
@@ -4727,6 +4808,30 @@
   --action-danger-text-disabled: var(--color-grey-500);
   /* Texto e icono con el cursor encima. */
   --action-danger-text-hover: var(--color-base-white);
+  /* Fondo pulsado. */
+  --action-inverse-bg-active: var(--color-blue-300);
+  /* Fondo en reposo. Transparente: esta variante no lo pinta. */
+  --action-inverse-bg-default: var(--color-base-transparent);
+  /* Fondo deshabilitado. Transparente: esta variante no lo pinta. */
+  --action-inverse-bg-disabled: var(--color-base-transparent);
+  /* Fondo con el cursor encima. */
+  --action-inverse-bg-hover: var(--color-blue-200);
+  /* Borde pulsado. */
+  --action-inverse-border-active: var(--color-navy-600);
+  /* Borde en reposo. */
+  --action-inverse-border-default: var(--color-navy-600);
+  /* Borde deshabilitado. */
+  --action-inverse-border-disabled: var(--color-grey-400);
+  /* Borde con el cursor encima. */
+  --action-inverse-border-hover: var(--color-navy-600);
+  /* Texto e icono pulsado. */
+  --action-inverse-text-active: var(--color-navy-600);
+  /* Texto e icono en reposo. */
+  --action-inverse-text-default: var(--color-navy-600);
+  /* Texto e icono deshabilitado. */
+  --action-inverse-text-disabled: var(--color-grey-500);
+  /* Texto e icono con el cursor encima. */
+  --action-inverse-text-hover: var(--color-navy-600);
   /* Fondo pulsado. */
   --action-neutral-bg-active: var(--color-grey-700);
   /* Fondo en reposo. Transparente: esta variante no lo pinta. */
@@ -5162,15 +5267,15 @@
   --bottom-nav-item-selected-focus-ring: var(--focus-color-default);
   /* Peso de la etiqueta del destino elegido: la señal que no depende del color. */
   --bottom-nav-item-selected-font-weight: var(--font-weight-label);
-  /* Borde pulsado. */
-  --bottom-nav-item-selected-indicator-bg-active: var(--action-secondary-border-active);
-  /* Borde en reposo. */
-  --bottom-nav-item-selected-indicator-bg-default: var(--action-secondary-border-default);
-  /* Borde con el cursor encima. */
-  --bottom-nav-item-selected-indicator-bg-hover: var(--action-secondary-border-hover);
-  --bottom-nav-item-selected-indicator-icon-active: var(--icon-inverse);
-  --bottom-nav-item-selected-indicator-icon-default: var(--icon-inverse);
-  --bottom-nav-item-selected-indicator-icon-hover: var(--icon-inverse);
+  --bottom-nav-item-selected-indicator-bg-active: var(--surface-states-active-subtle);
+  --bottom-nav-item-selected-indicator-bg-default: var(--surface-selected);
+  --bottom-nav-item-selected-indicator-bg-hover: var(--surface-selected);
+  /* Texto e icono pulsado. */
+  --bottom-nav-item-selected-indicator-icon-active: var(--action-secondary-text-active);
+  /* Texto e icono en reposo. */
+  --bottom-nav-item-selected-indicator-icon-default: var(--action-secondary-text-default);
+  /* Texto e icono con el cursor encima. */
+  --bottom-nav-item-selected-indicator-icon-hover: var(--action-secondary-text-hover);
   /* Texto e icono pulsado. */
   --bottom-nav-item-selected-label-text-active: var(--action-secondary-text-active);
   /* Texto e icono en reposo. */
@@ -5185,7 +5290,7 @@
   --bottom-nav-item-unselected-indicator-bg-active: var(--surface-states-active-subtle);
   /* Fondo en reposo. Transparente: esta variante no lo pinta. */
   --bottom-nav-item-unselected-indicator-bg-default: var(--action-tertiary-bg-default);
-  --bottom-nav-item-unselected-indicator-bg-hover: var(--surface-states-hover-subtle);
+  --bottom-nav-item-unselected-indicator-bg-hover: var(--surface-background-subtle);
   --bottom-nav-item-unselected-indicator-icon-active: var(--text-body-secondary);
   --bottom-nav-item-unselected-indicator-icon-default: var(--text-body-secondary);
   --bottom-nav-item-unselected-indicator-icon-hover: var(--text-body-secondary);
@@ -5367,6 +5472,32 @@
   --button-secondary-border-hover: var(--action-secondary-border-hover);
   /* Color del anillo de foco. */
   --button-secondary-focus-ring: var(--focus-color-default);
+  /* Fondo pulsado. */
+  --button-secondary-inverse-bg-active: var(--action-inverse-bg-active);
+  /* Fondo en reposo. Transparente: esta variante no lo pinta. */
+  --button-secondary-inverse-bg-default: var(--action-inverse-bg-default);
+  /* Fondo deshabilitado. Transparente: esta variante no lo pinta. */
+  --button-secondary-inverse-bg-disabled: var(--action-inverse-bg-disabled);
+  /* Fondo con el cursor encima. */
+  --button-secondary-inverse-bg-hover: var(--action-inverse-bg-hover);
+  /* Borde pulsado. */
+  --button-secondary-inverse-border-active: var(--action-inverse-border-active);
+  /* Borde en reposo. */
+  --button-secondary-inverse-border-default: var(--action-inverse-border-default);
+  /* Borde deshabilitado. */
+  --button-secondary-inverse-border-disabled: var(--action-inverse-border-disabled);
+  /* Borde con el cursor encima. */
+  --button-secondary-inverse-border-hover: var(--action-inverse-border-hover);
+  /* Color del anillo de foco. */
+  --button-secondary-inverse-focus-ring: var(--focus-color-inverse);
+  /* Texto e icono pulsado. */
+  --button-secondary-inverse-text-active: var(--action-inverse-text-active);
+  /* Texto e icono en reposo. */
+  --button-secondary-inverse-text-default: var(--action-inverse-text-default);
+  /* Texto e icono deshabilitado. */
+  --button-secondary-inverse-text-disabled: var(--action-inverse-text-disabled);
+  /* Texto e icono con el cursor encima. */
+  --button-secondary-inverse-text-hover: var(--action-inverse-text-hover);
   /* Fondo pulsado. */
   --button-secondary-neutral-bg-active: var(--action-neutral-bg-active);
   /* Fondo en reposo. Transparente: esta variante no lo pinta. */
@@ -6441,6 +6572,7 @@
   --floating-action-button-transition-easing: var(--motion-easing-default);
   --focus-color-danger: var(--color-red-400);
   --focus-color-default: var(--color-blue-300);
+  --focus-color-inverse: var(--color-blue-500);
   --focus-color-neutral: var(--color-grey-300);
   /* Separación entre el control y su anillo de foco. */
   --focus-offset: 2px;
@@ -6680,6 +6812,31 @@
   --icon-button-size-sm-height: var(--size-control-sm);
   /* Lado del icono. */
   --icon-button-size-sm-icon-size: var(--size-icon-sm);
+  /* Fondo pulsado. */
+  --icon-button-tertiary-inverse-bg-active: var(--action-inverse-bg-active);
+  /* Fondo en reposo. Transparente: esta variante no lo pinta. */
+  --icon-button-tertiary-inverse-bg-default: var(--action-inverse-bg-default);
+  /* Fondo deshabilitado. Transparente: esta variante no lo pinta. */
+  --icon-button-tertiary-inverse-bg-disabled: var(--action-inverse-bg-disabled);
+  /* Fondo con el cursor encima. */
+  --icon-button-tertiary-inverse-bg-hover: var(--action-inverse-bg-hover);
+  /* Borde pulsado. Transparente: esta variante no lo pinta. */
+  --icon-button-tertiary-inverse-border-active: var(--action-tertiary-border-active);
+  /* Borde en reposo. Transparente: esta variante no lo pinta. */
+  --icon-button-tertiary-inverse-border-default: var(--action-tertiary-border-default);
+  /* Borde deshabilitado. Transparente: esta variante no lo pinta. */
+  --icon-button-tertiary-inverse-border-disabled: var(--action-tertiary-border-disabled);
+  /* Borde con el cursor encima. Transparente: esta variante no lo pinta. */
+  --icon-button-tertiary-inverse-border-hover: var(--action-tertiary-border-hover);
+  --icon-button-tertiary-inverse-focus-ring: var(--focus-color-inverse);
+  /* Texto e icono pulsado. */
+  --icon-button-tertiary-inverse-icon-active: var(--action-inverse-text-active);
+  /* Texto e icono en reposo. */
+  --icon-button-tertiary-inverse-icon-default: var(--action-inverse-text-default);
+  /* Texto e icono deshabilitado. */
+  --icon-button-tertiary-inverse-icon-disabled: var(--action-inverse-text-disabled);
+  /* Texto e icono con el cursor encima. */
+  --icon-button-tertiary-inverse-icon-hover: var(--action-inverse-text-hover);
   --icon-button-tertiary-neutral-bg-active: var(--surface-states-active-subtle);
   /* Fondo en reposo. Transparente: esta variante no lo pinta. */
   --icon-button-tertiary-neutral-bg-default: var(--action-tertiary-bg-default);
@@ -8232,7 +8389,7 @@
   --spot-accent-bancoppel: var(--color-sky-400);
   --spot-accent-coppel: var(--color-yellow-500);
   --spot-accent-max: var(--color-purple-500);
-  --stepper-gap-horizontal: var(--spacing-8);
+  --stepper-gap-horizontal: var(--spacing-12);
   --stepper-gap-vertical: var(--spacing-24);
   /* Grosor de borde de 2 px */
   --stepper-step-border-width: var(--border-width-2);
@@ -8257,10 +8414,12 @@
   --stepper-step-current-progress-dot: var(--indicator-fill);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --stepper-step-current-text-default: var(--text-body-inverse);
+  /* Texto corrido. */
+  --stepper-step-description-font-weight: var(--font-weight-body);
   --stepper-step-description-text-default: var(--text-body-secondary);
   --stepper-step-font-family: var(--typeface-body);
-  /* Texto corrido. */
-  --stepper-step-font-weight: var(--font-weight-body);
+  /* Texto de controles. */
+  --stepper-step-font-weight: var(--font-weight-label);
   --stepper-step-line-height: var(--line-height-body);
   /* Texto de controles. */
   --stepper-step-number-font-weight: var(--font-weight-label);
@@ -8275,6 +8434,7 @@
   --stepper-step-radius: var(--rounded-full);
   /* Cabeceras, estados vacíos, destacados. */
   --stepper-step-size-md-box: var(--size-icon-xl);
+  --stepper-step-size-md-content-offset: var(--spacing-4);
   /* Igual que typography.body.md. */
   --stepper-step-size-md-description-font-size: var(--font-size-body-md);
   /* Igual que typography.body.lg. */
@@ -8287,6 +8447,7 @@
   --stepper-step-size-md-progress-dot: var(--spacing-8);
   /* Por defecto: botones y navegación. */
   --stepper-step-size-sm-box: var(--size-icon-lg);
+  --stepper-step-size-sm-content-offset: var(--spacing-2);
   /* Igual que typography.body.sm. */
   --stepper-step-size-sm-description-font-size: var(--font-size-body-sm);
   /* Igual que typography.body.md. */
@@ -8371,18 +8532,21 @@
   --switch-line-height: var(--line-height-body);
   /* 999 px es una convención para «píldora»: más que la mitad de cualquier alto, así que las esquinas quedan redondas del todo. No es una medida. */
   --switch-radius: var(--rounded-full);
+  --switch-size-lg-content-offset: var(--spacing-4);
   /* Igual que typography.body.lg. */
   --switch-size-lg-font-size: var(--font-size-body-lg);
   --switch-size-lg-gap: var(--spacing-16);
   --switch-size-lg-height: var(--spacing-32);
   --switch-size-lg-thumb: var(--spacing-24);
   --switch-size-lg-width: var(--spacing-56);
+  --switch-size-md-content-offset: var(--spacing-none);
   /* Igual que typography.body.lg. */
   --switch-size-md-font-size: var(--font-size-body-lg);
   --switch-size-md-gap: var(--spacing-12);
   --switch-size-md-height: var(--spacing-24);
   --switch-size-md-thumb: var(--spacing-16);
   --switch-size-md-width: var(--spacing-40);
+  --switch-size-sm-content-offset: var(--spacing-2);
   /* Igual que typography.body.md. */
   --switch-size-sm-font-size: var(--font-size-body-md);
   --switch-size-sm-gap: var(--spacing-8);
@@ -8440,9 +8604,9 @@
   --tab-selected-indicator-default: var(--action-secondary-border-default);
   /* Borde con el cursor encima. */
   --tab-selected-indicator-hover: var(--action-secondary-border-hover);
-  --tab-selected-text-active: var(--text-body-default);
-  --tab-selected-text-default: var(--text-body-default);
-  --tab-selected-text-hover: var(--text-body-default);
+  --tab-selected-text-active: var(--text-selected);
+  --tab-selected-text-default: var(--text-selected);
+  --tab-selected-text-hover: var(--text-selected);
   --tab-transition-duration: var(--motion-duration-fast);
   --tab-transition-easing: var(--motion-easing-default);
   --tab-unselected-bg-active: var(--surface-states-active-subtle);
@@ -8861,6 +9025,7 @@
   --text-promotion-deep: var(--color-red-300);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
   --text-promotion-default: var(--color-base-white);
+  --text-selected: var(--color-blue-200);
   --text-states-active: var(--color-blue-100);
   --text-states-error-deep: var(--color-red-200);
   --text-states-error-default: var(--color-red-400);
@@ -8880,12 +9045,11 @@
   --toast-content-gap: var(--spacing-4);
   --toast-content-offset: var(--spacing-2);
   --toast-edge-offset: var(--spacing-16);
+  --toast-error-bg-default: var(--surface-inverse-default);
+  --toast-error-border-default: var(--surface-inverse-default);
+  --toast-error-icon-default: var(--icon-states-error-inverse);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
-  --toast-error-bg-default: var(--surface-raised);
-  /* Borde de error */
-  --toast-error-border-default: var(--border-states-error-default);
-  --toast-error-icon-default: var(--icon-states-error-strong);
-  --toast-error-text-default: var(--text-body-default);
+  --toast-error-text-default: var(--text-body-inverse);
   --toast-font-family: var(--typeface-body);
   /* Igual que typography.body.md. */
   --toast-font-size: var(--font-size-body-md);
@@ -8894,12 +9058,11 @@
   --toast-gap: var(--spacing-8);
   /* Por defecto: botones y navegación. */
   --toast-icon-size: var(--size-icon-lg);
+  --toast-info-bg-default: var(--surface-inverse-default);
+  --toast-info-border-default: var(--surface-inverse-default);
+  --toast-info-icon-default: var(--icon-states-information-inverse);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
-  --toast-info-bg-default: var(--surface-raised);
-  /* Borde informativo */
-  --toast-info-border-default: var(--border-states-information-default);
-  --toast-info-icon-default: var(--icon-states-information-strong);
-  --toast-info-text-default: var(--text-body-default);
+  --toast-info-text-default: var(--text-body-inverse);
   /* Toast y notificación. */
   --toast-layer: var(--layer-toast);
   --toast-line-height: var(--line-height-body);
@@ -8911,27 +9074,26 @@
   --toast-padding-vertical: var(--spacing-12);
   --toast-radius: var(--rounded-sm);
   --toast-shadow: var(--elevation-high);
+  --toast-success-bg-default: var(--surface-inverse-default);
+  --toast-success-border-default: var(--surface-inverse-default);
+  --toast-success-icon-default: var(--icon-states-success-inverse);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
-  --toast-success-bg-default: var(--surface-raised);
-  /* Borde de éxito */
-  --toast-success-border-default: var(--border-states-success-default);
-  --toast-success-icon-default: var(--icon-states-success-strong);
-  --toast-success-text-default: var(--text-body-default);
+  --toast-success-text-default: var(--text-body-inverse);
   --toast-title-font-family: var(--typeface-heading);
   /* Igual que typography.body.lg. */
   --toast-title-font-size: var(--font-size-body-lg);
   /* Énfasis dentro del texto. */
   --toast-title-font-weight: var(--font-weight-emphasis);
   --toast-title-line-height: var(--line-height-heading);
-  --toast-title-text-default: var(--text-heading-default);
+  /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
+  --toast-title-text-default: var(--text-heading-inverse);
   --toast-transition-duration: var(--motion-duration-base);
   --toast-transition-easing: var(--motion-easing-enter);
+  --toast-warning-bg-default: var(--surface-inverse-default);
+  --toast-warning-border-default: var(--surface-inverse-default);
+  --toast-warning-icon-default: var(--icon-states-warning-inverse);
   /* Blanco puro: texto sobre los rellenos de acción y fondo de las superficies elevadas. */
-  --toast-warning-bg-default: var(--surface-raised);
-  /* Borde de advertencia */
-  --toast-warning-border-default: var(--border-states-warning-default);
-  --toast-warning-icon-default: var(--icon-states-warning-strong);
-  --toast-warning-text-default: var(--text-body-default);
+  --toast-warning-text-default: var(--text-body-inverse);
   --tooltip-arrow-size: var(--spacing-8);
   --tooltip-bg-default: var(--surface-inverse-default);
   --tooltip-font-family: var(--typeface-body);

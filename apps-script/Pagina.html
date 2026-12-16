@@ -265,6 +265,7 @@ h2.sec-tarjetas { font-size:19px; margin:8px 0 4px }
 .vp-marca-cont { top:50%; left:-40px; transform:translateY(-50%) }
 .vp-marca::after { content:attr(data-n) }
 .vp { background:#fff; border:1px solid var(--linea); border-radius:14px; padding:20px }
+.vp-invertida { display:inline-flex; padding:16px; border-radius:8px }
 .vp-lienzo { min-height:150px; display:flex; align-items:center; justify-content:center }
 .vp-app { background:#F9FAFD }
 .movil { width:260px; margin:0 auto; background:#fff; border:8px solid #161616; border-radius:34px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.12) }
@@ -1431,6 +1432,12 @@ function iniciar() {
   // Un <th scope="col">; si ordena, toda la celda responde, lleva aria-sort en la ordenada y la flecha detrás del título.
   function enLista(b) { if (!b || b.getAttribute('role') !== 'listitem') return b; var l = document.createElement('div'); l.setAttribute('role', 'list'); l.style.display = 'contents'; l.appendChild(b); return l; }
   function pintarPieza(id, f) { var fn = PINTORES[id]; return fn ? fn.pintar(id, f) : ((D.componentes || {})[id] || {}).tipografico ? pintarTexto(id, f) : pintarBoton(id, f); }
+  // Una variante `*-inverse` (Button, IconButton) solo se ve sobre la superficie invertida: en la vista previa va sobre una muestra de ella
+  // (CDS-T76, 15/12/2026). Dentro de otro componente, como el Toast, la superficie la pone él
+  function sobreInvertida(b, variante) {
+    if (!b || !/-inverse$/.test(variante || '')) return b;
+    var s = document.createElement('div'); s.className = 'vp-invertida'; s.style.background = color(T['surface.inverse.default']) || ''; s.appendChild(b); return s;
+  }
   // Lo que responde al cursor y al pulsar (INTERACCIONES de Nucleo.gs, en D.componentes): cada parte toma el token .hover con el
   // cursor encima y .active al pulsar, y al salir vuelve a lo que tenía. Los tokens se toman al pintar, con el tema elegido.
   function interactuar(id, el, f) {
@@ -1515,6 +1522,7 @@ function iniciar() {
     var f = fn ? fn.leer(form) : { variant: form.variant.value, size: (form.size || {}).value || ((D.componentes || {})[id] || {}).talla || 'md', estado: (form.estado || {}).value || 'default', loading: !!(form.loading && form.loading.checked), startIcon: !!(form.startIcon && form.startIcon.checked), endIcon: !!(form.endIcon && form.endIcon.checked) };
     var b = pintarPieza(id, f);
     if (b) interactuar(id, b, { variant: f.variant || '', estado: f.estado || 'default', loading: !!f.loading, selected: !!f.selected });
+    b = sobreInvertida(b, f.variant);
     T = previo;
     lienzo.textContent = ''; if (b) lienzo.appendChild(enLista(b));
   }
@@ -1539,7 +1547,7 @@ function iniciar() {
         var n = document.createElement('span'); n.className = 'vp-marca' + (k === 'container' ? ' vp-marca-cont' : ''); n.setAttribute('aria-hidden', 'true'); n.setAttribute('data-n', String(i + 1));
         dest.appendChild(n);
       });
-      el.appendChild(enLista(b));
+      el.appendChild(enLista(sobreInvertida(b, fp.variant)));
     });
   }
   [].forEach.call(document.querySelectorAll('[data-controles]'), function (form) {

@@ -1,6 +1,6 @@
 # CounterBadge · Web
 
-**Versión del contrato:** 0.3.0 · **Categoría:** status · **Responsable:** Equipo DSDD · **Estado en Web:** beta · **Tecnologías:** Chakra UI
+**Versión del contrato:** 0.3.1 · **Categoría:** status · **Responsable:** Equipo DSDD · **Estado en Web:** beta · **Tecnologías:** Chakra UI
 
 ## Propósito y alcance
 
@@ -61,7 +61,7 @@ number: 3
 ```
 
 1. **Ancla** (`anchor`): el icono o el IconButton que lleva el CounterBadge, o, en línea, la etiqueta a la que sigue; lo pone quien lo usa. Tiene el nombre accesible y, si se pulsa, el área táctil.
-2. **Indicador** (`indicator`): la píldora del número o el punto, en `counter-badge.<variante>.bg`, con `counter-badge.radius`. El número mide `counter-badge.number.height` de alto y al menos `counter-badge.number.min-width` de ancho, con `counter-badge.number.padding-horizontal` a los lados; el punto, `counter-badge.dot.size` de lado. Anclado, se coloca sobre la esquina superior final del icono del ancla, no de su área táctil: su borde inicial queda `counter-badge.<variante>.offset-x` hacia dentro del borde final del icono, y sobresale `counter-badge.<variante>.offset-y` por arriba. En línea, va detrás de la etiqueta, centrado en su alto, con la separación que fija el componente que lo lleva (`tab.gap` en el Tab), en `counter-badge.inline.bg` y con la cifra en `counter-badge.inline.text`; los `offset-*` no se usan.
+2. **Indicador** (`indicator`): la píldora del número o el punto, en `counter-badge.<variante>.bg`, con `counter-badge.radius`. El número mide `counter-badge.number.height` de alto y al menos `counter-badge.number.min-width` de ancho, con `counter-badge.number.padding-horizontal` a los lados; el punto, `counter-badge.dot.size` de lado. Anclado, se coloca sobre la esquina superior final del icono del ancla, no de su área táctil: su borde inicial queda `counter-badge.<variante>.offset-x` hacia dentro del borde final del icono, y sobresale `counter-badge.<variante>.offset-y` por arriba. Ese borde no se mueve: con dos cifras o con «99+» la píldora crece hacia fuera y tapa del icono lo mismo que con una. En línea, va detrás de la etiqueta, centrado en su alto, con la separación que fija el componente que lo lleva (`tab.gap` en el Tab), en `counter-badge.inline.bg` y con la cifra en `counter-badge.inline.text`; los `offset-*` no se usan.
 3. **Número** (`number`): `data.count`, en `counter-badge.number.text`, centrado y en una línea, con `counter-badge.font-size` y `counter-badge.font-weight`. Por encima de `config.max`, el máximo seguido de «+».
 
 En un idioma que se lee de derecha a izquierda, la esquina final es la izquierda. El tamaño no se cambia a mano: la píldora solo crece a lo ancho con la cifra, y el punto mide siempre lo mismo.
@@ -233,7 +233,7 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.4.0 | 10/12/2026 | DsCounterBadge de @coppel/dsdd/componentes, con Float de Chakra UI v3 para el modo anchored; receta slotRecipes dsddCounterBadge |
+| Chakra UI | beta | 0.5.0 | 15/12/2026 | DsCounterBadge de @coppel/dsdd/componentes, sobre chakra.span, con la receta slotRecipes dsddCounterBadge |
 
 #### Cómo se llama cada parte del contrato
 
@@ -242,15 +242,16 @@ Estado en Web según el contrato: `beta`.
 | `componentId` | `data-testid` del indicador |
 | `data.count` | Prop `count` (número entero) |
 | `config.variant` | Prop `variant` (`number`, `dot`) |
-| `config.placement` | Prop `placement` (`anchored`, `inline`): con `inline` no usa `Float` y va en la línea del texto |
+| `config.placement` | Prop `placement` (`anchored`, `inline`): con `inline` va en la línea del texto |
 | `config.max` | Prop `max`, por defecto 99 |
 | `accessibility.label` | Prop `accessibilityLabel`: texto en un `VisuallyHidden` dentro del elemento que recibe el foco (el botón del ancla) |
 
 #### Solo en esta plataforma
 
-- El ancla son los `children` de `DsCounterBadge`: un icono o un `DsIconButton`. El indicador se coloca con `Float` (`placement="top-end"`) y el desplazamiento de los tokens `counter-badge.<variante>.offset-x` y `offset-y`, medidos desde la caja del icono y no desde la del botón.
-- Con `dir="rtl"`, `top-end` pasa a la izquierda sin cambiar nada.
-- En línea (`placement="inline"`), el indicador es un `span` en el flujo del texto, detrás de la etiqueta, con `verticalAlign: middle`; sin `children` ni `Float`, y el `accessibilityLabel` va en un `VisuallyHidden` dentro del elemento que recibe el foco (la pestaña).
+- El ancla son los `children` de `DsCounterBadge`: un icono o un `DsIconButton`. El componente mide el icono que lleva dentro (el primer `svg` o `img`), no la caja del botón, y coloca el indicador en absoluto: empieza `counter-badge.<variante>.offset-x` antes del final del icono, sobresale `offset-y` por arriba y crece hacia fuera. Vuelve a medir si el ancla o el icono cambian de tamaño; sin icono, usa la caja del ancla.
+- El indicador no recibe el clic (`pointer-events: none`): pulsar sobre él pulsa el ancla.
+- Con `dir="rtl"`, la esquina final es la izquierda y la píldora crece hacia ese lado, sin cambiar nada.
+- En línea (`placement="inline"`), el indicador es un `span` en el flujo del texto, detrás de la etiqueta, con `verticalAlign: middle`; sin `children`, y el `accessibilityLabel` va en un `VisuallyHidden` dentro del elemento que recibe el foco (la pestaña).
 
 #### Área táctil y texto
 
@@ -345,6 +346,10 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 18/11/2026 · **Las novedades se vacían al verlas; lo que cuenta lo que hay, no** (CDS-T46; contrastado con Material 3 y Apple HIG). Cuándo pasa `data.count` a 0 lo decide el producto, no el componente: los avisos, al abrirlos; el carrito, solo cuando cambia lo que lleva.
 - ~~18/11/2026 · **Junto a un texto no va un CounterBadge** (CDS-T46; contrastado con Material 3 y Atlassian). Su rojo de aviso, junto a una categoría de filtros, diría «aviso» donde solo hay selecciones: la cifra va en el texto, entre paréntesis, como en el Tag.~~ Sustituida el 20/11/2026 por la siguiente: sigue en pie para los filtros, y deja de valer para una etiqueta que nombra una vista.
 - 20/11/2026 · **El CounterBadge puede ir en línea, detrás de una etiqueta** (`config.placement` `inline`; decisión del responsable del DSDD para el Tabs, CDS-T54, que cierra el «CounterBadge sin ancla» pendiente desde el 16/11/2026, CDS-T32), como hacen Material 3 en sus pestañas y Spectrum. El argumento del 18/11 era el color: el rojo de aviso junto a un texto dice «aviso» donde no lo hay. Se resuelve con el color, no prohibiendo el sitio: en línea la píldora es neutra (`counter-badge.inline.*`, `surface.background.primary` con la cifra en `text.body.default`), porque la etiqueta ya nombra lo que se cuenta («Opiniones 128») y contar lo que hay no es avisar. Anclado sigue siendo del color de aviso. En línea solo hay cifra, sin punto, y no usa los `offset-*`: no hay icono del que medirlos. Los filtros siguen con la cifra entre paréntesis, como el Tag: allí la cifra son selecciones de la persona, no un recuento de la vista.
+- 15/12/2026 · **La píldora crece hacia fuera, también en Figma, en el site y en React** (CDS-T76). La posición ya era esta desde el 15/11/2026, pero
+  no se cumplía: en Figma crecía hacia el inicio y en React se centraba en la esquina del botón. Sobre un icono de 24 tapaba el 25 % con una cifra,
+  el 40 % con dos y el 50 % con «99+»; ahora, el 25 % con cualquiera. En la última acción del TopBar, «99+» llega justo al borde de la pantalla:
+  su icono queda a 16 de él, y la píldora sobresale 16 del icono. El gris es solo de la colocación en línea: cuenta, no avisa.
 
 ## Preguntas abiertas
 
@@ -359,10 +364,11 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.3.0 | 20/11/2026 | Beta | En línea detrás de una etiqueta (`config.placement` `inline`, prop `placement`), con la píldora neutra `counter-badge.inline.*`, para el Tab (CDS-T54) |
 | 0.4.0 | 10/12/2026 | Beta | Componente React DsCounterBadge (CDS-T116 F5): receta slotRecipes, Float para modo anchored, offset dinámico con useToken, forwardRef, historias Storybook y cobertura Chrome |
+| 0.5.0 | 15/12/2026 | Beta | El indicador se ancla al icono y crece hacia fuera; antes se centraba en la esquina del botón y tapaba el icono (CDS-T76). Deja de usar `Float` |
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/counter-badge/counter-badge.contrato.json`, con SHA-1 `f87af41a368d5870240e58d63235743f75383fc7`.
+Contenido íntegro de `componentes/counter-badge/counter-badge.contrato.json`, con SHA-1 `ea10aba6e82fba01d3e010cf5bbff04f035d4ec1`.
 
 ```json
 {
@@ -370,7 +376,7 @@ Contenido íntegro de `componentes/counter-badge/counter-badge.contrato.json`, c
   "schemaVersion": "1.0.0",
   "id": "counter-badge",
   "name": "CounterBadge",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "category": "status",
   "description": "Avisa de cuántos elementos o novedades hay en lo que acompaña, como el carrito, los avisos o las opiniones de una pestaña: con un número o un punto anclado a su icono, o con la cifra en línea detrás de su etiqueta.",
   "owner": "Equipo DSDD",
@@ -525,7 +531,7 @@ Contenido íntegro de `componentes/counter-badge/counter-badge.contrato.json`, c
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/counter-badge/counter-badge.contrato.json` | `f87af41a368d5870240e58d63235743f75383fc7` |
-| `componentes/counter-badge/counter-badge.guia.md` | `5e95833999a5665a7d4065b0adce14b416e3046b` |
-| `componentes/counter-badge/counter-badge.web.md` | `e94d74eb2c8ad5ca9c492b6ff93ad850c9e06152` |
+| `componentes/counter-badge/counter-badge.contrato.json` | `ea10aba6e82fba01d3e010cf5bbff04f035d4ec1` |
+| `componentes/counter-badge/counter-badge.guia.md` | `0c026f1039f56bb1548055081c0de9d20802b85b` |
+| `componentes/counter-badge/counter-badge.web.md` | `c508e67c42af06a45c0002a476b20f987821d7e2` |
 | `tokens/componentes/counter-badge.tokens.json` | `e0f049499156979e6e43ea6fa5c5c6ae65dd65c9` |

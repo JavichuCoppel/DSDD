@@ -62,3 +62,4 @@ import { DsTabs } from '@coppel/dsdd/componentes'
 |---|---|---|---|
 | 0.1.0 | 20/11/2026 | Beta | Primera versión, desde el `.Tab` de producción, con el CounterBadge en línea |
 | 0.2.0 | 15/12/2026 | Beta | El componente React del paquete: `DsTabs.Tab`, sobre el `Tabs.Trigger` de Chakra, con el `DsCounterBadge` en línea y `max` 999 (CDS-T116 F5, tanda T4). La etiqueta y el contador son props (`label`, `count`, `countLabel`), no hijos; `countLabel` es el `aria-label` de la cifra, que el lector lee detrás de la etiqueta |
+| 0.2.1 | 15/12/2026 | Beta | La etiqueta de la pestaña elegida, en `text.selected` (CDS-T76). Cambia el token, no el código |

@@ -1,6 +1,6 @@
 # Switch · Android
 
-**Versión del contrato:** 0.2.1 · **Categoría:** inputs · **Responsable:** Equipo DSDD · **Estado en Android:** beta · **Tecnologías:** Jetpack Compose
+**Versión del contrato:** 0.2.2 · **Categoría:** inputs · **Responsable:** Equipo DSDD · **Estado en Android:** beta · **Tecnologías:** Jetpack Compose
 
 ## Propósito y alcance
 
@@ -57,7 +57,7 @@ checked helper: Etiqueta
 ```
 
 1. **Contenedor** (`container`): la fila entera. Se pulsa en cualquier punto, no solo en el carril.
-2. **Etiqueta** (`label`): `data.label`, en `switch.label.text`, al principio de la fila. Con `config.labelHidden` no se ve.
+2. **Etiqueta** (`label`): `data.label`, en `switch.label.text`, al principio de la fila. Con `config.labelHidden` no se ve. Baja `switch.size.<tamaño>.content-offset`, para que su primera línea quede a la altura del carril.
 3. **Carril** (`track`): la píldora, con `switch.<situación>.bg`, `switch.<situación>.border`, `switch.radius` y `switch.border-width`, separada de la etiqueta por `switch.size.<tamaño>.gap`.
 4. **Pulgar** (`thumb`): el círculo, en `switch.<situación>.thumb`, a `switch.thumb-inset` del borde. A la izquierda apagado y a la derecha activado.
 5. **Texto de ayuda** (`helper-text`): opcional, con `data.helperText`. Va debajo de la etiqueta, alineado con ella.
@@ -211,16 +211,19 @@ checked disabled: Compartir datos
 | `switch.size.sm.thumb` | dimension | `spacing.12` | 12px | 12px | Diámetro del pulgar. |
 | `switch.size.sm.gap` | dimension | `spacing.8` | 8px | 8px | Separación entre la etiqueta y el carril. |
 | `switch.size.sm.font-size` | dimension | `font-size.body.md` | 14px | 14px | Etiqueta. |
+| `switch.size.sm.content-offset` | dimension | `spacing.2` | 2px | 2px | Lo que baja el texto para alinear su primera línea con el carril. |
 | `switch.size.md.width` | dimension | `spacing.40` | 40px | 40px | — |
 | `switch.size.md.height` | dimension | `spacing.24` | 24px | 24px | — |
 | `switch.size.md.thumb` | dimension | `spacing.16` | 16px | 16px | — |
 | `switch.size.md.gap` | dimension | `spacing.12` | 12px | 12px | — |
 | `switch.size.md.font-size` | dimension | `font-size.body.lg` | 16px | 16px | — |
+| `switch.size.md.content-offset` | dimension | `spacing.none` | 0px | 0px | — |
 | `switch.size.lg.width` | dimension | `spacing.56` | 56px | 56px | — |
 | `switch.size.lg.height` | dimension | `spacing.32` | 32px | 32px | — |
 | `switch.size.lg.thumb` | dimension | `spacing.24` | 24px | 24px | — |
 | `switch.size.lg.gap` | dimension | `spacing.16` | 16px | 16px | — |
 | `switch.size.lg.font-size` | dimension | `font-size.body.lg` | 16px | 16px | — |
+| `switch.size.lg.content-offset` | dimension | `spacing.4` | 4px | 4px | — |
 | `switch.thumb-inset` | dimension | `spacing.4` | 4px | 4px | Separación entre el pulgar y el borde exterior del carril, en los dos extremos. |
 | `switch.helper-font-size` | dimension | `font-size.body.sm` | 12px | 12px | Texto de ayuda. |
 | `switch.text-gap` | dimension | `spacing.2` | 2px | 2px | Separación entre la etiqueta y el texto de ayuda. |
@@ -371,7 +374,7 @@ Sus propiedades salen del contrato con las reglas de `scripts/dsdd-figma-spec-co
 
 Si el máster se aparta de estas reglas, la diferencia se declara en el `informe-figma.md` del componente: manda el máster, y esta tabla no se corrige a mano.
 
-Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `switch`: 58 variables, una por token de «Tokens autorizados». Nunca a un semántico ni a un valor suelto.
+Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variables de la colección `Componentes`, grupo `switch`: 61 variables, una por token de «Tokens autorizados». Nunca a un semántico ni a un valor suelto.
 
 ## Pruebas
 
@@ -392,6 +395,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 14/11/2026 · Sin halo detrás del pulgar: el cambio de color del contorno, del pulgar y del relleno se ve en los dos temas, y el halo del Checkbox casi no se ve en Coppel Dark.
 - 14/11/2026 · El texto de la documentación de Android que hablaba de «Text Fields», de «Checkbox», de ribbons y de rango de precios es de otras plantillas y no se migra.
 - 14/11/2026 · Todas estas decisiones son propuesta de /dsdd, a petición del responsable del sistema de diseño. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
+- 15/12/2026 · **Es de marca en las dos apps, no el interruptor del sistema** (CDS-T76), como todo componente desde el 29/11/2026: al sistema solo va lo que pinta el sistema operativo.
 
 ## Preguntas abiertas
 
@@ -406,7 +410,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/switch/switch.contrato.json`, con SHA-1 `b4c33d709c52af794078306c33fff570eeb02394`.
+Contenido íntegro de `componentes/switch/switch.contrato.json`, con SHA-1 `c67660632777733acc64fed48652e5a06711d8ed`.
 
 ```json
 {
@@ -414,7 +418,7 @@ Contenido íntegro de `componentes/switch/switch.contrato.json`, con SHA-1 `b4c3
   "schemaVersion": "1.0.0",
   "id": "switch",
   "name": "Switch",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "category": "inputs",
   "description": "Activa o desactiva un ajuste que surte efecto al momento, con su etiqueta y su texto de ayuda.",
   "owner": "Equipo DSDD",
@@ -583,7 +587,7 @@ Contenido íntegro de `componentes/switch/switch.contrato.json`, con SHA-1 `b4c3
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/switch/switch.contrato.json` | `b4c33d709c52af794078306c33fff570eeb02394` |
-| `componentes/switch/switch.guia.md` | `514fb6f894a1ff41e7f626cafe1ecd49eed5337e` |
+| `componentes/switch/switch.contrato.json` | `c67660632777733acc64fed48652e5a06711d8ed` |
+| `componentes/switch/switch.guia.md` | `559c4742fa6fad0267a3c913dc7eddae17a35eeb` |
 | `componentes/switch/switch.android.md` | `e019236289829ae526780ca1b04ddc0b13813b8f` |
-| `tokens/componentes/switch.tokens.json` | `935fc742912eaf34b0cc4eb71e73643a771c397e` |
+| `tokens/componentes/switch.tokens.json` | `b375b375145b26b2037110e77223974c4a1f981c` |

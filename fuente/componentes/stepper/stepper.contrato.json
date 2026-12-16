@@ -3,7 +3,7 @@
   "schemaVersion": "1.0.0",
   "id": "stepper",
   "name": "Stepper",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "category": "status",
   "description": "Indica en qué paso de un proceso de varios pasos está la persona, cuáles ha completado y cuáles le faltan. No se pulsa: informa.",
   "owner": "Equipo DSDD",

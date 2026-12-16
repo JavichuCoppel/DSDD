@@ -42,6 +42,7 @@ technologies:
 | `primary` | Configuración rellena, con los colores `button.primary.*` | Estilo relleno, con los colores `button.primary.*` |
 | `secondary` | Configuración con borde, borde y texto `button.secondary.*` | Estilo con borde, borde y texto `button.secondary.*` |
 | `secondary-neutral` | Configuración con borde, borde y texto `button.secondary-neutral.*` | Estilo con borde, borde y texto `button.secondary-neutral.*` |
+| `secondary-inverse` | Configuración con borde, borde y texto `button.secondary-inverse.*` | Estilo con borde, borde y texto `button.secondary-inverse.*` |
 | `tertiary` | Configuración sin fondo: solo el texto `button.tertiary.*` | Estilo de texto: solo el texto `button.tertiary.*` |
 | `danger` | Configuración rellena, con los colores `button.danger.*` | Estilo relleno, con los colores `button.danger.*` |
 

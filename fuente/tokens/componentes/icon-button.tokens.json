@@ -341,6 +341,80 @@
         }
       }
     },
+    "tertiary-inverse": {
+      "$description": "Acción de apoyo sobre una superficie invertida (surface.inverse.default), como cerrar un Toast: solo el icono, claro en Coppel Light y oscuro en Coppel Dark, con sombreado al responder.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.inverse.bg.default}",
+          "$description": "Fondo en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.inverse.bg.hover}",
+          "$description": "Fondo con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.inverse.bg.active}",
+          "$description": "Fondo pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.inverse.bg.disabled}",
+          "$description": "Fondo deshabilitado."
+        }
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.inverse.text.default}",
+          "$description": "Icono en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.inverse.text.hover}",
+          "$description": "Icono con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.inverse.text.active}",
+          "$description": "Icono pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.inverse.text.disabled}",
+          "$description": "Icono deshabilitado."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.default}",
+          "$description": "Borde en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.hover}",
+          "$description": "Borde con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.active}",
+          "$description": "Borde pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{action.tertiary.border.disabled}",
+          "$description": "Borde deshabilitado."
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{focus.color.inverse}",
+        "$description": "Anillo de foco con teclado."
+      }
+    },
     "danger": {
       "$description": "Acción destructiva: relleno rojo. Mismos semánticos que el Button danger.",
       "bg": {

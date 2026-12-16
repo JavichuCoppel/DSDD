@@ -133,6 +133,40 @@ object DsTokens {
     /// Texto e icono con el cursor encima.
     val ActionDangerTextHover: Color = Color(0xFFFFFFFF)
     /// Fondo pulsado.
+    val ActionInverseBgActive: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
+    /// Fondo en reposo. Transparente: esta variante no lo pinta.
+    val ActionInverseBgDefault: Color = Color(0x00000000)
+    /// Fondo deshabilitado. Transparente: esta variante no lo pinta.
+    val ActionInverseBgDisabled: Color = Color(0x00000000)
+    /// Fondo con el cursor encima.
+    val ActionInverseBgHover: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFA1AFEF) else Color(0xFF1430A9)
+    /// Borde pulsado.
+    val ActionInverseBorderActive: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
+    /// Borde en reposo.
+    val ActionInverseBorderDefault: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
+    /// Borde deshabilitado.
+    val ActionInverseBorderDisabled: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFA0A0A0) else Color(0xFF4A4A4A)
+    /// Borde con el cursor encima.
+    val ActionInverseBorderHover: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
+    /// Texto e icono pulsado.
+    val ActionInverseTextActive: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
+    /// Texto e icono en reposo.
+    val ActionInverseTextDefault: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
+    /// Texto e icono deshabilitado.
+    val ActionInverseTextDisabled: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF8C8C8C) else Color(0xFF6B6B6B)
+    /// Texto e icono con el cursor encima.
+    val ActionInverseTextHover: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
+    /// Fondo pulsado.
     val ActionNeutralBgActive: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF4A4A4A) else Color(0xFFC9C9C9)
     /// Fondo en reposo. Transparente: esta variante no lo pinta.
@@ -663,17 +697,17 @@ object DsTokens {
     val BottomNavItemSelectedFocusRing: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
     val BottomNavItemSelectedIndicatorBgActive: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFCAD2F3) else Color(0xFF102375)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF102375) else Color(0xFFA1AFEF)
     val BottomNavItemSelectedIndicatorBgDefault: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF060A1E) else Color(0xFFCAD2F3)
     val BottomNavItemSelectedIndicatorBgHover: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFA1AFEF) else Color(0xFF1430A9)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF060A1E) else Color(0xFFCAD2F3)
     val BottomNavItemSelectedIndicatorIconActive: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFEBEEF9) else Color(0xFF102375)
     val BottomNavItemSelectedIndicatorIconDefault: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFA1AFEF) else Color(0xFF1C42E8)
     val BottomNavItemSelectedIndicatorIconHover: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFCAD2F3) else Color(0xFF1430A9)
     val BottomNavItemSelectedLabelTextActive: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFEBEEF9) else Color(0xFF102375)
     val BottomNavItemSelectedLabelTextDefault: Color
@@ -690,7 +724,7 @@ object DsTokens {
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF102375) else Color(0xFFA1AFEF)
     val BottomNavItemUnselectedIndicatorBgDefault: Color = Color(0x00000000)
     val BottomNavItemUnselectedIndicatorBgHover: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF0B1542) else Color(0xFFCAD2F3)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF1A1A1A) else Color(0xFFE3E3E3)
     val BottomNavItemUnselectedIndicatorIconActive: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFB5B5B5) else Color(0xFF4A4A4A)
     val BottomNavItemUnselectedIndicatorIconDefault: Color
@@ -871,6 +905,43 @@ object DsTokens {
     val ButtonPrimaryTextHover: Color = Color(0xFFFFFFFF)
     /// Esquinas: forma de píldora en los tres tamaños.
     val ButtonRadius = 999.dp
+    /// Fondo pulsado.
+    val ButtonSecondaryInverseBgActive: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
+    /// Fondo en reposo.
+    val ButtonSecondaryInverseBgDefault: Color = Color(0x00000000)
+    /// Fondo deshabilitado.
+    val ButtonSecondaryInverseBgDisabled: Color = Color(0x00000000)
+    /// Fondo con el cursor encima.
+    val ButtonSecondaryInverseBgHover: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFA1AFEF) else Color(0xFF1430A9)
+    /// Borde pulsado.
+    val ButtonSecondaryInverseBorderActive: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
+    /// Borde en reposo.
+    val ButtonSecondaryInverseBorderDefault: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
+    /// Borde deshabilitado.
+    val ButtonSecondaryInverseBorderDisabled: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFA0A0A0) else Color(0xFF4A4A4A)
+    /// Borde con el cursor encima.
+    val ButtonSecondaryInverseBorderHover: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
+    /// Color del anillo de foco.
+    val ButtonSecondaryInverseFocusRing: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF1C42E8) else Color(0xFF758BEC)
+    /// Texto e icono pulsado.
+    val ButtonSecondaryInverseTextActive: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
+    /// Texto e icono en reposo.
+    val ButtonSecondaryInverseTextDefault: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
+    /// Texto e icono deshabilitado.
+    val ButtonSecondaryInverseTextDisabled: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF8C8C8C) else Color(0xFF6B6B6B)
+    /// Texto e icono con el cursor encima.
+    val ButtonSecondaryInverseTextHover: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
     /// Fondo pulsado.
     val ButtonSecondaryNeutralBgActive: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF4A4A4A) else Color(0xFFC9C9C9)
@@ -1990,6 +2061,9 @@ object DsTokens {
     /// Anillo de foco de los controles de marca: 7,01:1 sobre blanco, 5,47:1 sobre el fondo de página y 4,24:1 sobre el fondo primario.
     val FocusColorDefault: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
+    /// Anillo de foco sobre una superficie invertida (surface.inverse.default): 5,28:1 en Coppel Light y 4,86:1 en Coppel Dark.
+    val FocusColorInverse: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF1C42E8) else Color(0xFF758BEC)
     /// Anillo de foco de los controles neutros: 5,33:1 sobre blanco, 4,15:1 sobre el fondo de página y 3,22:1 sobre el fondo primario.
     val FocusColorNeutral: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFB5B5B5) else Color(0xFF6B6B6B)
@@ -2284,6 +2358,39 @@ object DsTokens {
     val IconButtonSizeSmHeight = 32.dp
     /// Lado del icono.
     val IconButtonSizeSmIconSize = 16.dp
+    /// Fondo pulsado.
+    val IconButtonTertiaryInverseBgActive: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
+    /// Fondo en reposo.
+    val IconButtonTertiaryInverseBgDefault: Color = Color(0x00000000)
+    /// Fondo deshabilitado.
+    val IconButtonTertiaryInverseBgDisabled: Color = Color(0x00000000)
+    /// Fondo con el cursor encima.
+    val IconButtonTertiaryInverseBgHover: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFA1AFEF) else Color(0xFF1430A9)
+    /// Borde pulsado.
+    val IconButtonTertiaryInverseBorderActive: Color = Color(0x00000000)
+    /// Borde en reposo.
+    val IconButtonTertiaryInverseBorderDefault: Color = Color(0x00000000)
+    /// Borde deshabilitado.
+    val IconButtonTertiaryInverseBorderDisabled: Color = Color(0x00000000)
+    /// Borde con el cursor encima.
+    val IconButtonTertiaryInverseBorderHover: Color = Color(0x00000000)
+    /// Anillo de foco con teclado.
+    val IconButtonTertiaryInverseFocusRing: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF1C42E8) else Color(0xFF758BEC)
+    /// Icono pulsado.
+    val IconButtonTertiaryInverseIconActive: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
+    /// Icono en reposo.
+    val IconButtonTertiaryInverseIconDefault: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
+    /// Icono deshabilitado.
+    val IconButtonTertiaryInverseIconDisabled: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF8C8C8C) else Color(0xFF6B6B6B)
+    /// Icono con el cursor encima.
+    val IconButtonTertiaryInverseIconHover: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
     /// Fondo pulsado.
     val IconButtonTertiaryNeutralBgActive: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF102375) else Color(0xFFA1AFEF)
@@ -4291,11 +4398,11 @@ object DsTokens {
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
     val StepperStepCompleteLabelTextDefault: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFE3E3E3) else Color(0xFF081754)
-    /// Hueco entre el conector y cada indicador.
+    /// En columna: hueco entre el conector y cada indicador. En fila es stepper.gap.horizontal.
     val StepperStepConnectorGap = 4.dp
     /// Grosor del conector.
     val StepperStepConnectorWidth = 2.dp
-    /// Etiqueta del paso actual, en seminegrita: no depende del color.
+    /// Etiqueta del paso actual, con el mismo peso que las demás: lo distinguen su relleno y su número.
     val StepperStepCurrentFontWeight: FontWeight = FontWeight(600)
     val StepperStepCurrentBgDefault: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF758BEC) else Color(0xFF1C42E8)
@@ -4318,12 +4425,14 @@ object DsTokens {
     /// El número sobre el relleno.
     val StepperStepCurrentTextDefault: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
+    /// La descripción.
+    val StepperStepDescriptionFontWeight: FontWeight = FontWeight(400)
     /// La descripción del paso, en cualquier estado.
     val StepperStepDescriptionTextDefault: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFB5B5B5) else Color(0xFF4A4A4A)
     val StepperStepFontFamily: List<String> = listOf("Sharp Sans Disp No2", "Poppins", "Arial", "sans-serif")
-    /// Etiqueta de los pasos completados y pendientes, y descripción.
-    val StepperStepFontWeight: FontWeight = FontWeight(400)
+    /// Etiqueta de los pasos completados y pendientes: el nombre del paso pesa más que su descripción.
+    val StepperStepFontWeight: FontWeight = FontWeight(600)
     val StepperStepLineHeight: Float = 1.5f
     /// El número dentro del indicador.
     val StepperStepNumberFontWeight: FontWeight = FontWeight(600)
@@ -4345,6 +4454,7 @@ object DsTokens {
     /// El indicador es un círculo.
     val StepperStepRadius = 999.dp
     val StepperStepSizeMdBox = 32.dp
+    val StepperStepSizeMdContentOffset = 4.dp
     val StepperStepSizeMdDescriptionFontSize = 14.sp
     val StepperStepSizeMdFontSize = 16.sp
     val StepperStepSizeMdGap = 8.dp
@@ -4353,6 +4463,8 @@ object DsTokens {
     val StepperStepSizeMdProgressDot = 8.dp
     /// Diámetro del indicador.
     val StepperStepSizeSmBox = 24.dp
+    /// En columna: lo que baja el texto para alinear su primera línea con el indicador.
+    val StepperStepSizeSmContentOffset = 2.dp
     val StepperStepSizeSmDescriptionFontSize = 12.sp
     /// La etiqueta.
     val StepperStepSizeSmFontSize = 14.sp
@@ -4364,8 +4476,8 @@ object DsTokens {
     val StepperStepSizeSmNumberFontSize = 12.sp
     /// Diámetro del punto del avance: mayor que el grosor del conector, para que se vea.
     val StepperStepSizeSmProgressDot = 6.dp
-    /// En fila: entre la etiqueta de un paso y la del siguiente.
-    val StepperGapHorizontal = 8.dp
+    /// En fila: entre la etiqueta de un paso y la del siguiente, y a cada lado de la línea, entre ella y los dos círculos.
+    val StepperGapHorizontal = 12.dp
     /// En columna: entre el final de un paso (su etiqueta o su descripción) y el siguiente. El conector lo cruza.
     val StepperGapVertical = 24.dp
     val Stroke0 = 0.dp
@@ -4483,16 +4595,20 @@ object DsTokens {
     val SwitchLineHeight: Float = 1.5f
     /// Radio del carril y del pulgar: píldora y círculo.
     val SwitchRadius = 999.dp
+    val SwitchSizeLgContentOffset = 4.dp
     val SwitchSizeLgFontSize = 16.sp
     val SwitchSizeLgGap = 16.dp
     val SwitchSizeLgHeight = 32.dp
     val SwitchSizeLgThumb = 24.dp
     val SwitchSizeLgWidth = 56.dp
+    val SwitchSizeMdContentOffset = 0.dp
     val SwitchSizeMdFontSize = 16.sp
     val SwitchSizeMdGap = 12.dp
     val SwitchSizeMdHeight = 24.dp
     val SwitchSizeMdThumb = 16.dp
     val SwitchSizeMdWidth = 40.dp
+    /// Lo que baja el texto para alinear su primera línea con el carril.
+    val SwitchSizeSmContentOffset = 2.dp
     /// Etiqueta.
     val SwitchSizeSmFontSize = 14.sp
     /// Separación entre la etiqueta y el carril.
@@ -4579,13 +4695,13 @@ object DsTokens {
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFA1AFEF) else Color(0xFF1430A9)
     /// Etiqueta. Al pulsar.
     val TabSelectedTextActive: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFE3E3E3) else Color(0xFF081754)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFA1AFEF) else Color(0xFF1430A9)
     /// Etiqueta. En reposo.
     val TabSelectedTextDefault: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFE3E3E3) else Color(0xFF081754)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFA1AFEF) else Color(0xFF1430A9)
     /// Etiqueta. Con el cursor encima.
     val TabSelectedTextHover: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFE3E3E3) else Color(0xFF081754)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFA1AFEF) else Color(0xFF1430A9)
     /// Lo que tarda en cambiar el fondo, el color de la etiqueta y el indicador.
     val TabTransitionDurationMs: Int = 100
     /// Curva de esa transición.
@@ -5141,6 +5257,9 @@ object DsTokens {
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFFF8E85) else Color(0xFFA1221A)
     /// Texto sobre surface.promotion.default: 4,88:1.
     val TextPromotionDefault: Color = Color(0xFFFFFFFF)
+    /// Etiqueta de lo elegido cuando va sin relleno, como una pestaña: 4,5:1 o más sobre las tres superficies y sobre el sombreado del cursor y del pulsado, en los dos temas.
+    val TextSelected: Color
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFA1AFEF) else Color(0xFF1430A9)
     /// Texto en estado active
     val TextStatesActive: Color
         @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFCAD2F3) else Color(0xFF4866EA)
@@ -5191,18 +5310,18 @@ object DsTokens {
     val ToastContentOffset = 2.dp
     /// Separación entre el toast y el borde de la pantalla o de la barra que tenga al lado.
     val ToastEdgeOffset = 16.dp
-    /// Fondo.
+    /// Fondo: azul marino en Coppel Light y azul claro en Coppel Dark.
     val ToastErrorBgDefault: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF2E2E2E) else Color(0xFFFFFFFF)
-    /// Borde.
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFCDD7ED) else Color(0xFF081754)
+    /// Borde, del color del fondo: no se ve, y con los colores forzados del sistema dibuja el contorno.
     val ToastErrorBorderDefault: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFFF7269) else Color(0xFFFF594D)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFCDD7ED) else Color(0xFF081754)
     /// Icono del estado.
     val ToastErrorIconDefault: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFFF8E85) else Color(0xFFD43328)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFA1221A) else Color(0xFFFF8E85)
     /// Mensaje.
     val ToastErrorTextDefault: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFE3E3E3) else Color(0xFF081754)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
     /// Familia del mensaje y de la acción.
     val ToastFontFamily: List<String> = listOf("Sharp Sans Disp No2", "Poppins", "Arial", "sans-serif")
     /// Tamaño del mensaje y de la acción.
@@ -5213,18 +5332,18 @@ object DsTokens {
     val ToastGap = 8.dp
     /// Tamaño del icono del estado.
     val ToastIconSize = 24.dp
-    /// Fondo.
+    /// Fondo: azul marino en Coppel Light y azul claro en Coppel Dark.
     val ToastInfoBgDefault: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF2E2E2E) else Color(0xFFFFFFFF)
-    /// Borde.
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFCDD7ED) else Color(0xFF081754)
+    /// Borde, del color del fondo: no se ve, y con los colores forzados del sistema dibuja el contorno.
     val ToastInfoBorderDefault: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF1CA8F7) else Color(0xFF0594E8)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFCDD7ED) else Color(0xFF081754)
     /// Icono del estado.
     val ToastInfoIconDefault: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF6AC2F6) else Color(0xFF0778BB)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF075E8F) else Color(0xFF6AC2F6)
     /// Mensaje.
     val ToastInfoTextDefault: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFE3E3E3) else Color(0xFF081754)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
     /// Queda por encima del contenido, de un modal y de su velo; solo el tooltip queda encima.
     val ToastLayer: Float = 1700f
     /// Interlineado del mensaje y de la acción.
@@ -5241,18 +5360,18 @@ object DsTokens {
     val ToastRadius = 8.dp
     /// Sombra: el toast flota sobre el contenido.
     val ToastShadow: List<DsShadow> = listOf(DsShadow(0.dp, 8.dp, 16.dp, 0.dp, Color(0x4D000000), false))
-    /// Fondo.
+    /// Fondo: azul marino en Coppel Light y azul claro en Coppel Dark.
     val ToastSuccessBgDefault: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF2E2E2E) else Color(0xFFFFFFFF)
-    /// Borde.
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFCDD7ED) else Color(0xFF081754)
+    /// Borde, del color del fondo: no se ve, y con los colores forzados del sistema dibuja el contorno.
     val ToastSuccessBorderDefault: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF25E970) else Color(0xFF0ABF4F)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFCDD7ED) else Color(0xFF081754)
     /// Icono del estado.
     val ToastSuccessIconDefault: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF6DE99C) else Color(0xFF079E41)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF037F32) else Color(0xFF6DE99C)
     /// Mensaje.
     val ToastSuccessTextDefault: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFE3E3E3) else Color(0xFF081754)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
     /// Familia del título.
     val ToastTitleFontFamily: List<String> = listOf("Sharp Sans Disp No2", "Poppins", "Arial", "sans-serif")
     /// Tamaño del título.
@@ -5263,23 +5382,23 @@ object DsTokens {
     val ToastTitleLineHeight: Float = 1.3f
     /// Título.
     val ToastTitleTextDefault: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFE3E3E3) else Color(0xFF081754)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
     /// Duración de la entrada y la salida.
     val ToastTransitionDurationMs: Int = 200
     /// Curva de la entrada y la salida.
     val ToastTransitionEasing: Easing = CubicBezierEasing(0f, 0f, 0.58f, 1f)
-    /// Fondo.
+    /// Fondo: azul marino en Coppel Light y azul claro en Coppel Dark.
     val ToastWarningBgDefault: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF2E2E2E) else Color(0xFFFFFFFF)
-    /// Borde.
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFCDD7ED) else Color(0xFF081754)
+    /// Borde, del color del fondo: no se ve, y con los colores forzados del sistema dibuja el contorno.
     val ToastWarningBorderDefault: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFFFAE43) else Color(0xFFF3971B)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFCDD7ED) else Color(0xFF081754)
     /// Icono del estado.
     val ToastWarningIconDefault: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFFFC06B) else Color(0xFFCA7B12)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF9D5F0C) else Color(0xFFFFC06B)
     /// Mensaje.
     val ToastWarningTextDefault: Color
-        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFFE3E3E3) else Color(0xFF081754)
+        @Composable @ReadOnlyComposable get() = if (isSystemInDarkTheme()) Color(0xFF081754) else Color(0xFFFFFFFF)
     /// Alto de la flecha; su base mide el doble.
     val TooltipArrowSize = 8.dp
     /// Fondo del contenedor y de la flecha: la superficie invertida, azul marino en Coppel Light y azul muy claro en Coppel Dark.

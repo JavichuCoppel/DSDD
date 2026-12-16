@@ -66,7 +66,7 @@ export const historias = {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
         {variant.values.map((v) => (
           <div key={v}>
-            <p style={{ marginBottom: 8, fontSize: 12, color: '#666' }}>{v}</p>
+            <p style={{ marginBottom: 8, fontSize: 12, color: 'var(--dsdd-rotulo)' }}>{v}</p>
             {pintar({ ...a, variant: v, 'aria-label': a['aria-label'] || `Paginación ${v}` })}
           </div>
         ))}
@@ -80,7 +80,7 @@ export const historias = {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
         {[['Primera página', { page: 1 }], ['Página del medio', { page: 5 }], ['Última página', { page: 10 }], ['Página 2 deshabilitada', { itemDisabled: true }]].map(([t, extra]) => (
           <div key={t}>
-            <p style={{ marginBottom: 8, fontSize: 12, color: '#666' }}>{t}</p>
+            <p style={{ marginBottom: 8, fontSize: 12, color: 'var(--dsdd-rotulo)' }}>{t}</p>
             {pintar({ ...a, ...extra, 'aria-label': a['aria-label'] || `Paginación: ${t.toLowerCase()}` })}
           </div>
         ))}
@@ -93,7 +93,7 @@ export const historias = {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
         {size.values.map((s) => (
           <div key={s}>
-            <p style={{ marginBottom: 8, fontSize: 12, color: '#666' }}>{s}</p>
+            <p style={{ marginBottom: 8, fontSize: 12, color: 'var(--dsdd-rotulo)' }}>{s}</p>
             {pintar({ ...a, size: s, 'aria-label': a['aria-label'] || `Paginación ${s}` })}
           </div>
         ))}

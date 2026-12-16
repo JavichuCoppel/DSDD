@@ -32,7 +32,7 @@ technologies:
 ## Solo en esta plataforma
 
 - **Zona segura:** la barra se alarga por debajo, detrás del indicador de inicio, y sus destinos quedan encima de la zona segura: lo hace la propia barra de pestañas del sistema.
-- **iOS 26 y posteriores:** la barra de pestañas del sistema flota y pinta su propia cápsula detrás del destino elegido. Lo que se construye es la píldora del DSDD (`bottom-nav-item.selected.indicator.bg`, con su icono encima), porque es una de las tres señales del destino elegido que promete el contrato. La norma 1.3.0 lo decide: por plataforma cambian las convenciones, que son de comportamiento, y el aspecto sale de los tokens, igual en Android e iOS. La píldora se queda; si iOS 26 no deja pintarla sobre su barra, la barra se construye propia, y eso se confirma con desarrollo (CDS-T2).
+- **iOS 26 y posteriores:** la barra de pestañas del sistema flota y pinta su propia cápsula detrás del destino elegido. Lo que se construye es la píldora del DSDD (`bottom-nav-item.selected.indicator.bg`, con su icono encima), porque acompaña al icono y a la etiqueta en las señales del destino elegido que promete el contrato. La norma 1.3.0 lo decide: por plataforma cambian las convenciones, que son de comportamiento, y el aspecto sale de los tokens, igual en Android e iOS. La píldora se queda; si iOS 26 no deja pintarla sobre su barra, la barra se construye propia, y eso se confirma con desarrollo (CDS-T2).
 
 ## Convenciones de navegación
 
@@ -69,7 +69,7 @@ technologies:
 ```
 let tabs = DSBottomNavController(items: [
     DSBottomNavItem(value: "home", icon: .home, label: "Inicio"),
-    DSBottomNavItem(value: "departments", icon: .mosaicView, label: "Departamentos"),
+    DSBottomNavItem(value: "store", icon: .mosaicView, label: "Tienda"),
     DSBottomNavItem(value: "credit", icon: .creditCoppelLogo, label: "Mi crédito"),
     DSBottomNavItem(value: "account", icon: .userProfile, label: "Mi cuenta", count: 2, countLabel: "2 avisos nuevos"),
     DSBottomNavItem(value: "menu", icon: .hamburguerMenu, label: "Menú"),
@@ -84,7 +84,7 @@ tabs.onReselect = { volverAlPrincipio($0) }
 ```
 DSBottomNav(selection: $seccion, onReselect: { volverAlPrincipio($0) }) {
     DSBottomNavItem(value: "home", icon: .home, label: "Inicio") { InicioView() }
-    DSBottomNavItem(value: "departments", icon: .mosaicView, label: "Departamentos") { DepartamentosView() }
+    DSBottomNavItem(value: "store", icon: .mosaicView, label: "Tienda") { TiendaView() }
     DSBottomNavItem(value: "credit", icon: .creditCoppelLogo, label: "Mi crédito") { CreditoView() }
     DSBottomNavItem(value: "account", icon: .userProfile, label: "Mi cuenta", count: 2, countLabel: "2 avisos nuevos") { CuentaView() }
     DSBottomNavItem(value: "menu", icon: .hamburguerMenu, label: "Menú") { MenuView() }
@@ -98,3 +98,4 @@ DSBottomNav(selection: $seccion, onReselect: { volverAlPrincipio($0) }) {
 |---|---|---|---|
 | 0.1.0 | 16/11/2026 | Beta | Primera versión, propuesta de /dsdd |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.3.0 | 15/12/2026 | Beta | La píldora del destino elegido, en `surface.selected`, con el icono y la etiqueta en azul (CDS-T76). Cambian los tokens, no el código |

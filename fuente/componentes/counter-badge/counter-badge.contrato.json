@@ -3,7 +3,7 @@
   "schemaVersion": "1.0.0",
   "id": "counter-badge",
   "name": "CounterBadge",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "category": "status",
   "description": "Avisa de cuántos elementos o novedades hay en lo que acompaña, como el carrito, los avisos o las opiniones de una pestaña: con un número o un punto anclado a su icono, o con la cifra en línea detrás de su etiqueta.",
   "owner": "Equipo DSDD",

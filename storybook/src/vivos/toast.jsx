@@ -11,6 +11,9 @@ const persistent = de(contrato, 'config', 'persistent')
 const showIcon = de(contrato, 'config', 'showIcon')
 const dismissible = de(contrato, 'config', 'dismissible')
 
+// El mensaje de cada tipo, los de los ejemplos de la guía
+const MENSAJES = { info: 'Tu pedido ya va en camino', success: 'Guardamos tu dirección', error: 'No pudimos guardar tu dirección', warning: 'Agregaste la última pieza' }
+
 function aviso(a, extra = {}) {
   const { message, title, actionLabel, variant: v, persistent: p, showIcon: si, dismissible: d, open, duration, onClose, onActionPress } = { ...a, ...extra }
   return (
@@ -85,7 +88,7 @@ export const historias = {
   Variantes: {
     render: (a) => (
       <div style={{ minHeight: 240, display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: 16 }}>
-        {variant.values.map((v) => <ConEstado key={v} a={a} texto={`Mostrar ${v}`} extra={{ variant: v }} />)}
+        {variant.values.map((v) => <ConEstado key={v} a={a} texto={`Mostrar ${v}`} extra={{ variant: v, message: MENSAJES[v] }} />)}
         <DsToastRegion />
       </div>
     ),

@@ -4,6 +4,102 @@ Lo escribe `npm run semver -- --escribir vX.Y.Z` antes de cada tag: qué cambió
 componente y subrutas del paquete) y qué versión exigía. La historia contada de cada versión está en Novedades
 (`fuente/paginas/empezar/novedades.md`).
 
+## v11.4.0 (16/12/2026)
+
+Desde v11.3.0; exigía MINOR.
+
+- MINOR · token nuevo: `button.secondary-inverse.bg.default`
+- MINOR · token nuevo: `button.secondary-inverse.bg.hover`
+- MINOR · token nuevo: `button.secondary-inverse.bg.active`
+- MINOR · token nuevo: `button.secondary-inverse.bg.disabled`
+- MINOR · token nuevo: `button.secondary-inverse.text.default`
+- MINOR · token nuevo: `button.secondary-inverse.text.hover`
+- MINOR · token nuevo: `button.secondary-inverse.text.active`
+- MINOR · token nuevo: `button.secondary-inverse.text.disabled`
+- MINOR · token nuevo: `button.secondary-inverse.border.default`
+- MINOR · token nuevo: `button.secondary-inverse.border.hover`
+- MINOR · token nuevo: `button.secondary-inverse.border.active`
+- MINOR · token nuevo: `button.secondary-inverse.border.disabled`
+- MINOR · token nuevo: `button.secondary-inverse.focus-ring`
+- MINOR · token nuevo: `icon-button.tertiary-inverse.bg.default`
+- MINOR · token nuevo: `icon-button.tertiary-inverse.bg.hover`
+- MINOR · token nuevo: `icon-button.tertiary-inverse.bg.active`
+- MINOR · token nuevo: `icon-button.tertiary-inverse.bg.disabled`
+- MINOR · token nuevo: `icon-button.tertiary-inverse.icon.default`
+- MINOR · token nuevo: `icon-button.tertiary-inverse.icon.hover`
+- MINOR · token nuevo: `icon-button.tertiary-inverse.icon.active`
+- MINOR · token nuevo: `icon-button.tertiary-inverse.icon.disabled`
+- MINOR · token nuevo: `icon-button.tertiary-inverse.border.default`
+- MINOR · token nuevo: `icon-button.tertiary-inverse.border.hover`
+- MINOR · token nuevo: `icon-button.tertiary-inverse.border.active`
+- MINOR · token nuevo: `icon-button.tertiary-inverse.border.disabled`
+- MINOR · token nuevo: `icon-button.tertiary-inverse.focus-ring`
+- MINOR · token nuevo: `stepper-step.size.sm.content-offset`
+- MINOR · token nuevo: `stepper-step.size.md.content-offset`
+- MINOR · token nuevo: `stepper-step.description-font-weight`
+- MINOR · token nuevo: `switch.size.sm.content-offset`
+- MINOR · token nuevo: `switch.size.md.content-offset`
+- MINOR · token nuevo: `switch.size.lg.content-offset`
+- MINOR · token nuevo: `text.selected`
+- MINOR · token nuevo: `action.inverse.bg.default`
+- MINOR · token nuevo: `action.inverse.bg.hover`
+- MINOR · token nuevo: `action.inverse.bg.active`
+- MINOR · token nuevo: `action.inverse.bg.disabled`
+- MINOR · token nuevo: `action.inverse.text.default`
+- MINOR · token nuevo: `action.inverse.text.hover`
+- MINOR · token nuevo: `action.inverse.text.active`
+- MINOR · token nuevo: `action.inverse.text.disabled`
+- MINOR · token nuevo: `action.inverse.border.default`
+- MINOR · token nuevo: `action.inverse.border.hover`
+- MINOR · token nuevo: `action.inverse.border.active`
+- MINOR · token nuevo: `action.inverse.border.disabled`
+- MINOR · token nuevo: `focus.color.inverse`
+- MINOR · button: `variant` gana el valor `secondary-inverse`
+- MINOR · icon-button: `variant` gana el valor `tertiary-inverse`
+- PATCH · valor cambiado: `bottom-nav-item.unselected.indicator.bg.hover`
+- PATCH · valor cambiado: `bottom-nav-item.selected.indicator.bg.default`
+- PATCH · valor cambiado: `bottom-nav-item.selected.indicator.bg.hover`
+- PATCH · valor cambiado: `bottom-nav-item.selected.indicator.bg.active`
+- PATCH · valor cambiado: `bottom-nav-item.selected.indicator.icon.default`
+- PATCH · valor cambiado: `bottom-nav-item.selected.indicator.icon.hover`
+- PATCH · valor cambiado: `bottom-nav-item.selected.indicator.icon.active`
+- PATCH · valor cambiado: `stepper-step.font-weight`
+- PATCH · valor cambiado: `stepper.gap.horizontal`
+- PATCH · valor cambiado: `tab.selected.text.default`
+- PATCH · valor cambiado: `tab.selected.text.hover`
+- PATCH · valor cambiado: `tab.selected.text.active`
+- PATCH · valor cambiado: `toast.info.bg.default`
+- PATCH · valor cambiado: `toast.info.border.default`
+- PATCH · valor cambiado: `toast.info.icon.default`
+- PATCH · valor cambiado: `toast.info.text.default`
+- PATCH · valor cambiado: `toast.success.bg.default`
+- PATCH · valor cambiado: `toast.success.border.default`
+- PATCH · valor cambiado: `toast.success.icon.default`
+- PATCH · valor cambiado: `toast.success.text.default`
+- PATCH · valor cambiado: `toast.error.bg.default`
+- PATCH · valor cambiado: `toast.error.border.default`
+- PATCH · valor cambiado: `toast.error.icon.default`
+- PATCH · valor cambiado: `toast.error.text.default`
+- PATCH · valor cambiado: `toast.warning.bg.default`
+- PATCH · valor cambiado: `toast.warning.border.default`
+- PATCH · valor cambiado: `toast.warning.icon.default`
+- PATCH · valor cambiado: `toast.warning.text.default`
+- PATCH · valor cambiado: `toast.title.text.default`
+- PATCH · valor cambiado: `coppel-dark:text.selected`
+- PATCH · valor cambiado: `coppel-dark:action.inverse.bg.default`
+- PATCH · valor cambiado: `coppel-dark:action.inverse.bg.hover`
+- PATCH · valor cambiado: `coppel-dark:action.inverse.bg.active`
+- PATCH · valor cambiado: `coppel-dark:action.inverse.bg.disabled`
+- PATCH · valor cambiado: `coppel-dark:action.inverse.text.default`
+- PATCH · valor cambiado: `coppel-dark:action.inverse.text.hover`
+- PATCH · valor cambiado: `coppel-dark:action.inverse.text.active`
+- PATCH · valor cambiado: `coppel-dark:action.inverse.text.disabled`
+- PATCH · valor cambiado: `coppel-dark:action.inverse.border.default`
+- PATCH · valor cambiado: `coppel-dark:action.inverse.border.hover`
+- PATCH · valor cambiado: `coppel-dark:action.inverse.border.active`
+- PATCH · valor cambiado: `coppel-dark:action.inverse.border.disabled`
+- PATCH · valor cambiado: `coppel-dark:focus.color.inverse`
+
 ## v11.3.0 (15/12/2026)
 
 Desde v11.2.0; exigía MINOR.

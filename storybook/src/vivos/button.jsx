@@ -2,10 +2,10 @@
 import React from 'react'
 import { DsButton } from '@coppel/dsdd/componentes'
 import contrato from '@fuente/componentes/button/button.contrato.json'
-import { decoradores, Icono, control, de, Rejilla, anotar } from './comun.jsx'
+import { decoradores, Icono, control, de, Rejilla, anotar, sobreInvertida } from './comun.jsx'
 
 const variant = de(contrato, 'config', 'variant'), size = de(contrato, 'config', 'size')
-const pintar = ({ label, startIcon, endIcon, onClick, ...a }) => (
+const pintar = ({ label, startIcon, endIcon, onClick, ...a }) => sobreInvertida(a.variant,
   <DsButton {...a} onClick={(e) => { anotar('onPress'); onClick?.(e) }}>{startIcon ? <Icono nombre="add" /> : null}{label}{endIcon ? <Icono nombre="arrow-right" /> : null}</DsButton>
 )
 

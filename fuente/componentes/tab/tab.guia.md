@@ -32,7 +32,7 @@ un CounterBadge en línea.
 | Estado | Qué pasa |
 |---|---|
 | Sin elegir | `state.selected` en `false`: la etiqueta en `text.body.secondary`, sin fondo y sin indicador. |
-| Elegida | `state.selected` en `true`: la etiqueta en `text.body.default` y la línea del indicador debajo, del color de acción. Lo pone el Tabs con su `bindings.value`. |
+| Elegida | `state.selected` en `true`: la etiqueta en azul, en `text.selected`, y la línea del indicador debajo, del color de acción. Lo pone el Tabs con su `bindings.value`. |
 | Hover y pulsado | En toda la pestaña: aparece el sombreado (`tab.<situación>.bg.hover` y `.active`), la etiqueta sin elegir se oscurece y el indicador de la elegida se oscurece en Coppel Light y se aclara en Coppel Dark. |
 | Foco de teclado | El anillo `tab.<situación>.focus-ring`, de `tab.focus-ring.width`, por dentro de la pestaña, para que no lo corte la fila al desplazarse. |
 
@@ -50,9 +50,12 @@ No hay estado deshabilitado: si la vista no tiene nada, la pestaña sigue activa
 ## Decisiones
 
 - 20/11/2026 · Sale del `.Tab` de producción (`status=Active`, con el texto y la línea en `Colors/Interactive/Primary`, y `status=Default`, en `Colors/Text/Text-soft`), sin cursor, pulsado ni foco: aquí se añaden los tres.
-- 20/11/2026 · **La etiqueta elegida, más oscura y no azul; el azul, en la línea** (como Spectrum). Producción la pintaba en el azul de acción, y `action.secondary.text.default` se queda en 4,24:1 sobre `surface.background.primary` en Coppel Light: no llega al 4,5:1. Con `text.body.default` no baja de 7,85:1 en ningún fondo ni tema, y la línea del indicador, en `action.secondary.border.*`, da 3:1 o más contra las tres superficies (la regla del relleno de selección de /dsdd).
+- ~~20/11/2026 · **La etiqueta elegida, más oscura y no azul; el azul, en la línea** (como Spectrum). Producción la pintaba en el azul de acción, y `action.secondary.text.default` se queda en 4,24:1 sobre `surface.background.primary` en Coppel Light: no llega al 4,5:1. Con `text.body.default` no baja de 7,85:1 en ningún fondo ni tema, y la línea del indicador, en `action.secondary.border.*`, da 3:1 o más contra las tres superficies (la regla del relleno de selección de /dsdd).~~ Sustituida el 15/12/2026 por la última de esta lista.
 - 20/11/2026 · **El mismo peso elegida o no** (`font-weight.label`). Cambiar a seminegrita al elegir ensancha la pestaña y mueve las vecinas; la elegida ya tiene dos señales, el color y la línea.
 - 20/11/2026 · **Sin icono** (decisión del responsable del DSDD): la etiqueta ya nombra la vista. Web lo tenía en la v2.0 de producción.
 - 20/11/2026 · **El contador es un CounterBadge en línea** (decisión del responsable del DSDD, regla 31 de /dsdd): se pinta con sus tokens y la pestaña no los repite. Lleva `config.max` 999, para que «Opiniones 128» no se quede en «99+».
 - 20/11/2026 · **Se parece al PaginationItem sin elegir, y no es composición.** `dsdd-composicion-fuente.mjs` acerca `tab.selected` (7 de 7) y `tab.unselected` (6 de 7) a `pagination-item.unselected`: comparten el fondo transparente con el sombreado del cursor y del pulsado y el anillo de foco, que son los semánticos de cualquier pieza que se pulsa sin relleno. El PaginationItem es parte del Pagination (`partOf`), no una variante pública, y la regla 31 de /dsdd no cuenta como composición el parecido de semánticos entre familias.
 - 29/11/2026 · **También en iOS** (decisión del responsable del DSDD, CDS-T72): el Tabs de iOS deja de ser el control segmentado del sistema y la pestaña es la misma que en Android, con sus tokens y el CounterBadge en línea. Hasta hoy iOS iba en `not-applicable`.
+- 15/12/2026 · **La etiqueta elegida, en azul** (CDS-T76), como el destino elegido del BottomNav y como en producción. El problema del 20/11 era el tono, no el
+  azul: `text.selected` es un paso más oscuro que el azul de acción en Coppel Light y no baja de 4,88:1 en ningún fondo ni estado (6,40:1 en Coppel Dark).
+  Con la etiqueta sin elegir solo se llevan 1,17:1 y 1,04:1: lo que distingue a la elegida sin depender del color sigue siendo la línea.

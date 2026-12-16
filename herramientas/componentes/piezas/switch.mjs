@@ -119,8 +119,11 @@ export function receta(c, ref) {
     const translateChecked = `translateX(calc(${tw} - ${tt} - 2 * ${ti})) translateY(-50%)`
     size[s] = {
       root: { gap: ref(`${p}.gap`) },
+      // La primera línea de la etiqueta, a la altura del carril
+      textos: { paddingTop: ref(`${p}.content-offset`) },
       label: { fontSize: ref(`${p}.font-size`) },
-      carril: { width: tw, height: ref(`${p}.height`) },
+      // El carril sm mide menos que el área mínima de web (24 px, switch.web.md): se centra en ella, como en el máster de Figma
+      carril: { width: tw, height: ref(`${p}.height`), marginBlock: `max(0px, calc((24px - ${ref(`${p}.height`)}) / 2))` },
       pulgar: {
         width: tt,
         height: tt,

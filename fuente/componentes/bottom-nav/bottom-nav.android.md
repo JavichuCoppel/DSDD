@@ -92,7 +92,7 @@ DsBottomNav(
     modifier = Modifier.testTag("app-bottom-nav"),
 ) {
     DsBottomNavItem(value = "home", icon = DsIcons.Home, label = "Inicio")
-    DsBottomNavItem(value = "departments", icon = DsIcons.MosaicView, label = "Departamentos")
+    DsBottomNavItem(value = "store", icon = DsIcons.MosaicView, label = "Tienda")
     DsBottomNavItem(value = "credit", icon = DsIcons.CreditCoppelLogo, label = "Mi crédito")
     DsBottomNavItem(value = "account", icon = DsIcons.UserProfile, label = "Mi cuenta", count = 2, countLabel = "2 avisos nuevos")
     DsBottomNavItem(value = "menu", icon = DsIcons.HamburguerMenu, label = "Menú")
@@ -106,3 +106,4 @@ DsBottomNav(
 | 0.1.0 | 16/11/2026 | Beta | Primera versión, propuesta de /dsdd |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.2.1 | 09/12/2026 | Beta | Nombres de token del código de ejemplo, los que genera `herramientas/tokens` (CDS-T116, F3) |
+| 0.2.2 | 15/12/2026 | Beta | La píldora del destino elegido, en `surface.selected`, con el icono y la etiqueta en azul (CDS-T76). Cambian los tokens, no el código |

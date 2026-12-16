@@ -1,6 +1,6 @@
 # BottomNav · iOS
 
-**Versión del contrato:** 0.3.0 · **Categoría:** navigation · **Responsable:** Equipo DSDD · **Estado en iOS:** beta · **Tecnologías:** UIKit, SwiftUI
+**Versión del contrato:** 0.4.0 · **Categoría:** navigation · **Responsable:** Equipo DSDD · **Estado en iOS:** beta · **Tecnologías:** UIKit, SwiftUI
 
 ## Propósito y alcance
 
@@ -30,8 +30,9 @@ Esta spec se genera desde `componentes/bottom-nav/bottom-nav.contrato.json`, `co
 
 La barra principal de la app de Coppel, en las pantallas de primer nivel de cada sección:
 
-- **Cinco destinos:** Inicio, Departamentos, Mi crédito, Mi cuenta y Menú. Producción la documenta como variante (`items=5`), sin decir a quién se enseña.
-- **Cuatro destinos:** Inicio, Departamentos, Mi cuenta y Menú.
+- **Cinco destinos:** Inicio, Tienda, Mi crédito, Mi cuenta y Menú. Producción la documenta como variante (`items=5`), sin decir a quién se enseña, y llama
+  «Departamentos» al segundo, que con cinco destinos no cabe en una línea.
+- **Cuatro destinos:** Inicio, Tienda, Mi cuenta y Menú.
 - **Sin sesión iniciada:** el destino de la cuenta se llama «Iniciar sesión» y lleva a entrar; con la sesión, «Mi cuenta». Es la misma
   sección con otra etiqueta, que pone quien usa el componente (`data.label` del destino): no es una propiedad de la barra.
 - **Novedades en una sección:** su destino lleva un CounterBadge en el icono, el punto si basta con saber que hay algo nuevo.
@@ -43,6 +44,8 @@ Producción documenta estos usos: dar acceso directo a las secciones más import
 - La etiqueta dice la sección, clara y en lenguaje de la persona («Inicio», «Mi cuenta»), sin tecnicismos ni abreviaturas.
 - Una o dos palabras (`data.label` lleva `maxWords: 2`), solo la primera letra en mayúscula salvo los nombres de marca («Crédito Coppel»).
 - Nada genérico como «Más» u «Otras», ni en negativo.
+- La misma palabra en Android y en iOS, y la misma que el título de su pantalla: quien pulsa «Mi cuenta» llega a «Mi cuenta». Los nombres
+  los decide el equipo de producto; los de esta guía son ejemplos.
 - El icono acompaña a la etiqueta y es reconocible: la misma idea en las dos.
 - Lo más importante, en el centro o al principio; «Menú», al final.
 
@@ -166,7 +169,7 @@ El BottomNavItem no tiene variantes ni tamaños. Su situación la da la barra: e
 | **Parte** | **Clase** | **Está** | **Interactiva** | **Descripción** |
 |---|---|---|---|---|
 | `container` | container | Siempre | Sí | El destino entero: la columna con el indicador, el icono y la etiqueta. Se pulsa en cualquier punto, no solo en el icono. |
-| `indicator` | indicator | Siempre | No | La píldora detrás del icono. Rellena del color de acción en el destino elegido; en los demás es transparente y solo se ve con el cursor encima o al pulsar. |
+| `indicator` | indicator | Siempre | No | La píldora detrás del icono. De un azul claro en el destino elegido; en los demás es transparente y solo se ve con el cursor encima o al pulsar. |
 | `icon` | icon | Siempre | No | El icono de la sección, de la librería del DSDD, centrado en el indicador. Es decorativo: el destino se llama por su etiqueta. |
 | `counter` | indicator | Con `data.count` | No | Es un CounterBadge, number o dot según config.counterVariant, anclado a la esquina superior final del icono. Solo aparece con data.count mayor que 0. |
 | `label` | text | Siempre | No | El nombre de la sección, debajo del indicador, centrado y en una línea. En el destino elegido, en seminegrita. |
@@ -198,7 +201,7 @@ Ninguno: la persona no cambia ningún valor que guarde quien lo usa.
 
 | **Propiedad** | **Tipo** | **Valores** | **Por defecto** | **Obligatoria** | **Parte** | **Tokens** | **Descripción** |
 |---|---|---|---|---|---|---|---|
-| `selected` | boolean | — | `false` | No | `indicator` | `bottom-nav-item.selected.*` | Si es el destino de la sección que se ve: su data.value es el bindings.value del BottomNav. Lo pone la barra: no se cambia destino por destino. Se ve en tres señales a la vez: la píldora rellena, el icono y la etiqueta del color de acción y la etiqueta en seminegrita. |
+| `selected` | boolean | — | `false` | No | `indicator` | `bottom-nav-item.selected.*` | Si es el destino de la sección que se ve: su data.value es el bindings.value del BottomNav. Lo pone la barra: no se cambia destino por destino. Se ve en tres señales a la vez: la etiqueta en seminegrita, el icono y la etiqueta del color de acción y la píldora de azul claro. |
 
 ##### interactions · lo que pone la plataforma
 
@@ -232,8 +235,8 @@ Ninguna.
 | Estado | Qué pasa |
 |---|---|
 | Sin elegir | `state.selected` en `false`: indicador transparente, icono y etiqueta en `text.body.secondary`, etiqueta en 400. |
-| Elegido | `state.selected` en `true`: indicador en `bottom-nav-item.selected.indicator.bg`, con 3:1 o más contra la barra en los dos temas, icono en `bottom-nav-item.selected.indicator.icon` encima, etiqueta en el color de acción y en 600. Lo pone la barra con su `bindings.value`. |
-| Hover y pulsado | En todo el destino. El indicador toma `bottom-nav-item.<situación>.indicator.bg.hover` y `.active`: en el elegido se oscurece, y en los demás aparece el sombreado. |
+| Elegido | `state.selected` en `true`: indicador en `bottom-nav-item.selected.indicator.bg`, un azul claro, icono en `bottom-nav-item.selected.indicator.icon` encima, etiqueta en el color de acción y en 600. Lo pone la barra con su `bindings.value`. |
+| Hover y pulsado | En todo el destino. El indicador toma `bottom-nav-item.<situación>.indicator.bg.hover` y `.active`: en el elegido cambia el icono y, al pulsar, también la píldora; en los demás aparece el sombreado. |
 | Foco de teclado | El anillo `bottom-nav-item.<situación>.focus-ring`, de `bottom-nav-item.focus-ring.width`, alrededor del destino. |
 
 #### Accesibilidad
@@ -241,7 +244,7 @@ Ninguna.
 - Rol `tab`, con su estado, elegido o no, y su posición en la barra («2 de 5»). El nombre accesible es `data.label`; `accessibility.label` solo si tiene que ser distinto.
 - El icono es decorativo y no se anuncia. El CounterBadge no se anuncia aparte: su `accessibility.countLabel` se añade al nombre del destino («Mi cuenta, 2 avisos nuevos»).
 - Activar el destino con foco (`activate`) es pulsarlo: Intro o Espacio con teclado, y doble toque con el lector de pantalla.
-- El estado elegido no depende solo del color: la píldora rellena y la etiqueta en seminegrita. Los contrastes, en la guía del BottomNav.
+- El estado elegido no depende solo del color: la etiqueta pasa a seminegrita, y la píldora la acompaña. Los contrastes, en la guía del BottomNav.
 - Todo el destino responde al puntero: el área es la de la columna, nunca menor que la mínima de cada plataforma.
 - No se ha probado con lector de pantalla ni en dispositivo: esta guía no lo certifica.
 
@@ -259,7 +262,7 @@ Ninguna.
 | **Token** | **Tipo** | **Apunta a** | **Coppel Light** | **Coppel Dark** | **Descripción** |
 |---|---|---|---|---|---|
 | `bottom-nav-item.unselected.indicator.bg.default` | color | `action.tertiary.bg.default` | #000000 · 0 % | #000000 · 0 % | — |
-| `bottom-nav-item.unselected.indicator.bg.hover` | color | `surface.states.hover-subtle` | #CAD2F3 | #0B1542 | — |
+| `bottom-nav-item.unselected.indicator.bg.hover` | color | `surface.background.subtle` | #E3E3E3 | #1A1A1A | — |
 | `bottom-nav-item.unselected.indicator.bg.active` | color | `surface.states.active-subtle` | #A1AFEF | #102375 | — |
 | `bottom-nav-item.unselected.indicator.icon.default` | color | `text.body.secondary` | #4A4A4A | #B5B5B5 | — |
 | `bottom-nav-item.unselected.indicator.icon.hover` | color | `text.body.secondary` | #4A4A4A | #B5B5B5 | — |
@@ -268,12 +271,12 @@ Ninguna.
 | `bottom-nav-item.unselected.label.text.hover` | color | `text.body.secondary` | #4A4A4A | #B5B5B5 | — |
 | `bottom-nav-item.unselected.label.text.active` | color | `text.body.secondary` | #4A4A4A | #B5B5B5 | — |
 | `bottom-nav-item.unselected.focus-ring` | color | `focus.color.default` | #1C42E8 | #758BEC | Anillo de foco de teclado, alrededor del destino. |
-| `bottom-nav-item.selected.indicator.bg.default` | color | `action.secondary.border.default` | #1C42E8 | #758BEC | — |
-| `bottom-nav-item.selected.indicator.bg.hover` | color | `action.secondary.border.hover` | #1430A9 | #A1AFEF | — |
-| `bottom-nav-item.selected.indicator.bg.active` | color | `action.secondary.border.active` | #102375 | #CAD2F3 | — |
-| `bottom-nav-item.selected.indicator.icon.default` | color | `icon.inverse` | #FFFFFF | #081754 | — |
-| `bottom-nav-item.selected.indicator.icon.hover` | color | `icon.inverse` | #FFFFFF | #081754 | — |
-| `bottom-nav-item.selected.indicator.icon.active` | color | `icon.inverse` | #FFFFFF | #081754 | — |
+| `bottom-nav-item.selected.indicator.bg.default` | color | `surface.selected` | #CAD2F3 | #060A1E | — |
+| `bottom-nav-item.selected.indicator.bg.hover` | color | `surface.selected` | #CAD2F3 | #060A1E | — |
+| `bottom-nav-item.selected.indicator.bg.active` | color | `surface.states.active-subtle` | #A1AFEF | #102375 | — |
+| `bottom-nav-item.selected.indicator.icon.default` | color | `action.secondary.text.default` | #1C42E8 | #A1AFEF | — |
+| `bottom-nav-item.selected.indicator.icon.hover` | color | `action.secondary.text.hover` | #1430A9 | #CAD2F3 | — |
+| `bottom-nav-item.selected.indicator.icon.active` | color | `action.secondary.text.active` | #102375 | #EBEEF9 | — |
 | `bottom-nav-item.selected.label.text.default` | color | `action.secondary.text.default` | #1C42E8 | #A1AFEF | — |
 | `bottom-nav-item.selected.label.text.hover` | color | `action.secondary.text.hover` | #1430A9 | #CAD2F3 | — |
 | `bottom-nav-item.selected.label.text.active` | color | `action.secondary.text.active` | #102375 | #EBEEF9 | — |
@@ -398,6 +401,7 @@ Rellenos, trazos, radios, rellenos interiores y textos se enlazan a las variable
 - 16/11/2026 · El contador es un CounterBadge (regla 31): sus tokens no se repiten aquí. `config.counterVariant` es su `config.variant`, y por defecto `dot`, como dice la guía del CounterBadge para una pestaña de la barra de navegación.
 - 16/11/2026 · Sin estado deshabilitado: una sección a la que no se puede ir no es un destino. Material 3 lo admite; producción no lo tenía.
 - 16/11/2026 · Todas estas decisiones son propuesta de /dsdd. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
+- 15/12/2026 · **La píldora del elegido, en `surface.selected`, y su icono en azul** (decisión del responsable del DSDD, CDS-T76). Por qué y con qué contrastes, en las decisiones del BottomNav.
 
 #### Preguntas abiertas
 
@@ -409,10 +413,11 @@ Ninguna.
 |---|---|---|---|
 | 0.1.0 | 16/11/2026 | Beta | Primera versión, propuesta de /dsdd |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.3.0 | 15/12/2026 | Beta | Píldora del elegido en `surface.selected` e icono en azul (CDS-T76). Cambian los tokens, no el código |
 
 #### Contrato completo · JSON
 
-Contenido íntegro de `componentes/bottom-nav-item/bottom-nav-item.contrato.json`, con SHA-1 `f151df7fd34145264580d98995f1906b157a8fab`.
+Contenido íntegro de `componentes/bottom-nav-item/bottom-nav-item.contrato.json`, con SHA-1 `6d8cdf4ca799f8f572fb93a13cc431f9910b845d`.
 
 ```json
 {
@@ -420,7 +425,7 @@ Contenido íntegro de `componentes/bottom-nav-item/bottom-nav-item.contrato.json
   "schemaVersion": "1.1.0",
   "id": "bottom-nav-item",
   "name": "BottomNavItem",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "category": "navigation",
   "description": "Lleva a una sección principal de la app desde el BottomNav, con su icono y su etiqueta. Nunca se usa suelto: vive dentro de la barra, que es quien guarda el destino elegido.",
   "partOf": "bottom-nav",
@@ -445,7 +450,7 @@ Contenido íntegro de `componentes/bottom-nav-item/bottom-nav-item.contrato.json
       "name": "indicator",
       "kind": "indicator",
       "required": true,
-      "description": "La píldora detrás del icono. Rellena del color de acción en el destino elegido; en los demás es transparente y solo se ve con el cursor encima o al pulsar."
+      "description": "La píldora detrás del icono. De un azul claro en el destino elegido; en los demás es transparente y solo se ve con el cursor encima o al pulsar."
     },
     {
       "name": "icon",
@@ -526,7 +531,7 @@ Contenido íntegro de `componentes/bottom-nav-item/bottom-nav-item.contrato.json
       "tokens": [
         "bottom-nav-item.selected.*"
       ],
-      "description": "Si es el destino de la sección que se ve: su data.value es el bindings.value del BottomNav. Lo pone la barra: no se cambia destino por destino. Se ve en tres señales a la vez: la píldora rellena, el icono y la etiqueta del color de acción y la etiqueta en seminegrita."
+      "description": "Si es el destino de la sección que se ve: su data.value es el bindings.value del BottomNav. Lo pone la barra: no se cambia destino por destino. Se ve en tres señales a la vez: la etiqueta en seminegrita, el icono y la etiqueta del color de acción y la píldora de azul claro."
     }
   ],
   "interactions": {
@@ -600,7 +605,7 @@ five-destinations focus: Con el foco de teclado en otro destino
 
 | Estado | Qué pasa |
 |---|---|
-| Un destino elegido | El de `bindings.value`: su indicador se rellena con `bottom-nav-item.selected.indicator.bg`, el icono va en `bottom-nav-item.selected.indicator.icon` encima, la etiqueta toma el color de acción y la etiqueta pasa a seminegrita. |
+| Un destino elegido | El de `bindings.value`: su indicador toma `bottom-nav-item.selected.indicator.bg`, un azul claro, con el icono encima en `bottom-nav-item.selected.indicator.icon`, y la etiqueta pasa al color de acción y a seminegrita. |
 | Cambiar de destino | Pulsar otro destino emite `onValueChange` con su `data.value`; quien usa la barra cambia de sección y guarda el valor nuevo. La píldora aparece en `bottom-nav-item.transition-duration`. |
 | Volver a pulsar el elegido | Emite `onReselect`: la sección vuelve a su principio. No cambia `bindings.value`. |
 | Hover y pulsado | En cada destino, el indicador se sombrea (`bottom-nav-item.<situación>.indicator.bg.hover` y `.active`). |
@@ -624,17 +629,16 @@ El contrato no fija límites de texto.
 
 - La barra se anuncia como un grupo de pestañas (rol `tablist`) con su nombre, `accessibility.label`: «Navegación principal» por defecto. Cada destino es una pestaña (`tab`) con su posición («2 de 5») y su estado, elegido o no.
 - El nombre de cada destino es su etiqueta; el icono es decorativo. Con CounterBadge, su `accessibility.countLabel` se lee detrás («Mi cuenta, 2 avisos nuevos»).
-- El destino elegido se distingue por tres señales y no solo por el color: la píldora rellena, que da 3:1 o más contra la barra en Coppel Light y en Coppel Dark, en reposo, con el cursor y al pulsar (WCAG 1.4.11, tabla de abajo); el icono encima, y la etiqueta en seminegrita (600 frente a 400). La píldora cumple sola: las otras dos señales se suman, no la sostienen. El color de la etiqueta elegida y el de las demás dan 1,26:1 entre sí: solo por el color no se distinguirían.
+- El destino elegido se distingue por tres señales, y una no es de color: la etiqueta en seminegrita (600 frente a 400), el icono y la etiqueta en azul, y la píldora detrás del icono. La píldora es un fondo suave que no llega a 3:1 contra la barra (tabla de abajo): no basta para decir cuál es el elegido, y por eso nunca va sola. El icono y la etiqueta, que son lo que hay que leer, dan 4,5:1 o más. El color de la etiqueta elegida y el de las demás dan 1,26:1 entre sí: solo por el color no se distinguirían.
 - Contraste, con la fórmula de WCAG 2.2 (control: #767676 sobre blanco da 4,54:1), sobre `bottom-nav.bg`:
 
 | Texto o gráfico | Coppel Light | Coppel Dark |
 |---|---|---|
 | Etiqueta e icono sin elegir (`text.body.secondary`) | 8,86 | 6,62 |
 | Etiqueta elegida (`action.secondary.text.default`) | 7,01 | 6,40 |
-| Píldora elegida contra la barra, en reposo (`action.secondary.border.default`) | 7,01 | 4,31 |
-| Píldora elegida contra la barra, con el cursor (`action.secondary.border.hover`) | 10,37 | 6,40 |
-| Píldora elegida contra la barra, al pulsar (`action.secondary.border.active`) | 13,82 | 9,07 |
-| Icono elegido sobre la píldora (`icon.inverse`), en reposo, con el cursor y al pulsar | 7,01 · 10,37 · 13,82 | 5,28 · 7,85 · 11,12 |
+| Píldora elegida contra la barra (`surface.selected`) | 1,50 | 1,45 |
+| Icono elegido sobre la píldora, en reposo, con el cursor y al pulsar | 4,68 · 6,92 · 6,51 | 9,25 · 13,11 · 11,93 |
+| Contador sobre la píldora, en reposo y al pulsar (`surface.notification.default`) | 5,08 · 3,59 | 7,35 · 5,18 |
 | Icono sin elegir sobre el sombreado pulsado (`surface.states.active-subtle`) | 4,18 | 6,74 |
 | Anillo de foco (`focus.color.default`) | 7,01 | 4,31 |
 
@@ -695,7 +699,7 @@ Estado en iOS según el contrato: `beta`.
 #### Solo en esta plataforma
 
 - **Zona segura:** la barra se alarga por debajo, detrás del indicador de inicio, y sus destinos quedan encima de la zona segura: lo hace la propia barra de pestañas del sistema.
-- **iOS 26 y posteriores:** la barra de pestañas del sistema flota y pinta su propia cápsula detrás del destino elegido. Lo que se construye es la píldora del DSDD (`bottom-nav-item.selected.indicator.bg`, con su icono encima), porque es una de las tres señales del destino elegido que promete el contrato. La norma 1.3.0 lo decide: por plataforma cambian las convenciones, que son de comportamiento, y el aspecto sale de los tokens, igual en Android e iOS. La píldora se queda; si iOS 26 no deja pintarla sobre su barra, la barra se construye propia, y eso se confirma con desarrollo (CDS-T2).
+- **iOS 26 y posteriores:** la barra de pestañas del sistema flota y pinta su propia cápsula detrás del destino elegido. Lo que se construye es la píldora del DSDD (`bottom-nav-item.selected.indicator.bg`, con su icono encima), porque acompaña al icono y a la etiqueta en las señales del destino elegido que promete el contrato. La norma 1.3.0 lo decide: por plataforma cambian las convenciones, que son de comportamiento, y el aspecto sale de los tokens, igual en Android e iOS. La píldora se queda; si iOS 26 no deja pintarla sobre su barra, la barra se construye propia, y eso se confirma con desarrollo (CDS-T2).
 
 #### Convenciones de navegación
 
@@ -723,7 +727,7 @@ Estado en iOS según el contrato: `beta`.
 ```
 let tabs = DSBottomNavController(items: [
     DSBottomNavItem(value: "home", icon: .home, label: "Inicio"),
-    DSBottomNavItem(value: "departments", icon: .mosaicView, label: "Departamentos"),
+    DSBottomNavItem(value: "store", icon: .mosaicView, label: "Tienda"),
     DSBottomNavItem(value: "credit", icon: .creditCoppelLogo, label: "Mi crédito"),
     DSBottomNavItem(value: "account", icon: .userProfile, label: "Mi cuenta", count: 2, countLabel: "2 avisos nuevos"),
     DSBottomNavItem(value: "menu", icon: .hamburguerMenu, label: "Menú"),
@@ -738,7 +742,7 @@ tabs.onReselect = { volverAlPrincipio($0) }
 ```
 DSBottomNav(selection: $seccion, onReselect: { volverAlPrincipio($0) }) {
     DSBottomNavItem(value: "home", icon: .home, label: "Inicio") { InicioView() }
-    DSBottomNavItem(value: "departments", icon: .mosaicView, label: "Departamentos") { DepartamentosView() }
+    DSBottomNavItem(value: "store", icon: .mosaicView, label: "Tienda") { TiendaView() }
     DSBottomNavItem(value: "credit", icon: .creditCoppelLogo, label: "Mi crédito") { CreditoView() }
     DSBottomNavItem(value: "account", icon: .userProfile, label: "Mi cuenta", count: 2, countLabel: "2 avisos nuevos") { CuentaView() }
     DSBottomNavItem(value: "menu", icon: .hamburguerMenu, label: "Menú") { MenuView() }
@@ -770,9 +774,9 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 16/11/2026 · **Barra y destino, dos contratos.** Cada destino lleva icono, etiqueta, contador y su estado elegido, y la norma no tiene listas de objetos en `data`: el destino es un hijo con `partOf`, como el Radio del RadioGroup y el NavigationBarItem de Compose. La barra guarda el destino elegido en `bindings.value`, como el RadioGroup.
 - 16/11/2026 · **Una sola anatomía en Android y en iOS: la píldora de Material 3 también en iOS.** El mismo nombre promete el mismo aspecto, y la barra de pestañas clásica de iOS marca el destino solo con el tinte: el color de la etiqueta elegida y el de las demás dan 1,26:1, y eso es depender del color (WCAG 1.4.1). La píldora rellena es una señal de forma, y la barra de pestañas de iOS 26 ya enseña una cápsula detrás del elegido. Lo que cambia por sistema (zona segura, texto grande, cómo se pinta la barra) está en el documento de cada plataforma.
 - ~~16/11/2026 · La píldora, rellena de `action.primary.bg`: 7,01:1 en Light y 2,82:1 en Dark, apoyada en Dark en el icono y en la seminegrita.~~ Sustituida el mismo día por la siguiente: el responsable del sistema de diseño no la aceptó, porque un indicador de estado necesita 3:1 contra la barra él solo (WCAG 1.4.11) y la seminegrita no lo suple.
-- 16/11/2026 · **La píldora, rellena de `action.secondary.border` (decisión del responsable del sistema de diseño: 3:1 o más en los dos temas y en los tres estados).** Material 3 la pinta tonal, y el gris de producción (#F3F3F3) también lo era: `surface.selected` sobre la barra da 1,50:1 en Coppel Light y 1,29:1 en Coppel Dark. `action.primary.bg` da 2,82:1 en Dark en reposo, y aún menos con el cursor (1,94) y al pulsar (1,31), porque en Dark oscurece contra una barra oscura. `action.secondary.border` es el mismo azul de acción en Light (7,01, 10,37 y 13,82) y en Dark aclara en vez de oscurecer (4,31, 6,40 y 9,07): cumple en los seis casos sin un semántico nuevo. El icono, `icon.inverse`, el mismo en los tres estados: blanco en Light y azul marino en Dark, con 5,28:1 o más.
-- 16/11/2026 · **La píldora no es un IconButton.** No se compone, por la regla 31 leída al revés: lo que se pulsa es el destino entero, con su rol de pestaña y su foco, y un IconButton dentro sería un segundo control con su propio rol y su propio foco. Además no tiene su forma (una píldora más ancha que alta frente al círculo de `size.control.*`) y solo existe en el destino elegido. Con `action.primary.bg`, `dsdd-composicion-fuente.mjs` la emparejaba con `icon-button.primary` (6 de 6).
-- 16/11/2026 · **`action.secondary.border` y no `indicator.fill`, el relleno del paso actual del Stepper.** Los dos valen lo mismo en reposo (7,01 en Light y 4,31 en Dark), pero `indicator` no tiene cursor ni pulsado. El destino es un control, y sus tres estados salen de una sola familia de acción.
+- ~~16/11/2026 · **La píldora, rellena de `action.secondary.border` (decisión del responsable del sistema de diseño: 3:1 o más en los dos temas y en los tres estados).** Material 3 la pinta tonal, y el gris de producción (#F3F3F3) también lo era: `surface.selected` sobre la barra da 1,50:1 en Coppel Light y 1,29:1 en Coppel Dark. `action.primary.bg` da 2,82:1 en Dark en reposo, y aún menos con el cursor (1,94) y al pulsar (1,31), porque en Dark oscurece contra una barra oscura. `action.secondary.border` es el mismo azul de acción en Light (7,01, 10,37 y 13,82) y en Dark aclara en vez de oscurecer (4,31, 6,40 y 9,07): cumple en los seis casos sin un semántico nuevo. El icono, `icon.inverse`, el mismo en los tres estados: blanco en Light y azul marino en Dark, con 5,28:1 o más.~~ Sustituida el 15/12/2026: la píldora pasa a un azul claro.
+- 16/11/2026 · **La píldora no es un IconButton.** No se compone, por la regla 31 leída al revés: lo que se pulsa es el destino entero, con su rol de pestaña y su foco, y un IconButton dentro sería un segundo control con su propio rol y su propio foco. Además no tiene su forma (una píldora más ancha que alta frente al círculo de `size.control.*`) y solo existe en el destino elegido.
+- ~~16/11/2026 · **`action.secondary.border` y no `indicator.fill`, el relleno del paso actual del Stepper.** Los dos valen lo mismo en reposo (7,01 en Light y 4,31 en Dark), pero `indicator` no tiene cursor ni pulsado. El destino es un control, y sus tres estados salen de una sola familia de acción.~~ Sin objeto desde el 15/12/2026: la píldora ya no lleva un color de acción.
 - 16/11/2026 · **La etiqueta, a 12 (`font-size.label.sm`) y no a 8.** Producción la bajó a 8 px «para poder leer completa la palabra»: a ese tamaño no se lee en un teléfono. Se sube al tamaño de etiqueta del sistema, y el texto que no cabe se resuelve acortando la etiqueta, no encogiéndola (`openQuestions`).
 - 16/11/2026 · **La etiqueta elegida, en seminegrita (`font-weight.label`, 600), y las demás en 400.** Es la señal del estado que no depende del color.
 - 16/11/2026 · **El mismo icono en reposo y elegido.** La librería del DSDD no tiene la versión rellena de cada icono de los destinos, y el cambio ya lo dicen la píldora, el color y el peso.
@@ -783,11 +787,16 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 - 16/11/2026 · **Las barras del sistema no son partes del componente.** La barra de navegación de Android y el indicador de inicio de iOS, que producción dibujaba dentro del componente, los pinta el sistema: el BottomNav se alarga por detrás y respeta su zona segura.
 - 16/11/2026 · Todas estas decisiones son propuesta de /dsdd. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
 - 17/11/2026 · **Norma 1.3.0 y convenciones de navegación** (CDS-T33). Los documentos de Android e iOS declaran sus cuatro convenciones: sin título, cómo se vuelve (y qué hace pulsar el destino elegido), sin título grande y sin menú. En iOS 26 la píldora se queda: lo que cambia por plataforma es el comportamiento, no el aspecto.
+- 15/12/2026 · **La píldora del elegido, en azul claro (`surface.selected`)** (decisión del responsable del DSDD, CDS-T76). Rellena de azul de acción pesaba más que el
+  resto de la barra, y el contador rojo se perdía encima, a 1,09:1 en Coppel Light; ahora da 5,08:1. Sustituye a la regla de los 3:1 del 16/11/2026: la
+  píldora baja a 1,50:1 y 1,45:1 contra la barra, y el elegido lo dicen el icono y la etiqueta en azul y la etiqueta en seminegrita. Se descarta quitarla:
+  el cambio de color solo, como en producción, deja la diferencia en 1,26:1.
+- 15/12/2026 · **Los nombres de los destinos los decide el producto** (decisión del responsable del DSDD, CDS-T76); la guía da la regla: una o dos palabras, en una línea,
+  iguales en las dos apps y en el título de su pantalla. Con cinco destinos, cada uno deja 64 dp a su nombre en un teléfono de 360.
+- 15/12/2026 · **Con el cursor, un destino sin elegir va en gris (`surface.background.subtle`)** (CDS-T76): el azul claro que llevaba es ahora el del elegido.
 
 ## Preguntas abiertas
 
-- ¿Cuáles son los destinos y sus nombres definitivos? Producción mezcla «Mi cuenta» con «Mi perfil» y «Crédito Coppel» con «Mi crédito».
-- ¿Qué etiqueta corta sustituye a «Departamentos» con cinco destinos? En un teléfono de 360 dp cada destino deja 64 dp para el texto, y «Departamentos» mide 95 a 12 px en Poppins (sin medir en la familia de marca).
 - ¿Cuándo hay cuatro destinos y cuándo cinco? Producción añade «Mi crédito» sin decir a quién.
 - ¿Qué destinos llevan CounterBadge, y con número o con punto?
 
@@ -797,10 +806,11 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 |---|---|---|---|
 | 0.1.0 | 16/11/2026 | Beta | Primera versión, propuesta de /dsdd |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.3.0 | 15/12/2026 | Beta | La píldora del destino elegido, en `surface.selected`, con el icono y la etiqueta en azul (CDS-T76). Cambian los tokens, no el código |
 
 ## Contrato completo · JSON
 
-Contenido íntegro de `componentes/bottom-nav/bottom-nav.contrato.json`, con SHA-1 `af34eae2560f869db1dbbab5b674e65800b249ea`.
+Contenido íntegro de `componentes/bottom-nav/bottom-nav.contrato.json`, con SHA-1 `3d68058f03ba1b9d5cae03cbf09f7d4a09d83381`.
 
 ```json
 {
@@ -808,7 +818,7 @@ Contenido íntegro de `componentes/bottom-nav/bottom-nav.contrato.json`, con SHA
   "schemaVersion": "1.3.0",
   "id": "bottom-nav",
   "name": "BottomNav",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "category": "navigation",
   "description": "Lleva de una sección principal de la app a otra con un toque, desde una barra fija abajo de la pantalla que dice en qué sección se está.",
   "owner": "Equipo DSDD",
@@ -901,8 +911,6 @@ Contenido íntegro de `componentes/bottom-nav/bottom-nav.contrato.json`, con SHA
     ]
   },
   "openQuestions": [
-    "¿Cuáles son los destinos y sus nombres definitivos? Producción mezcla «Mi cuenta» con «Mi perfil» y «Crédito Coppel» con «Mi crédito».",
-    "¿Qué etiqueta corta sustituye a «Departamentos» con cinco destinos? En un teléfono de 360 dp cada destino deja 64 dp para el texto, y «Departamentos» mide 95 a 12 px en Poppins (sin medir en la familia de marca).",
     "¿Cuándo hay cuatro destinos y cuándo cinco? Producción añade «Mi crédito» sin decir a quién.",
     "¿Qué destinos llevan CounterBadge, y con número o con punto?"
   ]
@@ -913,11 +921,11 @@ Contenido íntegro de `componentes/bottom-nav/bottom-nav.contrato.json`, con SHA
 
 | **Fichero** | **SHA-1** |
 |---|---|
-| `componentes/bottom-nav/bottom-nav.contrato.json` | `af34eae2560f869db1dbbab5b674e65800b249ea` |
-| `componentes/bottom-nav/bottom-nav.guia.md` | `a32c176748625a0dad5cea9c76645adb4b63e02f` |
-| `componentes/bottom-nav/bottom-nav.ios.md` | `32704d09d6a1a69f37b149592b023e3b03debccd` |
+| `componentes/bottom-nav/bottom-nav.contrato.json` | `3d68058f03ba1b9d5cae03cbf09f7d4a09d83381` |
+| `componentes/bottom-nav/bottom-nav.guia.md` | `6bcbe589660a272ad5df07878590e53abb945292` |
+| `componentes/bottom-nav/bottom-nav.ios.md` | `0e80904a5c3838e3cafa4f9dfe350b2c4e6b4260` |
 | `tokens/componentes/bottom-nav.tokens.json` | `6800e9b6ab329690f1969b04df46b4ab64506cd3` |
-| `componentes/bottom-nav-item/bottom-nav-item.contrato.json` | `f151df7fd34145264580d98995f1906b157a8fab` |
-| `componentes/bottom-nav-item/bottom-nav-item.guia.md` | `960b7400496de9bea31c685c1c5f3d3b92dc8510` |
-| `componentes/bottom-nav-item/bottom-nav-item.ios.md` | `b6e8802702cbe80034a8d22eb02d50a9a50990a1` |
-| `tokens/componentes/bottom-nav-item.tokens.json` | `9aca1f4aa7216b551237764522b971cc4f63d24e` |
+| `componentes/bottom-nav-item/bottom-nav-item.contrato.json` | `6d8cdf4ca799f8f572fb93a13cc431f9910b845d` |
+| `componentes/bottom-nav-item/bottom-nav-item.guia.md` | `05c26717825534b8b2f66e4db4e84ae93d74b841` |
+| `componentes/bottom-nav-item/bottom-nav-item.ios.md` | `259140ee3e2b19f2c6a9523ef63924b471a08782` |
+| `tokens/componentes/bottom-nav-item.tokens.json` | `9a704c03023a9e62f951043e3ff8c2cb6b830dc7` |

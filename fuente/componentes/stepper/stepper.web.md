@@ -6,7 +6,7 @@ technologies:
   chakra-ui:
     name: Chakra UI
     status: beta
-    version: 0.4.0
+    version: 0.5.0
     updated: 10/12/2026
     base: DsStepper de @coppel/dsdd/componentes, sobre chakra.ol y chakra.li con una slotRecipe propia del DS
 ---
@@ -110,3 +110,4 @@ import { IconTruck, IconCreditCard, IconCheckCircle } from './iconos'   // los d
 | 0.2.0 | 15/11/2026 | Beta | De 2 a 6 pasos y avance dentro del paso actual (`state.stepProgress`) |
 | 0.3.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.4.0 | 10/12/2026 | Beta | El componente React del paquete, `DsStepper` de `@coppel/dsdd/componentes` (CDS-T116 F5): usa `chakra.ol`/`chakra.li` con slotRecipe propia (resuelto «por confirmar» de Steps.Root) |
+| 0.5.0 | 15/12/2026 | Beta | En fila, `stepper.gap.horizontal` a cada lado del conector; el punto del avance se ve entero (CDS-T76) |

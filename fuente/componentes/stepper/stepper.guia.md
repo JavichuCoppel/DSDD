@@ -73,7 +73,7 @@ El Stepper no tiene variantes de jerarquía. Cambian la orientación (`config.or
 
 Un paso puede llevar un icono (`data.icon` del StepperStep) en lugar del número, como el camión de la entrega. Si lo lleva uno, lo llevan todos.
 
-**Cuántos pasos caben en fila.** Cada paso necesita a la vez el ancho de la palabra más larga de su etiqueta y el de su indicador con un conector mínimo de 24 (56 en `sm` y 64 en `md`, con `stepper-step.connector-gap` a cada lado del conector). Si el contenedor no se lo da, el Stepper va en columna. En un teléfono, con 16 de margen a cada lado, quedan 380 de ancho útil en Android Compact y 388 en iPhone Air: 6 pasos en `md` no caben nunca (6 × 64 + 5 × 8 = 424), y en `sm` solo con palabras de hasta unos 56 de ancho («Entrega» mide 53 en `sm`; «Resumen», 62; «Confirmación», 93; medido en Figma con Sharp Sans, el corte más ancho de los dos). Por eso, con 5 o 6 pasos en un teléfono, columna. El texto más grande del sistema solo empeora la cuenta.
+**Cuántos pasos caben en fila.** Cada paso necesita a la vez el ancho de la palabra más larga de su etiqueta y el de su indicador con una línea de al menos 24 (60 en `sm` y 68 en `md`, con `stepper.gap.horizontal` entre los dos), y entre paso y paso va otra vez `stepper.gap.horizontal`. Si el contenedor no se lo da, el Stepper va en columna. En un teléfono, con 16 de margen a cada lado, quedan 380 de ancho útil en Android Compact y 388 en iPhone Air: 6 pasos no caben ni en `sm` (6 × 60 + 5 × 12 = 420), y 5, solo en `sm` y con palabras de hasta 66 («Entrega» mide 51; «Resumen», 59; «Confirmación», 89; medido en Figma con Sharp Sans en seminegrita). Por eso, con 5 o 6 pasos en un teléfono, columna. El texto más grande del sistema solo empeora la cuenta.
 
 ## Anatomía
 
@@ -82,7 +82,7 @@ medio description: Entrega · Pago · Confirmación
 ```
 
 1. **Lista** (`container`): la lista ordenada de pasos, en fila o en columna (`config.orientation`). Se anuncia como una lista con su nombre (`accessibility.label`).
-2. **Pasos** (`steps`): de dos a seis StepperStep, en el orden del proceso, separados por `stepper.gap.horizontal` en fila y `stepper.gap.vertical` en columna. Cada uno lleva su indicador, su etiqueta y el conector hasta el siguiente, con el avance del paso actual si lo tiene; sus partes están en la guía del StepperStep.
+2. **Pasos** (`steps`): de dos a seis StepperStep, en el orden del proceso, separados por `stepper.gap.horizontal` en fila, el mismo hueco que deja la línea a cada lado, y `stepper.gap.vertical` en columna. Cada uno lleva su indicador, su etiqueta y el conector hasta el siguiente, con el avance del paso actual si lo tiene; sus partes están en la guía del StepperStep.
 
 ## Estados
 
@@ -98,7 +98,7 @@ final: Entrega · Pago · Confirmación
 | Estado del paso | Cuándo | Cómo se ve | Sin color |
 |---|---|---|---|
 | Completado (`complete`) | Antes del actual | Indicador relleno en `stepper-step.complete.bg.default` con la marca check; conector relleno hasta el siguiente | La marca check, y «completado» para el lector de pantalla |
-| Actual (`current`) | El de `state.currentStep` | Indicador relleno con su número, y la etiqueta en seminegrita (`stepper-step.current-font-weight`) | El número sobre relleno, la seminegrita, y `aria-current="step"` |
+| Actual (`current`) | El de `state.currentStep` | Indicador relleno con su número | El número sobre relleno, y `aria-current="step"` |
 | Actual con avance (`current` y `state.stepProgress`) | El de `state.currentStep`, con su tarea en curso | Como el actual, y además el conector que sale de él se rellena con `stepper-step.current.progress` hasta el porcentaje y termina en un punto de `stepper-step.size.<tamaño>.progress-dot` en `stepper-step.current.progress-dot`; el resto, en `stepper-step.current.connector` | El porcentaje para el lector de pantalla: «en curso, 50%» |
 | Pendiente (`pending`) | Después del actual | Indicador con contorno de `stepper-step.border-width` en `stepper-step.pending.border.default`, número y etiqueta en el texto secundario | Contorno sin relleno, y «pendiente» para el lector de pantalla |
 
@@ -109,7 +109,7 @@ El Stepper no tiene hover, foco, pulsado ni deshabilitado: no se pulsa. Tampoco 
 - Es una lista ordenada: en Web, `ol` con cada paso en un `li`, y con nombre (`accessibility.label`, «Pasos de la compra»). El lector de pantalla anuncia cuántos pasos hay y en cuál está cada uno.
 - El paso actual lleva `aria-current="step"`. Los completados y los pendientes llevan su estado en texto oculto («completado», «pendiente»), porque `aria-current` solo marca el actual.
 - El avance del paso actual se dice con palabras junto a `aria-current="step"`, en un texto oculto dentro del `li`: «Pago, paso actual, en curso, 50%». WAI-ARIA no tiene una propiedad de avance para un elemento de lista: `aria-current="step"` dice cuál es el paso, y `aria-valuenow` solo vale con un rol de rango como `progressbar`, que añadiría un segundo widget por paso a una lista que no se maneja. Como en el ProgressBar, lo que se anuncia es el porcentaje; el tramo y el punto son decorativos (`aria-hidden`).
-- Ningún estado depende solo del color (WCAG 1.4.1): completado lleva la marca check, el actual lleva relleno, número y seminegrita, y el pendiente, solo contorno.
+- Ningún estado depende solo del color (WCAG 1.4.1): completado lleva la marca check, el actual lleva relleno y número, y el pendiente, solo contorno.
 - No es interactivo: no recibe el foco ni tiene teclado. Si un proceso permite volver atrás, lo hace un botón o un enlace de la página, con su propio nombre y su foco.
 - Contraste, medido con los semánticos en Coppel Light y Coppel Dark: el número sobre el relleno del actual, 7,01:1 y 5,28:1; la marca sobre el relleno del completado, 7,01:1 y 5,28:1; las etiquetas y la descripción, al menos 5,35:1 sobre las tres superficies. El relleno (`indicator.fill`) y el contorno del pendiente (`field.border.strong`) llegan a 3:1 sobre las tres superficies en los dos temas (WCAG 1.4.11). El tramo recorrido y el punto del avance usan también `indicator.fill`; lo que queda, `indicator.track`, decorativo como el resto del conector. El conector es decorativo: el estado ya lo dice el indicador.
 - Lo comprobado: el contraste, con `validar.mjs` y con la fórmula de WCAG 2.2 sobre los semánticos. No se ha probado con lector de pantalla ni en un dispositivo, así que esta guía no lo certifica.
@@ -132,3 +132,7 @@ El Stepper no tiene hover, foco, pulsado ni deshabilitado: no se pulsa. Tampoco 
 - 14/11/2026 · Todas estas decisiones son propuesta de /dsdd, a petición del responsable del sistema de diseño. Quedan PENDIENTES de revisar con Diseño y con el equipo de desarrollo.
 - 17/11/2026 · **`state.currentStep`.** El paso actual lo fija el flujo que usa el Stepper, no la persona tocándolo, así que va en `state`. En el Coachmark va en `bindings`, porque la persona lo cambia con anterior y siguiente.
 - 18/11/2026 · **Un formulario largo de una sola página se divide con encabezados, no con un Stepper** (CDS-T46; contrastado con GOV.UK, Material Design y WCAG 1.3.1 y 2.4.6). El Stepper va encima del contenido de un proceso de varias páginas; los bloques de una página son encabezados (Heading), numerados si ayuda.
+- 15/12/2026 · **Jerarquía y separación** (CDS-T76). El nombre de cada paso va en seminegrita y la descripción en normal: las dos iban en el mismo peso y no se
+  distinguían. Todos los nombres pesan lo mismo, así que el paso actual lo dicen su relleno y su número. En fila, `stepper.gap.horizontal` pasa de 8 a 12 y es
+  el mismo a los dos lados de la línea, que antes dejaba menos junto al círculo. La marca del completado sigue en azul: el verde del sistema da 2,45:1. Y el
+  texto sigue al inicio de su círculo, no centrado: así los textos largos se leen igual en todos los pasos y la fila y la columna son la misma lectura.

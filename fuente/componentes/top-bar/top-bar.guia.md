@@ -74,8 +74,10 @@ aloja el buscador principal para buscar en cualquier momento y da acceso rápido
 
 ```ejemplo
 default: Hogar y muebles
+default three-actions: Mi cuenta
 large: Hogar y muebles
 home search location: Inicio
+home search filled location: Inicio
 search: Busca tus productos
 ```
 
@@ -174,3 +176,6 @@ La barra no tiene estado deshabilitado: una acción que no se puede usar no se p
 - 25/11/2026 · **En `search`, el buscador se separa de volver con `top-bar.title.padding-horizontal` en iOS** (0.1.2; el responsable del DSDD pidió arreglarlo el 25/11/2026). Medido en Figma: en Android, de la flecha a la caja quedaban 12, el área de 48 del IconButton menos su icono de 24, y en iOS, de «Atrás» a la caja, 0. Con el relleno del título delante, iOS deja los mismos 12, sin token nuevo: es el mismo relleno que ya separa de volver el título y el logo. La diferencia entre plataformas es la de la convención «Volver» de la norma 1.3.0 (texto en iOS, flecha en Android), no una nueva.
 - 25/11/2026 · **Las cuatro preguntas de negocio, respondidas** (responsable del DSDD, 25/11/2026; 0.1.3, sin `openQuestions`): (1) ninguna pantalla lleva hoy una tercera acción, que sigue apagada en Figma y deja sitio al título centrado de iOS; (2) el buscador va en la segunda fila en el inicio, las categorías y los listados, y en el resto de las interiores, Buscar como acción; (3) el título grande, en las categorías y los listados, con el buscador debajo; (4) la ciudad abre un BottomSheet con la lista de ciudades y se enseña también sin sesión, con la ciudad guardada en el dispositivo.
 - 25/11/2026 · Todas estas decisiones son propuesta de /dsdd. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
+- 15/12/2026 · **Ejemplos con tres acciones y con el buscador relleno** (CDS-T76): el componente ya los admitía, pero la documentación no los enseñaba. La tercera
+  acción sigue apagada en el máster, como decidió el responsable del DSDD el 25/11/2026. La hora y la batería no son parte de la barra: las pinta el sistema; y el cintillo
+  va encima, aparte.

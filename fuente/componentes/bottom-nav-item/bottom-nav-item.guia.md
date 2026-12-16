@@ -33,8 +33,8 @@ la cifra y el punto del CounterBadge con `config.counterVariant`.
 | Estado | Qué pasa |
 |---|---|
 | Sin elegir | `state.selected` en `false`: indicador transparente, icono y etiqueta en `text.body.secondary`, etiqueta en 400. |
-| Elegido | `state.selected` en `true`: indicador en `bottom-nav-item.selected.indicator.bg`, con 3:1 o más contra la barra en los dos temas, icono en `bottom-nav-item.selected.indicator.icon` encima, etiqueta en el color de acción y en 600. Lo pone la barra con su `bindings.value`. |
-| Hover y pulsado | En todo el destino. El indicador toma `bottom-nav-item.<situación>.indicator.bg.hover` y `.active`: en el elegido se oscurece, y en los demás aparece el sombreado. |
+| Elegido | `state.selected` en `true`: indicador en `bottom-nav-item.selected.indicator.bg`, un azul claro, icono en `bottom-nav-item.selected.indicator.icon` encima, etiqueta en el color de acción y en 600. Lo pone la barra con su `bindings.value`. |
+| Hover y pulsado | En todo el destino. El indicador toma `bottom-nav-item.<situación>.indicator.bg.hover` y `.active`: en el elegido cambia el icono y, al pulsar, también la píldora; en los demás aparece el sombreado. |
 | Foco de teclado | El anillo `bottom-nav-item.<situación>.focus-ring`, de `bottom-nav-item.focus-ring.width`, alrededor del destino. |
 
 ## Accesibilidad
@@ -42,7 +42,7 @@ la cifra y el punto del CounterBadge con `config.counterVariant`.
 - Rol `tab`, con su estado, elegido o no, y su posición en la barra («2 de 5»). El nombre accesible es `data.label`; `accessibility.label` solo si tiene que ser distinto.
 - El icono es decorativo y no se anuncia. El CounterBadge no se anuncia aparte: su `accessibility.countLabel` se añade al nombre del destino («Mi cuenta, 2 avisos nuevos»).
 - Activar el destino con foco (`activate`) es pulsarlo: Intro o Espacio con teclado, y doble toque con el lector de pantalla.
-- El estado elegido no depende solo del color: la píldora rellena y la etiqueta en seminegrita. Los contrastes, en la guía del BottomNav.
+- El estado elegido no depende solo del color: la etiqueta pasa a seminegrita, y la píldora la acompaña. Los contrastes, en la guía del BottomNav.
 - Todo el destino responde al puntero: el área es la de la columna, nunca menor que la mínima de cada plataforma.
 - No se ha probado con lector de pantalla ni en dispositivo: esta guía no lo certifica.
 
@@ -54,3 +54,4 @@ la cifra y el punto del CounterBadge con `config.counterVariant`.
 - 16/11/2026 · El contador es un CounterBadge (regla 31): sus tokens no se repiten aquí. `config.counterVariant` es su `config.variant`, y por defecto `dot`, como dice la guía del CounterBadge para una pestaña de la barra de navegación.
 - 16/11/2026 · Sin estado deshabilitado: una sección a la que no se puede ir no es un destino. Material 3 lo admite; producción no lo tenía.
 - 16/11/2026 · Todas estas decisiones son propuesta de /dsdd. PENDIENTE de revisar con Diseño y con el equipo de desarrollo.
+- 15/12/2026 · **La píldora del elegido, en `surface.selected`, y su icono en azul** (decisión del responsable del DSDD, CDS-T76). Por qué y con qué contrastes, en las decisiones del BottomNav.

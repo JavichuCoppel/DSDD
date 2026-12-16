@@ -6,7 +6,7 @@ technologies:
   chakra-ui:
     name: Chakra UI
     status: beta
-    version: 0.3.0
+    version: 0.3.1
     updated: 12/12/2026
     base: DsSwitch de @coppel/dsdd/componentes, sobre el Switch de Chakra UI v3 (Switch.Root, Switch.Control, Switch.Thumb y Switch.Label de zag) con la receta dsddSwitch
 ---
@@ -37,7 +37,7 @@ technologies:
 
 ## Área táctil y texto
 
-- **Área de pulsación:** la fila entera, `Switch.Root` como `<label>`, con 24 × 24 px como mínimo WCAG 2.5.8. Con `config.labelHidden`, solo el carril es visible; en ese caso, el tamaño `sm` (`switch.size.sm.height`) queda por debajo de ese mínimo y se recomienda usar `size='md'` o `size='lg'`.
+- **Área de pulsación:** la fila entera, `Switch.Root` como `<label>`, con 24 × 24 px como mínimo WCAG 2.5.8. El carril `sm` (`switch.size.sm.height`) mide menos y se centra en ese alto, también con `config.labelHidden`.
 - La etiqueta va primero y el carril después, separados por `switch.size.<tamaño>.gap`: en el JSX, `Switch.Label` antes de `Switch.Control`.
 - La etiqueta y el texto de ayuda crecen hacia abajo si aumenta el tamaño de letra del navegador; el carril se alinea con la primera línea.
 
@@ -124,3 +124,4 @@ const [checked, setChecked] = useState(false)
 | 0.1.0 | 14/11/2026 | Beta | Propuesta desde el Switch v1.0.0 de producción, con la API del contrato |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.3.0 | 12/12/2026 | Beta | El componente React del paquete, `DsSwitch` de `@coppel/dsdd/componentes` (CDS-T116 F5): receta dsddSwitch, `role="switch"` en el input, thumb con animación y `prefers-reduced-motion`, `accessibility.hint` como pista oculta, `labelHidden` SR-only solo en el slot `label`, y el «por confirmar» de `data.helperText` → `aria-describedby` resuelto |
+| 0.3.1 | 15/12/2026 | Beta | La etiqueta, a la altura del carril (`switch.size.<tamaño>.content-offset`), y la fila `sm`, con el alto mínimo del área (CDS-T76) |

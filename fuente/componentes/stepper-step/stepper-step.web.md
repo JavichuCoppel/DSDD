@@ -6,7 +6,7 @@ technologies:
   chakra-ui:
     name: Chakra UI
     status: beta
-    version: 0.4.0
+    version: 0.5.0
     updated: 15/12/2026
     base: DsStepper.Step de @coppel/dsdd/componentes, un chakra.li dentro de DsStepper, con la receta del DS (dsddStepper)
 ---
@@ -68,3 +68,4 @@ import { DsStepper } from '@coppel/dsdd/componentes'
 | 0.2.0 | 15/11/2026 | Beta | Avance dentro del paso (`state.progress`), solo en el paso actual |
 | 0.3.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.4.0 | 15/12/2026 | Beta | Describe el componente del paquete, `DsStepper.Step` de `@coppel/dsdd/componentes`: tabla, reglas, lector y código |
+| 0.5.0 | 15/12/2026 | Beta | Nombre en seminegrita en todos los pasos y descripción en normal; texto al inicio de su círculo en fila y a su altura en columna (CDS-T76) |

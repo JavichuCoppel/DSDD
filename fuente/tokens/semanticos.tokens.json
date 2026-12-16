@@ -292,6 +292,11 @@
       "$type": "color",
       "$value": "{color.grey.600}",
       "$description": "Texto de ayuda dentro de un campo vacío."
+    },
+    "selected": {
+      "$type": "color",
+      "$value": "{color.blue.600}",
+      "$description": "Etiqueta de lo elegido cuando va sin relleno, como una pestaña: 4,5:1 o más sobre las tres superficies y sobre el sombreado del cursor y del pulsado, en los dos temas."
     }
   },
   "icon": {
@@ -1267,6 +1272,75 @@
           "$description": "Borde deshabilitado."
         }
       }
+    },
+    "inverse": {
+      "$description": "Acción sobre una superficie invertida (surface.inverse.default), como la del Toast: sin relleno en reposo.",
+      "bg": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.base.transparent}",
+          "$description": "Fondo en reposo. Transparente: esta variante no lo pinta."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.blue.600}",
+          "$description": "Fondo con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{color.blue.500}",
+          "$description": "Fondo pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{color.base.transparent}",
+          "$description": "Fondo deshabilitado. Transparente: esta variante no lo pinta."
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.base.white}",
+          "$description": "Texto e icono en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.base.white}",
+          "$description": "Texto e icono con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{color.base.white}",
+          "$description": "Texto e icono pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{color.grey.600}",
+          "$description": "Texto e icono deshabilitado."
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.base.white}",
+          "$description": "Borde en reposo."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.base.white}",
+          "$description": "Borde con el cursor encima."
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{color.base.white}",
+          "$description": "Borde pulsado."
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{color.grey.700}",
+          "$description": "Borde deshabilitado."
+        }
+      }
     }
   },
   "focus": {
@@ -1286,6 +1360,11 @@
         "$type": "color",
         "$value": "{color.grey.600}",
         "$description": "Anillo de foco de los controles neutros: 5,33:1 sobre blanco, 4,15:1 sobre el fondo de página y 3,22:1 sobre el fondo primario."
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{color.blue.300}",
+        "$description": "Anillo de foco sobre una superficie invertida (surface.inverse.default): 5,28:1 en Coppel Light y 4,86:1 en Coppel Dark."
       }
     },
     "width": {

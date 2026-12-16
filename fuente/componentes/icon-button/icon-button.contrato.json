@@ -3,7 +3,7 @@
   "schemaVersion": "1.0.0",
   "id": "icon-button",
   "name": "IconButton",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "category": "actions",
   "description": "Ejecuta una acción con un solo icono, sin texto visible, cuando el icono basta para entenderla: cerrar, compartir, marcar como favorito o pasar de imagen.",
   "owner": "Equipo DSDD",
@@ -78,16 +78,18 @@
         "secondary",
         "secondary-neutral",
         "tertiary-neutral",
+        "tertiary-inverse",
         "danger",
         "elevated"
       ],
       "default": "tertiary-neutral",
-      "description": "Jerarquía visual. Las cuatro que comparte con el Button (primary, secondary, secondary-neutral y danger) pesan lo mismo que en él; tertiary-neutral es la acción de apoyo sin color de marca (cerrar, una barra de herramientas) y elevated, la que va sobre una imagen.",
+      "description": "Jerarquía visual. Las cuatro que comparte con el Button (primary, secondary, secondary-neutral y danger) pesan lo mismo que en él; tertiary-neutral es la acción de apoyo sin color de marca (cerrar, una barra de herramientas), tertiary-inverse, la misma sobre una superficie invertida, como cerrar un Toast, y elevated, la que va sobre una imagen.",
       "tokens": [
         "icon-button.primary.*",
         "icon-button.secondary.*",
         "icon-button.secondary-neutral.*",
         "icon-button.tertiary-neutral.*",
+        "icon-button.tertiary-inverse.*",
         "icon-button.danger.*",
         "icon-button.elevated.*"
       ],
@@ -96,6 +98,7 @@
         "secondary": "icon-button.secondary",
         "secondary-neutral": "icon-button.secondary-neutral",
         "tertiary-neutral": "icon-button.tertiary-neutral",
+        "tertiary-inverse": "icon-button.tertiary-inverse",
         "danger": "icon-button.danger",
         "elevated": "icon-button.elevated"
       },
@@ -224,6 +227,16 @@
     },
     {
       "when": {
+        "config.variant": "tertiary-inverse"
+      },
+      "require": {
+        "absent": "config.toggleable"
+      },
+      "severity": "error",
+      "message": "Activar y desactivar es una acción de apoyo: solo en tertiary-neutral y elevated, no en tertiary-inverse."
+    },
+    {
+      "when": {
         "config.variant": "danger"
       },
       "require": {
@@ -254,7 +267,8 @@
       "Más de un IconButton primary en la misma sección.",
       "El color como única señal de que está activado: cambia también el icono.",
       "disabled sin explicar a la persona por qué.",
-      "config.toggleable en primary, secondary, secondary-neutral o danger: activar y desactivar es una acción de apoyo, en tertiary-neutral o en elevated."
+      "tertiary-inverse fuera de una superficie invertida: en un fondo claro no se ve.",
+      "config.toggleable en primary, secondary, secondary-neutral, tertiary-inverse o danger: activar y desactivar es una acción de apoyo, en tertiary-neutral o en elevated."
     ]
   }
 }

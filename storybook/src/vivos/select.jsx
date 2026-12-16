@@ -132,7 +132,7 @@ export const historias = {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
         {size.values.map((s) => (
           <div key={s}>
-            <p style={{ marginBottom: 8, fontSize: 12, color: '#666' }}>{s}</p>
+            <p style={{ marginBottom: 8, fontSize: 12, color: 'var(--dsdd-rotulo)' }}>{s}</p>
             {pintar({ ...a, size: s })}
           </div>
         ))}
@@ -150,7 +150,7 @@ export const historias = {
           ['disabled', pintar({ ...a, disabled: true })],
         ].map(([clave, el]) => (
           <div key={clave}>
-            <p style={{ marginBottom: 8, fontSize: 12, color: '#666' }}>{clave}</p>
+            <p style={{ marginBottom: 8, fontSize: 12, color: 'var(--dsdd-rotulo)' }}>{clave}</p>
             {el}
           </div>
         ))}

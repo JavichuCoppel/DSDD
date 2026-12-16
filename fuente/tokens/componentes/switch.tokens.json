@@ -184,6 +184,11 @@
           "$type": "dimension",
           "$value": "{font-size.body.md}",
           "$description": "Etiqueta."
+        },
+        "content-offset": {
+          "$type": "dimension",
+          "$value": "{spacing.2}",
+          "$description": "Lo que baja el texto para alinear su primera línea con el carril."
         }
       },
       "md": {
@@ -206,6 +211,10 @@
         "font-size": {
           "$type": "dimension",
           "$value": "{font-size.body.lg}"
+        },
+        "content-offset": {
+          "$type": "dimension",
+          "$value": "{spacing.none}"
         }
       },
       "lg": {
@@ -228,6 +237,10 @@
         "font-size": {
           "$type": "dimension",
           "$value": "{font-size.body.lg}"
+        },
+        "content-offset": {
+          "$type": "dimension",
+          "$value": "{spacing.4}"
         }
       }
     },

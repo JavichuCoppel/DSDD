@@ -82,7 +82,7 @@ export const historias = {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
         {[false, true].map((fw) => (
           <div key={String(fw)}>
-            <p style={{ marginBottom: 8, fontSize: 12, color: '#666' }}>{fw ? 'fullWidth' : 'Por defecto'}</p>
+            <p style={{ marginBottom: 8, fontSize: 12, color: 'var(--dsdd-rotulo)' }}>{fw ? 'fullWidth' : 'Por defecto'}</p>
             {pintar({ ...a, fullWidth: fw })}
           </div>
         ))}
@@ -96,12 +96,12 @@ export const historias = {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
         {VISTAS.slice(0, 3).map((t) => (
           <div key={t.value}>
-            <p style={{ marginBottom: 8, fontSize: 12, color: '#666' }}>{`Elegida: ${t.label}`}</p>
+            <p style={{ marginBottom: 8, fontSize: 12, color: 'var(--dsdd-rotulo)' }}>{`Elegida: ${t.label}`}</p>
             {pintar({ ...a, value: undefined, defaultValue: t.value })}
           </div>
         ))}
         <div>
-          <p style={{ marginBottom: 8, fontSize: 12, color: '#666' }}>No caben: la fila se desplaza</p>
+          <p style={{ marginBottom: 8, fontSize: 12, color: 'var(--dsdd-rotulo)' }}>No caben: la fila se desplaza</p>
           {pintar({ ...a, value: undefined, defaultValue: 'envio', pestanas: 5, ancho: 280 })}
         </div>
       </div>

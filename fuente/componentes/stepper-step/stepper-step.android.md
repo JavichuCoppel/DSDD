@@ -78,7 +78,7 @@ fun DsStepperStep(paso: Paso, indice: Int, total: Int, estado: StepStatus, size:
                 }
             }
             if (indice < total - 1 && orientation == Orientation.Horizontal) HorizontalDivider(
-                Modifier.weight(1f).padding(horizontal = DsTokens.StepperStepConnectorGap),
+                Modifier.weight(1f).padding(start = DsTokens.StepperGapHorizontal), // al otro lado, el spacedBy de la fila
                 thickness = DsTokens.StepperStepConnectorWidth, color = colores.connector,
             )
             // Con avance, el tramo de stepper-step.current.progress y su punto se dibujan encima del conector (DsStepperAvance)
@@ -96,3 +96,4 @@ fun DsStepperStep(paso: Paso, indice: Int, total: Int, estado: StepStatus, size:
 | 0.1.0 | 14/11/2026 | Beta | Propuesta de /dsdd |
 | 0.2.0 | 15/11/2026 | Beta | Avance dentro del paso (`state.progress`), solo en el paso actual |
 | 0.3.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.4.0 | 15/12/2026 | Beta | Nombre en seminegrita en todos los pasos, descripción en normal y el mismo hueco a los dos lados del conector (CDS-T76) |

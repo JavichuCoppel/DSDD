@@ -92,3 +92,4 @@ DsBottomNavItem(
 |---|---|---|---|
 | 0.1.0 | 16/11/2026 | Beta | Primera versión, propuesta de /dsdd |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.3.0 | 15/12/2026 | Beta | Píldora del elegido en `surface.selected` e icono en azul (CDS-T76). Cambian los tokens, no el código |

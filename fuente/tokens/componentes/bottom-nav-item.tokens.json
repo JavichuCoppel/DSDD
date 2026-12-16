@@ -12,13 +12,13 @@
           },
           "hover": {
             "$type": "color",
-            "$value": "{surface.states.hover-subtle}"
+            "$value": "{surface.background.subtle}"
           },
           "active": {
             "$type": "color",
             "$value": "{surface.states.active-subtle}"
           },
-          "$description": "Fondo de la píldora: transparente en reposo, y el sombreado de cursor y de pulsado."
+          "$description": "Fondo de la píldora: transparente en reposo, gris con el cursor, para no parecer el elegido, y el sombreado de pulsado al pulsar."
         },
         "icon": {
           "default": {
@@ -61,38 +61,38 @@
       }
     },
     "selected": {
-      "$description": "El destino de la sección que se ve: la píldora rellena del color de acción, que da 3:1 o más contra la barra en Coppel Light y en Coppel Dark en sus tres estados, y el icono en icon.inverse encima.",
+      "$description": "El destino de la sección que se ve: la píldora en el color de lo elegido, y el icono y la etiqueta en el azul de acción.",
       "indicator": {
         "$description": "El indicador, la píldora detrás del icono, y el icono encima.",
         "bg": {
           "default": {
             "$type": "color",
-            "$value": "{action.secondary.border.default}"
+            "$value": "{surface.selected}"
           },
           "hover": {
             "$type": "color",
-            "$value": "{action.secondary.border.hover}"
+            "$value": "{surface.selected}"
           },
           "active": {
             "$type": "color",
-            "$value": "{action.secondary.border.active}"
+            "$value": "{surface.states.active-subtle}"
           },
-          "$description": "Fondo de la píldora: el azul de acción que da 3:1 o más contra la barra en los dos temas y en los tres estados (WCAG 1.4.11). En Coppel Light oscurece con el cursor y al pulsar; en Coppel Dark, aclara."
+          "$description": "Fondo de la píldora: el color de lo elegido en reposo y con el cursor, que se nota en el icono y en la etiqueta, y el sombreado de pulsado al pulsar."
         },
         "icon": {
           "default": {
             "$type": "color",
-            "$value": "{icon.inverse}"
+            "$value": "{action.secondary.text.default}"
           },
           "hover": {
             "$type": "color",
-            "$value": "{icon.inverse}"
+            "$value": "{action.secondary.text.hover}"
           },
           "active": {
             "$type": "color",
-            "$value": "{icon.inverse}"
+            "$value": "{action.secondary.text.active}"
           },
-          "$description": "Color del icono sobre la píldora: blanco en Coppel Light y azul marino en Coppel Dark, el mismo en los tres estados."
+          "$description": "Color del icono sobre la píldora: el azul de acción, el mismo que el de la etiqueta en cada estado."
         }
       },
       "label": {

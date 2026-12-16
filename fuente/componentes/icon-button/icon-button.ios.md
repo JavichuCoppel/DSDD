@@ -45,6 +45,7 @@ technologies:
 | `secondary` | Configuración con borde, borde e icono `icon-button.secondary.*` | Estilo con borde, borde e icono `icon-button.secondary.*` |
 | `secondary-neutral` | Configuración con borde, borde e icono `icon-button.secondary-neutral.*` | Estilo con borde, borde e icono `icon-button.secondary-neutral.*` |
 | `tertiary-neutral` | Configuración sin fondo: icono `icon-button.tertiary-neutral.*` y sombreado al pulsar | Estilo sin fondo: icono `icon-button.tertiary-neutral.*` y sombreado al pulsar |
+| `tertiary-inverse` | Configuración sin fondo: icono `icon-button.tertiary-inverse.*` y sombreado al pulsar | Estilo sin fondo: icono `icon-button.tertiary-inverse.*` y sombreado al pulsar |
 | `danger` | Configuración rellena, con los colores `icon-button.danger.*` | Estilo relleno, con los colores `icon-button.danger.*` |
 | `elevated` | Configuración rellena de superficie y la sombra `icon-button.elevated.shadow` en la capa, sin borde | Estilo de superficie con `.shadow` desde `icon-button.elevated.shadow` |
 

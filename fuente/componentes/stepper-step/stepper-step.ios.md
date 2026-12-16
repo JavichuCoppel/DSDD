@@ -66,7 +66,7 @@ struct DsStepperStep {
     func pintar(indice: Int, total: Int, estado: StepStatus, size: StepperSize, avance: Int? = nil) -> some View {
         let colores = estado.colores // stepper-step.complete.*, current.* o pending.*
         return VStack(alignment: .leading, spacing: size.gap) {
-            HStack(spacing: DsTokens.stepperStepConnectorGap) {
+            HStack(spacing: DsTokens.stepperGapHorizontal) {
                 ZStack {
                     Circle().fill(colores.bg)
                     Circle().strokeBorder(colores.border, lineWidth: DsTokens.stepperStepBorderWidth)
@@ -94,3 +94,4 @@ struct DsStepperStep {
 | 0.1.0 | 14/11/2026 | Beta | Propuesta de /dsdd |
 | 0.2.0 | 15/11/2026 | Beta | Avance dentro del paso (`state.progress`), solo en el paso actual |
 | 0.3.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
+| 0.4.0 | 15/12/2026 | Beta | Nombre en seminegrita en todos los pasos, descripción en normal y el mismo hueco a los dos lados del conector (CDS-T76) |
