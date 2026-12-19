@@ -95,7 +95,8 @@ const ICONOS = { cargando: 'loader', borrar: 'close', contrasena: 'visibility', 
   lupa: 'loupe-search', // search-field (T2)
   menos: 'remove', mas: 'add', subirFlecha: 'chevron-up', bajarFlecha: 'chevron-abajo', eliminar: 'delete', aviso: 'alert-warning', // number-field (T2)
   desplegar: 'chevron-down', anterior: 'chevron-left', siguiente: 'chevron-right', calendario: 'calendar', marca: 'check', // select, date-picker y opciones (T3)
-  info: 'info' } // el tono informativo de alert y toast (T4); los demás tonos ya están: checkmark, error y aviso
+  info: 'info', // el tono informativo de alert y toast (T4); los demás tonos ya están: checkmark, error y aviso
+  imagen: 'image' } // el respaldo de image cuando la foto no llega (T5)
 function iconos() {
   const site = iconosDelSite(RAIZ), trazos = {}
   for (const [nombre, clave] of Object.entries(ICONOS)) {

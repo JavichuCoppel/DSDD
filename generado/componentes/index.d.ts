@@ -8,6 +8,29 @@ export declare function DsProvider(props: { children?: ReactNode }): ReactElemen
 
 type Nativos = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'disabled'>
 
+export interface DsAccordionProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'defaultValue' | 'onChange'> {
+  /** bindings.value: los value de las secciones abiertas (modo controlado) */ value?: string[]
+  /** Solo en web: las secciones abiertas al empezar, sin controlarlas; sin ella, todas cerradas */ defaultValue?: string[]
+  /** events.onValueChange: se llama con la lista nueva al abrir o cerrar una sección; no con disabled */ onValueChange?: (valores: string[]) => void
+  /** config.size: lo toman todas las secciones */ size?: "sm" | "md" | "lg"
+  /** config.multiple: deja abiertas varias secciones a la vez */ multiple?: boolean
+  /** state.disabled: ninguna sección se abre ni se cierra, y el foco las salta */ disabled?: boolean
+  /** accessibility.headingLevel: el nivel de encabezado de las cabeceras, de 2 a 6 */ headingLevel?: 2 | 3 | 4 | 5 | 6
+  /** Solo en web: las secciones, como DsAccordion.Item */ children: ReactNode
+  /** componentId */ 'data-testid'?: string
+}
+export interface DsAccordionItemProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
+  /** data.value: el valor que identifica la sección; es lo que recibe onValueChange del Accordion */ value: string
+  /** data.title: el título de la sección, que es el nombre accesible de su cabecera */ title: string
+  /** state.disabled: esta sección no se abre ni se cierra, y el foco la salta */ disabled?: boolean
+  /** Solo en web: el contenido del panel */ children?: ReactNode
+  /** componentId */ 'data-testid'?: string
+}
+export declare const DsAccordion: ForwardRefExoticComponent<DsAccordionProps & RefAttributes<HTMLDivElement>> & {
+  /** Una sección (accordion-item, partOf: accordion). Solo como hijo de DsAccordion. Su tamaño (config.size) y si está abierta
+   *  (state.open) los pone el Accordion. */
+  Item: ForwardRefExoticComponent<DsAccordionItemProps & RefAttributes<HTMLDivElement>>
+}
 export interface DsAlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'title'> {
   /** config.variant: el icono y los colores */ variant?: "info" | "success" | "error" | "warning"
   /** data.title: encima del mensaje; es texto, no un encabezado */ title?: ReactNode
@@ -86,6 +109,56 @@ export interface DsButtonProps extends Nativos {
 }
 export declare const DsButton: ForwardRefExoticComponent<DsButtonProps & RefAttributes<HTMLButtonElement>>
 
+export interface DsCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onClick'> {
+  /** config.variant: borde (outline) o sombra (elevated); la que se pulsa, siempre outline */ variant?: "outline" | "elevated"
+  /** config.padding: relleno y separación entre partes */ padding?: "sm" | "md" | "lg"
+  /** config.pressable: toda la tarjeta se pulsa, con el enlace en su título */ pressable?: boolean
+  /** Solo en web: con pressable, el destino; el enlace del título es un a en vez de un button */ href?: string
+  /** state.disabled: una tarjeta que se pulsa deja de pulsarse y se atenúa */ disabled?: boolean
+  /** events.onPress: al pulsar una tarjeta con pressable */ onPress?: MouseEventHandler<HTMLElement>
+  /** accessibility.label: el nombre accesible cuando no hay título o tiene que ser otro */ 'aria-label'?: string
+  /** componentId: en la raíz */ 'data-testid'?: string
+  /** Solo en web: las partes, DsCard.Header, DsCard.Body y DsCard.Footer, en ese orden */ children?: ReactNode
+}
+/** Solo en web: las partes de la anatomía (header, body y actions) y el título de la cabecera, que nombra la tarjeta */
+export interface DsCardParteProps extends HTMLAttributes<HTMLDivElement> {
+  /** Solo en web: lo que pone quien la usa */ children?: ReactNode
+}
+export interface DsCardTitleProps extends HTMLAttributes<HTMLHeadingElement> {
+  /** Solo en web: el nivel del título según la página; h3 por defecto */ as?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p'
+  /** Solo en web: el texto del título, el nombre de la tarjeta */ children?: ReactNode
+}
+export declare const DsCard: ForwardRefExoticComponent<DsCardProps & RefAttributes<HTMLDivElement>> & {
+  Header: ForwardRefExoticComponent<DsCardParteProps & RefAttributes<HTMLDivElement>>
+  Body: ForwardRefExoticComponent<DsCardParteProps & RefAttributes<HTMLDivElement>>
+  Footer: ForwardRefExoticComponent<DsCardParteProps & RefAttributes<HTMLDivElement>>
+  Title: ForwardRefExoticComponent<DsCardTitleProps & RefAttributes<HTMLHeadingElement>>
+}
+
+export interface DsCarouselProps extends Omit<HTMLAttributes<HTMLElement>, 'children' | 'title'> {
+  /** data.title: el título de la selección; es el nombre accesible del carrusel */ title?: string
+  /** data.seeAllLabel: el texto del enlace al listado completo; sin él, no hay enlace */ seeAllLabel?: string
+  /** Solo en web: la dirección del listado completo, el href de «Ver todo» */ seeAllHref?: string
+  /** config.variant: una cada vez (single) o varias que se desplazan por páginas (multiple) */ variant?: "single" | "multiple"
+  /** config.autoplay: solo en single, la página avanza sola y se pinta la pausa */ autoplay?: boolean
+  /** config.interval: milisegundos de cada diapositiva con autoplay, desde el mínimo del contrato */ interval?: number
+  /** config.showArrows: las flechas anterior y siguiente; en single van siempre */ showArrows?: boolean
+  /** bindings.page: la página que se ve, de 1 en adelante (modo controlado) */ page?: number
+  /** Solo en web: la página al empezar, sin controlarla */ defaultPage?: number
+  /** bindings.paused: el avance automático detenido por la persona (modo controlado) */ paused?: boolean
+  /** Solo en web: detenido al empezar, sin controlarlo */ defaultPaused?: boolean
+  /** events.onPageChange: se llama con la página nueva */ onPageChange?: (pagina: number) => void
+  /** events.onPausedChange: se llama con true al detener y false al reanudar */ onPausedChange?: (detenido: boolean) => void
+  /** events.onSeeAll: se llama al pulsar «Ver todo» */ onSeeAll?: () => void
+  /** accessibility.label: el nombre accesible sin título */ 'aria-label'?: string
+  /** accessibility.previousLabel: el nombre de la flecha anterior */ previousLabel?: string
+  /** accessibility.nextLabel: el nombre de la flecha siguiente */ nextLabel?: string
+  /** accessibility.pauseLabel: el nombre de la pausa mientras avanza */ pauseLabel?: string
+  /** accessibility.resumeLabel: el nombre de la pausa cuando está detenido */ resumeLabel?: string
+  /** Solo en web: las diapositivas, una por hijo */ children: ReactNode
+  /** componentId */ 'data-testid'?: string
+}
+export declare const DsCarousel: ForwardRefExoticComponent<DsCarouselProps & RefAttributes<HTMLElement>>
 export interface DsCheckboxGroupProps extends Omit<HTMLAttributes<HTMLFieldSetElement>, 'children'> {
   /** data.label (leyenda del grupo, obligatoria) */ label: string
   /** data.selectAllLabel (etiqueta de la casilla madre, obligatoria con config.selectAll) */ selectAllLabel?: string
@@ -128,6 +201,29 @@ export interface DsCheckboxProps extends Omit<HTMLAttributes<HTMLLabelElement>, 
   /** componentId */ 'data-testid'?: string
 }
 export declare const DsCheckbox: ForwardRefExoticComponent<DsCheckboxProps & RefAttributes<HTMLLabelElement>>
+
+export interface DsCoachmarkProps {
+  /** data.totalSteps: el número de pasos del recorrido */ totalSteps: number
+  /** data.title: el nombre accesible */ title?: ReactNode
+  /** data.description */ description?: ReactNode
+  /** bindings.open (modo controlado) */ open?: boolean
+  /** Solo en web: apertura inicial sin controlarla */ defaultOpen?: boolean
+  /** events.onOpenChange: el valor nuevo (false al cerrar, con Escape, cerrar o «Entendido») */ onOpenChange?: (abierto: boolean) => void
+  /** bindings.currentStep (modo controlado), desde 1 */ currentStep?: number
+  /** Solo en web: el paso inicial sin controlarlo */ defaultCurrentStep?: number
+  /** events.onStepChange: el paso nuevo */ onStepChange?: (paso: number) => void
+  /** config.placement */ placement?: "top" | "bottom" | "start" | "end"
+  /** config.align */ align?: "start" | "center" | "end"
+  /** accessibility.label: el nombre accesible si no hay título */ 'aria-label'?: string
+  /** accessibility.stepLabel: lo que anuncia el lector al cambiar de paso; sin ella, «Paso 2 de 5» */ stepLabel?: string
+  /** accessibility.closeLabel: el nombre accesible de cerrar */ closeLabel?: string
+  /** Solo en web: la etiqueta de anterior */ previousLabel?: string
+  /** Solo en web: la etiqueta de siguiente */ nextLabel?: string
+  /** Solo en web: la etiqueta de siguiente en el último paso */ finishLabel?: string
+  /** Solo en web: el elemento señalado, un único elemento que acepta una ref (Popover.Anchor asChild) */ children: ReactElement
+  /** componentId, en la tarjeta (Popover.Content) */ 'data-testid'?: string
+}
+export declare const DsCoachmark: ForwardRefExoticComponent<DsCoachmarkProps & RefAttributes<HTMLDivElement>>
 
 export interface DsCountdownProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
   /** data.endsAt: fecha/hora ISO 8601 de fin del plazo (obligatorio) */ endsAt: string
@@ -185,6 +281,37 @@ export interface DsDatePickerProps {
 }
 export declare const DsDatePicker: ForwardRefExoticComponent<DsDatePickerProps & RefAttributes<HTMLInputElement>>
 
+export interface DsDescriptionListProps extends Omit<HTMLAttributes<HTMLElement>, 'children' | 'title'> {
+  /** data.title: el título visible, encima de las filas; nombra la lista (aria-labelledby) */ title?: string
+  /** Solo en web: el elemento del título, el encabezado del nivel que toque en la página */ titleAs?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p'
+  /** config.size: el relleno de todas sus filas */ size?: "sm" | "md"
+  /** config.orientation: término y valor en dos columnas o uno encima del otro, en todas sus filas */ orientation?: "horizontal" | "vertical"
+  /** config.valueAlign: solo en horizontal, el valor al principio o al final de su columna */ valueAlign?: "start" | "end"
+  /** config.divider: un DsDivider subtle entre dos filas */ divider?: boolean
+  /** Solo en web: las filas, como DsDescriptionList.Item */ children?: ReactNode
+  /** componentId: en el dl */ 'data-testid'?: string
+}
+export interface DsDescriptionListItemProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
+  /** data.term: el término, en el dt */ term: string
+  /** data.value: el valor en texto; con valueType price, el texto que sigue al importe */ value?: string
+  /** data.amount: con valueType price, el importe en pesos enteros, que escribe el DsPrice */ amount?: number
+  /** data.linkLabel: con action link, el texto del DsLink, seguido del término solo para el lector */ linkLabel?: string
+  /** data.actionIcon: con action icon-button, el icono del DsIconButton, como elemento */ actionIcon?: ReactNode
+  /** config.valueType: un texto o un importe (DsPrice) */ valueType?: "text" | "price"
+  /** config.action: nada, un DsLink md o un DsIconButton tertiary-neutral sm al final, en otro dd */ action?: "none" | "link" | "icon-button"
+  /** config.emphasized: la fila destacada, en negrita y con el DsPrice en md */ emphasized?: boolean
+  /** config.negative: con valueType price, el DsPrice resta */ negative?: boolean
+  /** accessibility.actionLabel: el nombre accesible del DsIconButton */ actionLabel?: string
+  /** events.onActionPress: al pulsar el DsLink o el DsIconButton */ onActionPress?: () => void
+  /** Solo en web: el destino del DsLink; sin él, no navega y solo emite onActionPress */ linkHref?: string
+  /** componentId: en el div de la fila */ 'data-testid'?: string
+}
+/** config.size, config.orientation y config.valueAlign de la fila los pone su DsDescriptionList, igual en todas. */
+export declare const DsDescriptionList: ForwardRefExoticComponent<DsDescriptionListProps & RefAttributes<HTMLElement>> & {
+  /** Una fila de la lista. Solo como hijo directo de DsDescriptionList. */
+  Item: ForwardRefExoticComponent<DsDescriptionListItemProps & RefAttributes<HTMLDivElement>>
+}
+
 export interface DsDisplayProps extends Omit<HTMLAttributes<HTMLHeadingElement>, 'children'> {
   /** config.color */ color?: "default" | "inverse"
   /** config.align */ align?: "start" | "center" | "end"
@@ -193,6 +320,31 @@ export interface DsDisplayProps extends Omit<HTMLAttributes<HTMLHeadingElement>,
   /** componentId */ 'data-testid'?: string
 }
 export declare const DsDisplay: ForwardRefExoticComponent<DsDisplayProps & RefAttributes<HTMLHeadingElement>>
+
+export interface DsDividerProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
+  /** config.variant */ variant?: "subtle" | "strong"
+  /** config.orientation: en vertical lleva aria-orientation="vertical" y toma el alto de su fila */ orientation?: "horizontal" | "vertical"
+  /** config.inset: el margen de la línea, con divider.inset */ inset?: "none" | "start" | "both"
+  /** componentId */ 'data-testid'?: string
+}
+export declare const DsDivider: ForwardRefExoticComponent<DsDividerProps & RefAttributes<HTMLSpanElement>>
+
+export interface DsDrawerProps {
+  /** data.title: su nombre accesible, un encabezado de nivel 2 */ title?: ReactNode
+  /** config.dismissible: pinta cerrar y el asa, y Escape, el velo y el arrastre lo cierran */ dismissible?: boolean
+  /** bindings.open (modo controlado) */ open?: boolean
+  /** Solo en web: apertura inicial sin controlarla */ defaultOpen?: boolean
+  /** events.onClose: la persona lo cierra sin una acción (cerrar, Escape, el velo o el arrastre) */ onClose?: () => void
+  /** accessibility.label: el nombre accesible si no hay título */ 'aria-label'?: string
+  /** accessibility.closeLabel: el nombre accesible de cerrar */ closeLabel?: string
+  /** Solo en web: los DsButton de la decisión, al pie y siempre a la vista; el primary, el primero */ actions?: ReactNode
+  /** Solo en web: el contenido, debajo de la cabecera; es lo único que se desplaza */ children?: ReactNode
+  /** Solo en web: adónde va el foco al abrir; sin él, al título */ initialFocusEl?: () => HTMLElement | null
+  /** Solo en web: adónde vuelve el foco al cerrar si el que lo abrió ya no existe */ finalFocusEl?: () => HTMLElement | null
+  /** Solo en web: la página de detrás no se desplaza mientras está abierto */ preventScroll?: boolean
+  /** componentId, en el panel (Drawer.Content) */ 'data-testid'?: string
+}
+export declare const DsDrawer: ForwardRefExoticComponent<DsDrawerProps & RefAttributes<HTMLDivElement>>
 
 export interface DsEmptyStateProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title' | 'children'> {
   /** config.size: lg en una pantalla entera; sm dentro de una sección o una tarjeta, con acciones sm */ size?: "sm" | "lg"
@@ -236,6 +388,22 @@ export interface DsIconButtonProps extends Omit<Nativos, 'aria-label'> {
 }
 export declare const DsIconButton: ForwardRefExoticComponent<DsIconButtonProps & RefAttributes<HTMLButtonElement>>
 
+export interface DsImageProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'onLoad' | 'onError'> {
+  /** data.src: la dirección; vacía o si falla, el marco enseña el icono de respaldo */ src?: string
+  /** data.alt: el texto alternativo; obligatorio salvo con config.decorative */ alt?: string
+  /** config.aspectRatio: la proporción del marco, ancho y alto */ aspectRatio?: "1-1" | "3-2" | "2-1"
+  /** config.fit: cover la recorta para llenar el marco; contain la enseña entera */ fit?: "cover" | "contain"
+  /** config.decorative: alt="" y, sin imagen, el marco con aria-hidden; no admite alt */ decorative?: boolean
+  /** Solo en web: carga diferida o inmediata del img nativo (lazy fuera de la primera pantalla) */ loading?: 'lazy' | 'eager'
+  /** Solo en web: la prioridad de descarga del img nativo (high en la foto principal de una página de producto) */ fetchPriority?: 'high' | 'low' | 'auto'
+  /** Solo en web: las fuentes alternativas del img nativo, por ancho o densidad */ srcSet?: string
+  /** Solo en web: el ancho que ocupará la imagen, para elegir de srcSet */ sizes?: string
+  /** Solo en web: el load nativo del img, además del fundido */ onLoad?: (evento: Event) => void
+  /** Solo en web: el error nativo del img, además del respaldo */ onError?: (evento: Event) => void
+  /** componentId */ 'data-testid'?: string
+}
+export declare const DsImage: ForwardRefExoticComponent<DsImageProps & RefAttributes<HTMLDivElement>>
+
 export interface DsLinkProps extends Omit<HTMLAttributes<HTMLAnchorElement>, 'children' | 'onClick'> {
   /** data.href: el destino. Obligatorio, salvo con asChild (lo lleva el enlace hijo); con disabled no se pinta */ href?: string
   /** data.label: el texto del enlace, como hijo */ children?: ReactNode
@@ -253,6 +421,49 @@ export interface DsLinkProps extends Omit<HTMLAttributes<HTMLAnchorElement>, 'ch
   /** componentId */ 'data-testid'?: string
 }
 export declare const DsLink: ForwardRefExoticComponent<DsLinkProps & RefAttributes<HTMLAnchorElement>>
+
+export interface DsListItemProps extends Omit<HTMLAttributes<HTMLLIElement>, 'children' | 'onClick'> {
+  /** config.size: alto, relleno y textos de la fila; el DsAvatar, el DsCheckbox y el DsSwitch toman el mismo */ size?: "sm" | "md" | "lg"
+  /** config.leading: qué va al inicio */ leading?: "none" | "icon" | "avatar" | "image"
+  /** data.leadingIcon: con leading icon, un icono de la librería del DSDD, como elemento; decorativo */ leadingIcon?: ReactNode
+  /** Solo en web: con leading avatar o image, el DsAvatar o la DsImage, con su propia API; la fila les pone el tamaño */ leadingContent?: ReactElement
+  /** data.overline: la línea de contexto encima del título */ overline?: string
+  /** data.label: el título de la fila y su nombre accesible */ label: string
+  /** data.description: el texto de apoyo, debajo del título */ description?: string
+  /** data.trailingText: el dato corto al final; solo con trailing none o chevron */ trailingText?: string
+  /** config.trailing: qué va al final y qué hace la fila */ trailing?: "none" | "chevron" | "checkbox" | "switch"
+  /** bindings.checked: con trailing checkbox o switch, marcado o encendido (controlado) */ checked?: boolean
+  /** Solo en web: el valor inicial de checked sin controlarlo */ defaultChecked?: boolean
+  /** events.onCheckedChange: al pulsar la fila con casilla o interruptor, con el valor nuevo */ onCheckedChange?: (checked: boolean) => void
+  /** events.onPress: al pulsar la fila con trailing chevron */ onPress?: MouseEventHandler<HTMLElement>
+  /** Solo en web: con trailing chevron, el destino; la fila es un enlace (a) en vez de un botón */ href?: string
+  /** config.divider: un DsDivider subtle al pie de la fila */ divider?: boolean
+  /** state.disabled: no se pulsa ni cambia, y el foco la salta */ disabled?: boolean
+  /** accessibility.label: el nombre accesible cuando tiene que ser distinto del título */ 'aria-label'?: string
+  /** componentId: en el li */ 'data-testid'?: string
+}
+export declare const DsListItem: ForwardRefExoticComponent<DsListItemProps & RefAttributes<HTMLLIElement>>
+
+export interface DsModalProps {
+  /** data.title: su nombre accesible */ title?: ReactNode
+  /** data.description */ description?: ReactNode
+  /** config.variant: el icono del tipo delante del título */ variant?: "default" | "info" | "success" | "warning" | "error"
+  /** config.size: el ancho máximo de la caja */ size?: "sm" | "md" | "lg"
+  /** config.dismissible: pinta cerrar, y Escape y el velo lo cierran */ dismissible?: boolean
+  /** bindings.open (modo controlado) */ open?: boolean
+  /** Solo en web: apertura inicial sin controlarla */ defaultOpen?: boolean
+  /** events.onClose: la persona lo cierra sin una acción (cerrar, Escape o el velo) */ onClose?: () => void
+  /** accessibility.label: el nombre accesible si no hay título */ 'aria-label'?: string
+  /** accessibility.urgent: se anuncia como alertdialog */ urgent?: boolean
+  /** accessibility.closeLabel: el nombre accesible de cerrar */ closeLabel?: string
+  /** Solo en web: los DsButton de la decisión, al pie */ actions?: ReactNode
+  /** Solo en web: el contenido, debajo de la descripción; es lo único que se desplaza */ children?: ReactNode
+  /** Solo en web: adónde va el foco al abrir; sin él, al primer control del contenido o de las acciones */ initialFocusEl?: () => HTMLElement | null
+  /** Solo en web: adónde vuelve el foco al cerrar si el que lo abrió ya no existe */ finalFocusEl?: () => HTMLElement | null
+  /** Solo en web: la página de detrás no se desplaza mientras está abierto */ preventScroll?: boolean
+  /** componentId, en la caja (Dialog.Content) */ 'data-testid'?: string
+}
+export declare const DsModal: ForwardRefExoticComponent<DsModalProps & RefAttributes<HTMLDivElement>>
 
 export interface DsNumberFieldProps {
   /** data.label */ label: string
@@ -586,6 +797,77 @@ export interface DsSwitchProps {
 }
 export declare const DsSwitch: ForwardRefExoticComponent<DsSwitchProps & RefAttributes<HTMLElement>>
 
+export interface DsTableProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'title'> {
+  /** data.title: el título de la tabla (su caption), que es su nombre accesible */ title: string
+  /** data.description: una frase bajo el título */ description?: string
+  /** data.emptyMessage: el mensaje de la tabla sin filas */ emptyMessage?: string
+  /** data.totalRows: cuántos registros hay en total; con config.pageSize da el rango y el total de páginas */ totalRows?: number
+  /** config.size: lo toman las cabeceras, las filas, las casillas, las acciones y el Pagination */ size?: "sm" | "md"
+  /** config.selectionMode: con multiple, una casilla por fila y la de seleccionar todo */ selectionMode?: "none" | "multiple"
+  /** config.mobileLayout: cómo se ve por debajo del breakpoint sm */ mobileLayout?: "stacked" | "scroll"
+  /** config.pageSize: filas por página, con config.showPagination */ pageSize?: number
+  /** config.stickyHeader: la cabecera se queda fija arriba al desplazar */ stickyHeader?: boolean
+  /** config.rowHeader: la primera celda de cada fila es su cabecera (th scope="row") */ rowHeader?: boolean
+  /** config.striped: bandas, una fila de cada dos */ striped?: boolean
+  /** config.showPagination: el pie con el rango y el Pagination */ showPagination?: boolean
+  /** state.loading: filas de Skeleton, la tabla ocupada y nada responde */ loading?: boolean
+  /** bindings.sortColumn: la columna por la que se ordena (su column); vacío, sin ordenar (modo controlado) */ sortColumn?: string
+  /** Solo en web: la columna ordenada al empezar, sin controlarla */ defaultSortColumn?: string
+  /** bindings.sortDirection: el sentido del orden (modo controlado) */ sortDirection?: 'ascending' | 'descending'
+  /** Solo en web: el sentido al empezar, sin controlarlo */ defaultSortDirection?: 'ascending' | 'descending'
+  /** bindings.selectedRows: los value de las filas marcadas (modo controlado) */ selectedRows?: string[]
+  /** Solo en web: las filas marcadas al empezar, sin controlarlas */ defaultSelectedRows?: string[]
+  /** bindings.page: la página que se ve, de 1 al total (modo controlado) */ page?: number
+  /** Solo en web: la página al empezar, sin controlarla */ defaultPage?: number
+  /** events.onSortColumnChange: se llama con la column nueva al ordenar por otra */ onSortColumnChange?: (columna: string) => void
+  /** events.onSortDirectionChange: se llama con el sentido nuevo cuando cambia */ onSortDirectionChange?: (sentido: 'ascending' | 'descending') => void
+  /** events.onSelectionChange: se llama con la lista nueva de value marcados */ onSelectionChange?: (valores: string[]) => void
+  /** events.onPageChange: se llama con la página nueva al cambiarla en el Pagination del pie */ onPageChange?: (pagina: number) => void
+  /** Solo en web: el nombre accesible de la casilla de seleccionar todo */ selectAllLabel?: string
+  /** Solo en web: las columnas (DsTable.HeaderCell) y, detrás, las filas (DsTable.Row) */ children: ReactNode
+  /** componentId */ 'data-testid'?: string
+}
+export interface DsTableHeaderCellProps extends Omit<HTMLAttributes<HTMLTableCellElement>, 'children'> {
+  /** Solo en web: el identificador de la columna, el que guarda bindings.sortColumn de la Table */ column: string
+  /** data.label: el título de la columna */ label: string
+  /** config.align: alineación de la columna entera, cabecera y celdas */ align?: "start" | "end"
+  /** config.sortable: la celda es un botón que ordena */ sortable?: boolean
+  /** config.compact: relleno lateral reducido y sin partir el dato */ compact?: boolean
+  /** state.disabled: no se puede ordenar */ disabled?: boolean
+  /** accessibility.label: el nombre completo de la columna cuando label va abreviado */ 'aria-label'?: string
+  /** componentId */ 'data-testid'?: string
+}
+export interface DsTableRowProps extends Omit<HTMLAttributes<HTMLTableRowElement>, 'children'> {
+  /** data.value: el identificador del registro; es lo que guarda bindings.selectedRows de la Table */ value: string
+  /** accessibility.selectionLabel: el nombre accesible de su casilla («Seleccionar pedido 1042») */ selectionLabel?: string
+  /** Solo en web: sus celdas, como DsTable.Cell, en el orden de las columnas */ children: ReactNode
+  /** componentId */ 'data-testid'?: string
+}
+export interface DsTableAction {
+  /** Solo en web: el nombre accesible de la acción */ label: string
+  /** Solo en web: su icono */ icon: ReactNode
+  /** Solo en web: al pulsarla */ onPress?: () => void
+}
+export interface DsTableCellProps extends Omit<HTMLAttributes<HTMLTableCellElement>, 'children'> {
+  /** Solo en web: el dato de la celda (cell) */ children?: ReactNode
+  /** Solo en web: el dato secundario de una celda combinada, debajo del principal (description) */ description?: ReactNode
+  /** Solo en web: una celda de sí o no, con ✓ o ✗ y su texto oculto (icon) */ included?: boolean
+  /** Solo en web: el texto oculto del ✓ («Incluido») */ includedLabel?: string
+  /** Solo en web: el texto oculto del ✗ («No incluido») */ excludedLabel?: string
+  /** Solo en web: el dato es un DsLink md hacia esta dirección (link) */ href?: string
+  /** Solo en web: al pulsar el DsLink, con su dirección */ onLinkPress?: (href: string) => void
+  /** Solo en web: hasta tres acciones, cada una un DsIconButton tertiary-neutral del tamaño de la tabla (actions) */ actions?: DsTableAction[]
+}
+export declare const DsTable: ForwardRefExoticComponent<DsTableProps & RefAttributes<HTMLDivElement>> & {
+  /** Una cabecera de columna (table-header-cell, partOf: table). Hijo directo de DsTable, antes de las filas. Su tamaño (config.size) y
+   *  su orden (state.sort) los pone la Table. */
+  HeaderCell: ForwardRefExoticComponent<DsTableHeaderCellProps & RefAttributes<HTMLTableCellElement>>
+  /** Una fila (table-row, partOf: table). Hijo directo de DsTable. Su tamaño, sus bandas (config.striped), su casilla
+   *  (config.selectable), su cabecera de fila (config.rowHeader) y si está seleccionada (state.selected) los pone la Table. */
+  Row: ForwardRefExoticComponent<DsTableRowProps & RefAttributes<HTMLTableRowElement>>
+  /** Solo en web: una celda de una fila. */
+  Cell: ForwardRefExoticComponent<DsTableCellProps & RefAttributes<HTMLTableCellElement>>
+}
 export interface DsTabsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'defaultValue' | 'onChange'> {
   /** bindings.value: el value de la pestaña elegida (modo controlado); si no es de ninguna, se elige la primera */ value?: string
   /** Solo en web: la pestaña elegida al empezar, sin controlarla; sin ella, la primera */ defaultValue?: string

@@ -9,6 +9,10 @@ Cada versión de la fuente de verdad, con lo que cambió. Se genera de las versi
 cada número, en [Estados y versiones](#/empezar/estados-y-versiones); los cambios de un componente, en su ficha, pestaña Historial.
 Lo anterior al 03/11/2026, en el [historial del site anterior](#/empezar/historial-site-anterior).
 
+## 19 de diciembre de 2026
+
+- **v11.6.0** · Once componentes React contenedores (CDS-T116 F5, tanda T5).
+
 ## 16 de diciembre de 2026
 
 - **v11.5.1** · Pulsado visible en Checkbox, RadioGroup, Switch y Tag.

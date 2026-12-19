@@ -343,47 +343,52 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 19/11/2026 | Table.ColumnHeader de Chakra UI v3, dentro de la Table del DS |
+| Chakra UI | beta | 0.3.0 | 19/12/2026 | DsTable.HeaderCell de @coppel/dsdd/componentes, sobre Table.ColumnHeader de Chakra UI v3, dentro de la DsTable |
 
 ##### Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsTable.HeaderCell` (`@coppel/dsdd/componentes`) |
 |---|---|
-| `componentId` | `data-testid` en `Table.ColumnHeader` |
-| `data.label` | El texto de `Table.ColumnHeader` (o del `<button>` de dentro, si ordena) |
-| `config.size` | El `size` de la Table |
-| `config.align` | `textAlign` de `Table.ColumnHeader` (`start` o `end`), y el mismo en las celdas de su columna |
-| `config.sortable` | Prop propia `sortable`: pinta un `<button type="button">` que ocupa la celda |
-| `config.compact` | Prop propia `compact`: el relleno lateral de `table.size.<tamaño>.padding-horizontal-compact` en la cabecera y en su columna |
-| `state.sort` | `aria-sort` del `<th>` (`ascending` o `descending`; sin atributo en `none`) y la flecha |
-| `state.disabled` | `disabled` del `<button>` |
-| `accessibility.label` | `aria-label` del `<button>` (o `<abbr title>` en el título abreviado; por confirmar cuál prefiere el equipo de desarrollo) |
+| `componentId` | `data-testid`, en el `<th>` |
+| `data.label` | `label`: el texto del `<th>`, o del `<button>` de dentro si ordena |
+| `config.size` | El `size` de la `DsTable` |
+| `config.align` | `align` (`start` o `end`): alinea la cabecera y las celdas de su columna |
+| `config.sortable` | `sortable`: dentro del `<th>`, un `<button type="button">` que ocupa la celda |
+| `config.compact` | `compact`: el relleno lateral de `table.size.<tamaño>.padding-horizontal-compact` en la cabecera y en su columna, sin partir el dato |
+| `state.sort` | Lo pone la `DsTable` con su `sortColumn` y `sortDirection`: `aria-sort` del `<th>` (sin atributo en `none`) y la flecha `chevron-up` o `chevron-down` |
+| `state.disabled` | `disabled`: el `<button>` deshabilitado, con los colores de `table-header-cell.*.disabled` |
+| `accessibility.label` | `aria-label`: en el `<button>` si ordena; si no, en el `<th>` |
+
+##### Solo en esta plataforma
+
+| Propiedad | Tipo | Por defecto | Por qué solo aquí |
+|---|---|---|---|
+| `column` | `string` | — | El identificador de la columna, el que guarda `sortColumn` de la `DsTable`. |
 
 ##### Área táctil y texto
 
-- La cabecera que ordena en `sm`: su área táctil, 40 × 40 px como mínimo, la celda entera.
-- La cabecera que ordena en `md`: su área táctil, 48 × 48 px como mínimo.
+- La cabecera que ordena en `sm`: su área táctil, la celda entera, 40 px de alto como mínimo.
+- La cabecera que ordena en `md`: su área táctil, 48 px de alto como mínimo.
 - El título crece si aumenta el tamaño de letra del navegador, y la celda con él.
 
 ##### Reglas de la plataforma
 
-- Siempre un `<th scope="col">`. Si ordena, dentro va un `<button type="button">` que ocupa toda la celda; la flecha, con `aria-hidden="true"`.
+- Siempre un `<th scope="col">`. Si ordena, dentro va un `<button type="button">` que ocupa toda la celda; la flecha va detrás del título, con `aria-hidden="true"`.
 - `aria-sort` solo en la columna ordenada.
-- El anillo de foco, con `:focus-visible` y `outline-offset` de `table-header-cell.focus-ring-offset` (cero): queda dentro de la celda.
+- El anillo de foco, con `:focus-visible` y `outline-offset` de `table-header-cell.focus-ring-offset`: queda dentro de la celda.
 - El color pasa de un estado a otro en `table-header-cell.transition-duration`, con `table-header-cell.transition-easing`; con `prefers-reduced-motion: reduce`, sin transición.
 
 #### Ejemplos de uso
 
-> **Ejemplo de referencia, sin compilar.**
+##### Una cabecera que ordena, alineada al final
 
-##### Chakra UI · Una cabecera que ordena
+```
+import { DsTable } from '@coppel/dsdd/componentes'
 
-```tsx
-<Table.ColumnHeader scope="col" textAlign="end" aria-sort={sort === 'none' ? undefined : sort} data-testid="orders-table-amount">
-  <button type="button" onClick={onPress}>
-    Importe {sort === 'ascending' ? <IconChevronUp aria-hidden /> : sort === 'descending' ? <IconChevronDown aria-hidden /> : null}
-  </button>
-</Table.ColumnHeader>
+<DsTable title="Pedidos recientes" defaultSortColumn="amount" defaultSortDirection="descending">
+  <DsTable.HeaderCell column="amount" label="Importe" align="end" sortable data-testid="orders-table-amount" />
+  …
+</DsTable>
 ```
 
 #### Traducción a Figma
@@ -445,6 +450,8 @@ Ninguna.
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 19/11/2026 | Beta | Propuesta de /dsdd. Sustituye a la celda `.row` (`Type=.rowHeader`) de la Table de producción |
+| 0.2.0 | 15/12/2026 | Beta | Implementado en `@coppel/dsdd/componentes` como `DsTable.HeaderCell`. Resuelto el «por confirmar»: `accessibility.label` es el `aria-label` del botón (o del `<th>` si no ordena) |
+| 0.3.0 | 19/12/2026 | Beta | CDS-T76: la cabecera «Acciones» es visualmente visible en escritorio (la cobertura lo comprueba por geometría) |
 
 #### Contrato completo · JSON
 
@@ -813,30 +820,36 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 19/11/2026 | Table.Row y Table.Cell de Chakra UI v3, dentro de la Table del DS |
+| Chakra UI | beta | 0.3.0 | 19/12/2026 | DsTable.Row y DsTable.Cell de @coppel/dsdd/componentes, sobre Table.Row y Table.Cell de Chakra UI v3, dentro de la DsTable |
 
 ##### Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsTable.Row` (`@coppel/dsdd/componentes`) |
 |---|---|
-| `componentId` | `data-testid` en `Table.Row` |
-| `data.value` | `key` de la fila y el valor que guarda `selectedRows` de la Table |
-| `config.size` | El `size` de la Table |
-| `config.striped` | Lo aplica `striped` de la Table en las filas pares (`:nth-of-type(even)`) |
-| `config.selectable` | Lo aplica `selectionMode="multiple"` de la Table: la primera `Table.Cell` lleva el Checkbox |
-| `config.rowHeader` | Lo aplica `rowHeader` de la Table: la primera celda es `<th scope="row">` |
-| `state.selected` | `data-selected` en `Table.Row` (por confirmar el nombre que usa la receta), con el fondo de `table-row.selected.bg` y la franja |
-| `accessibility.selectionLabel` | `aria-label` del Checkbox de la fila |
+| `componentId` | `data-testid`, en el `<tr>` |
+| `data.value` | `value`: el valor que guarda `selectedRows` de la `DsTable` |
+| `config.size` | El `size` de la `DsTable` |
+| `config.striped` | Lo aplica `striped` de la `DsTable` en las filas pares (`:nth-of-type(even)`) |
+| `config.selectable` | Lo aplica `selectionMode="multiple"` de la `DsTable`: la primera celda lleva un `DsCheckbox` del tamaño de la tabla |
+| `config.rowHeader` | Lo aplica `rowHeader` de la `DsTable`: la primera celda de datos es `<th scope="row">` |
+| `state.selected` | Lo pone la `DsTable` con su `selectedRows`: `data-selected` en el `<tr>`, con el fondo de `table-row.selected.bg` y la franja |
+| `accessibility.selectionLabel` | `selectionLabel`: la etiqueta, oculta a la vista, del `DsCheckbox` de la fila |
+
+##### Solo en esta plataforma
+
+| Propiedad | Tipo | Por defecto | Por qué solo aquí |
+|---|---|---|---|
+| `DsTable.Cell` | Componente | — | Cada celda de la fila, en el orden de las columnas: con `description`, combinada; con `included`, de sí o no; con `href`, un `DsLink` `md`; con `actions`, hasta tres `DsIconButton` `tertiary-neutral`. |
 
 ##### Área táctil y texto
 
-- La fila no se pulsa: lo que se pulsa dentro (la casilla, el Link y las acciones) lleva el área de su componente.
-- Entre dos acciones de la misma fila, el hueco del IconButton: sus áreas no se pisan.
+- La fila no se pulsa: lo que se pulsa dentro (la casilla, el enlace y las acciones) lleva el área de su componente.
+- Entre dos acciones de la misma fila, el hueco de `table-header-cell.gap`: sus áreas no se pisan.
 - El texto crece si aumenta el tamaño de letra del navegador, y la fila con él.
 
 ##### Reglas de la plataforma
 
-- Un `<tr>` con sus `<td>`. Sin `onClick` en la fila ni `role="button"`: abrir el registro es el `<a>` del Link.
+- Un `<tr>` con sus `<td>`. Sin `onClick` en la fila ni `role="button"`: abrir el registro es el `<a>` del `DsLink`.
 - La franja de la fila seleccionada se pinta con `box-shadow: inset` en la primera celda, del ancho `table-row.indicator-width` y el color `table-row.indicator`, para no mover el contenido.
 - El cursor solo cambia el fondo con `:hover` en una tabla sin `striped` y en una fila sin `data-selected`, en `table-row.transition-duration`; con `prefers-reduced-motion: reduce`, sin transición.
 - Una celda de sí o no: el icono `check` o `close` con `aria-hidden="true"` y su texto («Incluido», «No incluido») en un elemento solo para el lector de pantalla.
@@ -844,19 +857,20 @@ Estado en Web según el contrato: `beta`.
 
 #### Ejemplos de uso
 
-> **Ejemplo de referencia, sin compilar.**
+##### Una fila con celda combinada, de sí o no y una acción
 
-##### Chakra UI · Una fila seleccionada con celda combinada
+```
+import { DsTable } from '@coppel/dsdd/componentes'
 
-```tsx
-<Table.Row data-selected data-testid="orders-table-row-1042">
-  <Table.Cell><Checkbox size="md" labelHidden aria-label="Seleccionar pedido 1042" checked /></Table.Cell>
-  <Table.Cell><Link href="/pedidos/1042">1042</Link></Table.Cell>
-  <Table.Cell textAlign="end">
-    <Text fontWeight="semibold">$12,499</Text>
-    <Text color="text.body.secondary">12 meses</Text>
-  </Table.Cell>
-</Table.Row>
+<DsTable title="Pedidos recientes" selectionMode="multiple" defaultSelectedRows={['1042']}>
+  …
+  <DsTable.Row value="1042" selectionLabel="Seleccionar pedido 1042" data-testid="orders-table-row-1042">
+    <DsTable.Cell href="/pedidos/1042">1042</DsTable.Cell>
+    <DsTable.Cell description="12 meses">$12,499</DsTable.Cell>
+    <DsTable.Cell included includedLabel="Entregado" excludedLabel="No entregado" />
+    <DsTable.Cell actions={[{ label: 'Ver el pedido 1042', icon: <IconoVer />, onPress: abrir }]} />
+  </DsTable.Row>
+</DsTable>
 ```
 
 #### Traducción a Figma
@@ -921,6 +935,7 @@ Ninguna.
 |---|---|---|---|
 | 0.1.0 | 19/11/2026 | Beta | Propuesta de /dsdd. Sustituye a la celda `.row` (`Type=.rowCell`) de la Table de producción |
 | 0.2.0 | 16/12/2026 | Beta | El relleno de la celda de acciones, en `table-row.actions.padding-vertical` (CDS-T76) |
+| 0.3.0 | 19/12/2026 | Beta | Implementado en `@coppel/dsdd/componentes` como `DsTable.Row`, con sus `DsTable.Cell`. Resuelto el «por confirmar»: la fila seleccionada se marca con `data-selected` |
 
 #### Contrato completo · JSON
 
@@ -1229,9 +1244,9 @@ Guía de voz: contenido/escritura. Límites: `title`, como mucho 6 palabras; `de
 
 **Interacción con teclado**
 
-- Tab recorre, en orden de lectura, las cabeceras que ordenan, la casilla de seleccionar todo, y en cada fila su casilla, su Link y sus acciones; después, el Pagination.
+- Tab recorre, en orden de lectura, la casilla de seleccionar todo y las cabeceras que ordenan, y en cada fila su casilla, su `DsLink` y sus acciones; después, el `DsPagination`.
 - Intro o Espacio en una cabecera que ordena la ordena (`activate`); Espacio en una casilla la marca o desmarca (`toggle`).
-- Con `scroll`, el contenedor que se desplaza recibe el foco y se mueve con las flechas.
+- Con `scroll` y una tabla que no cabe, el contenedor que se desplaza recibe el foco y se mueve con las flechas.
 
 **Lector de pantalla**
 
@@ -1242,8 +1257,8 @@ Guía de voz: contenido/escritura. Límites: `title`, como mucho 6 palabras; `de
 **Atributos ARIA**
 
 - `aria-sort` en la columna ordenada.
-- `aria-label` en las casillas y en cada acción.
-- `aria-busy` mientras carga y `aria-live="polite"` en el rango.
+- `aria-label` en cada acción; las casillas, con su etiqueta oculta a la vista.
+- `aria-busy` mientras carga y `aria-live="polite"` en el rango y en el aviso de fin de carga.
 
 ## Reglas: siempre y nunca
 
@@ -1276,120 +1291,122 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 19/11/2026 | Table de Chakra UI v3 (Root, ScrollArea, Caption, Header, Body, Row, ColumnHeader y Cell), con el Checkbox, el Link, el IconButton, el Skeleton y el Pagination del DS |
+| Chakra UI | beta | 0.3.0 | 19/12/2026 | DsTable de @coppel/dsdd/componentes, sobre la Table de Chakra UI v3 (Root, ScrollArea, Caption, Header, Body, Row, ColumnHeader y Cell) con una receta propia del DS, y con el DsCheckbox, el DsLink, el DsIconButton, el DsSkeleton y el DsPagination del DS |
 
 #### Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsTable` (`@coppel/dsdd/componentes`) |
 |---|---|
-| `componentId` | `data-testid` en `Table.Root` |
-| `data.title` | El texto de `Table.Caption`, con `captionSide="top"` (por confirmar el nombre de la prop: la documentación dice `side`) |
-| `data.description` | Un párrafo dentro de `Table.Caption`, debajo del título |
-| `data.emptyMessage` | Una `Table.Row` con una sola `Table.Cell` que ocupa todas las columnas (`colSpan`) y el mensaje |
-| `data.totalRows` | Prop propia `totalRows` de la receta: da el rango y el `count` del Pagination |
-| `bindings.sortColumn` | Prop propia `sortColumn` (controlada); cada `Table.ColumnHeader` que ordena pinta un `<button>` |
-| `bindings.sortDirection` | Prop propia `sortDirection` (`ascending` o `descending`); da el `aria-sort` de la columna ordenada |
-| `bindings.selectedRows` | Prop propia `selectedRows` (controlada): los `value` de las filas marcadas |
-| `bindings.page` | `page` del Pagination del pie |
-| `config.size` | `size` de `Table.Root` (`sm` o `md`), y el mismo `size` al Checkbox, al IconButton y al Pagination |
-| `config.selectionMode` | Prop propia `selectionMode`: con `multiple`, el DS añade la columna de casillas |
-| `config.mobileLayout` | Prop propia `mobileLayout`: `stacked` con una consulta de ancho; `scroll` con `Table.ScrollArea` y la primera columna fija (`position: sticky`) |
-| `config.pageSize` | Prop propia `pageSize`, y `pageSize` del Pagination |
-| `config.stickyHeader` | `stickyHeader` de `Table.Root` |
-| `config.rowHeader` | Prop propia `rowHeader`: la primera celda de cada fila es `Table.ColumnHeader` con `scope="row"` (por confirmar que Chakra lo deja pintar en `Table.Body`; si no, un `<th>` propio) |
-| `config.striped` | `striped` de `Table.Root`, con el fondo de `table-row.striped.bg` |
-| `config.showPagination` | Prop propia `showPagination`: pinta el pie con el rango y el Pagination |
-| `state.loading` | Prop propia `loading`: filas de `Skeleton` y `aria-busy="true"` en la tabla |
-| `events.onSortColumnChange` | Prop propia `onSortColumnChange(column)` |
-| `events.onSortDirectionChange` | Prop propia `onSortDirectionChange(direction)` |
-| `events.onSelectionChange` | Prop propia `onSelectionChange(values)` |
-| `events.onPageChange` | `onPageChange` del Pagination, que recibe `{ page }`: se pasa `details.page` |
+| `componentId` | `data-testid`, en el `<table>` |
+| `data.title` | `title`: el texto del `<caption>`, arriba y alineado al inicio. Es el nombre accesible de la tabla |
+| `data.description` | `description`: una segunda línea dentro del `<caption>`, debajo del título |
+| `data.emptyMessage` | `emptyMessage`: una fila con una sola celda que ocupa todas las columnas (`colSpan`) y el mensaje |
+| `data.totalRows` | `totalRows`: con `pageSize` da el rango y el total de páginas del `DsPagination` (`Math.ceil(totalRows / pageSize)`) |
+| `bindings.sortColumn` | `sortColumn` (controlado) o `defaultSortColumn`: el `column` de la cabecera ordenada |
+| `bindings.sortDirection` | `sortDirection` (controlado) o `defaultSortDirection`: `ascending` o `descending`; da el `aria-sort` de la columna ordenada |
+| `bindings.selectedRows` | `selectedRows` (controlado) o `defaultSelectedRows`: los `value` de las filas marcadas |
+| `bindings.page` | `page` (controlado) o `defaultPage`, de 1 al total de páginas |
+| `config.size` | `size` (`sm` o `md`): lo toman las cabeceras, las filas y el mismo `size` del `DsCheckbox`, el `DsIconButton` y el `DsPagination` |
+| `config.selectionMode` | `selectionMode`: con `multiple`, una columna de casillas delante, cada una un `DsCheckbox` |
+| `config.mobileLayout` | `mobileLayout`: por debajo del breakpoint `sm`, `stacked` apila cada registro y `scroll` lo desplaza a lo ancho con la primera columna fija |
+| `config.pageSize` | `pageSize` |
+| `config.stickyHeader` | `stickyHeader`: las cabeceras con `position: sticky` arriba, en `table.header.layer` |
+| `config.rowHeader` | `rowHeader`: la primera celda de datos de cada fila es `<th scope="row">` |
+| `config.striped` | `striped`: una fila de cada dos con el fondo de `table-row.striped.bg` |
+| `config.showPagination` | `showPagination`: el pie con el rango y el `DsPagination` `numbered`. Sin `totalRows` no se pinta y avisa en la consola |
+| `state.loading` | `loading`: tres filas de `DsSkeleton` `text` en lugar de los datos, `aria-busy="true"` en la tabla, y ni las cabeceras ni las casillas ni el pie responden |
+| `events.onSortColumnChange` | `onSortColumnChange(column)` |
+| `events.onSortDirectionChange` | `onSortDirectionChange(direction)` |
+| `events.onSelectionChange` | `onSelectionChange(values)`, con la lista entera de `value` marcados |
+| `events.onPageChange` | `onPageChange(page)`, con el número de la página |
+
+Las columnas son `DsTable.HeaderCell` y las filas `DsTable.Row`, hijos directos de `DsTable`; cada fila lleva sus `DsTable.Cell` en el orden de las columnas. La tabla no ordena ni pagina los datos: los recibe ya ordenados y de la página que se ve, y avisa con los eventos de lo que pide la persona.
 
 #### Solo en esta plataforma
 
 | Propiedad | Tipo | Por defecto | Por qué solo aquí |
 |---|---|---|---|
-| Punto de corte de la vista apilada | Consulta de ancho | El punto de corte `sm` de la rejilla | En web cambia el ancho de la ventana; en las apps no hay Table. |
+| `defaultSortColumn`, `defaultSortDirection`, `defaultSelectedRows`, `defaultPage` | Los de su binding | Sin ordenar, `ascending`, ninguna, 1 | El modo no controlado de React: el valor de partida sin guardarlo fuera. |
+| `selectAllLabel` | `string` | «Seleccionar todo» | El nombre accesible de la casilla de la cabecera, para traducirlo. |
+| `DsTable.Cell` | Componente | — | La celda de una fila. Con `description`, una celda combinada (el dato principal en `table-row.emphasis-font-weight` y el secundario debajo); con `included`, una celda de sí o no; con `href`, el dato es un `DsLink` `md`; con `actions`, hasta tres `DsIconButton` `tertiary-neutral` del tamaño de la tabla. |
+| Punto de corte de `mobileLayout` | Consulta de ancho | El breakpoint `sm` del tema | En web cambia el ancho de la ventana; en las apps no hay Table. |
 | Cifras de ancho fijo | `font-variant-numeric: tabular-nums` en las celdas con `config.align` `end` | Activado | Sharp Sans ya las dibuja así; la regla vale por si carga una fuente de respaldo. |
 
 #### Variantes
 
-- `stacked`, por debajo del punto de corte `sm`: cada `<tr>` se pinta como un bloque y cada `<td>` lleva la cabecera de su columna en `data-label`, que el CSS enseña delante del valor en `table.stacked.label.text` (la técnica de la tabla apilada de USWDS). La cabecera se queda como una franja sobre los registros con lo que se pulsa: la casilla de seleccionar todo y las cabeceras que ordenan, con su flecha. Las que no ordenan se ocultan a la vista y siguen para el lector de pantalla; nada que reciba el foco queda oculto (WCAG 2.4.7 y 2.4.11). En cada registro, la casilla y el dato principal van arriba al inicio, y las acciones, arriba al final.
-- `scroll`: la tabla dentro de `Table.ScrollArea`, con `tabindex="0"` y su nombre, para que se pueda desplazar con el teclado; la primera columna, fija con `position: sticky`.
+- `stacked`, por debajo del breakpoint `sm`: cada `<tr>` se pinta como un bloque, con `table.stacked.padding` y `table.stacked.gap`, y cada `<td>` lleva la cabecera de su columna en `data-label`, que el CSS enseña delante del valor en `table.stacked.label.text`, a `table.stacked.pair-gap` (la técnica de la tabla apilada de USWDS). La cabecera se queda como una franja sobre los registros con lo que se pulsa: la casilla de seleccionar todo y las cabeceras que ordenan, con su flecha. Las que no ordenan se ocultan a la vista y siguen para el lector de pantalla; nada que reciba el foco queda oculto (WCAG 2.4.7 y 2.4.11).
+- `scroll`: la tabla dentro de `Table.ScrollArea`; la primera columna, fija con `position: sticky`. Cuando de verdad se desplaza, el contenedor lleva `tabindex="0"`, `role="region"` y el título como nombre, para que se mueva con el teclado; en escritorio, donde cabe, no recibe el foco.
 
 #### Área táctil y texto
 
-- Cada cabecera que ordena es un botón que ocupa la celda: su área táctil, 40 × 40 px como mínimo en `sm`.
-- En `md`, la de cada cabecera que ordena: su área táctil, 48 × 48 px como mínimo.
-- Cada casilla es un Checkbox: su área es la del Checkbox de su tamaño (ver el Checkbox).
-- Cada acción es un IconButton y el dato principal, un Link: su área es la suya (ver el IconButton y el Link).
-- El Pagination del pie lleva la suya (ver el Pagination).
+- Cada cabecera que ordena es un botón que ocupa la celda: en `sm`, su área táctil, 40 px de alto como mínimo por el ancho de la columna.
+- En `md`, la de cada cabecera que ordena: su área táctil, 48 px de alto como mínimo.
+- Cada casilla es un `DsCheckbox`: su área es la del Checkbox de su tamaño (ver el Checkbox).
+- Cada acción es un `DsIconButton` y el dato principal, un `DsLink`: su área es la suya (ver el IconButton y el Link).
+- El `DsPagination` del pie lleva la suya (ver el Pagination).
 - Las áreas no se pisan: cada parte que se pulsa ocupa su celda, con el relleno de `table.size.*` alrededor.
 - El texto crece si aumenta el tamaño de letra del navegador; las filas crecen con él, y una tabla que no cabe se apila o se desplaza según `config.mobileLayout`.
 
 #### Reglas de la plataforma
 
 - Marcado: `<table>` con `<caption>`, `<thead>` y `<tbody>`; cada cabecera, un `<th scope="col">`. Nunca `role="grid"`.
-- Con `config.rowHeader`, la primera celda de cada fila es `<th scope="row">`, y la de la esquina de la cabecera, `<td>` vacía o el nombre de esa columna.
-- Todas las celdas con `vertical-align: top`; las de columnas `compact`, con `white-space: nowrap`, y las demás se parten en varias líneas. Nunca `text-align: center`.
-- Un ✓ o un ✗ va con su texto en un elemento solo para el lector de pantalla (`<span class="sr-only">Incluido</span>`) y el icono con `aria-hidden="true"`.
-- La columna ordenada lleva `aria-sort="ascending"` o `"descending"` en su `<th>`; las demás, ninguno. Dentro del `<th>` que ordena, un `<button type="button">` con el título y la flecha (`aria-hidden="true"`).
-- La casilla de seleccionar todo lleva `aria-label="Seleccionar todo"` y `indeterminate` si solo hay algunas filas marcadas.
-- Mientras carga, `aria-busy="true"` en la tabla; al terminar, un aviso educado (`aria-live="polite"`) con el número de filas o el mensaje de vacía.
-- El rango del pie va en una región `aria-live="polite"`, para que se anuncie al cambiar de página.
+- Con `config.rowHeader`, la primera celda de datos de cada fila es `<th scope="row">`, en `table-row.emphasis-font-weight`; con selección, la casilla va antes y sigue siendo `<td>`.
+- Todas las celdas con `vertical-align: top`; las de columnas `compact`, con `white-space: nowrap`, y las demás se parten en varias líneas. El mensaje de vacía es lo único centrado.
+- Un ✓ o un ✗ va con su texto en un elemento solo para el lector de pantalla («Incluido», «No incluido», o los de `includedLabel` y `excludedLabel`) y el icono con `aria-hidden="true"`.
+- La columna ordenada lleva `aria-sort="ascending"` o `"descending"` en su `<th>`; las demás, ninguno. Pulsar la ordenada invierte el sentido; pulsar otra la ordena en `ascending`.
+- La casilla de seleccionar todo marca o desmarca las filas que se ven, y queda `indeterminate` si solo hay algunas marcadas. Sin filas, deshabilitada.
+- Mientras carga, `aria-busy="true"` en la tabla; al terminar, un aviso educado (`aria-live="polite"`) con el número de filas («5 filas») o el mensaje de vacía.
+- El rango del pie («1–20 de 240») va en una región `aria-live="polite"`, para que se anuncie al cambiar de página.
 - La cabecera fija usa `position: sticky` con `table.header.layer`; la columna fija de `scroll`, también.
-- Los colores y las medidas salen de los tokens `table.*`, `table-row.*` y `table-header-cell.*`, y los de las partes compuestas, de los suyos; nunca un color suelto.
+- Los colores y las medidas salen de los tokens `table.*`, `table-row.*` y `table-header-cell.*`, y los de las partes compuestas, de los suyos: la casilla, el pie, el esqueleto, el enlace y las acciones son los componentes del DS, nunca un elemento suelto.
+- Las restricciones del contrato se avisan en la consola: `showPagination` sin `totalRows`, `selectedRows` sin `selectionMode` `multiple` y la tabla sin título.
 
 ## Ejemplos de uso
 
-> **Ejemplos de referencia, sin compilar.** La receta lee los tokens `table.*`, `table-row.*` y `table-header-cell.*` del tema del DS. Los nombres de Chakra UI v3 (`Table.Root`, `Table.ScrollArea`, `Table.Caption`, `striped`, `stickyHeader`) son los de su documentación; las props propias del DS, por confirmar.
+#### Pedidos con selección, orden y paginación
 
-#### Chakra UI · Pedidos con selección, orden y paginación
+```
+import { DsTable } from '@coppel/dsdd/componentes'
 
-```tsx
-import { Table, Text } from '@chakra-ui/react'
-import { Checkbox, IconButton, Link, Pagination, Skeleton } from '@coppel/dsdd' // componentes del DS
-// Iconos de la biblioteca del DSDD. Cómo llegan al código: PENDIENTE
-import { IconChevronUp, IconChevronDown, IconDownload } from './iconos'
+<DsTable
+  title="Pedidos recientes"
+  description="De los últimos 30 días"
+  data-testid="orders-table"
+  selectionMode="multiple"
+  showPagination
+  totalRows={240}
+  pageSize={20}
+  page={page}
+  onPageChange={setPage}
+  sortColumn={columna}
+  sortDirection={sentido}
+  onSortColumnChange={setColumna}
+  onSortDirectionChange={setSentido}
+  selectedRows={marcadas}
+  onSelectionChange={setMarcadas}
+>
+  <DsTable.HeaderCell column="folio" label="Pedido" compact />
+  <DsTable.HeaderCell column="date" label="Fecha" sortable />
+  <DsTable.HeaderCell column="amount" label="Importe" align="end" sortable />
+  <DsTable.HeaderCell column="actions" label="Acciones" align="end" />
+  {pedidos.map((p) => (
+    <DsTable.Row key={p.folio} value={p.folio} selectionLabel={`Seleccionar pedido ${p.folio}`}>
+      <DsTable.Cell href={`/pedidos/${p.folio}`}>{p.folio}</DsTable.Cell>
+      <DsTable.Cell>{p.fecha}</DsTable.Cell>
+      <DsTable.Cell description="12 meses">{p.importe}</DsTable.Cell>
+      <DsTable.Cell actions={[{ label: `Descargar la factura del pedido ${p.folio}`, icon: <IconoDescarga />, onPress: () => descargar(p) }]} />
+    </DsTable.Row>
+  ))}
+</DsTable>
+```
 
-<Table.Root size="md" stickyHeader data-testid="orders-table">
-  <Table.Caption captionSide="top">
-    Pedidos recientes
-    <Text>De los últimos 30 días</Text>
-  </Table.Caption>
-  <Table.Header>
-    <Table.Row>
-      <Table.ColumnHeader scope="col">
-        <Checkbox size="md" labelHidden aria-label="Seleccionar todo" checked={todas} indeterminate={algunas} onCheckedChange={marcarTodas} />
-      </Table.ColumnHeader>
-      <Table.ColumnHeader scope="col">Pedido</Table.ColumnHeader>
-      <Table.ColumnHeader scope="col" aria-sort={sortColumn === 'date' ? sortDirection : undefined}>
-        <button type="button" onClick={() => ordenar('date')}>
-          Fecha {sortColumn === 'date' && (sortDirection === 'ascending' ? <IconChevronUp aria-hidden /> : <IconChevronDown aria-hidden />)}
-        </button>
-      </Table.ColumnHeader>
-      <Table.ColumnHeader scope="col" textAlign="end">Importe</Table.ColumnHeader>
-      <Table.ColumnHeader scope="col" textAlign="end">Acciones</Table.ColumnHeader>
-    </Table.Row>
-  </Table.Header>
-  <Table.Body>
-    {pedidos.map((p) => (
-      <Table.Row key={p.folio} data-selected={selectedRows.includes(p.folio) || undefined}>
-        <Table.Cell>
-          <Checkbox size="md" labelHidden aria-label={`Seleccionar pedido ${p.folio}`} checked={selectedRows.includes(p.folio)} onCheckedChange={() => alternar(p.folio)} />
-        </Table.Cell>
-        <Table.Cell><Link href={`/pedidos/${p.folio}`}>{p.folio}</Link></Table.Cell>
-        <Table.Cell>{p.fecha}</Table.Cell>
-        <Table.Cell textAlign="end" fontVariantNumeric="tabular-nums">{p.importe}</Table.Cell>
-        <Table.Cell textAlign="end">
-          <IconButton variant="tertiary-neutral" size="md" aria-label={`Descargar factura del pedido ${p.folio}`}><IconDownload aria-hidden /></IconButton>
-        </Table.Cell>
-      </Table.Row>
-    ))}
-  </Table.Body>
-</Table.Root>
-<Text aria-live="polite">1–20 de 240</Text>
-<Pagination size="md" totalPages={12} page={page} onPageChange={(d) => setPage(d.page)} aria-label="Paginación de los pedidos" />
+#### Cargando
+
+```
+<DsTable title="Pedidos recientes" loading>
+  <DsTable.HeaderCell column="folio" label="Pedido" />
+  <DsTable.HeaderCell column="date" label="Fecha" />
+</DsTable>
 ```
 
 ## Traducción a Figma
@@ -1476,6 +1493,7 @@ Ninguna.
 |---|---|---|---|
 | 0.1.0 | 19/11/2026 | Beta | Primera versión, desde la Table de producción como inventario de casos: semántica nativa, orden, selección con Checkbox, acciones con IconButton, carga con Skeleton, pie con Pagination y vista apilada en el teléfono |
 | 0.2.0 | 16/12/2026 | Beta | La columna de acciones, con su título a la vista (CDS-T76) |
+| 0.3.0 | 19/12/2026 | Beta | Implementado en `@coppel/dsdd/componentes` como `DsTable`, con `DsTable.HeaderCell`, `DsTable.Row` y `DsTable.Cell`. Resueltos los «por confirmar»: el título va en `<caption>` con `caption-side: top` desde la receta; la cabecera de fila es un `<th scope="row">` de `Table.ColumnHeader` dentro del cuerpo; la fila seleccionada se marca con `data-selected`. Bindings controlados y no controlados; `onPageChange` recibe el número de página |
 
 ## Contrato completo · JSON
 
@@ -1831,13 +1849,13 @@ Contenido íntegro de `componentes/table/table.contrato.json`, con SHA-1 `f794ca
 |---|---|
 | `componentes/table/table.contrato.json` | `f794ca6cc8200fb0743ee929af27d894c28a002d` |
 | `componentes/table/table.guia.md` | `170d683cea5adc3aa2ec014def2b22e7c53193a1` |
-| `componentes/table/table.web.md` | `7e3d673dc15f405e69c202dbdbf778129d74b2bf` |
+| `componentes/table/table.web.md` | `727de316a6d807232a904173fc884635b1be4df8` |
 | `tokens/componentes/table.tokens.json` | `5394c5a5cf6ceafbccfb1af74cc375591306f19b` |
 | `componentes/table-header-cell/table-header-cell.contrato.json` | `719b3ecbd0823404158f05fd2e87b7fbde91c659` |
 | `componentes/table-header-cell/table-header-cell.guia.md` | `12e0d44ff0a7c9cf5c52640c772e19839164e3ca` |
-| `componentes/table-header-cell/table-header-cell.web.md` | `d43989e0718bc63420a7fbc71dd4394beeb42448` |
+| `componentes/table-header-cell/table-header-cell.web.md` | `666f9ecd8bcc3bf8c62f1d8cfe1a94833d7a0ba2` |
 | `tokens/componentes/table-header-cell.tokens.json` | `77ad8ae0ec09c1c9c07e1af293d5f5ea06728be6` |
 | `componentes/table-row/table-row.contrato.json` | `a8a5883348e66351b95a87c777a9de4ea6f4d85e` |
 | `componentes/table-row/table-row.guia.md` | `e292f8247acc827578c6441f0b878abb52ad4e11` |
-| `componentes/table-row/table-row.web.md` | `ce83a8adb369758e1977e438ee6bc46b07ba16a0` |
+| `componentes/table-row/table-row.web.md` | `a54cfcf6a95823aff5f81ab6494902bede3a3685` |
 | `tokens/componentes/table-row.tokens.json` | `1c9bc02ec60fe4d1474a3fb57173a3f9c94ed4da` |

@@ -266,7 +266,7 @@ closed disabled: Deshabilitada
 
 ##### En Web
 
-- **Nivel WCAG:** AA · **Rol:** `button` en la cabecera, dentro de un encabezado; `region` en el panel.
+- **Nivel WCAG:** AA · **Rol:** `button` en la cabecera, dentro de un encabezado del nivel de `headingLevel`; `region` en el panel.
 
 **Atributos ARIA**
 
@@ -330,57 +330,41 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 14/11/2026 | Accordion.Item de Chakra UI v3, con Accordion.ItemTrigger, Accordion.ItemIndicator y Accordion.ItemContent, y una receta propia del DS |
+| Chakra UI | beta | 0.4.0 | 19/12/2026 | DsAccordion.Item de @coppel/dsdd/componentes, sobre el Accordion.Item de Chakra UI v3 (con Accordion.ItemTrigger, Accordion.ItemIndicator y Accordion.ItemContent) y la receta del Accordion |
 
 ##### Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsAccordion.Item` (`@coppel/dsdd/componentes`) |
 |---|---|
-| `componentId` | `data-testid` en `Accordion.Item` |
-| `data.value` | `value` de `Accordion.Item` |
-| `data.title` | Texto de `Accordion.ItemTrigger` |
-| `config.size` | `size` de `Accordion.Root`: el ítem lo hereda |
-| `state.open` | Lo calcula Chakra: el `value` del ítem está en el `value` de `Accordion.Root` |
-| `state.disabled` | `disabled` de `Accordion.Item` |
+| `componentId` | `data-testid`, en `Accordion.Item` |
+| `data.value` | `value` |
+| `data.title` | `title`: el texto de la cabecera, que es su nombre accesible. Sin título, la sección avisa en la consola |
+| `config.size` | No es una prop de la sección: la pone el `size` del `DsAccordion`, igual en todas |
+| `state.open` | No es una prop de la sección: está abierta si su `value` está en el `value` del `DsAccordion` |
+| `state.disabled` | `disabled`: su cabecera no responde y el foco la salta; si estaba abierta, sigue abierta |
 
 ##### Área táctil y texto
 
-- **Área de pulsación:** todo `Accordion.ItemTrigger`, de lado a lado, y nunca menos de 24 × 24 px, el mínimo de WCAG 2.5.8.
+- **Área de pulsación:** toda la cabecera, de lado a lado, y nunca menos de 24 × 24 px, el mínimo de WCAG 2.5.8.
 - El título crece hacia abajo si aumenta el tamaño de letra del navegador.
 
 ##### Reglas de la plataforma
 
-- `Accordion.ItemTrigger` es el botón: lleva el título y el `Accordion.ItemIndicator` con `chevron-down`, que gira con `[data-state=open]`.
-- El sombreado de hover y pulsado es el fondo del `Accordion.ItemTrigger`, con `accordion-item.header.bg.hover` y `active`, y `accordion-item.radius`.
+- `Accordion.ItemTrigger` es el botón: lleva el título y el `Accordion.ItemIndicator` con el `chevron-down` de la biblioteca (uno de los trazados que el paquete lleva por dentro), que gira con `[data-state=open]`.
+- El sombreado de hover y pulsado es el fondo de la cabecera, con `accordion-item.header.bg.hover` y `active`, y `accordion-item.radius`.
 - El anillo de foco es `outline` con `outline-offset` negativo, para que quede por dentro: `accordion-item.header.focus-ring` y `accordion-item.focus-ring-width`, solo con `:focus-visible`.
 
 #### Ejemplos de uso
 
-> **Ejemplos de referencia, sin compilar.**
-
-##### Componente
+##### Una sección deshabilitada
 
 ```
-import { Accordion } from '@chakra-ui/react'
-// chevron-down, de la biblioteca del DSDD. Cómo llega al código: PENDIENTE
-import { ChevronDown } from './iconos'
+import { DsAccordion } from '@coppel/dsdd/componentes'
 
-export function DsAccordionItem({ value, title, disabled = false, children, ...resto }) {
-  const Encabezado = `h${useContext(NivelEncabezado)}`
-  return (
-    <Accordion.Item value={value} disabled={disabled} {...resto}>
-      <Encabezado>
-        <Accordion.ItemTrigger>
-          {title}
-          <Accordion.ItemIndicator><ChevronDown aria-hidden /></Accordion.ItemIndicator>
-        </Accordion.ItemTrigger>
-      </Encabezado>
-      <Accordion.ItemContent>
-        <Accordion.ItemBody>{children}</Accordion.ItemBody>
-      </Accordion.ItemContent>
-    </Accordion.Item>
-  )
-}
+<DsAccordion defaultValue={['what-is']}>
+  <DsAccordion.Item value="what-is" title="¿Qué es Coppel Pay?" data-testid="faq-what-is-coppel-pay">…</DsAccordion.Item>
+  <DsAccordion.Item value="limit" title="¿Cuál es mi límite de compra?" disabled>…</DsAccordion.Item>
+</DsAccordion>
 ```
 
 #### Traducción a Figma
@@ -442,6 +426,7 @@ Ninguna.
 | 0.1.0 | 14/11/2026 | Beta | Primera versión, desde el inventario de los Figma de producción |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.3.0 | 16/12/2026 | Beta | El texto del panel, en su token `accordion-item.panel.text`: más claro que el título, y en gris al deshabilitar (CDS-T76) |
+| 0.4.0 | 19/12/2026 | Beta | El componente React del paquete, `DsAccordion.Item` de `@coppel/dsdd/componentes` (CDS-T116 F5): `value`, `title` y `disabled`; el tamaño y si está abierta los pone el `DsAccordion` |
 
 #### Contrato completo · JSON
 
@@ -646,7 +631,7 @@ El contrato no fija límites de texto.
 
 **Interacción con teclado**
 
-- Tab pasa de una cabecera a la siguiente y entra en el contenido del panel abierto.
+- Tab pasa de una cabecera a la siguiente y entra en el contenido del panel abierto; salta las cabeceras deshabilitadas.
 - Intro o Espacio abren y cierran la sección con foco.
 - Flechas arriba y abajo mueven el foco a la cabecera anterior o siguiente; Inicio y Fin, a la primera y a la última (lo hace Chakra).
 
@@ -657,7 +642,7 @@ El contrato no fija límites de texto.
 **Atributos ARIA**
 
 - `aria-expanded` y `aria-controls` en cada botón, y `role="region"` con `aria-labelledby` en cada panel (los pone Chakra).
-- `aria-disabled` en el botón de una sección deshabilitada.
+- `disabled` en el botón de una sección deshabilitada, o de todas con `state.disabled`.
 
 ## Reglas: siempre y nunca
 
@@ -683,23 +668,27 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 14/11/2026 | Accordion de Chakra UI v3 (Accordion.Root, Accordion.Item, Accordion.ItemTrigger, Accordion.ItemIndicator y Accordion.ItemContent), con una receta propia del DS |
+| Chakra UI | beta | 0.4.0 | 19/12/2026 | DsAccordion de @coppel/dsdd/componentes, sobre el Accordion de Chakra UI v3 (Root, Item, ItemTrigger, ItemIndicator e ItemContent) con una receta propia del DS |
 
 #### Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsAccordion` (`@coppel/dsdd/componentes`) |
 |---|---|
-| `componentId` | `data-testid` en `Accordion.Root` |
-| `bindings.value` | `value`, una lista de valores |
-| `config.size` | `size` (receta del DS), que se aplica a todos los `Accordion.Item` |
+| `componentId` | `data-testid`, en `Accordion.Root` |
+| `bindings.value` | `value` (controlado) o `defaultValue` (no controlado): la lista de los `value` de las secciones abiertas. Sin `multiple`, si llegan varias se abre la primera y se avisa en la consola |
+| `config.size` | `size` (receta del DS): lo toman todas las secciones |
 | `config.multiple` | `multiple` |
-| `state.disabled` | `disabled` |
-| `accessibility.headingLevel` | Prop `headingLevel` de `DsAccordion`, que envuelve cada `Accordion.ItemTrigger` en un `h2` a `h6` (por confirmar) |
-| `events.onValueChange` | `onValueChange`, que recibe `{ value }` |
+| `state.disabled` | `disabled`: ninguna cabecera responde y el foco las salta; las abiertas siguen abiertas |
+| `accessibility.headingLevel` | `headingLevel`, de 2 a 6 (3 por defecto): cada cabecera va dentro de un `h2` a `h6`. Un nivel fuera de rango se lleva al más cercano y se avisa en la consola |
+| `events.onValueChange` | `onValueChange(valores)`, con la lista nueva de secciones abiertas. No se emite con `disabled` ni al pulsar una sección deshabilitada |
 
 #### Solo en esta plataforma
 
-- `collapsible` va siempre a `true` en `Accordion.Root`: en Chakra, sin él, la sección abierta de un Accordion sin `multiple` no se puede cerrar, y el contrato dice que cualquier sección se cierra.
+| Propiedad | Tipo | Por defecto | Por qué solo aquí |
+|---|---|---|---|
+| `defaultValue` | `string[]` | `[]` | `bindings.value` sin controlar: las secciones abiertas al empezar. |
+
+- `collapsible` va siempre en `Accordion.Root`: en Chakra, sin él, la sección abierta de un Accordion sin `multiple` no se puede cerrar, y el contrato dice que cualquier sección se cierra.
 
 #### Área táctil y texto
 
@@ -709,50 +698,36 @@ Estado en Web según el contrato: `beta`.
 #### Reglas de la plataforma
 
 - Los colores salen de la receta del DS, que lee los tokens `accordion.*` y `accordion-item.*`; nunca un color suelto.
-- Un `Accordion.Item` siempre va dentro de un `Accordion.Root`: Chakra no lo permite fuera.
-- El separador es el borde inferior de cada `Accordion.Item`, con `accordion.border.default` y `accordion.border-width`.
-- La transición del panel y del icono usa `accordion-item.transition-duration` y `transition-easing`, y se anula con `@media (prefers-reduced-motion: reduce)`.
+- Un `DsAccordion.Item` siempre va dentro de un `DsAccordion`: fuera de él no pinta nada y avisa en la consola.
+- El separador es el borde inferior de cada sección, con `accordion.border.default` y `accordion.border-width`.
+- El chevron gira en `accordion-item.transition-duration` con `accordion-item.transition-easing`, y el panel aparece con un fundido de la misma duración (una transición de opacidad que arranca de `@starting-style`). Con `prefers-reduced-motion: reduce`, sin transiciones.
 
 ## Ejemplos de uso
-
-> **Ejemplos de referencia, sin compilar.**
 
 #### Uso
 
 ```
+import { DsAccordion } from '@coppel/dsdd/componentes'
+
 const [abiertas, setAbiertas] = useState([])
 
-<DsAccordion value={abiertas} onValueChange={(e) => setAbiertas(e.value)} data-testid="coppel-pay-faq">
-  <DsAccordionItem value="what-is" title="¿Qué es Coppel Pay?">
-    <Text>Coppel Pay es la forma de pagar a plazos en tiendas en línea…</Text>
-  </DsAccordionItem>
-  <DsAccordionItem value="who" title="¿Quién puede comprar con Coppel Pay?">…</DsAccordionItem>
+<DsAccordion value={abiertas} onValueChange={setAbiertas} data-testid="coppel-pay-faq">
+  <DsAccordion.Item value="what-is" title="¿Qué es Coppel Pay?">
+    <p>Coppel Pay es la forma de pagar a plazos en tiendas en línea…</p>
+  </DsAccordion.Item>
+  <DsAccordion.Item value="who" title="¿Quién puede comprar con Coppel Pay?">…</DsAccordion.Item>
 </DsAccordion>
 ```
 
 #### Filtros, varios abiertos
 
 ```
-<DsAccordion multiple size="sm" value={filtros} onValueChange={(e) => setFiltros(e.value)}>
-  <DsAccordionItem value="seller" title="Vendido por">…</DsAccordionItem>
-  <DsAccordionItem value="content" title="Contenido">…</DsAccordionItem>
+import { DsAccordion } from '@coppel/dsdd/componentes'
+
+<DsAccordion multiple size="sm" headingLevel={2} defaultValue={['seller']}>
+  <DsAccordion.Item value="seller" title="Vendido por">…</DsAccordion.Item>
+  <DsAccordion.Item value="content" title="Contenido">…</DsAccordion.Item>
 </DsAccordion>
-```
-
-#### Componente
-
-```
-import { Accordion } from '@chakra-ui/react'
-
-export function DsAccordion({ size = 'md', multiple = false, disabled = false, headingLevel = 3, value, onValueChange, children, ...resto }) {
-  return (
-    <NivelEncabezado.Provider value={headingLevel}>
-      <Accordion.Root size={size} multiple={multiple} collapsible disabled={disabled} value={value} onValueChange={onValueChange} {...resto}>
-        {children}
-      </Accordion.Root>
-    </NivelEncabezado.Provider>
-  )
-}
 ```
 
 ## Traducción a Figma
@@ -809,6 +784,7 @@ Ninguna.
 | 0.1.0 | 14/11/2026 | Beta | Primera versión, desde el inventario de los Figma de producción |
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.3.0 | 16/12/2026 | Beta | El texto de las secciones, más claro que el título (CDS-T76) |
+| 0.4.0 | 19/12/2026 | Beta | El componente React del paquete, `DsAccordion` de `@coppel/dsdd/componentes` (CDS-T116 F5): `value` controlado y no controlado con `defaultValue` (solo en web), `headingLevel` resuelto con un `h2` a `h6` alrededor de cada cabecera, y el panel con un fundido que se anula con «reducir movimiento» |
 
 ## Contrato completo · JSON
 
@@ -947,9 +923,9 @@ Contenido íntegro de `componentes/accordion/accordion.contrato.json`, con SHA-1
 |---|---|
 | `componentes/accordion/accordion.contrato.json` | `4f493c8928861925661e106ca74ca63534c397ad` |
 | `componentes/accordion/accordion.guia.md` | `c03515ec66927ba269320e33cf251feed89d1767` |
-| `componentes/accordion/accordion.web.md` | `780d3f9bd60a5f646363270018aba81705defca0` |
+| `componentes/accordion/accordion.web.md` | `ccf4923d59fa0d248a7a133c198074aff4bfb959` |
 | `tokens/componentes/accordion.tokens.json` | `27a6b4842c9bbbd665b921dccb45b95170b85102` |
 | `componentes/accordion-item/accordion-item.contrato.json` | `5421b2046ecc94dddb1330d68dbfb971e644e3ba` |
 | `componentes/accordion-item/accordion-item.guia.md` | `ec94d458d85610a61d369eebf79fda90e468fc88` |
-| `componentes/accordion-item/accordion-item.web.md` | `3ad83f59121f4a44a29210431d75815b6999d4e4` |
+| `componentes/accordion-item/accordion-item.web.md` | `16218ba39743f8fd439200bfdbb18f17a195cb3d` |
 | `tokens/componentes/accordion-item.tokens.json` | `f93f691947893bb8120aeaf553faaa6bbfd8c512` |

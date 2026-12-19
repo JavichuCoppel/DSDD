@@ -54,6 +54,10 @@ async function abrirPagina(cdp, url, ancho, alto) {
   await s('Runtime.enable')
   await s('Page.enable')
   await s('Emulation.setDeviceMetricsOverride', { width: ancho, height: alto, deviceScaleFactor: 1, mobile: ancho < 600 })
+  // La página se trata siempre como enfocada (tanda T5, 19/12/2026): un Intro sobre un enlace en la cobertura del ListItem le quitaba el
+  // foco de ventana a Chrome sin interfaz, y desde ahí `focus()` cambiaba el elemento activo sin lanzar el evento `focus`; el
+  // SegmentedButton, que desplaza el segmento a la vista en su onFocus, caía en 8 comprobaciones si iba detrás del ListItem
+  await s('Emulation.setFocusEmulationEnabled', { enabled: true })
   // El tema del sistema, fijo en claro (F8, 15/11/2026): Chrome sigue el del Mac, y con el Mac en oscuro las pruebas del tema
   // pasaban sin el selector. `esquema('dark')` lo cambia
   const esquema = (valor, movimiento = 'no-preference') => s('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: valor }, { name: 'prefers-reduced-motion', value: movimiento }] })

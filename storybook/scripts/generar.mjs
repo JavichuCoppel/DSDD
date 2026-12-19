@@ -161,6 +161,9 @@ for (const c of Object.values(componentes).sort((a, b) => a.nombre.localeCompare
     "import { Cabecera, pintarBloqueDe } from '../../../bloques/Pieza.jsx'\n" +
     (c.guia && existe(c.guia) ? `import guia from '@fuente/${c.guia}?raw'\n` : '') + '\n' +
     `<Meta title=${J(titulo + '/Documentación')} />\n\n# ${c.nombre}\n\n<Cabecera id=${J(c.id)}${VIVOS.has(c.id) ? ' vivo=' + J(dsNombre(c)) : ''} />\n\n` +
+    // El ejemplo va bajo un h2 propio (tanda T5, 19/12/2026): un componente cuyo título es un h3 por defecto (Card, Accordion,
+    // DescriptionList) quedaba justo detrás del h1 de la página, y axe daba heading-order. En una página real va bajo un h2, como aquí
+    '## Ejemplo\n\n' +
     (primera.id === 'web' && VIVOS.has(c.id)
       ? '<Canvas of={Historias.Principal} sourceState="shown" />\n\n' +
         'Es el componente React del paquete (`import { ' + dsNombre(c) + " } from '@coppel/dsdd/componentes'`). Cambia sus props aquí: salen del contrato.\n\n<Controls of={Historias.Principal} />\n\n"

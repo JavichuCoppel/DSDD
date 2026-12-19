@@ -65,7 +65,12 @@ const apuntar = (x) => {
   return x.__r
 }
 // Abre la historia Principal con esos args y ese tema, y devuelve lo que `leer` saque del primer control vivo
-const arg = (v) => (v === true ? '!true' : v === false ? '!false' : String(v))
+// Storybook lee los args de la URL: un `#` la parte (lo que sigue es el fragmento y se pierde sin aviso) y un `&` o un `;` empiezan otro
+// parámetro u otro arg. Mejor parar que medir una historia con args de menos (tanda T5: `seeAllHref: '#todos'` borraba `autoplay`)
+const arg = (v) => {
+  if (typeof v === 'string' && /[#&;]/.test(v)) throw new Error(`medir: el arg «${v}» lleva # & o ; y la URL de Storybook lo corta; usa otro valor`)
+  return v === true ? '!true' : v === false ? '!false' : String(v)
+}
 // Cada navegación lleva una marca propia en la URL (`n=…`, que Storybook ignora): leer con la misma historia y otros args podía coger
 // el lienzo de la navegación ANTERIOR, que aún seguía en pantalla. Si en 7 s no pinta, se reintenta una vez (una carga lenta daba null)
 let navegaciones = 0
@@ -77,6 +82,8 @@ async function medir(historia, args, tema, leer) {
     for (let i = 0; i < 60; i++) {
       await new Promise((ok) => setTimeout(ok, 120))
       const r = await pg.ev(`(function(){ var v = document.querySelector('#storybook-root [data-dsdd-vivo]'); if (!v || location.href.indexOf(${JSON.stringify(marca)}) < 0) return null; ${CONEVENTOS}(${leer})(v), __e: __e } })()`).then(apuntar).catch(() => null)
+      // Un valor falso (null, false, 0, '') es «aún no ha pintado» y se vuelve a leer: hay lecturas que lo usan así (los eventos del
+      // NumberField devuelven '' hasta que llegan). Una lectura cuyo resultado legítimo puede ser 0 o '' lo envuelve: { n: 0 }
       if (r) return r
     }
   }
@@ -194,6 +201,12 @@ async function porAccesible(nombre, historia, campo, { args = {}, accion = null,
   if (campo === 'componentId') {
     const r = await lee(CENTINELA)
     comprobar(`${nombre} componentId: llega a un único data-testid`, !!r && r.ids === 1, r ? `${r.ids} elementos con él` : 'no se pintó')
+  } else if (def.type === 'boolean' && rol) {
+    // Un booleano que cambia el ROL y no oculta nada (urgent del Modal, tanda T5): con true, el árbol de Chrome tiene un nodo de ese
+    // rol; con false, ninguno
+    const si = await lee(true), conSi = si ? (await pg.accesibilidad()).filter((n) => n.rol === rol).length : -1
+    const no = await lee(false), conNo = no ? (await pg.accesibilidad()).filter((n) => n.rol === rol).length : -1
+    comprobar(`${nombre} accessibility.${campo}: con true el árbol de Chrome tiene el rol ${rol}, y con false no`, conSi > 0 && conNo === 0, si && no ? `${conSi} y ${conNo} nodos ${rol}` : 'no se pintó')
   } else if (def.type === 'boolean') {
     const si = await lee(true), no = await lee(false)
     comprobar(`${nombre} accessibility.${campo}: con true se oculta más a la tecnología de apoyo que con false`, !!si && !!no && si.ocultos > no.ocultos, si && no ? `${si.ocultos} y ${no.ocultos}` : 'no se pintó')

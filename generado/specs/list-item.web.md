@@ -323,29 +323,35 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 16/11/2026 | Fila propia en una lista semántica (li dentro de un ul), con el Checkbox, el Switch, el Avatar, la Image y el Divider del DS |
+| Chakra UI | beta | 0.5.0 | 19/12/2026 | DsListItem de @coppel/dsdd/componentes, una fila propia sobre chakra.li con una receta propia del DS, con DsCheckbox, DsSwitch, DsAvatar, DsImage y DsDivider |
 
 #### Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsListItem` (`@coppel/dsdd/componentes`) |
 |---|---|
-| `componentId` | `data-testid` en el `li` |
-| `data.leadingIcon` | Prop `leadingIcon`: un icono de la librería del DS, con `aria-hidden` |
-| `data.overline` | Prop `overline` |
-| `data.label` | Prop `label`: el texto del enlace, del botón o de la etiqueta del control |
-| `data.description` | Prop `description` |
-| `data.trailingText` | Prop `trailingText` |
-| `bindings.checked` | Prop `checked` (controlado), que pasa a `Checkbox.Root` o `Switch.Root` |
-| `config.size` | Prop `size` (receta del DS: `sm`, `md`, `lg`), que pasa también al `DsAvatar`, al `DsCheckbox` y al `DsSwitch` |
-| `config.leading` | Prop `leading`: `none`, `icon`, `avatar` o `image`, con el elemento en la prop `leadingContent` |
-| `config.trailing` | Prop `trailing`: `none`, `chevron`, `checkbox` o `switch` |
-| `config.divider` | Prop `divider`: un `DsDivider` subtle al pie del `li` |
-| `state.disabled` | Prop `disabled`: `aria-disabled="true"` en el enlace o el botón, o `disabled` en el control |
-| `accessibility.label` | `aria-label` en el enlace, el botón o el control |
-| `events.onPress` | `onClick` del `button`, o `href` del enlace (`a`) si la fila navega a una dirección |
-| `events.onCheckedChange` | `onCheckedChange` de `Checkbox.Root` o `Switch.Root` |
+| `componentId` | `data-testid`, en el `li` |
+| `data.leadingIcon` | `leadingIcon`: un icono de la librería del DS, como elemento, con `aria-hidden` |
+| `data.overline` | `overline` |
+| `data.label` | `label`: el título, y el nombre del `button`, del `a` o del control |
+| `data.description` | `description` |
+| `data.trailingText` | `trailingText`; con casilla o interruptor no se pinta (avisa) |
+| `bindings.checked` | `checked` (controlado) o `defaultChecked` (no controlado), que pasa al `DsCheckbox` o al `DsSwitch` |
+| `config.size` | `size` (receta del DS: `sm`, `md`, `lg`), que pasa también al `DsAvatar`, al `DsCheckbox` y al `DsSwitch` |
+| `config.leading` | `leading`: `none`, `icon` (con `leadingIcon`), `avatar` o `image` (con el `DsAvatar` o la `DsImage` en `leadingContent`) |
+| `config.trailing` | `trailing`: `none`, `chevron`, `checkbox` o `switch` |
+| `config.divider` | `divider`: un `DsDivider` subtle al pie del `li` |
+| `state.disabled` | `disabled`: `disabled` en el `button` y en el control; en el `a`, sin `href`, con `role="link"` y `aria-disabled="true"` |
+| `accessibility.label` | `aria-label`: en el `button`, el `a` o el control; en el `li` si la fila solo enseña |
+| `events.onPress` | `onPress(evento)`, el clic del `button` o del `a` |
+| `events.onCheckedChange` | `onCheckedChange(valor)`, al pulsar la fila o el control, con el valor nuevo |
 
 #### Solo en esta plataforma
+
+| Propiedad | Tipo | Por defecto | Por qué solo aquí |
+|---|---|---|---|
+| `href` | `string` | — | Con la flecha, el destino: la fila es un `a` (se puede abrir en otra pestaña) en vez de un `button`. |
+| `leadingContent` | `ReactElement` | — | El `DsAvatar` o la `DsImage` del inicio, con su propia API (el contrato dice que los pone quien usa la fila). La fila les pone el tamaño: al `DsAvatar`, el suyo y `decorative`; a la `DsImage`, `aspectRatio="1-1"` y `decorative`. Otro elemento avisa en la consola. |
+| `defaultChecked` | `boolean` | `false` | `bindings.checked` sin controlar. |
 
 - **La lista la pone quien usa la fila:** las filas van dentro de un `ul` (o un `ol`), y cada fila es un `li`. Sin la lista, el lector no anuncia cuántos elementos hay.
 - **Con la flecha, enlace o botón:** si la fila lleva a una dirección, es un `a` con `href` (se puede abrir en otra pestaña); si abre algo sin dirección, un `button`. En los dos, el elemento ocupa toda la fila.
@@ -353,66 +359,46 @@ Estado en Web según el contrato: `beta`.
 
 #### Área táctil y texto
 
-- **Área de pulsación:** la fila entera, con 24 × 24 px como mínimo, el de WCAG 2.5.8; nunca menos que el alto mínimo `list-item.size.<tamaño>.height`. El Checkbox y el Switch no tienen área propia: el `label` del control envuelve toda la fila.
+- **Área de pulsación:** la fila entera, con 24 × 24 px como mínimo, el de WCAG 2.5.8; nunca menos que el alto mínimo `list-item.size.<tamaño>.height`. El Checkbox y el Switch no tienen área propia: pulsar en cualquier punto de la fila los cambia.
 - El texto crece hacia abajo si aumenta el tamaño de letra del navegador: la fila no tiene alto fijo, solo mínimo.
 
 #### Reglas de la plataforma
 
 - La fila es un `li` con un `div` en `display: flex`: inicio, textos (`flex: 1`, con `min-width: 0`), texto final y flecha o control. El inicio y el final se centran con el título; los textos, de arriba abajo.
 - **Con la flecha,** el `a` o el `button` es el bloque de toda la fila, y la flecha es un icono con `aria-hidden`.
-- **Con casilla o interruptor,** la fila es un `label` que contiene los textos y el `Checkbox.Root` o `Switch.Root` (`DsCheckbox` o `DsSwitch` con `labelHidden`): pulsar en cualquier punto cambia el control, y su nombre es el título. La descripción va en `aria-describedby`.
+- **Con casilla o interruptor,** la fila es un bloque (`div`) que contiene los textos y el `DsCheckbox` o el `DsSwitch` (con `labelHidden`, el título por nombre y el tamaño de la fila): pulsar en cualquier punto cambia el control, una sola vez y con el valor nuevo. **No es un `label`**, como decía esta guía: la raíz del `DsCheckbox` y la del `DsSwitch` ya son un `label`, y uno dentro de otro no vale en HTML y cambiaría el control dos veces. El clic fuera del control lo cambia la fila; el del control, el control. La descripción llega al control por su pista (`hint`, en `aria-describedby`).
 - **Sin nada al final,** la fila no tiene `tabindex`, ni cursor, ni hover.
 - Los colores, el relleno, los textos y el alto mínimo salen de los tokens `list-item.*` por la receta del DS. El Avatar, la Image, el Checkbox, el Switch y el Divider llevan su receta, sin cambiarla.
-- El anillo de foco es un `outline` de `list-item.focus-ring-width` en `list-item.focus-ring`, por dentro de la fila (`outline-offset` igual a menos su grosor), solo con teclado (`:focus-visible`, o `:has(:focus-visible)` en el `li`).
+- El anillo de foco es un `outline` de `list-item.focus-ring-width` en `list-item.focus-ring`, por dentro de la fila (`outline-offset` igual a menos su grosor), solo con teclado: `:focus-visible` en el `a` o el `button`, y `:has(:focus-visible)` en la fila con casilla o interruptor. El control conserva además el anillo propio del `DsCheckbox` o del `DsSwitch`, que la fila no cambia (regla 31).
+- **El Avatar, la Image, el Checkbox, el Switch y el Divider son esos componentes del paquete** (regla 31), sin tokens propios: la fila solo les pasa el tamaño y reserva el hueco de la Image (`list-item.size.<tamaño>.media`).
+- **Las restricciones del contrato, en la consola:** `leading="icon"` sin `leadingIcon`, un dato final con casilla o interruptor (que no se pinta), un título vacío y los textos que pasan de su `maxWords` avisan.
+- **Sin nada al final, ni el cursor ni el pulsado cambian el fondo**; deshabilitada, tampoco.
 - **Dentro de una Card,** el `ul` va a sangre (`marginInline: calc(var(--card-padding) * -1)`, `card.web.md`) y cada fila lleva el `size` igual al de la tarjeta: su relleno es el que pierde la lista, y su contenido empieza donde el resto de la tarjeta.
 
 ## Ejemplos de uso
 
-> **Ejemplos de referencia, sin compilar.**
-
 #### Uso
 
 ```
+import { DsListItem } from '@coppel/dsdd/componentes'
+
 <ul aria-label="Mi cuenta">
-  <DsListItem leading="icon" leadingIcon="cart" label="Mis pedidos" description="Revisa el estado de tus compras"
+  <DsListItem leading="icon" leadingIcon={<IconoCarrito />} label="Mis pedidos" description="Revisa el estado de tus compras"
     trailing="chevron" href="/mi-cuenta/pedidos" divider data-testid="account-menu-orders" />
-  <DsListItem leading="icon" leadingIcon="notifications" label="Notificaciones" description="Ofertas y estado de tus pedidos"
+  <DsListItem leading="icon" leadingIcon={<IconoAvisos />} label="Notificaciones" description="Ofertas y estado de tus pedidos"
     trailing="switch" checked={avisos} onCheckedChange={setAvisos} data-testid="account-menu-notifications" />
 </ul>
 ```
 
-#### Componente
+#### Con Avatar
 
 ```
-import { Box, Flex, Text, Link, chakra } from '@chakra-ui/react'
-import { DsCheckbox, DsSwitch, DsDivider, DsIcon } from '@coppel/dsdd'
+import { DsListItem, DsAvatar } from '@coppel/dsdd/componentes'
 
-export function DsListItem({ size = 'md', leading = 'none', leadingIcon, leadingContent, overline, label, description, trailingText,
-  trailing = 'none', checked = false, onCheckedChange, onPress, href, divider = false, disabled = false, ...resto }) {
-  const textos = (
-    <Box flex="1" minW="0">
-      {overline && <Text textStyle="listItemOverline">{overline}</Text>}
-      <Text textStyle="listItemLabel">{label}</Text>
-      {description && <Text textStyle="listItemSecondary">{description}</Text>}
-    </Box>
-  )
-  const inicio = leading === 'icon' ? <DsIcon name={leadingIcon} aria-hidden /> : leading === 'none' ? null : leadingContent
-  const control = trailing === 'checkbox' ? <DsCheckbox size={size} labelHidden label={label} checked={checked} onCheckedChange={onCheckedChange} disabled={disabled} />
-    : trailing === 'switch' ? <DsSwitch size={size} labelHidden label={label} checked={checked} onCheckedChange={onCheckedChange} disabled={disabled} /> : null
-  const fila = (
-    <Flex layerStyle="listItem" data-size={size} data-pressable={trailing !== 'none' || undefined} data-disabled={disabled || undefined}>
-      {inicio}{textos}
-      {trailingText && (trailing === 'none' || trailing === 'chevron') && <Text textStyle="listItemSecondary">{trailingText}</Text>}
-      {trailing === 'chevron' && <DsIcon name="chevron-right" aria-hidden />}
-      {control}
-    </Flex>
-  )
-  const cuerpo = trailing === 'chevron' ? (href
-      ? <Link href={disabled ? undefined : href} aria-disabled={disabled || undefined} onClick={onPress} display="block">{fila}</Link>
-      : <chakra.button type="button" onClick={onPress} disabled={disabled} w="full" textAlign="start">{fila}</chakra.button>)
-    : control ? <chakra.label display="block">{fila}</chakra.label> : fila
-  return <chakra.li listStyleType="none" {...resto}>{cuerpo}{divider && <DsDivider variant="subtle" />}</chakra.li>
-}
+<ul aria-label="Cuentas">
+  <DsListItem size="lg" leading="avatar" leadingContent={<DsAvatar name="Ana López" />} label="Ana López"
+    description="Cuenta principal" trailing="checkbox" defaultChecked data-testid="accounts-main" />
+</ul>
 ```
 
 ## Traducción a Figma
@@ -511,6 +497,7 @@ Sin pruebas todavía: llegan con el repositorio de la plataforma.
 | 0.2.0 | 16/11/2026 | Beta | Partes de la anatomía con nombre en inglés (fuente v3.0.0) |
 | 0.3.0 | 08/12/2026 | Beta | Dentro de una Card, la lista va a sangre y la fila toma el tamaño del relleno de la tarjeta (CDS-T111) |
 | 0.4.0 | 16/12/2026 | Beta | El texto superior, más pequeño y en seminegrita, para distinguirlo de la descripción (CDS-T76) |
+| 0.5.0 | 19/12/2026 | Beta | El componente React del paquete, `DsListItem` de `@coppel/dsdd/componentes` (CDS-T116 F5): `DsCheckbox`, `DsSwitch`, `DsAvatar`, `DsImage` y `DsDivider` del paquete; la fila con casilla o interruptor es un bloque que se pulsa entero y no un `label` (no se anidan), `checked` controlado y no controlado, `href` y `leadingContent` solo en web |
 
 ## Contrato completo · JSON
 
@@ -805,5 +792,5 @@ Contenido íntegro de `componentes/list-item/list-item.contrato.json`, con SHA-1
 |---|---|
 | `componentes/list-item/list-item.contrato.json` | `c225c04d2fa1814a345b913a6c34c93b85e99563` |
 | `componentes/list-item/list-item.guia.md` | `106bc5c89b723cad602e25ee6970e227c96ce4f8` |
-| `componentes/list-item/list-item.web.md` | `584d99b1a2c1b2f2fb273aae5a3eec3d0b82bc04` |
+| `componentes/list-item/list-item.web.md` | `7849ffabf445d193fd38932b10f427346b7568c5` |
 | `tokens/componentes/list-item.tokens.json` | `c91d7eb7c234b2ecb0565d1bab4b067a9426d770` |

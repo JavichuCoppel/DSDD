@@ -290,27 +290,33 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 20/11/2026 | DataList.Item, DataList.ItemLabel y DataList.ItemValue de Chakra UI v3, dentro de la DescriptionList del DS |
+| Chakra UI | beta | 0.2.0 | 19/12/2026 | DsDescriptionList.Item de @coppel/dsdd/componentes, sobre DataList.Item, DataList.ItemLabel y DataList.ItemValue de Chakra UI v3, con DsPrice, DsLink, DsIconButton y DsDivider |
 
 ##### Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsDescriptionList.Item` (`@coppel/dsdd/componentes`) |
 |---|---|
-| `componentId` | `data-testid` en `DataList.Item` |
-| `data.term` | Contenido de `DataList.ItemLabel` (el `<dt>`) |
-| `data.value` | Contenido de `DataList.ItemValue` (el `<dd>`) |
-| `data.amount` | Prop `value` del `DsPrice` que va dentro de `DataList.ItemValue` |
-| `data.linkLabel` | Contenido del `DsLink`, seguido del término en un texto solo para lectores (`VisuallyHidden`) |
-| `data.actionIcon` | Prop `icon` del `DsIconButton` |
-| `config.size` | El `size` de la DescriptionList |
-| `config.orientation` | El `orientation` de `DataList.Root` |
-| `config.valueAlign` | El `valueAlign` de la DescriptionList |
-| `config.valueType` | Prop `valueType` (`text`, `price`): qué va dentro de `DataList.ItemValue` |
-| `config.action` | Prop `action` (`none`, `link`, `icon-button`): la acción va en un segundo `<dd>`, como la Summary list de GOV.UK |
-| `config.emphasized` | Prop `emphasized`: `fontWeight` de `description-list-item.emphasized.font-weight` en el término y el valor, y el `DsPrice` en `md` |
-| `config.negative` | Prop `negative`, que pasa a `negative` del `DsPrice` |
-| `accessibility.actionLabel` | `aria-label` del `DsIconButton` |
-| `events.onActionPress` | `onClick` del `DsLink` o del `DsIconButton` |
+| `componentId` | `data-testid`, en el `div` de la fila (`DataList.Item`) |
+| `data.term` | `term`, en `DataList.ItemLabel` (el `<dt>`) |
+| `data.value` | `value`, en `DataList.ItemValue` (el `<dd>`); con `valueType="price"`, el texto que sigue al importe |
+| `data.amount` | `amount`: el `value` del `DsPrice` que va dentro de `DataList.ItemValue` |
+| `data.linkLabel` | `linkLabel`: el texto del `DsLink`, seguido del término en un texto solo para lectores (`VisuallyHidden`) |
+| `data.actionIcon` | `actionIcon`: el icono del `DsIconButton`, como elemento |
+| `config.size` | El `size` de la `DsDescriptionList`: no es prop de la fila |
+| `config.orientation` | El `orientation` de la `DsDescriptionList`: no es prop de la fila |
+| `config.valueAlign` | El `valueAlign` de la `DsDescriptionList`: no es prop de la fila |
+| `config.valueType` | `valueType` (`text`, `price`): qué va dentro de `DataList.ItemValue` |
+| `config.action` | `action` (`none`, `link`, `icon-button`): la acción va en un segundo `<dd>`, como la Summary list de GOV.UK |
+| `config.emphasized` | `emphasized`: `description-list-item.emphasized.font-weight` y `.text.default` en el término y el valor, y el `DsPrice` en `md` |
+| `config.negative` | `negative`, que pasa a `negative` del `DsPrice` |
+| `accessibility.actionLabel` | `actionLabel`: el `aria-label` del `DsIconButton` |
+| `events.onActionPress` | `onActionPress()`, al pulsar el `DsLink` o el `DsIconButton` |
+
+##### Solo en esta plataforma
+
+| Propiedad | Tipo | Por defecto | Por qué solo aquí |
+|---|---|---|---|
+| `linkHref` | `string` | — | El destino del enlace. El contrato no lo tiene, y en web un enlace sin `href` no es un enlace: sin `linkHref`, el `DsLink` lleva `#`, no navega y solo emite `onActionPress`. |
 
 ##### Área táctil y texto
 
@@ -323,29 +329,21 @@ Estado en Web según el contrato: `beta`.
 - Un `<div>` (`DataList.Item`) agrupa el `<dt>` y sus `<dd>`: lo admite HTML dentro de un `<dl>`.
 - **El Link lleva el término oculto a la vista**: `Cambiar<VisuallyHidden> dirección de entrega</VisuallyHidden>`. Su nombre accesible
   es «Cambiar dirección de entrega» y se distingue de los demás «Cambiar» de la lista.
-- El Price, el Link y el IconButton se pintan con sus tokens: la fila no les da color ni tamaño.
+- El Price, el Link y el IconButton son `DsPrice` regular (`sm`, o `md` en la fila destacada), `DsLink` `md` y `DsIconButton` `tertiary-neutral` `sm` (regla 31): se pintan con sus tokens, y la fila no les da color ni tamaño.
+- **Las restricciones del contrato, en la consola:** cada tipo de valor y cada acción sin su dato avisan, y la acción sin su texto o sin su nombre accesible no se pinta; `negative` con `valueType="text"` avisa y no cambia nada; un término de más de seis palabras o un enlace de más de dos (`maxWords`), también. Fuera de una `DsDescriptionList`, la fila avisa y no se pinta.
 
 #### Ejemplos de uso
 
-> **Ejemplos de referencia, sin compilar.**
-
-##### Chakra UI · Componente
+##### Con acción
 
 ```tsx
-export function DsDescriptionListItem({ term, value, amount, valueType = 'text', action = 'none', linkLabel, actionIcon, actionLabel, emphasized = false, negative = false,
-  size = 'md', valueAlign = 'start', onActionPress, ...rest }: DsDescriptionListItemProps) {
-  const peso = emphasized ? 'var(--description-list-item-emphasized-font-weight)' : 'var(--description-list-item-font-weight)'
-  return (
-    <DataList.Item py={`var(--description-list-item-size-${size}-padding-vertical)`} columnGap="var(--description-list-item-column-gap)" {...rest}>
-      <DataList.ItemLabel fontWeight={peso} color={emphasized ? 'var(--description-list-item-emphasized-text-default)' : 'var(--description-list-item-term-text-default)'}>{term}</DataList.ItemLabel>
-      <DataList.ItemValue fontWeight={peso} textAlign={valueAlign} color="var(--description-list-item-value-text-default)">
-        {valueType === 'price' ? <><DsPrice value={amount!} negative={negative} size={emphasized ? 'md' : 'sm'} />{value && ` ${value}`}</> : value}
-      </DataList.ItemValue>
-      {action === 'link' && <dd><DsLink size="md" onClick={onActionPress}>{linkLabel}<VisuallyHidden> {term.toLowerCase()}</VisuallyHidden></DsLink></dd>}
-      {action === 'icon-button' && <dd><DsIconButton variant="tertiary-neutral" size="sm" icon={actionIcon!} aria-label={actionLabel!} onClick={onActionPress} /></dd>}
-    </DataList.Item>
-  )
-}
+import { DsDescriptionList } from '@coppel/dsdd/componentes'
+
+<DsDescriptionList title="Pedido 4521" data-testid="order-detail">
+  <DsDescriptionList.Item term="Número de pedido" value="4521-889" action="icon-button"
+    actionIcon={<IconoCopiar />} actionLabel="Copiar número de pedido" onActionPress={copiar} data-testid="order-detail-number" />
+  <DsDescriptionList.Item term="Factura" value="Disponible" action="link" linkLabel="Ver factura" linkHref="/pedidos/4521/factura" />
+</DsDescriptionList>
 ```
 
 #### Traducción a Figma
@@ -415,6 +413,7 @@ Ninguna.
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 20/11/2026 | Beta | Primera versión |
+| 0.2.0 | 19/12/2026 | Beta | El componente React del paquete, `DsDescriptionList.Item` de `@coppel/dsdd/componentes` (CDS-T116 F5): el `DsPrice`, el `DsLink` (con el término para el lector) y el `DsIconButton` del paquete, `linkHref` solo en web y las restricciones avisadas en la consola |
 
 #### Contrato completo · JSON
 
@@ -805,66 +804,63 @@ Estado en Web según el contrato: `beta`.
 
 | **Tecnología** | **Estado** | **Versión** | **Actualizada** | **Base** |
 |---|---|---|---|---|
-| Chakra UI | beta | 0.1.0 | 20/11/2026 | DataList de Chakra UI v3 (un dl nativo), con los colores, la tipografía y el relleno de los tokens del DS |
+| Chakra UI | beta | 0.2.0 | 19/12/2026 | DsDescriptionList de @coppel/dsdd/componentes, sobre el DataList de Chakra UI v3 (un dl nativo) con una receta propia del DS, y DsDivider como separador |
 
 #### Cómo se llama cada parte del contrato
 
-| Contrato | Chakra UI |
+| Contrato | `DsDescriptionList` (`@coppel/dsdd/componentes`) |
 |---|---|
-| `componentId` | `data-testid` en `DataList.Root` |
-| `data.title` | Un encabezado del nivel que toque en la página, con `id`, y `aria-labelledby` en `DataList.Root` |
-| `config.size` | Prop `size` del componente del DS (`sm`, `md`), que da el relleno de `description-list-item.size.<tamaño>.padding-vertical` a cada `DataList.Item` |
-| `config.orientation` | Prop `orientation` de `DataList.Root` (`horizontal`, `vertical`) |
-| `config.valueAlign` | Prop `valueAlign` del componente del DS: con `end`, `textAlign="end"` en cada `DataList.ItemValue` (por confirmar en la receta) |
-| `config.divider` | Prop `divider` del componente del DS: el borde inferior de cada `DataList.Item` salvo el último, con los tokens del Divider subtle (`divider.subtle.border.default`, `divider.border-width`) |
+| `componentId` | `data-testid`, en el `dl` |
+| `data.title` | `title`: un encabezado (`h3` por defecto, `titleAs` lo cambia) con `id`, y `aria-labelledby` en el `dl`. Vacío, ni encabezado ni `aria-labelledby` |
+| `config.size` | `size` (receta del DS: `sm`, `md`): el relleno `description-list-item.size.<tamaño>.padding-vertical` de todas sus filas |
+| `config.orientation` | `orientation` (`horizontal`, `vertical`), que pasa a `DataList.Root` y a todas sus filas |
+| `config.valueAlign` | `valueAlign` (`start`, `end`): con `end`, el valor (también el `DsPrice`) al final de su columna. Solo en horizontal |
+| `config.divider` | `divider` (`true` por defecto): un `DsDivider` subtle al pie de cada fila salvo la última |
+| Las filas | `DsDescriptionList.Item`, como hijos directos (ver `description-list-item.web.md`) |
 
 #### Solo en esta plataforma
 
+| Propiedad | Tipo | Por defecto | Por qué solo aquí |
+|---|---|---|---|
+| `titleAs` | `'h2' \| 'h3' \| 'h4' \| 'h5' \| 'h6' \| 'p'` | `'h3'` | El nivel del encabezado depende de la página en que va la lista, y el contrato no lo tiene: quien la usa pone el que toque (`p` si no debe entrar en el índice de encabezados). |
+
 - **El `dl` es nativo**: `DataList.Root` es un `<dl>`, cada `DataList.Item` un `<div>` que agrupa su `<dt>` y sus `<dd>` (lo admite HTML), `DataList.ItemLabel` el `<dt>` y `DataList.ItemValue` el `<dd>`. No se le añade `role`: un `role="list"` encima del `dl` le quitaría su semántica.
-- **El separador es el Divider pintado como borde**: un `<hr>` no puede ir dentro de un `<dl>`, así que cada `DataList.Item` salvo el último lleva debajo un borde con los tokens del Divider subtle, sin tokens propios (regla 31).
-- En horizontal, cada fila es una rejilla de dos columnas iguales y, si lleva acción, una tercera del ancho de la acción. Por debajo del ancho de dos columnas legibles, la lista pasa sola a vertical (por confirmar el punto de corte con desarrollo).
+- **El separador ES un `DsDivider`** subtle, horizontal y sin sangría (regla 31), sin tokens propios. Un separador no puede ser hijo de un `<dl>` ni del `<div>` de la fila, así que va dentro del último `<dd>` de cada fila salvo la última, colocado en el borde inferior de la fila (`position: absolute` sobre la fila) y con `aria-hidden="true"`: la línea es decorativa, y la separación ya la dicen el término y el valor.
+- En horizontal, cada fila es una rejilla de dos columnas iguales y, si lleva acción, una tercera del ancho de la acción.
+- **No pasa sola a vertical en una pantalla estrecha** (antes, «por confirmar el punto de corte»): `orientation` es una decisión del contrato, y una lista que cambiara de forma por su cuenta contradiría lo que quien la usa eligió. En una pantalla estrecha, quien la usa pasa `orientation="vertical"`; el valor, mientras tanto, crece hacia abajo y no se corta.
+- **Las restricciones del contrato, en la consola:** con `orientation="vertical"` y `valueAlign`, avisa y deja el valor al principio; un título de más de cinco palabras (`maxWords`), también.
 
 #### Reglas de la plataforma
 
-- `DataList` de Chakra UI v3, sin su `variant` (`subtle`, `bold`): el color del término y del valor sale de `description-list-item.term.text` y `description-list-item.value.text`.
+- `DataList` de Chakra UI v3, sin su receta ni su `variant` (`subtle`, `bold`): el sistema parte de `defaultBaseConfig` y la receta del DS (`dsddDescriptionList`) pinta la lista y sus filas. El color del término y del valor sale de `description-list-item.term.text` y `description-list-item.value.text`.
 - El título no es parte del `dl`: va antes, como encabezado, y el `dl` lo cita con `aria-labelledby`.
 - Las filas se pintan en el orden de los datos; `valueAlign` cambia la alineación, no el orden del DOM.
 
 ## Ejemplos de uso
 
-> **Ejemplos de referencia, sin compilar.** Los nombres de recurso salen de los tokens
-> (`description-list-item.term.text.default` → `var(--description-list-item-term-text-default)`).
-
-#### Chakra UI · Uso
+#### Uso
 
 ```tsx
-<DsDescriptionList title="Resumen de compra" size="sm" valueAlign="end" data-testid="checkout-summary">
-  <DsDescriptionListItem term="Subtotal" valueType="price" amount={5300} />
-  <DsDescriptionListItem term="Descuento" valueType="price" amount={500} negative />
-  <DsDescriptionListItem term="Envío" value="Gratis" />
-  <DsDescriptionListItem term="Total" valueType="price" amount={4800} emphasized />
+import { DsDescriptionList } from '@coppel/dsdd/componentes'
+
+<DsDescriptionList title="Resumen de compra" size="sm" valueAlign="end" divider={false} data-testid="checkout-summary">
+  <DsDescriptionList.Item term="Subtotal" valueType="price" amount={5300} />
+  <DsDescriptionList.Item term="Descuento" valueType="price" amount={500} negative />
+  <DsDescriptionList.Item term="Envío" value="Gratis" />
+  <DsDescriptionList.Item term="Total" valueType="price" amount={4800} emphasized />
 </DsDescriptionList>
 ```
 
-#### Chakra UI · Componente
+#### Datos de entrega, en vertical
 
 ```tsx
-export function DsDescriptionList({ title, size = 'md', orientation = 'horizontal', valueAlign = 'start', divider = true, children, ...rest }: DsDescriptionListProps) {
-  const id = useId()
-  const filas = Children.toArray(children)
-  return (
-    <Stack gap="var(--description-list-gap)">
-      {title && <Heading as="h3" id={id} fontSize="var(--description-list-title-font-size)" fontWeight="var(--description-list-title-font-weight)" color="var(--description-list-title-text-default)">{title}</Heading>}
-      <DataList.Root orientation={orientation} aria-labelledby={title ? id : undefined} {...rest}>
-        {filas.map((fila, i) => cloneElement(fila as ReactElement, {
-          key: i, size, orientation, valueAlign,
-          // El Divider subtle, como borde: un <hr> no puede ir dentro de un <dl>
-          borderBottom: divider && i < filas.length - 1 ? 'var(--divider-border-width) solid var(--divider-subtle-border-default)' : undefined,
-        }))}
-      </DataList.Root>
-    </Stack>
-  )
-}
+import { DsDescriptionList } from '@coppel/dsdd/componentes'
+
+<DsDescriptionList title="Datos de entrega" titleAs="h2" orientation="vertical" data-testid="order-delivery">
+  <DsDescriptionList.Item term="Dirección de entrega" value="Av. Constitución 2050, Col. Centro, Monterrey, N. L."
+    action="link" linkLabel="Cambiar" linkHref="/mi-cuenta/direcciones" />
+  <DsDescriptionList.Item term="Fecha de entrega" value="17 de agosto de 2026" />
+</DsDescriptionList>
 ```
 
 ## Traducción a Figma
@@ -935,6 +931,7 @@ Ninguna.
 | Versión | Fecha | Estado | Cambios |
 |---|---|---|---|
 | 0.1.0 | 20/11/2026 | Beta | Primera versión, desde el inventario de la «Table» de las apps de producción y la tabla de especificaciones de Coppel.com |
+| 0.2.0 | 19/12/2026 | Beta | El componente React del paquete, `DsDescriptionList` de `@coppel/dsdd/componentes` con sus filas `DsDescriptionList.Item` (CDS-T116 F5): el `dl` nativo nombrado por su título, el separador como `DsDivider` dentro del último `dd`, `titleAs` solo en web y sin paso automático a vertical |
 
 ## Contrato completo · JSON
 
@@ -1088,9 +1085,9 @@ Contenido íntegro de `componentes/description-list/description-list.contrato.js
 |---|---|
 | `componentes/description-list/description-list.contrato.json` | `9d85357deebd5cc80bc774c2e9acc9cc9d581547` |
 | `componentes/description-list/description-list.guia.md` | `bb2b6e250a0fd1cab78e3120e7a1ebeb3fa62869` |
-| `componentes/description-list/description-list.web.md` | `ae36e722365dc06b6893aa17f64105931600f032` |
+| `componentes/description-list/description-list.web.md` | `3c9668bc7c046e75e5443c09f4b235a79753c552` |
 | `tokens/componentes/description-list.tokens.json` | `48c9c70fe28b3e64a8975719b672f11f7ad59150` |
 | `componentes/description-list-item/description-list-item.contrato.json` | `a1d446c792781f38dcecbfd63d0b276da9c9aa12` |
 | `componentes/description-list-item/description-list-item.guia.md` | `58b805f8ba3f2ecf17e668dbdf3060712e7eaa92` |
-| `componentes/description-list-item/description-list-item.web.md` | `f464320f762d1b8687962247a217b4155984baf7` |
+| `componentes/description-list-item/description-list-item.web.md` | `17bf69d277f33982c7ced75f6ae8996420e576e3` |
 | `tokens/componentes/description-list-item.tokens.json` | `9f234d8a768de732a51bf54b7b3f67d0a0f69c9a` |
