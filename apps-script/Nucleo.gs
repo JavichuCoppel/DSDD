@@ -2576,7 +2576,7 @@ var Nucleo = (function () {
   // lectura = { estado: 'ok' | 'sin-carpeta' | 'error', ficheros, duplicados, leido, mensaje }
   // Carga en dos tiempos (CDS-T51, 19/11/2026): partes() da lo que depende de Drive (menú, contenido y datos del cliente); pagina() lo
   // pone en la plantilla (la página entera, la que queda en el navegador cuando llegan los datos) y carcasa() pone en su lugar el
-  // esqueleto que se ve mientras tanto. doGet sirve la carcasa y datos() devuelve las partes.
+  // esqueleto que se ve mientras tanto. carcasa_() la sirve (doGet hasta el 20/12/2026) y datos() devuelve las partes.
   var MARCAS = ['@@NAV@@', '@@CONTENIDO@@', '@@DATOS@@'];
   function comprobarMarcas(plantilla) {
     // Las marcas son TEXTO, no comentarios: HtmlService quita los comentarios HTML de Pagina.html (03/11/2026).

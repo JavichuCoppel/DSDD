@@ -1679,7 +1679,7 @@ function iniciar() {
 }
 
 // Carga en dos tiempos (CDS-T51, 19/11/2026). Si la página trae los datos dentro (la página entera), arranca ya. Si es la carcasa
-// que sirve doGet, pide a datos() el menú, el contenido y los datos del cliente, los pone en su sitio y arranca. A los ESPERA_LARGA
+// que servía doGet hasta el 20/12/2026 (hoy carcasa_()), pide a datos() el menú, el contenido y los datos del cliente, los pone en su sitio y arranca. A los ESPERA_LARGA
 // ms la línea de estado lo dice; si falla, el motivo y «Reintentar». La dirección con la que se entró se respeta: iniciar() la lee.
 (function () {
   var datosEl = document.getElementById('datos');

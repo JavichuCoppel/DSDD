@@ -26,8 +26,8 @@ repositorios, con los mismos nombres en los tres.
 - **Un contrato, tres plataformas.** Cada componente promete lo mismo en Web, Android e iOS; cómo lo cumple cada una va en su
   documento de plataforma.
 - **Dos temas**, Coppel Light y Coppel Dark. Otras marcas, más adelante.
-- **Este site solo consulta.** Lee los ficheros de la carpeta de Drive en cada visita y no guarda ningún valor: para cambiar
-  algo se cambia el fichero.
+- **Este site solo consulta.** Se genera de los ficheros de la fuente de verdad con cada versión y no guarda ningún valor: para
+  cambiar algo se cambia el fichero.
 
 ## Qué hay en este site
 

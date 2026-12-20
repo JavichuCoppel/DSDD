@@ -11,6 +11,7 @@ Lo anterior al 03/11/2026, en el [historial del site anterior](#/empezar/histori
 
 ## 20 de diciembre de 2026
 
+- **v11.7.0** · Se retira el site de consulta: su doGet solo enseña un aviso que lleva al Storybook.
 - **v11.6.3** · SegmentedButton sin disabled de grupo en su historia; la cobertura de los vivos lee los tipos con el lector del escáner.
 
 ## 19 de diciembre de 2026

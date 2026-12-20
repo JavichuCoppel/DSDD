@@ -1,5 +1,5 @@
 // ============================================================
-// Código.gs — site de consulta del DSDD (03/11/2026)
+// Código.gs — site de consulta del DSDD (03/11/2026; retirado el 20/12/2026: doGet solo da el aviso que lleva al Storybook)
 //
 // Lee en cada carga los ficheros de la carpeta «fuente» de Drive y los pinta con Nucleo.gs.
 // El site no guarda ningún valor: para cambiar algo se cambia el fichero en Drive y se recarga.
@@ -10,10 +10,33 @@
 
 var CARPETA_ID = ''; // carpeta «fuente» en Drive: 04 Herramientas › Fuente de verdad DSDD › fuente
 
-// Carga en dos tiempos (CDS-T51, 19/11/2026): doGet entrega al momento la carcasa (cabecera, el menú y el contenido en esqueleto, sin
-// leer Drive) y la página pide a datos() el menú, el contenido y los datos del cliente con google.script.run. Hasta entonces se veía
-// en blanco mientras el servidor leía y montaba (5,6-11,8 s con la caché al día, Ejecuciones del 18/11/2026).
+// Site retirado (20/12/2026, F7 de CDS-T115, decisión del responsable del DSDD): la documentación del DSDD está en el Storybook, que tiene todas
+// las rutas del site. doGet enseña solo el aviso, sin leer Drive: con el código congelado, pintar la fuente de versiones futuras
+// podría salir roto. La carcasa sigue en carcasa_(), que prueban probar-site y capturas: el núcleo genera las páginas del Storybook.
+var STORYBOOK = 'https://javichucoppel.github.io/DSDD/';
 function doGet() {
+  return HtmlService.createHtmlOutput(avisoRetirado_())
+    .setTitle('Design System Dirección Digital')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+// El aviso: el enlace va primero tras el título y abre en la pestaña entera (_top): HtmlService sirve la página en un iframe. Sin
+// colores de marca: son tokens, y probar-site prohíbe un valor de token escrito en el código del site.
+function avisoRetirado_() {
+  return '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><base target="_top">' +
+    '<style>body{font-family:Arial,sans-serif;color:#202124;margin:0;padding:48px 24px;line-height:1.5}' +
+    'main{max-width:40rem;margin:0 auto}h1{font-size:1.75rem;margin:0 0 16px}' +
+    'a{font-weight:bold}a:focus-visible{outline:3px solid currentColor;outline-offset:2px}</style></head>' +
+    '<body><main><h1>La documentación del DSDD está en el Storybook</h1>' +
+    '<p><a href="' + STORYBOOK + '">Ir al Storybook del DSDD</a></p>' +
+    '<p>Este site de consulta se retiró el 20 de diciembre de 2026. El Storybook tiene todas sus páginas, los componentes en ' +
+    'React y su contrato, y se publica con cada versión de la fuente de verdad. Conviene actualizar los marcadores que apunten aquí.</p>' +
+    '</main></body></html>';
+}
+
+// La carcasa del site (CDS-T51, 19/11/2026): la cabecera, el menú y el contenido en esqueleto, sin leer Drive; la página pide a
+// datos() el menú, el contenido y los datos del cliente con google.script.run. Hasta el 20/12/2026 la servía doGet.
+function carcasa_() {
   var plantilla = HtmlService.createHtmlOutputFromFile('Pagina').getContent();
   return HtmlService.createHtmlOutput(Nucleo.carcasa(plantilla))
     .setTitle('Design System Dirección Digital')
