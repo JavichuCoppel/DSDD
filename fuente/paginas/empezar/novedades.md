@@ -9,6 +9,10 @@ Cada versión de la fuente de verdad, con lo que cambió. Se genera de las versi
 cada número, en [Estados y versiones](#/empezar/estados-y-versiones); los cambios de un componente, en su ficha, pestaña Historial.
 Lo anterior al 03/11/2026, en el [historial del site anterior](#/empezar/historial-site-anterior).
 
+## 20 de diciembre de 2026
+
+- **v11.6.3** · SegmentedButton sin disabled de grupo en su historia; la cobertura de los vivos lee los tipos con el lector del escáner.
+
 ## 19 de diciembre de 2026
 
 - **v11.6.2** · El escáner de uso saca como fuera de contrato un nombre del contrato que no es prop en React (onPress).

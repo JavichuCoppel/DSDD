@@ -392,7 +392,7 @@ export default async function ({ avisos, contrato, de, medir, tras, comprobar, c
   // SegmentedButtonItem: state.disabled
   // -----------------------------------------------------------------------
   await porBooleano('SegmentedButton', h, de(ci, 'state', 'disabled'), {
-    args: { itemDisabled: true, 'aria-label': 'Plazo' },
+    arg: 'itemDisabled', args: { 'aria-label': 'Plazo' },
   })
   cubre('segmented-button-item', 'state.disabled')
 

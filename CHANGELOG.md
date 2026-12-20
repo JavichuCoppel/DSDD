@@ -4,6 +4,12 @@ Lo escribe `npm run semver -- --escribir vX.Y.Z` antes de cada tag: qué cambió
 componente y subrutas del paquete) y qué versión exigía. La historia contada de cada versión está en Novedades
 (`fuente/paginas/empezar/novedades.md`).
 
+## v11.6.3 (20/12/2026)
+
+Desde v11.6.2; exigía ninguno.
+
+- Sin cambios en lo que se publica.
+
 ## v11.6.2 (19/12/2026)
 
 Desde v11.6.1; exigía ninguno.

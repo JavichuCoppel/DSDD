@@ -7,7 +7,8 @@
 // storybook/scripts/cobertura-vivos.mjs, que no se puede importar sin lanzar Chrome.)
 //
 //   leerApi(raiz) → { entradas: Map<'DsButton' | 'DsCard.Header', Entrada>, hijos: { resueltos, esperados, sinResolver } }
-//   Entrada: { contrato: id | null, padre: id | null, nativos: bool, props: Map<prop, { refs: [[seccion, campo]], soloWeb }> }
+//   Entrada: { contrato: id | null, padre: id | null, nativos: bool, props: Map<prop, { refs: [[seccion, campo]], soloWeb, comentario, tipo }> }
+//   interfaces: Map<'DsButtonProps', { props, raras, nativos }> (raras: las líneas sin la forma «/** … */ prop: tipo»)
 // ============================================================
 import fs from 'node:fs'
 import path from 'node:path'
@@ -24,21 +25,21 @@ export function leerApi(raiz) {
     if (fs.existsSync(f)) contratos.set(id, JSON.parse(fs.readFileSync(f, 'utf8')))
   }
 
-  // Interfaces: cada línea es «/** comentario */ prop?: tipo»
+  // Interfaces: cada línea es «/** comentario */ prop?: tipo». Una línea que no tiene esa forma va a `raras`: cobertura-vivos la acusa
   const interfaces = new Map()
   for (const m of dts.matchAll(/export interface (\w+)(?: extends ([^{]+))? \{\n([\s\S]*?)\n\}/g)) {
-    const props = new Map()
-    for (const l of m[3].split('\n')) {
-      const p = l.trim().match(/^(?:\/\*\*(.*?)\*\/)?\s*('?[\w-]+'?)\??:/)
-      if (!p) continue
+    const props = new Map(), raras = []
+    for (const l of m[3].split('\n').map((x) => x.trim()).filter(Boolean)) {
+      const p = l.match(/^(?:\/\*\*(.*?)\*\/)?\s*('?[\w-]+'?)\??:\s*(.*)$/)
+      if (!p) { raras.push(l); continue }
       const comentario = (p[1] || '').trim()
       // Solo los campos del principio, antes de «:», «(», «—» o «;»: «data.alt: …; obligatorio salvo con config.decorative» lleva
       // data.alt, no config.decorative. «data.label y, antes, data.icon» lleva los dos.
       const cabeza = comentario.split(/[:(—;]/)[0]
       const refs = [...cabeza.matchAll(/\b(config|data|state|events|bindings|accessibility)\.([A-Za-z]+)/g)].map((r) => [r[1], r[2]])
-      props.set(p[2].replace(/'/g, ''), { refs, soloWeb: /^Solo en web\b/.test(comentario) })
+      props.set(p[2].replace(/'/g, ''), { refs, soloWeb: /^Solo en web\b/.test(comentario), comentario, tipo: p[3] })
     }
-    interfaces.set(m[1], { props, nativos: /HTMLAttributes|Nativos/.test(m[2] || '') })
+    interfaces.set(m[1], { props, raras, nativos: /HTMLAttributes|Nativos/.test(m[2] || '') })
   }
 
   const porExport = new Map([...contratos].filter(([, c]) => !c.partOf).map(([id]) => ['Ds' + pascal(id), id]))
@@ -71,7 +72,7 @@ export function leerApi(raiz) {
   hijos.esperados = esperados
   hijos.sinPadreEnReact = todos.filter(([, c]) => !conPadre.has(c.partOf)).map(([id, c]) => `${id} (${c.partOf} no tiene componente React)`)
   hijos.sinResolver = esperados.filter((id) => !hijos.resueltos.includes(id))
-  return { entradas, contratos, hijos }
+  return { entradas, contratos, hijos, interfaces }
 }
 
 // Los campos de un contrato, por «seccion.nombre» → su definición

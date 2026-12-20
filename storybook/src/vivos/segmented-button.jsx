@@ -127,7 +127,7 @@ function pintarOpciones(tipoReal, opcionesText, opcionesDetail, opcionesIcon, { 
 function pintar(a) {
   const {
     value, defaultValue, onValueChange,
-    type: tipoProp = 'text', fullWidth, emphasized, disabled,
+    type: tipoProp = 'text', fullWidth, emphasized,
     'aria-label': ariaLabel,
     'data-testid': testId,
     itemTestId, itemHint, itemDisabled, delante, anchoTelefono, imagenAncha, etiquetaLarga,
@@ -143,7 +143,6 @@ function pintar(a) {
         type={tipoProp}
         fullWidth={fullWidth || anchoTelefono}
         emphasized={emphasized}
-        disabled={disabled}
         aria-label={ariaLabel || 'Plazo'}
         data-testid={testId}
         onValueChange={(v) => { anotar('onValueChange', v); onValueChange?.(v) }}
@@ -169,7 +168,7 @@ export const historias = {
       delante:       { name: 'Delante de la etiqueta', description: '`segmented-button-item.data.icon` con `type` text o detail (como mucho dos segmentos). Un logotipo no va delante: va solo, con `type` image', control: 'select', options: ['ninguno', 'icono'], table: { category: 'datos' } },
       imagenAncha:   { name: 'Imagen más ancha que el segmento', description: 'Con `type` image: una imagen de 10 × 1, para ver que se reduce entera sin salirse del segmento', control: 'boolean', table: { category: 'vista' } },
       anchoTelefono: { name: 'Ancho de teléfono (328)', description: 'Solo para ver la etiqueta partida en dos líneas', control: 'boolean', table: { category: 'vista' } },
-      disabled:      { name: 'Deshabilitado', description: '`state.disabled` del grupo', control: 'boolean', table: { category: 'estado' } },
+      // Sin «Deshabilitado» del grupo (CDS-T134, 19/12/2026): ni el contrato ni los tipos lo tienen; se deshabilita cada ítem
       // Props del Item para tests
       itemTestId:  { name: 'componentId del primer ítem', description: '`segmented-button-item.componentId`', control: 'text', table: { category: 'ítem de prueba' } },
       itemHint:    { name: 'Pista del primer ítem', description: '`segmented-button-item.accessibility.hint`', control: 'text', table: { category: 'ítem de prueba' } },
@@ -181,7 +180,6 @@ export const historias = {
       defaultValue: '6',
       fullWidth: false,
       emphasized: false,
-      disabled: false,
       itemDisabled: false,
       delante: 'ninguno',
       anchoTelefono: false,

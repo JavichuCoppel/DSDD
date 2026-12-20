@@ -18,6 +18,7 @@ import path from 'node:path'
 import http from 'node:http'
 import { fileURLToPath } from 'node:url'
 import { lanzarChrome, abrirPagina } from '../../herramientas/cdp.mjs'
+import { leerApi } from '../../herramientas/componentes/api-tipos.mjs'
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url)), RAIZ = path.join(AQUI, '..', '..')
 // `--solo=a,b` limita la pasada a esos vivos (y sus hijos), para iterar rápido en un componente; la puerta y la publicación la pasan entera
@@ -143,10 +144,14 @@ async function quieta() {
   return antes
 }
 const booleanos = new Set()
-async function porBooleano(nombre, historia, campo, { args = {}, tema = '', accion = null } = {}) {
+// `arg`: el control de la historia que lleva el campo, si no se llama como él. Un hijo con partOf suele ir en un control propio
+// (`itemDisabled`): moviendo el del nombre del campo se medía otro, el del padre (SegmentedButton, CDS-T134, 19/12/2026)
+async function porBooleano(nombre, historia, campo, { args = {}, tema = '', accion = null, arg = null } = {}) {
   if (!campo || campo.type !== 'boolean') throw new Error(`porBooleano(${nombre}): ${campo && campo.name} no es un booleano del contrato`)
+  const clave = arg || campo.name
+  if (clave in args) throw new Error(`porBooleano(${nombre}): args fija ${clave}, el control que tiene que moverse`)
   const huella = async (v) => {
-    if (!(await medir(historia, { ...args, [campo.name]: v }, tema, `function(){ return true }`))) return null
+    if (!(await medir(historia, { ...args, [clave]: v }, tema, `function(){ return true }`))) return null
     if (accion) await tras(accion, 'function(){ return true }')
     return quieta()
   }
@@ -239,19 +244,18 @@ const enChrome = new Set(), cubre = (id, ...campos) => campos.forEach((x) => enC
 
 // --- 1. Informe estático: contrato ↔ props de los tipos
 const SECCIONES = ['config', 'data', 'state', 'events', 'bindings']
-const dts = fs.readFileSync(path.join(RAIZ, 'generado', 'componentes', 'index.d.ts'), 'utf8')
+// Las props de los tipos, con el mismo lector que escanear-uso.mjs (G1 del plan de cierre, 19/12/2026): antes era una copia aquí
+const { interfaces } = leerApi(RAIZ)
 const informe = []
 // Qué prop del componente lleva su componentId y cada propiedad de accesibilidad del contrato (de los comentarios de los tipos):
 // porAccesible las pinta con un centinela en Chrome (tanda T3)
 const MAPA = {}, ENUMS = {} // ENUMS[id] = [{ campo, prop }]: cada config enum de un vivo con la prop que lo lleva
 for (const id of VIVOS) {
   const c = contrato(id), nombre = 'Ds' + id.split('-').map((x) => x[0].toUpperCase() + x.slice(1)).join('') + 'Props'
-  const bloque = (dts.match(new RegExp(`export interface ${nombre}[^{]*\\{([\\s\\S]*?)\\n\\}`)) || [])[1]
-  if (!bloque) { comprobar(`${id}: tipos ${nombre} en index.d.ts`, false); continue }
-  const props = bloque.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => {
-    const m = l.match(/^(?:\/\*\*(.*?)\*\/)?\s*('?[\w-]+'?)\??:\s*(.*)$/)
-    return m ? { comentario: (m[1] || '').trim(), prop: m[2].replace(/'/g, ''), tipo: m[3] } : { comentario: '', prop: l, tipo: '' }
-  })
+  const tipos = interfaces.get(nombre)
+  if (!tipos) { comprobar(`${id}: tipos ${nombre} en index.d.ts`, false); continue }
+  // Una línea rara (sin la forma «/** … */ prop: tipo») entra como prop sin comentario: su comprobación la acusa
+  const props = [...[...tipos.props].map(([prop, d]) => ({ comentario: d.comentario, prop, tipo: d.tipo })), ...tipos.raras.map((l) => ({ comentario: '', prop: l, tipo: '' }))]
   const existe = (s, n) => (s === 'accessibility' ? (c.accessibility.properties || []) : (c[s] || [])).some((x) => x.name === n)
   const citados = new Set()
   for (const p of props) {
