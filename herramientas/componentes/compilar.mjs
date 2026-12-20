@@ -110,7 +110,7 @@ function iconos() {
 // --- tipos: los valores de cada enum salen del contrato
 function tipos() {
   const valores = (id) => (nombre) => leerContrato(id).config.find((x) => x.name === nombre).values.map((v) => JSON.stringify(v)).join(' | ')
-  return `${CABECERA}
+  const dts = `${CABECERA}
 import type { ReactNode, ReactElement, ChangeEvent, FocusEvent, MouseEventHandler, ButtonHTMLAttributes, HTMLAttributes, ForwardRefExoticComponent, RefAttributes, ElementType } from 'react'
 import type { SystemContext } from '@chakra-ui/react'
 
@@ -121,6 +121,12 @@ export declare function DsProvider(props: { children?: ReactNode }): ReactElemen
 type Nativos = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'disabled'>
 
 ${piezas.map((p) => p.tipos(valores(p.id))).join('\n')}`
+  // Cada export de web/index.js tiene su declaración: cuatro piezas daban la interfaz y no el componente, y un producto en TypeScript
+  // no podía importar DsAvatar, DsCountdown, DsCounterBadge ni DsPrice (lo encontró escanear-uso.mjs, F5 bis, 19/12/2026)
+  const exportados = [...fs.readFileSync(path.join(RAIZ, 'web', 'index.js'), 'utf8').matchAll(/^export \{([^}]+)\}/gm)].flatMap((m) => m[1].split(',').map((x) => x.trim()))
+  const sinTipo = exportados.filter((n) => !new RegExp(`^export declare (const|function) ${n}\\b`, 'm').test(dts))
+  if (sinTipo.length) throw new Error(`index.d.ts no declara ${sinTipo.join(', ')}: falta su «export declare» en la pieza`)
+  return dts
 }
 
 // --- todo junto: en `carpeta`

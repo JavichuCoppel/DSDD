@@ -3,7 +3,7 @@
 //
 //   npm run verify                 → todos los pasos, aunque falle uno; sale con 1 si falla alguno
 //   npm run verify -- --solo <id>  → un paso (para probarlo o repetirlo); <id>: esquema, cobertura, tokens, al-dia,
-//                                    semver, a11y, vivos
+//                                    uso, semver, a11y, vivos
 //
 // La corre dsdd-publicar-github.py sobre un worktree de la tag que va a publicar, con `npm ci` hecho en esta carpeta y en
 // storybook/. Pasos:
@@ -11,6 +11,7 @@
 //   cobertura  cada opción del contrato está en las guías de plataforma    (cobertura-contrato.mjs)
 //   tokens     lint de tokens y contraste, con 0 errores Y 0 avisos       (validar.mjs --estricto)
 //   al-dia     generado/ es lo que sale de la fuente: tokens y componentes (tokens/comprobar.mjs --al-dia y componentes/compilar.mjs --comprobar)
+//   uso        el escáner de uso (F5 bis) acierta en sus casos fijos: escanear-uso.mjs --autoprueba, sin navegador
 //   semver     si HEAD es una tag: la subida basta y CHANGELOG.md la recoge (semver.mjs --comprobar); si no, informa.
 //              Con DSDD_TAG_PREVISTA=vX.Y.Z (lo pone dsdd-publicar.py, F6) comprueba lo mismo para la tag que HEAD va a ser
 //   a11y       build del Storybook y la sonda: axe sobre todas las historias y páginas de docs (storybook/scripts/sonda.mjs).
@@ -32,6 +33,7 @@ const PASOS = [
   ['cobertura', () => [node('herramientas/cobertura-contrato.mjs')]],
   ['tokens', () => [node('herramientas/validar.mjs', '--estricto')]],
   ['al-dia', () => [node('herramientas/tokens/comprobar.mjs', '--al-dia'), node('herramientas/componentes/compilar.mjs', '--comprobar')]],
+  ['uso', () => [node('herramientas/escanear-uso.mjs', '--autoprueba')]],
   ['semver', () => {
     const t = tag(), { env } = process, prevista = env['DSDD_TAG_PREVISTA']
     if (t) return [node('herramientas/semver.mjs', '--comprobar', t)]

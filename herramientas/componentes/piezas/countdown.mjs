@@ -109,5 +109,6 @@ export function tipos(valores) {
   /** accessibility.pauseLabel: aria-label del botón de pausa */ pauseLabel?: string
   /** accessibility.resumeLabel: aria-label del botón de reanudar */ resumeLabel?: string
   /** componentId */ 'data-testid'?: string
-}`
+}
+export declare const DsCountdown: ForwardRefExoticComponent<DsCountdownProps & RefAttributes<HTMLDivElement>>`
 }

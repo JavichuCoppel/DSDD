@@ -11,6 +11,7 @@ Lo anterior al 03/11/2026, en el [historial del site anterior](#/empezar/histori
 
 ## 19 de diciembre de 2026
 
+- **v11.6.1** · Escáner de uso de los componentes (F5 bis) y los tipos de DsAvatar, DsCountdown, DsCounterBadge y DsPrice.
 - **v11.6.0** · Once componentes React contenedores (CDS-T116 F5, tanda T5).
 
 ## 16 de diciembre de 2026

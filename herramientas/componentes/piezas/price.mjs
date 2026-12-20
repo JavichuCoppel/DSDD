@@ -84,4 +84,5 @@ export const tipos = (valores) => `export interface DsPriceProps extends Omit<HT
   /** data.discountPercent — porcentaje de descuento (sale) */ discountPercent?: number
 
   /** componentId */ 'data-testid'?: string
-}`
+}
+export declare const DsPrice: ForwardRefExoticComponent<DsPriceProps & RefAttributes<HTMLSpanElement>>`

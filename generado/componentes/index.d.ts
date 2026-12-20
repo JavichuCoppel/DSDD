@@ -70,6 +70,7 @@ export interface DsAvatarProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'ch
 
   /** componentId */ 'data-testid'?: string
 }
+export declare const DsAvatar: ForwardRefExoticComponent<DsAvatarProps & RefAttributes<HTMLSpanElement>>
 export interface DsBadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
   /** config.variant */ variant?: "neutral" | "info" | "success" | "warning" | "error" | "promotion"
   /** config.appearance: con promotion se queda en subtle (restricción del contrato) */ appearance?: "subtle" | "plain"
@@ -240,6 +241,7 @@ export interface DsCountdownProps extends Omit<HTMLAttributes<HTMLDivElement>, '
   /** accessibility.resumeLabel: aria-label del botón de reanudar */ resumeLabel?: string
   /** componentId */ 'data-testid'?: string
 }
+export declare const DsCountdown: ForwardRefExoticComponent<DsCountdownProps & RefAttributes<HTMLDivElement>>
 export interface DsCounterBadgeProps extends HTMLAttributes<HTMLSpanElement> {
   /** config.variant */ variant?: "number" | "dot"
   /** config.placement */ placement?: "anchored" | "inline"
@@ -250,6 +252,7 @@ export interface DsCounterBadgeProps extends HTMLAttributes<HTMLSpanElement> {
 
   /** componentId */ 'data-testid'?: string
 }
+export declare const DsCounterBadge: ForwardRefExoticComponent<DsCounterBadgeProps & RefAttributes<HTMLSpanElement>>
 export interface DsDatePickerProps {
   /** data.label */ label: string
   /** data.helperText */ helperText?: string
@@ -555,6 +558,7 @@ export interface DsPriceProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'chi
 
   /** componentId */ 'data-testid'?: string
 }
+export declare const DsPrice: ForwardRefExoticComponent<DsPriceProps & RefAttributes<HTMLSpanElement>>
 export interface DsProgressBarProps extends HTMLAttributes<HTMLDivElement> {
   /** data.label: qué se está completando; es también el nombre accesible de la barra */ label?: string
   /** data.valueText: el valor en palabras («Paso 2 de 4») */ valueText?: string

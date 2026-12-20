@@ -118,4 +118,5 @@ export const tipos = (valores) => `export interface DsCounterBadgeProps extends 
   /** Solo en web — el elemento del ancla (anchored) o el texto previo (inline) */ children?: React.ReactNode
 
   /** componentId */ 'data-testid'?: string
-}`
+}
+export declare const DsCounterBadge: ForwardRefExoticComponent<DsCounterBadgeProps & RefAttributes<HTMLSpanElement>>`

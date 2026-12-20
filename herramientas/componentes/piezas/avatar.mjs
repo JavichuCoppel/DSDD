@@ -99,4 +99,5 @@ export const tipos = (valores) => `export interface DsAvatarProps extends Omit<H
   /** accessibility.decorative — aria-hidden; el nombre ya está escrito al lado */ decorative?: boolean
 
   /** componentId */ 'data-testid'?: string
-}`
+}
+export declare const DsAvatar: ForwardRefExoticComponent<DsAvatarProps & RefAttributes<HTMLSpanElement>>`

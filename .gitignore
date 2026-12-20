@@ -2,4 +2,5 @@ node_modules/
 storybook-static/
 storybook/generado/
 storybook/src/generado/
+generado/uso/
 .DS_Store
