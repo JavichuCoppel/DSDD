@@ -30,13 +30,17 @@ async function lanzarChrome() {
       m.error ? mal(new Error(m.error.message)) : ok(m.result)
     } else if (m.method) oyentes.forEach((f) => f(m))
   })
+  // Cada orden tiene plazo (19/12/2026): sin él, un Chrome que deja de contestar colgaba la cobertura de los vivos 90 min sin fallar,
+  // y con ella dsdd-publicar.py. DSDD_CDP_PLAZO (ms) lo cambia, para probarlo
+  const PLAZO = Number(process.env.DSDD_CDP_PLAZO) || 120000
   const enviar = (method, params = {}, sessionId) => new Promise((ok, mal) => {
     const i = ++id
-    pend.set(i, { ok, mal })
+    const t = setTimeout(() => { pend.delete(i); mal(new Error(`Chrome no respondió a ${method} en ${PLAZO / 1000} s`)) }, PLAZO)
+    pend.set(i, { ok: (r) => { clearTimeout(t); ok(r) }, mal: (e) => { clearTimeout(t); mal(e) } })
     sock.send(JSON.stringify({ id: i, method, params, sessionId }))
   })
   const cerrar = () => { try { sock.close() } catch {} proc.kill('SIGKILL'); try { fs.rmSync(perfil, { recursive: true, force: true, maxRetries: 5 }) } catch {} }
-  return { enviar, oyentes, cerrar }
+  return { enviar, oyentes, cerrar, PLAZO }
 }
 
 async function abrirPagina(cdp, url, ancho, alto) {
@@ -62,7 +66,10 @@ async function abrirPagina(cdp, url, ancho, alto) {
   // pasaban sin el selector. `esquema('dark')` lo cambia
   const esquema = (valor, movimiento = 'no-preference') => s('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: valor }, { name: 'prefers-reduced-motion', value: movimiento }] })
   await esquema('light')
-  const cargada = new Promise((ok) => cdp.oyentes.push((m) => { if (m.sessionId === sessionId && m.method === 'Page.loadEventFired') ok() }))
+  const cargada = new Promise((ok, mal) => {
+    const t = setTimeout(() => mal(new Error(`la página no terminó de cargar en ${cdp.PLAZO / 1000} s: ${url}`)), cdp.PLAZO)
+    cdp.oyentes.push((m) => { if (m.sessionId === sessionId && m.method === 'Page.loadEventFired') { clearTimeout(t); ok() } })
+  })
   await s('Page.navigate', { url })
   await cargada
   const ev = async (expr) => {

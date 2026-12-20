@@ -13,7 +13,7 @@ guías y documentación, y el Storybook que se genera de ellos.
 ## Instalar el sistema en un proyecto
 
 ```bash
-npm install github:JavichuCoppel/DSDD#v11.6.1
+npm install github:JavichuCoppel/DSDD#v11.6.2
 ```
 
 | Subruta | Qué es |
@@ -41,5 +41,5 @@ npm run storybook
 Necesita Node 22.12 o superior. `npm run storybook` genera primero las páginas desde `fuente/` con el núcleo del site
 (`apps-script/Nucleo.gs`, que se ejecuta en Node con `herramientas/entorno.mjs`).
 
-Antes de cada versión pasa la puerta `npm run verify` (esquema, cobertura, lint y contraste, generado al día, SemVer,
-accesibilidad y que cada componente React cumple su contrato). Este repositorio es un espejo de publicación: se actualiza con cada versión, con una tag por versión.
+Antes de cada versión pasa la puerta `npm run verify` (esquema, cobertura, lint y contraste, generado al día, los casos del
+escáner de uso, SemVer, accesibilidad y que cada componente React cumple su contrato). Este repositorio es un espejo de publicación: se actualiza con cada versión, con una tag por versión.
