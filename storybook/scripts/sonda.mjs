@@ -53,9 +53,18 @@ async function trabajador(cola) {
         var vacios = [].slice.call(raiz.querySelectorAll('.vp-fijo, .vp-lienzo')).filter(function(x){ return !x.children.length; }).length;
         var caja = raiz.querySelector('.vp, .vp-fijo'), cs = caja && getComputedStyle(caja), pieza = raiz.querySelector('.vp-lienzo > *, .vp-fijo > *');
         var colores = pieza ? [pieza].concat([].slice.call(pieza.querySelectorAll('*'))).slice(0, 40).map(function(x){ var s = getComputedStyle(x); return s.backgroundColor + '/' + s.color + '/' + s.borderTopColor; }).join(',') : '';
+        // El teléfono de ejemplo de las historias de app: su fondo es el del lienzo; sus textos y la nota se leen (4,5:1) y su borde se ve (3:1), CDS-T133
+        var tel = raiz.querySelector('.movil'), telMal = null;
+        if (tel && tel.querySelector('.vp-lienzo')) { telMal = [];
+          var rgb = function(c){ return c.match(/[\\d.]+/g).map(Number).slice(0, 3); }, lum = function(c){ var v = rgb(c).map(function(x){ x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+          var con = function(a, b){ a = lum(a); b = lum(b); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05); };
+          var ft = getComputedStyle(tel).backgroundColor, fl = getComputedStyle(tel.querySelector('.vp-lienzo')).backgroundColor;
+          if (ft !== fl) telMal.push('fondo ' + ft + ' y lienzo ' + fl);
+          if (con(getComputedStyle(tel).borderTopColor, fl) < 3) telMal.push('borde');
+          ['.movil-barra', '.movil-titulo', '.movil-nav', '.nota'].forEach(function(q){ var x = raiz.querySelector('.vp ' + q); if (!x) telMal.push('falta ' + q); else if (con(getComputedStyle(x).color, fl) < 4.5) telMal.push(q); }); }
         var sitio = document.querySelector('#storybook-docs .dsdd-sitio'); var sit = sitio ? { hijos: sitio.children.length, sinTraducir: sitio.querySelectorAll('a[href^="#/"]').length } : null;
         var enl = [].map.call(document.querySelectorAll('#storybook-docs a[href*="path=/"]'), function(x){ return decodeURIComponent(x.getAttribute('href')); });
-        return { sit: sit, enl: enl, css: cs ? cs.borderRadius === '14px' : null, fondo: cs ? cs.backgroundColor : null, colores: colores, pint: pint, vacios: vacios, listados: raiz.querySelectorAll('.dsdd-ejemplo').length, err: !!document.querySelector('.sb-errordisplay:not([hidden]), #error-message:not(:empty)') && document.body.classList.contains('sb-show-errordisplay') }; })()`).catch(() => null)
+        return { telMal: telMal, sit: sit, enl: enl, css: cs ? cs.borderRadius === '14px' : null, fondo: cs ? cs.backgroundColor : null, colores: colores, pint: pint, vacios: vacios, listados: raiz.querySelectorAll('.dsdd-ejemplo').length, err: !!document.querySelector('.sb-errordisplay:not([hidden]), #error-message:not(:empty)') && document.body.classList.contains('sb-show-errordisplay') }; })()`).catch(() => null)
       if (r && (r.pint > 0 || i > 20)) break
     }
     // Una página que no carga en 9 s deja r a null: se cuenta como fallo con su nombre, no revienta axe (13/12/2026, v10.9.0)
@@ -81,6 +90,9 @@ const fallos = [
 ]
 const cssMal = informe('lienzos con el CSS del site (borde 14px)', grupo((x) => /^componentes-/.test(x.e.id) && x.e.type === 'story'), (x) => x.r && x.r.css === true)
 cssMal.slice(0, 3).forEach((x) => console.log('  css ✗ ' + x.e.id + (x.tema ? ' [' + x.tema + ']' : '')))
+// Las historias de app se cuentan por su id, no por si traen teléfono: si dejara de pintarse, telMal es null y fallan
+const telefonos = informe('teléfono de ejemplo con los colores de su tema', grupo((x) => /^componentes-.*-(android|ios)--(?!variantes$)/.test(x.e.id) && x.e.type === 'story'), (x) => x.r && x.r.telMal && !x.r.telMal.length)
+telefonos.slice(0, 5).forEach((x) => console.log('  teléfono ✗ ' + x.e.id + (x.tema ? ' [' + x.tema + ']' : '') + ' ' + JSON.stringify(x.r && x.r.telMal)))
 const porId = {}; for (const x of res) if (x.e.type === 'story' && /^componentes-/.test(x.e.id) && x.r) (porId[x.e.id] = porId[x.e.id] || {})[x.tema || 'claro'] = x.r
 const pares = Object.entries(porId).filter(([, v]) => v.claro && v['coppel-dark'])
 const cambia = pares.filter(([, v]) => v.claro.fondo !== v['coppel-dark'].fondo && v.claro.colores !== v['coppel-dark'].colores)
@@ -103,6 +115,6 @@ console.log('ejemplos sin pintar (listados): ' + listados.length + (listados.len
 const vistos = new Set()
 for (const f of fallos) { const k = f.e.id + f.tema; if (vistos.has(k)) continue; vistos.add(k); console.log('✗ ' + f.e.id + (f.tema ? ' [' + f.tema + ']' : '') + ' ' + JSON.stringify(f.r) + ' ' + f.avisos.slice(0, 2).join(' | ').slice(0, 300)) }
 const temaMal = pares.length - cambia.length
-const mal = vistos.size + cssMal.length + rotos.length + listados.length + axeMal + temaMal
+const mal = vistos.size + cssMal.length + telefonos.length + rotos.length + listados.length + axeMal + temaMal
 console.log(mal ? '✗ ' + mal + ' fallos' : '✓ todo en verde')
 process.exit(mal ? 1 : 0)

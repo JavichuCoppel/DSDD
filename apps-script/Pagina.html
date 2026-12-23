@@ -268,12 +268,13 @@ h2.sec-tarjetas { font-size:19px; margin:8px 0 4px }
 .vp-invertida { display:inline-flex; padding:16px; border-radius:8px }
 .vp-lienzo { min-height:150px; display:flex; align-items:center; justify-content:center }
 .vp-app { background:#F9FAFD }
-.movil { width:260px; margin:0 auto; background:#fff; border:8px solid #161616; border-radius:34px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.12) }
+/* El teléfono de ejemplo lleva los colores del tema que pinta su lienzo: los pone pintar() en la vista (CDS-T133). Los fijos, solo sin él */
+.movil { width:260px; margin:0 auto; background:var(--movil-fondo, #fff); border:8px solid var(--movil-borde, #161616); border-radius:34px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.12) }
 .vp-ios .movil { border-radius:40px }
-.movil-barra { height:28px; display:flex; align-items:center; padding:0 18px; font-size:11px; font-weight:600; color:#161616 }
-.movil-titulo { padding:10px 16px; font-weight:600; color:#161616; border-bottom:1px solid #EEEEEE; font-size:14px }
+.movil-barra { height:28px; display:flex; align-items:center; padding:0 18px; font-size:11px; font-weight:600; color:var(--movil-texto, #161616) }
+.movil-titulo { padding:10px 16px; font-weight:600; color:var(--movil-titulo, #161616); border-bottom:1px solid var(--movil-linea, #EEEEEE); font-size:14px }
 .movil .vp-lienzo { min-height:300px; padding:16px }
-.movil-nav { display:flex; justify-content:space-around; border-top:1px solid #EEEEEE; padding:10px 0 14px; font-size:11px; color:#646980 }
+.movil-nav { display:flex; justify-content:space-around; border-top:1px solid var(--movil-linea, #EEEEEE); padding:10px 0 14px; font-size:11px; color:var(--movil-nav, #646980) }
 .vp .nota { text-align:center; margin:12px 0 0; color:#646980 }   /* fijo: el panel es claro también con el chasis en oscuro */
 .controles { background:var(--superficie); border:1px solid var(--linea); border-radius:14px; padding:16px 18px; margin-top:14px; display:flex; flex-wrap:wrap; gap:12px 22px; align-items:center }
 .controles label { display:flex; align-items:center; gap:8px; font-size:13.5px; color:var(--tinta-suave) }
@@ -1518,6 +1519,10 @@ function iniciar() {
     var previo = T, temas = D.temas || {}, tema = form.tema && temas[form.tema.value];
     if (tema) { T = {}; Object.keys(previo).forEach(function (k) { T[k] = previo[k]; }); Object.keys(tema.tokens).forEach(function (k) { T[k] = tema.tokens[k]; }); }
     lienzo.style.background = T['surface.background.default'] || '';
+    // El teléfono de ejemplo, con el mismo tema que el lienzo. En la vista y no en .movil: enmarcar() lo crea y lo quita (CDS-T133)
+    [['fondo', 'surface.background.default'], ['texto', 'text.body.default'], ['titulo', 'text.heading.default'], ['nav', 'text.body.secondary'], ['linea', 'border.subtle'], ['borde', 'border.contrast']].forEach(function (c) {
+      vp.style.setProperty('--movil-' + c[0], T[c[1]] || '');
+    });
     var fn = PINTORES[id];
     var f = fn ? fn.leer(form) : { variant: form.variant.value, size: (form.size || {}).value || ((D.componentes || {})[id] || {}).talla || 'md', estado: (form.estado || {}).value || 'default', loading: !!(form.loading && form.loading.checked), startIcon: !!(form.startIcon && form.startIcon.checked), endIcon: !!(form.endIcon && form.endIcon.checked) };
     var b = pintarPieza(id, f);

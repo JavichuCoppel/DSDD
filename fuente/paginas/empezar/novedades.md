@@ -9,6 +9,10 @@ Cada versión de la fuente de verdad, con lo que cambió. Se genera de las versi
 cada número, en [Estados y versiones](#/empezar/estados-y-versiones); los cambios de un componente, en su ficha, pestaña Historial.
 Lo anterior al 03/11/2026, en el [historial del site anterior](#/empezar/historial-site-anterior).
 
+## 23 de diciembre de 2026
+
+- **v11.7.1** · El teléfono de ejemplo, con los colores de su tema.
+
 ## 20 de diciembre de 2026
 
 - **v11.7.0** · Se retira el site de consulta: su doGet solo enseña un aviso que lleva al Storybook.
